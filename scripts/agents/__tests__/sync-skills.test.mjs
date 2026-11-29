@@ -13,6 +13,49 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { expect, it } from 'vitest'
 
+function writeProviderPolicy(root, sources = {}) {
+  writeFileSync(
+    join(root, 'scripts/agents/skills-providers.json'),
+    JSON.stringify({ version: 1, sources }),
+  )
+}
+
+function hashSkill(content) {
+  const hash = createHash('sha256')
+  hash.update('SKILL.md')
+  hash.update(content)
+  return hash.digest('hex')
+}
+
+function writeLock(root, sha, provider = null) {
+  const skills = {
+    'om-example': {
+      source: 'open-mercato/skills',
+      commit: sha,
+      sourceType: 'github',
+      skillPath: 'skills/om-example/SKILL.md',
+      computedHash: hashSkill(
+        readFileSync(join(root, '.agents/skills/om-example/SKILL.md')),
+      ),
+    },
+  }
+  if (provider) {
+    skills[provider.name] = {
+      source: provider.source,
+      commit: provider.commit,
+      sourceType: 'github',
+      skillPath: `skills/${provider.name}/SKILL.md`,
+      computedHash: hashSkill(
+        readFileSync(join(root, `.agents/skills/${provider.name}/SKILL.md`)),
+      ),
+    }
+  }
+  writeFileSync(
+    join(root, 'skills-lock.json'),
+    JSON.stringify({ version: 2, skills }),
+  )
+}
+
 it.each([
   'extra-file',
   'extra-directory',
@@ -47,6 +90,8 @@ it.each([
           ],
         }),
       )
+      writeProviderPolicy(root)
+      writeLock(root, 'a'.repeat(40))
       if (kind === 'extra-file')
         writeFileSync(
           join(root, '.agents/skills/om-example/notes.md'),
@@ -160,6 +205,22 @@ it('restores the pin from Git while preserving Impeccable bytes and executable m
         ],
       }),
     )
+    const provider = {
+      name: 'vendor-example',
+      source: 'example/vendor',
+      commit: 'c'.repeat(40),
+    }
+    mkdirSync(join(root, `.agents/skills/${provider.name}`), {
+      recursive: true,
+    })
+    writeFileSync(
+      join(root, `.agents/skills/${provider.name}/SKILL.md`),
+      '# Provider skill\n',
+    )
+    writeProviderPolicy(root, {
+      [provider.source]: { sourceType: 'github', commit: provider.commit },
+    })
+    writeLock(root, sha, provider)
     writeFileSync(
       join(root, 'docs/agents/cezar.md'),
       `open-mercato/skills@${sha}\n`,
@@ -181,6 +242,12 @@ it('restores the pin from Git while preserving Impeccable bytes and executable m
     )
     expect(result.status, result.stderr).toBe(0)
     expect(readFileSync(addon, 'utf8')).toBe('#!/bin/sh\necho preserved\n')
+    expect(
+      readFileSync(
+        join(root, `.agents/skills/${provider.name}/SKILL.md`),
+        'utf8',
+      ),
+    ).toBe('# Provider skill\n')
     expect(spawnSync(addon, [], { encoding: 'utf8' }).stdout.trim()).toBe(
       'preserved',
     )
@@ -188,7 +255,7 @@ it('restores the pin from Git while preserving Impeccable bytes and executable m
       Object.keys(
         JSON.parse(readFileSync(join(root, 'skills-lock.json'), 'utf8')).skills,
       ),
-    ).toEqual(['om-example'])
+    ).toEqual(['om-example', 'vendor-example'])
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
