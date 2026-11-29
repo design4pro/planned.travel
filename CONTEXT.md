@@ -128,6 +128,7 @@ A glossary and nothing else. No implementation details, no file paths, no comman
 - **Gallery preview** - a private, actor-bound copy of the exact allowlisted document a workspace owner or admin inspects before confirming a possible gallery submission. It expires after fifteen minutes and grants no publication or public access.
 - **Wide layout** - a browser-local appearance choice that expands authenticated app content and aligns desktop dashboard widgets with the upcoming trip. It changes presentation across workspaces in that browser and grants no access.
 
+- **Gallery publication** - a versioned, explicitly confirmed trip snapshot submitted for community review and possible public availability. Preparation and review are separate from public availability; an update can be pending while the prior approved version remains live. Withdrawal prevents new authoritative reads but cannot recall saved, downloaded or cached copies.
 - **Release deployment receipt** - restricted evidence linking a verified application deployment to the exact content revisions it shipped. A local preview fixture is not proof of a production deployment.
 
 - **Release source revision** - an immutable Git changelog revision identified by its commit, normalized display-content hash and enumeration cutoff. Importing it does not approve or publish it.
