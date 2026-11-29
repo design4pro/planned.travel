@@ -646,8 +646,14 @@ const messages = {
   'passkeys.rename.placeholder': 'Dê um nome, como Celular do trabalho',
   'passkeys.rename.saving': 'Salvando o nome',
   'passkeys.rename.saved': 'Nome salvo',
-  'passkeys.rename.failed': 'O nome não foi salvo',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'Cancelar',
+  'passkeys.rename.save': 'Salvar',
+  'passkeys.rename.failed': 'O nome não foi salvo. Tente novamente.',
+  'passkeys.rename.missing':
+    'O nome não foi salvo. Recarregue a página e confira a lista de chaves de acesso.',
+  'passkeys.rename.unknown':
+    'Não foi possível confirmar se o nome foi salvo. Recarregue a página e confira a lista de chaves de acesso.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Remover {name}',
   'passkeys.delete.title': 'Remover esta chave de acesso?',
   'passkeys.delete.body': 'Você não poderá mais entrar com {name}.',
@@ -818,6 +824,46 @@ const messages = {
     'Ainda existem outros membros neste espaço.',
   'workspace.delete.email.footer':
     'Você solicitou a exclusão deste espaço de trabalho.',
+
+  'taxonomy.title': 'Categorias de lugares',
+  'taxonomy.description': 'Organize os lugares deste espaço de trabalho.',
+  'taxonomy.addCategory': 'Adicionar categoria',
+  'taxonomy.readOnly':
+    'Proprietários e administradores do espaço podem gerenciar categorias.',
+  'taxonomy.empty':
+    'Ainda não há categorias. Os lugares podem ficar sem categoria.',
+  'taxonomy.placeCount': 'Lugares: {count}',
+  'taxonomy.moveUp': 'Mover {name} para cima',
+  'taxonomy.moveDown': 'Mover {name} para baixo',
+  'taxonomy.rename': 'Renomear {name}',
+  'taxonomy.delete': 'Excluir {name}',
+  'taxonomy.deleteTitle': 'Excluir a categoria {name}?',
+  'taxonomy.deleteImpact': 'Lugares que ficarão sem categoria: {count}.',
+  'taxonomy.deletePreserves':
+    'Os lugares serão mantidos. A quantidade pode mudar enquanto outras pessoas editam. Lugares salvos com esta categoria também ficarão sem categoria.',
+  'taxonomy.loadFailed':
+    'Não foi possível carregar as categorias. Tente novamente.',
+  'taxonomy.unknownOutcome': 'Verificando se a alteração foi salva.',
+  'taxonomy.reconcileFailed':
+    'Não foi possível confirmar o estado salvo. Recarregue antes de tentar novamente.',
+  'taxonomy.stale':
+    'As categorias mudaram durante a edição. Confira a lista atual.',
+  'taxonomy.permissionChanged':
+    'Sua permissão no espaço mudou. Você ainda pode visualizar as categorias.',
+  'taxonomy.usage': '{used} de {limit} vagas de categorias e etiquetas usadas',
+  'taxonomy.unlimited':
+    'Vagas de categorias e etiquetas usadas: {used}. Sem limite.',
+  'taxonomy.limitReached':
+    'Limite de categorias e etiquetas atingido. Remova uma entrada não usada antes de adicionar outra.',
+  'taxonomy.moved': '{name} foi movido.',
+  'taxonomy.saved': 'Categoria salva.',
+  'taxonomy.deleted': 'Categoria excluída. Os lugares foram mantidos.',
+  'taxonomy.reload': 'Recarregar',
+  'taxonomy.review':
+    'Confira a lista atual antes de tentar novamente. Seu rascunho foi mantido.',
+  'taxonomy.colourInvalid': 'Digite uma cor hexadecimal, como #3b82f6.',
+  'taxonomy.categoryRemoved':
+    'Esta categoria foi removida. Escolha outra ou deixe o lugar sem categoria.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

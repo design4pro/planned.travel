@@ -14,6 +14,46 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'gallery.publish.submit': 'İncelemeye gönder',
+  'gallery.publish.loadFailed': 'Yayın yüklenemedi.',
+  'gallery.publish.dialogTitle': 'Bu geziyi toplulukla paylaş',
+  'gallery.publish.neverShared': 'Henüz paylaşılmadı',
+  'gallery.publish.inReview': 'İnceleniyor',
+  'gallery.publish.preparing': 'İnceleme için hazırlanıyor',
+  'gallery.publish.preparationFailed': 'Hazırlık başarısız',
+  'gallery.publish.preparingUpdate':
+    '{live} sürümü herkese açık; {pending} sürümü inceleme için hazırlanıyor.',
+  'gallery.publish.failedUpdate':
+    '{live} sürümü herkese açık; {pending} sürümünün hazırlığı başarısız oldu.',
+  'gallery.publish.changesRequested': 'Değişiklik istendi',
+  'gallery.publish.published': 'Yayımlandı',
+  'gallery.publish.withdrawn': 'Geri çekildi',
+  'gallery.publish.liveAndPending':
+    '{live} sürümü herkese açık; {pending} sürümü inceleniyor.',
+  'gallery.publish.stalePreview':
+    'Gezi değişti veya önizlemenin süresi doldu. Göndermeden önce yeni bir önizlemeyi inceleyin.',
+  'gallery.publish.quotaExceeded':
+    'Yayın sınırına ulaşıldı. Yer açmak için başka bir yayını geri çekin.',
+  'gallery.publish.storageFull':
+    'Bu yayını hazırlamak için çalışma alanında yeterli depolama yok.',
+  'gallery.publish.submitFailed': 'Bu gezi gönderilemedi. Tekrar deneyin.',
+  'gallery.publish.saved': 'Yayın güncellendi.',
+  'gallery.publish.retry': 'Tekrar dene',
+  'gallery.publish.submitted': 'Gönderildi',
+  'gallery.publish.curatorNote': 'Editör notu',
+  'gallery.publish.copyLink': 'Bağlantıyı kopyala',
+  'gallery.publish.linkCopied': 'Bağlantı kopyalandı',
+  'gallery.publish.copyFailed': 'Bağlantı kopyalanamadı. Tekrar deneyin.',
+  'gallery.publish.adminOnly':
+    'Bir çalışma alanı yöneticisi gezi gönderebilir.',
+  'gallery.publish.update': 'Güncelleme yayımla',
+  'gallery.publish.withdraw': 'Geri çek',
+  'gallery.publish.withdrawConfirm':
+    'Geri çekme yeni okuyucuları engeller. Kaydedilen, indirilen veya önbelleğe alınan kopyalar geri alınamaz.',
+  'gallery.publish.confirmWithdrawal': 'Geri çekmeyi onayla',
+  'gallery.publish.cancel': 'İptal',
+  'gallery.publish.saving': 'Kaydediliyor…',
+
   'gallery.publish.expired':
     'Bu önizlemenin süresi doldu. Onaylamadan önce yeni bir önizleme oluşturun.',
   'gallery.publish.title': 'Galeri önizlemesi',
@@ -447,6 +487,7 @@ const messages = {
     'Tahmin: {figures} (en yüksek {max}, en düşük {min})',
   'plan.weather.badge.unavailable': 'Bu gün için hava durumu kullanılamıyor',
   'plan.weather.badge.loading': 'Hava durumu yükleniyor',
+  'plan.weather.badge.recordedLabel': 'Kaydedilen',
   'plan.weather.badge.recorded': 'Kaydedilen: en yüksek {max}, en düşük {min}',
   'plan.weather.badge.recordedHigh': 'Kaydedilen: en yüksek {max}',
   'plan.weather.badge.recordedLow': 'Kaydedilen: en düşük {min}',
@@ -470,11 +511,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Yağış',
   'plan.weather.panel.precipitationTypical': 'Günlük tipik yağış',
   'plan.weather.panel.probability': '{percent} ihtimal',
-  'plan.weather.panel.wind': 'Rüzgâr',
+  'plan.weather.panel.maximumWind': 'En yüksek rüzgâr hızı',
+  'plan.weather.panel.meanWind': 'Ortalama rüzgâr hızı',
   'plan.weather.panel.sunrise': 'Gün doğumu',
   'plan.weather.panel.sunset': 'Gün batımı',
   'plan.weather.panel.noSunrise': 'Gün doğumu yok',
   'plan.weather.panel.noSunset': 'Gün batımı yok',
+  'plan.weather.panel.sunsetNextDay': '(ertesi gün)',
   'plan.weather.panel.slots': 'Gün boyunca',
   'plan.weather.panel.slot.night': 'Gece',
   'plan.weather.panel.slot.morning': 'Sabah',

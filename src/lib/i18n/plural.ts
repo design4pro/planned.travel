@@ -17,6 +17,20 @@ import type { Locale } from './locales'
 
 const cache = new Map<Locale, Intl.PluralRules>()
 
+/**
+ * The shipped locales for which CLDR defines no grammatical singular branch.
+ * Keep this explicit rather than letting a runtime ICU revision invent an
+ * `one` category for Vietnamese or Chinese.
+ */
+const COUNT_BLIND_LOCALES: ReadonlySet<Locale> = new Set([
+  'id',
+  'ja',
+  'ko',
+  'vi',
+  'zh-Hans',
+  'zh-Hant',
+])
+
 function rulesFor(locale: Locale): Intl.PluralRules {
   const cached = cache.get(locale)
   if (cached !== undefined) {
@@ -35,6 +49,9 @@ function rulesFor(locale: Locale): Intl.PluralRules {
  * folded to `other`: a broken number must not take a page down.
  */
 export function plural(locale: Locale, count: number): Intl.LDMLPluralRule {
+  if (COUNT_BLIND_LOCALES.has(locale)) {
+    return 'other'
+  }
   if (!Number.isFinite(count)) {
     return 'other'
   }
@@ -48,5 +65,8 @@ export function plural(locale: Locale, count: number): Intl.LDMLPluralRule {
 export function pluralCategories(
   locale: Locale,
 ): ReadonlyArray<Intl.LDMLPluralRule> {
+  if (COUNT_BLIND_LOCALES.has(locale)) {
+    return ['other']
+  }
   return rulesFor(locale).resolvedOptions().pluralCategories
 }

@@ -664,8 +664,14 @@ const messages = {
   'passkeys.rename.placeholder': 'Дайте имя, например Рабочий телефон',
   'passkeys.rename.saving': 'Сохраняем название',
   'passkeys.rename.saved': 'Название сохранено',
-  'passkeys.rename.failed': 'Название не сохранено',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'Отмена',
+  'passkeys.rename.save': 'Сохранить',
+  'passkeys.rename.failed': 'Не удалось сохранить имя. Попробуйте ещё раз.',
+  'passkeys.rename.missing':
+    'Не удалось сохранить имя. Перезагрузите страницу и проверьте список ключей доступа.',
+  'passkeys.rename.unknown':
+    'Не удалось подтвердить сохранение. Обновите страницу и проверьте список ключей доступа.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Удалить: {name}',
   'passkeys.delete.title': 'Удалить этот ключ доступа?',
   'passkeys.delete.body': 'Вы больше не сможете входить с помощью: {name}.',
@@ -834,6 +840,44 @@ const messages = {
     'В этом пространстве ещё есть другие участники.',
   'workspace.delete.email.footer':
     'Вы запросили удаление этого рабочего пространства.',
+
+  'taxonomy.title': 'Категории мест',
+  'taxonomy.description': 'Упорядочьте места в этом рабочем пространстве.',
+  'taxonomy.addCategory': 'Добавить категорию',
+  'taxonomy.readOnly':
+    'Категориями могут управлять владельцы и администраторы пространства.',
+  'taxonomy.empty': 'Категорий пока нет. Места могут оставаться без категории.',
+  'taxonomy.placeCount': 'Места: {count}',
+  'taxonomy.moveUp': 'Переместить {name} выше',
+  'taxonomy.moveDown': 'Переместить {name} ниже',
+  'taxonomy.rename': 'Переименовать {name}',
+  'taxonomy.delete': 'Удалить {name}',
+  'taxonomy.deleteTitle': 'Удалить категорию {name}?',
+  'taxonomy.deleteImpact': 'Места, которые останутся без категории: {count}.',
+  'taxonomy.deletePreserves':
+    'Места сохранятся. Количество может меняться, пока другие вносят правки. Сохранённые места с этой категорией также останутся без категории.',
+  'taxonomy.loadFailed': 'Не удалось загрузить категории. Попробуйте снова.',
+  'taxonomy.unknownOutcome': 'Проверяем, сохранилось ли изменение.',
+  'taxonomy.reconcileFailed':
+    'Не удалось подтвердить сохранение. Обновите данные перед повторной попыткой.',
+  'taxonomy.stale':
+    'Категории изменились во время редактирования. Проверьте актуальный список.',
+  'taxonomy.permissionChanged':
+    'Ваши права в пространстве изменились. Вы по-прежнему можете просматривать категории.',
+  'taxonomy.usage': 'Занято {used} из {limit} мест для категорий и тегов',
+  'taxonomy.unlimited':
+    'Занято мест для категорий и тегов: {used}. Без ограничений.',
+  'taxonomy.limitReached':
+    'Достигнут лимит категорий и тегов. Удалите неиспользуемую запись перед добавлением новой.',
+  'taxonomy.moved': 'Категория {name} перемещена.',
+  'taxonomy.saved': 'Категория сохранена.',
+  'taxonomy.deleted': 'Категория удалена. Места сохранены.',
+  'taxonomy.reload': 'Обновить',
+  'taxonomy.review':
+    'Проверьте актуальный список перед повторной попыткой. Черновик сохранён.',
+  'taxonomy.colourInvalid': 'Введите шестнадцатеричный цвет, например #3b82f6.',
+  'taxonomy.categoryRemoved':
+    'Эта категория удалена. Выберите другую или оставьте место без категории.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
