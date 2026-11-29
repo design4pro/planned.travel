@@ -643,8 +643,14 @@ const messages = {
   'passkeys.rename.placeholder': 'Δώστε του όνομα, π.χ. Κινητό εργασίας',
   'passkeys.rename.saving': 'Αποθήκευση του ονόματος',
   'passkeys.rename.saved': 'Το όνομα αποθηκεύτηκε',
-  'passkeys.rename.failed': 'Το όνομα δεν αποθηκεύτηκε',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'Ακύρωση',
+  'passkeys.rename.save': 'Αποθήκευση',
+  'passkeys.rename.failed': 'Το όνομα δεν αποθηκεύτηκε. Δοκίμασε ξανά.',
+  'passkeys.rename.missing':
+    'Το όνομα δεν αποθηκεύτηκε. Φόρτωσε ξανά τη σελίδα και έλεγξε τη λίστα κλειδιών πρόσβασης.',
+  'passkeys.rename.unknown':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αποθήκευσης. Φόρτωσε ξανά τη σελίδα και έλεγξε τη λίστα με τα κλειδιά πρόσβασης.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Αφαίρεση του {name}',
   'passkeys.delete.title': 'Να αφαιρεθεί αυτό το κλειδί πρόσβασης;',
   'passkeys.delete.body': 'Δεν θα μπορείτε πια να συνδέεστε με το {name}.',
@@ -803,6 +809,46 @@ const messages = {
     'Ανανεώστε τη σελίδα για τους νέους ελέγχους ασφαλείας.',
   'twoFactor.security.unavailable':
     'Οι αλλαγές ασφαλείας δεν είναι διαθέσιμες. Φορτώστε ξανά για επανέλεγχο.',
+
+  'taxonomy.title': 'Κατηγορίες τόπων',
+  'taxonomy.description': 'Οργανώστε τους τόπους σε αυτόν τον χώρο εργασίας.',
+  'taxonomy.addCategory': 'Προσθήκη κατηγορίας',
+  'taxonomy.readOnly':
+    'Οι ιδιοκτήτες και οι διαχειριστές του χώρου μπορούν να διαχειρίζονται κατηγορίες.',
+  'taxonomy.empty':
+    'Δεν υπάρχουν ακόμη κατηγορίες. Οι τόποι μπορούν να μείνουν χωρίς κατηγορία.',
+  'taxonomy.placeCount': 'Τόποι: {count}',
+  'taxonomy.moveUp': 'Μετακίνηση του {name} πάνω',
+  'taxonomy.moveDown': 'Μετακίνηση του {name} κάτω',
+  'taxonomy.rename': 'Μετονομασία του {name}',
+  'taxonomy.delete': 'Διαγραφή του {name}',
+  'taxonomy.deleteTitle': 'Διαγραφή της κατηγορίας {name};',
+  'taxonomy.deleteImpact': 'Τόποι που θα μείνουν χωρίς κατηγορία: {count}.',
+  'taxonomy.deletePreserves':
+    'Οι τόποι θα διατηρηθούν. Ο αριθμός μπορεί να αλλάξει όσο επεξεργάζονται άλλοι. Οι αποθηκευμένοι τόποι αυτής της κατηγορίας θα μείνουν επίσης χωρίς κατηγορία.',
+  'taxonomy.loadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των κατηγοριών. Δοκιμάστε ξανά.',
+  'taxonomy.unknownOutcome': 'Έλεγχος αν αποθηκεύτηκε η αλλαγή σας.',
+  'taxonomy.reconcileFailed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αποθήκευσης. Επαναφορτώστε πριν δοκιμάσετε ξανά.',
+  'taxonomy.stale':
+    'Οι κατηγορίες άλλαξαν κατά την επεξεργασία. Ελέγξτε την τρέχουσα λίστα.',
+  'taxonomy.permissionChanged':
+    'Η άδειά σας στον χώρο άλλαξε. Μπορείτε ακόμη να βλέπετε τις κατηγορίες.',
+  'taxonomy.usage': 'Χρήση {used} από {limit} θέσεις κατηγοριών και ετικετών',
+  'taxonomy.unlimited':
+    'Θέσεις κατηγοριών και ετικετών σε χρήση: {used}. Χωρίς όριο.',
+  'taxonomy.limitReached':
+    'Επιτεύχθηκε το όριο κατηγοριών και ετικετών. Αφαιρέστε μια αχρησιμοποίητη εγγραφή πριν προσθέσετε άλλη.',
+  'taxonomy.moved': 'Η κατηγορία {name} μετακινήθηκε.',
+  'taxonomy.saved': 'Η κατηγορία αποθηκεύτηκε.',
+  'taxonomy.deleted': 'Η κατηγορία διαγράφηκε. Οι τόποι διατηρήθηκαν.',
+  'taxonomy.reload': 'Επαναφόρτωση',
+  'taxonomy.review':
+    'Ελέγξτε την τρέχουσα λίστα πριν δοκιμάσετε ξανά. Το πρόχειρό σας διατηρείται.',
+  'taxonomy.colourInvalid': 'Εισαγάγετε δεκαεξαδικό χρώμα, όπως #3b82f6.',
+  'taxonomy.categoryRemoved':
+    'Αυτή η κατηγορία αφαιρέθηκε. Επιλέξτε άλλη ή αφήστε τον τόπο χωρίς κατηγορία.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

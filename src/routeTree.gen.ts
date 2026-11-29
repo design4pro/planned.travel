@@ -48,6 +48,7 @@ import { Route as AppSettingsBillingRouteImport } from './routes/_app/settings/b
 import { Route as AppSettingsLanguageRouteImport } from './routes/_app/settings/language'
 import { Route as AppSettingsNotificationsRouteImport } from './routes/_app/settings/notifications'
 import { Route as AppSettingsOrganizationRouteImport } from './routes/_app/settings/organization'
+import { Route as AppSettingsPlacesRouteImport } from './routes/_app/settings/places'
 import { Route as AppSettingsSecurityRouteImport } from './routes/_app/settings/security'
 import { Route as AppSettingsTwoFactorRouteImport } from './routes/_app/settings/two-factor'
 import { Route as AppTripsIndexRouteImport } from './routes/_app/trips/index'
@@ -56,6 +57,7 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiDevSeedRouteImport } from './routes/api/dev/seed'
 import { Route as ApiFeedSplatRouteImport } from './routes/api/feed/$'
 import { Route as ApiPolarWebhookRouteImport } from './routes/api/polar/webhook'
+import { Route as ApiReleasesSyncRouteImport } from './routes/api/releases/sync'
 import { Route as ApiSandcastleSplatRouteImport } from './routes/api/sandcastle/$'
 import { Route as ApiTilesSplatRouteImport } from './routes/api/tiles/$'
 import { Route as ApiTripRoomTripIdRouteImport } from './routes/api/trip-room/$tripId'
@@ -270,6 +272,11 @@ const AppSettingsOrganizationRoute = AppSettingsOrganizationRouteImport.update({
   path: '/organization',
   getParentRoute: () => AppSettingsRouteRoute,
 } as any)
+const AppSettingsPlacesRoute = AppSettingsPlacesRouteImport.update({
+  id: '/places',
+  path: '/places',
+  getParentRoute: () => AppSettingsRouteRoute,
+} as any)
 const AppSettingsSecurityRoute = AppSettingsSecurityRouteImport.update({
   id: '/security',
   path: '/security',
@@ -308,6 +315,11 @@ const ApiFeedSplatRoute = ApiFeedSplatRouteImport.update({
 const ApiPolarWebhookRoute = ApiPolarWebhookRouteImport.update({
   id: '/api/polar/webhook',
   path: '/api/polar/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiReleasesSyncRoute = ApiReleasesSyncRouteImport.update({
+  id: '/api/releases/sync',
+  path: '/api/releases/sync',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSandcastleSplatRoute = ApiSandcastleSplatRouteImport.update({
@@ -422,12 +434,14 @@ export interface FileRoutesByFullPath {
   '/settings/language': typeof AppSettingsLanguageRoute
   '/settings/notifications': typeof AppSettingsNotificationsRoute
   '/settings/organization': typeof AppSettingsOrganizationRoute
+  '/settings/places': typeof AppSettingsPlacesRoute
   '/settings/security': typeof AppSettingsSecurityRoute
   '/settings/two-factor': typeof AppSettingsTwoFactorRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/dev/seed': typeof ApiDevSeedRoute
   '/api/feed/$': typeof ApiFeedSplatRoute
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
+  '/api/releases/sync': typeof ApiReleasesSyncRoute
   '/api/sandcastle/$': typeof ApiSandcastleSplatRoute
   '/api/tiles/$': typeof ApiTilesSplatRoute
   '/api/trip-room/$tripId': typeof ApiTripRoomTripIdRoute
@@ -480,12 +494,14 @@ export interface FileRoutesByTo {
   '/settings/language': typeof AppSettingsLanguageRoute
   '/settings/notifications': typeof AppSettingsNotificationsRoute
   '/settings/organization': typeof AppSettingsOrganizationRoute
+  '/settings/places': typeof AppSettingsPlacesRoute
   '/settings/security': typeof AppSettingsSecurityRoute
   '/settings/two-factor': typeof AppSettingsTwoFactorRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/dev/seed': typeof ApiDevSeedRoute
   '/api/feed/$': typeof ApiFeedSplatRoute
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
+  '/api/releases/sync': typeof ApiReleasesSyncRoute
   '/api/sandcastle/$': typeof ApiSandcastleSplatRoute
   '/api/tiles/$': typeof ApiTilesSplatRoute
   '/api/trip-room/$tripId': typeof ApiTripRoomTripIdRoute
@@ -545,12 +561,14 @@ export interface FileRoutesById {
   '/_app/settings/language': typeof AppSettingsLanguageRoute
   '/_app/settings/notifications': typeof AppSettingsNotificationsRoute
   '/_app/settings/organization': typeof AppSettingsOrganizationRoute
+  '/_app/settings/places': typeof AppSettingsPlacesRoute
   '/_app/settings/security': typeof AppSettingsSecurityRoute
   '/_app/settings/two-factor': typeof AppSettingsTwoFactorRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/dev/seed': typeof ApiDevSeedRoute
   '/api/feed/$': typeof ApiFeedSplatRoute
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
+  '/api/releases/sync': typeof ApiReleasesSyncRoute
   '/api/sandcastle/$': typeof ApiSandcastleSplatRoute
   '/api/tiles/$': typeof ApiTilesSplatRoute
   '/api/trip-room/$tripId': typeof ApiTripRoomTripIdRoute
@@ -610,12 +628,14 @@ export interface FileRouteTypes {
     | '/settings/language'
     | '/settings/notifications'
     | '/settings/organization'
+    | '/settings/places'
     | '/settings/security'
     | '/settings/two-factor'
     | '/api/auth/$'
     | '/api/dev/seed'
     | '/api/feed/$'
     | '/api/polar/webhook'
+    | '/api/releases/sync'
     | '/api/sandcastle/$'
     | '/api/tiles/$'
     | '/api/trip-room/$tripId'
@@ -668,12 +688,14 @@ export interface FileRouteTypes {
     | '/settings/language'
     | '/settings/notifications'
     | '/settings/organization'
+    | '/settings/places'
     | '/settings/security'
     | '/settings/two-factor'
     | '/api/auth/$'
     | '/api/dev/seed'
     | '/api/feed/$'
     | '/api/polar/webhook'
+    | '/api/releases/sync'
     | '/api/sandcastle/$'
     | '/api/tiles/$'
     | '/api/trip-room/$tripId'
@@ -732,12 +754,14 @@ export interface FileRouteTypes {
     | '/_app/settings/language'
     | '/_app/settings/notifications'
     | '/_app/settings/organization'
+    | '/_app/settings/places'
     | '/_app/settings/security'
     | '/_app/settings/two-factor'
     | '/api/auth/$'
     | '/api/dev/seed'
     | '/api/feed/$'
     | '/api/polar/webhook'
+    | '/api/releases/sync'
     | '/api/sandcastle/$'
     | '/api/tiles/$'
     | '/api/trip-room/$tripId'
@@ -780,6 +804,7 @@ export interface RootRouteChildren {
   ApiDevSeedRoute: typeof ApiDevSeedRoute
   ApiFeedSplatRoute: typeof ApiFeedSplatRoute
   ApiPolarWebhookRoute: typeof ApiPolarWebhookRoute
+  ApiReleasesSyncRoute: typeof ApiReleasesSyncRoute
   ApiSandcastleSplatRoute: typeof ApiSandcastleSplatRoute
   ApiTilesSplatRoute: typeof ApiTilesSplatRoute
   ApiTripRoomTripIdRoute: typeof ApiTripRoomTripIdRoute
@@ -1061,6 +1086,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsOrganizationRouteImport
       parentRoute: typeof AppSettingsRouteRoute
     }
+    '/_app/settings/places': {
+      id: '/_app/settings/places'
+      path: '/places'
+      fullPath: '/settings/places'
+      preLoaderRoute: typeof AppSettingsPlacesRouteImport
+      parentRoute: typeof AppSettingsRouteRoute
+    }
     '/_app/settings/security': {
       id: '/_app/settings/security'
       path: '/security'
@@ -1115,6 +1147,13 @@ declare module '@tanstack/react-router' {
       path: '/api/polar/webhook'
       fullPath: '/api/polar/webhook'
       preLoaderRoute: typeof ApiPolarWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/releases/sync': {
+      id: '/api/releases/sync'
+      path: '/api/releases/sync'
+      fullPath: '/api/releases/sync'
+      preLoaderRoute: typeof ApiReleasesSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/sandcastle/$': {
@@ -1279,6 +1318,7 @@ interface AppSettingsRouteRouteChildren {
   AppSettingsLanguageRoute: typeof AppSettingsLanguageRoute
   AppSettingsNotificationsRoute: typeof AppSettingsNotificationsRoute
   AppSettingsOrganizationRoute: typeof AppSettingsOrganizationRoute
+  AppSettingsPlacesRoute: typeof AppSettingsPlacesRoute
   AppSettingsSecurityRoute: typeof AppSettingsSecurityRoute
   AppSettingsTwoFactorRoute: typeof AppSettingsTwoFactorRoute
   AppSettingsIndexRoute: typeof AppSettingsIndexRoute
@@ -1290,6 +1330,7 @@ const AppSettingsRouteRouteChildren: AppSettingsRouteRouteChildren = {
   AppSettingsLanguageRoute: AppSettingsLanguageRoute,
   AppSettingsNotificationsRoute: AppSettingsNotificationsRoute,
   AppSettingsOrganizationRoute: AppSettingsOrganizationRoute,
+  AppSettingsPlacesRoute: AppSettingsPlacesRoute,
   AppSettingsSecurityRoute: AppSettingsSecurityRoute,
   AppSettingsTwoFactorRoute: AppSettingsTwoFactorRoute,
   AppSettingsIndexRoute: AppSettingsIndexRoute,
@@ -1382,6 +1423,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiDevSeedRoute: ApiDevSeedRoute,
   ApiFeedSplatRoute: ApiFeedSplatRoute,
   ApiPolarWebhookRoute: ApiPolarWebhookRoute,
+  ApiReleasesSyncRoute: ApiReleasesSyncRoute,
   ApiSandcastleSplatRoute: ApiSandcastleSplatRoute,
   ApiTilesSplatRoute: ApiTilesSplatRoute,
   ApiTripRoomTripIdRoute: ApiTripRoomTripIdRoute,
