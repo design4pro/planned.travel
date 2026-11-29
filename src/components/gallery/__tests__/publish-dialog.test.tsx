@@ -174,6 +174,49 @@ it('supports load failure and reload without losing fields', async () => {
   ).toBeDefined()
   expect(onLoad).toHaveBeenCalledTimes(2)
 })
+it('seeds the editor with saved public fields after an asynchronous load', async () => {
+  const saved = {
+    ...publication,
+    status: 'changes_requested' as const,
+    publicTitle: 'Saved title',
+    summary: 'Saved summary',
+    attribution: 'Saved attribution',
+    showDates: true,
+  }
+  fixture({
+    publication: undefined,
+    onLoad: vi.fn(async () => saved),
+  })
+  expect(
+    await screen.findByRole('textbox', { name: 'Public title' }),
+  ).toHaveProperty('value', 'Saved title')
+  expect(
+    (screen.getByRole('textbox', { name: 'Summary' }) as HTMLInputElement)
+      .value,
+  ).toBe('Saved summary')
+  expect(
+    (
+      screen.getByRole('textbox', {
+        name: 'Display name',
+      }) as HTMLInputElement
+    ).value,
+  ).toBe('Saved attribution')
+  expect(
+    screen
+      .getByRole('checkbox', { name: 'Include trip dates' })
+      .getAttribute('aria-checked'),
+  ).toBe('true')
+})
+it('formats the submitted date with the active locale', () => {
+  fixture({
+    publication: {
+      ...publication,
+      submittedAt: '2026-11-01',
+    },
+  })
+  expect(screen.getByText('1 Nov 2026')).toBeDefined()
+  expect(screen.queryByText('2026-11-01')).toBeNull()
+})
 it('traps focus and closes with Escape', async () => {
   const user = userEvent.setup()
   const props = fixture()

@@ -8,7 +8,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from '#/components/ui'
-import { useTranslate } from '#/lib/i18n'
+import { useLocale, useTranslate } from '#/lib/i18n'
+import { formatDate } from '#/lib/format'
 import { GalleryPreviewView } from './preview'
 import { publicationStatus } from './publication-status'
 import type { GalleryPublicationState } from './publication-status'
@@ -77,6 +78,7 @@ export function GalleryPublishDialog(props: GalleryPublishDialogProps) {
 }
 function PublishSession(props: GalleryPublishDialogProps) {
   const t = useTranslate()
+  const locale = useLocale()
   const title = useRef<HTMLHeadingElement>(null)
   const notice = useRef<HTMLDivElement>(null)
   const withdrawButton = useRef<HTMLButtonElement>(null)
@@ -91,9 +93,11 @@ function PublishSession(props: GalleryPublishDialogProps) {
   const [message, setMessage] = useState<MessageKey | null>(null)
   const [invalidated, invalidate] = useState(0)
   const [editing, setEditing] = useState(
-    !props.publication ||
-      props.publication.status === 'changes_requested' ||
-      props.publication.status === 'withdrawn',
+    props.publication === undefined
+      ? false
+      : !props.publication ||
+          props.publication.status === 'changes_requested' ||
+          props.publication.status === 'withdrawn',
   )
   const [confirmWithdraw, setConfirmWithdraw] = useState(false)
   useEffect(() => {
@@ -235,7 +239,8 @@ function PublishSession(props: GalleryPublishDialogProps) {
                   <dt>{t('trips.gallery.publish.submitted')}</dt>
                   <dd>
                     <time dateTime={publication.submittedAt}>
-                      {publication.submittedAt}
+                      {formatDate(publication.submittedAt, locale) ??
+                        publication.submittedAt}
                     </time>
                   </dd>
                 </>
