@@ -122,7 +122,7 @@ Specifically:
 | Drag & drop       | `@dnd-kit`                                                                                                                                                                                                                                                                   |
 | Toasts            | `sonner`                                                                                                                                                                                                                                                                     |
 | Observability     | Structured logs to Workers Observability (`src/server/observability`) + Sentry (`@sentry/cloudflare` in the Worker, `@sentry/react` in the browser): errors, logs, tracing, metrics and masked session replay. One project, environments told apart by the `environment` tag |
-| Tests             | Vitest (unit) + Playwright (critical journeys, no screenshots — ADR 0016)                                                                                                                                                                                                    |
+| Tests             | Vitest (unit) + e2e-inc (portable and public custom-browser engines; Playwright driver/assertions only, no screenshot comparisons — ADR 0016; docs/testing/e2e.md)                                                                                                           |
 
 **Dependency freeze.** The dependency set is complete. Do **not** run `pnpm add`, and do not
 edit the `dependencies` or `devDependencies` blocks of `package.json`, or `pnpm-lock.yaml`. If
@@ -135,6 +135,15 @@ this one renderer because the native PDF viewer consumes Escape outside the appl
 The application renders PDF pages and selectable text itself; its client-only renderer, worker,
 fonts, CMaps and decoding assets load locally on demand, never from a CDN. No other package
 addition or upgrade is authorized by this exception; the dependency freeze otherwise holds.
+
+**Named E2E maintenance exception (2026-11-16).** The owner requested migration to
+`e2e-inc/e2e`. This maintenance PR commits the existing development-only scaffold:
+`e2e@0.23.1`, `@e2e-dev/web@0.16.0`, `ai`, `@ai-sdk/openai` and
+`@e2e-dev/mobile`. The runner and web adapter own native execution; Playwright
+remains the browser driver and assertion library. The PR records the existing
+resolved versions in the frozen lockfile and activates no mobile target.
+Additional ACP, reporter, decision or hosted-browser packages still need separate
+maintenance review. See `docs/testing/e2e.md` for the public custom-engine boundary.
 
 **What the freeze does not cover.** The `scripts` block. The freeze exists so the deployed
 bundle's contents stay a decision rather than an accident; a task runner that shells out to a
@@ -312,7 +321,10 @@ numerals, tiny uppercase tracked labels, one near-black accent, generous whitesp
 
 **Type.** Display = `MuseoModerno` (geometric, rounded, friendly — headings, wordmark, hero
 numerals). UI/body = `Geist Sans` (crisp at small sizes, excellent tabular numerals). Load
-both from Google Fonts with `display=swap` and a real fallback stack. Always
+both from Google Fonts with metric-compensated fallback stacks. The app shell uses
+`display=optional` for its primary faces so a late font cannot move already painted text.
+The Noto script companions use `display=swap` so glyphs missing from system fonts can still
+render during the visit. Documents outside the app shell use `display=swap` for all faces. Always
 `font-variant-numeric: tabular-nums` on any number that can change.
 
 **Tokens.** All colour, spacing, radius, shadow, easing and z-index values come from
@@ -830,7 +842,12 @@ member nor an FU-3 resolver. Its exact table constraints, unique `(production, h
 whitelisted approved/non-withdrawn published projection, fresh admin-only guard, single audit
 writer and fail-closed atomic batch are binding. Existing tenant, account-auth and catalog
 boundaries remain intact. This is a contract amendment only; no runtime implementation or
-production-write approval follows from it.
+production-write approval follows from it. The separately reviewed #1873 persistence slice
+implements these tables and repositories without a production mutation caller or Settings route.
+`pnpm db:generate` runs drizzle-kit plus the deterministic immutable-version trigger supplement;
+existing migrations are verified rather than silently rewritten. Review attribution stays in the
+existing platform audit ledger; content keeps an opaque audit operation reference and review
+time, never a duplicate reviewer user id or a foreign key that blocks the 400-day audit prune.
 
 ## 6. Repo conventions
 
@@ -942,6 +959,8 @@ Rules:
 4. The feature is visually verified in a real browser, light and dark, desktop and mobile — by
    the blind A/B pair (`scripts/visual/capture.mjs`, §8.814), which is the whole of the visual
    judgement since ADR 0016. "Looked at it" is not a mechanism; the pair is.
+   The bounded base-absent unmounted-screen exception in “Who owns the visual judgement”
+   may instead use its explicitly non-comparative evidence package.
 5. No TODOs, no placeholder copy, no `console.log`, no commented-out code left behind.
 6. You did not touch files outside your assigned ownership. Work you discover elsewhere is
    reported, never edited — and if that work is a _concept_ rather than a file, §8 governs how
@@ -1170,7 +1189,7 @@ would start, in a file holding both scales with nothing to say which `admin` is 
 
 ### Who wires the document shell
 
-`src/lib/fonts.ts` exports the stylesheet href and the preconnect origins **as data**; it does not
+`src/lib/fonts.ts` exports the stylesheet hrefs and the preconnect origins **as data**; it does not
 render them. `src/routes/__root.tsx` is owned by `locale-negotiation-shell`, and that item is what
 imports `fonts.ts`, deletes the second hard-coded copy of the font URL, and sets `<html lang>` and
 `<html dir>`. An item is never held to an acceptance criterion it does not own the file to satisfy.
@@ -1192,6 +1211,46 @@ still captured and the item is judged on our frames plus code, tests and accessi
 mismatched pair, because a pair of two different surfaces sends the critic after an artefact of the
 capture. A missing reference is never grounds to relax §2; it raises the bar, because our side then
 has to be defensible with no foil beside it.
+
+A new, prop-only screen composition that its work item explicitly requires to remain unmounted
+may have no implementation at the reviewed base. When both absence at base and absence of
+production callers are verified, source-faithful head-only browser evidence from a temporary QA
+fixture may satisfy this item's visual gate. This is explicitly non-comparative evidence, never
+a fabricated A/B pair; no application route may be introduced for it. Require real head source,
+styles and locale messages; light/dark desktop/mobile and applicable RTL/breakpoint/state
+coverage; configured validation and independent code review; and unanimous independent manual,
+accessibility and security/tenancy panel approval. Preserve capture restrictions and SPEC §2.
+Record exact head, base, policy and base-absence evidence, with fixture limitations. Any missing
+applicable evidence or panel approval leaves QA partial. Mounted integration and its real
+comparisons remain the later mounting item's responsibility. This exception does not apply to
+an existing or mounted screen and grants no general waiver of QA or security.
+
+The exception's evidence package retains these conditions:
+
+- Re-evaluate absence at base, production callers and evidence on every changed head, base or
+  policy; a blank, 404, unrelated screen or head copied into base is not a comparison.
+- Render the actual head component in a temporary `.ai/qa/` fixture with real CSS, tokens,
+  fonts, house primitives, TripArt where used and locale catalogues. Mock only the work item's
+  declared public-chrome seam and disclose its unverified integration. No copied HTML,
+  fake translations, generated route changes or registered application route. An environment,
+  provider or capture refusal is a blocker, never permission to bypass its restrictions.
+- Restart the environment on the reviewed head and verify source freshness. Use unmodified
+  `scripts/visual/capture.mjs` at 1440x900 and 360x800 in light/dark, plus actual Arabic messages
+  and RTL direction. Check applicable intermediate and 2xl breakpoints. Attach head frames,
+  capture metadata and state/viewport coverage, explicitly labelled non-comparative, with base
+  absence recorded separately. Preserve §2 and all capture refusals.
+- Exercise every applicable state and interaction, including populated hero/grid without
+  duplicates, search including hero and localized country names, no results, clear/focus,
+  long copy, empty, loading, unavailable with/without retry, rate-limited, announcements,
+  keyboard, touch targets, contrast, SSR/no-JS search behavior and reduced motion. Include
+  non-empty multi-day art where used and verify zero search requests after initialization.
+  Fixture links do not prove destinations, app routing, Worker behavior or publication authority;
+  existing acceptance-criteria findings remain unresolved until fixed.
+- Complete configured validation and independent code review, including any non-visual
+  configuration changes. Give the exact diff and evidence to independent manual, accessibility
+  and security/tenancy reviewers without sharing their verdicts with each other. Every role must
+  approve and every applicable scenario pass. Retain SDLC's QA gate, failure/fix loop, blocking
+  labels and revision checks; screenshots cannot clear security/configuration behavior.
 
 ### Numbers inside messages
 

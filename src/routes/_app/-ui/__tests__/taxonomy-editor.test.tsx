@@ -284,6 +284,76 @@ describe('category settings', () => {
 })
 
 describe('independent review reproductions', () => {
+  it('exposes required name semantics in both create and edit forms', async () => {
+    const user = userEvent.setup()
+    mount()
+    expect(screen.getByLabelText(/^Name/).getAttribute('aria-required')).toBe(
+      'true',
+    )
+    await user.click(screen.getByRole('button', { name: 'Rename Museums' }))
+    expect(screen.getAllByLabelText(/^Name/)).toHaveLength(2)
+    for (const input of screen.getAllByLabelText(/^Name/))
+      expect(input.getAttribute('aria-required')).toBe('true')
+  })
+
+  it.each([
+    { field: 'name', lostResponse: false },
+    { field: 'colour', lostResponse: false },
+    { field: 'name', lostResponse: true },
+    { field: 'colour', lostResponse: true },
+  ])(
+    'preserves concurrent untouched fields when editing $field (lost response: $lostResponse)',
+    async ({ field, lostResponse }) => {
+      const user = userEvent.setup()
+      mount()
+      await user.click(screen.getByRole('button', { name: 'Rename Museums' }))
+      const latest = {
+        ...row(),
+        ...(field === 'name'
+          ? { colour: '#abcdef' }
+          : { name: 'Renamed elsewhere' }),
+      }
+      api.updateCategoryFn.mockImplementation(
+        async ({
+          data: patch,
+        }: {
+          data: { categoryId: string; name?: string; colour?: string }
+        }) => {
+          Object.assign(latest, patch)
+          if (lostResponse) throw new Error('lost response')
+          return latest
+        },
+      )
+      reload.mockImplementation(async () => ({
+        ...data,
+        categories: [latest, row('c2', 'Parks')],
+      }))
+      const input = screen.getAllByLabelText(
+        field === 'name' ? /^Name/ : 'Colour',
+      )[0]
+      await user.clear(input)
+      await user.type(input, field === 'name' ? 'Art museums' : '#654321')
+      await user.click(screen.getByRole('button', { name: 'Save changes' }))
+      await waitFor(() =>
+        expect(
+          screen.queryByRole('button', { name: 'Save changes' }),
+        ).toBeNull(),
+      )
+      expect(api.updateCategoryFn).toHaveBeenCalledWith({
+        data: {
+          categoryId: 'c1',
+          ...(field === 'name'
+            ? { name: 'Art museums' }
+            : { colour: '#654321' }),
+        },
+      })
+      expect(latest.name).toBe(
+        field === 'name' ? 'Art museums' : 'Renamed elsewhere',
+      )
+      expect(latest.colour).toBe(field === 'name' ? '#abcdef' : '#654321')
+    },
+  )
+
   it('preserves the active draft after repeated Rename and an independent row operation', async () => {
     const user = userEvent.setup()
     mount()

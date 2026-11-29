@@ -45,7 +45,7 @@ type Run = (
   > | void>,
   success: () => void,
   focus?: () => void,
-  expected?: Pick<Category, 'name' | 'colour'>,
+  expected?: Partial<Pick<Category, 'name' | 'colour'>>,
 ) => Promise<void>
 
 /** Each mounted workspace owns its requests; draft forms are seeded only when opened. */
@@ -209,8 +209,9 @@ export function TaxonomyEditor({
           expected !== undefined &&
           current?.categories.some(
             (row) =>
-              row.name === expected.name &&
-              row.colour.toLowerCase() === expected.colour.toLowerCase() &&
+              (expected.name === undefined || row.name === expected.name) &&
+              (expected.colour === undefined ||
+                row.colour.toLowerCase() === expected.colour.toLowerCase()) &&
               (id === 'create' ? !previousIds.has(row.id) : row.id === id),
           )
         if (deleted || saved) {
@@ -573,13 +574,13 @@ function TaxonomyRow({
               setEditing(false)
               focus()
             }}
-            onSubmit={(name, colour, done) => {
+            onSubmit={(_name, _colour, done, changes) => {
               const started = session.current
               void run(
                 category.id,
                 () =>
                   updateCategoryFn({
-                    data: { categoryId: category.id, name, colour },
+                    data: { categoryId: category.id, ...changes },
                   }),
                 () => {
                   if (started === session.current) {
@@ -588,7 +589,7 @@ function TaxonomyRow({
                   }
                 },
                 focus,
-                { name, colour },
+                changes,
               )
             }}
           />
@@ -608,12 +609,18 @@ function CategoryForm({
   category?: Category
   pending: boolean
   blocked: boolean
-  onSubmit: (name: string, colour: string, done: () => void) => void
+  onSubmit: (
+    name: string,
+    colour: string,
+    done: () => void,
+    changes: Partial<Pick<Category, 'name' | 'colour'>>,
+  ) => void
   onCancel?: () => void
 }) {
   const t = useTranslate()
   const [name, setName] = useState(category?.name ?? '')
   const [colour, setColour] = useState(category?.colour ?? '#3b82f6')
+  const initial = useRef({ name, colour })
   const [touched, setTouched] = useState(false)
   const valid = hasVisibleCharacter(name) && name.trim().length <= 200
   const validColour = /^#(?:[\da-f]{3}|[\da-f]{6}|[\da-f]{8})$/i.test(colour)
@@ -624,10 +631,20 @@ function CategoryForm({
         event.preventDefault()
         setTouched(true)
         if (!valid || !validColour || pending || blocked) return
-        onSubmit(name.trim(), colour, () => {
-          setName('')
-          setTouched(false)
-        })
+        onSubmit(
+          name.trim(),
+          colour,
+          () => {
+            setName('')
+            setTouched(false)
+          },
+          {
+            ...(name.trim() !== initial.current.name
+              ? { name: name.trim() }
+              : {}),
+            ...(colour !== initial.current.colour ? { colour } : {}),
+          },
+        )
       }}
     >
       <Field
@@ -640,6 +657,7 @@ function CategoryForm({
       >
         <Input
           value={name}
+          aria-required="true"
           maxLength={200}
           disabled={pending}
           onChange={(event) => setName(event.target.value)}
