@@ -222,9 +222,18 @@ describe('DayWeatherBadge', () => {
     badge(recorded())
 
     expect(
-      screen.getByRole('button', { name: 'Recorded: high 8°C, low 2°C' }),
+      screen.getByRole('button', {
+        name: 'Recorded: high 8°C, low 2°C, 8°/2°C',
+      }),
     ).toBeDefined()
     expect(screen.queryByRole('button', { name: /^Forecast/ })).toBeNull()
+  })
+
+  it('includes the exact recorded temperature pair in the accessible name', () => {
+    badge(recorded())
+
+    const button = screen.getByRole('button', { name: /^Recorded/ })
+    expect(button.getAttribute('aria-label')).toContain('8°/2°C')
   })
 
   it('visibly distinguishes recorded weather from an identical forecast without a condition', () => {
@@ -275,14 +284,18 @@ describe('DayWeatherBadge', () => {
     badge(recorded(), 'imperial')
 
     expect(
-      screen.getByRole('button', { name: 'Recorded: high 47°F, low 35°F' }),
+      screen.getByRole('button', {
+        name: 'Recorded: high 47°F, low 35°F, 47°/35°F',
+      }),
     ).toBeDefined()
   })
 
   it('names the one temperature a recorded day has, and never draws the other as a zero', () => {
     badge(recorded({ ...RECORDED, tempMinC: null }))
 
-    const button = screen.getByRole('button', { name: 'Recorded: high 8°C' })
+    const button = screen.getByRole('button', {
+      name: 'Recorded: high 8°C, 8°C',
+    })
     expect(within(button).getByText('High')).toBeDefined()
     expect(button.textContent).toContain('8°C')
   })
@@ -302,7 +315,7 @@ describe('DayWeatherBadge', () => {
 
     expect(
       screen.getByRole('button', {
-        name: 'Estimate: typical high 8°C, low 2°C',
+        name: 'Estimate: typical high 8°C, low 2°C, ≈8°/2°C',
       }),
     ).toBeDefined()
     expect(screen.queryByRole('button', { name: /^Forecast/ })).toBeNull()
@@ -314,7 +327,7 @@ describe('DayWeatherBadge', () => {
 
     expect(
       screen.getByRole('button', {
-        name: 'Estimate: typical high 47°F, low 35°F',
+        name: 'Estimate: typical high 47°F, low 35°F, ≈47°/35°F',
       }),
     ).toBeDefined()
   })
@@ -343,7 +356,7 @@ describe('DayWeatherBadge', () => {
     badge(estimate({ ...ESTIMATE, tempMinC: null }))
 
     const button = screen.getByRole('button', {
-      name: 'Estimate: typical high 8°C',
+      name: 'Estimate: typical high 8°C, ≈8°C',
     })
     expect(within(button).getByText('High')).toBeDefined()
     expect(button.textContent).toContain('≈8°C')

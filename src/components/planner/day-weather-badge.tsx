@@ -320,11 +320,16 @@ function readingFace(
   const names = TEMPERATURE_NAME[model.kind]
   const withUnit = (value: number) => `${figure(value)}${model.unit}`
   if (max !== null && min !== null) {
+    const visibleFigures =
+      model.kind === 'estimate'
+        ? `≈${figure(max)}/${figure(min)}${model.unit}`
+        : `${figure(max)}/${figure(min)}${model.unit}`
     return {
-      name: t(names.both, {
-        max: withUnit(max),
-        min: withUnit(min),
-      }),
+      name:
+        t(names.both, {
+          max: withUnit(max),
+          min: withUnit(min),
+        }) + `, ${visibleFigures}`,
       Icon: Thermometer,
       muted: true,
       lead: figure(max),
@@ -334,7 +339,9 @@ function readingFace(
   }
   if (max !== null) {
     return {
-      name: t(names.high, { max: withUnit(max) }),
+      name:
+        t(names.high, { max: withUnit(max) }) +
+        `, ${model.kind === 'estimate' ? '≈' : ''}${figure(max)}${model.unit}`,
       Icon: Thermometer,
       muted: true,
       lead: figure(max),
@@ -348,7 +355,9 @@ function readingFace(
     return null
   }
   return {
-    name: t(names.low, { min: withUnit(min) }),
+    name:
+      t(names.low, { min: withUnit(min) }) +
+      `, ${model.kind === 'estimate' ? '≈' : ''}${figure(min)}${model.unit}`,
     Icon: Thermometer,
     muted: true,
     lead: figure(min),
