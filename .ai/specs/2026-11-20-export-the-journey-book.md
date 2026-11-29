@@ -1,11 +1,12 @@
 # Export the Journey book
 
-| Field              | Value |
-| ------------------ | ----- |
-| **Status**         | ready |
-| **Issue**          | #1288 |
-| **Spec PR**        | none  |
-| **Implementation** | none  |
+| Field              | Value                                        |
+| ------------------ | -------------------------------------------- |
+| **Status**         | ready                                        |
+| **Issue**          | #1288                                        |
+| **Spec PR**        | #1970                                        |
+| **Implementation** | none                                         |
+| **Plan**           | 06-S8 (docs/plans/06-documents-and-media.md) |
 
 ## Problem
 
@@ -53,6 +54,8 @@ After authorization, project a typed Journey document in-process from the curren
 ### Artifact and authority
 
 An additive tenant-scoped export record stores opaque export ID, Journey ID, requester ID, locale, state, attempt token, source and access revisions, timestamps and bounded outcome metadata. Workspace is part of every lookup. Allocate attempts with compare-and-set. Use an immutable per-attempt object key under a canonical workspace/Journey export prefix. Publish a ready pointer only via a guarded write for the current attempt. Uncommitted objects are inaccessible. Retries reconcile the same request, cannot overwrite a newer result, and clean abandoned objects idempotently. Durable admission and queue send must be recoverable after interruption, including a lost acknowledgement, without stranding a request in queued state.
+
+The PDF and any normalized private-photo objects are quota-bearing R2 writes. Reserve and settle them through the shared storage ledger in ADR 0050, never with a separate pre-write usage read and insert. A reserve, create-only put, settlement, cancellation and tombstone follow the ADR 0050 lifecycle; interrupted writes remain charged or become retryable cleanup, and no failed export can outlive quota admission or bypass workspace deletion.
 
 Run all authorization checks through current primary workspace membership and the Journey readability predicate in ADR 0020 and ADR 0034. A trip-linked Journey follows its trip, including private trip membership. A Journey that never had a trip is readable to current workspace members. An Orphaned journey is readable only to its owner while that person remains a workspace member. An Orphaned journey owned by a Former member stays unreadable under ADR 0043. A reader can request and download their own artifact only. A workspace role or a public share link grants no independent export bypass. Bind queue creation to an authenticated, rate-limited admission and the stored requester, and keep queue consumption private to the Worker.
 

@@ -2501,6 +2501,10 @@ contract and 08-S3, 08-S7 and 08-S10 for the Journey screen. Deploy the additive
 before the producer, connect the private text-book flow, then add the count-driven photo
 layout and enable admission after verification.
 
+Journey PDF and normalized-photo writes use the shared quota-bearing R2 ledger
+and cancellation fences in ADR 0050. No stage slice writes export bytes outside
+that admission lifecycle or publishes a ready object before settlement.
+
 Owned paths include `src/server/queue/types.ts`, `src/server/queue/consumer.ts` and
 `src/routes/_app/journey/$journeyId.tsx` in this wave. The
 [Journey book specification](../../.ai/specs/2026-11-20-export-the-journey-book.md)
