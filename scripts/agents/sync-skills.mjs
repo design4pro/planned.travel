@@ -16,6 +16,10 @@ import { join } from 'node:path'
 
 const manifestPath = 'scripts/agents/skills-upstream.json'
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+const providersPath = 'scripts/agents/skills-providers.json'
+const providers = JSON.parse(readFileSync(providersPath, 'utf8'))
+const lockPath = 'skills-lock.json'
+const installedLock = JSON.parse(readFileSync(lockPath, 'utf8'))
 const args = process.argv.slice(2).filter((arg) => arg !== '--')
 if (args.length && (args.length !== 2 || args[0] !== '--ref')) {
   throw new Error('Usage: pnpm install-skills [-- --ref <full-reviewed-SHA>]')
@@ -30,6 +34,9 @@ const blobHash = (bytes) =>
     .digest('hex')
 const expected = new Set(manifest.files.map((file) => file.path))
 const expectedDirectories = new Set()
+const managedNames = new Set(
+  manifest.files.map((file) => file.path.split('/')[2]),
+)
 for (const path of expected) {
   const parts = path.split('/')
   while (parts.length > 2) {
@@ -37,6 +44,74 @@ for (const path of expected) {
     expectedDirectories.add(parts.join('/'))
   }
 }
+if (providers.version !== 1 || installedLock.version !== 2)
+  throw new Error('Unsupported skills provider or lock version')
+const providerSkills = new Map()
+const managedLockSkills = new Set()
+for (const [name, entry] of Object.entries(installedLock.skills ?? {})) {
+  if (entry.source === 'open-mercato/skills') {
+    if (
+      !managedNames.has(name) ||
+      entry.sourceType !== 'github' ||
+      entry.commit !== manifest.sha ||
+      entry.skillPath !== `skills/${name}/SKILL.md` ||
+      hashSkillDirectory(`.agents/skills/${name}`) !== entry.computedHash
+    )
+      throw new Error(
+        `Refusing to preserve a changed managed skill lock entry: ${name}`,
+      )
+    managedLockSkills.add(name)
+    continue
+  }
+  const provider = providers.sources?.[entry.source]
+  if (
+    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) ||
+    name === 'impeccable' ||
+    !provider ||
+    entry.sourceType !== provider.sourceType ||
+    entry.sourceType !== 'github' ||
+    entry.commit !== provider.commit ||
+    entry.skillPath !== `skills/${name}/SKILL.md` ||
+    typeof entry.computedHash !== 'string'
+  )
+    throw new Error(`Refusing an unapproved provider skill lock entry: ${name}`)
+  providerSkills.set(name, entry)
+}
+function hashSkillDirectory(root) {
+  const files = []
+  function walk(path) {
+    const stat = lstatSync(path)
+    if (stat.isSymbolicLink())
+      throw new Error(`Refusing to accept a symlinked skill path: ${path}`)
+    if (stat.isDirectory()) {
+      for (const name of readdirSync(path).sort((a, b) => a.localeCompare(b)))
+        walk(`${path}/${name}`)
+    } else if (stat.isFile()) files.push(path.slice(root.length + 1))
+    else throw new Error(`Refusing to accept a non-regular skill path: ${path}`)
+  }
+  walk(root)
+  files.sort((a, b) => a.localeCompare(b))
+  if (!files.includes('SKILL.md'))
+    throw new Error(`Provider skill has no SKILL.md entry point: ${root}`)
+  const hash = createHash('sha256')
+  for (const path of files) {
+    hash.update(path)
+    hash.update(readFileSync(`${root}/${path}`))
+  }
+  return hash.digest('hex')
+}
+const providerRoots = new Set()
+for (const [name, entry] of providerSkills) {
+  const root = `.agents/skills/${name}`
+  if (hashSkillDirectory(root) !== entry.computedHash)
+    throw new Error(`Refusing to preserve a changed provider skill: ${name}`)
+  providerRoots.add(root)
+}
+if (
+  managedLockSkills.size !== managedNames.size ||
+  [...managedNames].some((name) => !managedLockSkills.has(name))
+)
+  throw new Error('The managed skill lock does not match the manifest')
 // Impeccable is the sole user-approved addon; it is never owned by this updater.
 const addonPath = '.agents/skills/impeccable'
 function verifyAddon(root) {
@@ -52,7 +127,9 @@ function verifyInventory(root) {
     throw new Error(`Refusing a symlinked skill path: ${root}`)
   for (const entry of readdirSync(root, { withFileTypes: true })) {
     const path = `${root}/${entry.name}`
-    if (path === addonPath && entry.isDirectory()) {
+    if (providerRoots.has(path) && entry.isDirectory()) {
+      continue
+    } else if (path === addonPath && entry.isDirectory()) {
       const skill = `${path}/SKILL.md`
       if (!lstatSync(skill).isFile())
         throw new Error(`Refusing to preserve an invalid addon: ${skill}`)
@@ -138,7 +215,7 @@ try {
       throw new Error(`Upstream removed a repaired file: ${path}`)
   }
   if (!names.size) throw new Error('Empty upstream collection')
-  const lock = { version: 1, skills: {} }
+  const lock = { version: 2, skills: {} }
   for (const name of [...names].sort()) {
     const root = join(checkout, 'skills', name)
     const paths = readdirSync(root, { recursive: true, withFileTypes: true })
@@ -152,17 +229,27 @@ try {
     }
     lock.skills[name] = {
       source: 'open-mercato/skills',
+      commit: ref,
       sourceType: 'github',
+      skillPath: `skills/${name}/SKILL.md`,
       computedHash: hash.digest('hex'),
     }
   }
+  Object.assign(lock.skills, Object.fromEntries(providerSkills))
+  lock.skills = Object.fromEntries(
+    Object.entries(lock.skills).sort(([a], [b]) => a.localeCompare(b)),
+  )
   // All upstream and repair validation precedes mutation of the installed collection.
   for (const entry of readdirSync('.agents/skills', { withFileTypes: true })) {
-    if (entry.name !== 'impeccable' && !entry.name.startsWith('om-'))
+    if (
+      entry.name !== 'impeccable' &&
+      !names.has(entry.name) &&
+      !providerSkills.has(entry.name)
+    )
       throw new Error(`Unexpected project skill: ${entry.name}`)
   }
   for (const entry of readdirSync('.agents/skills').filter(
-    (name) => name !== 'impeccable',
+    (name) => name !== 'impeccable' && !providerSkills.has(name),
   ))
     rmSync(join('.agents/skills', entry), { recursive: true })
   for (const name of names)
@@ -173,7 +260,7 @@ try {
     manifestPath,
     JSON.stringify({ sha: ref, files }, null, 2) + '\n',
   )
-  writeFileSync('skills-lock.json', JSON.stringify(lock, null, 2) + '\n')
+  writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n')
   const guide = 'docs/agents/cezar.md'
   writeFileSync(
     guide,
