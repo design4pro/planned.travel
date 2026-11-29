@@ -525,6 +525,7 @@ const messages = {
     'التوقعات: {figures} (العظمى {max}، الصغرى {min})',
   'plan.weather.badge.unavailable': 'حالة الطقس غير متاحة لهذا اليوم',
   'plan.weather.badge.loading': 'جارٍ تحميل الطقس',
+  'plan.weather.badge.recordedLabel': 'المسجَّل',
   'plan.weather.badge.recorded': 'المسجَّل: العظمى {max}، الصغرى {min}',
   'plan.weather.badge.recordedHigh': 'المسجَّل: العظمى {max}',
   'plan.weather.badge.recordedLow': 'المسجَّل: الصغرى {min}',
@@ -548,11 +549,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'هطول الأمطار',
   'plan.weather.panel.precipitationTypical': 'هطول الأمطار المعتاد يوميًا',
   'plan.weather.panel.probability': 'احتمال {percent}',
-  'plan.weather.panel.wind': 'الرياح',
+  'plan.weather.panel.maximumWind': 'أقصى سرعة للرياح',
+  'plan.weather.panel.meanWind': 'متوسط سرعة الرياح',
   'plan.weather.panel.sunrise': 'الشروق',
   'plan.weather.panel.sunset': 'الغروب',
   'plan.weather.panel.noSunrise': 'لا يوجد شروق',
   'plan.weather.panel.noSunset': 'لا يوجد غروب',
+  'plan.weather.panel.sunsetNextDay': '(اليوم التالي)',
   'plan.weather.panel.slots': 'على مدار اليوم',
   'plan.weather.panel.slot.night': 'ليلًا',
   'plan.weather.panel.slot.morning': 'صباحًا',
@@ -564,8 +567,7 @@ const messages = {
   'plan.weather.panel.temperatureTypical': 'العظمى / الصغرى المعتادة',
   'plan.weather.panel.typicalHigh': 'العظمى المعتادة',
   'plan.weather.panel.typicalLow': 'الصغرى المعتادة',
-  'plan.weather.panel.estimateNote':
-    'متوسط طويل الأمد لهذا الشهر، وليس توقعًا.',
+  'plan.weather.panel.estimateNote': 'متوسط طويل الأمد لهذا الشهر، وليس توقعًا.',
   'plan.weather.attribution.metNorway': 'بيانات التنبؤ: MET Norway، CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'البيانات: NASA Langley Research Center POWER Project',
@@ -590,8 +592,7 @@ const messages = {
   'collab.sections.savedHidden':
     'تم الحفظ. هذا القسم مخفي للرحلة، لذا سيُغلق الآن.',
   'plan.place.error.save': 'تعذّر حفظ المكان. حاول مرة أخرى بعد قليل.',
-  'plan.stop.error.saveTimes':
-    'تعذّر حفظ أوقات التوقف. حاول مرة أخرى بعد قليل.',
+  'plan.stop.error.saveTimes': 'تعذّر حفظ أوقات التوقف. حاول مرة أخرى بعد قليل.',
   'plan.place.error.delete': 'تعذّر حذف المكان. حاول مرة أخرى بعد قليل.',
   'plan.pin.error.move': 'تعذّر نقل الدبوس. حاول مرة أخرى بعد قليل.',
   'plan.place.toast.created': 'تمت إضافة المكان',

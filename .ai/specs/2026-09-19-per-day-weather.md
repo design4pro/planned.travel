@@ -70,7 +70,8 @@ past, and that is a fourth KV shape and a change to this Data Model, not an impl
 
 Sunrise and sunset are **computed, not fetched**. `src/lib/sun.ts` (new, pure) runs the standard NOAA
 solar-position algorithm for a latitude, a longitude, a date and a time zone. That costs no request
-and works for every kind.
+and works for every kind. Sunrise stays on its local date. Sunset follows the sunrise of its
+daylight period and carries a next-day qualifier if its local date differs (amendment 35).
 
 The forecast window is not a constant. **Today is always a forecast day**, read from the hours still
 ahead; the timeseries starts at the current hour. The window ends on the last local date for which
@@ -296,7 +297,13 @@ type DayWeather =
   | { dayId: string; status: 'none' } // undated day, or no location
   | { dayId: string; status: 'unavailable'; kind: WeatherKind } // provider/ceiling/parse failure
   | { dayId: string; status: 'not-yet-recorded' } // past day inside POWER_LAG_DAYS
-  | { dayId: string; status: 'ok'; reading: DayReading; sun?: SunTimes } // `sun` is absent on an answer that predates it and on a trip with no effective time zone (amendment 33)
+  | {
+      dayId: string
+      status: 'ok'
+      reading: DayReading
+      sun?: CalendarSunTimes
+      solarSun?: SunTimes
+    }
 
 type WeatherKind = 'forecast' | 'recorded' | 'estimate'
 
@@ -317,9 +324,15 @@ interface DayReading {
   fetchedAt: string // ISO
 }
 
-interface SunTimes {
-  sunrise: string | null // 'HH:mm' in the trip's zone (see the multi-zone limitation); null for a side the sun does not cross the horizon for (amendment 30)
+interface CalendarSunTimes {
+  sunrise: string | null
   sunset: string | null
+}
+
+interface SunTimes {
+  sunrise: string | null // 'HH:mm' on the day's local date in the trip's zone
+  sunset: string | null // 'HH:mm' in the trip's zone, attributed by amendment 35
+  sunsetNextDay: boolean // true only when sunset falls on the next local date
 }
 
 export const loadTripWeather: ServerFn<
@@ -374,21 +387,20 @@ export const loadTripWeather: ServerFn<
 
 ## 📝 UI/UX
 
-- **Badge** (`day-weather-badge.tsx`), placed **beside** the day header button in `day-section.tsx`,
-  never inside it. The date label (`:161-166`) sits inside the header `<button>` (`:134-171`), so the
-  badge cannot go there. The header button and the badge become siblings in a new
-  `flex items-center` wrapper: the button's `w-full` (`:139`) becomes `flex-1 min-w-0`, its contents
-  and the inner `flex-1` span (`:156`) are untouched, and the badge sits at the row's end, vertically
-  centred. This narrows the day header's click target by the badge's width, which is the price of one
-  button per action. It shows a condition icon for a forecast, a
-  thermometer for recorded or estimated days, the max/min pair in `tabular-nums`, and the unit. Its
-  box is **reserved at final size** from first paint: a skeleton while loading, and nothing but empty
-  space for `none`. A late reading never shifts the itinerary (SPEC §2, zero layout shift).
+- **Badge** (`day-weather-badge.tsx`), placed beside the day header button in `day-section.tsx` so
+  each button has one action. The header and badge are siblings in the same flex row. The header
+  can shrink, with the date moving below the title when both need more room. The badge sits at the
+  row's end and shows a condition icon for a forecast, a thermometer for estimated days and
+  condition-less forecasts, and visible “Recorded” text for recorded days. It shows the max/min
+  pair in `tabular-nums`, or labels a lone temperature “High” or “Low”, and includes the unit.
+  An empty or loading day reserves the same space from first paint. The slot scales with caption
+  text and takes at most 45% of the row, with long label text wrapping within the trigger.
 - **The estimate marker** is not decoration. An estimated badge carries a `≈` prefix and a dashed
   outline in `--color-info`, and its accessible name starts with "Estimate". A recorded badge's name
   starts with "Recorded". A reader must never pack for an estimate believing it is a forecast.
 - **Fuller reading**: activating the badge opens a `Popover` (`src/components/ui/popover.tsx`) with:
-  - the min/max, precipitation (with probability when forecast), wind, and sunrise/sunset;
+  - the min/max, precipitation (with probability when forecast), maximum wind for forecasts or
+    mean wind for recorded readings, and sunrise/sunset;
   - for a forecast, the four 6-hour slots (night, morning, afternoon, evening);
   - for an estimate, one line explaining that it is a long-term monthly average and not a forecast;
   - an attribution line that names MET Norway (with CC BY 4.0) or NASA POWER.
@@ -462,6 +474,7 @@ locales in the same change (`i18n-messages` skill).
 | Key                                     | en text                                                    |
 | --------------------------------------- | ---------------------------------------------------------- |
 | `plan.weather.badge.forecast`           | `Forecast: {figures}, {condition} (high {max}, low {min})` |
+| `plan.weather.badge.recordedLabel`      | `Recorded`                                                 |
 | `plan.weather.badge.recorded`           | `Recorded: high {max}, low {min}`                          |
 | `plan.weather.badge.estimate`           | `Estimate: typical high {max}, low {min}`                  |
 | `plan.weather.badge.unavailable`        | `Weather unavailable for this day`                         |
@@ -474,7 +487,8 @@ locales in the same change (`i18n-messages` skill).
 | `plan.weather.panel.typicalLow`         | `Typical low`                                              |
 | `plan.weather.panel.precipitation`      | `Precipitation`                                            |
 | `plan.weather.panel.probability`        | `{percent} chance`                                         |
-| `plan.weather.panel.wind`               | `Wind`                                                     |
+| `plan.weather.panel.maximumWind`        | `Maximum wind`                                             |
+| `plan.weather.panel.meanWind`           | `Mean wind`                                                |
 | `plan.weather.panel.sunrise`            | `Sunrise`                                                  |
 | `plan.weather.panel.sunset`             | `Sunset`                                                   |
 | `plan.weather.panel.slot.night`         | `Night`                                                    |
@@ -497,6 +511,7 @@ locales in the same change (`i18n-messages` skill).
 | `plan.weather.condition.thunder`        | `Thunder`                                                  |
 | `plan.weather.panel.noSunrise`          | `No sunrise`                                               |
 | `plan.weather.panel.noSunset`           | `No sunset`                                                |
+| `plan.weather.panel.sunsetNextDay`      | `(next day)`                                               |
 
 The popover's temperature row takes `plan.weather.panel.temperature` for a `forecast` and a
 `recorded` day and `plan.weather.panel.temperatureTypical` for an `estimate`: the estimate is a
@@ -532,7 +547,7 @@ user reports a blank badge.
 | KV read or write fails                                             | Treated as a miss, with a logged event. The reading is still served from the provider.                                                                                                                                                                         |
 | Trip time zone missing or invalid                                  | A missing zone is derived at read time from the nearest airport when that can be said safely (amendment 33); with none derivable, `resolveTimeZone` falls back to UTC, which is the existing behaviour, and the trip shows no sun rows.                        |
 | Trip spanning two time zones                                       | Days are bucketed and sun times computed in the trip's single zone. Wrong by the offset for the far leg - the limitation recorded in the Data Model, not a defect to file.                                                                                     |
-| Polar day or polar night                                           | `sun.ts` returns `null` for rise/set. The popover says "No sunrise" or "No sunset", shown as a dash with that accessible name.                                                                                                                                 |
+| Full polar night, midnight sun or a polar transition               | A full polar period has neither crossing, while a transition can have one side. The popover shows each missing side as a dash named “No sunrise” or “No sunset”.                                                                                               |
 | Trip in the far future (for example next year)                     | Every day is an estimate with its marker.                                                                                                                                                                                                                      |
 | A recorded or estimated day                                        | No hourly strip at all. `slots` is `null` and the popover omits the region entirely - never empty columns, and never a value interpolated from the daily min/max.                                                                                              |
 | Two days at the same place                                         | One call; both days are served from the same entry.                                                                                                                                                                                                            |
@@ -569,7 +584,8 @@ them.
   settling, and the first day header's `boundingBox()` is identical before and after.
 - **AC10** A foreign workspace's trip id resolves no day locations (`tenant-isolation.test.ts`).
 - **AC11** An estimate badge's accessible name begins with "Estimate"; a recorded badge's with
-  "Recorded".
+  "Recorded", which is also visible on the badge. A lone temperature is visibly labelled “High”
+  or “Low”.
 - **AC12** No MET request URL carries more than 4 decimal places of latitude or longitude.
 - **AC13** After a vendor error, the next resolution for that location spends no rate unit and makes
   no outbound call while the `wx:v1:fail:` entry lives.
@@ -647,7 +663,7 @@ Each phase is one pull request and leaves `develop` green.
 
 ### Phase 2 — server
 
-3. Write `src/lib/sun.ts` (`sunTimes(lat, lng, dateKey, timeZone): SunTimes | null` for each side).
+3. Write `src/lib/sun.ts` (`sunTimes(lat, lng, dateKey, timeZone): SunTimes`, with nullable sides).
    Tests against the NOAA Solar Calculator's (gml.noaa.gov/grad/solcalc) values, captured once into
    `src/lib/__tests__/sun.fixtures.ts` with date, coordinate, zone and expected `HH:mm`. Cases: Oslo on
    21 June and 21 December, Quito on the equinox, Tromsø on 21 December (no sunrise) and 21 June (no
@@ -784,7 +800,7 @@ What ships in #1004 (phase 2, the forecast slice, #820) differs from the design 
 6. **A trip with no effective time zone (stored, or derived by amendment 33) is bucketed in UTC.** Never the reader's zone, so two members of one trip see one answer.
 7. **The allowance is spent once per request.** The cache is read for every place first, then one read and one write of the tally grants as many lookups as are left, earliest day first (`spendRateUnits`). Serial per-place spends wrote one KV key several times a second, which KV does not honour. A place the grant does not reach is `unavailable`, the same as a spent month.
 8. **`nasa-power` is registered as a metered provider ahead of its client** (#823), as the ticket lists both slugs; there is no CHECK on the slug column, so no migration.
-9. **A dated day with no forecast keeps an empty, reserved box**, so a late answer shifts nothing; an undated day draws nothing. The box's width is a floor (`min-w-20`), so a rare wide reading widens it instead of painting over the day header.
+9. **A dated day with no forecast keeps an empty, reserved box**, so a late answer shifts nothing; an undated day draws nothing. The slot scales with caption text and reserves its width before the reading arrives. The trigger stays within its share of the row, and the date wraps below the title when they cannot fit together. A one-temperature estimate stacks its label above the figure beside its icon.
 10. **The plan screen asks again when the plan is edited.** The weather query is keyed by trip only, so the screen invalidates it when the board's data is reloaded; an answer already in hand survives a failed refetch.
 11. **Daily highs and lows come from the `instant` temperatures only.** The `compact` product carries no `air_temperature_max/min` for its six-hour steps, so beyond the hourly stretch a day's extremes are the extremes of the steps present (at most four a day) and can understate the true peak. Recorded as a known limit; #821 (re-validation, failure memory, the resolution log) did not take up whether another product is worth its size, so it stays a limit until a ticket asks for it.
 12. **Attribution is not on screen yet.** CC BY 4.0 requires it with the reading; it lands with the popover (#822) and must precede any promotion to `main`. _Closed by the popover below (#822)._
@@ -814,12 +830,12 @@ What ships with the recorded kind (#823) differs from the design above in these 
 
 What ships with the sun times (#824, #1197) differs from the design above in these places.
 
-30. **`sunTimes` returns a `SunTimes`, not `SunTimes | null`, and a side is `null` when the sun does not cross the horizon for it on that local date.** On a full polar day that is both sides; on the first or last day of a polar period it can be one side alone, because each side is resolved on its own. A bad date or coordinate gives `{ sunrise: null, sunset: null }`; an unknown zone is read as UTC, as `resolveTimeZone` does everywhere else.
-31. **`sun` is optional on the wire type** (`sun?: SunTimes` on `DayWeather`'s `ok` member) and required on the server's `WeatherOutcome`, so an answer cached or served by a worker that predates it leaves the two rows out instead of breaking the panel.
+30. **`sunTimes` always returns a `SunTimes`.** A missing side is `null`, and a missing sunset has `sunsetNextDay: false`. Full polar days have neither side, while polar transitions use the rule in amendment 35. A bad date or coordinate gives two missing sides. An unknown zone is read as UTC.
+31. **Sun times are optional on the wire.** The existing `sun` field keeps its calendar-date times for already-loaded planner bundles. The panel prefers the additive `solarSun` field and falls back to `sun` with no qualifier when an older Worker omits it. Both are absent for a trip without an effective zone.
 32. **The fixtures sit inside `src/lib/__tests__/sun.test.ts`**, not in a `sun.fixtures.ts`, and number seven for the within-two-minutes check (Oslo twice, Quito, Sydney, and Tokyo, Los Angeles and Apia, whose zones put the crossing on a neighbouring UTC day); Tromsø is asserted separately as `null`. The values are the output of NOAA's published `main.js`, run under node, rounded to the minute.
-33. **A trip with no effective time zone shows no sun times, and a trip with no stored zone is given one at read time (#1198).** `trips.timezone` is written by the seeds only, so a trip created through the UI has none. Without a zone the weather read falls back to UTC for day bucketing, and sunrise and sunset would be UTC clock times of a place elsewhere, up to hours off and sometimes a sunset before a sunrise, so the route leaves `sun` off those days and the panel draws neither row; the Data Model's `sun` is optional for the same reason. Since #1198 `loadTripWeather` resolves one **effective zone** per trip: the stored `trips.timezone` when there is one, else the zone `deriveTripZone` (`src/server/weather/trip-zone.ts`) derives, else none. The one effective zone feeds the day bucketing, `today` and the sun times, and the sun gate keys on "an effective zone exists", not on `trips.timezone` being set. **Nothing is stored**: no schema, `drizzle/`, write path or backfill, and `trips.timezone` stays null, so this is a weather-only fallback - the PDF export, booking import, collab and export-document readers still use the stored zone or UTC. The derived zone is that of the airport nearest to the coordinate of the trip's **first located day** (of the whole trip, not of the forecast window, so it does not drift as the dates pass), through `findNearestAirport` in `src/server/catalog/airports.ts`, and only when all of these hold: an airport lies within 100 km (great-circle, inclusive; ties by IATA code); the nearest airport **of any kind** has a zone - the catalogue zones an airport only when its country has exactly one zone, so taking the nearest zoned airport instead would let a place near a border take the neighbouring country's clock; the place's country code, when it has one, is the airport's (`DayLocation` carries an additive `countryCode`, from the place the day's location came from); and `Intl` accepts the zone name. A trip in a country with several zones (the US, Canada, Australia, Brazil, China, Russia, Indonesia, Mexico, Argentina, Germany and others) therefore still shows no sun rows; that is #1498. The nearest-airport read is a bounding window in SQL (the latitude margin from the radius, the longitude margin widened by 1/cos(latitude), the antimeridian as two ranges) and the exact distance in code, over the degrees the `lat`/`lng` columns hold; `airports` has no coordinate index and none was added, so each weather read of a trip with no stored zone costs one bounded scan of the table (about 9,000 rows) before the provider calls; a plan with no dated located day reads nothing. Two limits are accepted and tracked in #1498: the zone is the first located day's for every day, so on a trip that crosses zones the far leg's sun times are out by the offset (the Known limitation, now for derived zones too); and a place made in the planner records no country code, so the border guard is the nearest-of-any-kind rule alone and a place within 100 km of a neighbour's airport can take its clock. An index on `lat`/`lng` or a per-isolate memo of the answer is the follow-up if usage shows it matters.
+33. **A trip with no effective time zone shows no sun times, and a trip with no stored zone is given one at read time (#1198).** `trips.timezone` is written by the seeds only, so a trip created through the UI has none. Without a zone the weather read falls back to UTC for day bucketing, and sunrise and sunset would be UTC clock times of a place elsewhere, up to hours off and sometimes a sunset before a sunrise, so the route leaves `sun` and `solarSun` off those days and the panel draws neither row. Since #1198 `loadTripWeather` resolves one **effective zone** per trip: the stored `trips.timezone` when there is one, else the zone `deriveTripZone` (`src/server/weather/trip-zone.ts`) derives, else none. The one effective zone feeds the day bucketing, `today` and the sun times, and the sun gate keys on "an effective zone exists", not on `trips.timezone` being set. **Nothing is stored**: no schema, `drizzle/`, write path or backfill, and `trips.timezone` stays null, so this is a weather-only fallback - the PDF export, booking import, collab and export-document readers still use the stored zone or UTC. The derived zone is that of the airport nearest to the coordinate of the trip's **first located day** (of the whole trip, not of the forecast window, so it does not drift as the dates pass), through `findNearestAirport` in `src/server/catalog/airports.ts`, and only when all of these hold: an airport lies within 100 km (great-circle, inclusive; ties by IATA code); the nearest airport **of any kind** has a zone - the catalogue zones an airport only when its country has exactly one zone, so taking the nearest zoned airport instead would let a place near a border take the neighbouring country's clock; the place's country code, when it has one, is the airport's (`DayLocation` carries an additive `countryCode`, from the place the day's location came from); and `Intl` accepts the zone name. A trip in a country with several zones (the US, Canada, Australia, Brazil, China, Russia, Indonesia, Mexico, Argentina, Germany and others) therefore still shows no sun rows; that is #1498. The nearest-airport read is a bounding window in SQL (the latitude margin from the radius, the longitude margin widened by 1/cos(latitude), the antimeridian as two ranges) and the exact distance in code, over the degrees the `lat`/`lng` columns hold; `airports` has no coordinate index and none was added, so each weather read of a trip with no stored zone costs one bounded scan of the table (about 9,000 rows) before the provider calls; a plan with no dated located day reads nothing. Two limits are accepted and tracked in #1498: the zone is the first located day's for every day, so on a trip that crosses zones the far leg's sun times are out by the offset (the Known limitation, now for derived zones too); and a place made in the planner records no country code, so the border guard is the nearest-of-any-kind rule alone and a place within 100 km of a neighbour's airport can take its clock. An index on `lat`/`lng` or a per-isolate memo of the answer is the follow-up if usage shows it matters.
 34. **A recorded day carries `sun` too.** `sun` rides on every `ok` outcome, so the `recorded` kind (#823), which has a popover of its own, gets the two rows as a forecast does; the sun is computed from the place and the date and needs nothing from NASA POWER. The badge model's `recorded` member carries `sun` beside `reading`, as the `forecast` one does.
-35. **A side belongs to the local calendar date its instant falls on, which leaves a gap where a sunset first passes midnight.** Where the evening sunset drifts past 00:00 (Reykjavik around 15 June, Fairbanks in late May, the days before a polar day in northern Norway) the one date whose sunset lands after midnight has `sunset: null`, and the next date shows `00:00`-ish, the evening before's sunset, ahead of its own sunrise. The panel names the missing side ("No sunset"), which is true of that calendar date and reads oddly in a city that has no polar day. Resolving a side against the solar day instead (a sunset after midnight shown for the day it follows, with a "+1" or the date) needs a display decision and is #1201; `sun.test.ts` pins the Reykjavik dates so a change of rule is deliberate.
+35. **Sunset belongs to the daylight period it ends (#1201).** Sunrise belongs to its local calendar date. A date with sunrise gets the first sunset after its sunrise and before the next sunrise, provided the sunset falls on the same or immediately following local date. Attribution uses the unrounded instant. The minute display stays on the event's date if rounding would cross midnight. A date without sunrise can show a sunset on that date only if the preceding date did not claim it. This preserves single crossings at polar transitions without duplicates or borrowing across a polar period. For a following-date sunset, the panel reads the local clock and a localized next-day qualifier together (for example, “00:00 (next day)” for Reykjavik on 15 June 2026).
 
 What ships with the estimate kind (#825) differs from the design above in these places.
 
@@ -837,7 +853,7 @@ What ships with the browser proof (#826) differs from the design above in these 
 44. **The weather policy follows the pinned day.** `weatherRuntime` took the wall clock, so a journey anchored on the fixture day (2026-08-20) would have seen every seeded day as long past or far ahead. `src/server/clock.ts` gains `serverNow()`, which reads the same `x-pt-server-today` header as `serverToday()`, in development only (the branch is folded out of the production build), and `bindings.ts` passes it as `now`. This is the one line the "nothing in the Worker changes" premise of item 12 did not allow for.
 45. **The seeded days.** Lisbon day 1 is `recorded`, days 2 and 3 are `not-yet-recorded` (inside the three-day lag), days 4 and 5 are `forecast`, day 6 (Cascais) is `unavailable` and day 7 has no place and so no badge; Tokyo day 1 is an `estimate`. No place is added to the dataset: Cascais already resolves to a coordinate with no entry (item 12 asked for a place to be seeded).
 46. **"No outbound call" is asserted twice.** The browser cannot see what the Worker fetches, so the journey checks that the page itself requests nothing from `api.met.no` or `power.larc.nasa.gov`, and reads the `met-norway` and `nasa-power` call counts on `/console/providers` (the provider ledger counts every outbound call the Worker makes) before and after and requires them to be equal.
-47. **The layout-shift assertion covers the weather answer, not the whole visit.** The shell's top navigation shifts by 0.00073 at about 0.7 s, before any weather request, when its font loads. The journey counts the shifts reported after the read is released and requires exactly 0, with no tolerance; the whole-visit total is attached to the test as an annotation. The proof found one real shift of 0.000027, a `not-yet-recorded` clock drawn into the skeleton's own `<span>`, and `day-weather-badge.tsx` gives it a `key` so the element is replaced; the journey fails without it. The shell navigation is not changed here.
+47. **The layout-shift proof measures the weather response and the cold plan separately.** The original #826 proof recorded a whole-visit shift of 0.00073 when the shell font loaded, before any weather request. It annotated that total and required exactly zero after the weather read was released. It also found a shift of 0.000027 when the `not-yet-recorded` clock reused the skeleton's `<span>`. The `key` in `day-weather-badge.tsx` replaces that element, and the weather-response assertion detects the shift without it. After #1210 stabilized the app shell, the Chromium journey also requires exactly zero for the whole cold visit. The separate weather-response assertion retains its exact-zero threshold.
 48. **The pictures are taken when `WEATHER_EVIDENCE_DIR` is set.** One PNG per theme, width (360, 1280, 2560) and state, written to that directory; the test is skipped otherwise, and no frame is compared in the suite. On a phone the days are behind the "Days" sheet, which the journey opens first.
 49. **The keyboard test opens the forecast badge with both keys.** The forecast day is opened with Enter and again with Space, and each time closed with Escape, with focus asserted back on the badge; the recorded and estimate badges stay on Enter. The rest of what #1088 asked for (the seed, the development-only `serverNow()`, the unavailable day, the stable header) had already shipped with items 42 to 48.
 50. **The forecast badge's name contains its visible text (WCAG 2.5.3, #1090).** `plan.weather.badge.forecast` and `forecastNoCondition` gain a `{figures}` placeholder right after the localised "Forecast" prefix, filled with the exact visible run (`12°/4°C`), and the spelled-out high and low follow in parentheses: `Forecast: 12°/4°C, Rain (high 12°C, low 4°C)`. All 23 locales. The recorded and estimate names are unchanged.
