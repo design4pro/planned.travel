@@ -24,6 +24,7 @@ export function TripArt({
     >
       <circle cx="270" cy="30" r="110" fill="currentColor" opacity="0.06" />
       <text
+        direction="ltr"
         x="24"
         y="172"
         fontSize="144"

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { render } from '@testing-library/react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { TripArt } from '../trip-art'
 
@@ -23,5 +24,16 @@ describe('decorative trip art', () => {
     expect(renderToStaticMarkup(<TripArt points={[]} />)).toBe(
       renderToStaticMarkup(<TripArt points={[]} dayCount={0} />),
     )
+  })
+
+  it('anchors a multi-digit day count in SVG coordinates under RTL', () => {
+    const { container } = render(
+      <div dir="rtl">
+        <TripArt points={[]} dayCount={12} />
+      </div>,
+    )
+    const numeral = container.querySelector('text')
+    expect(numeral?.textContent).toBe('12')
+    expect(numeral?.getAttribute('direction')).toBe('ltr')
   })
 })
