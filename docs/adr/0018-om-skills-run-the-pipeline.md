@@ -150,3 +150,12 @@ The cutover order is fixed by the labels: the taxonomy must exist before the aut
 (done in PR A), and the old automations must be disabled before `status:*` is stripped and the
 surviving labels renamed. The host sequence is in docs/agents/cezar.md; the label snapshot is
 committed under `docs/agents/migration/` before the rename runs.
+
+## Amendment 2026-11-29: provider-pinned skill sources
+
+The original decision describes the Open Mercato collection. The current project policy also
+allows provider packages from the repositories pinned in `scripts/agents/skills-providers.json`.
+Version 2 of `skills-lock.json` records each package's source, full commit, upstream skill path and
+complete directory hash. The installed inventory is data-driven and is not constrained to a fixed
+set of skill names or count. The Open Mercato synchronizer manages only its own collection and
+preserves verified provider packages without updating them.
