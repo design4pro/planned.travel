@@ -137,6 +137,15 @@ function shippedSources(): ReadonlyArray<Source> {
   }
 
   walk(SETTINGS_DIR)
+  // Workspace deletion receipts consume Settings copy outside the screen tree.
+  const deletionDelivery = join(
+    process.cwd(),
+    'src/server/workspace-deletion/delivery.ts',
+  )
+  files.push({
+    path: deletionDelivery,
+    text: readFileSync(deletionDelivery, 'utf8'),
+  })
   files.push({ path: TAXONOMY_FILE, text: readFileSync(TAXONOMY_FILE, 'utf8') })
   // Factor lifecycle refusals use the shared auth error mapping.
   const authErrors = join(process.cwd(), 'src/routes/(auth)/-lib/errors.ts')
@@ -390,7 +399,7 @@ describe('the catalogue and the screens agree', () => {
     { path: placeActions, text: readFileSync(placeActions, 'utf8') },
   ]
   for (const source of copyReaders) {
-    for (const match of source.text.matchAll(/'settings\.([\w.]+)'/g)) {
+    for (const match of source.text.matchAll(/'settings\.([\w.-]+)'/g)) {
       used.add(match[1])
     }
   }
