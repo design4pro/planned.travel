@@ -25,6 +25,31 @@ import type En from '../en/settings'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'nav.releases': 'Sürüm geçmişi',
+  'nav.releases.hint': 'İyileştirmelere göz atın',
+  'releases.title': 'Sürüm geçmişi',
+  'releases.description':
+    'planned.travel için yayımlanan iyileştirmeler ve düzeltmeler.',
+  'releases.version': 'Sürüm {version}',
+  'releases.shipped': 'Yayım tarihi: {date}',
+  'releases.updated': 'Notlar güncellendi: {date}',
+  'releases.features': 'İyileştirmeler',
+  'releases.fixes': 'Düzeltmeler',
+  'releases.empty.title': 'Henüz sürüm notu yok',
+  'releases.empty.body':
+    'Yayımlanan iyileştirmeler ve düzeltmeler burada görünecek.',
+  'releases.error': 'Sürüm geçmişi yüklenemedi. Yeniden deneyin.',
+  'releases.olderError':
+    'Eski sürümler yüklenemedi. Mevcut listeniz korunuyor.',
+  'releases.retry': 'Yeniden dene',
+  'releases.loading': 'Sürüm geçmişi yükleniyor…',
+  'releases.older': 'Eski sürümleri göster',
+  'releases.fallback': 'Bu notlar İngilizce olarak sunulmaktadır.',
+  'releases.loaded': {
+    one: 'Yüklenen eski sürümler: {value}.',
+    other: 'Yüklenen eski sürümler: {value}.',
+  },
+
   'workspace.invite.invite': 'Davet et',
   'workspace.invite.resend': 'Yeniden gönder',
   'workspace.invite.revoke': 'İptal et',
@@ -630,15 +655,30 @@ const messages = {
   'passkeys.rename.placeholder': 'Bir ad verin, örneğin İş telefonu',
   'passkeys.rename.saving': 'Ad kaydediliyor',
   'passkeys.rename.saved': 'Ad kaydedildi',
-  'passkeys.rename.failed': 'Ad kaydedilmedi',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'İptal',
+  'passkeys.rename.save': 'Kaydet',
+  'passkeys.rename.failed': 'Ad kaydedilemedi. Tekrar dene.',
+  'passkeys.rename.missing':
+    'Ad kaydedilemedi. Sayfayı yeniden yükle ve geçiş anahtarı listeni kontrol et.',
+  'passkeys.rename.unknown':
+    'Kaydetme işlemi doğrulanamadı. Sayfayı yeniden yükleyip geçiş anahtarları listenizi kontrol edin.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Kaldır: {name}',
   'passkeys.delete.title': 'Bu geçiş anahtarı kaldırılsın mı?',
-  'passkeys.delete.body': 'Artık şununla giriş yapamayacaksınız: {name}.',
+  'passkeys.delete.body': 'Artık bu hesaba {name} ile giriş yapamayacaksınız.',
   'passkeys.delete.password': 'Şifre',
   'passkeys.delete.passwordHint': 'Onaylamak için şifrenizi girin.',
+  'passkeys.delete.unnamed': 'bu adsız geçiş anahtarı',
+  'passkeys.delete.savedEntry':
+    'Kayıtlı giriş cihazınızda veya parola yöneticinizde kalabilir.',
   'passkeys.delete.confirmOnly':
-    'Hesabınızın şifresi yok. Bu geçiş anahtarını kaldırmak istediğinizi onaylayın.',
+    'Ayarladığınız diğer oturum açma yöntemlerini kullanmaya devam edebilirsiniz. Geçiş anahtarını kaldırmak için kısa süre önce oturum açmış olmanız gerekir. Oturumunuz eskiyse tekrar oturum açmanız gerekir.',
+  'passkeys.delete.impersonated':
+    'Başka bir hesap adına işlem yaparken geçiş anahtarı kaldıramazsınız.',
+  'passkeys.delete.refreshed':
+    'Bu geçiş anahtarı kullanılamıyordu. Liste yenilendi.',
+  'passkeys.delete.unknown':
+    'Kaldırma işlemi doğrulanamadı. Geçiş anahtarı listesi yenilendi.',
   'passkeys.delete.confirm': 'Geçiş anahtarını kaldır',
   'passkeys.delete.cancel': 'İptal',
   'passkeys.delete.wrongPassword': 'Bu şifre doğru değil.',
@@ -787,6 +827,58 @@ const messages = {
     'Güncel güvenlik kontrollerini kullanmak için bu sayfayı yenileyin.',
   'twoFactor.security.unavailable':
     'Güvenlik değişiklikleri kullanılamıyor. Tekrar kontrol etmek için yeniden yükleyin.',
+  'workspace.delete.email.deleted': 'Çalışma alanı silindi',
+  'workspace.delete.email.receipt':
+    '{name} kalıcı olarak silindi. Hesabınız etkin kalmaya devam ediyor.',
+  'workspace.delete.email.refused': 'Çalışma alanı silme isteği reddedildi',
+  'workspace.delete.email.refusal': '{name} silinemedi. {reason}',
+  'workspace.delete.email.billing-unavailable':
+    'Faturalandırma doğrulanamadı. Lütfen tekrar deneyin.',
+  'workspace.delete.email.live-subscription':
+    'Devam eden bir abonelik silmeyi engelliyor.',
+  'workspace.delete.email.has-other-members':
+    'Bu çalışma alanında hâlâ başka üyeler var.',
+  'workspace.delete.email.footer': 'Bu çalışma alanının silinmesini istediniz.',
+
+  'taxonomy.title': 'Yer kategorileri',
+  'taxonomy.description': 'Bu çalışma alanındaki yerleri düzenleyin.',
+  'taxonomy.addCategory': 'Kategori ekle',
+  'taxonomy.readOnly':
+    'Çalışma alanı sahipleri ve yöneticileri kategorileri yönetebilir.',
+  'taxonomy.empty': 'Henüz kategori yok. Yerler kategorisiz kalabilir.',
+  'taxonomy.placeCount': 'Yerler: {count}',
+  'taxonomy.moveUp': '{name} yukarı taşınsın',
+  'taxonomy.moveDown': '{name} aşağı taşınsın',
+  'taxonomy.rename': '{name} adını değiştir',
+  'taxonomy.delete': '{name} silinsin',
+  'taxonomy.deleteTitle': '{name} kategorisi silinsin mi?',
+  'taxonomy.deleteImpact': 'Kategorisiz kalacak yerler: {count}.',
+  'taxonomy.deletePreserves':
+    'Yerler korunur. Diğerleri düzenlerken sayı değişebilir. Bu kategoriyi kullanan kaydedilmiş yerler de kategorisiz kalır.',
+  'taxonomy.loadFailed': 'Kategoriler yüklenemedi. Tekrar deneyin.',
+  'taxonomy.unknownOutcome':
+    'Değişikliğinizin kaydedilip kaydedilmediği kontrol ediliyor.',
+  'taxonomy.reconcileFailed':
+    'Kayıt durumu doğrulanamadı. Tekrar denemeden önce yeniden yükleyin.',
+  'taxonomy.stale':
+    'Siz düzenlerken kategoriler değişti. Güncel listeyi inceleyin.',
+  'taxonomy.permissionChanged':
+    'Çalışma alanı izniniz değişti. Kategorileri hâlâ görebilirsiniz.',
+  'taxonomy.usage':
+    'Kategori ve etiket yuvaları: {limit} üzerinden {used} kullanıldı',
+  'taxonomy.unlimited':
+    'Kullanılan kategori ve etiket yuvaları: {used}. Sınırsız.',
+  'taxonomy.limitReached':
+    'Kategori ve etiket sınırına ulaşıldı. Yenisini eklemeden önce kullanılmayan bir kaydı kaldırın.',
+  'taxonomy.moved': '{name} taşındı.',
+  'taxonomy.saved': 'Kategori kaydedildi.',
+  'taxonomy.deleted': 'Kategori silindi. Yerler korundu.',
+  'taxonomy.reload': 'Yeniden yükle',
+  'taxonomy.review':
+    'Tekrar denemeden önce güncel listeyi inceleyin. Taslağınız korunur.',
+  'taxonomy.colourInvalid': '#3b82f6 gibi onaltılık bir renk girin.',
+  'taxonomy.categoryRemoved':
+    'Bu kategori kaldırıldı. Başka bir kategori seçin veya yeri kategorisiz bırakın.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

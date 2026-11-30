@@ -1,4 +1,5 @@
 import { tabNavigationKey } from '../driver/keyboard'
+import { randomUUID } from 'node:crypto'
 import { expect, browserTest } from '../driver/test'
 import {
   useSession,
@@ -128,96 +129,104 @@ test.describe('07-S10 - The owner controls the trip invite link', () => {
       await unblockCrossOriginFonts(page)
       await useSession(context, page, baseURL)
       expect(await hasSession(page)).toBe(true)
-      const title = `Invite link proof ${Date.now()}`
-      // Creation renders a live map. Keep its watcher on its own page, so
-      // graphics-driver advisories cannot be attributed to the map-free panel.
-      const creationPage = await context.newPage()
-      const creationReport = watchConsole(creationPage, {
-        name: 'invite-trip-creation',
-        path: '/trips',
-        ready: 'main',
-        map: true,
-      })
-      let peoplePath = ''
-      try {
-        await visit(
-          creationPage,
-          { name: 'trips', path: '/trips', ready: 'main' },
-          'light',
-        )
-        await creationPage
-          .getByRole('button', { name: 'New trip', exact: true })
-          .first()
-          .click()
-        const creation = creationPage.getByRole('dialog')
-        await creation.getByLabel('Trip name').fill(title)
-        await creation
-          .getByRole('button', { name: 'Create trip', exact: true })
-          .click()
-        await expect(creationPage).toHaveURL(/\/trips\/[^/]+\/plan$/)
-        const planPath = new URL(creationPage.url()).pathname
-        peoplePath = planPath.replace(/\/plan$/, '/people')
-        await settle(creationPage, {
-          name: 'created-plan',
-          path: planPath,
-          ready: 'main',
-          map: true,
-        })
-        expect(creationReport().fatal).toEqual([])
-        if (creationReport().tolerated.length)
-          test.info().annotations.push({
-            type: 'tolerated-console',
-            description: JSON.stringify(creationReport().tolerated),
-          })
-      } finally {
-        await creationPage.close()
-      }
-      const report = watchConsole(page, {
-        name: 'invite-panel',
-        path: peoplePath,
-        ready: 'main',
-      })
+      const title = `Invite link proof ${randomUUID()}`
+      const failures: unknown[] = []
+      let created = false
       const anonymous = await browser.newContext({
         storageState: { cookies: [], origins: [] },
       })
-      // Include the invitation column's affected sibling card: CLS reports
-      // impacted nodes, which may sit outside the section that caused a shift.
-      // Keep unrelated shell font and badge changes outside this measurement.
-      await page.addInitScript(() => {
-        const entries: number[] = []
-        ;(window as unknown as Record<string, number[]>).__inviteShifts =
-          entries
-        if (!PerformanceObserver.supportedEntryTypes.includes('layout-shift'))
-          return
-        new PerformanceObserver((list) => {
-          const inviteSection = [
-            ...document.querySelectorAll('section[aria-labelledby]'),
-          ].find(
-            (section) =>
-              section.querySelector('h2')?.textContent === 'Invite link',
-          )
-          const inviteColumn = inviteSection?.closest('aside')
-          for (const entry of list.getEntries()) {
-            const shift = entry as PerformanceEntry & {
-              value: number
-              hadRecentInput: boolean
-              sources: { node: Node | null }[]
-            }
-            if (
-              !shift.hadRecentInput &&
-              shift.sources.some(({ node }) => {
-                const element =
-                  node instanceof Element ? node : node?.parentElement
-                return (
-                  element != null && inviteColumn?.contains(element) === true
-                )
-              })
-            )
-              entries.push(shift.value)
-          }
-        }).observe({ type: 'layout-shift' })
+      const report = watchConsole(page, {
+        name: 'invite-panel',
+        path: '/trips',
+        ready: 'main',
       })
       try {
+        // Creation renders a live map. Keep its watcher on its own page, so
+        // graphics-driver advisories cannot be attributed to the map-free panel.
+        const creationPage = await context.newPage()
+        const creationReport = watchConsole(creationPage, {
+          name: 'invite-trip-creation',
+          path: '/trips',
+          ready: '[data-plan-loaded]',
+          map: true,
+        })
+        let peoplePath = ''
+        try {
+          await visit(
+            creationPage,
+            { name: 'trips', path: '/trips', ready: 'main' },
+            'light',
+          )
+          await creationPage
+            .getByRole('button', { name: 'New trip', exact: true })
+            .first()
+            .click()
+          const creation = creationPage.getByRole('dialog')
+          await creation.getByLabel('Trip name').fill(title)
+          await creation
+            .getByRole('button', { name: 'Create trip', exact: true })
+            .click()
+          await expect(creationPage).toHaveURL(/\/trips\/[^/]+\/plan$/)
+          created = true
+          const planPath = new URL(creationPage.url()).pathname
+          peoplePath = planPath.replace(/\/plan$/, '/people')
+          await settle(creationPage, {
+            name: 'created-plan',
+            path: planPath,
+            ready: '[data-plan-loaded]',
+            map: true,
+          })
+          await creationPage.waitForLoadState('networkidle')
+          await test.info().attach('creation-console-report', {
+            body: JSON.stringify(creationReport()),
+            contentType: 'application/json',
+          })
+          expect(creationReport().fatal).toEqual([])
+          if (creationReport().tolerated.length)
+            test.info().annotations.push({
+              type: 'tolerated-console',
+              description: JSON.stringify(creationReport().tolerated),
+            })
+        } finally {
+          await creationPage.close()
+        }
+        // Include the invitation column's affected sibling card: CLS reports
+        // impacted nodes, which may sit outside the section that caused a shift.
+        // Keep unrelated shell font and badge changes outside this measurement.
+        await page.addInitScript(() => {
+          const entries: number[] = []
+          ;(window as unknown as Record<string, number[]>).__inviteShifts =
+            entries
+          if (!PerformanceObserver.supportedEntryTypes.includes('layout-shift'))
+            return
+          new PerformanceObserver((list) => {
+            const inviteSection = [
+              ...document.querySelectorAll('section[aria-labelledby]'),
+            ].find(
+              (section) =>
+                section.querySelector('h2')?.textContent === 'Invite link',
+            )
+            const inviteColumn = inviteSection?.closest('aside')
+            for (const entry of list.getEntries()) {
+              const shift = entry as PerformanceEntry & {
+                value: number
+                hadRecentInput: boolean
+                sources: { node: Node | null }[]
+              }
+              if (
+                !shift.hadRecentInput &&
+                shift.sources.some(({ node }) => {
+                  const element =
+                    node instanceof Element ? node : node?.parentElement
+                  return (
+                    element != null && inviteColumn?.contains(element) === true
+                  )
+                })
+              )
+                entries.push(shift.value)
+            }
+          }).observe({ type: 'layout-shift' })
+        })
         await visit(
           page,
           { name: 'people', path: peoplePath, ready: 'main' },
@@ -395,23 +404,46 @@ test.describe('07-S10 - The owner controls the trip invite link', () => {
           ),
         ).toBe(0)
         expect(report().fatal).toEqual([])
+      } catch (error) {
+        failures.push(error)
       } finally {
-        await anonymous.close()
-        // This journey owns the new empty trip, including its link. Remove only its own fixture.
-        await page.goto(`${baseURL}/trips`)
-        await settle(page, { name: 'trips', path: '/trips', ready: 'main' })
-        await page
-          .getByRole('button', { name: `Actions for ${title}`, exact: true })
-          .click()
-        await page
-          .getByRole('menuitem', { name: 'Delete', exact: true })
-          .click()
-        const deletion = page.getByRole('dialog')
-        await deletion
-          .getByRole('button', { name: 'Delete permanently', exact: true })
-          .click()
-        await expect(deletion).toBeHidden()
+        try {
+          await anonymous.close()
+        } catch (error) {
+          failures.push(error)
+        }
+        try {
+          // This journey owns the new empty trip, including its link. Remove only its own fixture.
+          await page.goto(`${baseURL}/trips`)
+          await settle(page, { name: 'trips', path: '/trips', ready: 'main' })
+          const actions = page.getByRole('button', {
+            name: `Actions for ${title}`,
+            exact: true,
+          })
+          if (created) await expect(actions).toHaveCount(1)
+          if ((await actions.count()) > 0) {
+            await actions.click()
+            await page
+              .getByRole('menuitem', { name: 'Delete', exact: true })
+              .click()
+            const deletion = page.getByRole('dialog')
+            await deletion
+              .getByRole('button', { name: 'Delete permanently', exact: true })
+              .click()
+            await expect(deletion).toBeHidden()
+          }
+        } catch (error) {
+          failures.push(error)
+        }
       }
+      if (failures.length > 0)
+        throw new AggregateError(failures, 'Invite journey or cleanup failed')
+      const verdict = report()
+      await test.info().attach('console-report', {
+        body: JSON.stringify(verdict),
+        contentType: 'application/json',
+      })
+      expect(verdict.fatal, verdict.fatal.join('\n')).toEqual([])
     },
   )
   test(

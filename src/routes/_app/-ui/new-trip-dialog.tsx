@@ -38,8 +38,8 @@ import { TripPeopleField } from './trip-people-field'
 import type { ChosenPerson, NotAdded, NotAddedReason } from './trip-people-add'
 
 /**
- * What did not land once the trip exists. The form is never shown again from here: a second submit
- * would create a second trip, so the only moves left are to retry the cover or to go on.
+ * The saved trip and anything that did not land. The form is never shown again from here: a second
+ * submit would create a second trip, so the only moves left are to retry the cover or to go on.
  */
 interface TripNotice {
   tripId: string
@@ -120,7 +120,13 @@ export function NewTripDialog({
 
   /** Opens the trip: its plan, or its People screen when somebody still has to be added there. */
   async function finish(tripId: string, toPeople = false): Promise<void> {
-    await router.invalidate()
+    setError(null)
+    try {
+      await router.invalidate()
+    } catch (cause) {
+      setError(messageOf(cause, t('shell.newTrip.error')))
+      return
+    }
     setOpen(false)
     reset()
     toast.success(t('shell.newTrip.created'), {
@@ -135,11 +141,10 @@ export function NewTripDialog({
 
   /** Ends the dialog, or keeps it open on one notice when anything did not land. */
   async function conclude(next: TripNotice): Promise<void> {
+    setNotice(next)
     if (next.cover === null && next.people.length === 0) {
       await finish(next.tripId)
-      return
     }
-    setNotice(next)
   }
 
   /**
@@ -177,7 +182,11 @@ export function NewTripDialog({
 
   function noticeTitle({ cover, people: notAdded }: TripNotice): string {
     if (cover === null) {
-      return t('shell.newTrip.peopleFailedTitle')
+      return t(
+        notAdded.length === 0
+          ? 'shell.newTrip.created'
+          : 'shell.newTrip.peopleFailedTitle',
+      )
     }
     return notAdded.length === 0
       ? t('shell.newTrip.coverFailedTitle')
@@ -307,6 +316,9 @@ export function NewTripDialog({
                 title={noticeTitle(notice)}
               >
                 <div id={noticeBodyId} className="[overflow-wrap:anywhere]">
+                  {notice.cover === null && notice.people.length === 0
+                    ? t('shell.newTrip.createdBody')
+                    : null}
                   {notice.cover === null ? null : (
                     <>
                       {t('shell.newTrip.coverFailed', {
@@ -395,7 +407,7 @@ export function NewTripDialog({
               disabled={saving}
               loading={action === 'continue'}
               loadingLabel={
-                notice.people.length === 0
+                notice.cover !== null && notice.people.length === 0
                   ? t('shell.newTrip.coverContinue')
                   : t('shell.newTrip.peopleContinue')
               }
@@ -408,7 +420,7 @@ export function NewTripDialog({
                 )
               }}
             >
-              {notice.people.length === 0
+              {notice.cover !== null && notice.people.length === 0
                 ? t('shell.newTrip.coverContinue')
                 : t('shell.newTrip.peopleContinue')}
             </Button>

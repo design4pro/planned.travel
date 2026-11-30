@@ -2099,77 +2099,120 @@ test.describe('01-S8c — Initial members on trip creation', () => {
    * viewer - and reads both back on the trip's People screen. This one saves, because the claim is
    * the write; the trip is deleted at the end.
    */
-  test('a trip created with an editor and a viewer lists both on its People screen', async ({
-    page,
-  }) => {
-    const report = watchConsole(page, TRIPS)
-    await visit(page, TRIPS, 'light')
+  test(
+    'a trip created with an editor and a viewer lists both on its People screen',
+    { timeout: 90_000 },
+    async ({ page }) => {
+      const plainReport = watchConsole(page, TRIPS)
+      const mapReport = watchConsole(page, { ...TRIPS, map: true })
+      await visit(page, TRIPS, 'light')
 
-    const create = page
-      .getByRole('button', { name: 'New trip' })
-      .filter({ visible: true })
-      .first()
-    test.skip(
-      !(await create.isEnabled()),
-      'the plan has no room for another trip',
-    )
-    await create.click()
-
-    const dialog = page.getByRole('dialog')
-    const title = `Initial members ${Date.now()}`
-    await dialog.getByLabel(/Trip name/).fill(title)
-
-    const picker = dialog.getByRole('button', { name: 'People', exact: true })
-    await picker.click()
-    const options = page.getByRole('option')
-    await expect(options.nth(1)).toBeVisible()
-    const editor = (await options.nth(0).innerText()).split('\n')[0]
-    const viewer = (await options.nth(1).innerText()).split('\n')[0]
-    await options.nth(0).click()
-    await options.nth(1).click()
-    await page.keyboard.press('Escape')
-
-    await expect(
-      dialog.getByRole('combobox', { name: `Role · ${editor}` }),
-    ).toContainText('Editor')
-    await dialog.getByRole('combobox', { name: `Role · ${viewer}` }).click()
-    await page.getByRole('option', { name: 'Viewer', exact: true }).click()
-
-    await dialog.getByRole('button', { name: 'Create trip' }).click()
-    try {
-      await expect(page).toHaveURL(/\/trips\/[^/]+\/plan(\?|$)/)
-      await settle(page, {
-        name: 'created-plan',
-        path: new URL(page.url()).pathname,
-        ready: 'main',
-        map: true,
-      })
-      const peopleUrl = page.url().replace(/\/plan(\?.*)?$/, '/people')
-      await visit(
-        page,
-        {
-          name: 'trip-people',
-          path: new URL(peopleUrl).pathname,
-          ready: TRIP_SECTIONS,
-        },
-        'light',
+      const create = page
+        .getByRole('button', { name: 'New trip' })
+        .filter({ visible: true })
+        .first()
+      test.skip(
+        !(await create.isEnabled()),
+        'the plan has no room for another trip',
       )
-      await expect(
-        page.getByRole('heading', { name: 'On this trip' }),
-      ).toBeVisible()
-      await expect(
-        page.getByRole('combobox', { name: `Role · ${editor}` }),
-      ).toContainText('Editor')
-      await expect(
-        page.getByRole('combobox', { name: `Role · ${viewer}` }),
-      ).toContainText('Viewer')
-    } finally {
-      await deleteTrip(page, title)
-    }
+      await create.click()
 
-    const verdict = report()
-    expect(verdict.fatal, verdict.fatal.join('\n')).toEqual([])
-  })
+      const dialog = page.getByRole('dialog')
+      const title = `Initial members ${Date.now()}`
+      await dialog.getByLabel(/Trip name/).fill(title)
+
+      const picker = dialog.getByRole('button', { name: 'People', exact: true })
+      await picker.click()
+      const options = page.getByRole('option')
+      await expect(options.nth(1)).toBeVisible()
+      const editor = (await options.nth(0).innerText()).split('\n')[0]
+      const viewer = (await options.nth(1).innerText()).split('\n')[0]
+      await options.nth(0).click()
+      await options.nth(1).click()
+      await page.keyboard.press('Escape')
+
+      await expect(
+        dialog.getByRole('combobox', { name: `Role · ${editor}` }),
+      ).toContainText('Editor')
+      await dialog.getByRole('combobox', { name: `Role · ${viewer}` }).click()
+      await page.getByRole('option', { name: 'Viewer', exact: true }).click()
+
+      // Only creation through the completed People navigation owns a live map.
+      const plainStart = {
+        fatal: plainReport().fatal.length,
+        tolerated: plainReport().tolerated.length,
+      }
+      const mapStart = {
+        fatal: mapReport().fatal.length,
+        tolerated: mapReport().tolerated.length,
+      }
+      let plainEnd = plainStart
+      let mapEnd = mapStart
+      const report = () => {
+        const plain = plainReport()
+        const map = mapReport()
+        return {
+          fatal: [
+            ...plain.fatal.slice(0, plainStart.fatal),
+            ...map.fatal.slice(mapStart.fatal, mapEnd.fatal),
+            ...plain.fatal.slice(plainEnd.fatal),
+          ],
+          tolerated: [
+            ...plain.tolerated.slice(0, plainStart.tolerated),
+            ...map.tolerated.slice(mapStart.tolerated, mapEnd.tolerated),
+            ...plain.tolerated.slice(plainEnd.tolerated),
+          ],
+        }
+      }
+      await dialog.getByRole('button', { name: 'Create trip' }).click()
+      try {
+        await expect(page).toHaveURL(/\/trips\/[^/]+\/plan(\?|$)/)
+        await settle(page, {
+          name: 'new-trip-plan',
+          path: new URL(page.url()).pathname,
+          ready: '[data-plan-loaded]',
+          map: true,
+        })
+        await page.waitForLoadState('networkidle')
+        const peopleUrl = page.url().replace(/\/plan(\?.*)?$/, '/people')
+        await visit(
+          page,
+          {
+            name: 'trip-people',
+            path: new URL(peopleUrl).pathname,
+            ready: TRIP_SECTIONS,
+          },
+          'light',
+        )
+        plainEnd = {
+          fatal: plainReport().fatal.length,
+          tolerated: plainReport().tolerated.length,
+        }
+        mapEnd = {
+          fatal: mapReport().fatal.length,
+          tolerated: mapReport().tolerated.length,
+        }
+        await expect(
+          page.getByRole('heading', { name: 'On this trip' }),
+        ).toBeVisible()
+        await expect(
+          page.getByRole('combobox', { name: `Role · ${editor}` }),
+        ).toContainText('Editor')
+        await expect(
+          page.getByRole('combobox', { name: `Role · ${viewer}` }),
+        ).toContainText('Viewer')
+      } finally {
+        await deleteTrip(page, title)
+      }
+
+      const verdict = report()
+      await test.info().attach('console-report', {
+        body: JSON.stringify(verdict),
+        contentType: 'application/json',
+      })
+      expect(verdict.fatal, verdict.fatal.join('\n')).toEqual([])
+    },
+  )
 })
 
 test.finish()

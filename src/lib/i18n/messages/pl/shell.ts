@@ -455,7 +455,8 @@ const messages = {
     'Nie możesz wykonać tej zmiany. Poproś właściciela przestrzeni o nadanie roli właściciela lub zmianę właściciela.',
   'admin.members.role.lastOwner':
     'Przestrzeń musi mieć właściciela. Najpierw nadaj tę rolę innemu członkowi.',
-  'admin.members.role.notFound': 'Tej osoby nie ma już w przestrzeni. Lista została odświeżona.',
+  'admin.members.role.notFound':
+    'Tej osoby nie ma już w przestrzeni. Lista została odświeżona.',
   'admin.members.role.failed': 'Nie udało się zmienić roli. Spróbuj ponownie.',
   'admin.members.role.demote.title': 'Zmienić swoją rolę?',
   'admin.members.role.demote.admin':
@@ -683,6 +684,10 @@ const messages = {
   'editTrip.currencyLocked':
     'Ten wyjazd ma już ceny, więc nie można tu zmienić waluty budżetu. Użyj przycisku Zmień walutę budżetu na karcie Koszty albo ustaw z powrotem {current}, aby zapisać pozostałe zmiany.',
   'editTrip.currencyReadonly': 'Walutę budżetu zmienia się na karcie Koszty.',
+  'editTrip.currencyUnsaved':
+    'Zapisz lub anuluj zmiany przed otwarciem karty Koszty.',
+  'editTrip.currencyArchived':
+    'Waluty budżetu nie można zmienić, gdy wyjazd jest zarchiwizowany.',
   'editTrip.currencyLink': 'Otwórz kartę Koszty',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Usunąć „{title}” na zawsze?',

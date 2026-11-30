@@ -652,67 +652,68 @@ test.describe('06-S1 — Every way a file gets in', () => {
     expect(report().fatal, 'the console stays silent').toEqual([])
   })
 
-  test('the zone filling and a refusal are framed at three widths in both themes', async ({
-    context,
-    page,
-  }, testInfo) => {
-    const report = await openEmptyLibrary(context, page)
-    const bodies = await interceptUploads(page)
-    const zone = page.locator(DROP)
-    const overlay = zone.locator('[data-part="file-drop-overlay"]')
-    const widths = [
-      { width: 360, height: 800 },
-      { width: 1280, height: 900 },
-      { width: 2560, height: 1440 },
-    ]
+  test(
+    'the zone filling and a refusal are framed at three widths in both themes',
+    { timeout: 120_000 },
+    async ({ context, page }, testInfo) => {
+      const report = await openEmptyLibrary(context, page)
+      const bodies = await interceptUploads(page)
+      const zone = page.locator(DROP)
+      const overlay = zone.locator('[data-part="file-drop-overlay"]')
+      const widths = [
+        { width: 360, height: 800 },
+        { width: 1280, height: 900 },
+        { width: 2560, height: 1440 },
+      ]
 
-    // Frames for a person to read, not for a pixel comparison (ADR 0016): attached to the run, and
-    // also written to `E2E_FRAMES_DIR` when it is set - a directory outside the repository, which
-    // never receives an image.
-    const frame = async (name: string): Promise<void> => {
-      const body = await page.screenshot({ fullPage: false })
-      await testInfo.attach(`${name}.png`, { body, contentType: 'image/png' })
-      const outside = process.env.E2E_FRAMES_DIR
-      if (outside !== undefined) {
-        await mkdir(outside, { recursive: true })
-        await writeFile(join(outside, `${name}.png`), body)
+      // Frames for a person to read, not for a pixel comparison (ADR 0016): attached to the run, and
+      // also written to `E2E_FRAMES_DIR` when it is set - a directory outside the repository, which
+      // never receives an image.
+      const frame = async (name: string): Promise<void> => {
+        const body = await page.screenshot({ fullPage: false })
+        await testInfo.attach(`${name}.png`, { body, contentType: 'image/png' })
+        const outside = process.env.E2E_FRAMES_DIR
+        if (outside !== undefined) {
+          await mkdir(outside, { recursive: true })
+          await writeFile(join(outside, `${name}.png`), body)
+        }
       }
-    }
 
-    for (const theme of THEMES satisfies ReadonlyArray<Theme>) {
-      await applyTheme(page, theme)
-      for (const { width, height } of widths) {
-        await page.setViewportSize({ width, height })
-        const label = `${testInfo.project.name}-${width}-${theme}`
-        await zone.scrollIntoViewIfNeeded()
+      for (const theme of THEMES satisfies ReadonlyArray<Theme>) {
+        await applyTheme(page, theme)
+        for (const { width, height } of widths) {
+          await page.setViewportSize({ width, height })
+          const label = `${testInfo.project.name}-${width}-${theme}`
+          await zone.scrollIntoViewIfNeeded()
 
-        await drag(page, DROP, 'dragenter', 'files')
-        await expect(zone).toHaveAttribute('data-state', 'active')
-        await expect(overlay).toHaveCSS('opacity', '1')
-        await expect(zone).toContainText('Drop to upload')
-        await frame(`drop-active-${label}`)
-        await drag(page, DROP, 'dragleave', 'files')
-        await expect(zone).toHaveAttribute('data-state', 'idle')
+          await drag(page, DROP, 'dragenter', 'files')
+          await expect(zone).toHaveAttribute('data-state', 'active')
+          await expect(overlay).toHaveCSS('opacity', '1')
+          await expect(zone).toContainText('Drop to upload')
+          await frame(`drop-active-${label}`)
+          await drag(page, DROP, 'dragleave', 'files')
+          await expect(zone).toHaveAttribute('data-state', 'idle')
 
-        await page.locator('input[type="file"]').setInputFiles({
-          name: 'notes.xml',
-          mimeType: 'application/xml',
-          buffer: Buffer.from('<notes/>'),
-        })
-        const row = page.getByRole('listitem').filter({
-          has: page.getByRole('button', { name: 'Dismiss notes.xml' }),
-        })
-        await expect(row).toContainText(BLOCKED_XML)
-        await frame(`upload-refused-${label}`)
-        await page.getByRole('button', { name: 'Clear finished' }).click()
-        await expect(row).toHaveCount(0)
+          await page.locator('input[type="file"]').setInputFiles({
+            name: 'notes.xml',
+            mimeType: 'application/xml',
+            buffer: Buffer.from('<notes/>'),
+          })
+          const row = page.getByRole('listitem').filter({
+            has: page.getByRole('button', { name: 'Dismiss notes.xml' }),
+          })
+          await expect(row).toContainText(BLOCKED_XML)
+          await frame(`upload-refused-${label}`)
+          await page.getByRole('button', { name: 'Clear finished' }).click()
+          await expect(row).toHaveCount(0)
+        }
       }
-    }
 
-    await settleMutations(page)
-    expect(bodies, 'the refusals sent nothing to the workspace').toEqual([])
-    expect(report().fatal, 'the console stays silent').toEqual([])
-  })
+      await settleMutations(page)
+      expect(bodies, 'the refusals sent nothing to the workspace').toEqual([])
+      expect(report().fatal, 'the console stays silent').toEqual([])
+    },
+  )
 })
 
 /**

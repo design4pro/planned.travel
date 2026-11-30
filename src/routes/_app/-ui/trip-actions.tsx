@@ -68,7 +68,6 @@ import {
   useAction,
   useOptimistic,
 } from '#/components/modules/shared'
-import { currencyRefusalOf } from '#/lib/currency-refusals'
 import { readPublicFailure } from '#/lib/errors'
 import { useLocale, useTranslate } from '#/lib/i18n'
 import { TRIP_ARCHIVED_KEY } from '#/lib/trip-refusals'
@@ -122,7 +121,8 @@ export function TripEditSheet({
   const direction = useSheetDirection('end')
 
   // The sheet renders owner-only fields, and sends them, only when the payload's role says owner.
-  const isOwner = trip.role === 'owner'
+  const [accessRefused, setAccessRefused] = useState(false)
+  const isOwner = trip.role === 'owner' && !accessRefused
   const [action, setAction] = useState<'save' | 'retry' | 'continue' | null>(
     null,
   )
@@ -154,21 +154,28 @@ export function TripEditSheet({
   const [uploaded, setUploaded] = useState<{ file: File; id: string } | null>(
     null,
   )
-  const form = useTripForm(
-    {
-      title: trip.title,
-      summary: trip.summary ?? '',
-      destination: trip.destination ?? '',
-      startDate: trip.startDate ?? '',
-      endDate: trip.endDate ?? '',
-      duration:
-        inclusiveDays(trip.startDate ?? '', trip.endDate ?? '')?.toString() ??
-        '',
-      currency: trip.currency,
-      reminderDays: trip.reminderDays,
-    },
-    saving,
-  )
+  const [initialValues] = useState(() => ({
+    title: trip.title,
+    summary: trip.summary ?? '',
+    destination: trip.destination ?? '',
+    startDate: trip.startDate ?? '',
+    endDate: trip.endDate ?? '',
+    duration:
+      inclusiveDays(trip.startDate ?? '', trip.endDate ?? '')?.toString() ?? '',
+    currency: trip.currency,
+    reminderDays: trip.reminderDays,
+  }))
+  const form = useTripForm(initialValues, saving)
+  const { values } = form
+  const hasUnsavedChanges =
+    values.title !== initialValues.title ||
+    values.summary !== initialValues.summary ||
+    values.destination !== initialValues.destination ||
+    values.startDate !== initialValues.startDate ||
+    values.endDate !== initialValues.endDate ||
+    values.reminderDays !== initialValues.reminderDays ||
+    form.cover !== null ||
+    form.coverRemoved
 
   /**
    * The cover change this save carries: a file id once the chosen image is stored, `null` to drop the
@@ -200,6 +207,14 @@ export function TripEditSheet({
         name: cover.name,
         reason: coverFailureMessage(answer, cover, locale, t),
       })
+      if (answer.code === 'FORBIDDEN') {
+        try {
+          await router.invalidate()
+        } catch (cause) {
+          setAccessRefused(true)
+          setError(messageOf(cause, t('shell.editTrip.error')))
+        }
+      }
       return 'failed'
     }
     setUploaded({ file: cover, id: answer.file.id })
@@ -241,13 +256,9 @@ export function TripEditSheet({
       onOpenChange(false)
       toast.success(t('shell.editTrip.saved'))
     } catch (cause) {
-      // A refused currency change arrives as a catalogue key, not a sentence, so it reads in the
-      // language of the screen it lands on. `current` is the currency the trip still has.
-      const refusal = currencyRefusalOf(cause)
       const failure = readPublicFailure(cause)
       const archived = failure.message === TRIP_ARCHIVED_KEY
-      const cover =
-        attachingCover && !archived && refusal === null ? form.cover : null
+      const cover = attachingCover && !archived ? form.cover : null
       setArchivedRefusal(archived)
       setCoverFailure(
         cover === null
@@ -265,15 +276,10 @@ export function TripEditSheet({
       if (archived) {
         setError(t(TRIP_ARCHIVED_KEY))
       } else if (cover === null) {
-        setError(
-          refusal === 'shell.editTrip.currencyLocked'
-            ? t(refusal, { current: trip.currency })
-            : messageOf(cause, t('shell.editTrip.error')),
-        )
+        setError(messageOf(cause, t('shell.editTrip.error')))
       }
-      // Refresh permission refusals, but keep an archived trip's unsaved sheet: a reload removes
-      // its list row and the editor it owns. Currency refusals also keep their current trip.
-      if (!archived && refusal === null && failure.kind === 'refusal') {
+      // Keep an archived trip's unsaved sheet: a reload removes its list row and editor.
+      if (!archived && failure.kind === 'refusal') {
         try {
           await router.invalidate()
         } catch {
@@ -301,7 +307,7 @@ export function TripEditSheet({
         className="w-full sm:max-w-md"
         data-part="trip-edit-sheet"
       >
-        <SheetHeader className="pe-14">
+        <SheetHeader>
           <SheetTitle>{t('shell.editTrip.title')}</SheetTitle>
         </SheetHeader>
 
@@ -400,6 +406,8 @@ export function TripEditSheet({
               undatedDays={false}
               owner={isOwner}
               tripId={trip.id}
+              archived={trip.isArchived}
+              hasUnsavedChanges={hasUnsavedChanges}
               currentCoverUrl={trip.coverImageUrl}
               coverProgress={coverProgress}
             />

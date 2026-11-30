@@ -33,6 +33,31 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'Historie vydání',
+  'nav.releases.hint': 'Podívejte se na vylepšení',
+  'releases.title': 'Historie vydání',
+  'releases.description': 'Vylepšení a opravy vydané v planned.travel.',
+  'releases.version': 'Verze {version}',
+  'releases.shipped': 'Vydáno {date}',
+  'releases.updated': 'Poznámky aktualizovány {date}',
+  'releases.features': 'Vylepšení',
+  'releases.fixes': 'Opravy',
+  'releases.empty.title': 'Zatím žádné poznámky k vydání',
+  'releases.empty.body': 'Zde se objeví zveřejněná vylepšení a opravy.',
+  'releases.error': 'Historii vydání se nepodařilo načíst. Zkuste to znovu.',
+  'releases.olderError':
+    'Starší vydání se nepodařilo načíst. Aktuální seznam je stále k dispozici.',
+  'releases.retry': 'Zkusit znovu',
+  'releases.loading': 'Načítání historie vydání…',
+  'releases.older': 'Zobrazit starší vydání',
+  'releases.fallback': 'Tyto poznámky jsou dostupné v angličtině.',
+  'releases.loaded': {
+    one: 'Načteno {value} starší vydání.',
+    few: 'Načtena {value} starší vydání.',
+    many: 'Načteno {value} staršího vydání.',
+    other: 'Načteno {value} starších vydání.',
+  },
+
   'workspace.invite.invite': 'Pozvat',
   'workspace.invite.resend': 'Odeslat znovu',
   'workspace.invite.revoke': 'Odvolat',
@@ -647,15 +672,30 @@ const messages = {
   'passkeys.rename.placeholder': 'Pojmenujte ho, například Pracovní telefon',
   'passkeys.rename.saving': 'Ukládáme název',
   'passkeys.rename.saved': 'Název byl uložen',
-  'passkeys.rename.failed': 'Název nebyl uložen',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'Zrušit',
+  'passkeys.rename.save': 'Uložit',
+  'passkeys.rename.failed': 'Název se neuložil. Zkuste to znovu.',
+  'passkeys.rename.missing':
+    'Název se neuložil. Načtěte stránku znovu a zkontrolujte seznam přístupových klíčů.',
+  'passkeys.rename.unknown':
+    'Uložení se nepodařilo potvrdit. Načtěte stránku znovu a zkontrolujte seznam přístupových klíčů.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Odebrat {name}',
   'passkeys.delete.title': 'Odebrat tento přístupový klíč?',
-  'passkeys.delete.body': 'Pomocí {name} se už nebudete moci přihlásit.',
+  'passkeys.delete.body': 'Pomocí {name} se už k tomuto účtu nepřihlásíte.',
   'passkeys.delete.password': 'Heslo',
   'passkeys.delete.passwordHint': 'Pro potvrzení zadejte své heslo.',
+  'passkeys.delete.unnamed': 'tohoto přístupového klíče bez názvu',
+  'passkeys.delete.savedEntry':
+    'Uložená položka může zůstat v zařízení nebo ve správci hesel.',
   'passkeys.delete.confirmOnly':
-    'Váš účet nemá heslo. Potvrďte, že chcete tento přístupový klíč odebrat.',
+    'Ostatní nastavené způsoby přihlášení můžete dál používat. Odebrání přístupového klíče vyžaduje nedávné přihlášení. Pokud je relace starší, budete se muset přihlásit znovu.',
+  'passkeys.delete.impersonated':
+    'Při vystupování za jiný účet nelze odebrat přístupový klíč.',
+  'passkeys.delete.refreshed':
+    'Přístupový klíč nebyl dostupný. Seznam se obnovil.',
+  'passkeys.delete.unknown':
+    'Odebrání se nepodařilo potvrdit. Seznam přístupových klíčů byl obnoven.',
   'passkeys.delete.confirm': 'Odebrat přístupový klíč',
   'passkeys.delete.cancel': 'Zrušit',
   'passkeys.delete.wrongPassword': 'Toto heslo není správné.',
@@ -805,6 +845,58 @@ const messages = {
     'Obnovte stránku a použijte nové bezpečnostní kontroly.',
   'twoFactor.security.unavailable':
     'Změny zabezpečení nejsou dostupné. Obnovte stránku a zkuste to znovu.',
+  'workspace.delete.email.deleted': 'Pracovní prostor odstraněn',
+  'workspace.delete.email.receipt':
+    'Prostor {name} byl trvale odstraněn. Váš účet zůstává aktivní.',
+  'workspace.delete.email.refused': 'Odstranění prostoru odmítnuto',
+  'workspace.delete.email.refusal':
+    'Prostor {name} se nepodařilo odstranit. {reason}',
+  'workspace.delete.email.billing-unavailable':
+    'Fakturaci se nepodařilo ověřit. Zkuste to znovu.',
+  'workspace.delete.email.live-subscription':
+    'Aktivní předplatné brání odstranění.',
+  'workspace.delete.email.has-other-members':
+    'Do tohoto prostoru stále patří další členové.',
+  'workspace.delete.email.footer':
+    'Požádali jste o odstranění tohoto pracovního prostoru.',
+
+  'taxonomy.title': 'Kategorie míst',
+  'taxonomy.description': 'Uspořádejte místa v tomto pracovním prostoru.',
+  'taxonomy.addCategory': 'Přidat kategorii',
+  'taxonomy.readOnly':
+    'Kategorie mohou spravovat vlastníci a správci prostoru.',
+  'taxonomy.empty': 'Zatím žádné kategorie. Místa mohou zůstat bez kategorie.',
+  'taxonomy.placeCount': 'Místa: {count}',
+  'taxonomy.moveUp': 'Přesunout {name} nahoru',
+  'taxonomy.moveDown': 'Přesunout {name} dolů',
+  'taxonomy.rename': 'Přejmenovat {name}',
+  'taxonomy.delete': 'Smazat {name}',
+  'taxonomy.deleteTitle': 'Smazat kategorii {name}?',
+  'taxonomy.deleteImpact': 'Místa, která zůstanou bez kategorie: {count}.',
+  'taxonomy.deletePreserves':
+    'Místa zůstanou zachována. Počet se může měnit při úpravách ostatních. Uložená místa s touto kategorií také zůstanou bez kategorie.',
+  'taxonomy.loadFailed': 'Kategorie se nepodařilo načíst. Zkuste to znovu.',
+  'taxonomy.unknownOutcome': 'Ověřování, zda byla změna uložena.',
+  'taxonomy.reconcileFailed':
+    'Uložený stav se nepodařilo potvrdit. Před dalším pokusem načtěte znovu.',
+  'taxonomy.stale':
+    'Kategorie se během úprav změnily. Zkontrolujte aktuální seznam.',
+  'taxonomy.permissionChanged':
+    'Vaše oprávnění v prostoru se změnilo. Kategorie můžete stále prohlížet.',
+  'taxonomy.usage': 'Využito {used} z {limit} míst pro kategorie a štítky',
+  'taxonomy.unlimited':
+    'Využitá místa pro kategorie a štítky: {used}. Bez omezení.',
+  'taxonomy.limitReached':
+    'Byl dosažen limit kategorií a štítků. Před přidáním další položky odstraňte nepoužívanou.',
+  'taxonomy.moved': 'Kategorie {name} byla přesunuta.',
+  'taxonomy.saved': 'Kategorie uložena.',
+  'taxonomy.deleted': 'Kategorie smazána. Místa byla zachována.',
+  'taxonomy.reload': 'Načíst znovu',
+  'taxonomy.review':
+    'Před dalším pokusem zkontrolujte aktuální seznam. Koncept je zachován.',
+  'taxonomy.colourInvalid': 'Zadejte hexadecimální barvu, například #3b82f6.',
+  'taxonomy.categoryRemoved':
+    'Tato kategorie byla odstraněna. Vyberte jinou nebo ponechte místo bez kategorie.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

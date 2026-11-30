@@ -26,7 +26,18 @@ def version(root, content, sha):
     manifest = root / 'scripts/agents/skills-upstream.json'
     manifest.parent.mkdir(parents=True, exist_ok=True)
     manifest.write_text(json.dumps({'sha': sha, 'files': [{'path': path, 'sha': blob, 'mode': '100644'}]}))
-    (root / 'skills-lock.json').write_text(json.dumps({'version': 1, 'skills': {'om-example': {'computedHash': hashlib.sha256(content.encode()).hexdigest()}}}))
+    lock_path = root / 'skills-lock.json'
+    skills = json.loads(lock_path.read_text()).get('skills', {}) if lock_path.exists() else {}
+    skills = {name: entry for name, entry in skills.items() if name != 'om-example'}
+    skill_hash = hashlib.sha256(b'SKILL.md' + content.encode()).hexdigest()
+    skills['om-example'] = {
+        'source': 'open-mercato/skills',
+        'commit': sha,
+        'sourceType': 'github',
+        'skillPath': 'skills/om-example/SKILL.md',
+        'computedHash': skill_hash,
+    }
+    lock_path.write_text(json.dumps({'version': 2, 'skills': skills}))
     guide = root / 'docs/agents/cezar.md'
     guide.parent.mkdir(parents=True, exist_ok=True)
     guide.write_text(f'open-mercato/skills@{sha}\n')
@@ -43,6 +54,18 @@ class AutoUpdateTests(unittest.TestCase):
         self.root = Path(self.temp.name).resolve()
         subprocess.run(['git', 'init', '-q', str(self.root)], check=True)
         self.common = self.root / '.git'
+        provider_policy = {
+            'version': 1,
+            'sources': {
+                'example/vendor': {
+                    'sourceType': 'github',
+                    'commit': 'c' * 40,
+                },
+            },
+        }
+        provider_path = self.root / auto.PROVIDER_POLICY
+        provider_path.parent.mkdir(parents=True, exist_ok=True)
+        provider_path.write_text(json.dumps(provider_policy))
         version(self.root, '# Old\n', 'a' * 40)
         (self.root / auto.CONFIG).write_text(json.dumps({'enabled': True, 'source': 'open-mercato/skills', 'branch': 'main', 'intervalHours': 6}))
         (self.root / 'scripts/agents/sync-skills.mjs').write_text('// fixture installer\n')
@@ -76,6 +99,30 @@ class AutoUpdateTests(unittest.TestCase):
         self.assertEqual(auto.validate_installed(self.root), 'b' * 40)
         self.assertEqual(addon.read_bytes(), b'#!/bin/sh\necho preserved\n')
         self.assertEqual(addon.stat().st_mode & 0o777, 0o755)
+
+    def test_update_preserves_pinned_provider_skills_and_rejects_edits(self):
+        skill = self.root / '.agents/skills/vendor-example/SKILL.md'
+        skill.parent.mkdir(parents=True)
+        skill.write_text('# Provider skill\n')
+        lock_path = self.root / 'skills-lock.json'
+        lock = json.loads(lock_path.read_text())
+        lock['skills']['vendor-example'] = {
+            'source': 'example/vendor',
+            'commit': 'c' * 40,
+            'sourceType': 'github',
+            'skillPath': 'skills/vendor-example/SKILL.md',
+            'computedHash': auto.skill_tree_hash(skill.parent),
+        }
+        lock_path.write_text(json.dumps(lock))
+        self.assertEqual(auto.validate_installed(self.root), 'a' * 40)
+        baseline = auto.snapshot(self.root)
+        transaction = self.staged()
+        auto.publish(self.root, self.common, transaction, baseline, lambda: None)
+        self.assertEqual(skill.read_text(), '# Provider skill\n')
+        self.assertEqual(auto.validate_installed(self.root), 'b' * 40)
+        skill.write_text('# Local provider edit\n')
+        with self.assertRaises(auto.Deferred):
+            auto.validate_installed(self.root)
 
     def test_unknown_addons_and_symlinked_impeccable_are_refused(self):
         unknown = self.root / '.agents/skills/other-tool'
@@ -113,7 +160,7 @@ class AutoUpdateTests(unittest.TestCase):
 
     def test_interruption_after_each_rename_blocks_reads_and_rolls_back(self):
         baseline = auto.snapshot(self.root)
-        for stop in range(1, 9):
+        for stop in range(1, len(auto.TARGETS) * 2 + 1):
             with self.subTest(step=stop):
                 transaction = self.staged()
                 def interrupt(step):

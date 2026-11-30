@@ -2573,7 +2573,26 @@ An authorized native account deletion reserves its account before teardown, refu
 is pending, and resumes an interrupted reservation after one minute. Never manually clear a deletion
 reservation or delete pending cleanup records to unblock an account.
 
+## Owner workspace deletion release latch (#1742)
+
+The owner request and late-subscription webhook producers remain disabled in
+`src/server/workspace-deletion/activation.ts`. Do not enable them from merge evidence. Record
+the prior completed consumer deployment revision and time for each target environment, confirm
+both deletion handlers are deployed, and retire every unfenced Worker and in-flight destructive
+execution before activation. Apply the additive receipt-locale migration first. Legacy owner rows
+without supported locale require explicit repair before delivery; no language is guessed.
+No production deployment or activation has been performed by this implementation. See ADR 0048
+and BACKWARD_COMPATIBILITY.md for the delivery and rollback contract.
+
 ## Release history import and editorial review
+
+The authenticated `/settings/releases` reader accepts only verified evidence whose stored
+`release_deployments.target` is exactly `production`. Local-preview, staging and unknown
+values remain invisible; a published pointer alone is insufficient. This is the canonical
+production-target representation for the future separately reviewed evidence adapter, not
+permission to write it. Without that adapter, the reader safely shows its empty state.
+Local browser fixtures simulate production evidence directly in the isolated local database;
+requests cannot select a target or enable preview visibility.
 
 The #1874 operator slice supplies local preview, tested import/review logic and an authenticated
 transport. **Deployed sync remains disabled:** `/api/releases/sync` has neither a trusted Git

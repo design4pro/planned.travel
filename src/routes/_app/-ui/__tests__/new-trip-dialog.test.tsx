@@ -268,6 +268,33 @@ describe('NewTripDialog', () => {
       })
       expect(upload.upload).toHaveBeenCalledOnce()
     })
+
+    it('does not retry a committed cover when refreshing the trip list fails', async () => {
+      upload.upload.mockResolvedValueOnce({ ok: false, code: 'network' })
+      const user = await createWithCover()
+      await user.click(screen.getByRole('button', { name: 'Create trip' }))
+      await screen.findByRole('button', { name: 'Try again' })
+
+      upload.upload.mockResolvedValue({ ok: true, file: { id: 'file-1' } })
+      server.update.mockResolvedValue(undefined)
+      router.invalidate.mockRejectedValueOnce(new Error('offline'))
+      await user.click(screen.getByRole('button', { name: 'Try again' }))
+
+      await screen.findByRole('alert')
+      expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
+      expect(screen.queryByRole('button', { name: 'Create trip' })).toBeNull()
+      expect(
+        screen.queryByText(/could not be uploaded as its cover/),
+      ).toBeNull()
+      expect(document.activeElement).toBe(
+        screen.getByRole('group', { name: Shell['newTrip.created'] }),
+      )
+      await user.click(screen.getByRole('button', { name: 'Continue' }))
+      await waitFor(() => expect(navigation.navigate).toHaveBeenCalled())
+      expect(upload.upload).toHaveBeenCalledTimes(2)
+      expect(server.update).toHaveBeenCalledOnce()
+      expect(server.create).toHaveBeenCalledOnce()
+    })
   })
 
   describe('with people', () => {

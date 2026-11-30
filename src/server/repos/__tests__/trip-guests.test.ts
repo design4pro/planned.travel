@@ -11,7 +11,7 @@ import { eq } from 'drizzle-orm'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { member } from '#/server/db/auth-schema'
 import { tripGuests, trips } from '#/server/db/schema'
-import type { RepositoryError } from '../context';
+import type { RepositoryError } from '../context'
 import { NotFoundError } from '../context'
 import {
   MAX_TRIP_GUESTS,
@@ -75,12 +75,18 @@ describe('a trip’s guests', () => {
   }
 
   it('refuses invisible guest names on create and rename without changing the stored row', async () => {
-    await expect(createTripGuest(alpha.scope, { tripId, displayName: '\u200B' })).rejects.toThrow()
+    await expect(
+      createTripGuest(alpha.scope, { tripId, displayName: '\u200B' }),
+    ).rejects.toThrow()
     const guestId = await addGuest('Ada')
-    await expect(renameTripGuest(alpha.scope, guestId, '\u200B')).rejects.toThrow()
+    await expect(
+      renameTripGuest(alpha.scope, guestId, '\u200B'),
+    ).rejects.toThrow()
     expect(await names()).toEqual(['Ada'])
     const beta = await harness.seedTenant('beta')
-    await expect(renameTripGuest(beta.scope, guestId, 'Other')).rejects.toThrow()
+    await expect(
+      renameTripGuest(beta.scope, guestId, 'Other'),
+    ).rejects.toThrow()
     expect(await names()).toEqual(['Ada'])
   })
 
@@ -225,7 +231,9 @@ describe('a trip’s guests', () => {
       await addGuest('Anna')
       // The owner's workspace membership goes, so the member half drops them. A guest has no
       // profile to lose and stays.
-      await harness.db.delete(member).where(eq(member.userId, alpha.ownerUserId))
+      await harness.db
+        .delete(member)
+        .where(eq(member.userId, alpha.ownerUserId))
 
       const participants = await listTripParticipants(alpha.scope, tripId)
 

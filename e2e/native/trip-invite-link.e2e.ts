@@ -30,7 +30,8 @@ describe('a trip invite link that does not work', () => {
   }) => {
     const headers = ownAddress()
     let refused: Response | undefined
-    for (let attempt = 0; attempt < 30; attempt += 1) {
+    // 41 misses cross the 20-per-minute limit even across a bucket boundary.
+    for (let attempt = 0; attempt < 41; attempt += 1) {
       const response = await fetch(
         `${app.baseUrl}/join/no-such-link-${attempt}`,
         { headers, redirect: 'manual' },

@@ -6,8 +6,8 @@ import { releaseVersionTriggers } from './release-version-triggers.mjs'
 
 function runDrizzle(args) {
   const result = spawnSync(
-    process.execPath,
-    [process.env.npm_execpath, 'exec', 'drizzle-kit', 'generate', ...args],
+    'pnpm',
+    ['exec', 'drizzle-kit', 'generate', ...args],
     { stdio: 'inherit' },
   )
   if (result.error) throw result.error
