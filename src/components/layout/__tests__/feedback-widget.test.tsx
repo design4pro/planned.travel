@@ -145,12 +145,12 @@ beforeEach(() => {
   // have to be re-established here - `restoreMocks` does neither for a bare `vi.fn()`.
   vi.clearAllMocks()
   route.href = '/trips'
-  createWidget.mockReturnValue({
+  createWidget.mockImplementation(() => ({
     el: document.createElement('button'),
     removeFromDom,
     hide: vi.fn(),
     show: vi.fn(),
-  })
+  }))
   startFeedback.mockReturnValue({ createWidget, setTheme })
 })
 

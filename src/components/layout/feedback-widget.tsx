@@ -180,6 +180,9 @@ export function FeedbackWidget() {
       )
       widget.current = integration.createWidget(options)
       const actor = widget.current
+      // The SDK fixes the actor to the viewport inside its shadow root.
+      // Allow the host stylesheet to put it in flow without moving the dialog.
+      actor.el.style.position = 'var(--pt-feedback-actor-position, fixed)'
       const currentForm = form.current
       if (currentForm?.isOpen) actor.hide()
       if (restoreFocus) actor.el.focus({ preventScroll: true })
