@@ -1,11 +1,11 @@
 # Nomi surfaces the next useful action on the dashboard
 
-| Field              | Value |
-| ------------------ | ----- |
+| Field              | Value       |
+| ------------------ | ----------- |
 | **Status**         | in-progress |
-| **Issue**          | #1316 |
-| **Spec PR**        | #1680 |
-| **Implementation** | #1838 |
+| **Issue**          | #1316       |
+| **Spec PR**        | #1680       |
+| **Implementation** | #1838       |
 
 ## TLDR
 
@@ -180,13 +180,13 @@ Compatibility: existing routes and server-function fields retain meaning; new fi
 
 ## Resolved assumptions (autonomous defaults)
 
-| #   | Question                                                         | Applied default                                                                                                                                     | Why                                                                                                                                                    |
+| #   | Question                                                         | Applied default                                                                                                                                     | Why                                                                                                                                                                               |
 | --- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | One specification or separate designs per capability?            | One dashboard interaction policy, separately useful implementation slices; no tickets before human design merge.                                    | Independent product/UX specialist, high confidence: selection, suppression and launch share one owner; splitting documents would defer their contract. |
-| 2   | Event eligibility, ranking and repeat behavior?                  | Seven-day windows, confirmed reservations, scoped unread notifications, explicit future itinerary adapter; today first; dismiss occurrence for 24h. | Independent product/UX specialist, high confidence: deterministic bounded rules provide relevant actions without a parallel Reminder system.           |
-| 3   | Does the dashboard already contain every event and notification? | No; initial subset is explicit and later query filters before limits. Only scoped notification list is recipient-safe.                              | Specialist verified five-reservation cap and generic repository limitation against `dashboard.ts`, `reservations.ts`, `notifications.ts`.              |
-| 4   | Chat contract and availability?                                  | Optional internal open-or-focus adapter, minimal authorized entity id, 10s bounded attempt and usable inbox fallback.                               | Independent product/UX specialist, high confidence: no existing AI backend was found and a second one is out of scope.                                 |
-| 5   | Location defaults and provider?                                  | Explicit one-time opt-in only with approved adapter; two-decimal coordinates, 5km/3 results, 15min memory; provider/transmission approval separate. | Independent product/UX specialist, high confidence: avoids background tracking and assumes no commercial/provider authorization.                       |
+| 1   | One specification or separate designs per capability?            | One dashboard interaction policy, separately useful implementation slices; no tickets before human design merge.                                    | Independent product/UX specialist, high confidence: selection, suppression and launch share one owner; splitting documents would defer their contract.                            |
+| 2   | Event eligibility, ranking and repeat behavior?                  | Seven-day windows, confirmed reservations, scoped unread notifications, explicit future itinerary adapter; today first; dismiss occurrence for 24h. | Independent product/UX specialist, high confidence: deterministic bounded rules provide relevant actions without a parallel Reminder system.                                      |
+| 3   | Does the dashboard already contain every event and notification? | No; initial subset is explicit and later query filters before limits. Only scoped notification list is recipient-safe.                              | Specialist verified five-reservation cap and generic repository limitation against `dashboard.ts`, `reservations.ts`, `notifications.ts`.                                         |
+| 4   | Chat contract and availability?                                  | Optional internal open-or-focus adapter, minimal authorized entity id, 10s bounded attempt and usable inbox fallback.                               | Independent product/UX specialist, high confidence: no existing AI backend was found and a second one is out of scope.                                                            |
+| 5   | Location defaults and provider?                                  | Explicit one-time opt-in only with approved adapter; two-decimal coordinates, 5km/3 results, 15min memory; provider/transmission approval separate. | Independent product/UX specialist, high confidence: avoids background tracking and assumes no commercial/provider authorization.                                                  |
 | 6   | Art, motion and empty hero?                                      | Retain original Nomi direction; #1855 supersedes empty-hero placement: no mascot-owned UI or reserved space without a featured trip.                | Specialist requires original SVG/CSS and no overlap; the empty composition retains only its create-trip and atlas actions; prompts and chat remain available on populated heroes. |
 
 ## Architectural review

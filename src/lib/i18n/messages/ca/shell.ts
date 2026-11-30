@@ -438,7 +438,8 @@ const messages = {
     'L’espai ha de conservar un propietari. Primer feu propietari un altre membre.',
   'admin.members.role.notFound':
     'Aquesta persona ja no és a l’espai de treball. La llista s’ha actualitzat.',
-  'admin.members.role.failed': 'No s’ha pogut canviar el rol. Torneu-ho a provar.',
+  'admin.members.role.failed':
+    'No s’ha pogut canviar el rol. Torneu-ho a provar.',
   'admin.members.role.demote.title': 'Voleu canviar el vostre rol?',
   'admin.members.role.demote.admin':
     'Ja no podreu gestionar propietaris de l’espai. Només un altre propietari podrà restaurar el vostre rol.',

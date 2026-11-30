@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
+import { toast } from 'sonner'
 
+import { createFeedbackForm } from '#/components/layout/feedback-form'
 import { MEDIA_LG_UP, MEDIA_SHORT_HEIGHT } from '#/lib/breakpoints'
 import { useLocale, useTranslate } from '#/lib/i18n'
 import { holdsSensitiveLocation } from '#/lib/sentry-scrub'
@@ -87,6 +89,23 @@ export function FeedbackWidget() {
   const widget = useRef<ReturnType<Feedback['createWidget']> | undefined>(
     undefined,
   )
+  const form = useRef<ReturnType<typeof createFeedbackForm> | undefined>(
+    undefined,
+  )
+  const replacementFocus = useRef<HTMLElement | null>(null)
+  useEffect(
+    () => () => {
+      const previous = document.activeElement
+      form.current?.dispose()
+      form.current = undefined
+      const main = document.querySelector<HTMLElement>('main')
+      replacementFocus.current =
+        main && main !== previous && main === document.activeElement
+          ? main
+          : null
+    },
+    [locale, t, offered],
+  )
   useEffect(
     () => () => {
       widget.current?.removeFromDom()
@@ -107,13 +126,18 @@ export function FeedbackWidget() {
     }
 
     let cancelled = false
+    let cleanup: (() => void) | undefined
 
     void feedback().then((integration) => {
       if (cancelled) return
-      const restoreFocus = widget.current?.el.matches(':focus')
+      const restoreFocus =
+        widget.current?.el.matches(':focus') ||
+        (replacementFocus.current !== null &&
+          replacementFocus.current === document.activeElement)
+      replacementFocus.current = null
       widget.current?.removeFromDom()
       const triggerLabel = t('shell.feedback.triggerLabel')
-      widget.current = integration.createWidget({
+      const options = {
         tags: { locale },
         // Keep the native actor in its side lane beside the short planner dock.
         triggerLabel: compact ? '' : triggerLabel,
@@ -147,12 +171,29 @@ export function FeedbackWidget() {
         errorTimeoutText: t('shell.feedback.errorTimeoutText'),
         errorForbiddenText: t('shell.feedback.errorForbiddenText'),
         errorGenericText: t('shell.feedback.errorGenericText'),
-      })
-      if (restoreFocus) widget.current.el.focus({ preventScroll: true })
+      }
+      form.current ??= createFeedbackForm(
+        integration,
+        options,
+        () => widget.current,
+        () => toast.error(t('shell.feedback.errorGenericText')),
+      )
+      widget.current = integration.createWidget(options)
+      const actor = widget.current
+      const currentForm = form.current
+      if (currentForm?.isOpen) actor.hide()
+      if (restoreFocus) actor.el.focus({ preventScroll: true })
+      if (currentForm)
+        actor.el.addEventListener('click', currentForm.open, true)
+      cleanup = () => {
+        if (currentForm)
+          actor.el.removeEventListener('click', currentForm.open, true)
+      }
     })
 
     return () => {
       cancelled = true
+      cleanup?.()
     }
   }, [locale, t, offered, compact])
 

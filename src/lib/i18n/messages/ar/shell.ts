@@ -478,7 +478,8 @@ const messages = {
     'لا يمكنك إجراء هذا التغيير. اطلب من مالك مساحة العمل منح دور المالك أو تغيير مالك.',
   'admin.members.role.lastOwner':
     'يجب أن تحتفظ مساحة العمل بمالك. عيّن عضوًا آخر مالكًا أولًا.',
-  'admin.members.role.notFound': 'لم يعد هذا الشخص في مساحة العمل. جرى تحديث القائمة.',
+  'admin.members.role.notFound':
+    'لم يعد هذا الشخص في مساحة العمل. جرى تحديث القائمة.',
   'admin.members.role.failed': 'تعذّر تغيير الدور. حاول مرة أخرى.',
   'admin.members.role.demote.title': 'هل تريد تغيير دورك؟',
   'admin.members.role.demote.admin':

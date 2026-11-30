@@ -974,16 +974,14 @@ it('keeps review attribution solely in its atomic audit row and survives identit
       },
     },
   })
-  await db
-    .insert(user)
-    .values({
-      id: 'retained-reader',
-      name: 'Reader',
-      email: 'reader@example.test',
-      role: 'user',
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    })
+  await db.insert(user).values({
+    id: 'retained-reader',
+    name: 'Reader',
+    email: 'reader@example.test',
+    role: 'user',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  })
   const readerSession = {
     ...session,
     user: { ...session.user, id: 'retained-reader', role: 'user' },

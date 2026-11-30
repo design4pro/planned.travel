@@ -373,12 +373,18 @@ async function onSubscriptionEvent(
   }
   const subscription = parsed.data
 
-  const organizationId = await organizationForSubscription(runtime, subscription)
+  const organizationId = await organizationForSubscription(
+    runtime,
+    subscription,
+  )
   if (organizationId === null) {
     return outcomeOf(delivery, 'ignored', null)
   }
   if (!(await runtime.subscriptions.organizationExists(organizationId))) {
-    if (workspaceDeletionActivated() && providerSubscriptionBlocksWorkspaceDeletion(subscription)) {
+    if (
+      workspaceDeletionActivated() &&
+      providerSubscriptionBlocksWorkspaceDeletion(subscription)
+    ) {
       // No tenant write occurred. Failed admission must retry this delivery rather than lose it.
       await runtime.tasks.send({
         kind: 'workspace-late-subscription',
@@ -390,8 +396,14 @@ async function onSubscriptionEvent(
     return ignoredForDeletedOrganization(runtime, delivery, organizationId)
   }
 
-  const previous = await runtime.subscriptions.findByOrganization(organizationId)
-  const record = recordForSubscription(runtime, subscription, organizationId, previous)
+  const previous =
+    await runtime.subscriptions.findByOrganization(organizationId)
+  const record = recordForSubscription(
+    runtime,
+    subscription,
+    organizationId,
+    previous,
+  )
 
   if (record === null) {
     // A product this deployment does not sell — legitimate for an organization
@@ -653,7 +665,12 @@ function outcomeOf(
   result: WebhookResult,
   organizationId: string | null,
 ): PolarWebhookOutcome {
-  return { eventId: delivery.eventId, type: delivery.type, result, organizationId }
+  return {
+    eventId: delivery.eventId,
+    type: delivery.type,
+    result,
+    organizationId,
+  }
 }
 
 /**
@@ -707,7 +724,10 @@ function movedState(
  * write already happened, and a retry would redo it — so a send failure is
  * logged rather than thrown.
  */
-async function enqueue(runtime: BillingRuntime, task: BillingTask): Promise<void> {
+async function enqueue(
+  runtime: BillingRuntime,
+  task: BillingTask,
+): Promise<void> {
   try {
     await runtime.tasks.send(task)
   } catch (cause) {
@@ -731,9 +751,8 @@ async function organizationForSubscription(
   const attributed = organizationIdFromSubscription(subscription)
   if (attributed !== null) return attributed
 
-  const bySubscription = await runtime.subscriptions.findByProviderSubscriptionId(
-    subscription.id,
-  )
+  const bySubscription =
+    await runtime.subscriptions.findByProviderSubscriptionId(subscription.id)
   if (bySubscription !== null) return bySubscription.organizationId
 
   const byCustomer = await runtime.subscriptions.findByProviderCustomerId(
@@ -756,7 +775,8 @@ async function recordForOrder(
 
   const attributed = organizationIdFromOrder(order)
   if (attributed !== null) {
-    const byOrganization = await runtime.subscriptions.findByOrganization(attributed)
+    const byOrganization =
+      await runtime.subscriptions.findByOrganization(attributed)
     if (byOrganization !== null) return byOrganization
   }
 

@@ -9,14 +9,24 @@ import { and, asc, count, eq, inArray, ne, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import { ensureDefaultCategories } from './categories'
 import { placeTags, tags, newId } from '#/server/db/schema'
-import { createTenantRepository, prepareTenantInsert, tenantFilter } from './base'
+import {
+  createTenantRepository,
+  prepareTenantInsert,
+  tenantFilter,
+} from './base'
 import {
   taxonomyCapacity,
   taxonomyLimit,
   refuseTaxonomyQuota,
 } from './taxonomy-quota'
 import { isUniqueConstraintViolation, RepositoryError } from './context'
-import { colourSchema, definedOnly, slugSchema, slugify, titleSchema } from './validation'
+import {
+  colourSchema,
+  definedOnly,
+  slugSchema,
+  slugify,
+  titleSchema,
+} from './validation'
 import type { Tag } from '#/server/db/types'
 import type { TenantScope } from './base'
 
@@ -50,7 +60,10 @@ export async function listTags(scope: TenantScope): Promise<Array<Tag>> {
   return tagsRepository.findMany(scope, { orderBy: [asc(tags.name)] })
 }
 
-export async function getTag(scope: TenantScope, tagId: string): Promise<Tag | null> {
+export async function getTag(
+  scope: TenantScope,
+  tagId: string,
+): Promise<Tag | null> {
   return tagsRepository.findById(scope, tagId)
 }
 
@@ -59,7 +72,9 @@ export interface TagUsage extends Tag {
 }
 
 /** Tags ordered by how often they are used — the tag filter rail on the planner. */
-export async function listTagsWithUsage(scope: TenantScope): Promise<Array<TagUsage>> {
+export async function listTagsWithUsage(
+  scope: TenantScope,
+): Promise<Array<TagUsage>> {
   const [rows, usage] = await Promise.all([
     listTags(scope),
     scope.db
@@ -71,7 +86,11 @@ export async function listTagsWithUsage(scope: TenantScope): Promise<Array<TagUs
   const counts = new Map(usage.map((row) => [row.tagId, row.value]))
   return rows
     .map((row) => ({ ...row, placeCount: counts.get(row.id) ?? 0 }))
-    .sort((left, right) => right.placeCount - left.placeCount || left.name.localeCompare(right.name))
+    .sort(
+      (left, right) =>
+        right.placeCount - left.placeCount ||
+        left.name.localeCompare(right.name),
+    )
 }
 
 /* -------------------------------------------------------------------------------------------------
@@ -88,7 +107,10 @@ async function reserveSlug(
     const candidate = attempt === 1 ? base : `${base.slice(0, 74)}-${attempt}`
     const clashes = await tagsRepository.count(
       scope,
-      and(eq(tags.slug, candidate), excludeId ? ne(tags.id, excludeId) : undefined),
+      and(
+        eq(tags.slug, candidate),
+        excludeId ? ne(tags.id, excludeId) : undefined,
+      ),
     )
     if (clashes === 0) {
       return candidate
@@ -127,10 +149,17 @@ export async function updateTag(
   tagId: string,
   input: UpdateTagInput,
 ): Promise<Tag> {
-  return tagsRepository.requireUpdate(scope, tagId, definedOnly(updateTagInput.parse(input)))
+  return tagsRepository.requireUpdate(
+    scope,
+    tagId,
+    definedOnly(updateTagInput.parse(input)),
+  )
 }
 
-export async function deleteTag(scope: TenantScope, tagId: string): Promise<void> {
+export async function deleteTag(
+  scope: TenantScope,
+  tagId: string,
+): Promise<void> {
   await tagsRepository.requireRemove(scope, tagId)
 }
 

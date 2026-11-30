@@ -1,11 +1,11 @@
 # Day detail over the planner map
 
-| Field              | Value |
-| ------------------ | ----- |
+| Field              | Value       |
+| ------------------ | ----------- |
 | **Status**         | implemented |
-| **Issue**          | #124  |
-| **Spec PR**        | #1333 |
-| **Implementation** | #1821 |
+| **Issue**          | #124        |
+| **Spec PR**        | #1333       |
+| **Implementation** | #1821       |
 
 ## TLDR
 
