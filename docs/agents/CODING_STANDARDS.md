@@ -13,7 +13,6 @@ Distilled from docs/SPEC.md §6–§7. The repo overrides this file where they d
 - Generated files are never hand-edited: `src/routeTree.gen.ts` (`pnpm generate-routes`), `drizzle/` (`pnpm db:generate`).
 - Database migrations are additive — a running Worker must survive the migrate-then-deploy window.
 
-
 Release-content contract only: [ADR 0051](../adr/0051-bounded-release-content-contract.md)
 admits exactly seven content/release tables in `repos/content.ts` and `repos/releases.ts`
 with `Database`, separate from the four catalog members and FU-3. Fresh admin permission,

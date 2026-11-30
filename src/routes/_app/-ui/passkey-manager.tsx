@@ -26,6 +26,7 @@ import {
   renameFailureNotice,
 } from '../-lib/passkey-errors'
 import { PasskeyDeleteDialog } from './passkey-delete-dialog'
+import { PASSKEY_NAME_SLOT, PasskeyNameSentence } from './passkey-name-sentence'
 import { PasskeyRenameField } from './passkey-rename-field'
 import { SignInAgain } from './passkey-sign-in-again'
 
@@ -50,6 +51,7 @@ type ListState =
  */
 interface RenameState {
   readonly id: string
+  readonly instance: number
   readonly saving: boolean
   readonly error: PasskeyNotice | null
   readonly attention: number
@@ -57,13 +59,13 @@ interface RenameState {
 
 /**
  * The passkey whose removal dialog is, or was just, on screen. The dialog stays mounted while it
- * closes so its exit and its focus hand-over run; `serial` gives each opening fresh state, and
- * `removed` tells the hand-over whether the opener row still exists.
+ * closes so its exit and its focus hand-over run; `serial` gives each opening fresh state.
  */
 interface Removal {
   readonly passkey: PasskeySummary
   readonly open: boolean
-  readonly removed: boolean
+  readonly outcome: 'cancelled' | 'removed' | 'unavailable' | 'unknown'
+  readonly requiresPassword: boolean
   readonly serial: number
 }
 
@@ -89,6 +91,18 @@ const REMOVED: PasskeyNotice = {
   signInAgain: false,
 }
 
+const REFRESHED: PasskeyNotice = {
+  key: 'settings.passkeys.delete.refreshed',
+  tone: 'neutral',
+  signInAgain: false,
+}
+
+const REMOVAL_UNKNOWN: PasskeyNotice = {
+  key: 'settings.passkeys.delete.unknown',
+  tone: 'neutral',
+  signInAgain: false,
+}
+
 const SAVING: PasskeyNotice = {
   key: 'settings.passkeys.rename.saving',
   tone: 'neutral',
@@ -104,7 +118,7 @@ const HINT_ID = 'passkey-add-hint'
 const HEADING_ID = 'passkey-list-heading'
 const SKELETON_ROWS = 3
 
-async function fetchList(): Promise<ListState> {
+async function fetchList(): Promise<Exclude<ListState, { status: 'loading' }>> {
   const result = await listPasskeys()
   return result.ok
     ? {
@@ -171,6 +185,7 @@ function focusIsInRenameField(): boolean {
 function PasskeyRow({
   passkey,
   rename,
+  removeDisabled,
   registerRenameButton,
   registerRemoveButton,
   onStartRename,
@@ -183,12 +198,13 @@ function PasskeyRow({
   passkey: PasskeySummary
   /** Set only on the row that is in rename mode. */
   rename: RenameState | null
+  removeDisabled: boolean
   registerRenameButton: (element: HTMLButtonElement | null) => void
   registerRemoveButton: (element: HTMLButtonElement | null) => void
   onStartRename: () => void
   onStartRemove: () => void
-  onSubmitName: (value: string, viaKey: boolean) => void
-  onCancelRename: (viaKey: boolean) => void
+  onSubmitName: (value: string, explicit: boolean) => void
+  onCancelRename: (explicit: boolean) => void
   onSignOutFailed: () => void
   signInRef: Ref<HTMLButtonElement>
 }) {
@@ -261,7 +277,6 @@ function PasskeyRow({
       <IconButton
         ref={registerRenameButton}
         data-part="passkey-rename"
-        size="sm"
         icon={<Pencil />}
         label={t('settings.passkeys.rename.action', { name: displayName })}
         onClick={onStartRename}
@@ -269,8 +284,8 @@ function PasskeyRow({
       <IconButton
         ref={registerRemoveButton}
         data-part="passkey-delete"
-        size="sm"
         variant="danger"
+        aria-disabled={removeDisabled || undefined}
         icon={<Trash2 />}
         label={t('settings.passkeys.delete.action', { name: displayName })}
         onClick={onStartRemove}
@@ -295,18 +310,26 @@ export function PasskeyManager() {
   const [enrolling, setEnrolling] = useState(false)
   // Set by the server's own refusal, for a count the list did not predict.
   const [limitHit, setLimitHit] = useState(false)
-  const [status, setStatus] = useState<PasskeyNotice | null>(null)
+  const [status, setStatus] = useState<
+    (PasskeyNotice & { passkeyName?: string }) | null
+  >(null)
   // Bumped by a repeated failure with the same text: a live region only announces a change, so the
   // text node is keyed on this and remounts.
   const [statusTick, setStatusTick] = useState(0)
   const [focusTarget, setFocusTarget] = useState<FocusTarget | null>(null)
   const [rename, setRename] = useState<RenameState | null>(null)
+  const renameInstance = useRef(0)
   // The row whose Rename control takes focus back once its rename mode has closed.
   const [renameFocusId, setRenameFocusId] = useState<string | null>(null)
   const renameButtons = useRef(new Map<string, HTMLButtonElement>())
   const removeButtons = useRef(new Map<string, HTMLButtonElement>())
   const [removal, setRemoval] = useState<Removal | null>(null)
   const removalSerial = useRef(0)
+  // A full list replacement retires saves started against its predecessor.
+  const listGeneration = useRef(0)
+  // A write can make a list read that has already started stale.
+  const listMutation = useRef(0)
+  const pendingRenames = useRef(new Map<string, symbol>())
   // Read by a save that finishes after another row took over rename mode.
   const renameRef = useRef<RenameState | null>(null)
   const addRef = useRef<HTMLButtonElement>(null)
@@ -381,10 +404,16 @@ export function PasskeyManager() {
 
   async function addPasskey(): Promise<void> {
     // Counted before the ceremony, to tell a row it wrote from one already there.
+    const generation = listGeneration.current
+    listMutation.current += 1
     const before = list.status === 'ready' ? list.passkeys.length : null
     setStatus(null)
     setEnrolling(true)
     const result = await registerPasskey()
+    if (listGeneration.current !== generation) {
+      setEnrolling(false)
+      return
+    }
     // No answer reached us (status 0), so the row may or may not be written: the Add button stays
     // busy until the list says which, and the status and focus are set once, after that.
     const lostReply =
@@ -407,6 +436,8 @@ export function PasskeyManager() {
       // A list that never loaded cannot show the new row: read it again.
       if (list.status === 'failed') {
         void fetchList().then((next) => {
+          if (listGeneration.current !== generation) return
+          listGeneration.current += 1
           setList(next)
           // No row to open: rename mode would wait for nothing, and focus has nowhere to go.
           if (next.status !== 'ready') {
@@ -424,9 +455,20 @@ export function PasskeyManager() {
     // Whatever the server said, the list on screen may no longer match it (a reply lost after the
     // row was written, a second tab): read it again, and keep it when the read fails.
     if (lostReply) {
-      const next = await fetchList()
-      if (next.status === 'ready') setList(next)
+      let mutation = listMutation.current
+      let next = await fetchList()
+      // Rename stays available during enrollment. If it commits during a read, read again so the
+      // replacement reflects both writes. Remove and another Add stay inert during this recovery.
+      while (
+        listGeneration.current === generation &&
+        listMutation.current !== mutation
+      ) {
+        mutation = listMutation.current
+        next = await fetchList()
+      }
       setEnrolling(false)
+      if (listGeneration.current !== generation) return
+      if (next.status === 'ready') replaceReadyList(next)
       // The row is there: the write succeeded, so the status must not tell the person to try again.
       if (
         next.status === 'ready' &&
@@ -434,12 +476,21 @@ export function PasskeyManager() {
         next.passkeys.length > before
       ) {
         setStatus(ADDED)
+        // The new editor owns focus even when the replacement retired the focused row.
+        setFocusTarget(null)
         startRename(next.passkeys[0].id)
         return
       }
     } else if (!result.aborted) {
+      const mutation = listMutation.current
       void fetchList().then((next) => {
-        if (next.status === 'ready') setList(next)
+        if (
+          listGeneration.current !== generation ||
+          listMutation.current !== mutation ||
+          next.status !== 'ready'
+        )
+          return
+        replaceReadyList(next)
       })
     }
 
@@ -454,13 +505,42 @@ export function PasskeyManager() {
     setFocusTarget(outcome.notice.signInAgain ? 'signIn' : 'add')
   }
 
+  function replaceReadyList(
+    next: Extract<ListState, { status: 'ready' }>,
+  ): void {
+    listGeneration.current += 1
+    pendingRenames.current.clear()
+    setStatus((previous) => (previous === SAVING ? null : previous))
+    const remaining = new Set(next.passkeys.map(({ id }) => id))
+    const activeRow = document.activeElement?.closest(
+      '[data-part="passkey-row"]',
+    )
+    if (activeRow) {
+      const focused = [...removeButtons.current].find(([, button]) =>
+        activeRow.contains(button),
+      )
+      if (focused && !remaining.has(focused[0])) setFocusTarget('heading')
+    }
+    const editor = renameRef.current
+    if (editor !== null) {
+      if (remaining.has(editor.id)) {
+        if (editor.saving) setRename({ ...editor, saving: false })
+      } else {
+        setRename(null)
+      }
+    }
+    setList(next)
+  }
+
   function startRename(id: string): void {
+    const instance = ++renameInstance.current
     setRename((previous) => {
       // A save is running: the Rename control pressed meanwhile (a blur just started it) must not
       // make the field editable again.
       if (previous?.id === id && previous.saving) return previous
       return {
         id,
+        instance,
         saving: false,
         error: null,
         attention: previous?.id === id ? previous.attention + 1 : 0,
@@ -468,30 +548,43 @@ export function PasskeyManager() {
     })
   }
 
-  function closeRename(id: string, returnFocus: boolean): void {
-    setRename((previous) => (previous?.id === id ? null : previous))
-    // Another row took rename mode while this one saved: focus is theirs now.
-    const otherRowOpen =
-      renameRef.current !== null && renameRef.current.id !== id
-    if (returnFocus && !otherRowOpen) setRenameFocusId(id)
+  function closeRename(editor: RenameState, returnFocus: boolean): void {
+    setRename((previous) =>
+      previous?.instance === editor.instance ? null : previous,
+    )
+    if (returnFocus && renameRef.current?.instance === editor.instance) {
+      setRenameFocusId(editor.id)
+    }
   }
 
   async function submitName(
-    id: string,
+    passkey: PasskeySummary,
     value: string,
-    viaKey: boolean,
+    explicit: boolean,
   ): Promise<void> {
+    const editor = renameRef.current
+    const { id } = passkey
+    if (editor?.id !== id) return
+    const passkeyName = displayNameOf(passkey, i18n)
     setRename((previous) =>
-      previous?.id === id
+      previous?.instance === editor.instance
         ? { ...previous, saving: true, error: null }
         : previous,
     )
     setStatus(SAVING)
+    const generation = listGeneration.current
+    const request = Symbol()
+    pendingRenames.current.set(id, request)
     const result = await renamePasskey(id, value)
-    // Focus follows the person: a key started this save, but they may have clicked elsewhere since.
-    const returnFocus = viaKey && focusIsInRenameField()
+    if (pendingRenames.current.get(id) !== request) return
+    pendingRenames.current.delete(id)
+    if (listGeneration.current !== generation) return
+    // Focus follows the person if they moved away during an explicit save.
+    const sameEditor = renameRef.current?.instance === editor.instance
+    const returnFocus = sameEditor && explicit && focusIsInRenameField()
 
     if (result.ok) {
+      listMutation.current += 1
       setList((previous) =>
         previous.status === 'ready'
           ? {
@@ -502,18 +595,18 @@ export function PasskeyManager() {
             }
           : previous,
       )
-      closeRename(id, returnFocus)
+      closeRename(editor, returnFocus)
       setStatus(SAVED)
       return
     }
 
     const notice = renameFailureNotice(result.failure)
-    if (renameRef.current?.id === id) {
-      // The field is still on screen: the error sits beside it. A save started by a key takes focus
+    if (sameEditor) {
+      // The field is still on screen: the error sits beside it. An explicit save takes focus
       // back into the input; one started by a blur leaves it where the person moved it. The status
       // region says it too, once and without the sign-in action the row already carries.
       setRename((previous) =>
-        previous?.id === id
+        previous?.instance === editor.instance
           ? {
               ...previous,
               saving: false,
@@ -529,16 +622,18 @@ export function PasskeyManager() {
       return
     }
     // Another row took rename mode while this one saved: the status region says so instead.
-    setStatus(notice)
+    setStatus({ ...notice, passkeyName })
     setStatusTick((tick) => tick + 1)
   }
 
   function startRemove(passkey: PasskeySummary): void {
+    if (list.status !== 'ready' || enrolling) return
     removalSerial.current += 1
     setRemoval({
       passkey,
       open: true,
-      removed: false,
+      outcome: 'cancelled',
+      requiresPassword: list.requiresPassword,
       serial: removalSerial.current,
     })
   }
@@ -550,6 +645,8 @@ export function PasskeyManager() {
   }
 
   function passkeyRemoved(id: string): void {
+    listMutation.current += 1
+    pendingRenames.current.delete(id)
     setList((previous) =>
       previous.status === 'ready'
         ? {
@@ -565,26 +662,59 @@ export function PasskeyManager() {
     setRemoval((previous) =>
       previous === null
         ? previous
-        : { ...previous, open: false, removed: true },
+        : { ...previous, open: false, outcome: 'removed' },
     )
   }
 
-  // The dialog closes either by Cancel or Escape, which return to the row's Remove control, or by a
-  // removal, after which the row is gone: focus goes to the header Add button, or to the list
-  // heading when that is disabled, so it never falls to <body>.
+  function reconcileRemoval(outcome: 'unavailable' | 'unknown'): void {
+    listGeneration.current += 1
+    pendingRenames.current.clear()
+    setRename(null)
+    setRenameFocusId(null)
+    setStatus(null)
+    setLimitHit(false)
+    setList(LOADING)
+    setRemoval((previous) =>
+      previous === null ? previous : { ...previous, open: false, outcome },
+    )
+  }
+
+  async function refreshAfterRemoval(
+    outcome: 'unavailable' | 'unknown',
+  ): Promise<void> {
+    const generation = listGeneration.current
+    const next = await fetchList()
+    if (listGeneration.current !== generation) return
+    setList(next)
+    if (next.status === 'ready') {
+      setStatus(outcome === 'unknown' ? REMOVAL_UNKNOWN : REFRESHED)
+      setStatusTick((tick) => tick + 1)
+    } else if (
+      next.notice.signInAgain &&
+      document.activeElement === headingRef.current
+    ) {
+      setFocusTarget('signIn')
+    }
+  }
+
+  // Publish the outcome after the dialog releases focus and the page is accessible again.
   function returnFocusAfterRemove(event: Event): void {
     event.preventDefault()
     let target: HTMLElement | null = headingRef.current
-    if (removal?.removed === true) {
+    if (removal?.outcome === 'removed') {
       if (!addDisabled) target = addRef.current ?? target
-      // Said now, not when the row left: until the dialog is gone the page behind it is hidden
-      // from assistive technology, and a change inside a hidden region is not announced.
       setStatus(REMOVED)
       setStatusTick((tick) => tick + 1)
+    } else if (
+      removal?.outcome === 'unavailable' ||
+      removal?.outcome === 'unknown'
+    ) {
+      void refreshAfterRemoval(removal.outcome)
     } else {
       target = removeButtons.current.get(removal?.passkey.id ?? '') ?? target
     }
     target?.focus()
+    setRemoval(null)
   }
 
   function signOutFailed(): void {
@@ -594,6 +724,7 @@ export function PasskeyManager() {
   }
 
   function retry(): void {
+    listGeneration.current += 1
     setList(LOADING)
     void fetchList().then(setList)
     setFocusTarget('heading')
@@ -639,7 +770,17 @@ export function PasskeyManager() {
               key={statusTick}
               className={status.quiet ? 'sr-only' : undefined}
             >
-              {t(status.key)}
+              {status.passkeyName === undefined ? (
+                t(status.key)
+              ) : (
+                <PasskeyNameSentence
+                  name={status.passkeyName}
+                  sentence={t('settings.passkeys.rename.failedFor', {
+                    name: PASSKEY_NAME_SLOT,
+                    detail: t(status.key),
+                  })}
+                />
+              )}
             </span>
           )}
         </p>
@@ -686,6 +827,7 @@ export function PasskeyManager() {
                   variant="secondary"
                   size="sm"
                   shape="pill"
+                  disabled={enrolling}
                   onClick={retry}
                 >
                   {t('settings.passkeys.error.retry')}
@@ -721,6 +863,7 @@ export function PasskeyManager() {
                 key={passkey.id}
                 passkey={passkey}
                 rename={rename?.id === passkey.id ? rename : null}
+                removeDisabled={enrolling}
                 registerRenameButton={(element) => {
                   if (element === null) renameButtons.current.delete(passkey.id)
                   else renameButtons.current.set(passkey.id, element)
@@ -735,11 +878,12 @@ export function PasskeyManager() {
                 onStartRemove={() => {
                   startRemove(passkey)
                 }}
-                onSubmitName={(value, viaKey) => {
-                  void submitName(passkey.id, value, viaKey)
+                onSubmitName={(value, explicit) => {
+                  void submitName(passkey, value, explicit)
                 }}
-                onCancelRename={(viaKey) => {
-                  closeRename(passkey.id, viaKey)
+                onCancelRename={(explicit) => {
+                  const editor = renameRef.current
+                  if (editor?.id === passkey.id) closeRename(editor, explicit)
                 }}
                 signInRef={signInRef}
                 onSignOutFailed={() => {
@@ -762,19 +906,22 @@ export function PasskeyManager() {
         ) : null}
       </section>
 
-      {removal === null || list.status !== 'ready' ? null : (
+      {removal === null ? null : (
         <PasskeyDeleteDialog
           key={removal.serial}
           passkey={removal.passkey}
-          displayName={displayNameOf(removal.passkey, i18n)}
+          displayName={
+            removal.passkey.name ?? t('settings.passkeys.delete.unnamed')
+          }
           open={removal.open}
-          requiresPassword={list.requiresPassword}
+          requiresPassword={removal.requiresPassword}
           onOpenChange={(open) => {
             if (!open) cancelRemove()
           }}
           onRemoved={() => {
             passkeyRemoved(removal.passkey.id)
           }}
+          onReconcile={reconcileRemoval}
           onCloseAutoFocus={returnFocusAfterRemove}
         />
       )}

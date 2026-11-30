@@ -433,7 +433,8 @@ const messages = {
     'O espaço precisa manter um proprietário. Primeiro torne outro membro proprietário.',
   'admin.members.role.notFound':
     'Esta pessoa não está mais no espaço de trabalho. A lista foi atualizada.',
-  'admin.members.role.failed': 'Não foi possível alterar a função. Tente de novo.',
+  'admin.members.role.failed':
+    'Não foi possível alterar a função. Tente de novo.',
   'admin.members.role.demote.title': 'Alterar sua função?',
   'admin.members.role.demote.admin':
     'Você não poderá mais gerenciar proprietários do espaço. Só outro proprietário poderá restaurar sua função.',

@@ -14,6 +14,47 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Chưa được lên lịch',
+  'gallery.publish.submit': 'Gửi xét duyệt',
+  'gallery.publish.loadFailed': 'Không thể tải bài xuất bản.',
+  'gallery.publish.dialogTitle': 'Chia sẻ chuyến đi này với cộng đồng',
+  'gallery.publish.neverShared': 'Chưa từng chia sẻ',
+  'gallery.publish.inReview': 'Đang xét duyệt',
+  'gallery.publish.preparing': 'Đang chuẩn bị xét duyệt',
+  'gallery.publish.preparationFailed': 'Chuẩn bị thất bại',
+  'gallery.publish.preparingUpdate':
+    'Phiên bản {live} đang công khai; phiên bản {pending} đang được chuẩn bị để xét duyệt.',
+  'gallery.publish.failedUpdate':
+    'Phiên bản {live} đang công khai; chuẩn bị phiên bản {pending} đã thất bại.',
+  'gallery.publish.changesRequested': 'Đã yêu cầu thay đổi',
+  'gallery.publish.published': 'Đã xuất bản',
+  'gallery.publish.withdrawn': 'Đã thu hồi',
+  'gallery.publish.liveAndPending':
+    'Phiên bản {live} đang công khai; phiên bản {pending} đang xét duyệt.',
+  'gallery.publish.stalePreview':
+    'Chuyến đi đã thay đổi hoặc bản xem trước đã hết hạn. Hãy kiểm tra bản xem trước mới trước khi gửi.',
+  'gallery.publish.quotaExceeded':
+    'Đã đạt giới hạn xuất bản. Hãy thu hồi một bài khác để giải phóng chỗ.',
+  'gallery.publish.storageFull':
+    'Không đủ dung lượng trong không gian làm việc để chuẩn bị bài này.',
+  'gallery.publish.submitFailed': 'Không thể gửi chuyến đi này. Hãy thử lại.',
+  'gallery.publish.saved': 'Đã cập nhật bài xuất bản.',
+  'gallery.publish.retry': 'Thử lại',
+  'gallery.publish.submitted': 'Đã gửi',
+  'gallery.publish.curatorNote': 'Ghi chú của biên tập viên',
+  'gallery.publish.copyLink': 'Sao chép liên kết',
+  'gallery.publish.linkCopied': 'Đã sao chép liên kết',
+  'gallery.publish.copyFailed': 'Không thể sao chép liên kết. Hãy thử lại.',
+  'gallery.publish.adminOnly':
+    'Quản trị viên không gian làm việc có thể gửi chuyến đi.',
+  'gallery.publish.update': 'Xuất bản bản cập nhật',
+  'gallery.publish.withdraw': 'Thu hồi',
+  'gallery.publish.withdrawConfirm':
+    'Thu hồi chặn người đọc mới. Không thể thu hồi các bản đã lưu, tải xuống hoặc lưu trong bộ nhớ đệm.',
+  'gallery.publish.confirmWithdrawal': 'Xác nhận thu hồi',
+  'gallery.publish.cancel': 'Hủy',
+  'gallery.publish.saving': 'Đang lưu…',
+
   'gallery.publish.expired':
     'Bản xem trước này đã hết hạn. Hãy tạo bản mới trước khi xác nhận.',
   'gallery.publish.title': 'Xem trước thư viện',
@@ -440,6 +481,7 @@ const messages = {
     'Dự báo: {figures} (cao nhất {max}, thấp nhất {min})',
   'plan.weather.badge.unavailable': 'Không có thông tin thời tiết cho ngày này',
   'plan.weather.badge.loading': 'Đang tải thời tiết',
+  'plan.weather.badge.recordedLabel': 'Đã ghi nhận',
   'plan.weather.badge.recorded': 'Đã ghi nhận: cao nhất {max}, thấp nhất {min}',
   'plan.weather.badge.recordedHigh': 'Đã ghi nhận: cao nhất {max}',
   'plan.weather.badge.recordedLow': 'Đã ghi nhận: thấp nhất {min}',
@@ -463,7 +505,8 @@ const messages = {
   'plan.weather.panel.precipitation': 'Lượng mưa',
   'plan.weather.panel.precipitationTypical': 'Lượng mưa thường gặp mỗi ngày',
   'plan.weather.panel.probability': 'Xác suất {percent}',
-  'plan.weather.panel.wind': 'Gió',
+  'plan.weather.panel.maximumWind': 'Tốc độ gió tối đa',
+  'plan.weather.panel.meanWind': 'Tốc độ gió trung bình',
   'plan.weather.panel.sunrise': 'Mặt trời mọc',
   'plan.weather.panel.sunset': 'Mặt trời lặn',
   'plan.weather.panel.noSunrise': 'Không có mặt trời mọc',
@@ -614,6 +657,22 @@ const messages = {
     'Người khác đã đổi liên kết. Đang hiển thị liên kết hiện tại.',
   'invite.announce.recovered':
     'Đang hiển thị cài đặt liên kết hiện tại. Hãy kiểm tra trước khi thay đổi tiếp.',
+  'plan.dayDetail.label': 'Chi tiết {day}',
+  'plan.dayDetail.minimise': 'Thu gọn chi tiết ngày',
+  'plan.dayDetail.expand': 'Mở rộng chi tiết ngày',
+  'plan.dayDetail.close': 'Đóng chi tiết ngày',
+  'plan.dayDetail.undated': 'Chưa đặt ngày',
+  'plan.dayDetail.stays': 'Lưu trú',
+  'plan.dayDetail.addStay': 'Thêm lưu trú',
+  'plan.dayDetail.noStay': 'Không có lưu trú cho ngày này',
+  'plan.dayDetail.noConfirmation': 'Không có mã xác nhận',
+  'plan.dayDetail.notes': 'Ghi chú',
+  'plan.dayDetail.noNotes': 'Không có ghi chú cho ngày này',
+  'plan.dayDetail.reservations': 'Đặt chỗ',
+  'plan.dayDetail.noReservations': 'Không có đặt chỗ cho ngày này',
+  'plan.dayDetail.readError': 'Không thể tải chi tiết đặt chỗ.',
+  'plan.dayDetail.retry': 'Thử lại',
+  'plan.dayDetail.gone': 'Ngày này không còn khả dụng.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

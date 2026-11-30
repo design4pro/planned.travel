@@ -1745,17 +1745,24 @@ prune, provider usage rollup, completed workspace deletion ledger retention and 
 using `Promise.allSettled`: each job
 runs even if another rejects, and the first rejection is rethrown. Tenant retention is the named
 constant `TENANT_AUDIT_RETENTION_DAYS = 400` (owner confirms), with 200 ids per delete and one
-250-batch cap across workspaces. Watch `deleted`, `batches`, `organizations`, `drained`;
+200-batch scheduled cap across workspaces (the module allows at most 250). The platform audit
+prune also receives 200 batches; provider usage receives one batch of at most 50 hourly rows.
+These invocation-specific limits reserve room under the paid D1 1,000-query ceiling for the
+object passes and ledger retention. Watch `deleted`, `batches`, `organizations`, `drained`;
 `drained: false` is an error requiring investigation. Workspace deletion retention removes at most
 100 `done`/`refused` rows older than 30 days per tick; unfinished rows remain recoverable. Staging
-has neither this weekly slot nor the quarter-hour recovery slot. Backup/export artifact retention remains
-unimplemented and still emits its warning. For a finished trip export that means the "kept for 7
-days" wording holds for the reader, not for the bytes: after seven days the export is neither
-listed nor downloadable and its KV pointer is gone, but the object stays under
-`exports/<org>/<trip>/` until the same trip is exported again, the trip is deleted (the purge
-takes the export keys it can list; an export still running when the trip is deleted writes after
-that listing, and a listing that fails is only logged, so either can leave the object), or the
-weekly export sweep of #1287 is written. Production still has exactly three cron expressions.
+has neither this weekly slot nor the quarter-hour recovery slot. The weekly job also processes
+`exports/` and `trips/` in independent passes. Each pass lists at most one page of ten objects
+and stores its own last processed key in KV, resuming after that key and clearing it at exhaustion.
+Each pass reports inspected, skipped and deleted counts and whether work remains. An export is
+eligible when its R2 upload time is strictly older than seven days, including an incomplete export.
+An upload is eligible at seven days if its exact organization still exists and it has neither a
+tenant-scoped file record nor an existing trip. The upload checks are repeated before deletion;
+uploads under a live trip, including copied covers, remain protected. Upload cleanup delegates
+to the ADR 0050 ledger-aware purge: permanent cancellation fences remain, and failed cleanup
+keeps its charge until storage succeeds and the ledger acknowledges it. File metadata is
+unchanged. Backup retention remains unimplemented and emits a weekly warning. Production still
+has exactly three cron expressions.
 
 **Use this read-back, not `wrangler deployments list`.** That command lists Worker _versions_ —
 id, author, source, deployment time — and never prints a cron expression, so it cannot tell you
@@ -2388,7 +2395,10 @@ the SDK is tree-shaken out of the client bundle entirely.
 | Tracing             | both                            | 10% on production, 100% on staging. Routing spans come from the TanStack Router integration in `src/router.tsx` |
 | Application metrics | Worker                          | `server_fn.failure` counted by kind, and `operation.duration` from anything timed with `Logger.track()`         |
 | Session replay      | browser                         | 10% of sessions, 100% of sessions that hit an error                                                             |
-| User feedback       | browser                         | A floating "Report a problem" button on every page, with an optional screenshot                                 |
+| User feedback       | browser                         | A "Report a problem" button with an optional screenshot                                                         |
+
+On narrow Files screens the feedback button follows the page content, above the space reserved for
+the mobile navigation. Elsewhere it floats in the viewport corner.
 
 **Session replay masks everything by default and that is deliberate.** A replay records the DOM,
 and this DOM holds trip contents, member lists and billing state. `maskAllText`, `maskAllInputs` and
@@ -2573,7 +2583,26 @@ An authorized native account deletion reserves its account before teardown, refu
 is pending, and resumes an interrupted reservation after one minute. Never manually clear a deletion
 reservation or delete pending cleanup records to unblock an account.
 
+## Owner workspace deletion release latch (#1742)
+
+The owner request and late-subscription webhook producers remain disabled in
+`src/server/workspace-deletion/activation.ts`. Do not enable them from merge evidence. Record
+the prior completed consumer deployment revision and time for each target environment, confirm
+both deletion handlers are deployed, and retire every unfenced Worker and in-flight destructive
+execution before activation. Apply the additive receipt-locale migration first. Legacy owner rows
+without supported locale require explicit repair before delivery; no language is guessed.
+No production deployment or activation has been performed by this implementation. See ADR 0048
+and BACKWARD_COMPATIBILITY.md for the delivery and rollback contract.
+
 ## Release history import and editorial review
+
+The authenticated `/settings/releases` reader accepts only verified evidence whose stored
+`release_deployments.target` is exactly `production`. Local-preview, staging and unknown
+values remain invisible; a published pointer alone is insufficient. This is the canonical
+production-target representation for the future separately reviewed evidence adapter, not
+permission to write it. Without that adapter, the reader safely shows its empty state.
+Local browser fixtures simulate production evidence directly in the isolated local database;
+requests cannot select a target or enable preview visibility.
 
 The #1874 operator slice supplies local preview, tested import/review logic and an authenticated
 transport. **Deployed sync remains disabled:** `/api/releases/sync` has neither a trusted Git

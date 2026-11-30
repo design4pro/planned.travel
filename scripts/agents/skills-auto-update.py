@@ -18,9 +18,10 @@ from datetime import datetime, timezone
 
 SOURCE = 'https://github.com/open-mercato/skills.git'
 CONFIG = '.agents/skills-updates.json'
-TARGETS = ['.agents/skills', 'scripts/agents/skills-upstream.json', 'skills-lock.json', 'docs/agents/cezar.md']
+PROVIDER_POLICY = 'scripts/agents/skills-providers.json'
+TARGETS = ['.agents/skills', 'scripts/agents/skills-upstream.json', 'skills-lock.json', PROVIDER_POLICY, 'docs/agents/cezar.md']
 INPUTS = TARGETS + [CONFIG, 'scripts/agents/sync-skills.mjs']
-METADATA = TARGETS[1:3]
+METADATA = TARGETS[1:4]
 REGISTRY = Path(pwd.getpwuid(os.getuid()).pw_dir) / '.local/lib/codex-project/skills-auto-update-projects.json'
 
 
@@ -166,7 +167,12 @@ def validate_installed(root):
     manifest = json.loads(safe_path(root, TARGETS[1]).read_text())
     if not re.fullmatch('[a-f0-9]{40}', manifest.get('sha', '')):
         raise ValueError('Invalid installed skills manifest.')
+    providers = json.loads(safe_path(root, PROVIDER_POLICY).read_text())
+    lock = json.loads(safe_path(root, TARGETS[2]).read_text())
+    if providers.get('version') != 1 or lock.get('version') != 2:
+        raise ValueError('Invalid installed skills provider or lock version.')
     expected = set()
+    managed_skills = set()
     for entry in manifest['files']:
         name = entry['path']
         if not re.fullmatch(r'\.agents/skills/om-[a-z0-9-]+/.+', name):
@@ -180,6 +186,43 @@ def validate_installed(root):
         if actual != entry.get('localSha', entry['sha']):
             raise Deferred(f'Local skill edits must be preserved: {name}')
         expected.add(name)
+        managed_skills.add(name.split('/')[2])
+    locked_skills = lock.get('skills')
+    if not isinstance(locked_skills, dict):
+        raise ValueError('Invalid installed skills lock.')
+    provider_skills = set()
+    for name, entry in locked_skills.items():
+        if name in managed_skills:
+            if (
+                entry.get('source') != 'open-mercato/skills'
+                or entry.get('sourceType') != 'github'
+                or entry.get('commit') != manifest['sha']
+                or entry.get('skillPath') != f'skills/{name}/SKILL.md'
+                or not isinstance(entry.get('computedHash'), str)
+            ):
+                raise ValueError(f'Invalid managed skill lock entry: {name}')
+            skill_root = safe_path(root, f'.agents/skills/{name}')
+            if skill_tree_hash(skill_root) != entry['computedHash']:
+                raise Deferred(f'Managed skill changes must be reviewed: {name}')
+            continue
+        provider = providers.get('sources', {}).get(entry.get('source'))
+        if (
+            not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name)
+            or name == 'impeccable'
+            or not provider
+            or entry.get('sourceType') != provider.get('sourceType')
+            or entry.get('sourceType') != 'github'
+            or entry.get('commit') != provider.get('commit')
+            or entry.get('skillPath') != f'skills/{name}/SKILL.md'
+            or not isinstance(entry.get('computedHash'), str)
+        ):
+            raise ValueError(f'Unapproved provider skill lock entry: {name}')
+        skill_root = safe_path(root, f'.agents/skills/{name}')
+        if skill_tree_hash(skill_root) != entry['computedHash']:
+            raise Deferred(f'Provider skill changes must be reviewed: {name}')
+        provider_skills.add(name)
+    if set(locked_skills) != managed_skills | provider_skills:
+        raise ValueError('The installed skills lock does not match the inventory.')
     skills = safe_path(root, TARGETS[0])
     # Keep the full-tree fingerprint: addon edits must still defer publication.
     fingerprint(skills)
@@ -191,6 +234,10 @@ def validate_installed(root):
                 raise Deferred('The Impeccable addon needs its SKILL.md entry point.')
             continue
         name = str(child.relative_to(root))
+        if child.name in provider_skills:
+            if not child.is_dir():
+                raise Deferred('A pinned provider skill is not a directory.')
+            continue
         if not child.is_dir() or name not in directories:
             raise Deferred('The project skill inventory contains an unknown entry.')
         for path in child.rglob('*'):
@@ -202,6 +249,32 @@ def validate_installed(root):
     if actual != expected:
         raise Deferred('The project skill inventory contains local additions or removals.')
     return manifest['sha']
+
+
+def skill_tree_hash(root):
+    root = Path(root)
+    if root.is_symlink() or not root.is_dir():
+        raise Deferred(f'Provider skill path is not a regular directory: {root}')
+    files = []
+    for current, directories, names in os.walk(root, followlinks=False):
+        current = Path(current)
+        for name in directories:
+            path = current / name
+            if path.is_symlink() or not path.is_dir():
+                raise Deferred(f'Provider skill contains an unsafe path: {path}')
+        for name in names:
+            path = current / name
+            if path.is_symlink() or not path.is_file():
+                raise Deferred(f'Provider skill contains an unsafe path: {path}')
+            files.append(path)
+    relative_files = sorted(path.relative_to(root).as_posix() for path in files)
+    if 'SKILL.md' not in relative_files:
+        raise Deferred(f'Provider skill has no SKILL.md entry point: {root}')
+    digest = hashlib.sha256()
+    for name in relative_files:
+        digest.update(name.encode())
+        digest.update((root / name).read_bytes())
+    return digest.hexdigest()
 
 
 def validate_owned_metadata(root, common):

@@ -84,8 +84,10 @@ const messages = {
   'workspace.createNameRequired': '請輸入工作區名稱。',
   'workspace.createUpgrade':
     '「{workspace}」使用的是免費版，只有付費方案中的工作區才能再建立工作區。如果你的其他工作區屬於付費方案，請切換過去再建立；否則請升級「{workspace}」。',
-  'workspace.createLimitReached': '你所屬的工作區數量已達上限，因此無法再建立新的。',
-  'workspace.createRoleRequired': '只有工作區管理員可以建立工作區。請聯絡此工作區的管理員，或切換到你管理的工作區。',
+  'workspace.createLimitReached':
+    '你所屬的工作區數量已達上限，因此無法再建立新的。',
+  'workspace.createRoleRequired':
+    '只有工作區管理員可以建立工作區。請聯絡此工作區的管理員，或切換到你管理的工作區。',
   'workspace.createFailed': '沒能建立工作區',
   'theme.label': '外觀',
   'theme.light': '淺色',
@@ -96,11 +98,13 @@ const messages = {
   'theme.state.system': '正在跟隨系統',
   'theme.trigger': '主題：{state}。更換主題',
   'language.trigger': '語言：{language}。變更語言',
-  'language.hint': '已記在此裝置上。登入後將使用你帳戶中設定的語言，你可以在設定中變更。',
+  'language.hint':
+    '已記在此裝置上。登入後將使用你帳戶中設定的語言，你可以在設定中變更。',
   'language.announce': '語言已變更為{language}',
   'language.signedIn':
     '你已登入。現在使用你的個人語言或工作空間語言。請在設定中變更。',
-  'language.notApplied': '此瀏覽器沒有儲存你的選擇。請允許此網站使用 Cookie，然後重新選擇。',
+  'language.notApplied':
+    '此瀏覽器沒有儲存你的選擇。請允許此網站使用 Cookie，然後重新選擇。',
   'bell.none': '通知，沒有未讀',
   'bell.unread': { other: '通知，{unread} 則未讀' },
   'inbox.eyebrow': '收件匣',
@@ -326,7 +330,8 @@ const messages = {
   'admin.members.role.demote.confirm': '變更我的角色',
   'admin.members.role.pending': '正在變更角色…',
   'admin.members.role.promote.title': '讓 {name} 成為擁有者？',
-  'admin.members.role.promote.body': '{name} 將擁有與你相同的權力：帳單、成員和設定。擁有者可以降級或移除任何其他擁有者，包括你。',
+  'admin.members.role.promote.body':
+    '{name} 將擁有與你相同的權力：帳單、成員和設定。擁有者可以降級或移除任何其他擁有者，包括你。',
   'admin.members.role.promote.confirm': '設為擁有者',
   'admin.members.role.promote.cancel': '取消',
   'admin.activity.label': '近期動態',
@@ -456,7 +461,8 @@ const messages = {
   'newTrip.peoplePlaceholder': '從工作區中選擇',
   'newTrip.peopleSearch': '依姓名搜尋',
   'newTrip.peopleLoading': '正在載入工作區成員',
-  'newTrip.peopleLoadError': '無法載入工作區成員。請先建立行程，再到其成員頁面加入。',
+  'newTrip.peopleLoadError':
+    '無法載入工作區成員。請先建立行程，再到其成員頁面加入。',
   'newTrip.peopleNone': '目前這個工作區裡只有你一個人。',
   'newTrip.peopleNoneMember': '工作區的擁有者或管理員可以邀請更多人。',
   'newTrip.peopleInvite': '邀請成員加入工作區',
@@ -627,9 +633,11 @@ const messages = {
   'session.noWorkspace':
     '你的帳號還沒有掛在任何工作區上。登出後重新登入，就能把它設好。',
   'session.membershipRemoved': '你在這個工作區的成員資格已被移除。',
-  'session.workspaceChanged': '工作區已在另一個分頁或視窗中切換。沒有儲存任何內容。',
+  'session.workspaceChanged':
+    '工作區已在另一個分頁或視窗中切換。沒有儲存任何內容。',
   'session.workspaceChangedTitle': '工作區已在另一個分頁中切換',
-  'session.workspaceChangedBody': '此分頁顯示的是「{name}」，但工作區已在另一個分頁或視窗中切換。沒有儲存任何內容。',
+  'session.workspaceChangedBody':
+    '此分頁顯示的是「{name}」，但工作區已在另一個分頁或視窗中切換。沒有儲存任何內容。',
   'session.openCurrentWorkspace': '開啟目前的工作區',
   'session.workspaceChangedDismiss': '暫不',
   'session.workspaceCheck': '檢查此工作空間',

@@ -105,7 +105,6 @@ const LOANWORDS: Partial<Record<Locale, ReadonlyArray<string>>> = {
     'modules.transports.mode.bus',
     'modules.transports.mode.taxi',
     'trips.plan.note.icon.ticket',
-    'trips.plan.weather.panel.wind',
   ],
   es: [
     'modules.transports.mode.metro',
@@ -150,7 +149,6 @@ const LOANWORDS: Partial<Record<Locale, ReadonlyArray<string>>> = {
     'modules.transports.mode.taxi',
     'modules.transports.mode.tram',
     'settings.billing.orders.document',
-    'trips.plan.weather.panel.wind',
   ],
   pl: ['costs.category.transport', 'modules.transports.mode.metro'],
   sv: [
@@ -463,6 +461,27 @@ describe('the comparison this gate makes', () => {
 })
 
 describe('the shipped catalogues', () => {
+  it.each([
+    ['cs', 'Tarif, členové a faktury'],
+    ['hu', 'Csomag, tagok és számlák'],
+    ['nl', 'Abonnement, leden en facturen'],
+    ['pl', 'Plan, członkowie i faktury'],
+    ['ru', 'Тариф, участники и счета'],
+    ['sv', 'Abonnemang, medlemmar och fakturor'],
+    ['uk', 'Тариф, учасники та рахунки'],
+  ] as const)(
+    'names workspace members in the %s billing navigation hint',
+    (locale, hint) => {
+      expect(catalogues.get(locale)?.['settings.nav.billing.hint']).toBe(hint)
+    },
+  )
+
+  it('uses the Polish trips label vocabulary in the places quota hint', () => {
+    expect(catalogues.get('pl')?.['settings.billing.quota.placesHint']).toBe(
+      'We wszystkich wyjazdach tej przestrzeni roboczej',
+    )
+  })
+
   it('live under a shipped locale tag and one of the eleven namespaces', () => {
     const strayLocales = new Set<string>()
     const strayNamespaces = new Set<string>()

@@ -119,6 +119,11 @@ export function CategoryFilterBar({
   label,
 }: CategoryFilterBarProps) {
   const t = useAtlasCopy()
+  React.useEffect(() => {
+    const currentIds = new Set(categories.map((category) => category.id))
+    const surviving = selected.filter((id) => currentIds.has(id))
+    if (surviving.length !== selected.length) onChange(surviving)
+  }, [categories, selected, onChange])
   const selectedSet = React.useMemo(() => new Set(selected), [selected])
   // The "All" chip is the first item in the roving order.
   const roving = useRovingFocus({
@@ -144,7 +149,7 @@ export function CategoryFilterBar({
           // `z-map-overlay`, not `z-dropdown`: map chrome sits below the app nav
           // (`--z-nav`), so a filter bar at the top of a map can never paint over
           // the bar the reader navigates with.
-          'absolute top-4 left-1/2 z-map-overlay max-w-[calc(100%-2rem)] -translate-x-1/2',
+          'absolute top-4 start-1/2 z-map-overlay max-w-[calc(100%-2rem)] -translate-x-1/2 rtl:translate-x-1/2',
           'gap-1 overflow-x-auto scrollbar-none',
           className,
         )}

@@ -64,7 +64,11 @@ export async function eraseUserTrips(
   prepareTripRemoval: PrepareTripRemoval,
 ): Promise<ReadonlyArray<string>> {
   assertErasure(scope, userId, formerMemberId)
-  await scrubRows(scope, galleryPreviews, eq(galleryPreviews.actorUserId, userId))
+  await scrubRows(
+    scope,
+    galleryPreviews,
+    eq(galleryPreviews.actorUserId, userId),
+  )
   const workspaceMembers = await scope.db
     .select()
     .from(member)

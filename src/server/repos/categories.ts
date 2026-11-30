@@ -7,15 +7,28 @@
 
 import { and, asc, count, eq, ne, sql } from 'drizzle-orm'
 import { z } from 'zod'
-import { categories, categoryInitializations, places, newId } from '#/server/db/schema'
-import { createTenantRepository, prepareTenantInsert, tenantFilter } from './base'
+import {
+  categories,
+  categoryInitializations,
+  places,
+  newId,
+} from '#/server/db/schema'
+import {
+  createTenantRepository,
+  prepareTenantInsert,
+  tenantFilter,
+} from './base'
 import {
   taxonomyCapacity,
   taxonomyLimit,
   refuseTaxonomyQuota,
 } from './taxonomy-quota'
 import { runAtomicBatch } from './batch'
-import { isUniqueConstraintViolation, NotFoundError, RepositoryError } from './context'
+import {
+  isUniqueConstraintViolation,
+  NotFoundError,
+  RepositoryError,
+} from './context'
 import {
   colourSchema,
   definedOnly,
@@ -28,8 +41,14 @@ import {
 import type { Category } from '#/server/db/types'
 import type { TenantScope } from './base'
 
-export const categoriesRepository = createTenantRepository(categories, 'category')
-const initializations = createTenantRepository(categoryInitializations, 'category initialization')
+export const categoriesRepository = createTenantRepository(
+  categories,
+  'category',
+)
+const initializations = createTenantRepository(
+  categoryInitializations,
+  'category initialization',
+)
 
 /* -------------------------------------------------------------------------------------------------
  * Inputs
@@ -56,9 +75,15 @@ export type UpdateCategoryInput = z.infer<typeof updateCategoryInput>
  * Queries
  * ---------------------------------------------------------------------------------------------- */
 
-export async function listCategories(scope: TenantScope): Promise<Array<Category>> {
+export async function listCategories(
+  scope: TenantScope,
+): Promise<Array<Category>> {
   return categoriesRepository.findMany(scope, {
-    orderBy: [asc(categories.sortOrder), asc(categories.name), asc(categories.id)],
+    orderBy: [
+      asc(categories.sortOrder),
+      asc(categories.name),
+      asc(categories.id),
+    ],
   })
 }
 
@@ -111,7 +136,10 @@ async function reserveSlug(
     const candidate = attempt === 1 ? base : `${base.slice(0, 74)}-${attempt}`
     const clashes = await categoriesRepository.count(
       scope,
-      and(eq(categories.slug, candidate), excludeId ? ne(categories.id, excludeId) : undefined),
+      and(
+        eq(categories.slug, candidate),
+        excludeId ? ne(categories.id, excludeId) : undefined,
+      ),
     )
     if (clashes === 0) {
       return candidate
@@ -172,7 +200,8 @@ export async function moveCategory(
   if (!current) throw new NotFoundError('category', categoryId)
   const offset = direction === 'up' ? -1 : 1
   const neighbor = rows[index + offset]
-  if (!neighbor) throw new RepositoryError('Category order changed.', 'CONFLICT')
+  if (!neighbor)
+    throw new RepositoryError('Category order changed.', 'CONFLICT')
 
   const moved = await scope.db.all<{ id: string }>(sql`
     with ordered as materialized (
@@ -205,7 +234,10 @@ export async function moveCategory(
 }
 
 /** Deleting a category leaves its places behind: the FK is `ON DELETE SET NULL`. */
-export async function deleteCategory(scope: TenantScope, categoryId: string): Promise<void> {
+export async function deleteCategory(
+  scope: TenantScope,
+  categoryId: string,
+): Promise<void> {
   await categoriesRepository.requireRemove(scope, categoryId)
 }
 
@@ -219,14 +251,62 @@ const DEFAULT_CATEGORIES: ReadonlyArray<{
   readonly colour: string
   readonly sortOrder: number
 }> = [
-  { name: 'Landmarks', slug: 'landmarks', icon: 'landmark', colour: '#2F6F5E', sortOrder: 1 },
-  { name: 'Food & drink', slug: 'food-and-drink', icon: 'utensils', colour: '#B26B08', sortOrder: 2 },
-  { name: 'Stays', slug: 'stays', icon: 'bed-double', colour: '#2563EB', sortOrder: 3 },
-  { name: 'Outdoors', slug: 'outdoors', icon: 'trees', colour: '#16794C', sortOrder: 4 },
-  { name: 'Museums', slug: 'museums', icon: 'building-2', colour: '#7C3AED', sortOrder: 5 },
-  { name: 'Nightlife', slug: 'nightlife', icon: 'moon-star', colour: '#C0392B', sortOrder: 6 },
-  { name: 'Shopping', slug: 'shopping', icon: 'shopping-bag', colour: '#B5179E', sortOrder: 7 },
-  { name: 'Transport', slug: 'transport', icon: 'train-front', colour: '#0E7490', sortOrder: 8 },
+  {
+    name: 'Landmarks',
+    slug: 'landmarks',
+    icon: 'landmark',
+    colour: '#2F6F5E',
+    sortOrder: 1,
+  },
+  {
+    name: 'Food & drink',
+    slug: 'food-and-drink',
+    icon: 'utensils',
+    colour: '#B26B08',
+    sortOrder: 2,
+  },
+  {
+    name: 'Stays',
+    slug: 'stays',
+    icon: 'bed-double',
+    colour: '#2563EB',
+    sortOrder: 3,
+  },
+  {
+    name: 'Outdoors',
+    slug: 'outdoors',
+    icon: 'trees',
+    colour: '#16794C',
+    sortOrder: 4,
+  },
+  {
+    name: 'Museums',
+    slug: 'museums',
+    icon: 'building-2',
+    colour: '#7C3AED',
+    sortOrder: 5,
+  },
+  {
+    name: 'Nightlife',
+    slug: 'nightlife',
+    icon: 'moon-star',
+    colour: '#C0392B',
+    sortOrder: 6,
+  },
+  {
+    name: 'Shopping',
+    slug: 'shopping',
+    icon: 'shopping-bag',
+    colour: '#B5179E',
+    sortOrder: 7,
+  },
+  {
+    name: 'Transport',
+    slug: 'transport',
+    icon: 'train-front',
+    colour: '#0E7490',
+    sortOrder: 8,
+  },
 ]
 
 /** Prepare a workspace once; reads stay pure and intentional emptiness survives retries. */
@@ -269,7 +349,9 @@ export async function ensureDefaultCategories(
     ),
     // Also refuse a silently skipped marker before committing the seed.
     scope.db
-      .select({ valid: sql`json(case when not (${unmarked}) then '{}' else '' end)` })
+      .select({
+        valid: sql`json(case when not (${unmarked}) then '{}' else '' end)`,
+      })
       .from(sql`(select 1)`),
   ])
   return listCategories(scope)

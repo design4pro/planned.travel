@@ -51,7 +51,14 @@ test(
       await opener.hover()
       await expect(control).toHaveCSS('opacity', '1')
     }
+    const failures: unknown[] = []
     try {
+      await expect(
+        page.locator('[data-sonner-toast][data-type="success"]'),
+      ).toHaveCount(0, { timeout: 15_000 })
+      await opener.evaluate((button) =>
+        button.scrollIntoView({ block: 'center', behavior: 'instant' }),
+      )
       await opener.click()
       const dialog = page.getByRole('dialog', { name })
       const image = dialog.getByRole('img', { name })
@@ -92,33 +99,39 @@ test(
       await control.click()
       expect((await downloaded).suggestedFilename()).toBe(name)
     } catch (error) {
+      failures.push(error)
       await test.info().attach('preview-primary-error', {
         body: JSON.stringify({
           message: error instanceof Error ? error.message : String(error),
         }),
         contentType: 'application/json',
       })
-      throw error
     } finally {
-      const preview = page.getByRole('dialog', { name, exact: true })
-      if (await preview.count()) {
-        await preview
-          .getByRole('button', { name: 'Close', exact: true })
+      try {
+        const preview = page.getByRole('dialog', { name, exact: true })
+        if (await preview.count()) {
+          await preview
+            .getByRole('button', { name: 'Close', exact: true })
+            .click()
+        }
+        await page
+          .getByRole('button', { name: `Actions for ${name}`, exact: true })
+          .filter({ visible: true })
           .click()
+        await page
+          .getByRole('menuitem', { name: 'Remove file', exact: true })
+          .click()
+        await page
+          .getByRole('dialog')
+          .getByRole('button', { name: 'Remove file', exact: true })
+          .click()
+        await expect(opener).toHaveCount(0)
+      } catch (error) {
+        failures.push(error)
       }
-      await page
-        .getByRole('button', { name: `Actions for ${name}`, exact: true })
-        .filter({ visible: true })
-        .click()
-      await page
-        .getByRole('menuitem', { name: 'Remove file', exact: true })
-        .click()
-      await page
-        .getByRole('dialog')
-        .getByRole('button', { name: 'Remove file', exact: true })
-        .click()
-      await expect(opener).toHaveCount(0)
     }
+    if (failures.length > 0)
+      throw new AggregateError(failures, 'Preview or cleanup failed')
     expect(console().fatal).toEqual([])
   },
 )

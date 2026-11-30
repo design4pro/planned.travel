@@ -791,6 +791,7 @@ placeholder keeps its name in every locale; no key interpolates a translated nou
   expressed in it. **Phase 4's ticket files one issue for it**, stating those two prerequisites and that the work needs a
   planning stage that widens `queue/types.ts` in the wave that owns that file, so triage treats it as a spec task and not a
   ticket; the issue is the work's handle and is not assigned to a stage.
+  The subsequent [Journey book specification](../2026-11-20-export-the-journey-book.md) assigns this work to 06-S8.
 - **The weekly retention cron half** (`worker.ts`, `wrangler.jsonc`): a foundations requirement; Phase 4 files the follow-up.
 - **A planner-toolbar shortcut**, an export for a journal, an export per day, a re-run of an old export, and an email to someone
   other than the requester.
@@ -999,3 +1000,10 @@ whole trip; neither pruning nor storage, allowance or queue shapes change.
 The producer `src/server/fns/exports.ts` already derives `notify` from the session;
 its request tests enforce this. The payload field comment records that clients cannot supply it.
 All copy changes ship in all 23 locales. Implementation PR: #1652.
+
+## Amendment - weekly object retention (#1287)
+
+The weekly slot now removes well-formed export objects older than seven days using their R2
+upload time. It covers incomplete exports and runs independently of the per-trip newest-five
+prune. For the upload pass, the continuation limits and the remaining backup retention gap,
+see [Deployment §11](../../../docs/DEPLOY.md#11-smoke-verification).

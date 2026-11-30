@@ -1265,7 +1265,6 @@ it('keeps a confirmed country cascade actionable and confirmed when the loader r
   )
 })
 
-
 it('offers the shared visit editor and submits a correction without marking again', async () => {
   atlas.loadVisit.mockResolvedValue({
     country: answer({ visit: { visitCount: 1 } }),

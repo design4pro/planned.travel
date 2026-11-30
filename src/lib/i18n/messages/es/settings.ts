@@ -31,6 +31,33 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'Historial de versiones',
+  'nav.releases.hint': 'Descubre las mejoras',
+  'releases.title': 'Historial de versiones',
+  'releases.description':
+    'Mejoras y correcciones publicadas en planned.travel.',
+  'releases.version': 'Versión {version}',
+  'releases.shipped': 'Publicada el {date}',
+  'releases.updated': 'Notas actualizadas el {date}',
+  'releases.features': 'Mejoras',
+  'releases.fixes': 'Correcciones',
+  'releases.empty.title': 'Aún no hay notas de versión',
+  'releases.empty.body':
+    'Aquí aparecerán las mejoras y correcciones publicadas.',
+  'releases.error':
+    'No se pudo cargar el historial de versiones. Inténtalo de nuevo.',
+  'releases.olderError':
+    'No se pudieron cargar las versiones anteriores. Tu lista actual sigue disponible.',
+  'releases.retry': 'Reintentar',
+  'releases.loading': 'Cargando el historial de versiones…',
+  'releases.older': 'Mostrar versiones anteriores',
+  'releases.fallback': 'Estas notas están disponibles en inglés.',
+  'releases.loaded': {
+    one: 'Versiones anteriores cargadas: {value}.',
+    many: 'Versiones anteriores cargadas: {value}.',
+    other: 'Versiones anteriores cargadas: {value}.',
+  },
+
   'workspace.invite.invite': 'Invitar',
   'workspace.invite.resend': 'Reenviar',
   'workspace.invite.revoke': 'Revocar',
@@ -654,15 +681,31 @@ const messages = {
   'passkeys.rename.placeholder': 'Ponle un nombre, como Móvil del trabajo',
   'passkeys.rename.saving': 'Guardando el nombre',
   'passkeys.rename.saved': 'Nombre guardado',
-  'passkeys.rename.failed': 'No se guardó el nombre',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'Cancelar',
+  'passkeys.rename.save': 'Guardar',
+  'passkeys.rename.failed': 'No se ha guardado el nombre. Inténtalo de nuevo.',
+  'passkeys.rename.missing':
+    'No se ha guardado el nombre. Vuelve a cargar la página y comprueba la lista de llaves de acceso.',
+  'passkeys.rename.unknown':
+    'No se pudo confirmar el guardado. Vuelve a cargar la página y revisa tu lista de llaves de acceso.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Eliminar {name}',
   'passkeys.delete.title': '¿Eliminar esta clave de acceso?',
-  'passkeys.delete.body': 'Ya no podrás iniciar sesión con {name}.',
+  'passkeys.delete.body':
+    'Ya no podrás iniciar sesión en esta cuenta con {name}.',
   'passkeys.delete.password': 'Contraseña',
   'passkeys.delete.passwordHint': 'Introduce tu contraseña para confirmar.',
+  'passkeys.delete.unnamed': 'esta llave de acceso sin nombre',
+  'passkeys.delete.savedEntry':
+    'Puede quedar una entrada guardada en tu dispositivo o en tu gestor de contraseñas.',
   'passkeys.delete.confirmOnly':
-    'Tu cuenta no tiene contraseña. Confirma que quieres eliminar esta clave de acceso.',
+    'Puedes seguir usando los otros métodos de inicio de sesión que hayas configurado. Para quitar una llave de acceso, debes haber iniciado sesión recientemente. Si tu sesión es antigua, tendrás que volver a iniciarla.',
+  'passkeys.delete.impersonated':
+    'No puedes quitar una llave de acceso mientras actúas en nombre de otra cuenta.',
+  'passkeys.delete.refreshed':
+    'Esa llave de acceso no estaba disponible. Se ha actualizado la lista.',
+  'passkeys.delete.unknown':
+    'No se pudo confirmar la eliminación. Se actualizó la lista de llaves de acceso.',
   'passkeys.delete.confirm': 'Eliminar clave de acceso',
   'passkeys.delete.cancel': 'Cancelar',
   'passkeys.delete.wrongPassword': 'Esa contraseña no es correcta.',
@@ -812,6 +855,60 @@ const messages = {
     'Actualiza la página para usar las nuevas comprobaciones de seguridad.',
   'twoFactor.security.unavailable':
     'Los cambios de seguridad no están disponibles. Vuelve a cargar para comprobarlo.',
+  'workspace.delete.email.deleted': 'Espacio de trabajo eliminado',
+  'workspace.delete.email.receipt':
+    '{name} se ha eliminado permanentemente. Tu cuenta sigue activa.',
+  'workspace.delete.email.refused': 'Eliminación del espacio rechazada',
+  'workspace.delete.email.refusal': 'No se pudo eliminar {name}. {reason}',
+  'workspace.delete.email.billing-unavailable':
+    'No se pudo verificar la facturación. Inténtalo de nuevo.',
+  'workspace.delete.email.live-subscription':
+    'Una suscripción vigente impide la eliminación.',
+  'workspace.delete.email.has-other-members':
+    'Todavía hay otros miembros en este espacio.',
+  'workspace.delete.email.footer':
+    'Solicitaste la eliminación de este espacio de trabajo.',
+
+  'taxonomy.title': 'Categorías de lugares',
+  'taxonomy.description': 'Organiza los lugares de este espacio de trabajo.',
+  'taxonomy.addCategory': 'Añadir categoría',
+  'taxonomy.readOnly':
+    'Los propietarios y administradores del espacio pueden gestionar las categorías.',
+  'taxonomy.empty':
+    'Aún no hay categorías. Los lugares pueden quedarse sin categoría.',
+  'taxonomy.placeCount': 'Lugares: {count}',
+  'taxonomy.moveUp': 'Subir {name}',
+  'taxonomy.moveDown': 'Bajar {name}',
+  'taxonomy.rename': 'Renombrar {name}',
+  'taxonomy.delete': 'Eliminar {name}',
+  'taxonomy.deleteTitle': '¿Eliminar la categoría {name}?',
+  'taxonomy.deleteImpact': 'Lugares que quedarán sin categoría: {count}.',
+  'taxonomy.deletePreserves':
+    'Los lugares se conservarán. La cantidad puede cambiar mientras otros editan. Los lugares guardados con esta categoría también quedarán sin categoría.',
+  'taxonomy.loadFailed':
+    'No se pudieron cargar las categorías. Inténtalo de nuevo.',
+  'taxonomy.unknownOutcome': 'Comprobando si se guardó el cambio.',
+  'taxonomy.reconcileFailed':
+    'No se pudo confirmar el estado guardado. Recarga antes de volver a intentarlo.',
+  'taxonomy.stale':
+    'Las categorías cambiaron mientras editabas. Revisa la lista actual.',
+  'taxonomy.permissionChanged':
+    'Tus permisos en el espacio cambiaron. Puedes seguir viendo las categorías.',
+  'taxonomy.usage':
+    '{used} de {limit} espacios de categorías y etiquetas usados',
+  'taxonomy.unlimited':
+    'Espacios de categorías y etiquetas usados: {used}. Sin límite.',
+  'taxonomy.limitReached':
+    'Se alcanzó el límite de categorías y etiquetas. Elimina una entrada sin usar antes de añadir otra.',
+  'taxonomy.moved': 'Se ha movido {name}.',
+  'taxonomy.saved': 'Categoría guardada.',
+  'taxonomy.deleted': 'Categoría eliminada. Los lugares se conservaron.',
+  'taxonomy.reload': 'Recargar',
+  'taxonomy.review':
+    'Revisa la lista actual antes de volver a intentarlo. Se conserva tu borrador.',
+  'taxonomy.colourInvalid': 'Introduce un color hexadecimal, como #3b82f6.',
+  'taxonomy.categoryRemoved':
+    'Esta categoría se eliminó. Elige otra o deja el lugar sin categoría.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -47,16 +47,16 @@ producer for the export handler, no feed endpoint, no weather anything.
 
 ### The eight rows
 
-| Row      | Stage        | Wave | Moves                                                                     |
-| -------- | ------------ | ---- | ------------------------------------------------------------------------- |
-| `DOC-01` | `06-S1`      | 1    | partial → done                                                            |
-| `DOC-03` | `06-S2`      | 2    | absent → done                                                             |
-| `DOC-06` | `06-S3`      | 2    | partial → done for the trip plan; the journey book stays open and unowned |
-| `DOC-02` | `06-S4`      | 3    | partial → done                                                            |
-| `DOC-07` | `06-S5`      | 3    | absent → done                                                             |
-| `DOC-04` | `06-S6`      | 4    | partial → done, both entry points: the file side and the booking side     |
-| `DOC-08` | `06-S7`      | 6    | absent → done, unblocked by ADR 0038                                      |
-| `DOC-05` | **no stage** | —    | out-of-scope; see below                                                   |
+| Row      | Stage            | Wave | Moves                                                                 |
+| -------- | ---------------- | ---- | --------------------------------------------------------------------- |
+| `DOC-01` | `06-S1`          | 1    | partial → done                                                        |
+| `DOC-03` | `06-S2`          | 2    | absent → done                                                         |
+| `DOC-06` | `06-S3`, `06-S8` | 2, 7 | Trip plan delivered by 06-S3; Journey book planned by 06-S8           |
+| `DOC-02` | `06-S4`          | 3    | partial → done                                                        |
+| `DOC-07` | `06-S5`          | 3    | absent → done                                                         |
+| `DOC-04` | `06-S6`          | 4    | partial → done, both entry points: the file side and the booking side |
+| `DOC-08` | `06-S7`          | 6    | absent → done, unblocked by ADR 0038                                  |
+| `DOC-05` | **no stage**     | —    | out-of-scope; see below                                               |
 
 **`DOC-05` is excluded from this plan and is planned nowhere in it.** It is the connection to a
 photo library running on the operator's own private network, and it is one of the ten hosted-model
@@ -552,13 +552,11 @@ still in R2. Three rules, and the third is the one that stops the trash from bec
    `purgeFile` and `emptyTrash` first purges that trip's rows whose `deleted_at` is older than the
    window, capped at 25 objects per call so one request cannot turn into an unbounded R2 loop. A
    loader that deletes rows while rendering a page is a worse bug than a late sweep.
-3. **The correct long-term home is the weekly retention cron, and it does not exist.**
-   `wrangler.jsonc:113` declares `"17 4 * * 1"` with the comment "Weekly retention prune of expired
-   backups and export artifacts", and `src/server/worker.ts:60-66` answers it with
-   `logger.warn('cron has no handler yet')`. Wiring it is a foundations requirement — the Worker
-   entry is a shared path — and it is stated here rather than taken: a workspace-wide sweep would
-   also close the orphaned-object leak from the area brief. Until it lands, rule 2 is what makes rule
-   1 true, and rule 1 is not claimed to hold for a trip nobody opens.
+3. **The weekly retention cron handles orphan uploads.** Its sweep removes sufficiently old
+   objects only when both the file record and trip are absent in the key's existing organization.
+   Ledger-owned objects use the shared storage cleanup, preserving permanent cancellation fences
+   and acknowledging released charges only after storage succeeds (ADR 0050).
+   The per-trip write-path sweep still owns the trash window for recorded files.
 
 **Trashed bytes keep counting against the plan, and that is a rule rather than an oversight.**
 `getStorageUsage` sums every row in the tenant, trashed or not, and this stage does not change it.
@@ -791,13 +789,8 @@ distance between a finished piece of infrastructure and a thing a traveller can 
   gap**: "`repo-platform.md` §4 confirms nothing enqueues it and there is no UI trigger". A complete
   queue handler with no producer is not a half-built feature, it is a whole feature nobody can reach,
   and this stage builds the producer and the entry point it was missing.
-- **The journey-book variant of `DOC-06` is left OPEN, owned by nobody, and named here as unowned.**
-  The row's name also asks for "journey book (A4 landscape, count-driven photo layouts)". This stage
-  does not build it and **does not defer it to another stage either**, because the only candidate,
-  `08-S7` (`08-product-modules.md`, wave 2, which closes `ADD-08`), plans no export of any kind: it
-  never mentions PDF, this row, or this stage. Writing "deferred to `08-S7`" would have marked a
-  behaviour done in this plan while it was planned in neither — which is precisely the defect this
-  file was rejected for at `06-S6`, and it is not going to be repeated here in different words.
+- **The Journey book portion of `DOC-06` is outside 06-S3 and is owned by [06-S8](#stage-06-s8--export-the-journey-book).**
+  08-S7 delivers Journey authoring and reading, which the export uses.
 
 **Why the journey book is genuinely a different piece of work rather than a section this stage could
 have added, in two measurements.** Both are properties of `src/server/queue/types.ts`, which this
@@ -813,12 +806,8 @@ stage must not edit — `00-S4` (`00-foundations.md`, wave 0) and `07-S8`
    stages hold, and this stage's own rule — one payload schema, never a second — forbids the obvious
    workaround of declaring a parallel one in `fns/`.
 
-So the honest disposition is **open, with an owner to be assigned**: a later stage must widen
-`exportDocumentSchema` in the wave that owns `queue/types.ts`, and mount its entry point on the
-journal screen in a wave `08-S3` (w1), `08-S7` (w2) and `08-S10` (w3) do not hold — wave 4 or later
-for `src/routes/_app/journey/$journeyId.tsx`. That is a stage-shaped piece of work and it is written
-down here so the next planning round can carve it, rather than being hidden inside a row this plan
-calls done.
+06-S8 owns the separate queue discriminator and in-process Journey document, with the consumer
+deployed before the producer. Its Journey screen changes follow 08-S3, 08-S7 and 08-S10.
 
 `gap-rows.json` records `DOC-06 → ADD-07`. That edge is carried entirely by the open journey-book
 variant; the trip-plan export reads trips, days, assignments, places and reservations, none of which
@@ -890,12 +879,11 @@ configured (`pdf-export.ts:20-27, 133-155`). Three rules:
    at most the five newest and deletes the rest. Bounded by construction — one `list` and a handful
    of `delete` calls, inside a queue consumer that may run for minutes — and self-healing: a trip
    exported twice a day converges on five artifacts rather than growing.
-3. **A workspace-wide sweep is a foundations requirement, stated and not taken.** `wrangler.jsonc:113`
-   already declares `"17 4 * * 1"` as the "weekly retention prune of expired backups and export
-   artifacts" and `src/server/worker.ts:60-66` answers it with `logger.warn('cron has no handler yet')`.
-   Wiring it needs the Worker entry, which is a shared path. Rule 2 makes the policy true for every
-   trip that is exported again; the cron is what would make it true for a trip exported once and
-   never revisited, and for the orphaned upload objects named in the area brief.
+3. **The existing weekly retention slot provides the age sweep.** It deletes export objects
+   strictly older than seven days by their R2 upload time, independently of the per-trip newest-five
+   policy. The same slot checks for orphan uploads in a separate bounded pass. An upload is eligible
+   at seven days only if the organization exists and both its trip and its file record are absent.
+   This protects copied covers and all uploads under existing trips.
 
 The published storage number stays honest under all three, because export artifacts are **not**
 counted by `getStorageUsage` — that sums `trip_files` rows, and an export writes none. Stated so
@@ -1142,11 +1130,8 @@ The `docs/SPEC.md` §2 visual clauses, ticked for every surface this stage ships
   artifact by its real format rather than promising a PDF it may not have. Adding the binding is a
   cost-model change and the user's decision; it improves fidelity and changes nothing this stage
   builds.
-- **The journey-book variant of `DOC-06` is open and unowned**, for the two schema reasons measured
-  under **Reference rows**. Disposition: **defer, with no owner named**, because naming an owner that
-  has not planned the work is what turns a deferral into a lie. It blocks nothing this stage ships —
-  the trip-plan document is a complete, reachable feature on its own — and it is carried out of this
-  plan as work for the next planning round rather than left implied by a row's status.
+- **The Journey book portion of `DOC-06` is assigned to [06-S8](#stage-06-s8--export-the-journey-book).**
+  The trip plan stays in 06-S3.
 - **`12-verification-protocol.md` §7.2 and §7.3** are inherited as `06-S1` records them: this stage
   baselines the same trip tab.
 
@@ -2504,6 +2489,26 @@ by moving the spec to `implemented/`.
 
 ---
 
+## Stage 06-S8 — Export the Journey book
+
+`06-S8` · Wave 7 · effort **L**.
+
+Own the Journey book portion of DOC-06. Follow 00-S4 and 07-S8 for the shared queue
+contract and 08-S3, 08-S7 and 08-S10 for the Journey screen. Deploy the additive consumer
+before the producer, connect the private text-book flow, then add the count-driven photo
+layout and enable admission after verification.
+
+Journey PDF and normalized-photo writes use the shared quota-bearing R2 ledger
+and cancellation fences in ADR 0050. No stage slice writes export bytes outside
+that admission lifecycle or publishes a ready object before settlement.
+
+Owned paths include `src/server/queue/types.ts`, `src/server/queue/consumer.ts` and
+`src/routes/_app/journey/$journeyId.tsx` in this wave. The
+[Journey book specification](../../.ai/specs/2026-11-20-export-the-journey-book.md)
+defines the contract, acceptance, security review and dependent slices.
+
+---
+
 ## Cross-plan collisions
 
 Two stages in the same wave that both take an exclusive disposition on one file clobber each other,
@@ -2584,6 +2589,7 @@ invisible to the check:
 | `06-S5` | 3    | L      | `DOC-07` |
 | `06-S6` | 4    | M      | `DOC-04` |
 | `06-S7` | 6    | L      | `DOC-08` |
+| `06-S8` | 7    | L      | `DOC-06` |
 
 **The four stages the report says have no parseable wave are not in this file.** `11-S1`, `11-S2` and
 `11-S3` belong to the register plan, which writes its wave in prose rather than in the `` `id` · Wave
