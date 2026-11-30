@@ -5,7 +5,7 @@ import { useSession } from '../helpers/session'
 const test = browserTest()
 test.configure({ timeout: 120_000 })
 
-test('feedback returns focus after Cancel and Escape @chromium-only', async ({
+test('feedback returns focus after Cancel and Escape @chromium-only @feedback-sdk', async ({
   page,
 }) => {
   await page.goto('/login')
@@ -39,7 +39,7 @@ test('feedback returns focus after Cancel and Escape @chromium-only', async ({
   await expect(cancel).toBeVisible()
 })
 
-test('feedback preserves its draft across compact resizing @chromium-only', async ({
+test('feedback preserves its draft across compact resizing @chromium-only @feedback-sdk', async ({
   page,
   context,
   baseURL,

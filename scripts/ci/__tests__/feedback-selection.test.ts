@@ -470,9 +470,13 @@ describe('feedback CI coverage', () => {
           1,
         )
         const selected = focused.filter((entry) => entry.kind === 'test')
-        expect(selected).toHaveLength(1)
-        expect(selected[0]?.disposition).toBe('run')
-        expect(selected[0]?.file).toBe('e2e/browser/day-detail.e2e.ts')
+        expect(
+          selected.map((entry) => [entry.file, entry.disposition]).sort(),
+        ).toEqual([
+          ['e2e/browser/day-detail.e2e.ts', 'run'],
+          ['e2e/browser/feedback-focus.e2e.ts', 'run'],
+          ['e2e/browser/feedback-focus.e2e.ts', 'run'],
+        ])
       }
       const combined = [...shard1, ...shard2, ...focused].filter(
         (entry) => entry.kind === 'test',

@@ -58,9 +58,12 @@ mixed selectors are rejected. The retained `-g` alias maps to `--grep`; filter
 patterns remain single arguments and are never treated as file selectors. Never
 run against an arbitrary remote database.
 
-Ordinary local runs, baseline CI shards and nightly WebKit do not select the
-`@feedback-sdk` journey. Baseline CI and nightly retain the no-DSN application
-build. Run the real SDK journey separately against its throwaway collector:
+Ordinary local runs, baseline CI shards and nightly WebKit do not select
+`@feedback-sdk` journeys. Baseline CI and nightly retain the no-DSN application
+build. Tag every SDK-dependent journey so it runs in the dedicated lane:
+`day-detail.e2e.ts` covers compact controls and submission, while
+`feedback-focus.e2e.ts` covers dismissal focus and draft-preserving resizing.
+Run the real SDK journeys separately against their throwaway collector:
 
 ```sh
 node scripts/ci/feedback-e2e.ts
