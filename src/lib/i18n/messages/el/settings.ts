@@ -465,6 +465,7 @@ const messages = {
   'billing.quota.over.places': 'Υπέρβαση του ορίου μερών κατά {value}',
   'billing.quota.noLimit': 'Κανένα όριο σε αυτό το πλάνο',
   'billing.quota.used': '{quota} σε χρήση',
+  'billing.quota.value': '{used} από {limit}',
   'billing.quota.over.seats': {
     one: '{value} θέση πάνω από το όριο αυτού του πλάνου',
     other: '{value} θέσεις πάνω από το όριο αυτού του πλάνου',
