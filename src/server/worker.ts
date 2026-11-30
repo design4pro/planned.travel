@@ -197,15 +197,26 @@ export default Sentry.withSentry((env: Cloudflare.Env) => sentryOptions(env), {
           const retention = {
             bucket: env.FILES,
             checkpoints: env.KV,
-            ownership: createRetentionOwnership(db),
+            ownership: createRetentionOwnership(db, env.FILES),
             logger,
             now: now.getTime(),
           }
           const outcomes = await Promise.allSettled([
             pruneCompletedWorkspaceDeletions(db, now),
-            prunePlatformAuditLog(db, PLATFORM_SYSTEM_ACTOR, logger, { now }),
-            rollUpProviderUsage(db, PLATFORM_SYSTEM_ACTOR, logger, { now }),
-            pruneTenantAuditLog(db, PLATFORM_SYSTEM_ACTOR, logger, { now }),
+            // Keep the combined worst-case D1 demand below 1,000 queries.
+            prunePlatformAuditLog(db, PLATFORM_SYSTEM_ACTOR, logger, {
+              now,
+              maxBatches: 200,
+            }),
+            rollUpProviderUsage(db, PLATFORM_SYSTEM_ACTOR, logger, {
+              now,
+              maxBatches: 1,
+              batchSize: 50,
+            }),
+            pruneTenantAuditLog(db, PLATFORM_SYSTEM_ACTOR, logger, {
+              now,
+              maxBatches: 200,
+            }),
             pruneDeadLetters(bindings.FILES, logger, {
               now,
               retentionDays: resolveDeadLetterRetentionDays(

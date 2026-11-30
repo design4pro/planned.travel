@@ -636,7 +636,8 @@ owner confirms), then removed by the wired weekly retention slot in `src/server/
 `audit/retention.ts` discovers organisation ids without a session and calls `pruneAuditLog(scope,
 now)` through a tenant scope with the reserved member placeholder `system:tenant-audit-retention`.
 The prune derives the cutoff internally; the boundary itself is kept. Deletes name at most 200
-ids each with one 250-batch cap across every workspace. Counts and `drained` are logged, with
+ids each; the module allows 250 batches across every workspace, while the shared weekly
+scheduler supplies a 200-batch cap to reserve D1 capacity for sibling jobs. Counts and `drained` are logged, with
 error severity when work remains. No entry about the prune is written. There is no delete control
 for individual audit entries. The trip history, overview activity list and action-count chart
 stop showing activity older than 400 days once pruned. Showing the window on the administration

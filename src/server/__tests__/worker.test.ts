@@ -5,11 +5,16 @@ import type * as CatalogAudit from '../catalog/audit'
 import type * as CatalogProviderUsage from '../catalog/provider-usage'
 import type * as DeadLetterRetention from '../queue/dead-letter-retention'
 import type * as Observability from '../observability/logger'
+import type * as TenantAuditRetention from '../audit/retention'
+import type * as WeeklyRetention from '../storage/weekly-retention'
+import type * as WorkspaceDeletionLedger from '../workspace-deletion/ledger'
 import type { LogContext, LogFields, LogRecord } from '#/server/observability'
+import type { Database } from '#/server/db/types'
 
 const harness = vi.hoisted(() => {
   const records: Array<LogRecord> = []
   return {
+    database: undefined as Database | undefined,
     records,
     sink: {
       write(record: LogRecord): void {
@@ -48,7 +53,9 @@ vi.mock('@tanstack/react-start/server', () => ({
   defaultStreamHandler: (): Response => new Response(null),
 }))
 
-vi.mock('../db/client', () => ({ createDb: () => ({ name: 'platform-db' }) }))
+vi.mock('../db/client', () => ({
+  createDb: () => harness.database ?? { name: 'platform-db' },
+}))
 
 vi.mock('../storage/weekly-retention', () => ({
   pruneWeeklyObjects: harness.objectPrune,
@@ -237,7 +244,7 @@ describe('the weekly retention slot', () => {
     expect(db).toEqual({ name: 'platform-db' })
     expect(actor).toBe(PLATFORM_SYSTEM_ACTOR)
     expect(logger).toBeDefined()
-    expect(options).toEqual({ now: new Date(SCHEDULED_AT) })
+    expect(options).toEqual({ now: new Date(SCHEDULED_AT), maxBatches: 200 })
     // The prune reports its own row count; the branch adds nothing about it.
     expect(
       harness.records.filter((record) =>
@@ -299,7 +306,11 @@ describe('the weekly retention slot', () => {
     expect(db).toEqual({ name: 'platform-db' })
     expect(actor).toBe(PLATFORM_SYSTEM_ACTOR)
     expect(logger).toBeDefined()
-    expect(options).toEqual({ now: new Date(SCHEDULED_AT) })
+    expect(options).toEqual({
+      now: new Date(SCHEDULED_AT),
+      maxBatches: 1,
+      batchSize: 50,
+    })
   })
 
   it('still runs the rollup when the audit prune rejects, which is the week it matters', async () => {
@@ -455,10 +466,130 @@ describe('tenant audit weekly retention', () => {
       { name: 'platform-db' },
       PLATFORM_SYSTEM_ACTOR,
       expect.anything(),
-      { now: new Date(SCHEDULED_AT) },
+      { now: new Date(SCHEDULED_AT), maxBatches: 200 },
     )
     expect(harness.rollUp).toHaveBeenCalledTimes(1)
   })
+
+  it('keeps a fully backlogged weekly invocation below the paid D1 query ceiling', async () => {
+    const { createHarness } = await import('../repos/__tests__/harness')
+    const { auditLog, platformAuditLog, providerUsage } =
+      await import('../db/schema')
+    const { createTrip, deleteTrip } = await import('../repos/trips')
+    const { recordFile } = await import('../repos/files')
+    const { fakeBucket } = await import('../storage/__tests__/fake-bucket')
+    const audit = await vi.importActual<typeof CatalogAudit>('../catalog/audit')
+    const usage = await vi.importActual<typeof CatalogProviderUsage>(
+      '../catalog/provider-usage',
+    )
+    const tenantAudit =
+      await vi.importActual<typeof TenantAuditRetention>('../audit/retention')
+    const objects = await vi.importActual<typeof WeeklyRetention>(
+      '../storage/weekly-retention',
+    )
+    const deletion = await vi.importActual<typeof WorkspaceDeletionLedger>(
+      '../workspace-deletion/ledger',
+    )
+    const database = await createHarness()
+    try {
+      const tenant = await database.seedTenant('weekly-budget')
+      const old = new Date(SCHEDULED_AT - 401 * 86_400_000)
+      // More rows than every scheduled cap: each job must exhaust its budget.
+      for (let start = 0; start < 50_005; start += 5) {
+        await database.db.insert(platformAuditLog).values(
+          Array.from({ length: 5 }, () => ({
+            actorKind: 'system' as const,
+            action: 'platform.user.unbanned' as const,
+            entityType: 'user' as const,
+            createdAt: old,
+          })),
+        )
+        await database.db.insert(auditLog).values(
+          Array.from({ length: 5 }, () => ({
+            organizationId: tenant.organizationId,
+            action: 'trip.created',
+            createdAt: old,
+          })),
+        )
+      }
+      for (let index = 0; index < 51; index++) {
+        await database.db.insert(providerUsage).values({
+          provider: 'resend',
+          operation: `weekly-${index}`,
+          grain: 'hour',
+          bucket: '2020-01-01T00',
+          calls: 1,
+        })
+      }
+      const bucket = fakeBucket()
+      for (let index = 0; index < 11; index++) {
+        const trip = await createTrip(tenant.scope, { title: `Trip ${index}` })
+        const key = `trips/${tenant.organizationId}/${trip.id}/old.jpg`
+        await recordFile(tenant.scope, {
+          tripId: trip.id,
+          storageKey: key,
+          filename: 'old.jpg',
+          contentType: 'image/jpeg',
+          sizeBytes: 4,
+        })
+        await deleteTrip(tenant.scope, trip.id)
+        bucket.objects.set(key, { body: 'data', uploaded: old })
+        bucket.objects.set(
+          `exports/${tenant.organizationId}/${trip.id}/old.pdf`,
+          { body: 'pdf', uploaded: old },
+        )
+      }
+      harness.database = database.db
+      harness.prune.mockReset().mockImplementation(audit.prunePlatformAuditLog)
+      harness.rollUp.mockReset().mockImplementation(usage.rollUpProviderUsage)
+      harness.tenantPrune
+        .mockReset()
+        .mockImplementation(tenantAudit.pruneTenantAuditLog)
+      harness.objectPrune
+        .mockReset()
+        .mockImplementation(objects.pruneWeeklyObjects)
+      harness.deletionPrune
+        .mockReset()
+        .mockImplementation(deletion.pruneCompletedWorkspaceDeletions)
+      harness.deadLetters.mockReset().mockResolvedValue({ drained: true })
+      database.statements.length = 0
+      await worker.scheduled(
+        controller(RETENTION_CRON),
+        {
+          ...env,
+          FILES: bucket,
+          KV: {
+            get: async () => null,
+            put: async () => undefined,
+            delete: async () => undefined,
+          },
+        } as unknown as Cloudflare.Env,
+        executionContext(),
+      )
+
+      expect(database.statements.length).toBeGreaterThan(500)
+      expect(database.statements.length).toBeLessThan(1_000)
+      expect(
+        await database.db.select().from(platformAuditLog),
+      ).not.toHaveLength(0)
+      expect(await database.db.select().from(auditLog)).not.toHaveLength(0)
+      expect(bucket.listCalls).toHaveLength(2)
+      expect(bucket.calls.flat()).toHaveLength(20)
+    } finally {
+      harness.database = undefined
+      harness.prune.mockReset().mockResolvedValue(undefined)
+      harness.rollUp.mockReset().mockResolvedValue(undefined)
+      harness.tenantPrune.mockReset().mockResolvedValue({
+        deleted: 0,
+        batches: 0,
+        organizations: 0,
+        drained: true,
+      })
+      harness.objectPrune.mockReset().mockResolvedValue(undefined)
+      harness.deletionPrune.mockReset().mockResolvedValue(0)
+      database.close()
+    }
+  }, 60_000)
   it('rethrows tenant pruning failure after starting every sibling', async () => {
     const failure = new Error('tenant prune failed')
     harness.prune.mockReset().mockResolvedValue({ drained: true })

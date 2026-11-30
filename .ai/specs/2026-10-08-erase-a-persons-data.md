@@ -247,21 +247,21 @@ pending invitations disappeared.
 
 #### 6. Stores outside D1
 
-| Store                                                                                 | Holds                                                                                   | Outcome                                                                                                                                                                                                                      |
-| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R2 `trips/<org>/<trip>/…` (files, covers)                                             | Trip files; metadata `uploadedBy`                                                       | Removed with a deleted trip (`trip-purge`) and with a deleted workspace (prefix sweep). Kept for shared trips, metadata rewritten.                                                                                           |
+| Store                                                                                 | Holds                                                                                   | Outcome                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| R2 `trips/<org>/<trip>/…` (files, covers)                                             | Trip files; metadata `uploadedBy`                                                       | Removed with a deleted trip (`trip-purge`) and with a deleted workspace (prefix sweep). Kept for shared trips, metadata rewritten.                                                                                                                                                               |
 | R2 `exports/<org>/<trip>/…`                                                           | Plan exports                                                                            | Swept with the workspace prefix and removed with a deleted trip (`trip-purge` takes the export keys it can list). `requestTripExport` enqueues the `pdf-export` handler, which writes them (and a KV `export:<taskId>` record); nothing removes a finished export by age, #1287 owns that sweep. |
-| R2 journey photo keys                                                                 | Journey photos (no production writer; keys are caller-chosen, no org segment)           | Collected from `journey_photos` before the rows go; swept by key.                                                                                                                                                            |
-| R2 `avatars/<org>/<user>`                                                             | Portrait (plan 09; not written today)                                                   | Swept by key when it exists.                                                                                                                                                                                                 |
-| R2 `dead-letter/<date>/<id>.json`                                                     | Whole failed message bodies (emails with token URLs, `requestedBy`), **no org segment** | Not scanned per person. A date-prefixed retention deleter is a **prerequisite slice**; the erasure's own envelopes carry no user id.                                                                                         |
-| KV `SESSIONS`: session blobs, `active-sessions-<userId>`                              | User row, ip, user agent                                                                | Purged by key before anything else (the console's `clearSessionCache` / `endSessionIndex`).                                                                                                                                  |
-| KV `KV`: `billing:discount-attempts:u:<userId>`                                       | A counter                                                                               | Purged by key.                                                                                                                                                                                                               |
-| KV `KV`: `import:booking-import:…` (24 h), `task:done:…` (24 h), `task:dead:…` (14 d) | `requestedBy`; envelope ids embedding user ids                                          | Left to expire. **Residual stated:** at most 14 days.                                                                                                                                                                        |
-| KV rate-limit counters `<ip>                                                          | <path>`                                                                                 | An IP, no user                                                                                                                                                                                                               | Left to expire. |
-| Durable Object `TripRoom` (one per trip)                                              | Entity fields and commit log stamped `by: <userId>`; presence in socket attachments     | Reset for every trip the person touched, shared or deleted alike: close sockets, `deleteAll`; D1 is the record and the room rebuilds. An active room never clears itself, so waiting for the 7-day idle erase is not enough. |
-| Logs (Workers Observability, Sentry with `enableLogs`)                                | `logAuth` writes recipient emails; many lines carry `userId`                            | Not erasable per person. **Residual stated** until the log retention period (owner confirms). A slice stops logging recipient emails.                                                                                        |
-| Resend delivery logs                                                                  | Recipient emails of auth and notification mail                                          | **keep**, third party: not erasable by this job. **Residual stated** until the provider's retention (owner confirms).                                                                                                        |
-| Polar                                                                                 | The purchaser's email, name, keyed to the workspace                                     | **keep**: the erasure makes no Polar call. Tax records are kept as tax law requires (privacy page). Owner confirms.                                                                                                          |
+| R2 journey photo keys                                                                 | Journey photos (no production writer; keys are caller-chosen, no org segment)           | Collected from `journey_photos` before the rows go; swept by key.                                                                                                                                                                                                                                |
+| R2 `avatars/<org>/<user>`                                                             | Portrait (plan 09; not written today)                                                   | Swept by key when it exists.                                                                                                                                                                                                                                                                     |
+| R2 `dead-letter/<date>/<id>.json`                                                     | Whole failed message bodies (emails with token URLs, `requestedBy`), **no org segment** | Not scanned per person. A date-prefixed retention deleter is a **prerequisite slice**; the erasure's own envelopes carry no user id.                                                                                                                                                             |
+| KV `SESSIONS`: session blobs, `active-sessions-<userId>`                              | User row, ip, user agent                                                                | Purged by key before anything else (the console's `clearSessionCache` / `endSessionIndex`).                                                                                                                                                                                                      |
+| KV `KV`: `billing:discount-attempts:u:<userId>`                                       | A counter                                                                               | Purged by key.                                                                                                                                                                                                                                                                                   |
+| KV `KV`: `import:booking-import:…` (24 h), `task:done:…` (24 h), `task:dead:…` (14 d) | `requestedBy`; envelope ids embedding user ids                                          | Left to expire. **Residual stated:** at most 14 days.                                                                                                                                                                                                                                            |
+| KV rate-limit counters `<ip>                                                          | <path>`                                                                                 | An IP, no user                                                                                                                                                                                                                                                                                   | Left to expire. |
+| Durable Object `TripRoom` (one per trip)                                              | Entity fields and commit log stamped `by: <userId>`; presence in socket attachments     | Reset for every trip the person touched, shared or deleted alike: close sockets, `deleteAll`; D1 is the record and the room rebuilds. An active room never clears itself, so waiting for the 7-day idle erase is not enough.                                                                     |
+| Logs (Workers Observability, Sentry with `enableLogs`)                                | `logAuth` writes recipient emails; many lines carry `userId`                            | Not erasable per person. **Residual stated** until the log retention period (owner confirms). A slice stops logging recipient emails.                                                                                                                                                            |
+| Resend delivery logs                                                                  | Recipient emails of auth and notification mail                                          | **keep**, third party: not erasable by this job. **Residual stated** until the provider's retention (owner confirms).                                                                                                                                                                            |
+| Polar                                                                                 | The purchaser's email, name, keyed to the workspace                                     | **keep**: the erasure makes no Polar call. Tax records are kept as tax law requires (privacy page). Owner confirms.                                                                                                                                                                              |
 
 #### 7. A workspace with no member left
 
@@ -847,7 +847,6 @@ gated the ticket (`risk-high`):
 - **`logAuth` no longer writes `to`** on `email.queued` and `email.queue_failed`; no hash, domain or
   masked form replaces it.
 
-
 ## Amendment - Phase 3a primitives (#1056)
 
 The trip, money and collaboration scrubs are grouped by domain in `repos/trips-erasure.ts`,
@@ -864,13 +863,11 @@ these primitives do not import a Worker binding or enqueue a task themselves. Me
 include the same erasure's Former member uploads on retry, so a D1 success followed by R2 failure does
 not lose the keys.
 
-
 Phase 3a ownership handoff is one atomic per-trip batch: select the surviving successor, conditionally
 record its PII-free promotion, promote, remove the departing membership, and anonymise the creator.
 If every successor has left, no notice or finalisation is written and the original retry anchors
 remain. The ordinary leave and demotion writers check the current database role in their write,
 including when they read an editor before erasure promoted that person to the sole owner.
-
 
 ## Amendment - phase 3b primitives (#1059)
 
@@ -914,7 +911,6 @@ retain unexpired barriers through the existing 15-minute TTL; their pruning alar
 earlier alarm. Reset persistence failures propagate to the caller. The adapter stamps reset after the
 revoking write; older Workers without that stamp still reset without weakening an existing barrier.
 
-
 ## Amendment - workspace deletion recovery attribution (#1737)
 
 `workspace_deletions.requested_by`, `receipt_to` and `receipt_name` are explicit `keep` outcomes
@@ -922,3 +918,17 @@ owned by `catalog/workspace-deletions.ts` (ADR 0048). Requester attribution rema
 30-day terminal prune. Temporary receipt fields clear when queued or refused; erasure-initiated
 rows never carry them. Unfinished recovery is never pruned. The append-only platform audit
 ledger retains its separate 400-day rule.
+
+## Amendment - weekly export and upload retention (#1287, PR #1969)
+
+This supersedes F3's outstanding export-sweep finding above. The weekly slot now removes
+well-formed export objects strictly older than seven days, including incomplete exports.
+Its independent orphan-upload pass requires an existing organization, absent tenant file
+and trip, and a seven-day grace period, with ownership checked again before cleanup.
+Ledger-aware cleanup preserves permanent cancellation fences and reconciles storage charges
+only after successful effects (ADR 0050). Each object family keeps a separate continuation key.
+Each family processes at most ten objects per invocation. This also supersedes the earlier
+tenant-audit amendment's scheduled cap: both audit jobs receive 200 batches, while provider
+usage receives one batch of at most 50 rows, reserving D1 capacity across the whole weekly slot.
+The audit modules retain their separate 250-batch maximum.
+Backup retention remains a logged gap; `BACKUP_RETENTION_DAYS` does not yet drive deletion.

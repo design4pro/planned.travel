@@ -554,6 +554,8 @@ still in R2. Three rules, and the third is the one that stops the trash from bec
    loader that deletes rows while rendering a page is a worse bug than a late sweep.
 3. **The weekly retention cron handles orphan uploads.** Its sweep removes sufficiently old
    objects only when both the file record and trip are absent in the key's existing organization.
+   Ledger-owned objects use the shared storage cleanup, preserving permanent cancellation fences
+   and acknowledging released charges only after storage succeeds (ADR 0050).
    The per-trip write-path sweep still owns the trash window for recorded files.
 
 **Trashed bytes keep counting against the plan, and that is a rule rather than an oversight.**

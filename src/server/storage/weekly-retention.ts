@@ -20,6 +20,7 @@ export interface RetentionOwnership {
     tripId: string,
     key: string,
   ) => Promise<boolean>
+  purgeUpload: (organizationId: string, key: string) => Promise<boolean>
 }
 
 interface RetentionDependencies {
@@ -34,10 +35,9 @@ interface RetentionDependencies {
   now: number
 }
 
-// Reserve headroom for the other scheduled jobs. Each upload can require six D1
-// reads across the initial and final checks, and each export requires one.
+// The scheduler also bounds sibling D1 work; continuation handles the backlog.
 const PAGE_SIZE = 10
-const MAX_PAGES = 10
+const MAX_PAGES = 1
 const UPLOAD_GRACE_MS = 7 * 24 * 60 * 60 * 1000
 
 function parseKey(family: Family, key: string) {
@@ -136,7 +136,15 @@ export async function pruneWeeklyObjects(
           keys.push(key)
         else skipped++
       }
-      deleted += await deleteObjects(bucket, keys)
+      if (family === 'exports') {
+        deleted += await deleteObjects(bucket, keys)
+      } else {
+        for (const key of keys) {
+          const organizationId = key.split('/')[1]
+          if (await ownership.purgeUpload(organizationId, key)) deleted++
+          else skipped++
+        }
+      }
       remaining = page.truncated
       if (!remaining) break
       after = last

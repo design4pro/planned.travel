@@ -1745,18 +1745,23 @@ prune, provider usage rollup, completed workspace deletion ledger retention and 
 using `Promise.allSettled`: each job
 runs even if another rejects, and the first rejection is rethrown. Tenant retention is the named
 constant `TENANT_AUDIT_RETENTION_DAYS = 400` (owner confirms), with 200 ids per delete and one
-250-batch cap across workspaces. Watch `deleted`, `batches`, `organizations`, `drained`;
+200-batch scheduled cap across workspaces (the module allows at most 250). The platform audit
+prune also receives 200 batches; provider usage receives one batch of at most 50 hourly rows.
+These invocation-specific limits reserve room under the paid D1 1,000-query ceiling for the
+object passes and ledger retention. Watch `deleted`, `batches`, `organizations`, `drained`;
 `drained: false` is an error requiring investigation. Workspace deletion retention removes at most
 100 `done`/`refused` rows older than 30 days per tick; unfinished rows remain recoverable. Staging
 has neither this weekly slot nor the quarter-hour recovery slot. The weekly job also processes
-`exports/` and `trips/` in independent passes. Each pass lists at most ten pages of ten objects
+`exports/` and `trips/` in independent passes. Each pass lists at most one page of ten objects
 and stores its own last processed key in KV, resuming after that key and clearing it at exhaustion.
 Each pass reports inspected, skipped and deleted counts and whether work remains. An export is
 eligible when its R2 upload time is strictly older than seven days, including an incomplete export.
 An upload is eligible at seven days if its exact organization still exists and it has neither a
 tenant-scoped file record nor an existing trip. The upload checks are repeated before deletion;
-uploads under a live trip, including copied covers, remain protected. The sweep changes only
-object bytes. Backup retention remains unimplemented and emits a weekly warning. Production still
+uploads under a live trip, including copied covers, remain protected. Upload cleanup delegates
+to the ADR 0050 ledger-aware purge: permanent cancellation fences remain, and failed cleanup
+keeps its charge until storage succeeds and the ledger acknowledges it. File metadata is
+unchanged. Backup retention remains unimplemented and emits a weekly warning. Production still
 has exactly three cron expressions.
 
 **Use this read-back, not `wrangler deployments list`.** That command lists Worker _versions_ —

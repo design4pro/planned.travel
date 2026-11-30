@@ -817,7 +817,8 @@ is still not a green row.
 - D1 write p95 > 200 ms, or `rows_written` > 20 M/month (lever 7 territory).
 - D1 database size > 8 GB (lever 7/8 territory).
 - Tenant `audit_log` weekly prune reporting `drained: false` at error level. Its 400-day window
-  (`TENANT_AUDIT_RETENTION_DAYS`, owner confirms) shares one 250-batch cap across all workspaces,
+  (`TENANT_AUDIT_RETENTION_DAYS`, owner confirms) shares one 200-batch scheduled cap across all
+  workspaces (the module permits at most 250),
   with 200 ids per delete. Alert on this signal and inspect `deleted`, `batches`, `organizations`
   before raising the bound; the trip history, overview activity and action-count chart lose
   activity older than this window once the prune runs.

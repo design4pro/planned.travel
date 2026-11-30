@@ -51,6 +51,10 @@ function fixture(entries: Array<[string, number]>) {
       async (_org: string, trip: string, key: string) =>
         trip === 'live-trip' || key.endsWith('/live-file'),
     ),
+    purgeUpload: vi.fn(async (_org: string, key: string) => {
+      await bucket.delete(key)
+      return true
+    }),
   }
   const logger = { info: vi.fn() }
   return { objects, positions, bucket, checkpoints, ownership, logger, now }
@@ -101,9 +105,10 @@ describe('weekly object retention', () => {
       },
     )
     await pruneWeeklyObjects('trips', state)
-    expect(state.bucket.delete).toHaveBeenCalledExactlyOnceWith([
+    expect(state.ownership.purgeUpload).toHaveBeenCalledExactlyOnceWith(
+      'org',
       'trips/org/gone/old',
-    ])
+    )
     expect(
       state.ownership.hasUploadReference.mock.calls.filter(([, , key]) =>
         key.endsWith('/old'),
@@ -113,7 +118,7 @@ describe('weekly object retention', () => {
 
   it('resumes beyond retained pages and retries a page after a deletion failure', async () => {
     const retained = Array.from(
-      { length: 100 },
+      { length: 10 },
       (_, index): [string, number] => [
         `exports/org/trip/a${String(index).padStart(3, '0')}.html`,
         now,
@@ -124,7 +129,7 @@ describe('weekly object retention', () => {
       ['exports/org/trip/z.pdf', boundary - 1],
     ])
     expect((await pruneWeeklyObjects('exports', state)).remaining).toBe(true)
-    expect(state.bucket.list).toHaveBeenCalledTimes(10)
+    expect(state.bucket.list).toHaveBeenCalledTimes(1)
     const checkpoint = [...state.positions.values()]
     state.bucket.delete.mockRejectedValueOnce(new Error('delete unavailable'))
     await expect(pruneWeeklyObjects('exports', state)).rejects.toThrow(
