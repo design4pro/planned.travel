@@ -419,8 +419,10 @@ const messages = {
     'Ezt a módosítást nem végezheted el. Kérj meg egy munkaterület-tulajdonost a tulajdonosi szerepkör kiosztására vagy egy tulajdonos módosítására.',
   'admin.members.role.lastOwner':
     'A munkaterületnek maradnia kell tulajdonosának. Előbb tegyél egy másik tagot tulajdonossá.',
-  'admin.members.role.notFound': 'Ez a személy már nincs a munkaterületen. A lista frissült.',
-  'admin.members.role.failed': 'A szerepkört nem sikerült módosítani. Próbálja újra.',
+  'admin.members.role.notFound':
+    'Ez a személy már nincs a munkaterületen. A lista frissült.',
+  'admin.members.role.failed':
+    'A szerepkört nem sikerült módosítani. Próbálja újra.',
   'admin.members.role.demote.title': 'Módosítod a saját szerepköröd?',
   'admin.members.role.demote.admin':
     'Többé nem kezelheted a munkaterület tulajdonosait. Csak egy másik tulajdonos állíthatja vissza a szerepköröd.',
@@ -637,6 +639,10 @@ const messages = {
     'Ennek az utazásnak már vannak árai, ezért a költségvetés pénznemét itt nem lehet módosítani. A Költségek fülön használd a Költségvetés pénznemének módosítása gombot, vagy állítsd vissza {current} értékre, hogy a többi módosításod mentődjön.',
   'editTrip.currencyReadonly':
     'A költségvetés pénznemét a Költségek fülön lehet módosítani.',
+  'editTrip.currencyUnsaved':
+    'A Költségek fül megnyitása előtt mentsd vagy vesd el a módosításokat.',
+  'editTrip.currencyArchived':
+    'A költségvetés pénzneme nem módosítható, amíg az utazás archiválva van.',
   'editTrip.currencyLink': 'A Költségek fül megnyitása',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Véglegesen törlöd ezt: „{title}”?',
@@ -717,7 +723,8 @@ const messages = {
   'trips.card.copying': 'Másolás',
   'trips.card.copyingLabel': 'A(z) {title} még másolás alatt áll',
   'trips.card.copyingReason': 'Várd meg, amíg a másolás befejeződik.',
-  'trips.card.archivedReason': 'Állítsd vissza ezt az utazást, hogy szerkeszthesd.',
+  'trips.card.archivedReason':
+    'Állítsd vissza ezt az utazást, hogy szerkeszthesd.',
   'metric.trips': 'Utazások',
   'metric.places': 'Helyek',
   'metric.members': 'Tagok',

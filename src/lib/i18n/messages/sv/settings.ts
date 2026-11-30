@@ -29,6 +29,30 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'Versionshistorik',
+  'nav.releases.hint': 'Se vad som har förbättrats',
+  'releases.title': 'Versionshistorik',
+  'releases.description':
+    'Förbättringar och rättningar som har släppts i planned.travel.',
+  'releases.version': 'Utgåva {version}',
+  'releases.shipped': 'Släppt {date}',
+  'releases.updated': 'Anteckningar uppdaterade {date}',
+  'releases.features': 'Förbättringar',
+  'releases.fixes': 'Rättningar',
+  'releases.empty.title': 'Inga versionsanteckningar ännu',
+  'releases.empty.body': 'Publicerade förbättringar och rättningar visas här.',
+  'releases.error': 'Versionshistoriken kunde inte laddas. Försök igen.',
+  'releases.olderError':
+    'Äldre versioner kunde inte laddas. Din nuvarande lista finns kvar.',
+  'releases.retry': 'Försök igen',
+  'releases.loading': 'Laddar versionshistorik…',
+  'releases.older': 'Visa äldre versioner',
+  'releases.fallback': 'Dessa anteckningar finns på engelska.',
+  'releases.loaded': {
+    one: 'Inlästa äldre versioner: {value}.',
+    other: 'Inlästa äldre versioner: {value}.',
+  },
+
   'workspace.invite.invite': 'Bjud in',
   'workspace.invite.resend': 'Skicka igen',
   'workspace.invite.revoke': 'Återkalla',
@@ -636,8 +660,14 @@ const messages = {
   'passkeys.rename.placeholder': 'Ge den ett namn, till exempel Jobbtelefon',
   'passkeys.rename.saving': 'Sparar namnet',
   'passkeys.rename.saved': 'Namnet sparades',
-  'passkeys.rename.failed': 'Namnet sparades inte',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'Avbryt',
+  'passkeys.rename.save': 'Spara',
+  'passkeys.rename.failed': 'Namnet sparades inte. Försök igen.',
+  'passkeys.rename.missing':
+    'Namnet sparades inte. Ladda om sidan och kontrollera listan över passkeys.',
+  'passkeys.rename.unknown':
+    'Det gick inte att bekräfta att namnet sparades. Ladda om sidan och kontrollera listan över nycklar.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Ta bort {name}',
   'passkeys.delete.title': 'Ta bort den här lösenordsnyckeln?',
   'passkeys.delete.body':
@@ -801,6 +831,59 @@ const messages = {
     'Uppdatera sidan för att använda de nya säkerhetskontrollerna.',
   'twoFactor.security.unavailable':
     'Säkerhetsändringar är inte tillgängliga. Läs in sidan igen för att kontrollera.',
+  'workspace.delete.email.deleted': 'Arbetsyta borttagen',
+  'workspace.delete.email.receipt':
+    '{name} har tagits bort permanent. Ditt konto är fortfarande aktivt.',
+  'workspace.delete.email.refused': 'Borttagning av arbetsyta nekad',
+  'workspace.delete.email.refusal':
+    'Det gick inte att ta bort {name}. {reason}',
+  'workspace.delete.email.billing-unavailable':
+    'Faktureringen kunde inte verifieras. Försök igen.',
+  'workspace.delete.email.live-subscription':
+    'En pågående prenumeration förhindrar borttagning.',
+  'workspace.delete.email.has-other-members':
+    'Andra medlemmar tillhör fortfarande denna arbetsyta.',
+  'workspace.delete.email.footer':
+    'Du begärde att denna arbetsyta skulle tas bort.',
+
+  'taxonomy.title': 'Platskategorier',
+  'taxonomy.description': 'Ordna platserna i den här arbetsytan.',
+  'taxonomy.addCategory': 'Lägg till kategori',
+  'taxonomy.readOnly':
+    'Arbetsytans ägare och administratörer kan hantera kategorier.',
+  'taxonomy.empty': 'Inga kategorier ännu. Platser kan vara utan kategori.',
+  'taxonomy.placeCount': 'Platser: {count}',
+  'taxonomy.moveUp': 'Flytta {name} uppåt',
+  'taxonomy.moveDown': 'Flytta {name} nedåt',
+  'taxonomy.rename': 'Byt namn på {name}',
+  'taxonomy.delete': 'Ta bort {name}',
+  'taxonomy.deleteTitle': 'Ta bort kategorin {name}?',
+  'taxonomy.deleteImpact': 'Platser som blir utan kategori: {count}.',
+  'taxonomy.deletePreserves':
+    'Platserna behålls. Antalet kan ändras när andra redigerar. Sparade platser med denna kategori blir också utan kategori.',
+  'taxonomy.loadFailed': 'Kategorierna kunde inte laddas. Försök igen.',
+  'taxonomy.unknownOutcome': 'Kontrollerar om ändringen sparades.',
+  'taxonomy.reconcileFailed':
+    'Det sparade läget kunde inte bekräftas. Ladda om innan du försöker igen.',
+  'taxonomy.stale':
+    'Kategorierna ändrades medan du redigerade. Granska den aktuella listan.',
+  'taxonomy.permissionChanged':
+    'Din behörighet i arbetsytan har ändrats. Du kan fortfarande se kategorierna.',
+  'taxonomy.usage':
+    '{used} av {limit} platser för kategorier och taggar används',
+  'taxonomy.unlimited':
+    'Använda platser för kategorier och taggar: {used}. Ingen gräns.',
+  'taxonomy.limitReached':
+    'Gränsen för kategorier och taggar har nåtts. Ta bort en oanvänd post innan du lägger till en ny.',
+  'taxonomy.moved': '{name} har flyttats.',
+  'taxonomy.saved': 'Kategorin sparades.',
+  'taxonomy.deleted': 'Kategorin togs bort. Platserna behölls.',
+  'taxonomy.reload': 'Ladda om',
+  'taxonomy.review':
+    'Granska den aktuella listan innan du försöker igen. Ditt utkast behålls.',
+  'taxonomy.colourInvalid': 'Ange en hexadecimal färg, till exempel #3b82f6.',
+  'taxonomy.categoryRemoved':
+    'Den här kategorin har tagits bort. Välj en annan eller lämna platsen utan kategori.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

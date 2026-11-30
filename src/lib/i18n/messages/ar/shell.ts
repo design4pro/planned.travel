@@ -478,7 +478,8 @@ const messages = {
     'لا يمكنك إجراء هذا التغيير. اطلب من مالك مساحة العمل منح دور المالك أو تغيير مالك.',
   'admin.members.role.lastOwner':
     'يجب أن تحتفظ مساحة العمل بمالك. عيّن عضوًا آخر مالكًا أولًا.',
-  'admin.members.role.notFound': 'لم يعد هذا الشخص في مساحة العمل. جرى تحديث القائمة.',
+  'admin.members.role.notFound':
+    'لم يعد هذا الشخص في مساحة العمل. جرى تحديث القائمة.',
   'admin.members.role.failed': 'تعذّر تغيير الدور. حاول مرة أخرى.',
   'admin.members.role.demote.title': 'هل تريد تغيير دورك؟',
   'admin.members.role.demote.admin':
@@ -701,6 +702,9 @@ const messages = {
   'editTrip.currencyLocked':
     'لهذه الرحلة أسعار مسجَّلة بالفعل، لذا لا يمكن تغيير عملة الميزانية من هنا. استخدم «غيّر عملة الميزانية» في تبويب التكاليف، أو أعِد ضبطها على {current} لحفظ تغييراتك الأخرى.',
   'editTrip.currencyReadonly': 'تُغيَّر عملة الميزانية من تبويب التكاليف.',
+  'editTrip.currencyUnsaved': 'احفظ تغييراتك أو ألغها قبل فتح تبويب التكاليف.',
+  'editTrip.currencyArchived':
+    'لا يمكن تغيير عملة الميزانية ما دامت الرحلة مؤرشفة.',
   'editTrip.currencyLink': 'افتح تبويب التكاليف',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'حذف «{title}» نهائيًا؟',

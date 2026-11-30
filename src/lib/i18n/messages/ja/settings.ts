@@ -17,6 +17,27 @@ import type En from '../en/settings'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'nav.releases': 'リリース履歴',
+  'nav.releases.hint': '改善内容を見る',
+  'releases.title': 'リリース履歴',
+  'releases.description': 'planned.travelで公開された改善と修正。',
+  'releases.version': 'バージョン {version}',
+  'releases.shipped': '公開日 {date}',
+  'releases.updated': '更新日 {date}',
+  'releases.features': '改善',
+  'releases.fixes': '修正',
+  'releases.empty.title': 'リリースノートはまだありません',
+  'releases.empty.body': '公開された改善と修正がここに表示されます。',
+  'releases.error':
+    'リリース履歴を読み込めませんでした。もう一度お試しください。',
+  'releases.olderError':
+    '過去のリリースを読み込めませんでした。現在の一覧は引き続き表示されています。',
+  'releases.retry': '再試行',
+  'releases.loading': 'リリース履歴を読み込み中…',
+  'releases.older': '過去のリリースを表示',
+  'releases.fallback': 'これらのノートは英語でご覧いただけます。',
+  'releases.loaded': { other: '過去のリリースを{value}件読み込みました。' },
+
   'workspace.invite.invite': '招待',
   'workspace.invite.resend': '再送信',
   'workspace.invite.revoke': '取り消す',
@@ -600,8 +621,15 @@ const messages = {
   'passkeys.rename.placeholder': '名前を入力（例: 仕事用スマホ）',
   'passkeys.rename.saving': '名前を保存しています',
   'passkeys.rename.saved': '名前を保存しました',
-  'passkeys.rename.failed': '名前を保存できませんでした',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'キャンセル',
+  'passkeys.rename.save': '保存',
+  'passkeys.rename.failed':
+    '名前を保存できませんでした。もう一度お試しください。',
+  'passkeys.rename.missing':
+    '名前を保存できませんでした。ページを再読み込みしてパスキーの一覧を確認してください。',
+  'passkeys.rename.unknown':
+    '保存できたか確認できませんでした。ページを再読み込みしてパスキーの一覧を確認してください。',
+  'passkeys.rename.failedFor': '{name}：{detail}',
   'passkeys.delete.action': '{name} を削除',
   'passkeys.delete.title': 'このパスキーを削除しますか？',
   'passkeys.delete.body':
@@ -766,6 +794,58 @@ const messages = {
     'ページを更新して新しいセキュリティ確認を使用してください。',
   'twoFactor.security.unavailable':
     'セキュリティの変更は利用できません。再読み込みして確認してください。',
+  'workspace.delete.email.deleted': 'ワークスペースを削除しました',
+  'workspace.delete.email.receipt':
+    '{name}を完全に削除しました。アカウントは引き続き有効です。',
+  'workspace.delete.email.refused': 'ワークスペースの削除を拒否しました',
+  'workspace.delete.email.refusal': '{name}を削除できませんでした。{reason}',
+  'workspace.delete.email.billing-unavailable':
+    '請求情報を確認できませんでした。もう一度お試しください。',
+  'workspace.delete.email.live-subscription':
+    '有効なサブスクリプションがあるため削除できません。',
+  'workspace.delete.email.has-other-members':
+    'このワークスペースには他のメンバーがいます。',
+  'workspace.delete.email.footer':
+    'このワークスペースの削除をリクエストしました。',
+
+  'taxonomy.title': '場所のカテゴリ',
+  'taxonomy.description': 'このワークスペースの場所を整理します。',
+  'taxonomy.addCategory': 'カテゴリを追加',
+  'taxonomy.readOnly':
+    'ワークスペースのオーナーと管理者はカテゴリを管理できます。',
+  'taxonomy.empty':
+    'カテゴリはまだありません。場所は未分類のままでも利用できます。',
+  'taxonomy.placeCount': '場所数：{count}',
+  'taxonomy.moveUp': '{name}を上へ移動',
+  'taxonomy.moveDown': '{name}を下へ移動',
+  'taxonomy.rename': '{name}の名前を変更',
+  'taxonomy.delete': '{name}を削除',
+  'taxonomy.deleteTitle': 'カテゴリ「{name}」を削除しますか？',
+  'taxonomy.deleteImpact': '未分類になる場所数：{count}。',
+  'taxonomy.deletePreserves':
+    '場所は保持されます。他のメンバーの編集により件数が変わることがあります。このカテゴリを使う保存済みの場所も未分類になります。',
+  'taxonomy.loadFailed':
+    'カテゴリを読み込めませんでした。もう一度お試しください。',
+  'taxonomy.unknownOutcome': '変更が保存されたか確認しています。',
+  'taxonomy.reconcileFailed':
+    '保存状態を確認できませんでした。再試行する前に再読み込みしてください。',
+  'taxonomy.stale':
+    '編集中にカテゴリが変更されました。最新の一覧を確認してください。',
+  'taxonomy.permissionChanged':
+    'ワークスペースの権限が変更されました。カテゴリの閲覧は引き続き可能です。',
+  'taxonomy.usage': 'カテゴリとタグの使用枠：{used}／{limit}',
+  'taxonomy.unlimited': 'カテゴリとタグの使用枠：{used}。上限なし。',
+  'taxonomy.limitReached':
+    'カテゴリとタグの上限に達しました。不要な項目を削除してから追加してください。',
+  'taxonomy.moved': '{name}を移動しました。',
+  'taxonomy.saved': 'カテゴリを保存しました。',
+  'taxonomy.deleted': 'カテゴリを削除しました。場所は保持されました。',
+  'taxonomy.reload': '再読み込み',
+  'taxonomy.review':
+    '再試行する前に最新の一覧を確認してください。下書きは保持されています。',
+  'taxonomy.colourInvalid': '#3b82f6のような16進数の色を入力してください。',
+  'taxonomy.categoryRemoved':
+    'このカテゴリは削除されました。別のカテゴリを選ぶか、場所を未分類のままにしてください。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

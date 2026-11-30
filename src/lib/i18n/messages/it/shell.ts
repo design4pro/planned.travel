@@ -435,7 +435,8 @@ const messages = {
     'Lo spazio deve mantenere un proprietario. Prima rendi proprietario un altro membro.',
   'admin.members.role.notFound':
     'Questa persona non è più nello spazio di lavoro. L’elenco è stato aggiornato.',
-  'admin.members.role.failed': 'Non è stato possibile cambiare il ruolo. Riprova.',
+  'admin.members.role.failed':
+    'Non è stato possibile cambiare il ruolo. Riprova.',
   'admin.members.role.demote.title': 'Cambiare il tuo ruolo?',
   'admin.members.role.demote.admin':
     'Non potrai più gestire i proprietari dello spazio. Solo un altro proprietario potrà ripristinare il tuo ruolo.',
@@ -656,6 +657,10 @@ const messages = {
     'Questo viaggio ha già dei prezzi, quindi la valuta del budget non si può cambiare da qui. Usa Cambia la valuta del budget nella scheda Spese, oppure rimetti {current} per salvare le altre modifiche.',
   'editTrip.currencyReadonly':
     'La valuta del budget si cambia dalla scheda Spese.',
+  'editTrip.currencyUnsaved':
+    'Salva o annulla le modifiche prima di aprire la scheda Spese.',
+  'editTrip.currencyArchived':
+    'La valuta del budget non può essere modificata finché il viaggio è archiviato.',
   'editTrip.currencyLink': 'Apri la scheda Spese',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Eliminare «{title}» per sempre?',

@@ -8,6 +8,19 @@ standalone assertion library; its test runner and configuration are removed.
 The [inventory](e2e-inventory.json) records all 240 original Chromium instances
 and their replacements. See [execution evidence](e2e-verification.md).
 
+`app-shell-fonts.e2e.ts` holds real font requests on the plan and settings routes
+in Chromium at desktop and mobile widths, then checks layout and keyboard access.
+
+`browser/place-categories.e2e.ts` covers category CRUD, keyboard reordering,
+member write refusal, planner recovery after category deletion, intentional
+empty lists, and untouched-field preservation across tabs. These additional
+journeys use the same custom browser engine;
+the dated migration inventory below retains its original baseline counts.
+
+`browser/day-detail.e2e.ts` adds the complete Day-detail, focus, permission,
+responsive layout and reservation-reader journeys through that same engine.
+These additions do not change the dated migration inventory.
+
 ## Run locally
 
 Use Node 24.x (at least 24.8), matching GitHub Actions, and the committed pnpm
@@ -44,6 +57,27 @@ suites. An `e2e/native/` or `e2e/browser/` selector chooses its configuration;
 mixed selectors are rejected. The retained `-g` alias maps to `--grep`; filter
 patterns remain single arguments and are never treated as file selectors. Never
 run against an arbitrary remote database.
+
+Ordinary local runs, baseline CI shards and nightly WebKit do not select
+`@feedback-sdk` journeys. Baseline CI and nightly retain the no-DSN application
+build. Tag every SDK-dependent journey so it runs in the dedicated lane:
+`day-detail.e2e.ts` covers compact controls and submission, while
+`feedback-focus.e2e.ts` covers dismissal focus and draft-preserving resizing.
+Run the real SDK journeys separately against their throwaway collector:
+
+```sh
+node scripts/ci/feedback-e2e.ts
+```
+
+Start the owned QA environment first. This command replaces its dev server with
+a matching fixture build and preview on the descriptor's origin, owns the
+loopback collector for the run, and stops both when finished. It never patches
+local reporting configuration or reuses a pre-existing collector. Restart
+`sh .ai/scripts/test-env-up.sh --force` afterward for ordinary development QA.
+CI uses `node scripts/ci/feedback-e2e.ts --prepared` only after the composite
+action built and started the matching SDK preview; the protected aggregate
+requires this lane as well as both baseline shards. Fixture delivery proves
+local UI and envelope transport, not real Sentry ingestion or reliability.
 
 For an `E2E_BUILD=1` preview, set `E2E_PREVIEW=1`. The fixture date is already
 compiled into that build, so both engines omit the development clock header and
@@ -96,7 +130,7 @@ and invitation scenarios, rather than adding repeated whole-app walks.
 | ------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `csrf.spec.ts`                  | `native/csrf.e2e.ts`                  | Foreign Origin, cross-site metadata, missing proof, API exclusion, document navigation; independent HTTP outcomes.                                                                    |
 | `trip-invite-link.spec.ts`      | `native/trip-invite-link.e2e.ts`      | 404, no-store, no-referrer, robots header and HTML, 429 and Retry-After; isolated address and consumed response bodies.                                                               |
-| `shell-safe-gutter.spec.ts`     | `native/shell-safe-gutter.e2e.ts`     | Authenticated and public shell, base gutters and simulated safe-area insets.                                                                                                          |
+| `shell-safe-gutter.spec.ts`     | `native/shell-safe-gutter.e2e.ts`     | Public and signed-in shell, trip navigation, compact planner sheet, marketing, Atlas, modal spacing and focus, and feedback actor under asymmetric insets.                            |
 | `switch-contrast.spec.ts`       | `native/switch-contrast.e2e.ts`       | Four surfaces, both themes, hover and rest; actual computed contrast is polled instead of sleeping 400 ms.                                                                            |
 | `workspace-invitations.spec.ts` | `native/workspace-invitations.e2e.ts` | Create, duplicate refusal, resend recovery, revoke; independently owned UUID fixtures cleaned in teardown.                                                                            |
 | `billing-return.spec.ts`        | `native/billing-return.e2e.ts`        | Automatic and manual requests omit Referer; manual mode suppresses automatic scheduling, exact-function route observation prevents false positives, and the URL query remains intact. |
@@ -137,7 +171,7 @@ does not permit deleting assertions or narrowing the browser/theme matrix.
 | `product-modules`                      | Leave persistence and collection drafts across Back/reload/logout/workspace changes.               | Split domains, own account/preferences and negotiate actual RTL locale.                                             |
 | `stop-menu-reflow`                     | Scrollable destination menu and correct reorder request in pl/de/ar.                               | Own language per target; preserve RTL arrow direction, mobile tap and exact request payload.                        |
 | `trip-room-sign-out`                   | One device signs out; the other reconnects without losing its unsent draft.                        | Keep real contexts, socket close/welcome and queue eviction; API seed may replace only setup.                       |
-| `trip-weather`                         | Deferred weather has no layout shift, disclosure semantics and no vendor allowance spend.          | Retain Worker provider ledger as well as browser requests; scope layout-shift attribution.                          |
+| `trip-weather`                         | Cold plan and deferred weather have zero shift, with disclosure and no vendor allowance spend.     | Retain the Worker ledger and separate whole-visit and weather-only layout-shift assertions.                         |
 | `trips-core`                           | Client navigation memory versus cold default, persisted planner notes and drag recovery.           | Split navigation, editing, notes, roles and widgets; keep request-count and keyboard announcements.                 |
 | `wide-layout`                          | Preference synchronizes tabs, survives denied storage and renders before hydration.                | Preserve pre-hydration evidence, three widths and Arabic; wait on the specific widget.                              |
 | `workspace-claim`                      | Stale tabs cannot write; room recovery preserves mounted draft identity.                           | Keep routeWebSocket and DOM identity probes; split stale-write, notifications and verify-in-place.                  |
@@ -146,8 +180,9 @@ does not permit deleting assertions or narrowing the browser/theme matrix.
 The full migration exposed two product invariants previously hidden by the old
 setup: the normal weather reading exceeded its reserved 80px box, and a Safari
 pointer activation could leave `body` as the captured dialog opener. The shared
-weather minimum now reserves 84px, with wide readings still free to grow. Dialog
-and sheet wrappers let the primitive restore its registered trigger when the
+weather slot reserves the same space across loading and settled states and
+keeps the trigger within the slot when caption text grows. Dialog and sheet
+wrappers let the primitive restore its registered trigger when the
 page root was active. Existing exact geometry, zero-layout-shift, provider-call
 and focus assertions remain. Component regressions simulate activation without
 focus; diagnostic JSON records actual geometry rather than matching CSS class

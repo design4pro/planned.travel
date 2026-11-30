@@ -11,3 +11,22 @@ Extends the installed skill: read `.agents/skills/om-prepare-test-env/SKILL.md` 
 - Descriptor `.ai/qa/test-env.json` with `baseUrl`, `browser.provider: playwright`, `testRunner.name: e2e-inc` (`e2e.config.ts`), with legacy `playwright.runner: e2e-inc` (`e2e.browser.config.ts`). Committed suite: `E2E_BASE_URL=$BASE_URL pnpm e2e` (both configurations; `.ai/scripts/e2e.sh` runs both on Chromium).
 - No Docker services: D1/KV/R2/DO are Miniflare simulators under `.wrangler/`.
 - `.ai/scripts/` holds the validation gate, so a run does not repair it in passing: since ADR 0025 no hook refuses the edit in a cezar run, but a run that rewrites the gate it is about to be judged by has graded its own paper. Regeneration or repair of the entrypoint happens in an interactive session and lands as a reviewed commit; an agent run that finds the script broken reports it as blocked instead of patching it.
+
+## Supervised entrypoint verification
+
+Use the repository's Node 24 runtime:
+
+```sh
+mise exec node@24 -- sh .ai/scripts/test-env-up.sh --force
+mise exec node@24 -- sh .ai/scripts/test-env-up.sh
+```
+
+The first command boots the current checkout; the second verifies warm reuse.
+After bootstrap, the entrypoint applies pending local D1 migrations before
+starting the server and seeding. A schema-presence check does not establish that
+every migration is applied: an updated branch can otherwise fail seed on a missing
+table. Migration failures remain fatal and precede server startup.
+
+Readiness probes the seed endpoint itself, not just the app root. Its first
+development compilation can exceed the seeder CLI's short discovery timeout;
+the bounded health loop must finish that compilation before seeding.

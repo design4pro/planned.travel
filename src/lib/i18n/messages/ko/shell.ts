@@ -28,7 +28,8 @@ const messages = {
   'dashboard.mascot.openReservation': '예약 보기',
   'dashboard.mascot.openChat': '여행 채팅 열기',
   'dashboard.mascot.chatUnavailableTitle': '여행 채팅을 사용할 수 없습니다',
-  'dashboard.mascot.chatUnavailableBody': '알림과 여행 세부정보는 계속 확인할 수 있습니다.',
+  'dashboard.mascot.chatUnavailableBody':
+    '알림과 여행 세부정보는 계속 확인할 수 있습니다.',
   'dashboard.mascot.openInbox': '알림 열기',
   'dashboard.mascot.pause': '애니메이션 일시정지',
   'account.platformConsole': '플랫폼 관리 콘솔',
@@ -85,7 +86,8 @@ const messages = {
   'workspace.createNameRequired': '워크스페이스 이름을 입력해 주세요.',
   'workspace.createUpgrade':
     '“{workspace}”은(는) 프리 요금제라서, 유료 요금제의 워크스페이스에서만 다른 워크스페이스를 만들 수 있어요. 다른 워크스페이스 중에 유료 요금제인 곳이 있다면 그곳으로 전환해서 만들어 주세요. 없다면 “{workspace}”을(를) 유료 요금제로 업그레이드해 주세요.',
-  'workspace.createLimitReached': '한도까지 워크스페이스에 속해 있어서 새로 만들 수 없어요.',
+  'workspace.createLimitReached':
+    '한도까지 워크스페이스에 속해 있어서 새로 만들 수 없어요.',
   'workspace.createRoleRequired':
     '워크스페이스는 워크스페이스 관리자만 만들 수 있어요. 이 워크스페이스의 관리자에게 요청하거나, 직접 관리하는 워크스페이스로 전환해 주세요.',
   'workspace.createFailed': '워크스페이스를 만들지 못했어요',
@@ -98,11 +100,13 @@ const messages = {
   'theme.state.system': '시스템을 따르는 중',
   'theme.trigger': '테마: {state}. 테마 바꾸기',
   'language.trigger': '언어: {language}. 언어 변경',
-  'language.hint': '이 기기에 기억됩니다. 로그인하면 계정에 설정된 언어가 적용되며, 설정에서 변경할 수 있습니다.',
+  'language.hint':
+    '이 기기에 기억됩니다. 로그인하면 계정에 설정된 언어가 적용되며, 설정에서 변경할 수 있습니다.',
   'language.announce': '언어가 {language}(으)로 변경되었습니다',
   'language.signedIn':
     '로그인되어 있습니다. 이제 개인 언어 또는 워크스페이스 언어가 적용됩니다. 설정에서 변경하세요.',
-  'language.notApplied': '이 브라우저가 선택을 저장하지 않았습니다. 이 사이트의 쿠키를 허용한 다음 다시 선택하세요.',
+  'language.notApplied':
+    '이 브라우저가 선택을 저장하지 않았습니다. 이 사이트의 쿠키를 허용한 다음 다시 선택하세요.',
   'bell.none': '알림, 읽지 않은 것 없음',
   'bell.unread': { other: '알림, 읽지 않음 {unread}개' },
   'inbox.eyebrow': '알림함',
@@ -331,7 +335,8 @@ const messages = {
     '이 변경은 할 수 없어요. 소유자 역할을 부여하거나 소유자를 변경하려면 워크스페이스 소유자에게 요청하세요.',
   'admin.members.role.lastOwner':
     '워크스페이스에는 소유자가 있어야 해요. 먼저 다른 멤버를 소유자로 지정하세요.',
-  'admin.members.role.notFound': '이 사람은 더 이상 워크스페이스에 없어요. 목록을 새로 불러왔어요.',
+  'admin.members.role.notFound':
+    '이 사람은 더 이상 워크스페이스에 없어요. 목록을 새로 불러왔어요.',
   'admin.members.role.failed': '역할을 바꾸지 못했어요. 다시 시도해 주세요.',
   'admin.members.role.demote.title': '내 역할을 변경할까요?',
   'admin.members.role.demote.admin':
@@ -472,19 +477,23 @@ const messages = {
   'newTrip.coverRetry': '다시 시도',
   'newTrip.coverContinue': '표지 없이 여행 열기',
   'newTrip.people': '참여자',
-  'newTrip.peopleHint': '여행을 만들면 바로 추가됩니다. 소유자는 그대로 유지돼요.',
+  'newTrip.peopleHint':
+    '여행을 만들면 바로 추가됩니다. 소유자는 그대로 유지돼요.',
   'newTrip.peoplePlaceholder': '워크스페이스에서 선택',
   'newTrip.peopleSearch': '이름으로 검색',
   'newTrip.peopleLoading': '워크스페이스의 사람들을 불러오는 중',
   'newTrip.peopleLoadError':
     '워크스페이스의 사람들을 불러오지 못했습니다. 여행을 만든 뒤 참여자 화면에서 추가해 주세요.',
   'newTrip.peopleNone': '지금은 이 워크스페이스에 회원님뿐이에요.',
-  'newTrip.peopleNoneMember': '워크스페이스의 소유자나 관리자가 더 많은 사람을 초대할 수 있어요.',
+  'newTrip.peopleNoneMember':
+    '워크스페이스의 소유자나 관리자가 더 많은 사람을 초대할 수 있어요.',
   'newTrip.peopleInvite': '워크스페이스에 사람 초대하기',
   'newTrip.peopleChosen': '선택한 사람과 역할',
   'newTrip.peopleFailedTitle': '여행은 만들었지만 모두를 추가하지는 못했습니다',
-  'newTrip.noticeBothTitle': '여행은 만들었지만 모든 것을 추가하지는 못했습니다',
-  'newTrip.peopleNotInWorkspace': '{name}님은 더 이상 이 워크스페이스에 없어서 추가되지 않았습니다.',
+  'newTrip.noticeBothTitle':
+    '여행은 만들었지만 모든 것을 추가하지는 못했습니다',
+  'newTrip.peopleNotInWorkspace':
+    '{name}님은 더 이상 이 워크스페이스에 없어서 추가되지 않았습니다.',
   'newTrip.peopleAlreadyOn': '{name}님은 이미 이 여행에 있습니다.',
   'newTrip.peopleUnconfirmed':
     '{name}님의 추가를 확인하지 못했습니다. 참여자 화면에서 추가됐는지 확인해 주세요.',
@@ -523,6 +532,10 @@ const messages = {
   'editTrip.currencyLocked':
     '이 여행에는 이미 금액이 있어서 여기서는 예산 통화를 바꿀 수 없습니다. 비용 탭의 “예산 통화 변경”을 사용하거나, 다른 변경 사항을 저장하려면 통화를 {current}(으)로 되돌려 주세요.',
   'editTrip.currencyReadonly': '예산 통화는 비용 탭에서 바꿉니다.',
+  'editTrip.currencyUnsaved':
+    '비용 탭을 열기 전에 변경사항을 저장하거나 취소하세요.',
+  'editTrip.currencyArchived':
+    '여행이 보관된 상태에서는 예산 통화를 변경할 수 없습니다.',
   'editTrip.currencyLink': '비용 탭 열기',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': '“{title}”을(를) 영구 삭제할까요?',
@@ -655,7 +668,8 @@ const messages = {
   'session.noWorkspace':
     '이 계정은 아직 워크스페이스에 연결되지 않았어요. 로그아웃한 뒤 다시 로그인하면 설정이 마무리돼요.',
   'session.membershipRemoved': '이 워크스페이스의 멤버 자격이 해제됐어요.',
-  'session.workspaceChanged': '워크스페이스가 다른 탭이나 창에서 바뀌었어요. 저장된 내용은 없어요.',
+  'session.workspaceChanged':
+    '워크스페이스가 다른 탭이나 창에서 바뀌었어요. 저장된 내용은 없어요.',
   'session.workspaceChangedTitle': '다른 탭에서 워크스페이스가 바뀌었어요',
   'session.workspaceChangedBody':
     '이 탭에는 {name}이(가) 표시되어 있지만, 워크스페이스가 다른 탭이나 창에서 바뀌었어요. 저장된 내용은 없어요.',

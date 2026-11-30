@@ -407,7 +407,8 @@ const messages = {
     'Bu değişikliği yapamazsınız. Sahip rolü vermek veya bir sahibin rolünü değiştirmek için bir çalışma alanı sahibine başvurun.',
   'admin.members.role.lastOwner':
     'Çalışma alanının bir sahibi olmalıdır. Önce başka bir üyeyi sahip yapın.',
-  'admin.members.role.notFound': 'Bu kişi artık çalışma alanında değil. Liste yenilendi.',
+  'admin.members.role.notFound':
+    'Bu kişi artık çalışma alanında değil. Liste yenilendi.',
   'admin.members.role.failed': 'Rol değiştirilemedi. Yeniden deneyin.',
   'admin.members.role.demote.title': 'Kendi rolünüz değiştirilsin mi?',
   'admin.members.role.demote.admin':
@@ -614,6 +615,10 @@ const messages = {
     'Bu gezide zaten fiyatlar var, bu yüzden bütçe para birimi burada değiştirilemez. Masraflar sekmesindeki “Bütçe para birimini değiştir” düğmesini kullanın ya da diğer değişiklikleri kaydetmek için {current} değerine geri döndürün.',
   'editTrip.currencyReadonly':
     'Bütçe para birimi Masraflar sekmesinden değiştirilir.',
+  'editTrip.currencyUnsaved':
+    'Masraflar sekmesini açmadan önce değişikliklerini kaydet veya iptal et.',
+  'editTrip.currencyArchived':
+    'Seyahat arşivdeyken bütçe para birimi değiştirilemez.',
   'editTrip.currencyLink': 'Masraflar sekmesini aç',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': '“{title}” kalıcı olarak silinsin mi?',

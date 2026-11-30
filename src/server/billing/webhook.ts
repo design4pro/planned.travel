@@ -1,3 +1,5 @@
+import { providerSubscriptionBlocksWorkspaceDeletion } from './workspace-deletion'
+import { workspaceDeletionActivated } from '#/server/workspace-deletion/activation'
 /**
  * The Polar webhook: what happens between a delivery arriving and the 200.
  *
@@ -371,16 +373,37 @@ async function onSubscriptionEvent(
   }
   const subscription = parsed.data
 
-  const organizationId = await organizationForSubscription(runtime, subscription)
+  const organizationId = await organizationForSubscription(
+    runtime,
+    subscription,
+  )
   if (organizationId === null) {
     return outcomeOf(delivery, 'ignored', null)
   }
   if (!(await runtime.subscriptions.organizationExists(organizationId))) {
+    if (
+      workspaceDeletionActivated() &&
+      providerSubscriptionBlocksWorkspaceDeletion(subscription)
+    ) {
+      // No tenant write occurred. Failed admission must retry this delivery rather than lose it.
+      await runtime.tasks.send({
+        kind: 'workspace-late-subscription',
+        organizationId,
+        providerEventId: delivery.eventId,
+        providerSubscriptionId: subscription.id,
+      })
+    }
     return ignoredForDeletedOrganization(runtime, delivery, organizationId)
   }
 
-  const previous = await runtime.subscriptions.findByOrganization(organizationId)
-  const record = recordForSubscription(runtime, subscription, organizationId, previous)
+  const previous =
+    await runtime.subscriptions.findByOrganization(organizationId)
+  const record = recordForSubscription(
+    runtime,
+    subscription,
+    organizationId,
+    previous,
+  )
 
   if (record === null) {
     // A product this deployment does not sell — legitimate for an organization
@@ -618,7 +641,8 @@ async function onCheckoutUpdated(
  * a cancellation set for the end of the period passes), so Polar goes on sending events for it. A
  * non-2xx answer would be retried and, repeated, disable the endpoint for every workspace; writing a
  * row would violate the `organization_id` foreign key. So it answers 2xx, writes no row, drops no
- * cache entry and enqueues no follow-up, and the next delivery is answered the same way.
+ * cache entry. When the Phase 7 release latch is open, a live subscription not already ending
+ * queues the id-only late-subscription task before this acknowledgement; no provider call runs here.
  *
  * It logs at `warn`, not `info`: an event for a deleted workspace means the provider may still be charging
  * for it (a cancellation undone, a renewal paid), and the log is the only trace of that. Whether to cancel or
@@ -641,7 +665,12 @@ function outcomeOf(
   result: WebhookResult,
   organizationId: string | null,
 ): PolarWebhookOutcome {
-  return { eventId: delivery.eventId, type: delivery.type, result, organizationId }
+  return {
+    eventId: delivery.eventId,
+    type: delivery.type,
+    result,
+    organizationId,
+  }
 }
 
 /**
@@ -695,7 +724,10 @@ function movedState(
  * write already happened, and a retry would redo it — so a send failure is
  * logged rather than thrown.
  */
-async function enqueue(runtime: BillingRuntime, task: BillingTask): Promise<void> {
+async function enqueue(
+  runtime: BillingRuntime,
+  task: BillingTask,
+): Promise<void> {
   try {
     await runtime.tasks.send(task)
   } catch (cause) {
@@ -719,9 +751,8 @@ async function organizationForSubscription(
   const attributed = organizationIdFromSubscription(subscription)
   if (attributed !== null) return attributed
 
-  const bySubscription = await runtime.subscriptions.findByProviderSubscriptionId(
-    subscription.id,
-  )
+  const bySubscription =
+    await runtime.subscriptions.findByProviderSubscriptionId(subscription.id)
   if (bySubscription !== null) return bySubscription.organizationId
 
   const byCustomer = await runtime.subscriptions.findByProviderCustomerId(
@@ -744,7 +775,8 @@ async function recordForOrder(
 
   const attributed = organizationIdFromOrder(order)
   if (attributed !== null) {
-    const byOrganization = await runtime.subscriptions.findByOrganization(attributed)
+    const byOrganization =
+      await runtime.subscriptions.findByOrganization(attributed)
     if (byOrganization !== null) return byOrganization
   }
 

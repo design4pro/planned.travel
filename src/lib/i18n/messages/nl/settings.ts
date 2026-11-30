@@ -31,6 +31,32 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'Versiegeschiedenis',
+  'nav.releases.hint': 'Bekijk de verbeteringen',
+  'releases.title': 'Versiegeschiedenis',
+  'releases.description':
+    'Verbeteringen en oplossingen die in planned.travel zijn uitgebracht.',
+  'releases.version': 'Versie {version}',
+  'releases.shipped': 'Uitgebracht op {date}',
+  'releases.updated': 'Notities bijgewerkt op {date}',
+  'releases.features': 'Verbeteringen',
+  'releases.fixes': 'Oplossingen',
+  'releases.empty.title': 'Nog geen versienotities',
+  'releases.empty.body':
+    'Gepubliceerde verbeteringen en oplossingen verschijnen hier.',
+  'releases.error':
+    'De versiegeschiedenis kon niet worden geladen. Probeer het opnieuw.',
+  'releases.olderError':
+    'Oudere versies konden niet worden geladen. Je huidige lijst blijft beschikbaar.',
+  'releases.retry': 'Opnieuw proberen',
+  'releases.loading': 'Versiegeschiedenis laden…',
+  'releases.older': 'Oudere versies tonen',
+  'releases.fallback': 'Deze notities zijn beschikbaar in het Engels.',
+  'releases.loaded': {
+    one: 'Geladen oudere versies: {value}.',
+    other: 'Geladen oudere versies: {value}.',
+  },
+
   'workspace.invite.invite': 'Uitnodigen',
   'workspace.invite.resend': 'Opnieuw versturen',
   'workspace.invite.revoke': 'Intrekken',
@@ -646,8 +672,14 @@ const messages = {
   'passkeys.rename.placeholder': 'Geef hem een naam, zoals Werktelefoon',
   'passkeys.rename.saving': 'Naam wordt opgeslagen',
   'passkeys.rename.saved': 'Naam opgeslagen',
-  'passkeys.rename.failed': 'De naam is niet opgeslagen',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'Annuleren',
+  'passkeys.rename.save': 'Opslaan',
+  'passkeys.rename.failed': 'De naam is niet opgeslagen. Probeer het opnieuw.',
+  'passkeys.rename.missing':
+    'De naam is niet opgeslagen. Laad de pagina opnieuw en controleer je lijst met passkeys.',
+  'passkeys.rename.unknown':
+    'Het opslaan kon niet worden bevestigd. Laad de pagina opnieuw en controleer je lijst met toegangssleutels.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': '{name} verwijderen',
   'passkeys.delete.title': 'Deze toegangssleutel verwijderen?',
   'passkeys.delete.body':
@@ -815,6 +847,61 @@ const messages = {
     'Vernieuw deze pagina om de bijgewerkte beveiligingscontroles te gebruiken.',
   'twoFactor.security.unavailable':
     'Beveiligingswijzigingen zijn niet beschikbaar. Laad opnieuw om het nogmaals te controleren.',
+  'workspace.delete.email.deleted': 'Werkruimte verwijderd',
+  'workspace.delete.email.receipt':
+    '{name} is definitief verwijderd. Je account blijft actief.',
+  'workspace.delete.email.refused': 'Verwijdering werkruimte geweigerd',
+  'workspace.delete.email.refusal':
+    '{name} kon niet worden verwijderd. {reason}',
+  'workspace.delete.email.billing-unavailable':
+    'De facturering kon niet worden gecontroleerd. Probeer het opnieuw.',
+  'workspace.delete.email.live-subscription':
+    'Een lopend abonnement voorkomt verwijdering.',
+  'workspace.delete.email.has-other-members':
+    'Er zijn nog andere leden in deze werkruimte.',
+  'workspace.delete.email.footer':
+    'Je hebt gevraagd deze werkruimte te verwijderen.',
+
+  'taxonomy.title': 'Plaatscategorieën',
+  'taxonomy.description': 'Orden de plaatsen in deze werkruimte.',
+  'taxonomy.addCategory': 'Categorie toevoegen',
+  'taxonomy.readOnly':
+    'Eigenaren en beheerders van de werkruimte kunnen categorieën beheren.',
+  'taxonomy.empty':
+    'Nog geen categorieën. Plaatsen kunnen zonder categorie blijven.',
+  'taxonomy.placeCount': 'Plaatsen: {count}',
+  'taxonomy.moveUp': '{name} omhoog verplaatsen',
+  'taxonomy.moveDown': '{name} omlaag verplaatsen',
+  'taxonomy.rename': '{name} hernoemen',
+  'taxonomy.delete': '{name} verwijderen',
+  'taxonomy.deleteTitle': 'Categorie {name} verwijderen?',
+  'taxonomy.deleteImpact': 'Plaatsen die geen categorie meer hebben: {count}.',
+  'taxonomy.deletePreserves':
+    'De plaatsen blijven behouden. Het aantal kan veranderen terwijl anderen bewerken. Opgeslagen plaatsen met deze categorie krijgen ook geen categorie meer.',
+  'taxonomy.loadFailed':
+    'Categorieën konden niet worden geladen. Probeer opnieuw.',
+  'taxonomy.unknownOutcome': 'Controleren of je wijziging is opgeslagen.',
+  'taxonomy.reconcileFailed':
+    'De opgeslagen staat kon niet worden bevestigd. Laad opnieuw voordat je het nogmaals probeert.',
+  'taxonomy.stale':
+    'Categorieën zijn gewijzigd tijdens het bewerken. Bekijk de actuele lijst.',
+  'taxonomy.permissionChanged':
+    'Je rechten in de werkruimte zijn veranderd. Je kunt categorieën nog steeds bekijken.',
+  'taxonomy.usage':
+    '{used} van {limit} plaatsen voor categorieën en tags gebruikt',
+  'taxonomy.unlimited':
+    'Gebruikte plaatsen voor categorieën en tags: {used}. Onbeperkt.',
+  'taxonomy.limitReached':
+    'De limiet voor categorieën en tags is bereikt. Verwijder eerst een ongebruikte vermelding.',
+  'taxonomy.moved': '{name} is verplaatst.',
+  'taxonomy.saved': 'Categorie opgeslagen.',
+  'taxonomy.deleted': 'Categorie verwijderd. De plaatsen zijn behouden.',
+  'taxonomy.reload': 'Opnieuw laden',
+  'taxonomy.review':
+    'Bekijk de actuele lijst voordat je het opnieuw probeert. Je concept blijft behouden.',
+  'taxonomy.colourInvalid': 'Voer een hexadecimale kleur in, zoals #3b82f6.',
+  'taxonomy.categoryRemoved':
+    'Deze categorie is verwijderd. Kies een andere of laat de plaats zonder categorie.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
