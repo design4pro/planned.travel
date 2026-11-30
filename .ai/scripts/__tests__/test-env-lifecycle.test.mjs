@@ -142,9 +142,13 @@ exec "${process.execPath}" "$@"`,
       ).catch((error) => {
         failure = error
       })
-      await vi.waitFor(() => {
-        expect(existsSync(join(root, 'launch-pid'))).toBe(true)
-      })
+      await vi.waitFor(
+        () => {
+          if (failure) throw failure
+          expect(existsSync(join(root, 'launch-pid'))).toBe(true)
+        },
+        { timeout: 5000 },
+      )
       const launched = Number(readFileSync(join(root, 'launch-pid'), 'utf8'))
       children.add(launched)
       try {
