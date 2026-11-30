@@ -443,6 +443,7 @@ const messages = {
   'billing.quota.over.places': 'Limiet voor plaatsen met {value} overschreden',
   'billing.quota.noLimit': 'Geen grens in dit abonnement',
   'billing.quota.used': '{quota} gebruikt',
+  'billing.quota.value': '{used} van {limit}',
   'billing.quota.over.seats': {
     one: '{value} plaats boven de grens van dit abonnement',
     other: '{value} plaatsen boven de grens van dit abonnement',

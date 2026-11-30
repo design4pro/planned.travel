@@ -414,6 +414,7 @@ const messages = {
   'billing.quota.over.places': '場所の上限を{value}件超えています',
   'billing.quota.noLimit': 'このプランに上限はありません',
   'billing.quota.used': '{quota}を使用',
+  'billing.quota.value': '上限 {limit} のうち {used} を使用',
   'billing.quota.over.seats': {
     other: 'このプランの上限を{value}席超えています',
   },

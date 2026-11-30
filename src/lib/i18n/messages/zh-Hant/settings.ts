@@ -367,6 +367,7 @@ const messages = {
   'billing.quota.over.places': '超出地點上限 {value} 個',
   'billing.quota.noLimit': '這個方案在這一項上沒有上限',
   'billing.quota.used': '已用 {quota}',
+  'billing.quota.value': '已用 {used}，上限 {limit}',
   'billing.quota.over.seats': { other: '比這個方案的上限多了 {value} 個席次' },
   'billing.quota.over.trips': {
     other: '比這個方案的上限多了 {value} 個行程位',

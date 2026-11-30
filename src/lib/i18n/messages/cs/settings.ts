@@ -443,6 +443,7 @@ const messages = {
   'billing.quota.over.places': 'Limit míst je překročen o {value}',
   'billing.quota.noLimit': 'V tomto tarifu bez limitu',
   'billing.quota.used': 'Využito: {quota}',
+  'billing.quota.value': '{used} z {limit}',
   'billing.quota.over.seats': {
     one: '{value} místo nad limit tohoto tarifu',
     few: '{value} místa nad limit tohoto tarifu',

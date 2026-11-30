@@ -446,6 +446,7 @@ const messages = {
   'billing.quota.over.places': 'El límit de llocs s’ha superat en {value}',
   'billing.quota.noLimit': 'Aquest pla no posa límit',
   'billing.quota.used': '{quota} en ús',
+  'billing.quota.value': '{used} de {limit}',
   'billing.quota.over.seats': {
     one: '{value} plaça per sobre del límit d’aquest pla',
     many: '{value} places per sobre del límit d’aquest pla',

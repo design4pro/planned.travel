@@ -447,6 +447,7 @@ const messages = {
   'billing.quota.over.places': 'Limit für Orte um {value} überschritten',
   'billing.quota.noLimit': 'In diesem Tarif ohne Grenze',
   'billing.quota.used': '{quota} belegt',
+  'billing.quota.value': '{used} von {limit}',
   'billing.quota.over.seats': {
     one: '{value} Platz über der Grenze dieses Tarifs',
     other: '{value} Plätze über der Grenze dieses Tarifs',

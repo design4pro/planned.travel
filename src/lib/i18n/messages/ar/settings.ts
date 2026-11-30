@@ -429,6 +429,7 @@ const messages = {
   'billing.quota.over.places': 'تم تجاوز حد الأماكن بمقدار {value}',
   'billing.quota.noLimit': 'لا حد على هذه الخطة',
   'billing.quota.used': '{quota} المستخدمة',
+  'billing.quota.value': '{used} من {limit}',
   'billing.quota.over.seats': {
     zero: 'تجاوزت حد هذه الخطة بـ {value} مقعد',
     one: 'تجاوزت حد هذه الخطة بمقعد واحد',

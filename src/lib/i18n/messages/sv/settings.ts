@@ -434,6 +434,7 @@ const messages = {
   'billing.quota.over.places': 'Gränsen för platser överskrids med {value}',
   'billing.quota.noLimit': 'Ingen gräns i det här abonnemanget',
   'billing.quota.used': '{quota} använt',
+  'billing.quota.value': '{used} av {limit}',
   'billing.quota.over.seats': {
     one: '{value} plats över gränsen i det här abonnemanget',
     other: '{value} platser över gränsen i det här abonnemanget',

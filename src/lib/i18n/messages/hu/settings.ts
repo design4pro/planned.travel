@@ -439,6 +439,7 @@ const messages = {
   'billing.quota.over.places': 'A helyek korlátja {value} értékkel túllépve',
   'billing.quota.noLimit': 'Ebben a csomagban nincs korlát',
   'billing.quota.used': 'felhasznált {quota}',
+  'billing.quota.value': '{used} a(z) {limit} keretből',
   'billing.quota.over.seats': {
     one: '{value} hellyel a csomag korlátja felett',
     other: '{value} hellyel a csomag korlátja felett',
