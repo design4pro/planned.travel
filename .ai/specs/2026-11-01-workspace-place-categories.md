@@ -5,7 +5,7 @@
 | **Status**         | ready |
 | **Issue**          | #1369 |
 | **Spec PR**        | #1694 |
-| **Implementation** | none  |
+| **Implementation** | #1918 |
 
 ## TLDR
 
@@ -14,7 +14,25 @@ and select them. Once-only defaults and a bounded, shared taxonomy quota must sh
 editor. This is a design-only deliverable: its PR uses `Refs #1369`, a person merges it, and
 `afk-to-tickets` produces implementation slices. No feature code ships with this document.
 
-## Problem and evidence at HEAD
+## Implementation progress
+
+Issue #1842 implements Phase 1 step 1: the shared quota and generated usage-metric expansion.
+Issue #1843 implements Phase 1 step 2: `ensureDefaultCategories` now atomically initializes
+the full eight starters and tenant marker once, or marks an existing list without changing it.
+Category/tag creators and both authenticated planner consumers await it. Generic reads and
+downloads stay pure. Issue #1844 adds Phase 2 step 3: authenticated `taxonomy.ts` functions call binding-free
+handlers that await the same initializer, allow member reads, enforce owner/admin writes and audit
+impersonated tenant actions. Category moves use one materialized, tenant-filtered UPDATE with
+adjacency/stale-state checks and deterministic `(sortOrder, name, id)` ordering. Category deletion
+keeps both trip and saved places uncategorized and retains `Promise<void>`. The settings editor
+and consumer-refresh work are delivered by #1845 in Phase 3: `/settings/places` uses the existing
+category operations, resolved shared meter, row-local pending controls and explicit reconciliation.
+The planner drops deleted filter IDs and preserves unrelated place drafts while reloading category
+options after a failed save. Tags and restoring defaults remain outside this slice.
+The current base has no implemented carry overlay; this slice preserves the existing limits resolver
+and does not implement the separate carry spec.
+
+## Problem and evidence at authoring HEAD
 
 `src/server/repos/categories.ts` provides reads, usage counts and CRUD, but its product management
 screen and server functions are absent. `ensureDefaultCategories` is called only by the development
@@ -260,6 +278,7 @@ every new key with matching placeholders/plurals to all 23 locales in the same c
 | taxonomy.permissionChanged     | Your workspace permission changed. You can still view categories.                                                                 |
 | taxonomy.usage                 | {used} of {limit} category and tag slots used                                                                                     |
 | taxonomy.limitReached          | Category and tag limit reached. Remove an unused entry before adding another.                                                     |
+| taxonomy.moved                 | Moved {name}.                                                                                                                     |
 | taxonomy.saved                 | Category saved.                                                                                                                   |
 | taxonomy.deleted               | Category deleted. Places were kept.                                                                                               |
 | taxonomy.categoryRemoved       | This category was removed. Choose another category or leave the place uncategorized.                                              |

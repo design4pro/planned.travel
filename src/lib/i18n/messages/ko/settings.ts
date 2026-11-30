@@ -51,6 +51,8 @@ const messages = {
   'nav.notifications.hint': '알림함과 이메일, 푸시',
   'nav.workspace': '워크스페이스',
   'nav.workspace.hint': '멤버와 공용 기본값',
+  'nav.admin': '워크스페이스 콘솔',
+  'nav.admin.hint': '멤버, 초대 및 최근 활동',
   'nav.billing': '결제',
   'nav.billing.hint': '플랜과 좌석, 청구서',
   'action.save': '변경 사항 저장',
@@ -132,6 +134,10 @@ const messages = {
   'language.sample.money': '금액',
   'language.legal':
     '이용약관과 개인정보 처리방침은 영어로만 게시해요. 그 밖의 모든 것은 번역돼 있어요.',
+  'appearance.layout.title': '레이아웃',
+  'appearance.layout.label': '넓은 레이아웃',
+  'appearance.layout.hint':
+    '앱의 전체 너비를 사용하고 대시보드 위젯을 다가오는 여행과 위쪽으로 맞춥니다. 이 브라우저에만 저장됩니다.',
   'appearance.error': '화면 설정을 불러오지 못했어요',
   'appearance.theme.title': '테마',
   'appearance.theme.description':
@@ -568,8 +574,14 @@ const messages = {
   'passkeys.rename.placeholder': '이름을 입력해 주세요. 예: 회사 휴대폰',
   'passkeys.rename.saving': '이름을 저장하는 중',
   'passkeys.rename.saved': '이름을 저장했어요',
-  'passkeys.rename.failed': '이름을 저장하지 못했어요',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': '취소',
+  'passkeys.rename.save': '저장',
+  'passkeys.rename.failed': '이름을 저장하지 못했습니다. 다시 시도하세요.',
+  'passkeys.rename.missing':
+    '이름을 저장하지 못했습니다. 페이지를 새로고침하고 패스키 목록을 확인하세요.',
+  'passkeys.rename.unknown':
+    '저장 여부를 확인할 수 없습니다. 페이지를 새로고침하고 패스키 목록을 확인하세요.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': '{name} 삭제',
   'passkeys.delete.title': '이 패스키를 삭제할까요?',
   'passkeys.delete.body': '이제 {name}(으)로는 로그인할 수 없어요.',
@@ -724,6 +736,55 @@ const messages = {
     '페이지를 새로 고쳐 업데이트된 보안 검사를 사용하세요.',
   'twoFactor.security.unavailable':
     '보안 변경을 사용할 수 없습니다. 새로 고쳐 다시 확인하세요.',
+  'workspace.delete.email.deleted': '워크스페이스가 삭제되었습니다',
+  'workspace.delete.email.receipt':
+    '{name}이(가) 영구적으로 삭제되었습니다. 계정은 계속 활성 상태로 유지됩니다.',
+  'workspace.delete.email.refused': '워크스페이스 삭제가 거부되었습니다',
+  'workspace.delete.email.refusal': '{name}을(를) 삭제할 수 없습니다. {reason}',
+  'workspace.delete.email.billing-unavailable':
+    '결제 정보를 확인할 수 없습니다. 다시 시도해 주세요.',
+  'workspace.delete.email.live-subscription':
+    '이용 중인 구독으로 인해 삭제할 수 없습니다.',
+  'workspace.delete.email.has-other-members':
+    '이 워크스페이스에 아직 다른 멤버가 있습니다.',
+  'workspace.delete.email.footer': '이 워크스페이스의 삭제를 요청하셨습니다.',
+
+  'taxonomy.title': '장소 카테고리',
+  'taxonomy.description': '이 작업 공간의 장소를 정리하세요.',
+  'taxonomy.addCategory': '카테고리 추가',
+  'taxonomy.readOnly':
+    '작업 공간 소유자와 관리자가 카테고리를 관리할 수 있습니다.',
+  'taxonomy.empty': '아직 카테고리가 없습니다. 장소는 미분류로 둘 수 있습니다.',
+  'taxonomy.placeCount': '장소 수: {count}',
+  'taxonomy.moveUp': '{name} 위로 이동',
+  'taxonomy.moveDown': '{name} 아래로 이동',
+  'taxonomy.rename': '{name} 이름 변경',
+  'taxonomy.delete': '{name} 삭제',
+  'taxonomy.deleteTitle': '{name} 카테고리를 삭제할까요?',
+  'taxonomy.deleteImpact': '미분류가 될 장소 수: {count}.',
+  'taxonomy.deletePreserves':
+    '장소는 유지됩니다. 다른 사람이 편집하는 동안 개수가 달라질 수 있습니다. 이 카테고리를 사용하는 저장된 장소도 미분류가 됩니다.',
+  'taxonomy.loadFailed': '카테고리를 불러오지 못했습니다. 다시 시도하세요.',
+  'taxonomy.unknownOutcome': '변경 사항의 저장 여부를 확인하고 있습니다.',
+  'taxonomy.reconcileFailed':
+    '저장 상태를 확인하지 못했습니다. 다시 시도하기 전에 새로고침하세요.',
+  'taxonomy.stale':
+    '편집 중 카테고리가 변경되었습니다. 최신 목록을 확인하세요.',
+  'taxonomy.permissionChanged':
+    '작업 공간 권한이 변경되었습니다. 카테고리는 계속 볼 수 있습니다.',
+  'taxonomy.usage': '카테고리 및 태그 슬롯 {limit}개 중 {used}개 사용',
+  'taxonomy.unlimited': '사용 중인 카테고리 및 태그 슬롯: {used}. 제한 없음.',
+  'taxonomy.limitReached':
+    '카테고리 및 태그 한도에 도달했습니다. 새 항목을 추가하기 전에 사용하지 않는 항목을 삭제하세요.',
+  'taxonomy.moved': '{name} 항목을 이동했습니다.',
+  'taxonomy.saved': '카테고리가 저장되었습니다.',
+  'taxonomy.deleted': '카테고리가 삭제되었습니다. 장소는 유지됩니다.',
+  'taxonomy.reload': '새로고침',
+  'taxonomy.review':
+    '다시 시도하기 전에 최신 목록을 확인하세요. 초안은 유지됩니다.',
+  'taxonomy.colourInvalid': '#3b82f6과 같은 16진수 색상을 입력하세요.',
+  'taxonomy.categoryRemoved':
+    '이 카테고리가 삭제되었습니다. 다른 카테고리를 선택하거나 장소를 미분류로 두세요.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

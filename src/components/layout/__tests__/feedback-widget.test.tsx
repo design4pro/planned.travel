@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, waitFor } from '@testing-library/react'
+import { act, render, waitFor } from '@testing-library/react'
 
 import plShell from '#/lib/i18n/messages/pl/shell'
 import plUi from '#/lib/i18n/messages/pl/ui'
@@ -24,16 +24,17 @@ import type { Locale } from '#/lib/i18n'
  * context the hook in another instance cannot see.
  */
 
-const { createWidget, removeFromDom, setTheme, startFeedback } = vi.hoisted(
-  () => ({
+const { createWidget, removeFromDom, setTheme, startFeedback, notifyError } =
+  vi.hoisted(() => ({
     createWidget: vi.fn(),
     removeFromDom: vi.fn(),
     setTheme: vi.fn(),
     startFeedback: vi.fn(),
-  }),
-)
+    notifyError: vi.fn(),
+  }))
 
 vi.mock('#/lib/sentry-feedback', () => ({ startFeedback }))
+vi.mock('sonner', () => ({ toast: { error: notifyError } }))
 
 /** Where the router says the visitor is; the widget reads nothing else from it. */
 const route = vi.hoisted(() => ({ href: '/trips' }))
@@ -100,6 +101,45 @@ async function widgetOptions(): Promise<Record<string, unknown>> {
   return createWidget.mock.calls.at(-1)?.[0] as Record<string, unknown>
 }
 
+function installForm() {
+  const host = document.createElement('div')
+  document.body.appendChild(host)
+  const shadow = host.attachShadow({ mode: 'open' })
+  const trigger = document.createElement('button')
+  shadow.append(trigger)
+  const el = document.createElement('div')
+  const field = document.createElement('textarea')
+  el.appendChild(field)
+  const sdkClose = vi.fn(() => {
+    document.body.style.overflow = ''
+  })
+  const form = {
+    el,
+    appendToDom: vi.fn(() => shadow.append(el)),
+    open: vi.fn(() => {
+      document.body.style.overflow = 'hidden'
+    }),
+    close: sdkClose,
+    removeFromDom: vi.fn(() => {
+      el.remove()
+      document.body.style.overflow = ''
+    }),
+  }
+  const createForm = vi.fn().mockResolvedValue(form)
+  createWidget.mockReturnValue({
+    el: trigger,
+    removeFromDom: () => trigger.remove(),
+    hide: () => {
+      trigger.hidden = true
+    },
+    show: () => {
+      trigger.hidden = false
+    },
+  })
+  startFeedback.mockReturnValue({ createWidget, createForm, setTheme })
+  return { host, shadow, trigger, field, form, createForm, sdkClose }
+}
+
 beforeEach(() => {
   // The doubles are created once, outside every case, so both their history and their behaviour
   // have to be re-established here - `restoreMocks` does neither for a bare `vi.fn()`.
@@ -118,9 +158,154 @@ afterEach(() => {
   vi.unstubAllEnvs()
   vi.resetModules()
   window.localStorage.clear()
+  document.body.replaceChildren()
+  document.body.style.removeProperty('overflow')
 })
 
 describe('FeedbackWidget', () => {
+  it('cleans up even when the SDK close throws before its callback', async () => {
+    const { trigger, form, sdkClose } = installForm()
+    sdkClose.mockImplementation(() => {
+      throw new Error('SDK render failed')
+    })
+    await mount()
+    await widgetOptions()
+    trigger.click()
+    await waitFor(() => expect(form.open).toHaveBeenCalledOnce())
+    document.body.style.setProperty('overflow', 'hidden', 'important')
+    form.close()
+    expect(form.removeFromDom).toHaveBeenCalledOnce()
+    expect(document.body.hasAttribute('data-feedback-open')).toBe(false)
+    expect(document.body.style.overflow).toBe('hidden')
+    expect(document.body.style.getPropertyPriority('overflow')).toBe(
+      'important',
+    )
+    expect(trigger.getRootNode()).toHaveProperty('activeElement', trigger)
+    expect(notifyError).toHaveBeenCalledOnce()
+  })
+
+  it('recovers the actor, focus and scroll lock after opening fails', async () => {
+    const { trigger, form, shadow } = installForm()
+    form.open.mockImplementation(() => {
+      document.body.style.overflow = 'hidden'
+      throw new Error('SDK open failed')
+    })
+    await mount()
+    await widgetOptions()
+    trigger.click()
+    await waitFor(() => expect(notifyError).toHaveBeenCalledOnce())
+    expect(form.removeFromDom).toHaveBeenCalledOnce()
+    expect(document.body.style.overflow).toBe('')
+    expect(document.body.hasAttribute('data-feedback-open')).toBe(false)
+    expect(trigger.hidden).toBe(false)
+    expect(shadow.activeElement).toBe(trigger)
+  })
+
+  it('reports failed form creation and allows a retry', async () => {
+    const { trigger, form, createForm } = installForm()
+    createForm.mockRejectedValueOnce(new Error('SDK unavailable'))
+    await mount()
+    await widgetOptions()
+    trigger.click()
+    await waitFor(() => expect(notifyError).toHaveBeenCalledOnce())
+    expect(trigger.hidden).toBe(false)
+    expect(document.body.hasAttribute('data-feedback-open')).toBe(false)
+    trigger.click()
+    await waitFor(() => expect(form.open).toHaveBeenCalledOnce())
+  })
+
+  it('does not steal Escape or focus from a previously hidden modal that opens later', async () => {
+    const { trigger, form, sdkClose } = installForm()
+    const modal = document.createElement('div')
+    modal.setAttribute('role', 'dialog')
+    modal.setAttribute('aria-modal', 'true')
+    modal.hidden = true
+    const input = document.createElement('input')
+    modal.appendChild(input)
+    document.body.appendChild(modal)
+    await mount()
+    await widgetOptions()
+    trigger.click()
+    await waitFor(() => expect(form.open).toHaveBeenCalledOnce())
+    modal.hidden = false
+    input.focus()
+    document.body.style.overflow = 'hidden'
+    const escape = new KeyboardEvent('keydown', {
+      key: 'Escape',
+      bubbles: true,
+      cancelable: true,
+    })
+    input.dispatchEvent(escape)
+    expect(escape.defaultPrevented).toBe(false)
+    expect(sdkClose).not.toHaveBeenCalled()
+    form.close()
+    expect(document.activeElement).toBe(input)
+    expect(document.body.style.overflow).toBe('hidden')
+  })
+
+  it('cancels a pending open on Escape and permits a fresh attempt', async () => {
+    const { trigger, form, createForm, shadow } = installForm()
+    let resolve: (value: typeof form) => void = () => {}
+    createForm.mockReturnValueOnce(
+      new Promise((done) => {
+        resolve = done
+      }),
+    )
+    await mount()
+    await widgetOptions()
+    trigger.focus()
+    trigger.click()
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    resolve(form)
+    await waitFor(() => expect(form.removeFromDom).toHaveBeenCalledOnce())
+    expect(form.open).not.toHaveBeenCalled()
+    expect(shadow.activeElement).toBe(trigger)
+    trigger.click()
+    await waitFor(() => expect(form.open).toHaveBeenCalledOnce())
+  })
+
+  it('keeps the draft through a compact actor replacement and focuses the replacement on close', async () => {
+    const { trigger, form, shadow, field } = installForm()
+    vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
+      matches: query.includes('height'),
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: () => true,
+    }))
+    const { speak } = await mount()
+    await widgetOptions()
+    trigger.click()
+    await waitFor(() => expect(form.open).toHaveBeenCalledOnce())
+    field.value = 'Keep this draft'
+    const replacement = document.createElement('button')
+    createWidget.mockImplementation(() => {
+      shadow.append(replacement)
+      return {
+        el: replacement,
+        removeFromDom: () => replacement.remove(),
+        hide: () => {
+          replacement.hidden = true
+        },
+        show: () => {
+          replacement.hidden = false
+        },
+      }
+    })
+    route.href = '/trips/t1/plan'
+    await speak('pl')
+    await waitFor(() => expect(createWidget).toHaveBeenCalledTimes(2))
+    expect(form.removeFromDom).not.toHaveBeenCalled()
+    expect(field.value).toBe('Keep this draft')
+    expect(replacement.hidden).toBe(true)
+    form.close()
+    expect(replacement.hidden).toBe(false)
+    expect(shadow.activeElement).toBe(replacement)
+  })
+
   it('returns focus to the trigger when the form closes', async () => {
     const trigger = document.createElement('button')
     document.body.appendChild(trigger)
@@ -266,6 +451,7 @@ describe('FeedbackWidget', () => {
       .fn()
       .mockResolvedValueOnce(first)
       .mockResolvedValueOnce(second)
+    const closeSecond = second.close
     startFeedback.mockReturnValue({ createWidget, createForm, setTheme })
     await mount()
     await widgetOptions()
@@ -276,7 +462,7 @@ describe('FeedbackWidget', () => {
     trigger.click()
     await waitFor(() => expect(second.open).toHaveBeenCalled())
     old.onFormClose()
-    expect(second.close).not.toHaveBeenCalled()
+    expect(closeSecond).not.toHaveBeenCalled()
     trigger.remove()
   })
 
@@ -295,6 +481,7 @@ describe('FeedbackWidget', () => {
       close: vi.fn(),
       removeFromDom: vi.fn(),
     }
+    const sdkClose = form.close
     startFeedback.mockReturnValue({
       createWidget,
       createForm: vi.fn().mockResolvedValue(form),
@@ -307,13 +494,13 @@ describe('FeedbackWidget', () => {
     document.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
     )
-    expect(form.close).toHaveBeenCalledOnce()
+    expect(sdkClose).toHaveBeenCalledOnce()
     expect(form.removeFromDom).toHaveBeenCalledOnce()
     expect(document.activeElement).toBe(trigger)
     trigger.remove()
   })
 
-  it('closes an open form when navigating between ordinary pages', async () => {
+  it('preserves an open draft when navigating between ordinary pages', async () => {
     const trigger = document.createElement('button')
     createWidget.mockReturnValue({
       el: trigger,
@@ -338,7 +525,8 @@ describe('FeedbackWidget', () => {
     await waitFor(() => expect(form.open).toHaveBeenCalled())
     route.href = '/dashboard'
     await speak('pl')
-    expect(form.close).toHaveBeenCalledOnce()
+    expect(form.removeFromDom).not.toHaveBeenCalled()
+    expect(form.open).toHaveBeenCalledOnce()
   })
 
   it('uses the main landmark when the trigger is inert', async () => {
@@ -433,6 +621,89 @@ describe('FeedbackWidget', () => {
     main.remove()
   })
 
+  it('compacts only the short mobile planner and restores its label on resize or navigation', async () => {
+    const host = document.createElement('div')
+    document.body.appendChild(host)
+    const shadow = host.attachShadow({ mode: 'open' })
+    createWidget.mockImplementation(() => {
+      const el = document.createElement('button')
+      shadow.append(el)
+      return {
+        el,
+        removeFromDom: () => {
+          removeFromDom()
+          el.remove()
+        },
+      }
+    })
+    const actor = () => shadow.querySelector('button')!
+    let short = false
+    const queries: EventTarget[] = []
+    vi.spyOn(window, 'matchMedia').mockImplementation((query) => {
+      const events = new EventTarget()
+      queries.push(events)
+      return {
+        get matches() {
+          return query.includes('height') && short
+        },
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: events.addEventListener.bind(events),
+        removeEventListener: events.removeEventListener.bind(events),
+        dispatchEvent: events.dispatchEvent.bind(events),
+      }
+    })
+    route.href = '/trips/t1/plan'
+    const view = await mount({ locale: 'en' })
+    expect((await widgetOptions()).triggerLabel).toBe(
+      enShell['feedback.triggerLabel'],
+    )
+    actor().focus()
+    act(() => {
+      short = true
+      queries.forEach((query) => query.dispatchEvent(new Event('change')))
+    })
+    await waitFor(() => expect(createWidget).toHaveBeenCalledTimes(2))
+    expect(removeFromDom).toHaveBeenCalledTimes(1)
+    expect(shadow.activeElement).toBe(actor())
+    expect((await widgetOptions()).triggerLabel).toBe('')
+    expect((await widgetOptions()).triggerAriaLabel).toBe(
+      enShell['feedback.triggerLabel'],
+    )
+    act(() => {
+      short = false
+      queries.forEach((query) => query.dispatchEvent(new Event('change')))
+    })
+    await waitFor(() => expect(createWidget).toHaveBeenCalledTimes(3))
+    expect(shadow.activeElement).toBe(actor())
+    const outside = document.createElement('button')
+    document.body.appendChild(outside)
+    outside.focus()
+    expect((await widgetOptions()).triggerLabel).toBe(
+      enShell['feedback.triggerLabel'],
+    )
+    act(() => {
+      short = true
+      queries.forEach((query) => query.dispatchEvent(new Event('change')))
+    })
+    await waitFor(() => expect(createWidget).toHaveBeenCalledTimes(4))
+    expect(document.activeElement).toBe(outside)
+    route.href = '/trips/t1/book'
+    await view.speak('en')
+    await waitFor(() => expect(createWidget).toHaveBeenCalledTimes(5))
+    expect((await widgetOptions()).triggerLabel).toBe(
+      enShell['feedback.triggerLabel'],
+    )
+    expect(removeFromDom).toHaveBeenCalledTimes(4)
+    expect(document.activeElement).toBe(outside)
+    view.unmount()
+    host.remove()
+    outside.remove()
+    createWidget.mockReset()
+  })
+
   it('builds the widget in the reader’s language and tags it with the locale', async () => {
     await mount({ locale: 'pl' })
 
@@ -516,6 +787,8 @@ describe('FeedbackWidget', () => {
 
   it.each([
     '/reset-password?token=the-secret',
+    '/trips/t1/plan?token=the-secret',
+    '/trips/t1/plan?redirect=%252Fjoin%252Fthe-secret',
     '/login?callbackURL=%252Freset-password%253Ftoken%253Dthe-secret',
     '/join/the-secret',
     '/login?redirect=%2Fjoin%2Fthe-secret',

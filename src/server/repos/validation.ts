@@ -6,6 +6,7 @@
  * once for the whole data layer.
  */
 
+import { hasVisibleCharacter } from '#/lib/workspace-name'
 import { z } from 'zod'
 
 import { DATE_PATTERN, TIME_PATTERN } from '#/lib/transport-timing'
@@ -16,7 +17,12 @@ export const idSchema = z.string().trim().min(1).max(64)
 export const optionalIdSchema = idSchema.nullish()
 
 /** Free text that must actually contain something. */
-export const titleSchema = z.string().trim().min(1).max(200)
+export const titleSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(200)
+  .refine(hasVisibleCharacter, { message: 'shell.validation.visibleName' })
 
 export const shortTextSchema = z.string().trim().max(200)
 
@@ -36,7 +42,9 @@ export const dateSchema = z
   .regex(DATE_PATTERN, 'must be an ISO calendar date (YYYY-MM-DD)')
   .refine((value) => {
     const parsed = new Date(`${value}T00:00:00.000Z`)
-    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(value)
+    return (
+      !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(value)
+    )
   }, 'must be a real calendar date')
 
 /** Wall-clock time of day, `HH:MM`. */
@@ -69,10 +77,17 @@ export const countryCodeSchema = z
 export const colourSchema = z
   .string()
   .trim()
-  .regex(/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/, 'must be a hex colour')
+  .regex(
+    /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/,
+    'must be a hex colour',
+  )
 
 /** Money in the minor unit of its currency. Never a float. */
-export const minorAmountSchema = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
+export const minorAmountSchema = z
+  .number()
+  .int()
+  .min(0)
+  .max(Number.MAX_SAFE_INTEGER)
 
 export const signedMinorAmountSchema = z.number().int()
 
@@ -112,7 +127,9 @@ export function slugify(value: string, fallback = 'untitled'): string {
 }
 
 /** Strips `undefined` values so a patch never blanks a column the caller did not mention. */
-export function definedOnly<T extends Record<string, unknown>>(patch: T): Partial<T> {
+export function definedOnly<T extends Record<string, unknown>>(
+  patch: T,
+): Partial<T> {
   const result: Partial<T> = {}
   for (const [key, value] of Object.entries(patch)) {
     if (value !== undefined) {

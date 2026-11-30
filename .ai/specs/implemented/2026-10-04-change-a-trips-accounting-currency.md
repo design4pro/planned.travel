@@ -511,7 +511,9 @@ number>.optional(), from: <currency code>.optional() })`; `rate` is required unl
   `currencyRefusalOf` and `t()`; its other fallbacks are not this stage's.
 - **Edit sheet** (Phase 5, after PR #779 merges and Phase 4 ships): the currency renders as read-only
   text with `shell.editTrip.currencyReadonly` and a link to the Costs tab (`shell.editTrip.currencyLink`
-  names the link; the sentence is not itself the only link text); the form stops offering the select
+  names the link; the sentence is not itself the only link text). The link is available on a live trip
+  when the draft matches its opening state and no save is in progress (#1269). Archived trips show
+  the currency and explain that it cannot be changed while archived. The form stops offering the select
   on edit. Creation is unchanged. Until then (Phases 1 to 3) the select stays and the Phase 1
   refusal tells the owner the currency cannot be changed because the trip has prices, without
   naming a button that does not exist yet.
@@ -577,8 +579,8 @@ Plural forms use the catalogue's plural mechanism; money and rates come from `fo
 | `rebase.outOfRange`                 | `With this rate an amount on the trip would be too large to store in {to}. Check the rate and which way round it is.`                                                                                             |
 | `rebase.committing`                 | `Changing the budget currency`                                                                                                                                                                                    |
 | `costs.refusal.rebaseChanged`       | `The trip changed while you were confirming, so nothing was changed. Check the new figures and confirm again.`                                                                                                    |
-| `costs.refusal.tripCurrencyChanged` | `The budget currency of this trip is now {to}, so this was not saved. Re-enter the amount and save again.`                                                                              |
-| `costs.refusal.currencyPending` | `This was not saved because the budget currency changed. The current currency could not be confirmed. Your draft is kept; try saving again to check, or cancel.` |
+| `costs.refusal.tripCurrencyChanged` | `The budget currency of this trip is now {to}, so this was not saved. Re-enter the amount and save again.`                                                                                                        |
+| `costs.refusal.currencyPending`     | `This was not saved because the budget currency changed. The current currency could not be confirmed. Your draft is kept; try saving again to check, or cancel.`                                                  |
 | `shell.editTrip.currencyLocked`     | `This trip already has prices in it, so its budget currency can’t be changed here. Use Change budget currency on the Costs tab, or set it back to {current} to save your other changes.`                          |
 | `shell.editTrip.currencyReadonly`   | `The budget currency is changed from the Costs tab.`                                                                                                                                                              |
 | `shell.editTrip.currencyLink`       | `Open the Costs tab`                                                                                                                                                                                              |
@@ -606,7 +608,7 @@ Plural forms use the catalogue's plural mechanism; money and rates come from `fo
 | Row changes between preview and commit                                 | Predicated `UPDATE` plus the final stale check roll the batch back; `rebaseChanged`, the dialog re-previews.                                                             |
 | Double commit (two owners, or a retry after success)                   | The second sees `currency <> old` inside the `CASE` and fails; nothing written.                                                                                          |
 | Editor, viewer, non-member, archived trip                              | `FORBIDDEN` / `NotFoundError` / `TripArchivedError`; nothing written.                                                                                                    |
-| A stale tab saves an expense, payment or planned item after the change | `costs.refusal.tripCurrencyChanged`; the dialog stays open with its input; Costs reconciles after closing (#1629).                                                                     |
+| A stale tab saves an expense, payment or planned item after the change | `costs.refusal.tripCurrencyChanged`; the dialog stays open with its input; Costs reconciles after closing (#1629).                                                       |
 | Stale write lands in the few ms around a commit                        | One visible old-currency line (see "The window that stays"); edited or deleted by the owner.                                                                             |
 | Old tab or API client sends the unchanged `currency` on a trip edit    | A no-op.                                                                                                                                                                 |
 | Re-basing JPY → EUR → JPY                                              | Every row with a source triple returns to its typed figure; the budget target may differ by rounding.                                                                    |
@@ -824,6 +826,10 @@ Touches `screen.tsx`, held by other stages; rebase on develop first.
    creation keeps the select. Test both modes.
 2. Copy: `shell.editTrip.currencyReadonly` and `shell.editTrip.currencyLink` in all 23 locales.
    Rebase on develop first: #779 owns these files until it merges.
+
+Follow-up #1268 removes the Phase 1 currency-specific handler from the edit sheet. The sheet
+omits currency from its saves and uses the standard failure handling. The server still applies
+the Phase 1 refusal to callers that submit a changed currency for a trip with priced rows.
 
 ## Verification
 

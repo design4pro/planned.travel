@@ -76,6 +76,8 @@ const messages = {
   'nav.notifications.hint': 'Kotak masuk, surel dan perangkat',
   'nav.workspace': 'Ruang kerja',
   'nav.workspace.hint': 'Anggota dan setelan bersama',
+  'nav.admin': 'Konsol ruang kerja',
+  'nav.admin.hint': 'Anggota, undangan, dan aktivitas terbaru',
   'nav.billing': 'Tagihan',
   'nav.billing.hint': 'Paket, kursi dan faktur',
 
@@ -160,6 +162,10 @@ const messages = {
   'language.legal':
     'Ketentuan dan pemberitahuan privasi hanya diterbitkan dalam bahasa Inggris. Selebihnya diterjemahkan seluruhnya.',
 
+  'appearance.layout.title': 'Tata letak',
+  'appearance.layout.label': 'Tata letak lebar',
+  'appearance.layout.hint':
+    'Gunakan seluruh lebar aplikasi dan sejajarkan widget dasbor dengan perjalanan mendatang. Disimpan hanya di browser ini.',
   'appearance.error': 'Tampilan gagal dimuat',
   'appearance.theme.title': 'Tema',
   'appearance.theme.description':
@@ -622,8 +628,14 @@ const messages = {
   'passkeys.rename.placeholder': 'Beri nama, misalnya Ponsel kerja',
   'passkeys.rename.saving': 'Menyimpan nama',
   'passkeys.rename.saved': 'Nama disimpan',
-  'passkeys.rename.failed': 'Nama tidak disimpan',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'Batal',
+  'passkeys.rename.save': 'Simpan',
+  'passkeys.rename.failed': 'Nama tidak tersimpan. Coba lagi.',
+  'passkeys.rename.missing':
+    'Nama tidak tersimpan. Muat ulang halaman dan periksa daftar kunci sandi.',
+  'passkeys.rename.unknown':
+    'Penyimpanan tidak dapat dikonfirmasi. Muat ulang halaman dan periksa daftar kunci sandi Anda.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Hapus {name}',
   'passkeys.delete.title': 'Hapus kunci sandi ini?',
   'passkeys.delete.body': 'Anda tidak akan bisa lagi masuk dengan {name}.',
@@ -780,6 +792,56 @@ const messages = {
     'Segarkan halaman ini untuk menggunakan pemeriksaan keamanan terbaru.',
   'twoFactor.security.unavailable':
     'Perubahan keamanan tidak tersedia. Muat ulang untuk memeriksa lagi.',
+  'workspace.delete.email.deleted': 'Ruang kerja dihapus',
+  'workspace.delete.email.receipt':
+    '{name} telah dihapus secara permanen. Akun Anda tetap aktif.',
+  'workspace.delete.email.refused': 'Penghapusan ruang kerja ditolak',
+  'workspace.delete.email.refusal': '{name} tidak dapat dihapus. {reason}',
+  'workspace.delete.email.billing-unavailable':
+    'Penagihan tidak dapat diverifikasi. Silakan coba lagi.',
+  'workspace.delete.email.live-subscription':
+    'Langganan yang masih berlaku mencegah penghapusan.',
+  'workspace.delete.email.has-other-members':
+    'Masih ada anggota lain di ruang kerja ini.',
+  'workspace.delete.email.footer': 'Anda meminta penghapusan ruang kerja ini.',
+
+  'taxonomy.title': 'Kategori tempat',
+  'taxonomy.description': 'Atur tempat di ruang kerja ini.',
+  'taxonomy.addCategory': 'Tambah kategori',
+  'taxonomy.readOnly':
+    'Pemilik dan admin ruang kerja dapat mengelola kategori.',
+  'taxonomy.empty': 'Belum ada kategori. Tempat dapat tetap tanpa kategori.',
+  'taxonomy.placeCount': 'Tempat: {count}',
+  'taxonomy.moveUp': 'Pindahkan {name} ke atas',
+  'taxonomy.moveDown': 'Pindahkan {name} ke bawah',
+  'taxonomy.rename': 'Ganti nama {name}',
+  'taxonomy.delete': 'Hapus {name}',
+  'taxonomy.deleteTitle': 'Hapus kategori {name}?',
+  'taxonomy.deleteImpact': 'Tempat yang menjadi tanpa kategori: {count}.',
+  'taxonomy.deletePreserves':
+    'Tempat akan tetap disimpan. Jumlahnya dapat berubah saat orang lain mengedit. Tempat tersimpan yang memakai kategori ini juga menjadi tanpa kategori.',
+  'taxonomy.loadFailed': 'Kategori tidak dapat dimuat. Coba lagi.',
+  'taxonomy.unknownOutcome': 'Memeriksa apakah perubahan Anda tersimpan.',
+  'taxonomy.reconcileFailed':
+    'Status tersimpan tidak dapat dikonfirmasi. Muat ulang sebelum mencoba lagi.',
+  'taxonomy.stale':
+    'Kategori berubah saat Anda mengedit. Periksa daftar terbaru.',
+  'taxonomy.permissionChanged':
+    'Izin ruang kerja Anda berubah. Anda masih dapat melihat kategori.',
+  'taxonomy.usage': '{used} dari {limit} slot kategori dan tag digunakan',
+  'taxonomy.unlimited':
+    'Slot kategori dan tag yang digunakan: {used}. Tanpa batas.',
+  'taxonomy.limitReached':
+    'Batas kategori dan tag tercapai. Hapus entri yang tidak digunakan sebelum menambah yang baru.',
+  'taxonomy.moved': '{name} dipindahkan.',
+  'taxonomy.saved': 'Kategori disimpan.',
+  'taxonomy.deleted': 'Kategori dihapus. Tempat tetap disimpan.',
+  'taxonomy.reload': 'Muat ulang',
+  'taxonomy.review':
+    'Periksa daftar terbaru sebelum mencoba lagi. Draf Anda tetap disimpan.',
+  'taxonomy.colourInvalid': 'Masukkan warna heksadesimal, misalnya #3b82f6.',
+  'taxonomy.categoryRemoved':
+    'Kategori ini telah dihapus. Pilih kategori lain atau biarkan tempat tanpa kategori.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

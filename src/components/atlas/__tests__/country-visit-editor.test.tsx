@@ -1,5 +1,5 @@
 import '#/components/ui/__tests__/test-env'
-import { beforeEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { CountryVisitEditor } from '../country-visit-editor'
@@ -27,13 +27,62 @@ const mount = () =>
   )
 async function open() {
   await userEvent.click(screen.getByRole('button', { name: 'Edit visit' }))
-  return screen.findByLabelText('First visit')
+  const field = await screen.findByLabelText('First visit')
+  // Opening schedules focus in the next frame; let it settle before typing.
+  await waitFor(() => expect(document.activeElement).toBe(field))
+  return field
+}
+async function refreshRetry() {
+  const retry = await screen.findByRole('button', { name: /Reload/ })
+  // Closing also restores focus in the next frame, before another keyboard action.
+  await waitFor(() =>
+    expect(document.activeElement).toBe(
+      screen.getByRole('button', { name: 'Edit visit' }),
+    ),
+  )
+  return retry
 }
 beforeEach(() => {
   vi.clearAllMocks()
   api.load.mockResolvedValue({ country: { visit }, today: '2026-08-20' })
   api.save.mockResolvedValue({ country: { visit }, errors: null })
   api.invalidate.mockResolvedValue(undefined)
+})
+afterEach(() => vi.restoreAllMocks())
+it('keeps focus moved elsewhere while the visit is loading', async () => {
+  let finish: (value: unknown) => void = () => {}
+  api.load.mockReturnValueOnce(
+    new Promise((resolve) => {
+      finish = resolve
+    }),
+  )
+  mount()
+  const other = document.createElement('button')
+  document.body.appendChild(other)
+  try {
+    await userEvent.click(screen.getByRole('button', { name: 'Edit visit' }))
+    other.focus()
+    finish({ country: { visit }, today: '2026-08-20' })
+    await screen.findByLabelText('First visit')
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+    expect(document.activeElement).toBe(other)
+  } finally {
+    other.remove()
+  }
+})
+it('does not steal focus from a draft before the opening frame runs', async () => {
+  let frame: FrameRequestCallback = () => {}
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+    frame = callback
+    return 1
+  })
+  mount()
+  await userEvent.click(screen.getByRole('button', { name: 'Edit visit' }))
+  await screen.findByLabelText('First visit')
+  const note = screen.getByLabelText('Note')
+  note.focus()
+  frame(0)
+  expect(document.activeElement).toBe(note)
 })
 it('loads the server clock, cancels without writing and restores focus', async () => {
   mount()
@@ -190,10 +239,24 @@ it('refreshes Atlas after a save completes for a closed country without replacin
       onPendingChange={() => {}}
     />,
   )
-  await open()
-  await userEvent.type(screen.getByLabelText('Note'), 'Tokyo')
+  let openingFrame: FrameRequestCallback = () => {}
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+    openingFrame = callback
+    return 1
+  })
+  await userEvent.click(screen.getByRole('button', { name: 'Edit visit' }))
+  await screen.findByLabelText('First visit')
+  const note = screen.getByLabelText('Note')
+  await userEvent.type(note, 'To')
+  openingFrame(0)
+  await userEvent.keyboard('kyo')
+  expect(document.activeElement).toBe(note)
+  expect((screen.getByLabelText('Note') as HTMLTextAreaElement).value).toBe(
+    'Tokyo',
+  )
   resolve({ country: { visit: { ...visit, note: 'Paris' } }, errors: null })
   await waitFor(() => expect(api.invalidate).toHaveBeenCalled())
+  expect(document.activeElement).toBe(note)
   expect((screen.getByLabelText('Note') as HTMLTextAreaElement).value).toBe(
     'Tokyo',
   )
@@ -205,12 +268,7 @@ it('restores focus after retrying a failed post-save refresh without saving agai
   mount()
   await open()
   await userEvent.click(screen.getByRole('button', { name: 'Save visit' }))
-  const retry = await screen.findByRole('button', { name: /Reload/ })
-  await waitFor(() =>
-    expect(document.activeElement).toBe(
-      screen.getByRole('button', { name: 'Edit visit' }),
-    ),
-  )
+  const retry = await refreshRetry()
   await userEvent.tab()
   expect(document.activeElement).toBe(retry)
   await userEvent.keyboard('{Enter}')
@@ -239,7 +297,7 @@ it('preserves focus moved away while a refresh retry is pending', async () => {
   mount()
   await open()
   await userEvent.click(screen.getByRole('button', { name: 'Save visit' }))
-  await userEvent.click(await screen.findByRole('button', { name: /Reload/ }))
+  await userEvent.click(await refreshRetry())
   const edit = screen.getByRole('button', { name: 'Edit visit' })
   edit.focus()
   await userEvent.keyboard('{Enter}')
@@ -258,7 +316,7 @@ it('returns a focused refresh retry to the first field of a reopened draft', asy
   mount()
   await open()
   await userEvent.click(screen.getByRole('button', { name: 'Save visit' }))
-  await screen.findByRole('button', { name: /Reload/ })
+  await refreshRetry()
   const first = await open()
   await waitFor(() => expect(document.activeElement).toBe(first))
   const retry = screen.getByRole('button', { name: /Reload/ })
@@ -276,7 +334,7 @@ it('disables refresh retry while reopening or saving the editor', async () => {
   mount()
   await open()
   await userEvent.click(screen.getByRole('button', { name: 'Save visit' }))
-  const retry = await screen.findByRole('button', { name: /Reload/ })
+  const retry = await refreshRetry()
   let finishLoad: (value: unknown) => void = () => {}
   api.load.mockReturnValueOnce(
     new Promise((resolve) => {
@@ -311,7 +369,7 @@ it('blocks refresh retry during an external action and permits it after unlockin
   const ui = mount()
   await open()
   await userEvent.click(screen.getByRole('button', { name: 'Save visit' }))
-  const retry = await screen.findByRole('button', { name: /Reload/ })
+  const retry = await refreshRetry()
   ui.rerender(
     <CountryVisitEditor
       countryCode="FR"

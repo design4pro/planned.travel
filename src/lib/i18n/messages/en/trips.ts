@@ -17,6 +17,72 @@
 import type { NamespaceMessages } from '../../types'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Not scheduled yet',
+  'gallery.publish.submit': 'Submit for review',
+  'gallery.publish.loadFailed': 'We could not load the publication.',
+  'gallery.publish.dialogTitle': 'Share this trip with the community',
+  'gallery.publish.neverShared': 'Never shared',
+  'gallery.publish.inReview': 'In review',
+  'gallery.publish.preparing': 'Preparing for review',
+  'gallery.publish.preparationFailed': 'Preparation failed',
+  'gallery.publish.preparingUpdate':
+    'Version {live} is live; preparing version {pending} for review.',
+  'gallery.publish.failedUpdate':
+    'Version {live} is live; preparation of version {pending} failed.',
+  'gallery.publish.changesRequested': 'Changes requested',
+  'gallery.publish.published': 'Published',
+  'gallery.publish.withdrawn': 'Withdrawn',
+  'gallery.publish.liveAndPending':
+    'Version {live} is live; version {pending} is in review.',
+  'gallery.publish.stalePreview':
+    'This trip changed or the preview expired. Review a fresh preview before submitting.',
+  'gallery.publish.quotaExceeded':
+    'Publication limit reached. Withdraw another publication to free a slot.',
+  'gallery.publish.storageFull':
+    'Not enough workspace storage to prepare this publication.',
+  'gallery.publish.submitFailed': 'We could not submit this trip. Try again.',
+  'gallery.publish.saved': 'Publication updated.',
+  'gallery.publish.retry': 'Try again',
+  'gallery.publish.submitted': 'Submitted',
+  'gallery.publish.curatorNote': 'Curator note',
+  'gallery.publish.copyLink': 'Copy link',
+  'gallery.publish.linkCopied': 'Link copied',
+  'gallery.publish.copyFailed': 'We could not copy the link. Try again.',
+  'gallery.publish.adminOnly': 'A workspace admin can submit a trip.',
+  'gallery.publish.update': 'Publish an update',
+  'gallery.publish.withdraw': 'Withdraw',
+  'gallery.publish.withdrawConfirm':
+    'Withdrawal stops new readers. Saved, downloaded or cached copies cannot be recalled.',
+  'gallery.publish.confirmWithdrawal': 'Confirm withdrawal',
+  'gallery.publish.cancel': 'Cancel',
+  'gallery.publish.saving': 'Saving…',
+
+  'gallery.publish.expired':
+    'This preview expired. Generate a new preview before confirming.',
+  'gallery.publish.title': 'Gallery preview',
+  'gallery.publish.publicTitle': 'Public title',
+  'gallery.publish.attribution': 'Display name',
+  'gallery.publish.showDates': 'Include trip dates',
+  'gallery.publish.preview': 'Preview what will be shared',
+  'gallery.publish.confirm': 'Confirm this preview',
+  'gallery.publish.captureFailed':
+    'We could not prepare this preview. Check the fields and try again.',
+  'gallery.publish.tooLarge': 'This trip is too large to preview.',
+  'gallery.publish.empty': 'Empty',
+  'gallery.publish.version': 'Snapshot version',
+  'gallery.publish.countries': 'Country codes',
+  'gallery.publish.days': 'Days',
+  'gallery.publish.places': 'Places',
+  'gallery.publish.order': 'Order',
+  'gallery.publish.yes': 'Yes, included',
+  'gallery.publish.no': 'No, excluded',
+  'gallery.publish.publicFields':
+    'Your title, summary, display name, country codes, day titles, place names and categories, and any place coordinates may be public. Dates are included only if you choose them.',
+  'gallery.publish.privateFields':
+    'Travellers, notes, files, costs and reservations are not included.',
+  'gallery.publish.freeTextWarning':
+    'Check the title, summary, display name, day titles and place names for personal information before confirming.',
+
   'plan.photo.edit': 'Edit image',
   'plan.photo.unavailable':
     'Image uploads and editing are unavailable. The current image is kept.',
@@ -641,6 +707,7 @@ const messages = {
     'Forecast: {figures} (high {max}, low {min})',
   'plan.weather.badge.unavailable': 'Weather unavailable for this day',
   'plan.weather.badge.loading': 'Loading weather',
+  'plan.weather.badge.recordedLabel': 'Recorded',
   'plan.weather.badge.recorded': 'Recorded: high {max}, low {min}',
   'plan.weather.badge.recordedHigh': 'Recorded: high {max}',
   'plan.weather.badge.recordedLow': 'Recorded: low {min}',
@@ -663,11 +730,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Precipitation',
   'plan.weather.panel.precipitationTypical': 'Typical precipitation per day',
   'plan.weather.panel.probability': '{percent} chance',
-  'plan.weather.panel.wind': 'Wind',
+  'plan.weather.panel.maximumWind': 'Maximum wind',
+  'plan.weather.panel.meanWind': 'Mean wind',
   'plan.weather.panel.sunrise': 'Sunrise',
   'plan.weather.panel.sunset': 'Sunset',
   'plan.weather.panel.noSunrise': 'No sunrise',
   'plan.weather.panel.noSunset': 'No sunset',
+  'plan.weather.panel.sunsetNextDay': '(next day)',
   'plan.weather.panel.slots': 'Through the day',
   'plan.weather.panel.slot.night': 'Night',
   'plan.weather.panel.slot.morning': 'Morning',
@@ -813,6 +882,22 @@ const messages = {
     'Someone else changed the link. Showing the current one.',
   'invite.announce.recovered':
     'Showing the current link settings. Check them before making another change.',
+  'plan.dayDetail.label': 'Details for {day}',
+  'plan.dayDetail.minimise': 'Minimise day details',
+  'plan.dayDetail.expand': 'Expand day details',
+  'plan.dayDetail.close': 'Close day details',
+  'plan.dayDetail.undated': 'Dates not set',
+  'plan.dayDetail.stays': 'Stays',
+  'plan.dayDetail.addStay': 'Add stay',
+  'plan.dayDetail.noStay': 'No stay for this day',
+  'plan.dayDetail.noConfirmation': 'No confirmation number',
+  'plan.dayDetail.notes': 'Notes',
+  'plan.dayDetail.noNotes': 'No notes for this day',
+  'plan.dayDetail.reservations': 'Reservations',
+  'plan.dayDetail.noReservations': 'No reservations for this day',
+  'plan.dayDetail.readError': 'Reservation details could not be loaded.',
+  'plan.dayDetail.retry': 'Retry',
+  'plan.dayDetail.gone': 'This day is no longer available.',
 } as const satisfies NamespaceMessages
 
 export default messages

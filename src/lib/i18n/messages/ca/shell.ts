@@ -27,6 +27,16 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/shell'
 
 const messages = {
+  'validation.visibleName': 'Introdueix almenys un caràcter visible.',
+  'dashboard.mascot.notification': 'Tens una notificació pendent.',
+  'dashboard.mascot.actionNotification':
+    'Una notificació espera la teva resposta.',
+  'dashboard.mascot.event': 'Un esdeveniment planificat comença el {date}.',
+  'dashboard.mascot.openEvent': 'Mostra el pla del viatge',
+  'dashboard.mascot.empty': 'Ara mateix no hi ha suggeriments.',
+  'dashboard.mascot.sourceUnavailable':
+    'No s’han pogut carregar alguns suggeriments.',
+  'dashboard.mascot.retry': 'Torna-ho a provar',
   'dashboard.mascot.reservation': 'Una reserva confirmada comença el {date}.',
   'dashboard.mascot.openReservation': 'Mostra les reserves',
   'dashboard.mascot.openChat': 'Obre el xat de viatge',
@@ -368,6 +378,12 @@ const messages = {
   'admin.denied.body':
     'Si ho necessites, demana a un propietari o a un administrador d’aquest espai que et canviï el rol.',
   'admin.denied.action': 'Torna al tauler',
+  'admin.nav.label': 'Administració de l’espai de treball',
+  'admin.nav.overview': 'Visió general',
+  'admin.nav.members': 'Membres',
+  'admin.nav.audit': 'Auditoria',
+  'admin.members.error': 'No s’han carregat els membres',
+  'admin.audit.error': 'No s’ha carregat l’activitat recent',
   'admin.eyebrow': 'Consola de l’espai',
   'admin.description': 'Pla {plan} · creat {date}',
   'admin.createdUnknown': 'fa poc',
@@ -393,8 +409,8 @@ const messages = {
   'admin.stat.storageUnit': 'de {limit}',
   'admin.stat.storageUnlimited': 'sense sostre',
   'admin.stat.storageCaption': 'Fitxers, fotos i exportacions',
-  'admin.stat.audit': 'Entrades d’auditoria',
-  'admin.stat.auditCaption': 'Aquí sota tens l’activitat més recent',
+  'admin.stat.audit': 'Entrades recents d’auditoria',
+  'admin.stat.auditCaption': 'Fins a 25 entrades més recents a Auditoria',
   'admin.stat.plan': 'Pla',
   'admin.stat.planCaption': 'Les quotes s’apliquen a la capa de dades',
 
@@ -422,7 +438,8 @@ const messages = {
     'L’espai ha de conservar un propietari. Primer feu propietari un altre membre.',
   'admin.members.role.notFound':
     'Aquesta persona ja no és a l’espai de treball. La llista s’ha actualitzat.',
-  'admin.members.role.failed': 'No s’ha pogut canviar el rol. Torneu-ho a provar.',
+  'admin.members.role.failed':
+    'No s’ha pogut canviar el rol. Torneu-ho a provar.',
   'admin.members.role.demote.title': 'Voleu canviar el vostre rol?',
   'admin.members.role.demote.admin':
     'Ja no podreu gestionar propietaris de l’espai. Només un altre propietari podrà restaurar el vostre rol.',
@@ -642,6 +659,10 @@ const messages = {
     'Aquest viatge ja té preus, per això la moneda del pressupost no es pot canviar aquí. Fes servir «Canvia la moneda del pressupost» a la pestanya Despeses o torna a posar {current} per desar els altres canvis.',
   'editTrip.currencyReadonly':
     'La moneda del pressupost es canvia des de la pestanya Despeses.',
+  'editTrip.currencyUnsaved':
+    'Desa o cancel·la els canvis abans d’obrir la pestanya Despeses.',
+  'editTrip.currencyArchived':
+    'No es pot canviar la moneda del pressupost mentre el viatge estigui arxivat.',
   'editTrip.currencyLink': 'Obre la pestanya Despeses',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Vols eliminar «{title}» per sempre?',

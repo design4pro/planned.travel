@@ -14,6 +14,73 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Henüz planlanmadı',
+  'gallery.publish.submit': 'İncelemeye gönder',
+  'gallery.publish.loadFailed': 'Yayın yüklenemedi.',
+  'gallery.publish.dialogTitle': 'Bu geziyi toplulukla paylaş',
+  'gallery.publish.neverShared': 'Henüz paylaşılmadı',
+  'gallery.publish.inReview': 'İnceleniyor',
+  'gallery.publish.preparing': 'İnceleme için hazırlanıyor',
+  'gallery.publish.preparationFailed': 'Hazırlık başarısız',
+  'gallery.publish.preparingUpdate':
+    '{live} sürümü herkese açık; {pending} sürümü inceleme için hazırlanıyor.',
+  'gallery.publish.failedUpdate':
+    '{live} sürümü herkese açık; {pending} sürümünün hazırlığı başarısız oldu.',
+  'gallery.publish.changesRequested': 'Değişiklik istendi',
+  'gallery.publish.published': 'Yayımlandı',
+  'gallery.publish.withdrawn': 'Geri çekildi',
+  'gallery.publish.liveAndPending':
+    '{live} sürümü herkese açık; {pending} sürümü inceleniyor.',
+  'gallery.publish.stalePreview':
+    'Gezi değişti veya önizlemenin süresi doldu. Göndermeden önce yeni bir önizlemeyi inceleyin.',
+  'gallery.publish.quotaExceeded':
+    'Yayın sınırına ulaşıldı. Yer açmak için başka bir yayını geri çekin.',
+  'gallery.publish.storageFull':
+    'Bu yayını hazırlamak için çalışma alanında yeterli depolama yok.',
+  'gallery.publish.submitFailed': 'Bu gezi gönderilemedi. Tekrar deneyin.',
+  'gallery.publish.saved': 'Yayın güncellendi.',
+  'gallery.publish.retry': 'Tekrar dene',
+  'gallery.publish.submitted': 'Gönderildi',
+  'gallery.publish.curatorNote': 'Editör notu',
+  'gallery.publish.copyLink': 'Bağlantıyı kopyala',
+  'gallery.publish.linkCopied': 'Bağlantı kopyalandı',
+  'gallery.publish.copyFailed': 'Bağlantı kopyalanamadı. Tekrar deneyin.',
+  'gallery.publish.adminOnly':
+    'Bir çalışma alanı yöneticisi gezi gönderebilir.',
+  'gallery.publish.update': 'Güncelleme yayımla',
+  'gallery.publish.withdraw': 'Geri çek',
+  'gallery.publish.withdrawConfirm':
+    'Geri çekme yeni okuyucuları engeller. Kaydedilen, indirilen veya önbelleğe alınan kopyalar geri alınamaz.',
+  'gallery.publish.confirmWithdrawal': 'Geri çekmeyi onayla',
+  'gallery.publish.cancel': 'İptal',
+  'gallery.publish.saving': 'Kaydediliyor…',
+
+  'gallery.publish.expired':
+    'Bu önizlemenin süresi doldu. Onaylamadan önce yeni bir önizleme oluşturun.',
+  'gallery.publish.title': 'Galeri önizlemesi',
+  'gallery.publish.publicTitle': 'Herkese açık başlık',
+  'gallery.publish.attribution': 'Görünen ad',
+  'gallery.publish.showDates': 'Seyahat tarihlerini ekle',
+  'gallery.publish.preview': 'Paylaşılacak içeriği önizle',
+  'gallery.publish.confirm': 'Bu önizlemeyi onayla',
+  'gallery.publish.captureFailed':
+    'Önizleme hazırlanamadı. Alanları kontrol edip tekrar deneyin.',
+  'gallery.publish.tooLarge': 'Bu seyahat önizleme için çok büyük.',
+  'gallery.publish.empty': 'Boş',
+  'gallery.publish.version': 'Sürüm',
+  'gallery.publish.countries': 'Ülke kodları',
+  'gallery.publish.days': 'Günler',
+  'gallery.publish.places': 'Yerler',
+  'gallery.publish.order': 'Sıra',
+  'gallery.publish.yes': 'Evet',
+  'gallery.publish.no': 'Hayır',
+  'gallery.publish.publicFields':
+    'Başlık, özet, görünen ad, ülke kodları, gün başlıkları, yer adları ve kategorileri ile koordinatları herkese açık olabilir. Tarihler yalnızca seçerseniz eklenir.',
+  'gallery.publish.privateFields':
+    'Yolcular, notlar, dosyalar, masraflar ve rezervasyonlar eklenmez.',
+  'gallery.publish.freeTextWarning':
+    'Onaylamadan önce başlık, özet, görünen ad, gün başlıkları ve yer adlarında kişisel bilgi olup olmadığını kontrol edin.',
+
   'plan.photo.edit': 'Görseli düzenle',
   'plan.photo.unavailable':
     'Görsel yükleme ve düzenleme kullanılamıyor. Mevcut görsel korunur.',
@@ -421,6 +488,7 @@ const messages = {
     'Tahmin: {figures} (en yüksek {max}, en düşük {min})',
   'plan.weather.badge.unavailable': 'Bu gün için hava durumu kullanılamıyor',
   'plan.weather.badge.loading': 'Hava durumu yükleniyor',
+  'plan.weather.badge.recordedLabel': 'Kaydedilen',
   'plan.weather.badge.recorded': 'Kaydedilen: en yüksek {max}, en düşük {min}',
   'plan.weather.badge.recordedHigh': 'Kaydedilen: en yüksek {max}',
   'plan.weather.badge.recordedLow': 'Kaydedilen: en düşük {min}',
@@ -444,11 +512,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Yağış',
   'plan.weather.panel.precipitationTypical': 'Günlük tipik yağış',
   'plan.weather.panel.probability': '{percent} ihtimal',
-  'plan.weather.panel.wind': 'Rüzgâr',
+  'plan.weather.panel.maximumWind': 'En yüksek rüzgâr hızı',
+  'plan.weather.panel.meanWind': 'Ortalama rüzgâr hızı',
   'plan.weather.panel.sunrise': 'Gün doğumu',
   'plan.weather.panel.sunset': 'Gün batımı',
   'plan.weather.panel.noSunrise': 'Gün doğumu yok',
   'plan.weather.panel.noSunset': 'Gün batımı yok',
+  'plan.weather.panel.sunsetNextDay': '(ertesi gün)',
   'plan.weather.panel.slots': 'Gün boyunca',
   'plan.weather.panel.slot.night': 'Gece',
   'plan.weather.panel.slot.morning': 'Sabah',
@@ -595,6 +665,22 @@ const messages = {
     'Başka biri bağlantıyı değiştirdi. Güncel bağlantı gösteriliyor.',
   'invite.announce.recovered':
     'Güncel bağlantı ayarları gösteriliyor. Yeni bir değişiklikten önce kontrol edin.',
+  'plan.dayDetail.label': '{day} ayrıntıları',
+  'plan.dayDetail.minimise': 'Gün ayrıntılarını küçült',
+  'plan.dayDetail.expand': 'Gün ayrıntılarını genişlet',
+  'plan.dayDetail.close': 'Gün ayrıntılarını kapat',
+  'plan.dayDetail.undated': 'Tarihler belirlenmedi',
+  'plan.dayDetail.stays': 'Konaklamalar',
+  'plan.dayDetail.addStay': 'Konaklama ekle',
+  'plan.dayDetail.noStay': 'Bu gün için konaklama yok',
+  'plan.dayDetail.noConfirmation': 'Onay numarası yok',
+  'plan.dayDetail.notes': 'Notlar',
+  'plan.dayDetail.noNotes': 'Bu gün için not yok',
+  'plan.dayDetail.reservations': 'Rezervasyonlar',
+  'plan.dayDetail.noReservations': 'Bu gün için rezervasyon yok',
+  'plan.dayDetail.readError': 'Rezervasyon ayrıntıları yüklenemedi.',
+  'plan.dayDetail.retry': 'Yeniden dene',
+  'plan.dayDetail.gone': 'Bu gün artık kullanılamıyor.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

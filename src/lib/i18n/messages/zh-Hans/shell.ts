@@ -16,6 +16,14 @@ import type En from '../en/shell'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'validation.visibleName': '请至少输入一个可见字符。',
+  'dashboard.mascot.notification': '有一条通知等待查看。',
+  'dashboard.mascot.actionNotification': '有一条通知等待您的回复。',
+  'dashboard.mascot.event': '一项计划中的活动将于 {date} 开始。',
+  'dashboard.mascot.openEvent': '查看旅行计划',
+  'dashboard.mascot.empty': '目前没有建议。',
+  'dashboard.mascot.sourceUnavailable': '部分建议无法加载。',
+  'dashboard.mascot.retry': '重试',
   'dashboard.mascot.reservation': '已确认的预订将于{date}开始。',
   'dashboard.mascot.openReservation': '查看预订',
   'dashboard.mascot.openChat': '打开旅行聊天',
@@ -63,7 +71,8 @@ const messages = {
   'workspace.switched': '已切换到{name}',
   'workspace.switchFailed': '没能切换工作区',
   'workspace.switchFailedBody': '请检查网络后再试一次。',
-  'workspace.switchUnconfirmedBody': '无法确认当前工作区。请重新加载页面后再继续。',
+  'workspace.switchUnconfirmedBody':
+    '无法确认当前工作区。请重新加载页面后再继续。',
   'workspace.switchRateLimitedBody': '切换工作区过于频繁。请稍等片刻后重试。',
   'workspace.create': '创建工作区',
   'workspace.createTitle': '创建一个工作区',
@@ -75,8 +84,10 @@ const messages = {
   'workspace.createNameRequired': '请输入工作区名称。',
   'workspace.createUpgrade':
     '“{workspace}”使用的是免费版，只有付费方案中的工作区才能再创建工作区。如果你的其他工作区属于付费方案，请切换过去再创建；否则请升级“{workspace}”。',
-  'workspace.createLimitReached': '你所属的工作区数量已达上限，因此不能再创建新的。',
-  'workspace.createRoleRequired': '只有工作区管理员可以创建工作区。请联系此工作区的管理员，或切换到你管理的工作区。',
+  'workspace.createLimitReached':
+    '你所属的工作区数量已达上限，因此不能再创建新的。',
+  'workspace.createRoleRequired':
+    '只有工作区管理员可以创建工作区。请联系此工作区的管理员，或切换到你管理的工作区。',
   'workspace.createFailed': '没能创建工作区',
   'theme.label': '外观',
   'theme.light': '浅色',
@@ -87,11 +98,13 @@ const messages = {
   'theme.state.system': '正在跟随系统',
   'theme.trigger': '主题：{state}。更换主题',
   'language.trigger': '语言：{language}。更改语言',
-  'language.hint': '已记在此设备上。登录后将使用你账户中设置的语言，你可以在设置中更改。',
+  'language.hint':
+    '已记在此设备上。登录后将使用你账户中设置的语言，你可以在设置中更改。',
   'language.announce': '语言已更改为{language}',
   'language.signedIn':
     '你已登录。现在使用你的个人语言或工作空间语言。请在设置中更改。',
-  'language.notApplied': '此浏览器没有保存你的选择。请允许此网站使用 Cookie，然后重新选择。',
+  'language.notApplied':
+    '此浏览器没有保存你的选择。请允许此网站使用 Cookie，然后重新选择。',
   'bell.none': '通知，没有未读',
   'bell.unread': { other: '通知，{unread} 条未读' },
   'inbox.eyebrow': '收件箱',
@@ -263,6 +276,12 @@ const messages = {
   'admin.denied.body':
     '如果确实需要，请这个工作区的所有者或管理员改一下你的角色。',
   'admin.denied.action': '回到我的面板',
+  'admin.nav.label': '工作区管理',
+  'admin.nav.overview': '概览',
+  'admin.nav.members': '成员',
+  'admin.nav.audit': '审计',
+  'admin.members.error': '无法加载成员',
+  'admin.audit.error': '无法加载近期活动',
   'admin.eyebrow': '工作区控制台',
   'admin.description': '{plan}方案 · {date}创建',
   'admin.createdUnknown': '最近',
@@ -278,8 +297,8 @@ const messages = {
   'admin.stat.storageUnit': '共 {limit}',
   'admin.stat.storageUnlimited': '没有上限',
   'admin.stat.storageCaption': '文件、照片和导出的内容',
-  'admin.stat.audit': '审计记录',
-  'admin.stat.auditCaption': '最近的动作列在下面',
+  'admin.stat.audit': '近期审计记录',
+  'admin.stat.auditCaption': '审计中最多显示最新的 25 条记录',
   'admin.stat.plan': '方案',
   'admin.stat.planCaption': '配额在数据访问层强制执行',
   'admin.quotas.label': '配额',
@@ -309,7 +328,8 @@ const messages = {
   'admin.members.role.demote.confirm': '更改我的角色',
   'admin.members.role.pending': '正在更改角色…',
   'admin.members.role.promote.title': '让 {name} 成为所有者？',
-  'admin.members.role.promote.body': '{name} 将拥有与你相同的权力：账单、成员和设置。所有者可以降级或移除任何其他所有者，包括你。',
+  'admin.members.role.promote.body':
+    '{name} 将拥有与你相同的权力：账单、成员和设置。所有者可以降级或移除任何其他所有者，包括你。',
   'admin.members.role.promote.confirm': '设为所有者',
   'admin.members.role.promote.cancel': '取消',
   'admin.activity.label': '近期动态',
@@ -439,7 +459,8 @@ const messages = {
   'newTrip.peoplePlaceholder': '从工作区中选择',
   'newTrip.peopleSearch': '按姓名搜索',
   'newTrip.peopleLoading': '正在加载工作区成员',
-  'newTrip.peopleLoadError': '无法加载工作区成员。请先创建行程，再在其成员页面添加。',
+  'newTrip.peopleLoadError':
+    '无法加载工作区成员。请先创建行程，再在其成员页面添加。',
   'newTrip.peopleNone': '目前这个工作区里只有你一个人。',
   'newTrip.peopleNoneMember': '工作区的所有者或管理员可以邀请更多人。',
   'newTrip.peopleInvite': '邀请成员加入工作区',
@@ -483,6 +504,8 @@ const messages = {
   'editTrip.currencyLocked':
     '这趟行程已经有价格，所以不能在这里更改预算货币。请使用“花费”标签页中的“更改预算货币”按钮，或改回 {current}，再保存其他修改。',
   'editTrip.currencyReadonly': '预算货币在“花费”标签页中更改。',
+  'editTrip.currencyUnsaved': '请先保存或取消更改，再打开“花费”标签页。',
+  'editTrip.currencyArchived': '行程归档后无法更改预算货币。',
   'editTrip.currencyLink': '打开“花费”标签页',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': '永久删除“{title}”？',
@@ -608,7 +631,8 @@ const messages = {
   'session.noWorkspace':
     '你的账号还没有挂在任何工作区上。退出后重新登录，就能把它配好。',
   'session.membershipRemoved': '你在这个工作区的成员身份已被移除。',
-  'session.workspaceChanged': '工作区已在另一个标签页或窗口中切换。没有保存任何内容。',
+  'session.workspaceChanged':
+    '工作区已在另一个标签页或窗口中切换。没有保存任何内容。',
   'session.workspaceChangedTitle': '工作区已在另一个标签页中切换',
   'session.workspaceChangedBody':
     '此标签页显示的是“{name}”，但工作区已在另一个标签页或窗口中切换。没有保存任何内容。',

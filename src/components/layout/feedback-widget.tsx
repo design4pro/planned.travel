@@ -1,6 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
+import { toast } from 'sonner'
 
+import { createFeedbackForm } from '#/components/layout/feedback-form'
+import { MEDIA_LG_UP, MEDIA_SHORT_HEIGHT } from '#/lib/breakpoints'
 import { useLocale, useTranslate } from '#/lib/i18n'
 import { holdsSensitiveLocation } from '#/lib/sentry-scrub'
 import { useTheme } from '#/lib/theme'
@@ -61,50 +64,84 @@ function feedback(): Promise<Feedback> {
   return loading
 }
 
-function canFocus(element: HTMLElement): boolean {
-  const root = element.getRootNode()
-  const host = root instanceof ShadowRoot ? root.host : element
-  return (
-    element.isConnected &&
-    !element.closest('[inert]') &&
-    !host.closest('[inert]') &&
-    (typeof element.checkVisibility !== 'function' ||
-      element.checkVisibility({ visibilityProperty: true }))
-  )
-}
-
 export function FeedbackWidget() {
   const t = useTranslate()
   const locale = useLocale()
-  const replacementFocus = useRef<{ main: HTMLElement; href: string } | null>(
-    null,
-  )
   const { resolved } = useTheme()
   const href = useRouterState({ select: ({ location }) => location.href })
   const offered = !holdsSensitiveLocation(href)
+  const planner = /^\/trips\/[^/]+\/plan\/?$/.test(href.split(/[?#]/)[0] ?? '')
+  const [short, setShort] = useState(false)
+  useEffect(() => {
+    if (!REPORTING_ENABLED) return
+    // Match PlanWorkspace's lg: rails; the SDK owns the corresponding actor markup.
+    const wide = window.matchMedia(MEDIA_LG_UP)
+    const height = window.matchMedia(MEDIA_SHORT_HEIGHT)
+    const read = () => setShort(!wide.matches && height.matches)
+    read()
+    for (const query of [wide, height]) query.addEventListener('change', read)
+    return () => {
+      for (const query of [wide, height])
+        query.removeEventListener('change', read)
+    }
+  }, [])
+  const compact = planner && short
+  const widget = useRef<ReturnType<Feedback['createWidget']> | undefined>(
+    undefined,
+  )
+  const form = useRef<ReturnType<typeof createFeedbackForm> | undefined>(
+    undefined,
+  )
+  const replacementFocus = useRef<HTMLElement | null>(null)
+  useEffect(
+    () => () => {
+      const previous = document.activeElement
+      form.current?.dispose()
+      form.current = undefined
+      const main = document.querySelector<HTMLElement>('main')
+      replacementFocus.current =
+        main && main !== previous && main === document.activeElement
+          ? main
+          : null
+    },
+    [locale, t, offered],
+  )
+  useEffect(
+    () => () => {
+      widget.current?.removeFromDom()
+      widget.current = undefined
+    },
+    [],
+  )
 
   /**
-   * `t` is memoised on the locale, so this runs once per language and not once per render. A
-   * language change tears the button down and builds a new one, which is the only way the labels
-   * change: the SDK reads them when the widget is constructed and never again.
+   * Labels and actor width are read at construction. Rebuild on locale or dock changes,
+   * preserving the same SDK form and the cancellation guard for its lazy import.
    */
   useEffect(() => {
     if (!REPORTING_ENABLED || !offered) {
-      replacementFocus.current = null
+      widget.current?.removeFromDom()
+      widget.current = undefined
       return
     }
 
-    let widget: ReturnType<Feedback['createWidget']> | undefined
     let cancelled = false
     let cleanup: (() => void) | undefined
 
     void feedback().then((integration) => {
       if (cancelled) return
+      const restoreFocus =
+        widget.current?.el.matches(':focus') ||
+        (replacementFocus.current !== null &&
+          replacementFocus.current === document.activeElement)
+      replacementFocus.current = null
+      widget.current?.removeFromDom()
+      const triggerLabel = t('shell.feedback.triggerLabel')
       const options = {
         tags: { locale },
-        // No `triggerAriaLabel`: it defaults to `triggerLabel`, which is exactly what WCAG 2.5.3
-        // asks for - the accessible name and the visible one are the same sentence.
-        triggerLabel: t('shell.feedback.triggerLabel'),
+        // Keep the native actor in its side lane beside the short planner dock.
+        triggerLabel: compact ? '' : triggerLabel,
+        ...(compact ? { triggerAriaLabel: triggerLabel } : {}),
         formTitle: t('shell.feedback.formTitle'),
         messageLabel: t('shell.feedback.messageLabel'),
         messagePlaceholder: t('shell.feedback.messagePlaceholder'),
@@ -135,106 +172,30 @@ export function FeedbackWidget() {
         errorForbiddenText: t('shell.feedback.errorForbiddenText'),
         errorGenericText: t('shell.feedback.errorGenericText'),
       }
-      widget = integration.createWidget(options)
-      const actor = widget
-      if (
-        replacementFocus.current?.main === document.activeElement &&
-        replacementFocus.current.href === href &&
-        canFocus(actor.el)
-      ) {
-        actor.el.focus()
-      }
-      replacementFocus.current = null
-      let form: Awaited<ReturnType<Feedback['createForm']>> | undefined
-      let opening = false
-
-      const ownsFocus = () => {
-        const root = actor.el.getRootNode()
-        const active = document.activeElement
-        return (
-          active === document.body ||
-          active === actor.el ||
-          (root instanceof ShadowRoot && active === root.host)
-        )
-      }
-      const restoreFocus = () => {
-        if (cancelled || !ownsFocus()) return
-        if (canFocus(actor.el)) {
-          actor.el.focus()
-        } else {
-          const main = document.querySelector<HTMLElement>('main')
-          if (main) {
-            main.tabIndex = -1
-            main.focus()
-          }
-        }
-      }
-      const close = (target: typeof form) => {
-        if (!target || form !== target) return
-        form.close()
-        form.removeFromDom()
-        form = undefined
-        actor.show()
-        restoreFocus()
-      }
-      const onKeyDown = (event: KeyboardEvent) => {
-        if (event.key === 'Escape' && form && ownsFocus()) {
-          event.preventDefault()
-          event.stopImmediatePropagation()
-          close(form)
-        }
-      }
-      const open = (event: Event) => {
-        event.stopImmediatePropagation()
-        if (opening || form) return
-        opening = true
-        let createdForm: Awaited<ReturnType<Feedback['createForm']>> | undefined
-        void integration
-          .createForm({
-            ...options,
-            onFormClose: () => close(createdForm),
-            onFormSubmitted: () => close(createdForm),
-          })
-          .then((created) => {
-            opening = false
-            if (cancelled) return
-            createdForm = created
-            form = created
-            actor.hide()
-            form.appendToDom()
-            form.open()
-          })
-          .catch(() => {
-            opening = false
-          })
-      }
-      actor.el.addEventListener('click', open, true)
-      document.addEventListener('keydown', onKeyDown, true)
+      form.current ??= createFeedbackForm(
+        integration,
+        options,
+        () => widget.current,
+        () => toast.error(t('shell.feedback.errorGenericText')),
+      )
+      widget.current = integration.createWidget(options)
+      const actor = widget.current
+      const currentForm = form.current
+      if (currentForm?.isOpen) actor.hide()
+      if (restoreFocus) actor.el.focus({ preventScroll: true })
+      if (currentForm)
+        actor.el.addEventListener('click', currentForm.open, true)
       cleanup = () => {
-        actor.el.removeEventListener('click', open, true)
-        document.removeEventListener('keydown', onKeyDown, true)
-        if (form || opening) {
-          const shouldRestore = ownsFocus()
-          form?.close()
-          form?.removeFromDom()
-          if (shouldRestore && ownsFocus()) {
-            const main = document.querySelector<HTMLElement>('main')
-            if (main) {
-              main.tabIndex = -1
-              main.focus()
-              replacementFocus.current = { main, href }
-            }
-          }
-        }
+        if (currentForm)
+          actor.el.removeEventListener('click', currentForm.open, true)
       }
     })
 
     return () => {
       cancelled = true
       cleanup?.()
-      widget?.removeFromDom()
     }
-  }, [locale, t, offered, href])
+  }, [locale, t, offered, compact])
 
   /**
    * Colour comes from our tokens through the custom properties in `styles.css`, which flip with the

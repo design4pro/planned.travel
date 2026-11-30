@@ -7,6 +7,7 @@
  * the year grid.
  */
 
+import { hasVisibleCharacter } from '#/lib/workspace-name'
 import { and, asc, count, desc, eq, gte, lte } from 'drizzle-orm'
 import { z } from 'zod'
 import { ENTRY_KIND_COST, MAX_ENTRY_RANGE_DAYS } from '#/lib/vacay/entry-kinds'
@@ -26,7 +27,12 @@ import {
   vacayUserYears,
   vacayYears,
 } from '#/server/db/schema'
-import { allOf, createTenantRepository, prepareTenantInsert, tenantFilter } from './base'
+import {
+  allOf,
+  createTenantRepository,
+  prepareTenantInsert,
+  tenantFilter,
+} from './base'
 import { runBatch } from './batch'
 import { NotFoundError, RepositoryError } from './context'
 import { getMembership } from './members'
@@ -53,14 +59,26 @@ import type {
 } from '#/server/db/types'
 import type { TenantScope } from './base'
 
-export const vacayPlansRepository = createTenantRepository(vacayPlans, 'vacay plan')
+export const vacayPlansRepository = createTenantRepository(
+  vacayPlans,
+  'vacay plan',
+)
 export const vacayPlanMembersRepository = createTenantRepository(
   vacayPlanMembers,
   'vacay plan member',
 )
-export const vacayYearsRepository = createTenantRepository(vacayYears, 'vacay year')
-export const vacayUserYearsRepository = createTenantRepository(vacayUserYears, 'vacay entitlement')
-export const vacayEntriesRepository = createTenantRepository(vacayEntries, 'vacay entry')
+export const vacayYearsRepository = createTenantRepository(
+  vacayYears,
+  'vacay year',
+)
+export const vacayUserYearsRepository = createTenantRepository(
+  vacayUserYears,
+  'vacay entitlement',
+)
+export const vacayEntriesRepository = createTenantRepository(
+  vacayEntries,
+  'vacay entry',
+)
 export const vacayCompanyHolidaysRepository = createTenantRepository(
   vacayCompanyHolidays,
   'company holiday',
@@ -69,7 +87,10 @@ export const vacayHolidayCalendarsRepository = createTenantRepository(
   vacayHolidayCalendars,
   'holiday calendar',
 )
-export const vacayUserColoursRepository = createTenantRepository(vacayUserColours, 'vacay colour')
+export const vacayUserColoursRepository = createTenantRepository(
+  vacayUserColours,
+  'vacay colour',
+)
 
 /**
  * Thrown when someone who may see a leave plan asks for something only its owner may do: another
@@ -78,7 +99,10 @@ export const vacayUserColoursRepository = createTenantRepository(vacayUserColour
  */
 export class PlanOwnerOnlyError extends RepositoryError {
   constructor(planId: string) {
-    super(`Only the owner of vacay plan ${planId} may do this.`, 'PLAN_OWNER_ONLY')
+    super(
+      `Only the owner of vacay plan ${planId} may do this.`,
+      'PLAN_OWNER_ONLY',
+    )
   }
 }
 
@@ -150,14 +174,22 @@ export type SetEntitlementInput = z.infer<typeof setEntitlementInput>
 export const addCompanyHolidayInput = z.object({
   planId: idSchema,
   date: dateSchema,
-  label: shortTextSchema.nullish(),
+  label: shortTextSchema
+    .refine((value) => value === '' || hasVisibleCharacter(value), {
+      message: 'shell.validation.visibleName',
+    })
+    .nullish(),
 })
 export type AddCompanyHolidayInput = z.infer<typeof addCompanyHolidayInput>
 
 export const addHolidayCalendarInput = z.object({
   planId: idSchema,
   region: z.string().trim().min(2).max(16),
-  label: shortTextSchema.nullish(),
+  label: shortTextSchema
+    .refine((value) => value === '' || hasVisibleCharacter(value), {
+      message: 'shell.validation.visibleName',
+    })
+    .nullish(),
   colour: colourSchema.optional(),
   sortOrder: sortOrderSchema.optional(),
 })
@@ -168,8 +200,12 @@ export type AddHolidayCalendarInput = z.infer<typeof addHolidayCalendarInput>
  * ---------------------------------------------------------------------------------------------- */
 
 /** The acting user's plan, created on first use together with its membership row. */
-export async function ensurePlan(scope: TenantScope, ownerUserId?: string): Promise<VacayPlan> {
-  const owner = ownerUserId === undefined ? scope.ctx.userId : idSchema.parse(ownerUserId)
+export async function ensurePlan(
+  scope: TenantScope,
+  ownerUserId?: string,
+): Promise<VacayPlan> {
+  const owner =
+    ownerUserId === undefined ? scope.ctx.userId : idSchema.parse(ownerUserId)
   const existing = await vacayPlansRepository.findOne(
     scope,
     eq(vacayPlans.ownerUserId, owner),
@@ -196,17 +232,26 @@ export interface PlanActor {
  * accepted member of it. Anyone else in the workspace, a pending or declined member included, gets
  * the error a plan that does not exist gets. No workspace role overrides it: a leave plan is personal.
  */
-export async function requirePlanActor(scope: TenantScope, planId: string): Promise<PlanActor> {
+export async function requirePlanActor(
+  scope: TenantScope,
+  planId: string,
+): Promise<PlanActor> {
   const plan = await vacayPlansRepository.requireById(scope, planId)
   const isOwner = plan.ownerUserId === scope.ctx.userId
-  if (!isOwner && !(await isAcceptedPlanMember(scope, plan.id, scope.ctx.userId))) {
+  if (
+    !isOwner &&
+    !(await isAcceptedPlanMember(scope, plan.id, scope.ctx.userId))
+  ) {
     throw new NotFoundError('vacay plan', planId)
   }
   return { plan, isOwner }
 }
 
 /** {@link requirePlanActor}, and the caller must own the plan. */
-export async function requirePlanOwner(scope: TenantScope, planId: string): Promise<PlanActor> {
+export async function requirePlanOwner(
+  scope: TenantScope,
+  planId: string,
+): Promise<PlanActor> {
   const actor = await requirePlanActor(scope, planId)
   if (!actor.isOwner) {
     throw new PlanOwnerOnlyError(planId)
@@ -240,7 +285,8 @@ async function resolveAllowanceTarget(
   actor: PlanActor,
   userId: string | undefined,
 ): Promise<string> {
-  const target = userId === undefined ? scope.ctx.userId : idSchema.parse(userId)
+  const target =
+    userId === undefined ? scope.ctx.userId : idSchema.parse(userId)
   if (target === scope.ctx.userId) {
     return target
   }
@@ -282,7 +328,11 @@ export async function updatePlan(
   planId: string,
   input: UpdatePlanInput,
 ): Promise<VacayPlan> {
-  return vacayPlansRepository.requireUpdate(scope, planId, definedOnly(updatePlanInput.parse(input)))
+  return vacayPlansRepository.requireUpdate(
+    scope,
+    planId,
+    definedOnly(updatePlanInput.parse(input)),
+  )
 }
 
 /**
@@ -304,7 +354,10 @@ export async function updatePlanSettings(
   return updatePlan(scope, plan.id, patch)
 }
 
-export async function deletePlan(scope: TenantScope, planId: string): Promise<void> {
+export async function deletePlan(
+  scope: TenantScope,
+  planId: string,
+): Promise<void> {
   await vacayPlansRepository.requireRemove(scope, planId)
 }
 
@@ -349,7 +402,10 @@ export async function setPlanMemberStatus(
   })
 }
 
-export async function removePlanMember(scope: TenantScope, memberId: string): Promise<void> {
+export async function removePlanMember(
+  scope: TenantScope,
+  memberId: string,
+): Promise<void> {
   await vacayPlanMembersRepository.requireRemove(scope, memberId)
 }
 
@@ -377,16 +433,25 @@ export async function setUserColour(
     allOf(eq(vacayUserColours.planId, planId), eq(vacayUserColours.userId, id)),
   )
   if (existing) {
-    return vacayUserColoursRepository.requireUpdate(scope, existing.id, { colour: value })
+    return vacayUserColoursRepository.requireUpdate(scope, existing.id, {
+      colour: value,
+    })
   }
-  return vacayUserColoursRepository.insert(scope, { planId, userId: id, colour: value })
+  return vacayUserColoursRepository.insert(scope, {
+    planId,
+    userId: id,
+    colour: value,
+  })
 }
 
 /* -------------------------------------------------------------------------------------------------
  * Years and entitlement
  * ---------------------------------------------------------------------------------------------- */
 
-export async function listYears(scope: TenantScope, planId: string): Promise<Array<VacayYear>> {
+export async function listYears(
+  scope: TenantScope,
+  planId: string,
+): Promise<Array<VacayYear>> {
   return vacayYearsRepository.findMany(scope, {
     where: eq(vacayYears.planId, planId),
     orderBy: [desc(vacayYears.year)],
@@ -407,7 +472,10 @@ export async function ensureYear(
   return existing ?? vacayYearsRepository.insert(scope, { planId, year: value })
 }
 
-export async function removeYear(scope: TenantScope, yearId: string): Promise<void> {
+export async function removeYear(
+  scope: TenantScope,
+  yearId: string,
+): Promise<void> {
   await vacayYearsRepository.requireRemove(scope, yearId)
 }
 
@@ -417,7 +485,10 @@ export async function listUserYears(
   year: number,
 ): Promise<Array<VacayUserYear>> {
   return vacayUserYearsRepository.findMany(scope, {
-    where: allOf(eq(vacayUserYears.planId, planId), eq(vacayUserYears.year, yearSchema.parse(year))),
+    where: allOf(
+      eq(vacayUserYears.planId, planId),
+      eq(vacayUserYears.year, yearSchema.parse(year)),
+    ),
   })
 }
 
@@ -699,7 +770,8 @@ export async function listVacayEntries(
   planId: string,
   options: { readonly year?: number; readonly userId?: string } = {},
 ): Promise<Array<VacayEntry>> {
-  const year = options.year === undefined ? undefined : yearSchema.parse(options.year)
+  const year =
+    options.year === undefined ? undefined : yearSchema.parse(options.year)
   return vacayEntriesRepository.findMany(scope, {
     where: and(
       eq(vacayEntries.planId, planId),
@@ -860,7 +932,10 @@ export async function setEntryRange(
   return listVacayEntries(scope, values.planId, { userId })
 }
 
-export async function removeEntry(scope: TenantScope, entryId: string): Promise<void> {
+export async function removeEntry(
+  scope: TenantScope,
+  entryId: string,
+): Promise<void> {
   await vacayEntriesRepository.requireRemove(scope, entryId)
 }
 
@@ -888,12 +963,17 @@ export async function listCompanyHolidays(
   planId: string,
   options: { readonly year?: number } = {},
 ): Promise<Array<VacayCompanyHoliday>> {
-  const year = options.year === undefined ? undefined : yearSchema.parse(options.year)
+  const year =
+    options.year === undefined ? undefined : yearSchema.parse(options.year)
   return vacayCompanyHolidaysRepository.findMany(scope, {
     where: and(
       eq(vacayCompanyHolidays.planId, planId),
-      year === undefined ? undefined : gte(vacayCompanyHolidays.date, `${year}-01-01`),
-      year === undefined ? undefined : lte(vacayCompanyHolidays.date, `${year}-12-31`),
+      year === undefined
+        ? undefined
+        : gte(vacayCompanyHolidays.date, `${year}-01-01`),
+      year === undefined
+        ? undefined
+        : lte(vacayCompanyHolidays.date, `${year}-12-31`),
     ),
     orderBy: [asc(vacayCompanyHolidays.date)],
   })
@@ -933,7 +1013,10 @@ export async function listHolidayCalendars(
 ): Promise<Array<VacayHolidayCalendar>> {
   return vacayHolidayCalendarsRepository.findMany(scope, {
     where: eq(vacayHolidayCalendars.planId, planId),
-    orderBy: [asc(vacayHolidayCalendars.sortOrder), asc(vacayHolidayCalendars.region)],
+    orderBy: [
+      asc(vacayHolidayCalendars.sortOrder),
+      asc(vacayHolidayCalendars.region),
+    ],
   })
 }
 
@@ -993,20 +1076,24 @@ export async function getPlanOverview(
   const plan = await vacayPlansRepository.requireById(scope, planId)
   const statYear = yearSchema.parse(year)
 
-  const [members, entries, companyHolidays, calendars, colours, userYears] = await Promise.all([
-    listPlanMembers(scope, planId),
-    listVacayEntries(scope, planId, { year: statYear }),
-    listCompanyHolidays(scope, planId, { year: statYear }),
-    listHolidayCalendars(scope, planId),
-    listUserColours(scope, planId),
-    listUserYears(scope, planId, statYear),
-  ])
+  const [members, entries, companyHolidays, calendars, colours, userYears] =
+    await Promise.all([
+      listPlanMembers(scope, planId),
+      listVacayEntries(scope, planId, { year: statYear }),
+      listCompanyHolidays(scope, planId, { year: statYear }),
+      listHolidayCalendars(scope, planId),
+      listUserColours(scope, planId),
+      listUserYears(scope, planId, statYear),
+    ])
 
   const entitlementByUser = new Map(userYears.map((row) => [row.userId, row]))
   const usedByUser = new Map<string, number>()
   for (const entry of entries) {
     const kind = entryKindSchema.catch('other').parse(entry.kind)
-    usedByUser.set(entry.userId, (usedByUser.get(entry.userId) ?? 0) + ENTRY_KIND_COST[kind])
+    usedByUser.set(
+      entry.userId,
+      (usedByUser.get(entry.userId) ?? 0) + ENTRY_KIND_COST[kind],
+    )
   }
 
   const userIds = [
@@ -1020,7 +1107,9 @@ export async function getPlanOverview(
   const balances = userIds.map((userId) => {
     const row = entitlementByUser.get(userId)
     const entitlementDays = row?.entitlementDays ?? plan.defaultEntitlementDays
-    const carriedOverDays = plan.carryOverEnabled ? (row?.carriedOverDays ?? 0) : 0
+    const carriedOverDays = plan.carryOverEnabled
+      ? (row?.carriedOverDays ?? 0)
+      : 0
     const usedDays = usedByUser.get(userId) ?? 0
     return {
       userId,
@@ -1052,7 +1141,8 @@ export async function countUsedDays(
 ): Promise<number> {
   const entries = await listVacayEntries(scope, planId, { year, userId })
   return entries.reduce(
-    (total, entry) => total + ENTRY_KIND_COST[entryKindSchema.catch('other').parse(entry.kind)],
+    (total, entry) =>
+      total + ENTRY_KIND_COST[entryKindSchema.catch('other').parse(entry.kind)],
     0,
   )
 }

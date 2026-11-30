@@ -5,11 +5,28 @@
  * user typed into a stable id list, creating only the ones that do not exist yet.
  */
 
-import { and, asc, count, eq, inArray, ne } from 'drizzle-orm'
+import { and, asc, count, eq, inArray, ne, sql } from 'drizzle-orm'
 import { z } from 'zod'
-import { placeTags, tags } from '#/server/db/schema'
-import { createTenantRepository, tenantFilter } from './base'
-import { colourSchema, definedOnly, slugSchema, slugify, titleSchema } from './validation'
+import { ensureDefaultCategories } from './categories'
+import { placeTags, tags, newId } from '#/server/db/schema'
+import {
+  createTenantRepository,
+  prepareTenantInsert,
+  tenantFilter,
+} from './base'
+import {
+  taxonomyCapacity,
+  taxonomyLimit,
+  refuseTaxonomyQuota,
+} from './taxonomy-quota'
+import { isUniqueConstraintViolation, RepositoryError } from './context'
+import {
+  colourSchema,
+  definedOnly,
+  slugSchema,
+  slugify,
+  titleSchema,
+} from './validation'
 import type { Tag } from '#/server/db/types'
 import type { TenantScope } from './base'
 
@@ -43,7 +60,10 @@ export async function listTags(scope: TenantScope): Promise<Array<Tag>> {
   return tagsRepository.findMany(scope, { orderBy: [asc(tags.name)] })
 }
 
-export async function getTag(scope: TenantScope, tagId: string): Promise<Tag | null> {
+export async function getTag(
+  scope: TenantScope,
+  tagId: string,
+): Promise<Tag | null> {
   return tagsRepository.findById(scope, tagId)
 }
 
@@ -52,7 +72,9 @@ export interface TagUsage extends Tag {
 }
 
 /** Tags ordered by how often they are used — the tag filter rail on the planner. */
-export async function listTagsWithUsage(scope: TenantScope): Promise<Array<TagUsage>> {
+export async function listTagsWithUsage(
+  scope: TenantScope,
+): Promise<Array<TagUsage>> {
   const [rows, usage] = await Promise.all([
     listTags(scope),
     scope.db
@@ -64,7 +86,11 @@ export async function listTagsWithUsage(scope: TenantScope): Promise<Array<TagUs
   const counts = new Map(usage.map((row) => [row.tagId, row.value]))
   return rows
     .map((row) => ({ ...row, placeCount: counts.get(row.id) ?? 0 }))
-    .sort((left, right) => right.placeCount - left.placeCount || left.name.localeCompare(right.name))
+    .sort(
+      (left, right) =>
+        right.placeCount - left.placeCount ||
+        left.name.localeCompare(right.name),
+    )
 }
 
 /* -------------------------------------------------------------------------------------------------
@@ -81,7 +107,10 @@ async function reserveSlug(
     const candidate = attempt === 1 ? base : `${base.slice(0, 74)}-${attempt}`
     const clashes = await tagsRepository.count(
       scope,
-      and(eq(tags.slug, candidate), excludeId ? ne(tags.id, excludeId) : undefined),
+      and(
+        eq(tags.slug, candidate),
+        excludeId ? ne(tags.id, excludeId) : undefined,
+      ),
     )
     if (clashes === 0) {
       return candidate
@@ -90,10 +119,29 @@ async function reserveSlug(
   return `${base.slice(0, 68)}-${Date.now().toString(36)}`
 }
 
-export async function createTag(scope: TenantScope, input: CreateTagInput): Promise<Tag> {
+export async function createTag(
+  scope: TenantScope,
+  input: CreateTagInput,
+): Promise<Tag> {
   const values = createTagInput.parse(input)
-  const slug = await reserveSlug(scope, values.slug ?? values.name)
-  return tagsRepository.insert(scope, { ...values, slug })
+  await ensureDefaultCategories(scope)
+  const limit = await taxonomyLimit(scope)
+  for (let attempt = 0; attempt < 25; attempt += 1) {
+    const slug = await reserveSlug(scope, values.slug ?? values.name)
+    try {
+      const [row] = await prepareTenantInsert(
+        scope,
+        tags,
+        { ...values, slug },
+        taxonomyCapacity(scope, limit),
+      ).returning()
+      if (!row) return refuseTaxonomyQuota(scope, limit)
+      return row
+    } catch (error) {
+      if (!isUniqueConstraintViolation(error)) throw error
+    }
+  }
+  throw new RepositoryError('Tag slug conflicts exhausted retries.', 'CONFLICT')
 }
 
 export async function updateTag(
@@ -101,10 +149,17 @@ export async function updateTag(
   tagId: string,
   input: UpdateTagInput,
 ): Promise<Tag> {
-  return tagsRepository.requireUpdate(scope, tagId, definedOnly(updateTagInput.parse(input)))
+  return tagsRepository.requireUpdate(
+    scope,
+    tagId,
+    definedOnly(updateTagInput.parse(input)),
+  )
 }
 
-export async function deleteTag(scope: TenantScope, tagId: string): Promise<void> {
+export async function deleteTag(
+  scope: TenantScope,
+  tagId: string,
+): Promise<void> {
   await tagsRepository.requireRemove(scope, tagId)
 }
 
@@ -117,6 +172,7 @@ export async function resolveTags(
   names: ResolveTagsInput,
 ): Promise<Array<Tag>> {
   const wanted = resolveTagsInput.parse(names)
+  await ensureDefaultCategories(scope)
   const bySlug = new Map<string, string>()
   for (const name of wanted) {
     const slug = slugify(name, 'tag')
@@ -128,22 +184,38 @@ export async function resolveTags(
     return []
   }
 
-  const existing = await tagsRepository.findMany(scope, {
+  let rows = await tagsRepository.findMany(scope, {
     where: inArray(tags.slug, [...bySlug.keys()]),
   })
-  const known = new Map(existing.map((row) => [row.slug, row]))
-  const missing = [...bySlug.entries()].filter(([slug]) => !known.has(slug))
-
-  if (missing.length > 0) {
-    const created = await tagsRepository.insertMany(
-      scope,
-      missing.map(([slug, name]) => ({ name, slug })),
+  if (rows.length !== bySlug.size) {
+    const limit = await taxonomyLimit(scope)
+    const candidates = JSON.stringify(
+      [...bySlug].map(([slug, name]) => ({
+        id: newId(),
+        slug,
+        name,
+        createdAt: Number(tags.createdAt.defaultFn?.()),
+        updatedAt: Number(tags.updatedAt.defaultFn?.()),
+      })),
     )
-    for (const row of created) {
-      known.set(row.slug, row)
-    }
+    await scope.db.insert(tags).select(sql`
+    with missing as materialized (
+      select json_extract(value, '$.id') as id, json_extract(value, '$.name') as name,
+        json_extract(value, '$.slug') as slug,
+        json_extract(value, '$.createdAt') as created_at, json_extract(value, '$.updatedAt') as updated_at
+      from json_each(${candidates})
+      where not exists (select 1 from ${tags} where ${tenantFilter(scope, tags)}
+        and ${tags.slug} = json_extract(value, '$.slug'))
+    )
+    select id, ${scope.ctx.organizationId}, name, slug, '#B26B08', created_at, updated_at
+    from missing where ${taxonomyCapacity(scope, limit, sql`(select count(*) from missing)`)}
+  `)
+    rows = await tagsRepository.findMany(scope, {
+      where: inArray(tags.slug, [...bySlug.keys()]),
+    })
+    if (rows.length !== bySlug.size) return refuseTaxonomyQuota(scope, limit)
   }
-
+  const known = new Map(rows.map((row) => [row.slug, row]))
   return [...bySlug.keys()].flatMap((slug) => {
     const row = known.get(slug)
     return row ? [row] : []

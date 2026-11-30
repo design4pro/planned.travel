@@ -27,6 +27,16 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/shell'
 
 const messages = {
+  'validation.visibleName': 'Digite pelo menos um caractere visível.',
+  'dashboard.mascot.notification': 'Há uma notificação esperando por você.',
+  'dashboard.mascot.actionNotification':
+    'Uma notificação aguarda sua resposta.',
+  'dashboard.mascot.event': 'Um evento planejado começa em {date}.',
+  'dashboard.mascot.openEvent': 'Ver plano de viagem',
+  'dashboard.mascot.empty': 'Nenhuma sugestão no momento.',
+  'dashboard.mascot.sourceUnavailable':
+    'Não foi possível carregar algumas sugestões.',
+  'dashboard.mascot.retry': 'Tentar novamente',
   'dashboard.mascot.reservation': 'Uma reserva confirmada começa em {date}.',
   'dashboard.mascot.openReservation': 'Ver reservas',
   'dashboard.mascot.openChat': 'Abrir chat de viagem',
@@ -363,6 +373,12 @@ const messages = {
   'admin.denied.body':
     'Se precisar, peça a um proprietário ou a um administrador deste espaço para mudar seu papel.',
   'admin.denied.action': 'Voltar ao painel',
+  'admin.nav.label': 'Administração do espaço de trabalho',
+  'admin.nav.overview': 'Visão geral',
+  'admin.nav.members': 'Membros',
+  'admin.nav.audit': 'Auditoria',
+  'admin.members.error': 'Não foi possível carregar os membros',
+  'admin.audit.error': 'Não foi possível carregar a atividade recente',
   'admin.eyebrow': 'Console do espaço',
   'admin.description': 'Plano {plan} · criado em {date}',
   'admin.createdUnknown': 'há pouco',
@@ -388,8 +404,8 @@ const messages = {
   'admin.stat.storageUnit': 'de {limit}',
   'admin.stat.storageUnlimited': 'sem teto',
   'admin.stat.storageCaption': 'Arquivos, fotos e exportações',
-  'admin.stat.audit': 'Registros de auditoria',
-  'admin.stat.auditCaption': 'A atividade mais recente está logo abaixo',
+  'admin.stat.audit': 'Entradas recentes de auditoria',
+  'admin.stat.auditCaption': 'Até 25 entradas mais recentes em Auditoria',
   'admin.stat.plan': 'Plano',
   'admin.stat.planCaption': 'As cotas são aplicadas na camada de dados',
 
@@ -417,7 +433,8 @@ const messages = {
     'O espaço precisa manter um proprietário. Primeiro torne outro membro proprietário.',
   'admin.members.role.notFound':
     'Esta pessoa não está mais no espaço de trabalho. A lista foi atualizada.',
-  'admin.members.role.failed': 'Não foi possível alterar a função. Tente de novo.',
+  'admin.members.role.failed':
+    'Não foi possível alterar a função. Tente de novo.',
   'admin.members.role.demote.title': 'Alterar sua função?',
   'admin.members.role.demote.admin':
     'Você não poderá mais gerenciar proprietários do espaço. Só outro proprietário poderá restaurar sua função.',
@@ -635,6 +652,10 @@ const messages = {
   'editTrip.currencyLocked':
     'Esta viagem já tem preços, então a moeda do orçamento não pode ser alterada aqui. Use Alterar moeda do orçamento na aba Gastos ou volte para {current} para salvar as outras alterações.',
   'editTrip.currencyReadonly': 'A moeda do orçamento é alterada na aba Gastos.',
+  'editTrip.currencyUnsaved':
+    'Salve ou cancele as alterações antes de abrir a aba Gastos.',
+  'editTrip.currencyArchived':
+    'A moeda do orçamento não pode ser alterada enquanto a viagem estiver arquivada.',
   'editTrip.currencyLink': 'Abrir a aba Gastos',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Excluir “{title}” para sempre?',

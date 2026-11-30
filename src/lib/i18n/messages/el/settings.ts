@@ -59,6 +59,8 @@ const messages = {
   'nav.notifications.hint': 'Εισερχόμενα, email και κινητό',
   'nav.workspace': 'Χώρος εργασίας',
   'nav.workspace.hint': 'Μέλη και κοινές προεπιλογές',
+  'nav.admin': 'Κονσόλα χώρου εργασίας',
+  'nav.admin.hint': 'Μέλη, προσκλήσεις και πρόσφατη δραστηριότητα',
   'nav.billing': 'Χρεώσεις',
   'nav.billing.hint': 'Πλάνο, θέσεις και αποδείξεις',
 
@@ -153,6 +155,10 @@ const messages = {
     'Οι όροι και η δήλωση απορρήτου δημοσιεύονται μόνο στα αγγλικά. Όλα τα άλλα στο προϊόν είναι μεταφρασμένα.',
 
   /* ------------------------------------------------------------- appearance */
+  'appearance.layout.title': 'Διάταξη',
+  'appearance.layout.label': 'Ευρεία διάταξη',
+  'appearance.layout.hint':
+    'Χρησιμοποιήστε όλο το πλάτος της εφαρμογής και ευθυγραμμίστε τα γραφικά στοιχεία του πίνακα με το επόμενο ταξίδι. Αποθηκεύεται μόνο σε αυτό το πρόγραμμα περιήγησης.',
   'appearance.error': 'Η εμφάνιση δεν φόρτωσε',
   'appearance.theme.title': 'Θέμα',
   'appearance.theme.description':
@@ -637,8 +643,14 @@ const messages = {
   'passkeys.rename.placeholder': 'Δώστε του όνομα, π.χ. Κινητό εργασίας',
   'passkeys.rename.saving': 'Αποθήκευση του ονόματος',
   'passkeys.rename.saved': 'Το όνομα αποθηκεύτηκε',
-  'passkeys.rename.failed': 'Το όνομα δεν αποθηκεύτηκε',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'Ακύρωση',
+  'passkeys.rename.save': 'Αποθήκευση',
+  'passkeys.rename.failed': 'Το όνομα δεν αποθηκεύτηκε. Δοκίμασε ξανά.',
+  'passkeys.rename.missing':
+    'Το όνομα δεν αποθηκεύτηκε. Φόρτωσε ξανά τη σελίδα και έλεγξε τη λίστα κλειδιών πρόσβασης.',
+  'passkeys.rename.unknown':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αποθήκευσης. Φόρτωσε ξανά τη σελίδα και έλεγξε τη λίστα με τα κλειδιά πρόσβασης.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Αφαίρεση του {name}',
   'passkeys.delete.title': 'Να αφαιρεθεί αυτό το κλειδί πρόσβασης;',
   'passkeys.delete.body': 'Δεν θα μπορείτε πια να συνδέεστε με το {name}.',
@@ -797,6 +809,60 @@ const messages = {
     'Ανανεώστε τη σελίδα για τους νέους ελέγχους ασφαλείας.',
   'twoFactor.security.unavailable':
     'Οι αλλαγές ασφαλείας δεν είναι διαθέσιμες. Φορτώστε ξανά για επανέλεγχο.',
+  'workspace.delete.email.deleted': 'Ο χώρος εργασίας διαγράφηκε',
+  'workspace.delete.email.receipt':
+    'Ο χώρος {name} διαγράφηκε οριστικά. Ο λογαριασμός σας παραμένει ενεργός.',
+  'workspace.delete.email.refused': 'Η διαγραφή του χώρου απορρίφθηκε',
+  'workspace.delete.email.refusal':
+    'Δεν ήταν δυνατή η διαγραφή του χώρου {name}. {reason}',
+  'workspace.delete.email.billing-unavailable':
+    'Δεν ήταν δυνατή η επαλήθευση της χρέωσης. Δοκιμάστε ξανά.',
+  'workspace.delete.email.live-subscription':
+    'Μια τρέχουσα συνδρομή εμποδίζει τη διαγραφή.',
+  'workspace.delete.email.has-other-members':
+    'Άλλα μέλη εξακολουθούν να ανήκουν σε αυτόν τον χώρο.',
+  'workspace.delete.email.footer':
+    'Ζητήσατε τη διαγραφή αυτού του χώρου εργασίας.',
+
+  'taxonomy.title': 'Κατηγορίες τόπων',
+  'taxonomy.description': 'Οργανώστε τους τόπους σε αυτόν τον χώρο εργασίας.',
+  'taxonomy.addCategory': 'Προσθήκη κατηγορίας',
+  'taxonomy.readOnly':
+    'Οι ιδιοκτήτες και οι διαχειριστές του χώρου μπορούν να διαχειρίζονται κατηγορίες.',
+  'taxonomy.empty':
+    'Δεν υπάρχουν ακόμη κατηγορίες. Οι τόποι μπορούν να μείνουν χωρίς κατηγορία.',
+  'taxonomy.placeCount': 'Τόποι: {count}',
+  'taxonomy.moveUp': 'Μετακίνηση του {name} πάνω',
+  'taxonomy.moveDown': 'Μετακίνηση του {name} κάτω',
+  'taxonomy.rename': 'Μετονομασία του {name}',
+  'taxonomy.delete': 'Διαγραφή του {name}',
+  'taxonomy.deleteTitle': 'Διαγραφή της κατηγορίας {name};',
+  'taxonomy.deleteImpact': 'Τόποι που θα μείνουν χωρίς κατηγορία: {count}.',
+  'taxonomy.deletePreserves':
+    'Οι τόποι θα διατηρηθούν. Ο αριθμός μπορεί να αλλάξει όσο επεξεργάζονται άλλοι. Οι αποθηκευμένοι τόποι αυτής της κατηγορίας θα μείνουν επίσης χωρίς κατηγορία.',
+  'taxonomy.loadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των κατηγοριών. Δοκιμάστε ξανά.',
+  'taxonomy.unknownOutcome': 'Έλεγχος αν αποθηκεύτηκε η αλλαγή σας.',
+  'taxonomy.reconcileFailed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αποθήκευσης. Επαναφορτώστε πριν δοκιμάσετε ξανά.',
+  'taxonomy.stale':
+    'Οι κατηγορίες άλλαξαν κατά την επεξεργασία. Ελέγξτε την τρέχουσα λίστα.',
+  'taxonomy.permissionChanged':
+    'Η άδειά σας στον χώρο άλλαξε. Μπορείτε ακόμη να βλέπετε τις κατηγορίες.',
+  'taxonomy.usage': 'Χρήση {used} από {limit} θέσεις κατηγοριών και ετικετών',
+  'taxonomy.unlimited':
+    'Θέσεις κατηγοριών και ετικετών σε χρήση: {used}. Χωρίς όριο.',
+  'taxonomy.limitReached':
+    'Επιτεύχθηκε το όριο κατηγοριών και ετικετών. Αφαιρέστε μια αχρησιμοποίητη εγγραφή πριν προσθέσετε άλλη.',
+  'taxonomy.moved': 'Η κατηγορία {name} μετακινήθηκε.',
+  'taxonomy.saved': 'Η κατηγορία αποθηκεύτηκε.',
+  'taxonomy.deleted': 'Η κατηγορία διαγράφηκε. Οι τόποι διατηρήθηκαν.',
+  'taxonomy.reload': 'Επαναφόρτωση',
+  'taxonomy.review':
+    'Ελέγξτε την τρέχουσα λίστα πριν δοκιμάσετε ξανά. Το πρόχειρό σας διατηρείται.',
+  'taxonomy.colourInvalid': 'Εισαγάγετε δεκαεξαδικό χρώμα, όπως #3b82f6.',
+  'taxonomy.categoryRemoved':
+    'Αυτή η κατηγορία αφαιρέθηκε. Επιλέξτε άλλη ή αφήστε τον τόπο χωρίς κατηγορία.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -106,7 +106,8 @@ const messages = {
   'transports.toast.statusFailed.title': 'لم تتغيّر الحالة',
   'transports.toast.statusFailed.body': 'بقي التنقل على حالته السابقة.',
   'transports.refusal.gone':
-    'حُذف أثناء فتح هذه النافذة، لذا لا يمكن حفظ تغييراتك. أغلق النافذة لترى القائمة المحدّثة.',
+    'تم حذف هذا التنقل بينما كانت هذه النافذة مفتوحة. احفظ المسودة كتنقل جديد أو أغلق النافذة لرؤية القائمة المحدثة.',
+  'transports.action.saveAsNew': 'حفظ كتنقل جديد',
   'transports.refusal.goneTitle': 'لم يعد هذا التنقل موجودًا',
   'transports.error.saveFallback': 'أعد المحاولة بعد لحظة.',
   'transports.toast.removed': 'أُزيل التنقل',
@@ -508,8 +509,7 @@ const messages = {
     two: 'تخرج القائمة وعنصراها من هذه الرحلة. القوالب المحفوظة لا تُمَس.',
     few: 'تخرج القائمة و{count} عناصر من هذه الرحلة. القوالب المحفوظة لا تُمَس.',
     many: 'تخرج القائمة و{count} عنصرًا من هذه الرحلة. القوالب المحفوظة لا تُمَس.',
-    other:
-      'تخرج القائمة و{count} عنصر من هذه الرحلة. القوالب المحفوظة لا تُمَس.',
+    other: 'تخرج القائمة و{count} عنصر من هذه الرحلة. القوالب المحفوظة لا تُمَس.',
   },
 
   'lists.item.dialog.body':
@@ -958,6 +958,37 @@ const messages = {
   },
 
   /* ------------------------------------------- files: the library */
+  'files.page.error': 'تعذّر تحميل الملفات',
+  'files.page.empty': 'لا توجد مرفقات حتى الآن',
+  'files.page.summary': '{files} · {size} في هذه الرحلة',
+  'files.page.thisTrip': 'هذه الرحلة',
+  'files.page.workspaceStorage': 'مساحة تخزين مساحة العمل',
+  'files.page.photosCaption': 'صور من هذه الرحلة',
+  'files.page.documents': 'التذاكر والإيصالات',
+  'files.page.documentsCaption': 'جاهزة للتدقيق على الحدود وللمحاسبة',
+  'files.count.filtered': '{shown} من {total}',
+  'files.storage.meter': '{used} من {limit}',
+  'files.storage.meterUnlimited': '{used} من مساحة تخزين غير محدودة',
+  'files.storage.ofLimit': 'من {limit}',
+  'files.storage.percentUsed': 'استُخدم {percent}٪',
+  'files.storage.unlimited': 'غير محدود',
+  'files.error.missingTripFile': 'هذا الملف لا يخص هذه الرحلة.',
+  'files.error.missingCopy': 'النسخة المحفوظة من هذا الملف مفقودة.',
+  'files.reject.empty': 'الملف «{name}» فارغ، فلا شيء لتخزينه.',
+  'files.reject.tooLarge':
+    'حجم الملف «{name}» هو {size}. الحد الأقصى لكل ملف هو {limit}.',
+  'files.reject.unsupportedType':
+    'لا تقبل مساحة العمل نوع الملف «{name}». جرّب ملف PDF أو صورة أو مستندًا أو ملف تقويم.',
+  'files.reject.quota':
+    'يتطلب تخزين «{name}» مساحة {size}، ولم يتبقَّ سوى {remaining} من أصل {limit} في خطتك. احذف ملفًا أو رقِّ خطتك.',
+  'files.count.attached': {
+    zero: '{count} ملفات',
+    one: 'ملف واحد ({count})',
+    two: 'ملفان ({count})',
+    few: '{count} ملفات',
+    many: '{count} ملفًا',
+    other: '{count} ملف',
+  },
   'files.kind.document': 'مستند',
   'files.kind.photo': 'صورة',
   'files.kind.ticket': 'تذكرة',
@@ -1347,12 +1378,10 @@ const messages = {
     other: 'تعذّر حفظ رصيدك. ما زال عام {year} يعرض {value} يوم.',
   },
   'vacay.allowance.retry': 'حاول مرة أخرى',
-  'vacay.allowance.tile.edit.carried':
-    'تعديل الأيام المُرحَّلة، الحالي {value}',
+  'vacay.allowance.tile.edit.carried': 'تعديل الأيام المُرحَّلة، الحالي {value}',
   'vacay.allowance.input.carried': 'الأيام المُرحَّلة إلى عام {year}',
   'vacay.allowance.carried.from': 'مُرحَّل من عام {year}',
-  'vacay.allowance.carried.opening':
-    'مُرحَّل من قبل عام {year}. اختره للتعديل.',
+  'vacay.allowance.carried.opening': 'مُرحَّل من قبل عام {year}. اختره للتعديل.',
   'vacay.allowance.carried.off': 'الترحيل متوقف',
   'vacay.allowance.carried.wholeDays':
     'تُرحَّل الأيام الكاملة فقط إلى العام التالي؛ أما نصف اليوم المتبقي فلا يُرحَّل.',
@@ -1485,8 +1514,7 @@ const messages = {
   'collections.delete.deleting': 'جارٍ الحذف',
   'collections.delete.cancel': 'إلغاء',
   'collections.delete.deleted': 'تم حذف المجموعة',
-  'collections.delete.error':
-    'تعذر تأكيد الحذف. تحقق من المجموعة وحاول مجددًا.',
+  'collections.delete.error': 'تعذر تأكيد الحذف. تحقق من المجموعة وحاول مجددًا.',
   'collections.statusPicker.trigger': '{place}: الحالة {status}. تغيير الحالة',
   'collections.statusPicker.legend': 'حالة {place}',
   'collections.statusPicker.saved': '{place}: تم تعيين الحالة إلى {status}',

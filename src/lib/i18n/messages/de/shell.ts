@@ -31,6 +31,16 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/shell'
 
 const messages = {
+  'validation.visibleName': 'Gib mindestens ein sichtbares Zeichen ein.',
+  'dashboard.mascot.notification': 'Eine Benachrichtigung wartet auf dich.',
+  'dashboard.mascot.actionNotification':
+    'Eine Benachrichtigung wartet auf deine Antwort.',
+  'dashboard.mascot.event': 'Ein geplantes Ereignis beginnt am {date}.',
+  'dashboard.mascot.openEvent': 'Reiseplan ansehen',
+  'dashboard.mascot.empty': 'Derzeit gibt es keine Vorschläge.',
+  'dashboard.mascot.sourceUnavailable':
+    'Einige Vorschläge konnten nicht geladen werden.',
+  'dashboard.mascot.retry': 'Erneut versuchen',
   'dashboard.mascot.reservation':
     'Eine bestätigte Reservierung beginnt am {date}.',
   'dashboard.mascot.openReservation': 'Reservierungen ansehen',
@@ -363,6 +373,12 @@ const messages = {
   'admin.denied.body':
     'Bitte einen Inhaber oder einen Administrator dieses Arbeitsbereichs, deine Rolle zu ändern, wenn du das brauchst.',
   'admin.denied.action': 'Zurück zur Übersicht',
+  'admin.nav.label': 'Arbeitsbereichsverwaltung',
+  'admin.nav.overview': 'Übersicht',
+  'admin.nav.members': 'Mitglieder',
+  'admin.nav.audit': 'Prüfprotokoll',
+  'admin.members.error': 'Mitglieder konnten nicht geladen werden',
+  'admin.audit.error': 'Letzte Aktivitäten konnten nicht geladen werden',
   'admin.eyebrow': 'Workspace-Konsole',
   'admin.description': 'Tarif {plan} · angelegt {date}',
   'admin.createdUnknown': 'kürzlich',
@@ -386,8 +402,8 @@ const messages = {
   'admin.stat.storageUnit': 'von {limit}',
   'admin.stat.storageUnlimited': 'ohne Grenze',
   'admin.stat.storageCaption': 'Dateien, Fotos und Exporte',
-  'admin.stat.audit': 'Protokolleinträge',
-  'admin.stat.auditCaption': 'Die jüngsten Vorgänge stehen weiter unten',
+  'admin.stat.audit': 'Letzte Prüfprotokolleinträge',
+  'admin.stat.auditCaption': 'Bis zu 25 neueste Einträge im Prüfprotokoll',
   'admin.stat.plan': 'Tarif',
   'admin.stat.planCaption':
     'Kontingente greifen unten an der Datenschicht, nicht im Bildschirm',
@@ -415,7 +431,8 @@ const messages = {
     'Der Workspace muss einen Eigentümer behalten. Mache zuerst ein anderes Mitglied zum Eigentümer.',
   'admin.members.role.notFound':
     'Diese Person gehört nicht mehr zum Arbeitsbereich. Die Liste wurde aktualisiert.',
-  'admin.members.role.failed': 'Die Rolle konnte nicht geändert werden. Versuche es noch einmal.',
+  'admin.members.role.failed':
+    'Die Rolle konnte nicht geändert werden. Versuche es noch einmal.',
   'admin.members.role.demote.title': 'Eigene Rolle ändern?',
   'admin.members.role.demote.admin':
     'Du kannst keine Workspace-Eigentümer mehr verwalten. Nur ein anderer Eigentümer kann deine Rolle wiederherstellen.',
@@ -632,6 +649,10 @@ const messages = {
     'Diese Reise enthält bereits Preise, deshalb lässt sich die Budgetwährung hier nicht ändern. Nutze auf dem Tab „Kosten“ die Schaltfläche „Budgetwährung ändern“ oder stelle wieder {current} ein, um deine übrigen Änderungen zu speichern.',
   'editTrip.currencyReadonly':
     'Die Budgetwährung wird auf dem Tab „Kosten“ geändert.',
+  'editTrip.currencyUnsaved':
+    'Speichere oder verwirf deine Änderungen, bevor du den Tab „Kosten“ öffnest.',
+  'editTrip.currencyArchived':
+    'Solange die Reise archiviert ist, kann die Budgetwährung nicht geändert werden.',
   'editTrip.currencyLink': 'Tab „Kosten“ öffnen',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': '„{title}“ endgültig löschen?',
@@ -713,7 +734,8 @@ const messages = {
   'trips.card.copying': 'Wird kopiert',
   'trips.card.copyingLabel': '{title} wird noch kopiert',
   'trips.card.copyingReason': 'Warte, bis die Kopie fertig ist.',
-  'trips.card.archivedReason': 'Stelle diese Reise wieder her, um sie zu bearbeiten.',
+  'trips.card.archivedReason':
+    'Stelle diese Reise wieder her, um sie zu bearbeiten.',
   'metric.trips': 'Reisen',
   'metric.places': 'Orte',
   'metric.members': 'Mitglieder',

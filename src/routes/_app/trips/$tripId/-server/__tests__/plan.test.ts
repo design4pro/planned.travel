@@ -27,10 +27,13 @@ import {
   createTrip,
   listDayAssignments,
   listTripDays,
+  listTripMembers,
+  removeTripMember,
   listTripPlaces,
   listTravelStats,
 } from '#/server/repos'
 import { createHarness } from '#/server/repos/__tests__/harness'
+import { listMascotScheduled } from '#/server/repos/mascot-scheduled'
 
 import type { TaskBindings, TaskEnvelopeOf } from '#/server/queue/types'
 import type { SeededTenant } from '#/server/repos/__tests__/harness'
@@ -221,6 +224,25 @@ beforeEach(async () => {
 /* --------------------------------------------------------------------- read */
 
 describe('readPlanBoard', () => {
+  it('prepares a newly activated workspace once for an authenticated member and surfaces failure', async () => {
+    const categories = await import('#/server/repos/categories')
+    const first = await readPlanBoard(viewer, fixture.tripId)
+    expect(first.categories).toHaveLength(8)
+    for (const row of await categories.listCategories(owner))
+      await categories.deleteCategory(owner, row.id)
+    expect((await readPlanBoard(viewer, fixture.tripId)).categories).toEqual([])
+    const preparation = vi
+      .spyOn(categories, 'ensureDefaultCategories')
+      .mockRejectedValueOnce(new Error('initialization unavailable'))
+    try {
+      await expect(readPlanBoard(viewer, fixture.tripId)).rejects.toThrow(
+        'initialization unavailable',
+      )
+    } finally {
+      preparation.mockRestore()
+    }
+  })
+
   it('projects only the resolved photo after a legacy write, including explicit fallback', async () => {
     await updatePlace(owner, fixture.operaId, {
       imageUrl: 'https://example.test/opera.jpg',
@@ -272,6 +294,29 @@ describe('readPlanBoard', () => {
     ])
     expect(payload.unscheduledIds).toEqual([fixture.cafeId])
     expect(payload.places).toHaveLength(2)
+  })
+
+  it('reauthorizes a stale Nomi plan destination after a viewer loses access', async () => {
+    expect(
+      (await listMascotScheduled(viewer, '2026-10-05')).candidates.some(
+        (item) => item.id === fixture.stopId,
+      ),
+    ).toBe(true)
+    expect(await readPlanBoard(viewer, fixture.tripId)).toMatchObject({
+      editable: false,
+    })
+    const member = (await listTripMembers(owner, fixture.tripId)).find(
+      (row) => row.userId === viewer.ctx.userId,
+    )
+    if (!member) throw new Error('Viewer membership missing')
+    await removeTripMember(owner, member.id)
+    expect(
+      (await listMascotScheduled(viewer, '2026-10-05')).candidates,
+    ).toEqual([])
+    const error = await captureError(() =>
+      readPlanBoard(viewer, fixture.tripId),
+    )
+    expect(error).toMatchObject({ code: 'NOT_FOUND' })
   })
 
   it('refuses a non-member with not-found, and tells them nothing else', async () => {

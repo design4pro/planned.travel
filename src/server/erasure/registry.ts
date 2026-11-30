@@ -152,6 +152,13 @@ function embedded(
 }
 
 export const ERASURE_REGISTRY: ReadonlyArray<ErasureEntry> = [
+  userRef(
+    'gallery_previews',
+    'actor_user_id',
+    'src/server/repos/trips-erasure.ts',
+    'remove',
+    'Private consent documents expire and are removed when their actor is erased.',
+  ),
   /* ------------------------------------------------------------------ trips and money -- */
   userRef(
     'trips',
@@ -539,9 +546,34 @@ export const ERASURE_REGISTRY: ReadonlyArray<ErasureEntry> = [
     "Append-only security ledger (docs/ACCESS.md section 4.3) whose CHECKs forbid nulling an actor. Kept until the 400-day prune; the retention decision is the owner's (spec, owner confirms item 3).",
   ),
 
-  userRef('workspace_deletions', 'requested_by', 'src/server/catalog/workspace-deletions.ts', 'keep', 'Deletion attribution survives until the terminal ledger prune at 30 days; unfinished recovery is never pruned.'),
-  embedded('workspace_deletions', 'receipt_to', 'src/server/catalog/workspace-deletions.ts', 'keep', 'Temporary receipt address, cleared when queued or refused; terminal retention is 30 days.'),
-  embedded('workspace_deletions', 'receipt_name', 'src/server/catalog/workspace-deletions.ts', 'keep', 'Temporary workspace receipt name, cleared when queued or refused; terminal retention is 30 days.'),
+  userRef(
+    'workspace_deletions',
+    'requested_by',
+    'src/server/catalog/workspace-deletions.ts',
+    'keep',
+    'Deletion attribution survives until the terminal ledger prune at 30 days; unfinished recovery is never pruned.',
+  ),
+  embedded(
+    'workspace_deletions',
+    'receipt_to',
+    'src/server/catalog/workspace-deletions.ts',
+    'keep',
+    'Temporary receipt address, cleared when queued or refused; terminal retention is 30 days.',
+  ),
+  embedded(
+    'workspace_deletions',
+    'receipt_name',
+    'src/server/catalog/workspace-deletions.ts',
+    'keep',
+    'Temporary workspace receipt name, cleared when queued or refused; terminal retention is 30 days.',
+  ),
+  embedded(
+    'workspace_deletions',
+    'receipt_locale',
+    'src/server/catalog/workspace-deletions.ts',
+    'keep',
+    'Temporary receipt language, cleared with recipient identity on accepted enqueue or terminal refusal; terminal retention is 30 days.',
+  ),
 
   /* ------------------------------------------------- auth tables (go with the user row) -- */
   {

@@ -32,6 +32,15 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/shell'
 
 const messages = {
+  'validation.visibleName': 'Введите хотя бы один видимый символ.',
+  'dashboard.mascot.notification': 'Вас ждёт уведомление.',
+  'dashboard.mascot.actionNotification': 'Уведомление ожидает вашего ответа.',
+  'dashboard.mascot.event': 'Запланированное событие начинается {date}.',
+  'dashboard.mascot.openEvent': 'Посмотреть план поездки',
+  'dashboard.mascot.empty': 'Сейчас предложений нет.',
+  'dashboard.mascot.sourceUnavailable':
+    'Не удалось загрузить некоторые предложения.',
+  'dashboard.mascot.retry': 'Попробовать снова',
   'dashboard.mascot.reservation':
     'Подтверждённое бронирование начинается {date}.',
   'dashboard.mascot.openReservation': 'Посмотреть бронирования',
@@ -381,6 +390,12 @@ const messages = {
   'admin.denied.body':
     'Если это вам нужно, попросите владельца или администратора пространства сменить вашу роль.',
   'admin.denied.action': 'Назад к панели',
+  'admin.nav.label': 'Управление рабочим пространством',
+  'admin.nav.overview': 'Обзор',
+  'admin.nav.members': 'Участники',
+  'admin.nav.audit': 'Аудит',
+  'admin.members.error': 'Не удалось загрузить участников',
+  'admin.audit.error': 'Не удалось загрузить последние действия',
   'admin.eyebrow': 'Консоль пространства',
   'admin.description': 'Тариф {plan} · создано {date}',
   'admin.createdUnknown': 'недавно',
@@ -408,8 +423,8 @@ const messages = {
   'admin.stat.storageUnit': 'из {limit}',
   'admin.stat.storageUnlimited': 'без ограничений',
   'admin.stat.storageCaption': 'Файлы, фото и выгрузки',
-  'admin.stat.audit': 'Записи аудита',
-  'admin.stat.auditCaption': 'Свежая активность — ниже',
+  'admin.stat.audit': 'Последние записи аудита',
+  'admin.stat.auditCaption': 'До 25 последних записей в аудите',
   'admin.stat.plan': 'Тариф',
   'admin.stat.planCaption': 'Лимиты проверяются на границе репозиториев',
 
@@ -662,6 +677,10 @@ const messages = {
   'editTrip.currencyLocked':
     'В этой поездке уже есть цены, поэтому валюту бюджета здесь изменить нельзя. Воспользуйтесь кнопкой «Изменить валюту бюджета» на вкладке «Расходы» или верните {current}, чтобы сохранить остальные изменения.',
   'editTrip.currencyReadonly': 'Валюту бюджета меняют на вкладке «Расходы».',
+  'editTrip.currencyUnsaved':
+    'Сохраните или отмените изменения, прежде чем открывать вкладку «Расходы».',
+  'editTrip.currencyArchived':
+    'Пока поездка находится в архиве, валюту бюджета изменить нельзя.',
   'editTrip.currencyLink': 'Открыть вкладку «Расходы»',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Удалить «{title}» навсегда?',
@@ -751,7 +770,8 @@ const messages = {
   'trips.card.copying': 'Копируется',
   'trips.card.copyingLabel': '{title} ещё копируется',
   'trips.card.copyingReason': 'Дождитесь окончания копирования.',
-  'trips.card.archivedReason': 'Восстановите эту поездку, чтобы её редактировать.',
+  'trips.card.archivedReason':
+    'Восстановите эту поездку, чтобы её редактировать.',
   'metric.trips': 'Поездки',
   'metric.places': 'Места',
   'metric.members': 'Участники',

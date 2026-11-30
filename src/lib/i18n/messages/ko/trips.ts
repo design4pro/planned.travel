@@ -14,6 +14,74 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': '아직 일정에 없음',
+  'gallery.publish.submit': '검토를 위해 제출',
+  'gallery.publish.loadFailed': '게시 정보를 불러오지 못했습니다.',
+  'gallery.publish.dialogTitle': '이 여행을 커뮤니티와 공유',
+  'gallery.publish.neverShared': '아직 공유하지 않음',
+  'gallery.publish.inReview': '검토 중',
+  'gallery.publish.preparing': '검토 준비 중',
+  'gallery.publish.preparationFailed': '준비 실패',
+  'gallery.publish.preparingUpdate':
+    '버전 {live}은 공개 중이며 버전 {pending}은 검토 준비 중입니다.',
+  'gallery.publish.failedUpdate':
+    '버전 {live}은 공개 중이며 버전 {pending}의 준비에 실패했습니다.',
+  'gallery.publish.changesRequested': '변경 요청됨',
+  'gallery.publish.published': '게시됨',
+  'gallery.publish.withdrawn': '철회됨',
+  'gallery.publish.liveAndPending':
+    '버전 {live}은 공개 중이며 버전 {pending}은 검토 중입니다.',
+  'gallery.publish.stalePreview':
+    '여행이 변경되었거나 미리보기가 만료되었습니다. 제출 전에 새 미리보기를 확인하세요.',
+  'gallery.publish.quotaExceeded':
+    '게시 한도에 도달했습니다. 다른 게시물을 철회하여 자리를 확보하세요.',
+  'gallery.publish.storageFull':
+    '이 게시물을 준비할 워크스페이스 저장 공간이 부족합니다.',
+  'gallery.publish.submitFailed':
+    '여행을 제출하지 못했습니다. 다시 시도하세요.',
+  'gallery.publish.saved': '게시 정보가 업데이트되었습니다.',
+  'gallery.publish.retry': '다시 시도',
+  'gallery.publish.submitted': '제출일',
+  'gallery.publish.curatorNote': '편집자 메모',
+  'gallery.publish.copyLink': '링크 복사',
+  'gallery.publish.linkCopied': '링크가 복사됨',
+  'gallery.publish.copyFailed': '링크를 복사하지 못했습니다. 다시 시도하세요.',
+  'gallery.publish.adminOnly':
+    '워크스페이스 관리자가 여행을 제출할 수 있습니다.',
+  'gallery.publish.update': '업데이트 게시',
+  'gallery.publish.withdraw': '철회',
+  'gallery.publish.withdrawConfirm':
+    '철회하면 새 독자의 접근이 차단됩니다. 저장, 다운로드 또는 캐시된 사본은 회수할 수 없습니다.',
+  'gallery.publish.confirmWithdrawal': '철회 확인',
+  'gallery.publish.cancel': '취소',
+  'gallery.publish.saving': '저장 중…',
+
+  'gallery.publish.expired':
+    '이 미리보기는 만료되었습니다. 확인하기 전에 새 미리보기를 생성하세요.',
+  'gallery.publish.title': '갤러리 미리보기',
+  'gallery.publish.publicTitle': '공개 제목',
+  'gallery.publish.attribution': '표시 이름',
+  'gallery.publish.showDates': '여행 날짜 포함',
+  'gallery.publish.preview': '공유할 내용 미리보기',
+  'gallery.publish.confirm': '이 미리보기 확인',
+  'gallery.publish.captureFailed':
+    '미리보기를 준비하지 못했습니다. 입력 내용을 확인하고 다시 시도하세요.',
+  'gallery.publish.tooLarge': '여행이 너무 커서 미리 볼 수 없습니다.',
+  'gallery.publish.empty': '비어 있음',
+  'gallery.publish.version': '버전',
+  'gallery.publish.countries': '국가 코드',
+  'gallery.publish.days': '일정',
+  'gallery.publish.places': '장소',
+  'gallery.publish.order': '순서',
+  'gallery.publish.yes': '예',
+  'gallery.publish.no': '아니요',
+  'gallery.publish.publicFields':
+    '제목, 요약, 표시 이름, 국가 코드, 일정 제목, 장소 이름과 카테고리, 좌표가 공개될 수 있습니다. 날짜는 선택한 경우에만 포함됩니다.',
+  'gallery.publish.privateFields':
+    '여행자, 메모, 파일, 비용, 예약은 포함되지 않습니다.',
+  'gallery.publish.freeTextWarning':
+    '확인하기 전에 제목, 요약, 표시 이름, 일정 제목, 장소 이름에 개인정보가 있는지 확인하세요.',
+
   'plan.photo.edit': '이미지 편집',
   'plan.photo.unavailable':
     '이미지 업로드 및 편집을 사용할 수 없습니다. 현재 이미지는 유지됩니다.',
@@ -413,6 +481,7 @@ const messages = {
     '예보: {figures} (최고 {max}, 최저 {min})',
   'plan.weather.badge.unavailable': '이 날의 날씨를 불러올 수 없습니다',
   'plan.weather.badge.loading': '날씨 불러오는 중',
+  'plan.weather.badge.recordedLabel': '관측',
   'plan.weather.badge.recorded': '관측: 최고 {max}, 최저 {min}',
   'plan.weather.badge.recordedHigh': '관측: 최고 {max}',
   'plan.weather.badge.recordedLow': '관측: 최저 {min}',
@@ -435,11 +504,13 @@ const messages = {
   'plan.weather.panel.precipitation': '강수량',
   'plan.weather.panel.precipitationTypical': '평년 일평균 강수량',
   'plan.weather.panel.probability': '강수 확률 {percent}',
-  'plan.weather.panel.wind': '바람',
+  'plan.weather.panel.maximumWind': '최대 풍속',
+  'plan.weather.panel.meanWind': '평균 풍속',
   'plan.weather.panel.sunrise': '일출',
   'plan.weather.panel.sunset': '일몰',
   'plan.weather.panel.noSunrise': '일출 없음',
   'plan.weather.panel.noSunset': '일몰 없음',
+  'plan.weather.panel.sunsetNextDay': '(다음 날)',
   'plan.weather.panel.slots': '시간대별',
   'plan.weather.panel.slot.night': '새벽',
   'plan.weather.panel.slot.morning': '오전',
@@ -582,6 +653,22 @@ const messages = {
     '다른 사람이 링크를 변경했습니다. 현재 링크를 표시합니다.',
   'invite.announce.recovered':
     '현재 링크 설정을 표시합니다. 다음 변경 전에 확인하세요.',
+  'plan.dayDetail.label': '{day} 상세 정보',
+  'plan.dayDetail.minimise': '일자 상세 정보 최소화',
+  'plan.dayDetail.expand': '일자 상세 정보 펼치기',
+  'plan.dayDetail.close': '일자 상세 정보 닫기',
+  'plan.dayDetail.undated': '날짜 미설정',
+  'plan.dayDetail.stays': '숙박',
+  'plan.dayDetail.addStay': '숙박 추가',
+  'plan.dayDetail.noStay': '이 날의 숙박이 없습니다',
+  'plan.dayDetail.noConfirmation': '확인 번호 없음',
+  'plan.dayDetail.notes': '메모',
+  'plan.dayDetail.noNotes': '이 날의 메모가 없습니다',
+  'plan.dayDetail.reservations': '예약',
+  'plan.dayDetail.noReservations': '이 날의 예약이 없습니다',
+  'plan.dayDetail.readError': '예약 상세 정보를 불러오지 못했습니다.',
+  'plan.dayDetail.retry': '다시 시도',
+  'plan.dayDetail.gone': '이 날짜는 더 이상 사용할 수 없습니다.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

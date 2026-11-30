@@ -22,6 +22,7 @@ import {
   useState,
 } from 'react'
 import { useRouter } from '@tanstack/react-router'
+import { usePasteQueueScroll } from './use-paste-queue-scroll'
 import {
   CloudUpload,
   Download,
@@ -176,8 +177,6 @@ export function FileLibrary({
   const [previewing, setPreviewing] = useState<FileData | null>(null)
   const [editing, setEditing] = useState<FileData | null>(null)
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null)
-  /** Bumped by each paste that brought files; the queue is scrolled to once it has rendered. */
-  const [scrollRequest, setScrollRequest] = useState(0)
   const hintMounted = useHasMounted()
   const t = useTranslate()
   const locale = useLocale()
@@ -185,7 +184,7 @@ export function FileLibrary({
 
   const router = useRouter()
   const inputRef = useRef<HTMLInputElement>(null)
-  const queueListRef = useRef<HTMLUListElement>(null)
+  const { queueListRef, revealPaste } = usePasteQueueScroll(queue)
   /** Pasted screenshots named per second, for the screen's whole life: names stay unique across pastes. */
   const pastedPerSecond = useRef(new Map<string, number>())
   /** The controller for the upload actually in flight, so Cancel can abort it. */
@@ -220,11 +219,15 @@ export function FileLibrary({
     failure: t('modules.files.toast.removeFailed'),
     onSuccess: () => setConfirm(null),
   })
-  const download = useAction(downloadTripFile, {
-    success: (result) =>
-      t('modules.files.status.downloadingOf', { name: result.filename }),
-    failure: t('modules.files.toast.downloadFailed'),
-  })
+  const download = useAction(
+    (input: Parameters<typeof downloadTripFile>[0]) =>
+      downloadTripFile(input, t),
+    {
+      success: (result) =>
+        t('modules.files.status.downloadingOf', { name: result.filename }),
+      failure: t('modules.files.toast.downloadFailed'),
+    },
+  )
 
   // Relative timestamps are only honest if they move. One minute is the coarsest
   // grain the column shows, so that is how often it is recomputed.
@@ -242,9 +245,9 @@ export function FileLibrary({
   }, [canWrite, pickRequestedAt])
 
   const add = useCallback(
-    (incoming: ReadonlyArray<File>): void => {
+    (incoming: ReadonlyArray<File>): ReadonlyArray<string> => {
       if (!canWrite || incoming.length === 0) {
-        return
+        return []
       }
       const { accepted, rejected } = screenFiles(incoming, {
         usedBytes: workspaceBytes,
@@ -252,8 +255,10 @@ export function FileLibrary({
         pendingBytes: pendingBytes(queue),
       })
 
+      const ids: string[] = []
       for (const entry of rejected) {
         taskSequence += 1
+        ids.push(`task-${taskSequence}`)
         dispatch({
           type: 'reject',
           id: `task-${taskSequence}`,
@@ -270,6 +275,7 @@ export function FileLibrary({
         return { id, filename: file.name, sizeBytes: file.size }
       })
       dispatch({ type: 'enqueue', tasks })
+      return [...ids, ...tasks.map((task) => task.id)]
     },
     [canWrite, workspaceBytes, limitBytes, queue],
   )
@@ -299,25 +305,13 @@ export function FileLibrary({
         return
       }
       event.preventDefault()
-      add(nameForPaste(pasted, new Date(), pastedPerSecond.current))
-      setScrollRequest((count) => count + 1)
+      revealPaste(
+        add(nameForPaste(pasted, new Date(), pastedPerSecond.current)),
+      )
     }
     document.addEventListener('paste', onPaste)
     return () => document.removeEventListener('paste', onPaste)
-  }, [canWrite, add, editing, confirm, previewing])
-
-  // After the render that shows the pasted rows: the list only exists once the queue holds a task,
-  // so the handler itself has nothing to scroll to on a first paste. On a long library this is what
-  // lets the traveller see the upload begin instead of pasting a second time.
-  useEffect(() => {
-    if (scrollRequest > 0) {
-      // Keep the queue clear of sticky chrome and progress rows that disappear on completion.
-      queueListRef.current?.scrollIntoView({
-        behavior: 'instant',
-        block: 'center',
-      })
-    }
-  }, [scrollRequest])
+  }, [canWrite, add, editing, confirm, previewing, revealPaste])
 
   /**
    * The pump. One upload at a time, restarted whenever the queue changes, guarded
@@ -460,7 +454,10 @@ export function FileLibrary({
         }}
         className="min-h-11 min-w-0 flex-1 rounded-sm text-start outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
-        <span className="block font-medium text-ink [overflow-wrap:anywhere] sm:truncate">
+        <span
+          dir="auto"
+          className="block font-medium text-ink [overflow-wrap:anywhere] sm:truncate"
+        >
           {file.filename}
         </span>
         {file.description === null ? null : (
@@ -701,7 +698,7 @@ export function FileLibrary({
               )}
               <ul
                 ref={queueListRef}
-                className="flex flex-col gap-2"
+                className="flex scroll-mt-[calc(var(--safe-top)+var(--impersonation-h)+var(--nav-h)+1px+2.75rem+var(--subnav-h)+1px+1rem)] flex-col gap-2 lg:scroll-mt-[calc(var(--safe-top)+var(--impersonation-h)+var(--nav-h)+1px+var(--subnav-h)+1px+1rem)]"
                 data-part="file-queue"
               >
                 {queue.tasks.map((task) => (
@@ -799,7 +796,10 @@ export function FileLibrary({
       ) : (
         <ModulePanel
           label={t('modules.files.heading')}
-          count={`${visible.length} of ${files.length}`}
+          count={t('modules.files.count.filtered', {
+            shown: visible.length,
+            total: files.length,
+          })}
           toolbar={
             kinds.length < 2 ? undefined : (
               <FilterRow>
@@ -873,10 +873,10 @@ export function FileLibrary({
                 <TableHead className="w-24" numeric>
                   {t('modules.files.column.size')}
                 </TableHead>
-                <TableHead className="hidden w-36 sm:table-cell">
+                <TableHead className="hidden w-16 truncate sm:table-cell md:w-36">
                   {t('modules.files.column.addedBy')}
                 </TableHead>
-                <TableHead className="hidden w-24 sm:table-cell">
+                <TableHead className="hidden w-32 sm:table-cell">
                   {t('modules.files.column.when')}
                 </TableHead>
                 <TableHead className="w-12">
@@ -911,9 +911,14 @@ export function FileLibrary({
                       {formatStorage(file.sizeBytes)}
                     </TableCell>
                     <TableCell truncate muted className="hidden sm:table-cell">
-                      {nameFor(people, file.uploadedBy, t)}
+                      <span dir="auto" className="block truncate">
+                        {nameFor(people, file.uploadedBy, t)}
+                      </span>
                     </TableCell>
-                    <TableCell muted className="hidden sm:table-cell">
+                    <TableCell
+                      muted
+                      className="hidden whitespace-nowrap sm:table-cell"
+                    >
                       {/* Relative time can cross a minute between SSR and hydration. */}
                       {(hintMounted
                         ? formatRelative(file.createdAt, now, locale)
@@ -1026,12 +1031,19 @@ export function StorageMeter({
   usedBytes: number
   limitBytes: number
 }) {
+  const t = useTranslate()
+  const used = formatStorage(usedBytes)
+  const hasLimit = Number.isFinite(limitBytes) && limitBytes >= 0
   const ratio = limitBytes <= 0 ? 0 : Math.min(usedBytes / limitBytes, 1)
   return (
     <span className="inline-flex h-7 items-center gap-2 rounded-full bg-surface-2 px-3 text-caption font-medium tabular-nums text-ink-2">
       <HardDrive aria-hidden className="size-3.5 text-ink-4" />
-      {formatStorage(usedBytes)} of{' '}
-      {Number.isFinite(limitBytes) ? formatStorage(limitBytes) : 'unlimited'}
+      {hasLimit
+        ? t('modules.files.storage.meter', {
+            used,
+            limit: formatStorage(limitBytes),
+          })
+        : t('modules.files.storage.meterUnlimited', { used })}
       <span
         aria-hidden
         className={cn(

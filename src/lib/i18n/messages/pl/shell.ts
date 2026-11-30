@@ -33,6 +33,16 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/shell'
 
 const messages = {
+  'validation.visibleName': 'Wpisz co najmniej jeden widoczny znak.',
+  'dashboard.mascot.notification': 'Czeka na Ciebie powiadomienie.',
+  'dashboard.mascot.actionNotification':
+    'Powiadomienie czeka na Twoją odpowiedź.',
+  'dashboard.mascot.event': 'Zaplanowane wydarzenie rozpoczyna się {date}.',
+  'dashboard.mascot.openEvent': 'Zobacz plan podróży',
+  'dashboard.mascot.empty': 'Obecnie brak sugestii.',
+  'dashboard.mascot.sourceUnavailable':
+    'Nie udało się wczytać niektórych sugestii.',
+  'dashboard.mascot.retry': 'Spróbuj ponownie',
   'dashboard.mascot.reservation':
     'Potwierdzona rezerwacja rozpoczyna się {date}.',
   'dashboard.mascot.openReservation': 'Zobacz rezerwacje',
@@ -384,6 +394,12 @@ const messages = {
   'admin.denied.body':
     'Jeśli potrzebujesz tu wejść, poproś właściciela lub administratora tej przestrzeni o zmianę Twojej roli.',
   'admin.denied.action': 'Powrót do pulpitu',
+  'admin.nav.label': 'Administracja przestrzenią roboczą',
+  'admin.nav.overview': 'Przegląd',
+  'admin.nav.members': 'Członkowie',
+  'admin.nav.audit': 'Audyt',
+  'admin.members.error': 'Nie udało się wczytać członków',
+  'admin.audit.error': 'Nie udało się wczytać ostatniej aktywności',
   'admin.eyebrow': 'Konsola przestrzeni',
   'admin.description': 'Abonament {plan} · utworzono {date}',
   'admin.createdUnknown': 'niedawno',
@@ -411,8 +427,8 @@ const messages = {
   'admin.stat.storageUnit': 'z {limit}',
   'admin.stat.storageUnlimited': 'bez limitu',
   'admin.stat.storageCaption': 'Pliki, zdjęcia i eksporty',
-  'admin.stat.audit': 'Wpisy audytu',
-  'admin.stat.auditCaption': 'Najnowsza aktywność jest poniżej',
+  'admin.stat.audit': 'Ostatnie wpisy audytu',
+  'admin.stat.auditCaption': 'Do 25 najnowszych wpisów w audycie',
   'admin.stat.plan': 'Abonament',
   'admin.stat.planCaption': 'Limity pilnowane są na granicy repozytoriów',
 
@@ -439,7 +455,8 @@ const messages = {
     'Nie możesz wykonać tej zmiany. Poproś właściciela przestrzeni o nadanie roli właściciela lub zmianę właściciela.',
   'admin.members.role.lastOwner':
     'Przestrzeń musi mieć właściciela. Najpierw nadaj tę rolę innemu członkowi.',
-  'admin.members.role.notFound': 'Tej osoby nie ma już w przestrzeni. Lista została odświeżona.',
+  'admin.members.role.notFound':
+    'Tej osoby nie ma już w przestrzeni. Lista została odświeżona.',
   'admin.members.role.failed': 'Nie udało się zmienić roli. Spróbuj ponownie.',
   'admin.members.role.demote.title': 'Zmienić swoją rolę?',
   'admin.members.role.demote.admin':
@@ -667,6 +684,10 @@ const messages = {
   'editTrip.currencyLocked':
     'Ten wyjazd ma już ceny, więc nie można tu zmienić waluty budżetu. Użyj przycisku Zmień walutę budżetu na karcie Koszty albo ustaw z powrotem {current}, aby zapisać pozostałe zmiany.',
   'editTrip.currencyReadonly': 'Walutę budżetu zmienia się na karcie Koszty.',
+  'editTrip.currencyUnsaved':
+    'Zapisz lub anuluj zmiany przed otwarciem karty Koszty.',
+  'editTrip.currencyArchived':
+    'Waluty budżetu nie można zmienić, gdy wyjazd jest zarchiwizowany.',
   'editTrip.currencyLink': 'Otwórz kartę Koszty',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Usunąć „{title}” na zawsze?',
