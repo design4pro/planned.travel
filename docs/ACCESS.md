@@ -1309,8 +1309,9 @@ The weekly `17 4 * * 1` slot also removes tenant rows strictly older than **400 
 (`TENANT_AUDIT_RETENTION_DAYS`, owner confirms), keeping the cutoff itself. Session-less,
 keyset-paged organisation-id discovery precedes tenant-scoped deletes by `created_at` alone.
 The system uses reserved placeholder `system:tenant-audit-retention` with role `member`, never
-an actual member's identity. Statements name at most 200 ids, with one 250-batch cap for the
-whole run. Counts (`deleted`, `batches`, `organizations`, `drained`) are structured logs;
+an actual member's identity. Statements name at most 200 ids. The module permits up to 250
+batches for the whole run; the shared weekly invocation supplies 200 to reserve D1 capacity
+for sibling jobs. Counts (`deleted`, `batches`, `organizations`, `drained`) are structured logs;
 `drained: false` is an error. No audit entry is written about retention itself.
 The trip history panel, overview activity list and action-count chart consequently stop showing
 activity older than 400 days once pruned. No UI setting changes this constant.

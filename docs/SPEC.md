@@ -717,8 +717,9 @@ The fourth member is `catalog/tenant-audit-retention.ts`, reached only from
 only, filters on the derived 400-day cutoff, is read-only and keyset-paged (100 ids per page).
 No tenant-readable content leaves discovery. All deletes then use `repos/audit.ts` through a
 `TenantScope` with role `member` and reserved placeholder `system:tenant-audit-retention`, never
-a real member. Each statement deletes at most 200 ids; one 250-batch budget covers every
-workspace together. `created_at` is the only retention criterion, no audit of the prune is
+a real member. Each statement deletes at most 200 ids; the module allows at most 250 batches,
+while the shared weekly invocation supplies 200 across every workspace together to reserve D1
+query capacity for sibling jobs. `created_at` is the only retention criterion, no audit of the prune is
 written, and `drained: false` is logged at error level. The catalog module-graph guard forbids
 reaching repositories from discovery. `TENANT_AUDIT_RETENTION_DAYS = 400` is owner confirms.
 
@@ -906,8 +907,9 @@ Rules:
   `auth/participation.ts`, is named there too). The fourth is `catalog/tenant-audit-retention.ts`: a session-less, ids-only,
   cutoff-filtered, read-only, keyset-paged discovery read called only by `audit/retention.ts`.
   Deletes use a member `TenantScope` with the reserved `system:tenant-audit-retention` placeholder,
-  through `repos/audit.ts`, by `created_at` alone: 400 days, 200 ids per batch, 250 batches shared
-  across the run, no self-audit, error on `drained: false`. Four, and closed; a fifth one changes
+  through `repos/audit.ts`, by `created_at` alone: 400 days, 200 ids per batch, at most 250 batches
+  shared across the run (200 in the shared weekly invocation), no self-audit, error on
+  `drained: false`. Four, and closed; a fifth one changes
   this contract.
 - The third stated exception is `src/server/auth/provisioning.ts` (workspace creation and sign-up
   provisioning). It reads `user` and reads and writes `organization` and `member`, all Better Auth
