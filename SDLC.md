@@ -63,7 +63,7 @@ For a bug, ready means reproducible: `om-verify-in-repo` is that gate, and the l
 
 **This section describes a layer that is not switched on here.** It rests on a product brief at `.ai/specs/product-brief.md` whose **Non-goals**, **Business rules** and **Decisions** tables carry stable ids (`N01`, `R03`, `D07`), an owner, a status and a review-by date, and are then protected in review the way `BACKWARD_COMPATIBILITY.md` protects contract surfaces — a PR contradicting an entry is a blocker until a superseding row lands with it.
 
-There is no such file in this repository, the `discovery` block is absent from `.ai/agentic.config.json`, and the four skills the layer needs — `om-setup-discovery-pipeline`, which installs it, plus the feeders `om-synthetic-users`, `om-backlog` and `om-mockup-prototype` — are exactly the four the collection has and `skills-lock.json` does not (37 of 41). So nothing above is enforced today, and a reader should not go looking for decision ids that do not exist. Turning it on starts by installing those skills, because the setup skill is itself one of the missing ones; `## This repository` says so again where the rest of the local facts are.
+There is no such file in this repository and the `discovery` block is absent from `.ai/agentic.config.json`. So nothing above is enforced today, and a reader should not go looking for decision ids that do not exist. The discovery layer is not enabled by the presence or absence of any particular skill; turning it on requires a deliberate product and workflow decision, plus its own review and validation.
 
 ## Scoping rule (SLC)
 
@@ -220,7 +220,7 @@ A draft runs no CI (ADR 0037), so a chain keeps its PR a draft while it still pu
 ## Repo automations
 
 The retained workflows are documented in `docs/agents/cezar.md`. They use official Cezar with
-Codex and the sole skill installation under `.agents/skills/`. Workflow contracts and reviewer
+Codex and the centralized skill installation under `.agents/skills/`. Workflow contracts and reviewer
 briefs are ordinary documents loaded through `AGENTS.md`, not additional registered skills.
 Schedules are separate operational state. The 2026-11-15 audit in
 `docs/agents/automation-audit.md` distinguishes local saved records from confirmed running jobs.
@@ -296,14 +296,12 @@ Two amendment rules are specific to this document's shape:
 - **Sources of issues.** People, through the issue forms (blank issues are off, so every issue
   enters with a category); Sentry findings as `bug` + `priority-high`, triaged unattended and implemented only on a brief written from the code (ADR 0040);
   and follow-ups from `om-followup-issue-from-pr` and `om-review-prs`.
-- **The product layer is off.** No `.ai/specs/product-brief.md`, no `discovery` block in
-  `.ai/agentic.config.json`, and the four skills it needs — `om-setup-discovery-pipeline`,
-  `om-synthetic-users`, `om-backlog`, `om-mockup-prototype` — are the four `skills-lock.json` is
-  missing (37 of the collection's 41). So `## Product decisions as a protected contract` describes
-  nothing that is enforced here, and no decision ids exist to quote in a review. Turning it on means
-  installing those four first — `om-setup-discovery-pipeline` cannot be run before it is installed —
-  then running it and `om-discover` (that one _is_ installed); until then the Definition of Ready's
-  ticket-level tier is the only product gate. **The optional discovery layer (upstream note
+- **The product layer is off.** No `.ai/specs/product-brief.md` and no `discovery` block in
+  `.ai/agentic.config.json`. So `## Product decisions as a protected contract` describes nothing
+  that is enforced here, and no decision ids exist to quote in a review. Turning it on requires a
+  deliberate product and workflow decision, plus its own review and validation; it does not depend
+  on a fixed list of installed skills. Until then the Definition of Ready's ticket-level tier is the
+  only product gate. **The optional discovery layer (upstream note
   2026-09-07) is not adopted** — decided in #728: not now, and it stays documented as off. The
   Design stage and the Designer role above are not enabled here either.
 

@@ -12,14 +12,16 @@ For host-installed `codex-project` and per-repository Codex state, see
 
 ## Instructions and skills
 
-`AGENTS.md` is the entry point for Cezar and Codex. The complete `.agents/skills/om-*` collection and
-the explicitly approved `.agents/skills/impeccable` addon are installed project skills.
-The Open Mercato collection is pinned to
+`AGENTS.md` is the entry point for Cezar and Codex. The installed project skills include the
+manifest-pinned Open Mercato collection and provider packages pinned in
+`scripts/agents/skills-providers.json`; `.agents/skills/impeccable` remains a separately approved
+addon. The Open Mercato collection is pinned to
 `open-mercato/skills@a90b091d27141a6cd12f363e94ebd0f5f84ba615`.
 `scripts/agents/skills-upstream.json` records every upstream blob and three reviewed local repairs;
-`skills-lock.json` hashes complete skill directories. Local policies live in `.agents/policies/`,
-workflow contracts in `.agents/workflows/`, and independent reviewer briefs in `.agents/reviewers/`.
-They are ordinary project documentation, not a second skill installation.
+`skills-providers.json` pins the approved provider repositories and commits; `skills-lock.json`
+hashes complete skill directories without requiring a fixed skill inventory. Local policies live in
+`.agents/policies/`, workflow contracts in `.agents/workflows/`, and independent reviewer briefs in
+`.agents/reviewers/`. They are ordinary project documentation, not a second skill installation.
 
 Before each skill, including nested calls, read its matching policy as routed by `AGENTS.md`.
 An upstream instruction to look for an optional `.ai/skills` override does not replace this router.
@@ -29,16 +31,17 @@ part of the complete collection but is not configured or used by this Codex deli
 
 The enrolled primary checkout automatically installs newer `open-mercato/skills` commits from
 `main` at Cezar startup and every six hours while Cezar runs. The host updater stages and verifies
-the complete collection, waits for idle readers, and publishes skills, manifest, lock and this
-pin together with a recovery journal and retained backup. Other projects and linked worktrees
+the managed collection, waits for idle readers, and publishes skills, manifest, provider-source
+policy, lock and this pin together with a recovery journal and retained backup. Other projects and linked worktrees
 are not enrolled implicitly. Details and opt-out: [Project-isolated Codex](codex-isolation.md).
 Automatic installation leaves a local Git diff; it never commits, pushes, changes repository
 policies or runs downloaded code. A changed upstream base for a local repair stops installation
 and appears in Cezar's update status. The `skills-update` workflow reviews the installed diff,
 applies upgrade notes and runs the gate before preparing a draft PR.
-`pnpm install-skills` remains a manual pin-restoration tool; run it only with project readers
-stopped. Both update paths preserve Impeccable bytes and executable modes, reject other
-addons. Automatic publication retains full-tree concurrency checks. Impeccable is updated separately.
+`pnpm install-skills` remains a manual Open Mercato pin-restoration tool; run it only with project
+readers stopped. Both update paths preserve provider packages and Impeccable bytes and executable
+modes, and reject unpinned additions. Automatic publication retains full-tree concurrency checks.
+Provider packages and Impeccable are updated separately.
 Explicit manual updates use `pnpm install-skills -- --ref <full-reviewed-SHA>`.
 Never recreate another tool's skill directory as a compatibility alias.
 
