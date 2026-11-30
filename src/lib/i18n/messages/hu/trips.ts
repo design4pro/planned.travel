@@ -14,6 +14,75 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Még nincs ütemezve',
+  'gallery.publish.submit': 'Beküldés ellenőrzésre',
+  'gallery.publish.loadFailed': 'Nem sikerült betölteni a közzétételt.',
+  'gallery.publish.dialogTitle': 'Oszd meg ezt az utat a közösséggel',
+  'gallery.publish.neverShared': 'Még nincs megosztva',
+  'gallery.publish.inReview': 'Ellenőrzés alatt',
+  'gallery.publish.preparing': 'Előkészítés ellenőrzésre',
+  'gallery.publish.preparationFailed': 'Sikertelen előkészítés',
+  'gallery.publish.preparingUpdate':
+    'A(z) {live}. verzió nyilvános; a(z) {pending}. verzió előkészítés alatt áll az ellenőrzéshez.',
+  'gallery.publish.failedUpdate':
+    'A(z) {live}. verzió nyilvános; a(z) {pending}. verzió előkészítése sikertelen.',
+  'gallery.publish.changesRequested': 'Módosítást kértek',
+  'gallery.publish.published': 'Közzétéve',
+  'gallery.publish.withdrawn': 'Visszavonva',
+  'gallery.publish.liveAndPending':
+    'A(z) {live}. verzió nyilvános; a(z) {pending}. verzió ellenőrzés alatt áll.',
+  'gallery.publish.stalePreview':
+    'Az út megváltozott vagy az előnézet lejárt. Beküldés előtt nézd át az új előnézetet.',
+  'gallery.publish.quotaExceeded':
+    'Elérted a közzétételi korlátot. Vonj vissza egy másik közzétételt a hely felszabadításához.',
+  'gallery.publish.storageFull':
+    'Nincs elég tárhely a munkaterületen a közzététel előkészítéséhez.',
+  'gallery.publish.submitFailed':
+    'Nem sikerült beküldeni az utat. Próbáld újra.',
+  'gallery.publish.saved': 'Közzététel frissítve.',
+  'gallery.publish.retry': 'Újra',
+  'gallery.publish.submitted': 'Beküldve',
+  'gallery.publish.curatorNote': 'Szerkesztői megjegyzés',
+  'gallery.publish.copyLink': 'Hivatkozás másolása',
+  'gallery.publish.linkCopied': 'Hivatkozás másolva',
+  'gallery.publish.copyFailed':
+    'Nem sikerült másolni a hivatkozást. Próbáld újra.',
+  'gallery.publish.adminOnly':
+    'A munkaterület rendszergazdája küldhet be utat.',
+  'gallery.publish.update': 'Frissítés közzététele',
+  'gallery.publish.withdraw': 'Visszavonás',
+  'gallery.publish.withdrawConfirm':
+    'A visszavonás letiltja az új olvasókat. A mentett, letöltött vagy gyorsítótárazott példányok nem hívhatók vissza.',
+  'gallery.publish.confirmWithdrawal': 'Visszavonás megerősítése',
+  'gallery.publish.cancel': 'Mégse',
+  'gallery.publish.saving': 'Mentés…',
+
+  'gallery.publish.expired':
+    'Ez az előnézet lejárt. Megerősítés előtt készíts új előnézetet.',
+  'gallery.publish.title': 'Galéria előnézete',
+  'gallery.publish.publicTitle': 'Nyilvános cím',
+  'gallery.publish.attribution': 'Megjelenített név',
+  'gallery.publish.showDates': 'Utazási dátumok megjelenítése',
+  'gallery.publish.preview': 'Megosztandó tartalom előnézete',
+  'gallery.publish.confirm': 'Előnézet megerősítése',
+  'gallery.publish.captureFailed':
+    'Nem sikerült elkészíteni az előnézetet. Ellenőrizd a mezőket, és próbáld újra.',
+  'gallery.publish.tooLarge': 'Ez az utazás túl nagy az előnézethez.',
+  'gallery.publish.empty': 'Üres',
+  'gallery.publish.version': 'Verzió',
+  'gallery.publish.countries': 'Országkódok',
+  'gallery.publish.days': 'Napok',
+  'gallery.publish.places': 'Helyek',
+  'gallery.publish.order': 'Sorrend',
+  'gallery.publish.yes': 'Igen',
+  'gallery.publish.no': 'Nem',
+  'gallery.publish.publicFields':
+    'A cím, az összefoglaló, a megjelenített név, az országkódok, a napok címei, a helyek nevei, kategóriái és koordinátái nyilvánosak lehetnek. A dátumok csak a választásod alapján kerülnek bele.',
+  'gallery.publish.privateFields':
+    'Az utazók, jegyzetek, fájlok, költségek és foglalások nem szerepelnek benne.',
+  'gallery.publish.freeTextWarning':
+    'Megerősítés előtt ellenőrizd a címet, az összefoglalót, a megjelenített nevet, a napok címeit és a helyneveket személyes adatok szempontjából.',
+
   'plan.photo.edit': 'Kép szerkesztése',
   'plan.photo.unavailable':
     'A képek feltöltése és szerkesztése nem érhető el. A jelenlegi kép megmarad.',
@@ -429,6 +498,7 @@ const messages = {
     'Előrejelzés: {figures} (maximum {max}, minimum {min})',
   'plan.weather.badge.unavailable': 'Az időjárás nem érhető el erre a napra',
   'plan.weather.badge.loading': 'Időjárás betöltése',
+  'plan.weather.badge.recordedLabel': 'Mért adat',
   'plan.weather.badge.recorded': 'Mért adat: maximum {max}, minimum {min}',
   'plan.weather.badge.recordedHigh': 'Mért adat: maximum {max}',
   'plan.weather.badge.recordedLow': 'Mért adat: minimum {min}',
@@ -452,11 +522,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Csapadék',
   'plan.weather.panel.precipitationTypical': 'Jellemző napi csapadék',
   'plan.weather.panel.probability': '{percent} esély',
-  'plan.weather.panel.wind': 'Szél',
+  'plan.weather.panel.maximumWind': 'Maximális szélsebesség',
+  'plan.weather.panel.meanWind': 'Átlagos szélsebesség',
   'plan.weather.panel.sunrise': 'Napkelte',
   'plan.weather.panel.sunset': 'Napnyugta',
   'plan.weather.panel.noSunrise': 'Nincs napkelte',
   'plan.weather.panel.noSunset': 'Nincs napnyugta',
+  'plan.weather.panel.sunsetNextDay': '(másnap)',
   'plan.weather.panel.slots': 'A nap folyamán',
   'plan.weather.panel.slot.night': 'Éjszaka',
   'plan.weather.panel.slot.morning': 'Délelőtt',

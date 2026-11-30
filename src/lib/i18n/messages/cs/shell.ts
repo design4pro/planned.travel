@@ -30,6 +30,14 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/shell'
 
 const messages = {
+  'validation.visibleName': 'Zadejte alespoň jeden viditelný znak.',
+  'dashboard.mascot.notification': 'Čeká na vás oznámení.',
+  'dashboard.mascot.actionNotification': 'Oznámení čeká na vaši odpověď.',
+  'dashboard.mascot.event': 'Naplánovaná událost začíná {date}.',
+  'dashboard.mascot.openEvent': 'Zobrazit plán cesty',
+  'dashboard.mascot.empty': 'Momentálně nejsou žádné návrhy.',
+  'dashboard.mascot.sourceUnavailable': 'Některé návrhy se nepodařilo načíst.',
+  'dashboard.mascot.retry': 'Zkusit znovu',
   'dashboard.mascot.reservation': 'Potvrzená rezervace začíná {date}.',
   'dashboard.mascot.openReservation': 'Zobrazit rezervace',
   'dashboard.mascot.openChat': 'Otevřít cestovní chat',
@@ -656,6 +664,10 @@ const messages = {
   'editTrip.currencyLocked':
     'Tato cesta už obsahuje ceny, proto tady nejde změnit měnu rozpočtu. Použijte na záložce Náklady tlačítko „Změnit měnu rozpočtu“, nebo nastavte zpět {current} a uložte ostatní změny.',
   'editTrip.currencyReadonly': 'Měna rozpočtu se mění na záložce Náklady.',
+  'editTrip.currencyUnsaved':
+    'Před otevřením záložky Náklady změny uložte nebo zrušte.',
+  'editTrip.currencyArchived':
+    'Měnu rozpočtu nelze změnit, dokud je cesta archivovaná.',
   'editTrip.currencyLink': 'Otevřít záložku Náklady',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Smazat „{title}“ nadobro?',

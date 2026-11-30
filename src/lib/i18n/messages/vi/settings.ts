@@ -164,6 +164,10 @@ const messages = {
   'language.legal':
     'Điều khoản và thông báo quyền riêng tư chỉ đăng bằng tiếng Anh. Mọi phần còn lại của sản phẩm đều được dịch.',
 
+  'appearance.layout.title': 'Bố cục',
+  'appearance.layout.label': 'Bố cục rộng',
+  'appearance.layout.hint':
+    'Dùng toàn bộ chiều rộng ứng dụng và căn các tiện ích bảng điều khiển với chuyến đi sắp tới. Chỉ lưu trong trình duyệt này.',
   'appearance.error': 'Giao diện chưa tải được',
   'appearance.theme.title': 'Chủ đề',
   'appearance.theme.description':
@@ -625,8 +629,14 @@ const messages = {
   'passkeys.rename.placeholder': 'Đặt tên, ví dụ Điện thoại công việc',
   'passkeys.rename.saving': 'Đang lưu tên',
   'passkeys.rename.saved': 'Đã lưu tên',
-  'passkeys.rename.failed': 'Chưa lưu được tên',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'Hủy',
+  'passkeys.rename.save': 'Lưu',
+  'passkeys.rename.failed': 'Tên chưa được lưu. Hãy thử lại.',
+  'passkeys.rename.missing':
+    'Tên chưa được lưu. Hãy tải lại trang và kiểm tra danh sách khóa truy cập.',
+  'passkeys.rename.unknown':
+    'Không thể xác nhận đã lưu. Tải lại trang và kiểm tra danh sách khóa truy cập.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Xóa {name}',
   'passkeys.delete.title': 'Xóa khóa truy cập này?',
   'passkeys.delete.body': 'Bạn sẽ không thể đăng nhập bằng {name} nữa.',
@@ -782,6 +792,58 @@ const messages = {
     'Làm mới trang để sử dụng các bước kiểm tra bảo mật mới.',
   'twoFactor.security.unavailable':
     'Hiện không thể thay đổi bảo mật. Tải lại để kiểm tra lần nữa.',
+  'workspace.delete.email.deleted': 'Đã xóa không gian làm việc',
+  'workspace.delete.email.receipt':
+    '{name} đã bị xóa vĩnh viễn. Tài khoản của bạn vẫn hoạt động.',
+  'workspace.delete.email.refused':
+    'Yêu cầu xóa không gian làm việc bị từ chối',
+  'workspace.delete.email.refusal': 'Không thể xóa {name}. {reason}',
+  'workspace.delete.email.billing-unavailable':
+    'Không thể xác minh thông tin thanh toán. Vui lòng thử lại.',
+  'workspace.delete.email.live-subscription':
+    'Gói đăng ký còn hiệu lực ngăn việc xóa.',
+  'workspace.delete.email.has-other-members':
+    'Vẫn còn thành viên khác trong không gian làm việc này.',
+  'workspace.delete.email.footer':
+    'Bạn đã yêu cầu xóa không gian làm việc này.',
+
+  'taxonomy.title': 'Danh mục địa điểm',
+  'taxonomy.description': 'Sắp xếp các địa điểm trong không gian làm việc này.',
+  'taxonomy.addCategory': 'Thêm danh mục',
+  'taxonomy.readOnly':
+    'Chủ sở hữu và quản trị viên không gian có thể quản lý danh mục.',
+  'taxonomy.empty': 'Chưa có danh mục. Địa điểm có thể để chưa phân loại.',
+  'taxonomy.placeCount': 'Địa điểm: {count}',
+  'taxonomy.moveUp': 'Di chuyển {name} lên',
+  'taxonomy.moveDown': 'Di chuyển {name} xuống',
+  'taxonomy.rename': 'Đổi tên {name}',
+  'taxonomy.delete': 'Xóa {name}',
+  'taxonomy.deleteTitle': 'Xóa danh mục {name}?',
+  'taxonomy.deleteImpact': 'Địa điểm sẽ không còn danh mục: {count}.',
+  'taxonomy.deletePreserves':
+    'Các địa điểm sẽ được giữ lại. Số lượng có thể thay đổi khi người khác chỉnh sửa. Các địa điểm đã lưu dùng danh mục này cũng sẽ chưa được phân loại.',
+  'taxonomy.loadFailed': 'Không thể tải danh mục. Hãy thử lại.',
+  'taxonomy.unknownOutcome': 'Đang kiểm tra xem thay đổi đã được lưu chưa.',
+  'taxonomy.reconcileFailed':
+    'Không thể xác nhận trạng thái đã lưu. Tải lại trước khi thử lại.',
+  'taxonomy.stale':
+    'Danh mục đã thay đổi khi bạn chỉnh sửa. Kiểm tra danh sách mới nhất.',
+  'taxonomy.permissionChanged':
+    'Quyền trong không gian của bạn đã thay đổi. Bạn vẫn có thể xem danh mục.',
+  'taxonomy.usage': 'Đã dùng {used} trên {limit} chỗ cho danh mục và thẻ',
+  'taxonomy.unlimited':
+    'Chỗ đã dùng cho danh mục và thẻ: {used}. Không giới hạn.',
+  'taxonomy.limitReached':
+    'Đã đạt giới hạn danh mục và thẻ. Xóa mục không dùng trước khi thêm mục mới.',
+  'taxonomy.moved': 'Đã di chuyển {name}.',
+  'taxonomy.saved': 'Đã lưu danh mục.',
+  'taxonomy.deleted': 'Đã xóa danh mục. Các địa điểm được giữ lại.',
+  'taxonomy.reload': 'Tải lại',
+  'taxonomy.review':
+    'Kiểm tra danh sách mới nhất trước khi thử lại. Bản nháp được giữ lại.',
+  'taxonomy.colourInvalid': 'Nhập màu thập lục phân, chẳng hạn #3b82f6.',
+  'taxonomy.categoryRemoved':
+    'Danh mục này đã bị xóa. Chọn danh mục khác hoặc để địa điểm chưa phân loại.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

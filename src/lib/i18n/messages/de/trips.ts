@@ -14,6 +14,76 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Noch nicht eingeplant',
+  'gallery.publish.submit': 'Zur Prüfung einreichen',
+  'gallery.publish.loadFailed':
+    'Die Veröffentlichung konnte nicht geladen werden.',
+  'gallery.publish.dialogTitle': 'Diese Reise mit der Community teilen',
+  'gallery.publish.neverShared': 'Noch nie geteilt',
+  'gallery.publish.inReview': 'In Prüfung',
+  'gallery.publish.preparing': 'Vorbereitung zur Prüfung',
+  'gallery.publish.preparationFailed': 'Vorbereitung fehlgeschlagen',
+  'gallery.publish.preparingUpdate':
+    'Version {live} ist öffentlich; Version {pending} wird für die Prüfung vorbereitet.',
+  'gallery.publish.failedUpdate':
+    'Version {live} ist öffentlich; die Vorbereitung von Version {pending} ist fehlgeschlagen.',
+  'gallery.publish.changesRequested': 'Änderungen angefordert',
+  'gallery.publish.published': 'Veröffentlicht',
+  'gallery.publish.withdrawn': 'Zurückgezogen',
+  'gallery.publish.liveAndPending':
+    'Version {live} ist öffentlich; Version {pending} wird geprüft.',
+  'gallery.publish.stalePreview':
+    'Die Reise wurde geändert oder die Vorschau ist abgelaufen. Prüfe vor dem Einreichen eine neue Vorschau.',
+  'gallery.publish.quotaExceeded':
+    'Veröffentlichungslimit erreicht. Ziehe eine andere Veröffentlichung zurück, um Platz zu schaffen.',
+  'gallery.publish.storageFull':
+    'Nicht genug Speicherplatz im Arbeitsbereich für diese Veröffentlichung.',
+  'gallery.publish.submitFailed':
+    'Die Reise konnte nicht eingereicht werden. Versuche es erneut.',
+  'gallery.publish.saved': 'Veröffentlichung aktualisiert.',
+  'gallery.publish.retry': 'Erneut versuchen',
+  'gallery.publish.submitted': 'Eingereicht',
+  'gallery.publish.curatorNote': 'Anmerkung der Redaktion',
+  'gallery.publish.copyLink': 'Link kopieren',
+  'gallery.publish.linkCopied': 'Link kopiert',
+  'gallery.publish.copyFailed':
+    'Der Link konnte nicht kopiert werden. Versuche es erneut.',
+  'gallery.publish.adminOnly':
+    'Ein Arbeitsbereichsadmin kann eine Reise einreichen.',
+  'gallery.publish.update': 'Aktualisierung veröffentlichen',
+  'gallery.publish.withdraw': 'Zurückziehen',
+  'gallery.publish.withdrawConfirm':
+    'Das Zurückziehen sperrt neue Leser. Gespeicherte, heruntergeladene oder zwischengespeicherte Kopien können nicht zurückgerufen werden.',
+  'gallery.publish.confirmWithdrawal': 'Zurückziehen bestätigen',
+  'gallery.publish.cancel': 'Abbrechen',
+  'gallery.publish.saving': 'Speichern…',
+
+  'gallery.publish.expired':
+    'Diese Vorschau ist abgelaufen. Erstelle vor der Bestätigung eine neue Vorschau.',
+  'gallery.publish.title': 'Galerievorschau',
+  'gallery.publish.publicTitle': 'Öffentlicher Titel',
+  'gallery.publish.attribution': 'Anzeigename',
+  'gallery.publish.showDates': 'Reisedaten einschließen',
+  'gallery.publish.preview': 'Geteilte Inhalte ansehen',
+  'gallery.publish.confirm': 'Diese Vorschau bestätigen',
+  'gallery.publish.captureFailed':
+    'Die Vorschau konnte nicht erstellt werden. Prüfe die Felder und versuche es erneut.',
+  'gallery.publish.tooLarge': 'Diese Reise ist für eine Vorschau zu groß.',
+  'gallery.publish.empty': 'Leer',
+  'gallery.publish.version': 'Version',
+  'gallery.publish.countries': 'Ländercodes',
+  'gallery.publish.days': 'Tage',
+  'gallery.publish.places': 'Orte',
+  'gallery.publish.order': 'Reihenfolge',
+  'gallery.publish.yes': 'Ja',
+  'gallery.publish.no': 'Nein',
+  'gallery.publish.publicFields':
+    'Titel, Zusammenfassung, Anzeigename, Ländercodes, Tagestitel, Ortsnamen und Kategorien sowie Ortskoordinaten können öffentlich sein. Datumsangaben werden nur auf Wunsch aufgenommen.',
+  'gallery.publish.privateFields':
+    'Reisende, Notizen, Dateien, Kosten und Buchungen werden nicht aufgenommen.',
+  'gallery.publish.freeTextWarning':
+    'Prüfe Titel, Zusammenfassung, Anzeigename, Tagestitel und Ortsnamen vor der Bestätigung auf persönliche Informationen.',
+
   'plan.photo.edit': 'Bild bearbeiten',
   'plan.photo.unavailable':
     'Das Hochladen und Bearbeiten von Bildern ist nicht verfügbar. Das aktuelle Bild bleibt erhalten.',
@@ -437,6 +507,7 @@ const messages = {
     'Vorhersage: {figures} (Höchstwert {max}, Tiefstwert {min})',
   'plan.weather.badge.unavailable': 'Wetter für diesen Tag nicht verfügbar',
   'plan.weather.badge.loading': 'Wetter wird geladen',
+  'plan.weather.badge.recordedLabel': 'Gemessen',
   'plan.weather.badge.recorded': 'Gemessen: Höchstwert {max}, Tiefstwert {min}',
   'plan.weather.badge.recordedHigh': 'Gemessen: Höchstwert {max}',
   'plan.weather.badge.recordedLow': 'Gemessen: Tiefstwert {min}',
@@ -460,11 +531,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Niederschlag',
   'plan.weather.panel.precipitationTypical': 'Typischer Niederschlag pro Tag',
   'plan.weather.panel.probability': '{percent} Wahrscheinlichkeit',
-  'plan.weather.panel.wind': 'Wind',
+  'plan.weather.panel.maximumWind': 'Maximale Windgeschwindigkeit',
+  'plan.weather.panel.meanWind': 'Mittlere Windgeschwindigkeit',
   'plan.weather.panel.sunrise': 'Sonnenaufgang',
   'plan.weather.panel.sunset': 'Sonnenuntergang',
   'plan.weather.panel.noSunrise': 'Kein Sonnenaufgang',
   'plan.weather.panel.noSunset': 'Kein Sonnenuntergang',
+  'plan.weather.panel.sunsetNextDay': '(am nächsten Tag)',
   'plan.weather.panel.slots': 'Im Tagesverlauf',
   'plan.weather.panel.slot.night': 'Nacht',
   'plan.weather.panel.slot.morning': 'Vormittag',

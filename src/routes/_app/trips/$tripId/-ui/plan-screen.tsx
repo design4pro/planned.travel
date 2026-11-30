@@ -904,16 +904,16 @@ export function PlanScreen({
     [dayIdByPlace],
   )
 
-  /** The hover card's second line: which day this pin is on, and when. */
+  /** Schedule context shared by marker cards and persistent Place reading. */
   const metaFor = React.useCallback(
-    (place: MapPlace): string => {
-      if (place.dayNumber === null) return 'Not scheduled yet'
+    (place: Pick<MapPlace, 'id' | 'dayNumber'>): string => {
+      if (place.dayNumber == null)
+        return t('trips.plan.placeDetail.unscheduled')
+      const day = t('trips.plan.editor.dayNumber', { day: place.dayNumber })
       const time = model.rowsByPlace.get(place.id)?.time
-      return time === null || time === undefined
-        ? `Day ${place.dayNumber}`
-        : `Day ${place.dayNumber} · ${time}`
+      return time === null || time === undefined ? day : `${day} · ${time}`
     },
-    [model.rowsByPlace],
+    [model.rowsByPlace, t],
   )
 
   const selectPin = React.useCallback(
@@ -1126,6 +1126,7 @@ export function PlanScreen({
         readonly fallback: string
         readonly success?: string
         readonly closeOnLanded?: boolean
+        readonly refreshCategoriesOnFailure?: boolean
       },
     ): Promise<boolean> => {
       // A refused write re-read `editable`; a form that outlived the permission must not write with it.
@@ -1156,9 +1157,11 @@ export function PlanScreen({
         } else {
           reportLateWriteFailure(report, toast, openInNewTab)
         }
-        // A refusal may mean the reader's role changed under this screen: read the board again so
-        // `editable` and `canWrite` follow. Any other failure keeps the board it has.
-        if (readPublicFailure(cause).kind === 'refusal') {
+        // Reload roles and category options after a refused place save without replacing its draft.
+        if (
+          readPublicFailure(cause).kind === 'refusal' ||
+          options.refreshCategoriesOnFailure === true
+        ) {
           try {
             await router.invalidate()
           } catch {
@@ -1209,6 +1212,7 @@ export function PlanScreen({
               ? t('trips.plan.place.toast.created')
               : t('trips.plan.place.toast.updated'),
           closeOnLanded: true,
+          refreshCategoriesOnFailure: values.categoryId !== '',
         },
       )
     },
@@ -1667,6 +1671,10 @@ export function PlanScreen({
     detailContent = (controls) => (
       <PlaceDetail
         place={detailPlace}
+        meta={metaFor({
+          id: detailPlace.placeId,
+          dayNumber: detailPlace.dayNumber,
+        })}
         category={categoryFor(detailPlace.categoryId)}
         compact={workspace.short}
         controls={controls}
@@ -1872,6 +1880,9 @@ export function PlanScreen({
         saving={saving}
         error={formError}
         errorAction={formErrorAction}
+        onReloadCategories={async () => {
+          await router.invalidate()
+        }}
         onSubmit={submitPlace}
       />
 

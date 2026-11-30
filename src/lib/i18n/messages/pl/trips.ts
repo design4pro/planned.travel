@@ -14,6 +14,76 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Jeszcze nie zaplanowano',
+  'gallery.publish.submit': 'Wyślij do oceny',
+  'gallery.publish.loadFailed': 'Nie udało się wczytać publikacji.',
+  'gallery.publish.dialogTitle': 'Udostępnij tę podróż społeczności',
+  'gallery.publish.neverShared': 'Jeszcze nie udostępniono',
+  'gallery.publish.inReview': 'W trakcie oceny',
+  'gallery.publish.preparing': 'Przygotowywanie do oceny',
+  'gallery.publish.preparationFailed': 'Przygotowanie nie powiodło się',
+  'gallery.publish.preparingUpdate':
+    'Wersja {live} jest publiczna; wersja {pending} jest przygotowywana do oceny.',
+  'gallery.publish.failedUpdate':
+    'Wersja {live} jest publiczna; przygotowanie wersji {pending} nie powiodło się.',
+  'gallery.publish.changesRequested': 'Poproszono o zmiany',
+  'gallery.publish.published': 'Opublikowano',
+  'gallery.publish.withdrawn': 'Wycofano',
+  'gallery.publish.liveAndPending':
+    'Wersja {live} jest publiczna; wersja {pending} jest oceniana.',
+  'gallery.publish.stalePreview':
+    'Podróż się zmieniła lub podgląd wygasł. Sprawdź nowy podgląd przed wysłaniem.',
+  'gallery.publish.quotaExceeded':
+    'Osiągnięto limit publikacji. Wycofaj inną publikację, aby zwolnić miejsce.',
+  'gallery.publish.storageFull':
+    'Za mało miejsca w obszarze roboczym na przygotowanie publikacji.',
+  'gallery.publish.submitFailed':
+    'Nie udało się wysłać podróży. Spróbuj ponownie.',
+  'gallery.publish.saved': 'Zaktualizowano publikację.',
+  'gallery.publish.retry': 'Spróbuj ponownie',
+  'gallery.publish.submitted': 'Wysłano',
+  'gallery.publish.curatorNote': 'Uwaga kuratora',
+  'gallery.publish.copyLink': 'Kopiuj link',
+  'gallery.publish.linkCopied': 'Skopiowano link',
+  'gallery.publish.copyFailed':
+    'Nie udało się skopiować linku. Spróbuj ponownie.',
+  'gallery.publish.adminOnly':
+    'Podróż może wysłać administrator obszaru roboczego.',
+  'gallery.publish.update': 'Opublikuj aktualizację',
+  'gallery.publish.withdraw': 'Wycofaj',
+  'gallery.publish.withdrawConfirm':
+    'Wycofanie blokuje nowych czytelników. Zapisanych, pobranych ani buforowanych kopii nie można cofnąć.',
+  'gallery.publish.confirmWithdrawal': 'Potwierdź wycofanie',
+  'gallery.publish.cancel': 'Anuluj',
+  'gallery.publish.saving': 'Zapisywanie…',
+
+  'gallery.publish.expired':
+    'Ten podgląd wygasł. Przed potwierdzeniem wygeneruj nowy podgląd.',
+  'gallery.publish.title': 'Podgląd galerii',
+  'gallery.publish.publicTitle': 'Publiczny tytuł',
+  'gallery.publish.attribution': 'Nazwa wyświetlana',
+  'gallery.publish.showDates': 'Uwzględnij daty podróży',
+  'gallery.publish.preview': 'Podejrzyj udostępniane dane',
+  'gallery.publish.confirm': 'Potwierdź ten podgląd',
+  'gallery.publish.captureFailed':
+    'Nie udało się przygotować podglądu. Sprawdź pola i spróbuj ponownie.',
+  'gallery.publish.tooLarge':
+    'Ta podróż jest zbyt duża, aby przygotować podgląd.',
+  'gallery.publish.empty': 'Puste',
+  'gallery.publish.version': 'Wersja',
+  'gallery.publish.countries': 'Kody krajów',
+  'gallery.publish.days': 'Dni',
+  'gallery.publish.places': 'Miejsca',
+  'gallery.publish.order': 'Kolejność',
+  'gallery.publish.yes': 'Tak',
+  'gallery.publish.no': 'Nie',
+  'gallery.publish.publicFields':
+    'Tytuł, podsumowanie, nazwa wyświetlana, kody krajów, tytuły dni, nazwy i kategorie miejsc oraz ich współrzędne mogą być publiczne. Daty zostaną uwzględnione tylko wtedy, gdy je wybierzesz.',
+  'gallery.publish.privateFields':
+    'Podróżni, notatki, pliki, koszty i rezerwacje nie są uwzględniane.',
+  'gallery.publish.freeTextWarning':
+    'Przed potwierdzeniem sprawdź, czy tytuł, podsumowanie, nazwa wyświetlana, tytuły dni i nazwy miejsc nie zawierają danych osobowych.',
+
   'plan.photo.edit': 'Edytuj zdjęcie',
   'plan.photo.unavailable':
     'Przesyłanie i edycja zdjęć są niedostępne. Obecne zdjęcie zostaje zachowane.',
@@ -454,6 +524,7 @@ const messages = {
     'Prognoza: {figures} (maks. {max}, min. {min})',
   'plan.weather.badge.unavailable': 'Pogoda niedostępna dla tego dnia',
   'plan.weather.badge.loading': 'Wczytywanie pogody',
+  'plan.weather.badge.recordedLabel': 'Zarejestrowano',
   'plan.weather.badge.recorded': 'Zarejestrowano: maks. {max}, min. {min}',
   'plan.weather.badge.recordedHigh': 'Zarejestrowano: maks. {max}',
   'plan.weather.badge.recordedLow': 'Zarejestrowano: min. {min}',
@@ -477,11 +548,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Opady',
   'plan.weather.panel.precipitationTypical': 'Typowe opady dziennie',
   'plan.weather.panel.probability': '{percent} szans',
-  'plan.weather.panel.wind': 'Wiatr',
+  'plan.weather.panel.maximumWind': 'Maksymalna prędkość wiatru',
+  'plan.weather.panel.meanWind': 'Średnia prędkość wiatru',
   'plan.weather.panel.sunrise': 'Wschód słońca',
   'plan.weather.panel.sunset': 'Zachód słońca',
   'plan.weather.panel.noSunrise': 'Brak wschodu słońca',
   'plan.weather.panel.noSunset': 'Brak zachodu słońca',
+  'plan.weather.panel.sunsetNextDay': '(następnego dnia)',
   'plan.weather.panel.slots': 'W ciągu dnia',
   'plan.weather.panel.slot.night': 'Noc',
   'plan.weather.panel.slot.morning': 'Rano',

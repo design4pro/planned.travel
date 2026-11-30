@@ -65,6 +65,15 @@
 import type { NamespaceMessages } from '../../types'
 
 const messages = {
+  'validation.visibleName': 'Enter at least one visible character.',
+  'dashboard.mascot.notification': 'A notification is waiting.',
+  'dashboard.mascot.actionNotification':
+    'A notification is waiting for your response.',
+  'dashboard.mascot.event': 'A planned event starts on {date}.',
+  'dashboard.mascot.openEvent': 'View trip plan',
+  'dashboard.mascot.empty': 'No suggestions right now.',
+  'dashboard.mascot.sourceUnavailable': 'Some suggestions could not be loaded.',
+  'dashboard.mascot.retry': 'Try again',
   'dashboard.mascot.reservation': 'A confirmed reservation starts on {date}.',
   'dashboard.mascot.openReservation': 'View reservations',
   'dashboard.mascot.openChat': 'Open travel chat',
@@ -700,6 +709,10 @@ const messages = {
     'This trip already has prices in it, so its budget currency can’t be changed here. Use Change budget currency on the Costs tab, or set it back to {current} to save your other changes.',
   'editTrip.currencyReadonly':
     'The budget currency is changed from the Costs tab.',
+  'editTrip.currencyUnsaved':
+    'Save or cancel your changes before opening the Costs tab.',
+  'editTrip.currencyArchived':
+    'The budget currency can’t be changed while the trip is archived.',
   'editTrip.currencyLink': 'Open the Costs tab',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Delete “{title}” for good?',

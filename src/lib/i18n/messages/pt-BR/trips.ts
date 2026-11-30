@@ -14,6 +14,75 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Ainda não agendado',
+  'gallery.publish.submit': 'Enviar para análise',
+  'gallery.publish.loadFailed': 'Não foi possível carregar a publicação.',
+  'gallery.publish.dialogTitle': 'Compartilhar esta viagem com a comunidade',
+  'gallery.publish.neverShared': 'Nunca compartilhada',
+  'gallery.publish.inReview': 'Em análise',
+  'gallery.publish.preparing': 'Preparando para análise',
+  'gallery.publish.preparationFailed': 'Falha na preparação',
+  'gallery.publish.preparingUpdate':
+    'A versão {live} está pública; a versão {pending} está sendo preparada para análise.',
+  'gallery.publish.failedUpdate':
+    'A versão {live} está pública; a preparação da versão {pending} falhou.',
+  'gallery.publish.changesRequested': 'Alterações solicitadas',
+  'gallery.publish.published': 'Publicada',
+  'gallery.publish.withdrawn': 'Retirada',
+  'gallery.publish.liveAndPending':
+    'A versão {live} está pública; a versão {pending} está em análise.',
+  'gallery.publish.stalePreview':
+    'A viagem mudou ou a prévia expirou. Confira uma nova prévia antes de enviar.',
+  'gallery.publish.quotaExceeded':
+    'Limite de publicações atingido. Retire outra publicação para liberar uma vaga.',
+  'gallery.publish.storageFull':
+    'Não há armazenamento suficiente no espaço de trabalho para preparar esta publicação.',
+  'gallery.publish.submitFailed':
+    'Não foi possível enviar esta viagem. Tente novamente.',
+  'gallery.publish.saved': 'Publicação atualizada.',
+  'gallery.publish.retry': 'Tentar novamente',
+  'gallery.publish.submitted': 'Enviada',
+  'gallery.publish.curatorNote': 'Nota da curadoria',
+  'gallery.publish.copyLink': 'Copiar link',
+  'gallery.publish.linkCopied': 'Link copiado',
+  'gallery.publish.copyFailed':
+    'Não foi possível copiar o link. Tente novamente.',
+  'gallery.publish.adminOnly':
+    'Um administrador do espaço de trabalho pode enviar uma viagem.',
+  'gallery.publish.update': 'Publicar atualização',
+  'gallery.publish.withdraw': 'Retirar',
+  'gallery.publish.withdrawConfirm':
+    'A retirada bloqueia novos leitores. Cópias salvas, baixadas ou em cache não podem ser recuperadas.',
+  'gallery.publish.confirmWithdrawal': 'Confirmar retirada',
+  'gallery.publish.cancel': 'Cancelar',
+  'gallery.publish.saving': 'Salvando…',
+
+  'gallery.publish.expired':
+    'Esta prévia expirou. Gere uma nova antes de confirmar.',
+  'gallery.publish.title': 'Prévia da galeria',
+  'gallery.publish.publicTitle': 'Título público',
+  'gallery.publish.attribution': 'Nome de exibição',
+  'gallery.publish.showDates': 'Incluir as datas da viagem',
+  'gallery.publish.preview': 'Ver o que será compartilhado',
+  'gallery.publish.confirm': 'Confirmar esta prévia',
+  'gallery.publish.captureFailed':
+    'Não foi possível preparar a prévia. Confira os campos e tente novamente.',
+  'gallery.publish.tooLarge': 'Esta viagem é grande demais para a prévia.',
+  'gallery.publish.empty': 'Vazio',
+  'gallery.publish.version': 'Versão',
+  'gallery.publish.countries': 'Códigos de país',
+  'gallery.publish.days': 'Dias',
+  'gallery.publish.places': 'Lugares',
+  'gallery.publish.order': 'Ordem',
+  'gallery.publish.yes': 'Sim',
+  'gallery.publish.no': 'Não',
+  'gallery.publish.publicFields':
+    'O título, o resumo, o nome de exibição, os códigos de país, os títulos dos dias, os nomes e categorias dos lugares e suas coordenadas podem ser públicos. As datas só são incluídas se você escolher.',
+  'gallery.publish.privateFields':
+    'Viajantes, notas, arquivos, custos e reservas não são incluídos.',
+  'gallery.publish.freeTextWarning':
+    'Antes de confirmar, confira se o título, o resumo, o nome de exibição, os títulos dos dias e os nomes dos lugares contêm informações pessoais.',
+
   'plan.photo.edit': 'Editar imagem',
   'plan.photo.unavailable':
     'O envio e a edição de imagens não estão disponíveis. A imagem atual é mantida.',
@@ -437,6 +506,7 @@ const messages = {
     'Previsão: {figures} (máxima de {max}, mínima de {min})',
   'plan.weather.badge.unavailable': 'Tempo indisponível para este dia',
   'plan.weather.badge.loading': 'Carregando o tempo',
+  'plan.weather.badge.recordedLabel': 'Registrado',
   'plan.weather.badge.recorded': 'Registrado: máxima de {max}, mínima de {min}',
   'plan.weather.badge.recordedHigh': 'Registrado: máxima de {max}',
   'plan.weather.badge.recordedLow': 'Registrado: mínima de {min}',
@@ -460,11 +530,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Precipitação',
   'plan.weather.panel.precipitationTypical': 'Precipitação diária típica',
   'plan.weather.panel.probability': '{percent} de chance',
-  'plan.weather.panel.wind': 'Vento',
+  'plan.weather.panel.maximumWind': 'Velocidade máxima do vento',
+  'plan.weather.panel.meanWind': 'Velocidade média do vento',
   'plan.weather.panel.sunrise': 'Nascer do sol',
   'plan.weather.panel.sunset': 'Pôr do sol',
   'plan.weather.panel.noSunrise': 'Sem nascer do sol',
   'plan.weather.panel.noSunset': 'Sem pôr do sol',
+  'plan.weather.panel.sunsetNextDay': '(no dia seguinte)',
   'plan.weather.panel.slots': 'Ao longo do dia',
   'plan.weather.panel.slot.night': 'Madrugada',
   'plan.weather.panel.slot.morning': 'Manhã',

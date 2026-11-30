@@ -43,6 +43,15 @@ import type En from '../en/shell'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'validation.visibleName': 'Masukkan setidaknya satu karakter yang terlihat.',
+  'dashboard.mascot.notification': 'Ada notifikasi yang menunggu.',
+  'dashboard.mascot.actionNotification':
+    'Ada notifikasi yang menunggu tanggapan Anda.',
+  'dashboard.mascot.event': 'Acara yang direncanakan dimulai pada {date}.',
+  'dashboard.mascot.openEvent': 'Lihat rencana perjalanan',
+  'dashboard.mascot.empty': 'Belum ada saran saat ini.',
+  'dashboard.mascot.sourceUnavailable': 'Beberapa saran tidak dapat dimuat.',
+  'dashboard.mascot.retry': 'Coba lagi',
   'dashboard.mascot.reservation':
     'Reservasi yang dikonfirmasi dimulai pada {date}.',
   'dashboard.mascot.openReservation': 'Lihat reservasi',
@@ -577,6 +586,10 @@ const messages = {
   'editTrip.currencyLocked':
     'Perjalanan ini sudah memiliki harga, sehingga mata uang anggarannya tidak dapat diubah di sini. Gunakan Ubah mata uang anggaran di tab Biaya, atau kembalikan ke {current} untuk menyimpan perubahan lainnya.',
   'editTrip.currencyReadonly': 'Mata uang anggaran diubah dari tab Biaya.',
+  'editTrip.currencyUnsaved':
+    'Simpan atau batalkan perubahan sebelum membuka tab Biaya.',
+  'editTrip.currencyArchived':
+    'Mata uang anggaran tidak dapat diubah selama perjalanan diarsipkan.',
   'editTrip.currencyLink': 'Buka tab Biaya',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Hapus “{title}” selamanya?',

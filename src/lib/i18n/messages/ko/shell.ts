@@ -16,6 +16,14 @@ import type En from '../en/shell'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'validation.visibleName': '눈에 보이는 문자를 하나 이상 입력하세요.',
+  'dashboard.mascot.notification': '알림이 도착했습니다.',
+  'dashboard.mascot.actionNotification': '답변을 기다리는 알림이 있습니다.',
+  'dashboard.mascot.event': '예정된 일정이 {date}에 시작됩니다.',
+  'dashboard.mascot.openEvent': '여행 계획 보기',
+  'dashboard.mascot.empty': '지금은 추천 항목이 없습니다.',
+  'dashboard.mascot.sourceUnavailable': '일부 추천 항목을 불러오지 못했습니다.',
+  'dashboard.mascot.retry': '다시 시도',
   'dashboard.mascot.reservation': '확인된 예약이 {date}에 시작됩니다.',
   'dashboard.mascot.openReservation': '예약 보기',
   'dashboard.mascot.openChat': '여행 채팅 열기',
@@ -515,6 +523,10 @@ const messages = {
   'editTrip.currencyLocked':
     '이 여행에는 이미 금액이 있어서 여기서는 예산 통화를 바꿀 수 없습니다. 비용 탭의 “예산 통화 변경”을 사용하거나, 다른 변경 사항을 저장하려면 통화를 {current}(으)로 되돌려 주세요.',
   'editTrip.currencyReadonly': '예산 통화는 비용 탭에서 바꿉니다.',
+  'editTrip.currencyUnsaved':
+    '비용 탭을 열기 전에 변경사항을 저장하거나 취소하세요.',
+  'editTrip.currencyArchived':
+    '여행이 보관된 상태에서는 예산 통화를 변경할 수 없습니다.',
   'editTrip.currencyLink': '비용 탭 열기',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': '“{title}”을(를) 영구 삭제할까요?',

@@ -25,6 +25,16 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/shell'
 
 const messages = {
+  'validation.visibleName': 'Saisissez au moins un caractère visible.',
+  'dashboard.mascot.notification': 'Une notification vous attend.',
+  'dashboard.mascot.actionNotification':
+    'Une notification attend votre réponse.',
+  'dashboard.mascot.event': 'Un événement prévu commence le {date}.',
+  'dashboard.mascot.openEvent': 'Voir le programme du voyage',
+  'dashboard.mascot.empty': 'Aucune suggestion pour le moment.',
+  'dashboard.mascot.sourceUnavailable':
+    'Certaines suggestions n’ont pas pu être chargées.',
+  'dashboard.mascot.retry': 'Réessayer',
   'dashboard.mascot.reservation':
     'Une réservation confirmée commence le {date}.',
   'dashboard.mascot.openReservation': 'Voir les réservations',
@@ -647,6 +657,10 @@ const messages = {
     'Ce voyage contient déjà des prix : la devise du budget ne peut donc pas être modifiée ici. Utilisez Changer la devise du budget dans l’onglet Dépenses, ou remettez {current} pour enregistrer vos autres modifications.',
   'editTrip.currencyReadonly':
     'La devise du budget se change dans l’onglet Dépenses.',
+  'editTrip.currencyUnsaved':
+    'Enregistre ou annule tes modifications avant d’ouvrir l’onglet Dépenses.',
+  'editTrip.currencyArchived':
+    'La devise du budget ne peut pas être modifiée tant que le voyage est archivé.',
   'editTrip.currencyLink': 'Ouvrir l’onglet Dépenses',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Supprimer « {title} » définitivement ?',

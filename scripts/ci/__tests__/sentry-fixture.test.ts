@@ -4,10 +4,12 @@ import {
   mkdirSync,
   writeFileSync,
   rmSync,
+  chmodSync,
 } from 'node:fs'
 import { spawn, execFileSync } from 'node:child_process'
 import { resolve as resolvePath } from 'node:path'
 import { request } from 'node:http'
+import { createServer as createPortProbe } from 'node:net'
 import { once } from 'node:events'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import {
@@ -19,7 +21,7 @@ import {
 } from '../sentry-fixture'
 
 describe('CI feedback prerequisite', () => {
-  it('configures reporting for the E2E build and passes its fixture identity to Playwright', () => {
+  it('configures reporting for the E2E build and passes its fixture identity to the SDK lane', () => {
     const action = readFileSync('.github/actions/e2e-env/action.yml', 'utf8')
     expect(action).toContain(
       'VITE_SENTRY_DSN="$fixture_dsn" pnpm exec vite build',
@@ -37,11 +39,14 @@ describe('required feedback journey', () => {
   it('keeps baseline shards separate and requires the SDK job in the aggregate', () => {
     const workflow = readFileSync('.github/workflows/ci.yml', 'utf8')
     const action = readFileSync('.github/actions/e2e-env/action.yml', 'utf8')
-    const journey = readFileSync('e2e/day-detail.spec.ts', 'utf8')
+    const journey = readFileSync('e2e/browser/day-detail.e2e.ts', 'utf8')
     expect(action).toContain("if [ '${{ inputs.feedback }}' = 'true' ]")
     expect(action).toContain('VITE_SENTRY_DSN= pnpm exec vite build')
     expect(workflow).toContain('--grep-invert @feedback-sdk --shard=')
-    expect(workflow).toContain('--project=chromium --grep @feedback-sdk')
+    expect(workflow).toContain('node scripts/ci/feedback-e2e.ts --prepared')
+    const runner = readFileSync('scripts/ci/feedback-e2e.ts', 'utf8')
+    expect(runner).toContain("'@feedback-sdk'")
+    expect(runner).toContain("'chromium'")
     expect(workflow).toContain("feedback: 'true'")
     expect(workflow).toContain(
       'needs: [scope, e2e, e2e-feedback, verify, test]',
@@ -250,32 +255,121 @@ describe('collector process ownership', () => {
       await new Promise<void>((resolve) => owner.close(() => resolve()))
     }
   })
-  it.each(['success', 'failure', 'interruption'])(
-    'Playwright releases its collector after %s',
+  it.each([
+    'success',
+    'failure',
+    'interruption',
+    'local-success',
+    'local-build-failure',
+    'missing-build',
+    'foreign-build',
+  ])(
+    'the owned e2e-inc entrypoint releases its collector after %s',
     async (mode) => {
       mkdirSync('.ai/tmp', { recursive: true })
       const dir = mkdtempSync(resolvePath('.ai/tmp/sentry-lifecycle-'))
-      const root = process.cwd()
+      mkdirSync(dir + '/dist/client', { recursive: true })
+      mkdirSync(dir + '/node_modules/.bin', { recursive: true })
+      mkdirSync(dir + '/.ai/qa', { recursive: true })
+      mkdirSync(dir + '/.ai/scripts', { recursive: true })
+      let localPort: number | undefined
+      if (mode.startsWith('local-')) {
+        for (let port = 3030; port <= 3040; port++) {
+          const probe = createPortProbe()
+          try {
+            await new Promise<void>((resolve, reject) => {
+              probe.once('error', reject)
+              probe.listen(port, '127.0.0.1', resolve)
+            })
+            await new Promise<void>((resolve) => probe.close(() => resolve()))
+            localPort = port
+            break
+          } catch {
+            probe.close()
+          }
+        }
+        expect(localPort).toBeDefined()
+      }
+      const localURL = `http://127.0.0.1:${localPort}`
       writeFileSync(
-        dir + '/probe.spec.js',
-        `import { test } from '@playwright/test'; test('collector lifecycle', async () => { if (process.env.FIXTURE_TEST_MODE === 'failure') throw new Error('Expected lifecycle failure'); if (process.env.FIXTURE_TEST_MODE === 'interruption') await new Promise(r => setTimeout(r, 30000)); });`,
+        dir + '/.ai/qa/test-env.json',
+        JSON.stringify({
+          startedByThisRepo: true,
+          baseUrl: localURL,
+        }),
       )
+      writeFileSync(dir + '/.ai/scripts/test-env-down.sh', 'exit 0\n')
+      if (
+        !['missing-build', 'local-success', 'local-build-failure'].includes(
+          mode,
+        )
+      )
+        writeFileSync(
+          dir + '/dist/client/fixture.js',
+          JSON.stringify(
+            mode === 'foreign-build'
+              ? 'https://public@example.com/1'
+              : FIXTURE_SENTRY_DSN,
+          ),
+        )
       writeFileSync(
-        dir + '/playwright.config.ts',
-        `import { feedbackWebServers, FIXTURE_SENTRY_DSN } from ${JSON.stringify(resolvePath('scripts/ci/sentry-fixture.ts'))}; export default { testDir: '.', retries: 0, workers: 1, reporter: 'line', outputDir: './results', webServer: feedbackWebServers(FIXTURE_SENTRY_DSN, 'http://localhost:3000').map(server => ({...server, cwd: ${JSON.stringify(root)}})) };`,
+        dir + '/node_modules/.bin/e2e',
+        `#!${process.execPath}
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+assert.deepEqual(process.argv.slice(2), ['run', '--config', 'e2e.browser.config.ts', '--target', 'chromium', '--grep', '@feedback-sdk']);
+assert.equal(process.env.E2E_FEEDBACK, '1');
+assert.equal(process.env.E2E_PREVIEW, '1');
+assert.equal(process.env.E2E_SENTRY_DSN, ${JSON.stringify(FIXTURE_SENTRY_DSN)});
+fetch('http://127.0.0.1:4318/health').then(r => {
+  assert.equal(r.status, 200);
+  writeFileSync('ready', '1');
+  if (process.env.FIXTURE_TEST_MODE === 'interruption') setTimeout(() => {}, 30000);
+  else process.exitCode = process.env.FIXTURE_TEST_MODE === 'failure' ? 1 : 0;
+});
+`,
       )
+      chmodSync(dir + '/node_modules/.bin/e2e', 0o755)
+      writeFileSync(
+        dir + '/node_modules/.bin/vite',
+        `#!${process.execPath}
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+if (process.argv[2] === 'build') {
+  assert.equal(process.env.VITE_SENTRY_DSN, ${JSON.stringify(FIXTURE_SENTRY_DSN)});
+  assert.equal(process.env.E2E_SENTRY_DSN, process.env.VITE_SENTRY_DSN);
+  assert.equal(process.env.E2E_BUILD, '1');
+  assert.equal(process.env.SENTRY_AUTH_TOKEN, '');
+  writeFileSync('dist/client/fixture.js', JSON.stringify(process.env.VITE_SENTRY_DSN));
+  process.exitCode = process.env.FIXTURE_TEST_MODE === 'local-build-failure' ? 1 : 0;
+} else {
+  assert.equal(process.argv[2], 'preview');
+  const url = new URL(process.env.E2E_BASE_URL);
+  const server = createServer((req, res) => res.end('fixture preview'));
+  server.listen(Number(url.port), url.hostname);
+  process.once('SIGTERM', () => { server.closeAllConnections(); server.close(); });
+}
+`,
+      )
+      chmodSync(dir + '/node_modules/.bin/vite', 0o755)
       const child = spawn(
         process.execPath,
         [
-          'node_modules/@playwright/test/cli.js',
-          'test',
-          '--config',
-          dir + '/playwright.config.ts',
+          resolvePath('scripts/ci/feedback-e2e.ts'),
+          ...(mode.startsWith('local-') ? [] : ['--prepared']),
         ],
         {
+          cwd: dir,
           stdio: 'pipe',
           timeout: 10000,
-          env: { ...process.env, FIXTURE_TEST_MODE: mode },
+          env: {
+            ...process.env,
+            FIXTURE_TEST_MODE: mode,
+            E2E_SENTRY_DSN: FIXTURE_SENTRY_DSN,
+            E2E_BASE_URL: 'http://localhost:3030',
+            E2E_PREVIEW: '1',
+          },
         },
       )
       let output = ''
@@ -291,7 +385,7 @@ describe('collector process ownership', () => {
           let ready = false
           for (let attempt = 0; attempt < 100; attempt++) {
             try {
-              ready = (await fetch('http://127.0.0.1:4318/health')).ok
+              ready = readFileSync(dir + '/ready', 'utf8') === '1'
             } catch {}
             if (ready) break
             await new Promise((resolve) => setTimeout(resolve, 50))
@@ -301,9 +395,19 @@ describe('collector process ownership', () => {
         }
         const [code] = await exited
         expect(code, output).toBe(
-          mode === 'success' ? 0 : mode === 'failure' ? 1 : 130,
+          mode === 'interruption'
+            ? 130
+            : ['success', 'local-success'].includes(mode)
+              ? 0
+              : 1,
         )
         await expect(fetch('http://127.0.0.1:4318/health')).rejects.toThrow()
+        if (mode === 'local-success')
+          await expect(fetch(localURL + '/login')).rejects.toThrow()
+        if (['missing-build', 'foreign-build'].includes(mode)) {
+          expect(output).toMatch(/fixture DSN|ENOENT/)
+          expect(() => readFileSync(dir + '/ready')).toThrow()
+        }
       } finally {
         if (child.exitCode === null && child.signalCode === null) {
           child.kill('SIGTERM')

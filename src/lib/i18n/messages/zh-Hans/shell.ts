@@ -16,6 +16,14 @@ import type En from '../en/shell'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'validation.visibleName': '请至少输入一个可见字符。',
+  'dashboard.mascot.notification': '有一条通知等待查看。',
+  'dashboard.mascot.actionNotification': '有一条通知等待您的回复。',
+  'dashboard.mascot.event': '一项计划中的活动将于 {date} 开始。',
+  'dashboard.mascot.openEvent': '查看旅行计划',
+  'dashboard.mascot.empty': '目前没有建议。',
+  'dashboard.mascot.sourceUnavailable': '部分建议无法加载。',
+  'dashboard.mascot.retry': '重试',
   'dashboard.mascot.reservation': '已确认的预订将于{date}开始。',
   'dashboard.mascot.openReservation': '查看预订',
   'dashboard.mascot.openChat': '打开旅行聊天',
@@ -489,6 +497,8 @@ const messages = {
   'editTrip.currencyLocked':
     '这趟行程已经有价格，所以不能在这里更改预算货币。请使用“花费”标签页中的“更改预算货币”按钮，或改回 {current}，再保存其他修改。',
   'editTrip.currencyReadonly': '预算货币在“花费”标签页中更改。',
+  'editTrip.currencyUnsaved': '请先保存或取消更改，再打开“花费”标签页。',
+  'editTrip.currencyArchived': '行程归档后无法更改预算货币。',
   'editTrip.currencyLink': '打开“花费”标签页',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': '永久删除“{title}”？',

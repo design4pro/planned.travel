@@ -31,6 +31,14 @@ import type En from '../en/shell'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'validation.visibleName': 'أدخل حرفًا مرئيًا واحدًا على الأقل.',
+  'dashboard.mascot.notification': 'هناك إشعار بانتظارك.',
+  'dashboard.mascot.actionNotification': 'هناك إشعار بانتظار ردك.',
+  'dashboard.mascot.event': 'يبدأ حدث مخطط له في {date}.',
+  'dashboard.mascot.openEvent': 'عرض خطة الرحلة',
+  'dashboard.mascot.empty': 'لا توجد اقتراحات حالياً.',
+  'dashboard.mascot.sourceUnavailable': 'تعذر تحميل بعض الاقتراحات.',
+  'dashboard.mascot.retry': 'حاول مرة أخرى',
   'dashboard.mascot.reservation': 'يبدأ حجز مؤكد في {date}.',
   'dashboard.mascot.openReservation': 'عرض الحجوزات',
   'dashboard.mascot.openChat': 'فتح محادثة السفر',
@@ -693,6 +701,9 @@ const messages = {
   'editTrip.currencyLocked':
     'لهذه الرحلة أسعار مسجَّلة بالفعل، لذا لا يمكن تغيير عملة الميزانية من هنا. استخدم «غيّر عملة الميزانية» في تبويب التكاليف، أو أعِد ضبطها على {current} لحفظ تغييراتك الأخرى.',
   'editTrip.currencyReadonly': 'تُغيَّر عملة الميزانية من تبويب التكاليف.',
+  'editTrip.currencyUnsaved': 'احفظ تغييراتك أو ألغها قبل فتح تبويب التكاليف.',
+  'editTrip.currencyArchived':
+    'لا يمكن تغيير عملة الميزانية ما دامت الرحلة مؤرشفة.',
   'editTrip.currencyLink': 'افتح تبويب التكاليف',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'حذف «{title}» نهائيًا؟',

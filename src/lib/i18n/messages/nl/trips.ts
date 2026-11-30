@@ -14,6 +14,74 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Nog niet ingepland',
+  'gallery.publish.submit': 'Indienen ter beoordeling',
+  'gallery.publish.loadFailed': 'De publicatie kon niet worden geladen.',
+  'gallery.publish.dialogTitle': 'Deel deze reis met de community',
+  'gallery.publish.neverShared': 'Nooit gedeeld',
+  'gallery.publish.inReview': 'In beoordeling',
+  'gallery.publish.preparing': 'Voorbereiden voor beoordeling',
+  'gallery.publish.preparationFailed': 'Voorbereiding mislukt',
+  'gallery.publish.preparingUpdate':
+    'Versie {live} is openbaar; versie {pending} wordt voorbereid voor beoordeling.',
+  'gallery.publish.failedUpdate':
+    'Versie {live} is openbaar; de voorbereiding van versie {pending} is mislukt.',
+  'gallery.publish.changesRequested': 'Wijzigingen gevraagd',
+  'gallery.publish.published': 'Gepubliceerd',
+  'gallery.publish.withdrawn': 'Ingetrokken',
+  'gallery.publish.liveAndPending':
+    'Versie {live} is openbaar; versie {pending} wordt beoordeeld.',
+  'gallery.publish.stalePreview':
+    'De reis is gewijzigd of het voorbeeld is verlopen. Bekijk een nieuw voorbeeld voordat je indient.',
+  'gallery.publish.quotaExceeded':
+    'Publicatielimiet bereikt. Trek een andere publicatie in om ruimte vrij te maken.',
+  'gallery.publish.storageFull':
+    'Onvoldoende opslagruimte in de werkruimte voor deze publicatie.',
+  'gallery.publish.submitFailed':
+    'Deze reis kon niet worden ingediend. Probeer het opnieuw.',
+  'gallery.publish.saved': 'Publicatie bijgewerkt.',
+  'gallery.publish.retry': 'Opnieuw proberen',
+  'gallery.publish.submitted': 'Ingediend',
+  'gallery.publish.curatorNote': 'Opmerking van de redactie',
+  'gallery.publish.copyLink': 'Link kopiëren',
+  'gallery.publish.linkCopied': 'Link gekopieerd',
+  'gallery.publish.copyFailed':
+    'De link kon niet worden gekopieerd. Probeer het opnieuw.',
+  'gallery.publish.adminOnly': 'Een werkruimtebeheerder kan een reis indienen.',
+  'gallery.publish.update': 'Update publiceren',
+  'gallery.publish.withdraw': 'Intrekken',
+  'gallery.publish.withdrawConfirm':
+    'Intrekken blokkeert nieuwe lezers. Opgeslagen, gedownloade of gecachte kopieën kunnen niet worden teruggehaald.',
+  'gallery.publish.confirmWithdrawal': 'Intrekken bevestigen',
+  'gallery.publish.cancel': 'Annuleren',
+  'gallery.publish.saving': 'Opslaan…',
+
+  'gallery.publish.expired':
+    'Dit voorbeeld is verlopen. Maak een nieuw voorbeeld voordat je bevestigt.',
+  'gallery.publish.title': 'Galerijvoorbeeld',
+  'gallery.publish.publicTitle': 'Openbare titel',
+  'gallery.publish.attribution': 'Weergavenaam',
+  'gallery.publish.showDates': 'Reisdatums opnemen',
+  'gallery.publish.preview': 'Bekijken wat wordt gedeeld',
+  'gallery.publish.confirm': 'Dit voorbeeld bevestigen',
+  'gallery.publish.captureFailed':
+    'Het voorbeeld kon niet worden gemaakt. Controleer de velden en probeer het opnieuw.',
+  'gallery.publish.tooLarge': 'Deze reis is te groot voor een voorbeeld.',
+  'gallery.publish.empty': 'Leeg',
+  'gallery.publish.version': 'Versie',
+  'gallery.publish.countries': 'Landcodes',
+  'gallery.publish.days': 'Dagen',
+  'gallery.publish.places': 'Plaatsen',
+  'gallery.publish.order': 'Volgorde',
+  'gallery.publish.yes': 'Ja',
+  'gallery.publish.no': 'Nee',
+  'gallery.publish.publicFields':
+    'Titel, samenvatting, weergavenaam, landcodes, dagtitels, plaatsnamen, categorieën en coördinaten kunnen openbaar zijn. Datums worden alleen opgenomen als je daarvoor kiest.',
+  'gallery.publish.privateFields':
+    'Reizigers, notities, bestanden, kosten en boekingen worden niet opgenomen.',
+  'gallery.publish.freeTextWarning':
+    'Controleer de titel, samenvatting, weergavenaam, dagtitels en plaatsnamen op persoonlijke informatie voordat je bevestigt.',
+
   'plan.photo.edit': 'Afbeelding bewerken',
   'plan.photo.unavailable':
     'Afbeeldingen uploaden en bewerken is niet beschikbaar. De huidige afbeelding blijft behouden.',
@@ -429,13 +497,14 @@ const messages = {
     'Voorspelling: {figures} (maximaal {max}, minimaal {min})',
   'plan.weather.badge.unavailable': 'Weer niet beschikbaar voor deze dag',
   'plan.weather.badge.loading': 'Weer laden',
+  'plan.weather.badge.recordedLabel': 'Gemeten',
   'plan.weather.badge.recorded': 'Gemeten: maximaal {max}, minimaal {min}',
-  'plan.weather.badge.recordedHigh': 'Gemeten: maximaal {max}',
-  'plan.weather.badge.recordedLow': 'Gemeten: minimaal {min}',
+  'plan.weather.badge.recordedHigh': 'Gemeten: hoogste {max}',
+  'plan.weather.badge.recordedLow': 'Gemeten: laagste {min}',
   'plan.weather.badge.estimate':
     'Schatting: typisch maximaal {max}, minimaal {min}',
-  'plan.weather.badge.estimateHigh': 'Schatting: typisch maximaal {max}',
-  'plan.weather.badge.estimateLow': 'Schatting: typisch minimaal {min}',
+  'plan.weather.badge.estimateHigh': 'Schatting: typisch hoogste {max}',
+  'plan.weather.badge.estimateLow': 'Schatting: typisch laagste {min}',
   'plan.weather.badge.notYetRecorded': 'Nog niet geregistreerd',
   'plan.weather.condition.clear': 'Helder',
   'plan.weather.condition.fair': 'Mooi weer',
@@ -452,11 +521,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Neerslag',
   'plan.weather.panel.precipitationTypical': 'Typische neerslag per dag',
   'plan.weather.panel.probability': '{percent} kans',
-  'plan.weather.panel.wind': 'Wind',
+  'plan.weather.panel.maximumWind': 'Maximale windsnelheid',
+  'plan.weather.panel.meanWind': 'Gemiddelde windsnelheid',
   'plan.weather.panel.sunrise': 'Zonsopkomst',
   'plan.weather.panel.sunset': 'Zonsondergang',
   'plan.weather.panel.noSunrise': 'Geen zonsopkomst',
   'plan.weather.panel.noSunset': 'Geen zonsondergang',
+  'plan.weather.panel.sunsetNextDay': '(de volgende dag)',
   'plan.weather.panel.slots': 'Gedurende de dag',
   'plan.weather.panel.slot.night': 'Nacht',
   'plan.weather.panel.slot.morning': 'Ochtend',

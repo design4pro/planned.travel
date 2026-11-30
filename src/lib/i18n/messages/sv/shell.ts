@@ -24,6 +24,15 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/shell'
 
 const messages = {
+  'validation.visibleName': 'Ange minst ett synligt tecken.',
+  'dashboard.mascot.notification': 'En avisering väntar på dig.',
+  'dashboard.mascot.actionNotification': 'En avisering väntar på ditt svar.',
+  'dashboard.mascot.event': 'En planerad händelse börjar {date}.',
+  'dashboard.mascot.openEvent': 'Visa resplan',
+  'dashboard.mascot.empty': 'Inga förslag just nu.',
+  'dashboard.mascot.sourceUnavailable':
+    'Det gick inte att läsa in vissa förslag.',
+  'dashboard.mascot.retry': 'Försök igen',
   'dashboard.mascot.reservation': 'En bekräftad bokning börjar {date}.',
   'dashboard.mascot.openReservation': 'Visa bokningar',
   'dashboard.mascot.openChat': 'Öppna resechatten',
@@ -609,6 +618,10 @@ const messages = {
   'editTrip.currencyLocked':
     'Resan har redan priser, så budgetvalutan kan inte ändras här. Använd Ändra budgetvaluta på fliken Kostnader eller ställ tillbaka den på {current} för att spara dina övriga ändringar.',
   'editTrip.currencyReadonly': 'Budgetvalutan ändras på fliken Kostnader.',
+  'editTrip.currencyUnsaved':
+    'Spara eller ångra dina ändringar innan du öppnar fliken Kostnader.',
+  'editTrip.currencyArchived':
+    'Budgetvalutan kan inte ändras medan resan är arkiverad.',
   'editTrip.currencyLink': 'Öppna fliken Kostnader',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Ta bort ”{title}” för gott?',

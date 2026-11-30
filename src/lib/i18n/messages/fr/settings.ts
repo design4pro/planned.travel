@@ -159,6 +159,10 @@ const messages = {
     'Les conditions et la politique de confidentialité ne sont publiées qu’en anglais. Tout le reste du produit est traduit.',
 
   /* ------------------------------------------------------------- appearance */
+  'appearance.layout.title': 'Disposition',
+  'appearance.layout.label': 'Disposition large',
+  'appearance.layout.hint':
+    'Utilisez toute la largeur de l’application et alignez les widgets du tableau de bord sur le prochain voyage. Enregistré uniquement dans ce navigateur.',
   'appearance.error': 'L’apparence ne s’est pas chargée',
   'appearance.theme.title': 'Thème',
   'appearance.theme.description':
@@ -652,8 +656,14 @@ const messages = {
   'passkeys.rename.placeholder': 'Donnez-lui un nom, par exemple Téléphone pro',
   'passkeys.rename.saving': 'Enregistrement du nom',
   'passkeys.rename.saved': 'Nom enregistré',
-  'passkeys.rename.failed': 'Le nom n’a pas été enregistré',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'Annuler',
+  'passkeys.rename.save': 'Enregistrer',
+  'passkeys.rename.failed': 'Le nom n’a pas été enregistré. Réessaie.',
+  'passkeys.rename.missing':
+    'Le nom n’a pas été enregistré. Recharge la page et vérifie la liste de tes clés d’accès.',
+  'passkeys.rename.unknown':
+    'Impossible de confirmer l’enregistrement. Rechargez la page et vérifiez votre liste de clés d’accès.',
+  'passkeys.rename.failedFor': '{name} : {detail}',
   'passkeys.delete.action': 'Supprimer {name}',
   'passkeys.delete.title': 'Supprimer cette clé d’accès ?',
   'passkeys.delete.body': 'Vous ne pourrez plus vous connecter avec {name}.',
@@ -810,6 +820,61 @@ const messages = {
     'Actualisez cette page pour utiliser les nouveaux contrôles de sécurité.',
   'twoFactor.security.unavailable':
     'Les changements de sécurité sont indisponibles. Rechargez pour vérifier à nouveau.',
+  'workspace.delete.email.deleted': 'Espace de travail supprimé',
+  'workspace.delete.email.receipt':
+    '{name} a été supprimé définitivement. Votre compte reste actif.',
+  'workspace.delete.email.refused': 'Suppression de l’espace refusée',
+  'workspace.delete.email.refusal': 'Impossible de supprimer {name}. {reason}',
+  'workspace.delete.email.billing-unavailable':
+    'La facturation n’a pas pu être vérifiée. Veuillez réessayer.',
+  'workspace.delete.email.live-subscription':
+    'Un abonnement en cours empêche la suppression.',
+  'workspace.delete.email.has-other-members':
+    'D’autres membres appartiennent encore à cet espace.',
+  'workspace.delete.email.footer':
+    'Vous avez demandé la suppression de cet espace de travail.',
+
+  'taxonomy.title': 'Catégories de lieux',
+  'taxonomy.description': 'Organisez les lieux de cet espace de travail.',
+  'taxonomy.addCategory': 'Ajouter une catégorie',
+  'taxonomy.readOnly':
+    'Les propriétaires et administrateurs de l’espace peuvent gérer les catégories.',
+  'taxonomy.empty':
+    'Aucune catégorie pour le moment. Les lieux peuvent rester sans catégorie.',
+  'taxonomy.placeCount': 'Lieux : {count}',
+  'taxonomy.moveUp': 'Monter {name}',
+  'taxonomy.moveDown': 'Descendre {name}',
+  'taxonomy.rename': 'Renommer {name}',
+  'taxonomy.delete': 'Supprimer {name}',
+  'taxonomy.deleteTitle': 'Supprimer la catégorie {name} ?',
+  'taxonomy.deleteImpact': 'Lieux qui seront sans catégorie : {count}.',
+  'taxonomy.deletePreserves':
+    'Les lieux seront conservés. Le nombre peut changer pendant les modifications des autres. Les lieux enregistrés dans cette catégorie seront aussi sans catégorie.',
+  'taxonomy.loadFailed': 'Impossible de charger les catégories. Réessayez.',
+  'taxonomy.unknownOutcome':
+    'Vérification de l’enregistrement de votre modification.',
+  'taxonomy.reconcileFailed':
+    'Impossible de confirmer l’état enregistré. Rechargez avant de réessayer.',
+  'taxonomy.stale':
+    'Les catégories ont changé pendant la modification. Consultez la liste actuelle.',
+  'taxonomy.permissionChanged':
+    'Vos droits dans l’espace ont changé. Vous pouvez toujours consulter les catégories.',
+  'taxonomy.usage':
+    '{used} emplacements de catégories et d’étiquettes utilisés sur {limit}',
+  'taxonomy.unlimited':
+    'Emplacements de catégories et d’étiquettes utilisés : {used}. Sans limite.',
+  'taxonomy.limitReached':
+    'Limite de catégories et d’étiquettes atteinte. Supprimez une entrée inutilisée avant d’en ajouter une.',
+  'taxonomy.moved': '{name} a été déplacé.',
+  'taxonomy.saved': 'Catégorie enregistrée.',
+  'taxonomy.deleted': 'Catégorie supprimée. Les lieux ont été conservés.',
+  'taxonomy.reload': 'Recharger',
+  'taxonomy.review':
+    'Consultez la liste actuelle avant de réessayer. Votre brouillon est conservé.',
+  'taxonomy.colourInvalid':
+    'Saisissez une couleur hexadécimale, par exemple #3b82f6.',
+  'taxonomy.categoryRemoved':
+    'Cette catégorie a été supprimée. Choisissez-en une autre ou laissez le lieu sans catégorie.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

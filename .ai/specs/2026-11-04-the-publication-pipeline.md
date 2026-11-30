@@ -10,7 +10,7 @@
 
 ## TLDR
 
-Plan stage 13-S1 in `docs/plans/13-community-gallery.md` establishes a workspace-admin submission pipeline for a reviewed gallery publication. No gallery publication implementation exists today. It stores an explicitly selected, tenant-isolated snapshot and provides an unmounted publish dialog; subsequent stages mount the dialog, curate and expose the gallery.
+Plan stage 13-S1 in `docs/plans/13-community-gallery.md` establishes a workspace-admin submission pipeline for a reviewed gallery publication. The private preview foundation and unmounted publication dialog are implemented; lifecycle callbacks remain caller-owned until the runtime slices land. It stores an explicitly selected, tenant-isolated snapshot and provides an unmounted publish dialog; subsequent stages mount the dialog, curate and expose the gallery.
 
 ## Problem
 
@@ -47,6 +47,8 @@ The existing queue envelope carries organization context. A handler opens a tena
 `src/server/repos/storage-admission.ts` and `src/server/storage/admission.ts` remain the only owners of byte/object admission and fencing. Under ADR 0050 reserve before a create-only R2 put; settle the reservation only when the version key is atomically installed. Extend retained-object reference detection so pending/live snapshot keys are not collected, and use the existing cancellation tombstone and retry rules for abandoned candidates. Use `trips/<organizationId>/<tripId>/gallery/<publicationId>/<version>/<candidate>` keys, matching existing storage validation and trip cleanup. Extend trip purge and workspace erasure paths under ADRs 0043 and 0048; cascades alone do not delete R2 objects. Deletion, failed cleanup, quota charges, concurrent upload/teardown and absence of D1 fail closed. Do not claim global KV invalidation is immediate.
 
 ## Confirmed snapshot preview
+
+Implementation note (#1884): the private preview foundation lives in `server/community/snapshot.ts`, `server/repos/community.ts` and the unmounted `components/gallery/preview.tsx`. Its scheduled expiry uses bounded FU-3 identifiers/timing discovery from `server/community/expiry.ts`; the exact stored SQL JSON bytes remain authoritative. Trip/workspace cascades and personal erasure remove the private documents. This slice adds no submission producer, object writer, public reader or mounted route.
 
 Before submission, `previewGallerySubmissionFn` uses the same scoped authorization, deterministic capture, schema and bounds as submission and returns the complete allowlisted document, including all days, dates when enabled, places, coordinates, country codes and public metadata. Render every included value in the dialog in a readable, accessible scrollable preview, including explicit empty values; never hide entries behind an abbreviated count. Preview exposes no excluded fields. Editing a public form field invalidates the confirmation and requires a fresh preview.
 
@@ -107,6 +109,8 @@ Add these English keys under `trips.gallery.publish` and equivalent translations
 | `cancel` | Cancel |
 
 Reuse existing localized generic validation and loading messages wherever they already express these meanings; otherwise provide localized maximum-length errors for 120, 280 and 80 characters in all locales. Preserve entered text on validation errors. Avoid inventing a new pricing promise. The implementation adds any necessary interpolation and validation variants to all 23 locales in the same change.
+
+Implementation note (#1889): `components/gallery/publish-dialog.tsx` composes the private preview with caller-owned load, submit, withdraw and retry callbacks. `publication-status.ts` distinguishes preparation, review and live updates. No route mounts it; component and browser-harness checks do not replace the later mounted visual and manual screen-reader acceptance.
 
 ## Failure and security cases
 

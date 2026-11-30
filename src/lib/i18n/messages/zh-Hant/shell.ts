@@ -16,6 +16,14 @@ import type En from '../en/shell'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'validation.visibleName': '請至少輸入一個可見字元。',
+  'dashboard.mascot.notification': '有一則通知等候查看。',
+  'dashboard.mascot.actionNotification': '有一則通知等候您的回覆。',
+  'dashboard.mascot.event': '一項已規劃的活動將於 {date} 開始。',
+  'dashboard.mascot.openEvent': '查看旅程計畫',
+  'dashboard.mascot.empty': '目前沒有建議。',
+  'dashboard.mascot.sourceUnavailable': '部分建議無法載入。',
+  'dashboard.mascot.retry': '重試',
   'dashboard.mascot.reservation': '已確認的預訂將於{date}開始。',
   'dashboard.mascot.openReservation': '查看預訂',
   'dashboard.mascot.openChat': '開啟旅行聊天',
@@ -492,6 +500,8 @@ const messages = {
   'editTrip.currencyLocked':
     '這趟行程已經有價格，所以無法在這裡變更預算貨幣。請使用「花費」分頁中的「變更預算貨幣」按鈕，或改回 {current}，再儲存其他修改。',
   'editTrip.currencyReadonly': '預算貨幣在「花費」分頁中變更。',
+  'editTrip.currencyUnsaved': '請先儲存或取消變更，再開啟「花費」分頁。',
+  'editTrip.currencyArchived': '行程封存後無法變更預算貨幣。',
   'editTrip.currencyLink': '開啟「花費」分頁',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': '永久刪除「{title}」？',

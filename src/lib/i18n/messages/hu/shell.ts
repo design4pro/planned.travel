@@ -27,6 +27,15 @@ import type En from '../en/shell'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'validation.visibleName': 'Adj meg legalább egy látható karaktert.',
+  'dashboard.mascot.notification': 'Egy értesítés vár rád.',
+  'dashboard.mascot.actionNotification': 'Egy értesítés a válaszodra vár.',
+  'dashboard.mascot.event': 'Egy tervezett esemény ekkor kezdődik: {date}.',
+  'dashboard.mascot.openEvent': 'Útiterv megtekintése',
+  'dashboard.mascot.empty': 'Jelenleg nincsenek javaslatok.',
+  'dashboard.mascot.sourceUnavailable':
+    'Néhány javaslatot nem sikerült betölteni.',
+  'dashboard.mascot.retry': 'Újra',
   'dashboard.mascot.reservation':
     'Egy megerősített foglalás kezdőnapja: {date}.',
   'dashboard.mascot.openReservation': 'Foglalások megtekintése',
@@ -628,6 +637,10 @@ const messages = {
     'Ennek az utazásnak már vannak árai, ezért a költségvetés pénznemét itt nem lehet módosítani. A Költségek fülön használd a Költségvetés pénznemének módosítása gombot, vagy állítsd vissza {current} értékre, hogy a többi módosításod mentődjön.',
   'editTrip.currencyReadonly':
     'A költségvetés pénznemét a Költségek fülön lehet módosítani.',
+  'editTrip.currencyUnsaved':
+    'A Költségek fül megnyitása előtt mentsd vagy vesd el a módosításokat.',
+  'editTrip.currencyArchived':
+    'A költségvetés pénzneme nem módosítható, amíg az utazás archiválva van.',
   'editTrip.currencyLink': 'A Költségek fül megnyitása',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Véglegesen törlöd ezt: „{title}”?',

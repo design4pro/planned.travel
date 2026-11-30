@@ -138,6 +138,35 @@ it('a Place activation replaces Day details and hover cannot open them', async (
   expect(document.querySelector('[data-day-detail]')).toBeNull()
 })
 
+it.each([
+  {
+    state: 'a scheduled time',
+    payload: board([day('d1', 1, [stop('s1', 'p1', 0, '09:30')])]),
+    meta: 'Day 1 · 09:30',
+  },
+  { state: 'a Day without a time', payload: initial, meta: 'Day 1' },
+  {
+    state: 'an unplanned Place',
+    payload: {
+      ...board([day('d1', 1, [])]),
+      places: initial.places,
+      unscheduledIds: ['p1'],
+    },
+    meta: 'Not scheduled yet',
+  },
+])(
+  'preserves $state in Place reading after its sheet closes',
+  async ({ payload, meta }) => {
+    setup(payload)
+    await userEvent.click(screen.getByRole('button', { name: 'Places' }))
+    await userEvent.click(screen.getByRole('button', { name: /^Place p1,/ }))
+
+    const detail = await screen.findByRole('region', { name: 'Place p1' })
+    expect(within(detail).getByText(meta).textContent).toBe(meta)
+    expect(screen.queryByRole('dialog')).toBeNull()
+  },
+)
+
 it.each(['unlocated', 'filtered'])(
   'reads an %s Place independently of map markers and replaces it with Day',
   async (kind) => {

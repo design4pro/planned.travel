@@ -28,6 +28,16 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/shell'
 
 const messages = {
+  'validation.visibleName': 'Introduce al menos un carácter visible.',
+  'dashboard.mascot.notification': 'Tienes una notificación pendiente.',
+  'dashboard.mascot.actionNotification':
+    'Una notificación espera tu respuesta.',
+  'dashboard.mascot.event': 'Un evento programado comienza el {date}.',
+  'dashboard.mascot.openEvent': 'Ver plan de viaje',
+  'dashboard.mascot.empty': 'No hay sugerencias en este momento.',
+  'dashboard.mascot.sourceUnavailable':
+    'No se pudieron cargar algunas sugerencias.',
+  'dashboard.mascot.retry': 'Intentar de nuevo',
   'dashboard.mascot.reservation': 'Una reserva confirmada comienza el {date}.',
   'dashboard.mascot.openReservation': 'Ver reservas',
   'dashboard.mascot.openChat': 'Abrir el chat de viaje',
@@ -645,6 +655,10 @@ const messages = {
     'Este viaje ya tiene precios, así que su moneda del presupuesto no se puede cambiar aquí. Usa Cambiar la moneda del presupuesto en la pestaña Gastos o vuelve a poner {current} para guardar tus otros cambios.',
   'editTrip.currencyReadonly':
     'La moneda del presupuesto se cambia desde la pestaña Gastos.',
+  'editTrip.currencyUnsaved':
+    'Guarda o cancela los cambios antes de abrir la pestaña Gastos.',
+  'editTrip.currencyArchived':
+    'La moneda del presupuesto no se puede cambiar mientras el viaje esté archivado.',
   'editTrip.currencyLink': 'Abrir la pestaña Gastos',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': '¿Eliminar «{title}» para siempre?',

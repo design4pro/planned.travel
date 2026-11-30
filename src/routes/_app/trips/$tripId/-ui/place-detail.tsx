@@ -9,6 +9,7 @@ import type { PlannerCategory, PlannerRow } from '#/components/planner/types'
 /** Place reading belongs to the detail slot, including unlocated or filtered Places. */
 export function PlaceDetail({
   place,
+  meta,
   category,
   compact,
   controls,
@@ -17,6 +18,7 @@ export function PlaceDetail({
   onClose,
 }: {
   readonly place: PlannerRow
+  readonly meta: React.ReactNode
   readonly category?: PlannerCategory
   readonly compact: boolean
   readonly controls: React.ReactNode
@@ -84,6 +86,7 @@ export function PlaceDetail({
           placeId={place.placeId}
           name={place.name}
           showName={false}
+          meta={meta}
           category={category}
           address={place.location}
           rating={place.rating}

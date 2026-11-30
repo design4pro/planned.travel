@@ -33,6 +33,16 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/shell'
 
 const messages = {
+  'validation.visibleName': 'Wpisz co najmniej jeden widoczny znak.',
+  'dashboard.mascot.notification': 'Czeka na Ciebie powiadomienie.',
+  'dashboard.mascot.actionNotification':
+    'Powiadomienie czeka na Twoją odpowiedź.',
+  'dashboard.mascot.event': 'Zaplanowane wydarzenie rozpoczyna się {date}.',
+  'dashboard.mascot.openEvent': 'Zobacz plan podróży',
+  'dashboard.mascot.empty': 'Obecnie brak sugestii.',
+  'dashboard.mascot.sourceUnavailable':
+    'Nie udało się wczytać niektórych sugestii.',
+  'dashboard.mascot.retry': 'Spróbuj ponownie',
   'dashboard.mascot.reservation':
     'Potwierdzona rezerwacja rozpoczyna się {date}.',
   'dashboard.mascot.openReservation': 'Zobacz rezerwacje',
@@ -673,6 +683,10 @@ const messages = {
   'editTrip.currencyLocked':
     'Ten wyjazd ma już ceny, więc nie można tu zmienić waluty budżetu. Użyj przycisku Zmień walutę budżetu na karcie Koszty albo ustaw z powrotem {current}, aby zapisać pozostałe zmiany.',
   'editTrip.currencyReadonly': 'Walutę budżetu zmienia się na karcie Koszty.',
+  'editTrip.currencyUnsaved':
+    'Zapisz lub anuluj zmiany przed otwarciem karty Koszty.',
+  'editTrip.currencyArchived':
+    'Waluty budżetu nie można zmienić, gdy wyjazd jest zarchiwizowany.',
   'editTrip.currencyLink': 'Otwórz kartę Koszty',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Usunąć „{title}” na zawsze?',

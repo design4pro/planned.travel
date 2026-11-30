@@ -26,6 +26,15 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/shell'
 
 const messages = {
+  'validation.visibleName': 'Voer minstens één zichtbaar teken in.',
+  'dashboard.mascot.notification': 'Er staat een melding voor je klaar.',
+  'dashboard.mascot.actionNotification': 'Een melding wacht op je reactie.',
+  'dashboard.mascot.event': 'Een geplande gebeurtenis begint op {date}.',
+  'dashboard.mascot.openEvent': 'Reisplan bekijken',
+  'dashboard.mascot.empty': 'Er zijn momenteel geen suggesties.',
+  'dashboard.mascot.sourceUnavailable':
+    'Sommige suggesties konden niet worden geladen.',
+  'dashboard.mascot.retry': 'Opnieuw proberen',
   'dashboard.mascot.reservation':
     'Een bevestigde reservering begint op {date}.',
   'dashboard.mascot.openReservation': 'Reserveringen bekijken',
@@ -628,6 +637,10 @@ const messages = {
     'Deze reis bevat al prijzen, dus de valuta van het budget kan hier niet worden gewijzigd. Gebruik Valuta van het budget wijzigen op het tabblad Kosten, of zet het terug op {current} om je andere wijzigingen op te slaan.',
   'editTrip.currencyReadonly':
     'De valuta van het budget wijzig je op het tabblad Kosten.',
+  'editTrip.currencyUnsaved':
+    'Sla je wijzigingen op of annuleer ze voordat je het tabblad Kosten opent.',
+  'editTrip.currencyArchived':
+    'De budgetvaluta kan niet worden gewijzigd zolang de reis is gearchiveerd.',
   'editTrip.currencyLink': 'Tabblad Kosten openen',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': '“{title}” voorgoed verwijderen?',

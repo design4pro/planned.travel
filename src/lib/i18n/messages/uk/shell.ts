@@ -27,6 +27,15 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/shell'
 
 const messages = {
+  'validation.visibleName': 'Введіть принаймні один видимий символ.',
+  'dashboard.mascot.notification': 'На вас чекає сповіщення.',
+  'dashboard.mascot.actionNotification': 'Сповіщення очікує на вашу відповідь.',
+  'dashboard.mascot.event': 'Запланована подія починається {date}.',
+  'dashboard.mascot.openEvent': 'Переглянути план подорожі',
+  'dashboard.mascot.empty': 'Зараз пропозицій немає.',
+  'dashboard.mascot.sourceUnavailable':
+    'Не вдалося завантажити деякі пропозиції.',
+  'dashboard.mascot.retry': 'Спробувати ще раз',
   'dashboard.mascot.reservation': 'Підтверджене бронювання починається {date}.',
   'dashboard.mascot.openReservation': 'Переглянути бронювання',
   'dashboard.mascot.openChat': 'Відкрити чат подорожі',
@@ -658,6 +667,10 @@ const messages = {
   'editTrip.currencyLocked':
     'У цій поїздці вже є ціни, тому валюту бюджету тут змінити не можна. Скористайтеся кнопкою «Змінити валюту бюджету» на вкладці «Витрати» або поверніть {current}, щоб зберегти решту змін.',
   'editTrip.currencyReadonly': 'Валюту бюджету змінюють на вкладці «Витрати».',
+  'editTrip.currencyUnsaved':
+    'Збережіть або скасуйте зміни, перш ніж відкривати вкладку «Витрати».',
+  'editTrip.currencyArchived':
+    'Поки подорож в архіві, валюту бюджету змінити неможливо.',
   'editTrip.currencyLink': 'Відкрити вкладку «Витрати»',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Видалити «{title}» назавжди?',

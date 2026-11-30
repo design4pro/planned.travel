@@ -14,6 +14,73 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Belum dijadwalkan',
+  'gallery.publish.submit': 'Kirim untuk ditinjau',
+  'gallery.publish.loadFailed': 'Publikasi tidak dapat dimuat.',
+  'gallery.publish.dialogTitle': 'Bagikan perjalanan ini kepada komunitas',
+  'gallery.publish.neverShared': 'Belum pernah dibagikan',
+  'gallery.publish.inReview': 'Sedang ditinjau',
+  'gallery.publish.preparing': 'Menyiapkan peninjauan',
+  'gallery.publish.preparationFailed': 'Persiapan gagal',
+  'gallery.publish.preparingUpdate':
+    'Versi {live} tersedia untuk umum; versi {pending} sedang disiapkan untuk ditinjau.',
+  'gallery.publish.failedUpdate':
+    'Versi {live} tersedia untuk umum; persiapan versi {pending} gagal.',
+  'gallery.publish.changesRequested': 'Perubahan diminta',
+  'gallery.publish.published': 'Diterbitkan',
+  'gallery.publish.withdrawn': 'Ditarik',
+  'gallery.publish.liveAndPending':
+    'Versi {live} tersedia untuk umum; versi {pending} sedang ditinjau.',
+  'gallery.publish.stalePreview':
+    'Perjalanan berubah atau pratinjau kedaluwarsa. Periksa pratinjau baru sebelum mengirim.',
+  'gallery.publish.quotaExceeded':
+    'Batas publikasi tercapai. Tarik publikasi lain untuk mengosongkan slot.',
+  'gallery.publish.storageFull':
+    'Penyimpanan ruang kerja tidak cukup untuk menyiapkan publikasi ini.',
+  'gallery.publish.submitFailed':
+    'Perjalanan ini tidak dapat dikirim. Coba lagi.',
+  'gallery.publish.saved': 'Publikasi diperbarui.',
+  'gallery.publish.retry': 'Coba lagi',
+  'gallery.publish.submitted': 'Dikirim',
+  'gallery.publish.curatorNote': 'Catatan kurator',
+  'gallery.publish.copyLink': 'Salin tautan',
+  'gallery.publish.linkCopied': 'Tautan disalin',
+  'gallery.publish.copyFailed': 'Tautan tidak dapat disalin. Coba lagi.',
+  'gallery.publish.adminOnly': 'Admin ruang kerja dapat mengirim perjalanan.',
+  'gallery.publish.update': 'Terbitkan pembaruan',
+  'gallery.publish.withdraw': 'Tarik',
+  'gallery.publish.withdrawConfirm':
+    'Penarikan memblokir pembaca baru. Salinan yang disimpan, diunduh, atau disimpan dalam cache tidak dapat ditarik kembali.',
+  'gallery.publish.confirmWithdrawal': 'Konfirmasi penarikan',
+  'gallery.publish.cancel': 'Batal',
+  'gallery.publish.saving': 'Menyimpan…',
+
+  'gallery.publish.expired':
+    'Pratinjau ini telah kedaluwarsa. Buat pratinjau baru sebelum mengonfirmasi.',
+  'gallery.publish.title': 'Pratinjau galeri',
+  'gallery.publish.publicTitle': 'Judul publik',
+  'gallery.publish.attribution': 'Nama tampilan',
+  'gallery.publish.showDates': 'Sertakan tanggal perjalanan',
+  'gallery.publish.preview': 'Lihat konten yang akan dibagikan',
+  'gallery.publish.confirm': 'Konfirmasi pratinjau ini',
+  'gallery.publish.captureFailed':
+    'Pratinjau tidak dapat disiapkan. Periksa kolom dan coba lagi.',
+  'gallery.publish.tooLarge': 'Perjalanan ini terlalu besar untuk dipratinjau.',
+  'gallery.publish.empty': 'Kosong',
+  'gallery.publish.version': 'Versi',
+  'gallery.publish.countries': 'Kode negara',
+  'gallery.publish.days': 'Hari',
+  'gallery.publish.places': 'Tempat',
+  'gallery.publish.order': 'Urutan',
+  'gallery.publish.yes': 'Ya',
+  'gallery.publish.no': 'Tidak',
+  'gallery.publish.publicFields':
+    'Judul, ringkasan, nama tampilan, kode negara, judul hari, nama dan kategori tempat serta koordinatnya dapat menjadi publik. Tanggal hanya disertakan jika Anda memilihnya.',
+  'gallery.publish.privateFields':
+    'Pelancong, catatan, berkas, biaya, dan reservasi tidak disertakan.',
+  'gallery.publish.freeTextWarning':
+    'Sebelum mengonfirmasi, periksa informasi pribadi pada judul, ringkasan, nama tampilan, judul hari, dan nama tempat.',
+
   'plan.photo.edit': 'Edit gambar',
   'plan.photo.unavailable':
     'Unggah dan pengeditan gambar tidak tersedia. Gambar saat ini tetap disimpan.',
@@ -419,6 +486,7 @@ const messages = {
     'Prakiraan: {figures} (tertinggi {max}, terendah {min})',
   'plan.weather.badge.unavailable': 'Cuaca tidak tersedia untuk hari ini',
   'plan.weather.badge.loading': 'Memuat cuaca',
+  'plan.weather.badge.recordedLabel': 'Tercatat',
   'plan.weather.badge.recorded': 'Tercatat: tertinggi {max}, terendah {min}',
   'plan.weather.badge.recordedHigh': 'Tercatat: tertinggi {max}',
   'plan.weather.badge.recordedLow': 'Tercatat: terendah {min}',
@@ -442,11 +510,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Curah hujan',
   'plan.weather.panel.precipitationTypical': 'Curah hujan harian umumnya',
   'plan.weather.panel.probability': 'Peluang {percent}',
-  'plan.weather.panel.wind': 'Angin',
+  'plan.weather.panel.maximumWind': 'Kecepatan angin maksimum',
+  'plan.weather.panel.meanWind': 'Kecepatan angin rata-rata',
   'plan.weather.panel.sunrise': 'Matahari terbit',
   'plan.weather.panel.sunset': 'Matahari terbenam',
   'plan.weather.panel.noSunrise': 'Tidak ada matahari terbit',
   'plan.weather.panel.noSunset': 'Tidak ada matahari terbenam',
+  'plan.weather.panel.sunsetNextDay': '(keesokan harinya)',
   'plan.weather.panel.slots': 'Sepanjang hari',
   'plan.weather.panel.slot.night': 'Dini hari',
   'plan.weather.panel.slot.morning': 'Pagi',

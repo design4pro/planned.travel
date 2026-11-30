@@ -32,6 +32,15 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/shell'
 
 const messages = {
+  'validation.visibleName': 'Введите хотя бы один видимый символ.',
+  'dashboard.mascot.notification': 'Вас ждёт уведомление.',
+  'dashboard.mascot.actionNotification': 'Уведомление ожидает вашего ответа.',
+  'dashboard.mascot.event': 'Запланированное событие начинается {date}.',
+  'dashboard.mascot.openEvent': 'Посмотреть план поездки',
+  'dashboard.mascot.empty': 'Сейчас предложений нет.',
+  'dashboard.mascot.sourceUnavailable':
+    'Не удалось загрузить некоторые предложения.',
+  'dashboard.mascot.retry': 'Попробовать снова',
   'dashboard.mascot.reservation':
     'Подтверждённое бронирование начинается {date}.',
   'dashboard.mascot.openReservation': 'Посмотреть бронирования',
@@ -668,6 +677,10 @@ const messages = {
   'editTrip.currencyLocked':
     'В этой поездке уже есть цены, поэтому валюту бюджета здесь изменить нельзя. Воспользуйтесь кнопкой «Изменить валюту бюджета» на вкладке «Расходы» или верните {current}, чтобы сохранить остальные изменения.',
   'editTrip.currencyReadonly': 'Валюту бюджета меняют на вкладке «Расходы».',
+  'editTrip.currencyUnsaved':
+    'Сохраните или отмените изменения, прежде чем открывать вкладку «Расходы».',
+  'editTrip.currencyArchived':
+    'Пока поездка находится в архиве, валюту бюджета изменить нельзя.',
   'editTrip.currencyLink': 'Открыть вкладку «Расходы»',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Удалить «{title}» навсегда?',

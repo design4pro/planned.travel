@@ -9,6 +9,7 @@ import {
 } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { FIXTURE_SENTRY_DSN } from '../sentry-fixture'
+import { feedbackEnabled } from '../feedback-selection'
 import * as prettier from 'prettier'
 import { describe, expect, it } from 'vitest'
 
@@ -75,10 +76,20 @@ function assertRequiredJob(config: Record<string, Value>) {
   if (!Array.isArray(baseSteps)) throw new Error('Missing baseline steps')
   const baseRun = baseSteps.map(object).find((step) => step.id === 'tests')
   expect(baseRun?.run).toBe(
-    'pnpm exec playwright test --grep-invert @feedback-sdk --shard=${{ matrix.shard }}/${{ strategy.job-total }} --reporter=list,github,json',
+    'pnpm exec e2e run --config e2e.browser.config.ts --target chromium --grep-invert @feedback-sdk --shard=${{ matrix.shard }}/${{ strategy.job-total }}',
   )
   expect(baseRun?.if).toBeUndefined()
   expect(baseRun?.['continue-on-error']).toBeUndefined()
+  const nativeRun = baseSteps
+    .map(object)
+    .find((step) => step.id === 'native-tests')
+  expect(nativeRun?.run).toBe(
+    'pnpm exec e2e run --target chromium --shard=${{ matrix.shard }}/${{ strategy.job-total }}',
+  )
+  expect(nativeRun?.if).toBe(
+    "${{ !cancelled() && steps.tests.outcome != 'skipped' }}",
+  )
+  expect(nativeRun?.['continue-on-error']).toBeUndefined()
   expect(feedback.if).toBe(base.if)
   expect(feedback.needs).toBe('scope')
   expect(feedback['continue-on-error']).toBeUndefined()
@@ -94,9 +105,7 @@ function assertRequiredJob(config: Record<string, Value>) {
   expect(prepare?.if).toBeUndefined()
   expect(test?.if).toBeUndefined()
   expect(test?.['continue-on-error']).toBeUndefined()
-  expect(test?.run).toBe(
-    'pnpm exec playwright test --project=chromium --grep @feedback-sdk --reporter=list,github',
-  )
+  expect(test?.run).toBe('node scripts/ci/feedback-e2e.ts --prepared')
   expect(report.needs).toContain('e2e-feedback')
   const reportSteps = report.steps
   if (!Array.isArray(reportSteps)) throw new Error('Missing report steps')
@@ -131,34 +140,34 @@ function assertRequiredJob(config: Record<string, Value>) {
   }
 }
 
-type ListedTest = { projectName: string; expectedStatus: string }
-type Spec = { title: string; file: string; tests: Array<ListedTest> }
-type Suite = { specs?: Array<Spec>; suites?: Array<Suite> }
+type Pair = {
+  id: string
+  file: string
+  titlePath: string[]
+  kind: string
+  target: string
+  disposition: string
+}
 
-function list(args: Array<string>) {
+function list(args: Array<string>, feedback = false, ci = true) {
   const output = execFileSync(
     'pnpm',
-    ['exec', 'playwright', 'test', ...args, '--list', '--reporter=json'],
+    ['exec', 'e2e', 'list', ...args, '--reporter', 'json'],
     {
       encoding: 'utf8',
       timeout: 60_000,
-      env: { ...process.env, CI: '1', E2E_WEBKIT: '1' },
+      env: {
+        ...process.env,
+        CI: ci ? '1' : '',
+        E2E_WEBKIT: '1',
+        E2E_FEEDBACK: feedback ? '1' : '',
+        E2E_SENTRY_DSN: feedback ? FIXTURE_SENTRY_DSN : '',
+        E2E_PREVIEW: feedback ? '1' : '',
+        E2E_BASE_URL: 'http://localhost:3030',
+      },
     },
   )
-  const result = JSON.parse(output) as { suites: Array<Suite> }
-  const cases: Array<{ id: string; project: string; expected: string }> = []
-  function visit(suite: Suite) {
-    for (const spec of suite.specs ?? [])
-      for (const test of spec.tests)
-        cases.push({
-          id: `${spec.file} › ${spec.title}`,
-          project: test.projectName,
-          expected: test.expectedStatus,
-        })
-    for (const child of suite.suites ?? []) visit(child)
-  }
-  result.suites.forEach(visit)
-  return cases
+  return (JSON.parse(output) as { pairs: Pair[] }).pairs
 }
 
 describe('feedback CI coverage', () => {
@@ -263,10 +272,10 @@ describe('feedback CI coverage', () => {
           env: readFileSync(envFile, 'utf8'),
         }
       }
-      expect(run(false)).toEqual({ build: '', env: '' })
+      expect(run(false)).toEqual({ build: '', env: 'E2E_PREVIEW=1\n' })
       expect(run(true)).toEqual({
         build: FIXTURE_SENTRY_DSN,
-        env: `E2E_SENTRY_DSN=${FIXTURE_SENTRY_DSN}\n`,
+        env: `E2E_SENTRY_DSN=${FIXTURE_SENTRY_DSN}\nE2E_PREVIEW=1\n`,
       })
       const wrongBuild = script.replace(
         'VITE_SENTRY_DSN="$fixture_dsn"',
@@ -279,7 +288,7 @@ describe('feedback CI coverage', () => {
   })
 
   it('keeps both viewport iterations inside the selected feedback test', async () => {
-    const source = readFileSync('e2e/day-detail.spec.ts', 'utf8')
+    const source = readFileSync('e2e/browser/day-detail.e2e.ts', 'utf8')
     const debug = (
       prettier as unknown as {
         __debug: {
@@ -291,30 +300,81 @@ describe('feedback CI coverage', () => {
       }
     ).__debug
     const result = await debug.parse(source, { parser: 'typescript' })
-    const ast = result.ast as {
-      body: Array<{
-        expression?: {
-          type?: string
-          callee?: { name?: string }
-          arguments?: Array<{ value?: string; range?: [number, number] }>
-        }
-      }>
+    type Call = {
+      type?: string
+      callee?: { name?: string }
+      arguments?: Array<{ value?: string; range?: [number, number] }>
     }
-    const selected = ast.body.filter((statement) => {
-      const call = statement.expression
-      return (
-        call?.type === 'CallExpression' &&
+    const selected: Call[] = []
+    function collect(value: unknown) {
+      if (!value || typeof value !== 'object') return
+      const call = value as Call
+      if (
+        call.type === 'CallExpression' &&
         call.callee?.name === 'test' &&
         call.arguments?.[0]?.value?.includes('@feedback-sdk')
       )
-    })
+        selected.push(call)
+      for (const child of Object.values(value)) {
+        if (Array.isArray(child)) child.forEach(collect)
+        else collect(child)
+      }
+    }
+    collect(result.ast)
     expect(selected).toHaveLength(1)
-    const range = selected[0]?.expression?.arguments?.[1]?.range
+    const range = selected[0]?.arguments?.at(-1)?.range
     if (!range) throw new Error('Missing feedback callback')
     const callback = source.slice(...range).replace(/\s/g, '')
     expect(callback).toContain(
       'for(constviewportof[{width:720,height:450},{width:360,height:450},])',
     )
+    const finalOpen = callback.lastIndexOf('awaitreport.click()')
+    expect(callback.slice(0, finalOpen)).toMatch(
+      /awaitpage.setViewportSize\(viewport\)expect\(page.viewportSize\(\)\).toEqual\(viewport\)awaitexpect\(report\).toHaveText\(''\)$/,
+    )
+    expect(callback).toContain(
+      'deliveries.push({...page.viewportSize()!,status})',
+    )
+    expect(source.trim().endsWith('test.finish()')).toBe(true)
+  })
+
+  it('excludes the SDK journey from ordinary local selection and fails closed on mismatched prerequisites', () => {
+    const local = list(
+      [
+        '--config',
+        'e2e.browser.config.ts',
+        '--target',
+        'chromium',
+        'e2e/browser/day-detail.e2e.ts',
+      ],
+      false,
+      false,
+    )
+    expect(local.some((entry) => entry.kind === 'setup')).toBe(true)
+    expect(
+      local.filter((entry) => entry.kind === 'test').length,
+    ).toBeGreaterThanOrEqual(11)
+    expect(
+      local.some((entry) =>
+        entry.titlePath.join(' ').includes('@feedback-sdk'),
+      ),
+    ).toBe(false)
+    expect(feedbackEnabled({})).toBe(false)
+    expect(feedbackEnabled({ E2E_SENTRY_DSN: FIXTURE_SENTRY_DSN })).toBe(false)
+    const enabled = {
+      E2E_FEEDBACK: '1',
+      E2E_PREVIEW: '1',
+      E2E_SENTRY_DSN: FIXTURE_SENTRY_DSN,
+      E2E_BASE_URL: 'http://localhost:3030',
+    }
+    expect(feedbackEnabled(enabled)).toBe(true)
+    for (const wrong of [
+      { E2E_SENTRY_DSN: '' },
+      { E2E_SENTRY_DSN: 'https://public@example.com/1' },
+      { E2E_PREVIEW: '' },
+      { E2E_BASE_URL: 'https://example.com' },
+    ])
+      expect(() => feedbackEnabled({ ...enabled, ...wrong })).toThrow()
   })
 
   it('assigns each browser case once and runs the feedback case with setup', async () => {
@@ -347,48 +407,87 @@ describe('feedback CI coverage', () => {
         .map(object)
         .find((entry) => entry.id === id || entry.name === id)
       const raw = String(step?.run)
-      if (!raw.startsWith('pnpm exec playwright test '))
+      if (!raw.startsWith('pnpm exec e2e run '))
         throw new Error('Unexpected test command')
       return raw
-        .replace('pnpm exec playwright test ', '')
+        .replace('pnpm exec e2e run ', '')
         .replace('${{ matrix.shard }}/${{ strategy.job-total }}', `${shard}/2`)
         .replace(/--reporter=\S+/, '')
         .trim()
         .split(/\s+/)
     }
+    const baseline = JSON.parse(
+      readFileSync('scripts/ci/__tests__/feedback-baseline.json', 'utf8'),
+    ) as Record<string, Array<string>>
+    const inventory = JSON.parse(
+      readFileSync('docs/testing/e2e-inventory.json', 'utf8'),
+    ) as {
+      files: Array<{
+        originalFile: string
+        currentFile: string
+        nativeTests: Array<{ titlePath: string[] }>
+      }>
+    }
+    // The old Playwright --list included runtime engine skips. Preserve every
+    // original behavior in its new owner, then prove each eligible target's
+    // complete selection is partitioned exactly once below.
+    const allTargets = [
+      ...list(['--config', 'e2e.browser.config.ts'], true),
+      ...list([]),
+    ]
+    const present = new Set(
+      allTargets.map((entry) => `${entry.file} › ${entry.titlePath.at(-1)}`),
+    )
     for (const project of ['chromium', 'mobile-safari']) {
-      const all = list(['--project', project]).filter(
-        (entry) => entry.project === project,
-      )
-      const baseline = JSON.parse(
-        readFileSync('scripts/ci/__tests__/feedback-baseline.json', 'utf8'),
-      ) as Record<string, Array<string>>
-      const present = new Set(all.map((entry) => entry.id))
-      expect(baseline[project]?.filter((id) => !present.has(id))).toEqual([])
+      const browser = ['--config', 'e2e.browser.config.ts', '--target', project]
+      const all = list(browser, true)
+      for (const id of baseline[project] ?? []) {
+        const [file, title] = id.split(' › ')
+        const owner = inventory.files.find(
+          (entry) => entry.originalFile === `e2e/${file}`,
+        )
+        const migrated =
+          owner?.currentFile ??
+          `e2e/browser/${file!.replace('.spec.ts', '.e2e.ts')}`
+        if (migrated.startsWith('e2e/native/')) {
+          expect(owner?.nativeTests.length).toBeGreaterThan(0)
+          for (const test of owner!.nativeTests)
+            expect(
+              present.has(`${migrated} › ${test.titlePath.at(-1)}`),
+              id,
+            ).toBe(true)
+        } else expect(present.has(`${migrated} › ${title}`), id).toBe(true)
+      }
       const job = project === 'chromium' ? ci.e2e : nightly['e2e-webkit']
-      const shard1 = list([...command(job, 'tests', 1), '--project', project])
-      const shard2 = list([...command(job, 'tests', 2), '--project', project])
+      const shard1 = list(command(job, 'tests', 1))
+      const shard2 = list(command(job, 'tests', 2))
       const focused =
         project === 'chromium'
-          ? list(command(ci['e2e-feedback'], 'Run the feedback journey'))
+          ? list([...browser, '--grep', '@feedback-sdk'], true)
           : []
       if (project === 'chromium') {
-        expect(
-          focused.filter((entry) => entry.project === 'setup'),
-        ).toHaveLength(1)
-        const selected = focused.filter((entry) => entry.project === project)
+        expect(focused.filter((entry) => entry.kind === 'setup')).toHaveLength(
+          1,
+        )
+        const selected = focused.filter((entry) => entry.kind === 'test')
         expect(selected).toHaveLength(1)
-        expect(selected[0]?.expected).toBe('passed')
+        expect(selected[0]?.disposition).toBe('run')
+        expect(selected[0]?.file).toBe('e2e/browser/day-detail.e2e.ts')
       }
       const combined = [...shard1, ...shard2, ...focused].filter(
-        (entry) => entry.project === project,
+        (entry) => entry.kind === 'test',
       )
       expect(new Set(combined.map((entry) => entry.id)).size).toBe(
         combined.length,
       )
       expect(
-        combined.map((entry) => `${entry.id}|${entry.expected}`).sort(),
-      ).toEqual(all.map((entry) => `${entry.id}|${entry.expected}`).sort())
+        combined.map((entry) => `${entry.id}|${entry.disposition}`).sort(),
+      ).toEqual(
+        all
+          .filter((entry) => entry.kind === 'test')
+          .map((entry) => `${entry.id}|${entry.disposition}`)
+          .sort(),
+      )
     }
   }, 180_000)
 })
