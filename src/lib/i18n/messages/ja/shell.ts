@@ -30,7 +30,8 @@ const messages = {
   'dashboard.mascot.openReservation': '予約を見る',
   'dashboard.mascot.openChat': '旅行チャットを開く',
   'dashboard.mascot.chatUnavailableTitle': '旅行チャットは利用できません',
-  'dashboard.mascot.chatUnavailableBody': '通知や旅行の詳細は引き続き確認できます。',
+  'dashboard.mascot.chatUnavailableBody':
+    '通知や旅行の詳細は引き続き確認できます。',
   'dashboard.mascot.openInbox': '通知を開く',
   'dashboard.mascot.pause': 'アニメーションを一時停止',
   'account.platformConsole': 'プラットフォーム管理画面',
@@ -87,7 +88,8 @@ const messages = {
   'workspace.createNameRequired': 'ワークスペース名を入力してください。',
   'workspace.createUpgrade':
     '「{workspace}」はフリープランで、ワークスペースを追加で作成できるのは有料プランのワークスペースだけです。ほかのワークスペースに有料プランのものがあれば、そちらに切り替えて作成してください。ない場合は「{workspace}」を有料プランにアップグレードしてください。',
-  'workspace.createLimitReached': '上限いっぱいのワークスペースに所属しているため、新しく作成することはできません。',
+  'workspace.createLimitReached':
+    '上限いっぱいのワークスペースに所属しているため、新しく作成することはできません。',
   'workspace.createRoleRequired':
     'ワークスペースを作成できるのは、ワークスペースの管理者だけです。このワークスペースの管理者に依頼するか、自分が管理しているワークスペースに切り替えてください。',
   'workspace.createFailed': 'ワークスペースを作成できませんでした',
@@ -100,7 +102,8 @@ const messages = {
   'theme.state.system': 'システムに合わせています',
   'theme.trigger': 'テーマ: {state}。テーマを変更',
   'language.trigger': '言語: {language}。言語を変更',
-  'language.hint': 'この端末に保存されます。ログインすると、アカウントで設定した言語が適用されます。設定で変更できます。',
+  'language.hint':
+    'この端末に保存されます。ログインすると、アカウントで設定した言語が適用されます。設定で変更できます。',
   'language.announce': '言語を{language}に変更しました',
   'language.signedIn':
     'ログインしています。個人またはワークスペースの言語が適用されます。設定で変更できます。',
@@ -342,8 +345,10 @@ const messages = {
     'この変更はできません。オーナーロールの付与やオーナーの変更は、ワークスペースのオーナーに依頼してください。',
   'admin.members.role.lastOwner':
     'ワークスペースにはオーナーが必要です。先に別のメンバーをオーナーにしてください。',
-  'admin.members.role.notFound': 'この人はもうワークスペースにいません。一覧を更新しました。',
-  'admin.members.role.failed': 'ロールを変更できませんでした。もう一度お試しください。',
+  'admin.members.role.notFound':
+    'この人はもうワークスペースにいません。一覧を更新しました。',
+  'admin.members.role.failed':
+    'ロールを変更できませんでした。もう一度お試しください。',
   'admin.members.role.demote.title': '自分のロールを変更しますか？',
   'admin.members.role.demote.admin':
     'ワークスペースのオーナーの管理ができなくなります。ロールを復元できるのは別のオーナーだけです。',
@@ -484,21 +489,28 @@ const messages = {
   'newTrip.coverRetry': '再試行',
   'newTrip.coverContinue': 'カバーなしで旅行を開く',
   'newTrip.people': 'メンバー',
-  'newTrip.peopleHint': '旅行が作成されるとすぐに追加されます。あなたは引き続きオーナーです。',
+  'newTrip.peopleHint':
+    '旅行が作成されるとすぐに追加されます。あなたは引き続きオーナーです。',
   'newTrip.peoplePlaceholder': 'ワークスペースから選択',
   'newTrip.peopleSearch': '名前で検索',
   'newTrip.peopleLoading': 'ワークスペースのメンバーを読み込み中',
   'newTrip.peopleLoadError':
     'ワークスペースのメンバーを読み込めませんでした。旅行を作成してから、その旅行のメンバー画面で追加してください。',
-  'newTrip.peopleNone': 'このワークスペースには、今のところあなただけがいます。',
-  'newTrip.peopleNoneMember': 'ワークスペースのオーナーまたは管理者が、ほかのメンバーを招待できます。',
+  'newTrip.peopleNone':
+    'このワークスペースには、今のところあなただけがいます。',
+  'newTrip.peopleNoneMember':
+    'ワークスペースのオーナーまたは管理者が、ほかのメンバーを招待できます。',
   'newTrip.peopleInvite': 'ワークスペースにメンバーを招待',
   'newTrip.peopleChosen': '選択したメンバーと役割',
-  'newTrip.peopleFailedTitle': '旅行は作成されましたが、全員は追加されませんでした',
-  'newTrip.noticeBothTitle': '旅行は作成されましたが、すべては追加されませんでした',
-  'newTrip.peopleNotInWorkspace': '{name}さんはもうこのワークスペースにいないため、追加されませんでした。',
+  'newTrip.peopleFailedTitle':
+    '旅行は作成されましたが、全員は追加されませんでした',
+  'newTrip.noticeBothTitle':
+    '旅行は作成されましたが、すべては追加されませんでした',
+  'newTrip.peopleNotInWorkspace':
+    '{name}さんはもうこのワークスペースにいないため、追加されませんでした。',
   'newTrip.peopleAlreadyOn': '{name}さんはすでにこの旅行にいます。',
-  'newTrip.peopleUnconfirmed': '{name}さんの追加を確認できませんでした。メンバー画面で追加されたかご確認ください。',
+  'newTrip.peopleUnconfirmed':
+    '{name}さんの追加を確認できませんでした。メンバー画面で追加されたかご確認ください。',
   'newTrip.peopleContinue': '続ける',
   'newTrip.peopleRetry': 'もう一度試す',
   'newTrip.coverRetryOnly': 'カバーをもう一度試す',
@@ -535,6 +547,10 @@ const messages = {
   'editTrip.currencyLocked':
     'この旅行にはすでに金額が入っているため、予算の通貨はここでは変更できません。「費用」タブの「予算の通貨を変更」を使うか、ほかの変更を保存するには通貨を {current} に戻してください。',
   'editTrip.currencyReadonly': '予算の通貨は「費用」タブで変更します。',
+  'editTrip.currencyUnsaved':
+    '費用タブを開く前に、変更を保存するか取り消してください。',
+  'editTrip.currencyArchived':
+    '旅行がアーカイブされている間は、予算通貨を変更できません。',
   'editTrip.currencyLink': '「費用」タブを開く',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': '「{title}」を完全に削除しますか？',
@@ -670,7 +686,8 @@ const messages = {
     'このアカウントはまだワークスペースに紐づいていません。サインアウトして入り直すと、設定が仕上がります。',
   'session.membershipRemoved':
     'このワークスペースのメンバーではなくなりました。',
-  'session.workspaceChanged': 'ワークスペースが別のタブまたはウィンドウで切り替えられました。何も保存されていません。',
+  'session.workspaceChanged':
+    'ワークスペースが別のタブまたはウィンドウで切り替えられました。何も保存されていません。',
   'session.workspaceChangedTitle': '別のタブでワークスペースが切り替わりました',
   'session.workspaceChangedBody':
     'このタブには「{name}」が表示されていますが、ワークスペースは別のタブまたはウィンドウで切り替えられました。何も保存されていません。',

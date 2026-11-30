@@ -655,23 +655,39 @@ export type PlatformAuditEntryInput = Omit<
 
 /** Closed release actions; existing after-commit callers retain their non-throwing contract. */
 export const RELEASE_ACTIONS = [
-  'release.imported', 'release.reviewed', 'release.translation_reviewed',
-  'release.deployment_recorded', 'release.published', 'release.withdrawn',
+  'release.imported',
+  'release.reviewed',
+  'release.translation_reviewed',
+  'release.deployment_recorded',
+  'release.published',
+  'release.withdrawn',
 ] as const satisfies ReadonlyArray<PlatformAuditAction>
 
-const releaseAuditSchema = z.strictObject({
-  action: z.enum(RELEASE_ACTIONS),
-  entityId: identifierSchema,
-  operationId: identifierSchema,
-  operationHash: z.string().regex(/^[a-f0-9]{64}$/).optional(),
-  versionId: identifierSchema.optional(),
-  locale: z.enum(LOCALE_TAGS).optional(),
-  sourceHash: z.string().regex(/^[a-f0-9]{64}$/).optional(),
-  generation: z.number().int().nonnegative().safe().optional(),
-  reason: z.enum(['sensitive', 'inaccurate', 'other']).optional(),
-}).refine((entry) => entry.action === 'release.translation_reviewed'
-  ? entry.locale !== undefined && entry.versionId !== undefined && entry.sourceHash !== undefined
-  : entry.locale === undefined)
+const releaseAuditSchema = z
+  .strictObject({
+    action: z.enum(RELEASE_ACTIONS),
+    entityId: identifierSchema,
+    operationId: identifierSchema,
+    operationHash: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
+    versionId: identifierSchema.optional(),
+    locale: z.enum(LOCALE_TAGS).optional(),
+    sourceHash: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
+    generation: z.number().int().nonnegative().safe().optional(),
+    reason: z.enum(['sensitive', 'inaccurate', 'other']).optional(),
+  })
+  .refine((entry) =>
+    entry.action === 'release.translation_reviewed'
+      ? entry.locale !== undefined &&
+        entry.versionId !== undefined &&
+        entry.sourceHash !== undefined
+      : entry.locale === undefined,
+  )
 
 /** Validate and construct only; the bounded repositories execute this with their mutations. */
 export function preparePlatformAudit(
@@ -680,17 +696,27 @@ export function preparePlatformAudit(
   entry: z.input<typeof releaseAuditSchema>,
 ) {
   const parsedActor = platformActorSchema.parse(actor)
-  if (parsedActor.actorKind !== 'human' || resolvePlatformRole(parsedActor.role) !== 'admin') {
+  if (
+    parsedActor.actorKind !== 'human' ||
+    resolvePlatformRole(parsedActor.role) !== 'admin'
+  ) {
     throw new Error('Release audit requires a platform admin.')
   }
   const parsed = releaseAuditSchema.parse(entry)
   const { action, entityId, ...metadata } = parsed
   return db.insert(platformAuditLog).values({
     // The principal audit row is the durable operation claim; retries cannot reapply an old id.
-    id: action === 'release.deployment_recorded' ? `${parsed.operationId}:receipt` : parsed.operationId,
-    actorUserId: parsedActor.userId, actorKind: parsedActor.actorKind,
-    actorRole: resolvePlatformRole(parsedActor.role), tokenId: null,
-    action, entityId, entityType: entityTypeForAction(action),
+    id:
+      action === 'release.deployment_recorded'
+        ? `${parsed.operationId}:receipt`
+        : parsed.operationId,
+    actorUserId: parsedActor.userId,
+    actorKind: parsedActor.actorKind,
+    actorRole: resolvePlatformRole(parsedActor.role),
+    tokenId: null,
+    action,
+    entityId,
+    entityType: entityTypeForAction(action),
     changes: { before: null, after: metadata },
   })
 }

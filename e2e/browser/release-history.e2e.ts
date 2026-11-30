@@ -80,7 +80,7 @@ test('reads published releases with a real session, retries and switches exact-v
     })
     async function discoverReleaseLink() {
       await sections.getByRole('link', { name: 'Profile', exact: true }).focus()
-      for (let index = 0; index < 7; index++)
+      for (let index = 0; index < 8; index++)
         await page.keyboard.press(tabNavigationKey())
       await expect(releaseLink).toBeFocused()
       await expect

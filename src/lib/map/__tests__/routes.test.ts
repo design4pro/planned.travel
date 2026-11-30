@@ -24,9 +24,9 @@ describe('routeCollection', () => {
     const collection = routeCollection(days)
 
     expect(collection.features).toHaveLength(2)
-    expect(collection.features.map((feature) => feature.properties.day)).toEqual(
-      [1, 2],
-    )
+    expect(
+      collection.features.map((feature) => feature.properties.day),
+    ).toEqual([1, 2])
   })
 
   it('orders features chronologically whatever order it is handed', () => {
@@ -52,9 +52,9 @@ describe('routeCollection', () => {
   })
 
   it('draws nothing for a day with one stop — a single stop has no route', () => {
-    expect(routeCollection([{ dayNumber: 1, points: [SENSOJI] }]).features).toEqual(
-      [],
-    )
+    expect(
+      routeCollection([{ dayNumber: 1, points: [SENSOJI] }]).features,
+    ).toEqual([])
     expect(routeCollection([{ dayNumber: 1, points: [] }]).features).toEqual([])
   })
 

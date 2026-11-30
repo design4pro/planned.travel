@@ -14,6 +14,49 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Jeszcze nie zaplanowano',
+  'gallery.publish.submit': 'Wyślij do oceny',
+  'gallery.publish.loadFailed': 'Nie udało się wczytać publikacji.',
+  'gallery.publish.dialogTitle': 'Udostępnij tę podróż społeczności',
+  'gallery.publish.neverShared': 'Jeszcze nie udostępniono',
+  'gallery.publish.inReview': 'W trakcie oceny',
+  'gallery.publish.preparing': 'Przygotowywanie do oceny',
+  'gallery.publish.preparationFailed': 'Przygotowanie nie powiodło się',
+  'gallery.publish.preparingUpdate':
+    'Wersja {live} jest publiczna; wersja {pending} jest przygotowywana do oceny.',
+  'gallery.publish.failedUpdate':
+    'Wersja {live} jest publiczna; przygotowanie wersji {pending} nie powiodło się.',
+  'gallery.publish.changesRequested': 'Poproszono o zmiany',
+  'gallery.publish.published': 'Opublikowano',
+  'gallery.publish.withdrawn': 'Wycofano',
+  'gallery.publish.liveAndPending':
+    'Wersja {live} jest publiczna; wersja {pending} jest oceniana.',
+  'gallery.publish.stalePreview':
+    'Podróż się zmieniła lub podgląd wygasł. Sprawdź nowy podgląd przed wysłaniem.',
+  'gallery.publish.quotaExceeded':
+    'Osiągnięto limit publikacji. Wycofaj inną publikację, aby zwolnić miejsce.',
+  'gallery.publish.storageFull':
+    'Za mało miejsca w obszarze roboczym na przygotowanie publikacji.',
+  'gallery.publish.submitFailed':
+    'Nie udało się wysłać podróży. Spróbuj ponownie.',
+  'gallery.publish.saved': 'Zaktualizowano publikację.',
+  'gallery.publish.retry': 'Spróbuj ponownie',
+  'gallery.publish.submitted': 'Wysłano',
+  'gallery.publish.curatorNote': 'Uwaga kuratora',
+  'gallery.publish.copyLink': 'Kopiuj link',
+  'gallery.publish.linkCopied': 'Skopiowano link',
+  'gallery.publish.copyFailed':
+    'Nie udało się skopiować linku. Spróbuj ponownie.',
+  'gallery.publish.adminOnly':
+    'Podróż może wysłać administrator obszaru roboczego.',
+  'gallery.publish.update': 'Opublikuj aktualizację',
+  'gallery.publish.withdraw': 'Wycofaj',
+  'gallery.publish.withdrawConfirm':
+    'Wycofanie blokuje nowych czytelników. Zapisanych, pobranych ani buforowanych kopii nie można cofnąć.',
+  'gallery.publish.confirmWithdrawal': 'Potwierdź wycofanie',
+  'gallery.publish.cancel': 'Anuluj',
+  'gallery.publish.saving': 'Zapisywanie…',
+
   'gallery.publish.expired':
     'Ten podgląd wygasł. Przed potwierdzeniem wygeneruj nowy podgląd.',
   'gallery.publish.title': 'Podgląd galerii',
@@ -481,6 +524,7 @@ const messages = {
     'Prognoza: {figures} (maks. {max}, min. {min})',
   'plan.weather.badge.unavailable': 'Pogoda niedostępna dla tego dnia',
   'plan.weather.badge.loading': 'Wczytywanie pogody',
+  'plan.weather.badge.recordedLabel': 'Zarejestrowano',
   'plan.weather.badge.recorded': 'Zarejestrowano: maks. {max}, min. {min}',
   'plan.weather.badge.recordedHigh': 'Zarejestrowano: maks. {max}',
   'plan.weather.badge.recordedLow': 'Zarejestrowano: min. {min}',
@@ -504,11 +548,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Opady',
   'plan.weather.panel.precipitationTypical': 'Typowe opady dziennie',
   'plan.weather.panel.probability': '{percent} szans',
-  'plan.weather.panel.wind': 'Wiatr',
+  'plan.weather.panel.maximumWind': 'Maksymalna prędkość wiatru',
+  'plan.weather.panel.meanWind': 'Średnia prędkość wiatru',
   'plan.weather.panel.sunrise': 'Wschód słońca',
   'plan.weather.panel.sunset': 'Zachód słońca',
   'plan.weather.panel.noSunrise': 'Brak wschodu słońca',
   'plan.weather.panel.noSunset': 'Brak zachodu słońca',
+  'plan.weather.panel.sunsetNextDay': '(następnego dnia)',
   'plan.weather.panel.slots': 'W ciągu dnia',
   'plan.weather.panel.slot.night': 'Noc',
   'plan.weather.panel.slot.morning': 'Rano',
@@ -659,6 +705,22 @@ const messages = {
   'invite.refusal.changed': 'Ktoś inny zmienił link. Wyświetlamy aktualny.',
   'invite.announce.recovered':
     'Wyświetlamy aktualne ustawienia linku. Sprawdź je przed kolejną zmianą.',
+  'plan.dayDetail.label': 'Szczegóły: {day}',
+  'plan.dayDetail.minimise': 'Zwiń szczegóły dnia',
+  'plan.dayDetail.expand': 'Rozwiń szczegóły dnia',
+  'plan.dayDetail.close': 'Zamknij szczegóły dnia',
+  'plan.dayDetail.undated': 'Nie ustalono dat',
+  'plan.dayDetail.stays': 'Pobyty',
+  'plan.dayDetail.addStay': 'Dodaj pobyt',
+  'plan.dayDetail.noStay': 'Brak pobytu na ten dzień',
+  'plan.dayDetail.noConfirmation': 'Brak numeru potwierdzenia',
+  'plan.dayDetail.notes': 'Notatki',
+  'plan.dayDetail.noNotes': 'Brak notatek na ten dzień',
+  'plan.dayDetail.reservations': 'Rezerwacje',
+  'plan.dayDetail.noReservations': 'Brak rezerwacji na ten dzień',
+  'plan.dayDetail.readError': 'Nie udało się wczytać szczegółów rezerwacji.',
+  'plan.dayDetail.retry': 'Ponów',
+  'plan.dayDetail.gone': 'Ten dzień nie jest już dostępny.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

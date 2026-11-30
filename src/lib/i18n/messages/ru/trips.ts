@@ -14,6 +14,49 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Пока не запланировано',
+  'gallery.publish.submit': 'Отправить на проверку',
+  'gallery.publish.loadFailed': 'Не удалось загрузить публикацию.',
+  'gallery.publish.dialogTitle': 'Поделиться поездкой с сообществом',
+  'gallery.publish.neverShared': 'Ещё не опубликовано',
+  'gallery.publish.inReview': 'На проверке',
+  'gallery.publish.preparing': 'Подготовка к проверке',
+  'gallery.publish.preparationFailed': 'Ошибка подготовки',
+  'gallery.publish.preparingUpdate':
+    'Версия {live} доступна всем; версия {pending} готовится к проверке.',
+  'gallery.publish.failedUpdate':
+    'Версия {live} доступна всем; подготовка версии {pending} не удалась.',
+  'gallery.publish.changesRequested': 'Запрошены изменения',
+  'gallery.publish.published': 'Опубликовано',
+  'gallery.publish.withdrawn': 'Отозвано',
+  'gallery.publish.liveAndPending':
+    'Версия {live} доступна всем; версия {pending} на проверке.',
+  'gallery.publish.stalePreview':
+    'Поездка изменилась или срок предпросмотра истёк. Перед отправкой проверьте новый предпросмотр.',
+  'gallery.publish.quotaExceeded':
+    'Достигнут лимит публикаций. Отзовите другую публикацию, чтобы освободить место.',
+  'gallery.publish.storageFull':
+    'Недостаточно места в рабочем пространстве для подготовки публикации.',
+  'gallery.publish.submitFailed':
+    'Не удалось отправить поездку. Повторите попытку.',
+  'gallery.publish.saved': 'Публикация обновлена.',
+  'gallery.publish.retry': 'Повторить',
+  'gallery.publish.submitted': 'Отправлено',
+  'gallery.publish.curatorNote': 'Примечание редактора',
+  'gallery.publish.copyLink': 'Копировать ссылку',
+  'gallery.publish.linkCopied': 'Ссылка скопирована',
+  'gallery.publish.copyFailed':
+    'Не удалось скопировать ссылку. Повторите попытку.',
+  'gallery.publish.adminOnly':
+    'Администратор рабочего пространства может отправить поездку.',
+  'gallery.publish.update': 'Опубликовать обновление',
+  'gallery.publish.withdraw': 'Отозвать',
+  'gallery.publish.withdrawConfirm':
+    'Отзыв блокирует новых читателей. Сохранённые, скачанные и кешированные копии отозвать нельзя.',
+  'gallery.publish.confirmWithdrawal': 'Подтвердить отзыв',
+  'gallery.publish.cancel': 'Отмена',
+  'gallery.publish.saving': 'Сохранение…',
+
   'gallery.publish.expired':
     'Срок действия предпросмотра истёк. Перед подтверждением создайте новый.',
   'gallery.publish.title': 'Предпросмотр галереи',
@@ -476,6 +519,7 @@ const messages = {
     'Прогноз: {figures} (максимум {max}, минимум {min})',
   'plan.weather.badge.unavailable': 'Погода на этот день недоступна',
   'plan.weather.badge.loading': 'Загрузка погоды',
+  'plan.weather.badge.recordedLabel': 'Зафиксировано',
   'plan.weather.badge.recorded': 'Зафиксировано: максимум {max}, минимум {min}',
   'plan.weather.badge.recordedHigh': 'Зафиксировано: максимум {max}',
   'plan.weather.badge.recordedLow': 'Зафиксировано: минимум {min}',
@@ -499,11 +543,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Осадки',
   'plan.weather.panel.precipitationTypical': 'Типичные осадки за день',
   'plan.weather.panel.probability': 'вероятность {percent}',
-  'plan.weather.panel.wind': 'Ветер',
+  'plan.weather.panel.maximumWind': 'Максимальная скорость ветра',
+  'plan.weather.panel.meanWind': 'Средняя скорость ветра',
   'plan.weather.panel.sunrise': 'Восход',
   'plan.weather.panel.sunset': 'Закат',
   'plan.weather.panel.noSunrise': 'Нет восхода',
   'plan.weather.panel.noSunset': 'Нет заката',
+  'plan.weather.panel.sunsetNextDay': '(на следующий день)',
   'plan.weather.panel.slots': 'В течение дня',
   'plan.weather.panel.slot.night': 'Ночь',
   'plan.weather.panel.slot.morning': 'Утро',
@@ -657,6 +703,22 @@ const messages = {
   'invite.refusal.changed': 'Кто-то изменил ссылку. Показана текущая.',
   'invite.announce.recovered':
     'Показаны текущие настройки ссылки. Проверьте их перед следующим изменением.',
+  'plan.dayDetail.label': 'Подробности: {day}',
+  'plan.dayDetail.minimise': 'Свернуть подробности дня',
+  'plan.dayDetail.expand': 'Развернуть подробности дня',
+  'plan.dayDetail.close': 'Закрыть подробности дня',
+  'plan.dayDetail.undated': 'Даты не заданы',
+  'plan.dayDetail.stays': 'Проживание',
+  'plan.dayDetail.addStay': 'Добавить проживание',
+  'plan.dayDetail.noStay': 'На этот день нет проживания',
+  'plan.dayDetail.noConfirmation': 'Нет номера подтверждения',
+  'plan.dayDetail.notes': 'Заметки',
+  'plan.dayDetail.noNotes': 'На этот день нет заметок',
+  'plan.dayDetail.reservations': 'Бронирования',
+  'plan.dayDetail.noReservations': 'На этот день нет бронирований',
+  'plan.dayDetail.readError': 'Не удалось загрузить подробности бронирований.',
+  'plan.dayDetail.retry': 'Повторить',
+  'plan.dayDetail.gone': 'Этот день больше недоступен.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

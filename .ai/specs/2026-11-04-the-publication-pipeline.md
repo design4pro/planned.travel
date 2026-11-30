@@ -1,16 +1,16 @@
 # The publication pipeline
 
-| Field | Value |
-| --- | --- |
-| **Status** | ready |
-| **Issue** | none |
-| **Spec PR** | #1846 |
-| **Implementation** | none |
-| **Plan** | 13-S1 (docs/plans/13-community-gallery.md) |
+| Field              | Value                                      |
+| ------------------ | ------------------------------------------ |
+| **Status**         | ready                                      |
+| **Issue**          | none                                       |
+| **Spec PR**        | #1846                                      |
+| **Implementation** | none                                       |
+| **Plan**           | 13-S1 (docs/plans/13-community-gallery.md) |
 
 ## TLDR
 
-Plan stage 13-S1 in `docs/plans/13-community-gallery.md` establishes a workspace-admin submission pipeline for a reviewed gallery publication. No gallery publication implementation exists today. It stores an explicitly selected, tenant-isolated snapshot and provides an unmounted publish dialog; subsequent stages mount the dialog, curate and expose the gallery.
+Plan stage 13-S1 in `docs/plans/13-community-gallery.md` establishes a workspace-admin submission pipeline for a reviewed gallery publication. The private preview foundation and unmounted publication dialog are implemented; lifecycle callbacks remain caller-owned until the runtime slices land. It stores an explicitly selected, tenant-isolated snapshot and provides an unmounted publish dialog; subsequent stages mount the dialog, curate and expose the gallery.
 
 ## Problem
 
@@ -75,40 +75,42 @@ Prefill title from the trip. Show the submitted date and summary during review; 
 
 Add these English keys under `trips.gallery.publish` and equivalent translations in every supported locale, following the i18n skill. Names may be grouped in the existing namespace but all meanings and states must exist:
 
-| Key | English |
-| --- | --- |
-| `title` | Share this trip with the community |
-| `publicFields` | Your title, summary, display name, country codes, day titles, place names and categories, and any place coordinates may be public. Dates are included only if you choose them. |
-| `privateFields` | Travellers, notes, files, costs and reservations are not included. |
-| `freeTextWarning` | Check the title, summary, display name, day titles and place names for personal information before submitting. |
-| `publicTitle` | Public title |
-| `summary` | Summary |
-| `attribution` | Display name |
-| `showDates` | Include trip dates |
-| `preview` | Preview what will be shared |
-| `stalePreview` | This trip changed. Review the updated preview before submitting. |
-| `submit` | Submit for review |
-| `submitAgain` | Submit again |
-| `inReview` | In review |
-| `changesRequested` | Changes requested |
-| `published` | Published |
-| `withdrawn` | Withdrawn |
-| `liveAndPending` | Version {live} is live; version {pending} is in review. |
-| `update` | Publish an update |
-| `withdraw` | Withdraw |
-| `withdrawConfirm` | New readers will no longer have access after withdrawal. Saved and previously downloaded copies may remain. |
-| `retry` | Try again |
-| `captureFailed` | We could not prepare this submission. Try again. |
-| `tooLarge` | This trip is too large to submit for review. |
-| `adminOnly` | A workspace admin can submit a trip. |
-| `copyLink` | Copy link |
-| `linkCopied` | Link copied |
-| `loadFailed` | We could not load the publication. |
-| `required` | This field is required. |
-| `saving` | Saving… |
-| `cancel` | Cancel |
+| Key                | English                                                                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `title`            | Share this trip with the community                                                                                                                                             |
+| `publicFields`     | Your title, summary, display name, country codes, day titles, place names and categories, and any place coordinates may be public. Dates are included only if you choose them. |
+| `privateFields`    | Travellers, notes, files, costs and reservations are not included.                                                                                                             |
+| `freeTextWarning`  | Check the title, summary, display name, day titles and place names for personal information before submitting.                                                                 |
+| `publicTitle`      | Public title                                                                                                                                                                   |
+| `summary`          | Summary                                                                                                                                                                        |
+| `attribution`      | Display name                                                                                                                                                                   |
+| `showDates`        | Include trip dates                                                                                                                                                             |
+| `preview`          | Preview what will be shared                                                                                                                                                    |
+| `stalePreview`     | This trip changed. Review the updated preview before submitting.                                                                                                               |
+| `submit`           | Submit for review                                                                                                                                                              |
+| `submitAgain`      | Submit again                                                                                                                                                                   |
+| `inReview`         | In review                                                                                                                                                                      |
+| `changesRequested` | Changes requested                                                                                                                                                              |
+| `published`        | Published                                                                                                                                                                      |
+| `withdrawn`        | Withdrawn                                                                                                                                                                      |
+| `liveAndPending`   | Version {live} is live; version {pending} is in review.                                                                                                                        |
+| `update`           | Publish an update                                                                                                                                                              |
+| `withdraw`         | Withdraw                                                                                                                                                                       |
+| `withdrawConfirm`  | New readers will no longer have access after withdrawal. Saved and previously downloaded copies may remain.                                                                    |
+| `retry`            | Try again                                                                                                                                                                      |
+| `captureFailed`    | We could not prepare this submission. Try again.                                                                                                                               |
+| `tooLarge`         | This trip is too large to submit for review.                                                                                                                                   |
+| `adminOnly`        | A workspace admin can submit a trip.                                                                                                                                           |
+| `copyLink`         | Copy link                                                                                                                                                                      |
+| `linkCopied`       | Link copied                                                                                                                                                                    |
+| `loadFailed`       | We could not load the publication.                                                                                                                                             |
+| `required`         | This field is required.                                                                                                                                                        |
+| `saving`           | Saving…                                                                                                                                                                        |
+| `cancel`           | Cancel                                                                                                                                                                         |
 
 Reuse existing localized generic validation and loading messages wherever they already express these meanings; otherwise provide localized maximum-length errors for 120, 280 and 80 characters in all locales. Preserve entered text on validation errors. Avoid inventing a new pricing promise. The implementation adds any necessary interpolation and validation variants to all 23 locales in the same change.
+
+Implementation note (#1889): `components/gallery/publish-dialog.tsx` composes the private preview with caller-owned load, submit, withdraw and retry callbacks. `publication-status.ts` distinguishes preparation, review and live updates. No route mounts it; component and browser-harness checks do not replace the later mounted visual and manual screen-reader acceptance.
 
 ## Failure and security cases
 
@@ -141,23 +143,22 @@ Before final workspace erasure, preserve an erasure ledger that survives the wor
 
 Additional English copy (translate to every locale): `preparing`: “Preparing for review”; `preparationFailed`: “Preparation failed”; `quotaExceeded`: “Publication limit reached. Withdraw another publication to free a slot.”; `storageFull`: “Not enough workspace storage to prepare this publication.”; `captureUnavailable`: “We could not submit this trip. Try again.”
 
-
 Accessibility: provide `DialogTitle`, intentional initial focus, trapped Tab/Shift+Tab, Escape and close, focus restoration and usable scrolling at 360px and zoom. Keep focus within a withdrawal confirmation and return focus to its control on cancel. Bind errors to fields with `aria-describedby` and `aria-invalid`; focus the error summary or first invalid field on submit failure and announce asynchronous changes once without relying on colour. Explain admin-only access to keyboard and screen-reader users, not solely via a disabled control's tooltip. Component tests exercise keyboard, focus, errors and status announcements; the later mounted stage includes manual screen-reader and visual checks.
 
 Additional copy: `preparingUpdate`: “Your update is being prepared. The previous version is still live.”; `reviewingUpdate`: “Your update is in review. The previous version is still live.”; `failedUpdate`: “Your update could not be prepared. The previous version is still live.”; `publishAgain`: “Publish again”. Translate all keys in every locale.
 
 ## Resolved assumptions (autonomous defaults)
 
-| # | Question | Applied default | Why |
-| --- | --- | --- | --- |
-| 1 | What ships in this stage? | Scoped pipeline and unmounted dialog, not curation or public gallery. | Product owner specialist, high confidence: the plan separates later stages. |
-| 2 | What quota defaults apply? | 1 / 10 / 100 / unlimited for free / starter / pro / business, with existing overrides. | Product owner specialist, medium confidence: matches existing `journeys` operational limits. |
-| 3 | How are tenant, queue and storage boundaries handled? | Scoped repository, durable work, version fencing and ADR 0050 storage accounting. | Security and tenancy specialist, high confidence: the plan's unscoped row and object-first write violate current contracts. |
-| 4 | What replaces the missing foundations? | Include additive schema and quota integration in this design. | Software architect specialist, high confidence: searches found neither prerequisite in the repository. |
-| 5 | When is source data frozen? | Capture a bounded coherent D1 snapshot atomically with submission; copy that frozen document asynchronously. | Security specialist, medium confidence, settling disagreement with architect: mixed-time capture can publish a combination that never existed. |
-| 6 | Is the stage complete and sliceable? | Approve. | Product owner specialist, high confidence, round 2: scope, same-version retry and preparation states are explicit. |
-| 7 | Are architecture and module seams implementable? | Approve, subject to the specified fail-closed D1 tests. | Software architect specialist, medium confidence, round 2; independent narrow review approved the atomic authorization correction with high confidence. |
-| 8 | Are tenancy, erasure and publication boundaries safe to implement? | Approve. | Security and tenancy specialist, high confidence: final narrow review accepted persistent fences and atomic authorization after two rounds of revisions. |
-| 9 | Is the dialog accessible to implement? | Approve. | Accessibility specialist, high confidence, round 2: keyboard, focus, error and announcement requirements are explicit. |
-| 11 | How is informed snapshot consent preserved across edits? | Show the complete authorized preview and atomically compare its canonical bytes at submit; stale previews require renewed confirmation. | Independent PR reviewer approved the corrected preview, atomic comparison and bounded preview-record lifecycle; this prevents unseen content from being submitted and retains deletion guarantees. |
-| 10 | Is the disclosure and dialog flow specified? | Approve. | UX specialist, high confidence: final check accepted the loading, progress and localized validation conditions. |
+| #   | Question                                                           | Applied default                                                                                                                         | Why                                                                                                                                                                                                |
+| --- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | What ships in this stage?                                          | Scoped pipeline and unmounted dialog, not curation or public gallery.                                                                   | Product owner specialist, high confidence: the plan separates later stages.                                                                                                                        |
+| 2   | What quota defaults apply?                                         | 1 / 10 / 100 / unlimited for free / starter / pro / business, with existing overrides.                                                  | Product owner specialist, medium confidence: matches existing `journeys` operational limits.                                                                                                       |
+| 3   | How are tenant, queue and storage boundaries handled?              | Scoped repository, durable work, version fencing and ADR 0050 storage accounting.                                                       | Security and tenancy specialist, high confidence: the plan's unscoped row and object-first write violate current contracts.                                                                        |
+| 4   | What replaces the missing foundations?                             | Include additive schema and quota integration in this design.                                                                           | Software architect specialist, high confidence: searches found neither prerequisite in the repository.                                                                                             |
+| 5   | When is source data frozen?                                        | Capture a bounded coherent D1 snapshot atomically with submission; copy that frozen document asynchronously.                            | Security specialist, medium confidence, settling disagreement with architect: mixed-time capture can publish a combination that never existed.                                                     |
+| 6   | Is the stage complete and sliceable?                               | Approve.                                                                                                                                | Product owner specialist, high confidence, round 2: scope, same-version retry and preparation states are explicit.                                                                                 |
+| 7   | Are architecture and module seams implementable?                   | Approve, subject to the specified fail-closed D1 tests.                                                                                 | Software architect specialist, medium confidence, round 2; independent narrow review approved the atomic authorization correction with high confidence.                                            |
+| 8   | Are tenancy, erasure and publication boundaries safe to implement? | Approve.                                                                                                                                | Security and tenancy specialist, high confidence: final narrow review accepted persistent fences and atomic authorization after two rounds of revisions.                                           |
+| 9   | Is the dialog accessible to implement?                             | Approve.                                                                                                                                | Accessibility specialist, high confidence, round 2: keyboard, focus, error and announcement requirements are explicit.                                                                             |
+| 11  | How is informed snapshot consent preserved across edits?           | Show the complete authorized preview and atomically compare its canonical bytes at submit; stale previews require renewed confirmation. | Independent PR reviewer approved the corrected preview, atomic comparison and bounded preview-record lifecycle; this prevents unseen content from being submitted and retains deletion guarantees. |
+| 10  | Is the disclosure and dialog flow specified?                       | Approve.                                                                                                                                | UX specialist, high confidence: final check accepted the loading, progress and localized validation conditions.                                                                                    |

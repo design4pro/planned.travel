@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "sources": {
+    "cloudflare/skills": {
+      "sourceType": "github",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a"
+    },
+    "polarsource/agent-toolkit": {
+      "sourceType": "github",
+      "commit": "fba8c706ce5a09bd64fd6c7df015b9e4af53ecc9"
+    }
+  }
+}

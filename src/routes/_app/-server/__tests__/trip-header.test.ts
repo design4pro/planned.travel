@@ -72,11 +72,18 @@ describe('trip header read result', () => {
     const categories = await import('#/server/repos/categories')
     const payload = await loadTripPlan({ data: { tripId: trip.id } })
     expect(payload.categories).toHaveLength(8)
-    for (const row of await categories.listCategories(tenant.scope)) await categories.deleteCategory(tenant.scope, row.id)
-    expect((await loadTripPlan({ data: { tripId: trip.id } })).categories).toEqual([])
-    const preparation = vi.spyOn(await import('#/server/repos'), 'ensureDefaultCategories').mockRejectedValueOnce(new Error('initialization unavailable'))
+    for (const row of await categories.listCategories(tenant.scope))
+      await categories.deleteCategory(tenant.scope, row.id)
+    expect(
+      (await loadTripPlan({ data: { tripId: trip.id } })).categories,
+    ).toEqual([])
+    const preparation = vi
+      .spyOn(await import('#/server/repos'), 'ensureDefaultCategories')
+      .mockRejectedValueOnce(new Error('initialization unavailable'))
     try {
-      await expect(loadTripPlan({ data: { tripId: trip.id } })).rejects.toThrow('initialization unavailable')
+      await expect(loadTripPlan({ data: { tripId: trip.id } })).rejects.toThrow(
+        'initialization unavailable',
+      )
     } finally {
       preparation.mockRestore()
     }

@@ -12,14 +12,18 @@ import { FeedbackWidget } from '#/components/layout/feedback-widget'
 import { TooltipProvider } from '#/components/ui'
 import { RootErrorBoundary } from '#/components/layout/error-state'
 import { RootNotFound } from '#/components/layout/not-found'
-import { FONT_PRECONNECT_ORIGINS, FONT_STYLESHEET_HREF } from '#/lib/fonts'
+import {
+  APP_FONT_STYLESHEET_HREFS,
+  FONT_PRECONNECT_ORIGINS,
+  PUBLIC_FONT_STYLESHEET_HREF,
+} from '#/lib/fonts'
 import {
   DEFAULT_LOCALE,
   I18nProvider,
   loadCatalogue,
   RECOVERY_CATALOGUES,
 } from '#/lib/i18n'
-import { themeBootstrapScript } from '#/lib/theme'
+import { themeBootstrapScript, themeColorFallback } from '#/lib/theme'
 import { wideLayoutBootstrapScript } from '#/lib/wide-layout'
 import { takeWorkspaceDocumentFetch } from '#/lib/workspace-claim-store'
 import { negotiateRequestLocale } from '#/server/fns/locale'
@@ -112,7 +116,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
   staleTime: Number.POSITIVE_INFINITY,
   /** The document carries one visitor's language; no shared cache may reuse it. */
   headers: () => ({ vary: 'accept-language, cookie' }),
-  head: ({ loaderData }) => ({
+  head: ({ loaderData, matches }) => ({
     meta: [
       { charSet: 'utf-8' },
       {
@@ -127,16 +131,6 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { name: 'mobile-web-app-capable', content: 'yes' },
       { name: 'format-detection', content: 'telephone=no' },
       { name: 'color-scheme', content: 'light dark' },
-      {
-        name: 'theme-color',
-        content: '#faf9f7',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        name: 'theme-color',
-        content: '#121211',
-        media: '(prefers-color-scheme: dark)',
-      },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: SITE_NAME },
       { property: 'og:title', content: TITLE },
@@ -151,17 +145,18 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { name: 'twitter:description', content: DESCRIPTION },
     ],
     links: [
-      // Both origins warmed before the stylesheet is parsed, then the one
-      // request that carries every script the product can render. The URL and
-      // the origins are data in `src/lib/fonts.ts`; there is exactly one copy of
-      // them in the repo, because it and the stacks in `tokens.css` have to name
-      // the same eight families or a script silently loses its face.
+      // Warm both origins before requesting the primary and script faces.
       ...FONT_PRECONNECT_ORIGINS.map(({ href, crossOrigin }) => ({
         rel: 'preconnect',
         href,
         crossOrigin,
       })),
-      { rel: 'stylesheet', href: FONT_STYLESHEET_HREF },
+      ...(matches.some(
+        ({ routeId }: { routeId: string }) => routeId === '/_app',
+      )
+        ? APP_FONT_STYLESHEET_HREFS
+        : [PUBLIC_FONT_STYLESHEET_HREF]
+      ).map((href) => ({ rel: 'stylesheet', href })),
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', href: FAVICON_HREF, type: 'image/svg+xml' },
       {
@@ -191,7 +186,8 @@ export function RootDocument({ children }: { children: ReactNode }) {
     // the negotiated locale and must match byte for byte after hydration.
     <html lang={locale} dir={dir} suppressHydrationWarning>
       <head>
-        {/* First thing in <head>: commits the right palette with frame one. */}
+        {/* The bootstrap owns the live meta so React never hydrates a changed value. */}
+        <noscript dangerouslySetInnerHTML={{ __html: themeColorFallback }} />
         <script
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: themeBootstrapScript }}

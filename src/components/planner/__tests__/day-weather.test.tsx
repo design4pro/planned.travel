@@ -222,24 +222,82 @@ describe('DayWeatherBadge', () => {
     badge(recorded())
 
     expect(
-      screen.getByRole('button', { name: 'Recorded: high 8°C, low 2°C' }),
+      screen.getByRole('button', {
+        name: 'Recorded: high 8°C, low 2°C, 8°/2°C',
+      }),
     ).toBeDefined()
     expect(screen.queryByRole('button', { name: /^Forecast/ })).toBeNull()
   })
+
+  it('includes the exact recorded temperature pair in the accessible name', () => {
+    badge(recorded())
+
+    const button = screen.getByRole('button', { name: /^Recorded/ })
+    expect(button.getAttribute('aria-label')).toContain('8°/2°C')
+  })
+
+  it('visibly distinguishes recorded weather from an identical forecast without a condition', () => {
+    render(
+      <>
+        <DayWeatherBadge
+          weather={recorded()}
+          unit="metric"
+          dateLabel={DATE_LABEL}
+        />
+        <DayWeatherBadge
+          weather={{
+            dayId: 'd2',
+            status: 'ok',
+            reading: { ...READING, symbol: null, tempMaxC: 8.4, tempMinC: 1.9 },
+          }}
+          unit="metric"
+          dateLabel={DATE_LABEL}
+        />
+      </>,
+    )
+
+    const recordedButton = screen.getByRole('button', { name: /^Recorded/ })
+    const forecastButton = screen.getByRole('button', { name: /^Forecast/ })
+    expect(within(recordedButton).getByText('Recorded')).toBeDefined()
+    expect(within(forecastButton).queryByText('Recorded')).toBeNull()
+    expect(recordedButton.textContent).toContain('8°/2°C')
+    expect(forecastButton.textContent).toContain('8°/2°C')
+  })
+
+  it.each([
+    ['Recorded', recorded({ ...RECORDED, tempMaxC: null })],
+    ['Estimate', estimate({ ...ESTIMATE, tempMaxC: null })],
+  ] as const)(
+    'labels the lone low on a %s badge in Fahrenheit',
+    (kind, weather) => {
+      badge(weather, 'imperial')
+
+      const button = screen.getByRole('button', {
+        name: new RegExp(`^${kind}.*low 35°F`, 'i'),
+      })
+      expect(within(button).getByText('Low')).toBeDefined()
+      expect(button.textContent).toContain('35°F')
+    },
+  )
 
   it('draws a recorded day in Fahrenheit for an imperial reader', () => {
     badge(recorded(), 'imperial')
 
     expect(
-      screen.getByRole('button', { name: 'Recorded: high 47°F, low 35°F' }),
+      screen.getByRole('button', {
+        name: 'Recorded: high 47°F, low 35°F, 47°/35°F',
+      }),
     ).toBeDefined()
   })
 
   it('names the one temperature a recorded day has, and never draws the other as a zero', () => {
     badge(recorded({ ...RECORDED, tempMinC: null }))
 
-    const button = screen.getByRole('button', { name: 'Recorded: high 8°C' })
-    expect(button.textContent).toBe('8°C')
+    const button = screen.getByRole('button', {
+      name: 'Recorded: high 8°C, 8°C',
+    })
+    expect(within(button).getByText('High')).toBeDefined()
+    expect(button.textContent).toContain('8°C')
   })
 
   it('draws a recorded day with neither temperature as the unavailable dash, never as a zero', () => {
@@ -257,7 +315,7 @@ describe('DayWeatherBadge', () => {
 
     expect(
       screen.getByRole('button', {
-        name: 'Estimate: typical high 8°C, low 2°C',
+        name: 'Estimate: typical high 8°C, low 2°C, ≈8°/2°C',
       }),
     ).toBeDefined()
     expect(screen.queryByRole('button', { name: /^Forecast/ })).toBeNull()
@@ -269,7 +327,7 @@ describe('DayWeatherBadge', () => {
 
     expect(
       screen.getByRole('button', {
-        name: 'Estimate: typical high 47°F, low 35°F',
+        name: 'Estimate: typical high 47°F, low 35°F, ≈47°/35°F',
       }),
     ).toBeDefined()
   })
@@ -298,9 +356,10 @@ describe('DayWeatherBadge', () => {
     badge(estimate({ ...ESTIMATE, tempMinC: null }))
 
     const button = screen.getByRole('button', {
-      name: 'Estimate: typical high 8°C',
+      name: 'Estimate: typical high 8°C, ≈8°C',
     })
-    expect(button.textContent).toBe('≈8°C')
+    expect(within(button).getByText('High')).toBeDefined()
+    expect(button.textContent).toContain('≈8°C')
   })
 
   it('draws an estimate with neither temperature as the unavailable dash, never as a zero', () => {
@@ -410,7 +469,7 @@ describe('the fuller forecast behind the badge', () => {
     expect(panel.getByText('12° / 4°C')).toBeDefined()
     expect(panel.getByText('Precipitation')).toBeDefined()
     expect(panel.getByText('5.1 mm · 70% chance')).toBeDefined()
-    expect(panel.getByText('Wind')).toBeDefined()
+    expect(panel.getByText('Maximum wind')).toBeDefined()
     expect(panel.getByText('18 km/h')).toBeDefined()
   })
 
@@ -484,6 +543,7 @@ describe('the fuller reading of a recorded day', () => {
     expect(within(dialog).queryByText('Through the day')).toBeNull()
     expect(within(dialog).queryByText(/chance/)).toBeNull()
     expect(within(dialog).getByText('8° / 2°C')).toBeDefined()
+    expect(within(dialog).getByText('Mean wind')).toBeDefined()
   })
 
   it('says the values were measured and credits NASA POWER, not MET Norway', async () => {
@@ -603,7 +663,7 @@ describe('the fuller reading of an estimated day', () => {
   it('has no wind, no slots region and no chance of rain', async () => {
     const { dialog } = await open()
 
-    expect(within(dialog).queryByText('Wind')).toBeNull()
+    expect(within(dialog).queryByText(/^(Maximum|Mean) wind$/)).toBeNull()
     expect(within(dialog).queryByRole('list')).toBeNull()
     expect(within(dialog).queryByText(/chance/)).toBeNull()
   })
@@ -762,7 +822,7 @@ describe('DayWeatherPanel', () => {
     )
 
     expect(screen.queryByText('Precipitation')).toBeNull()
-    expect(screen.queryByText('Wind')).toBeNull()
+    expect(screen.queryByText(/^(Maximum|Mean) wind$/)).toBeNull()
     expect(screen.getByText('High / low')).toBeDefined()
   })
 
@@ -804,13 +864,23 @@ describe('DayWeatherPanel', () => {
 describe('sunrise and sunset in the fuller forecast', () => {
   const openWith = async (sun: SunTimes) => {
     const user = userEvent.setup()
-    badge({ dayId: 'd1', status: 'ok', reading: READING, sun })
+    badge({
+      dayId: 'd1',
+      status: 'ok',
+      reading: READING,
+      sun: { sunrise: '02:57', sunset: null },
+      solarSun: sun,
+    })
     await user.click(screen.getByRole('button', { name: /^Forecast/ }))
     return within(await screen.findByRole('dialog'))
   }
 
   it('shows both as clock times in the trip’s zone', async () => {
-    const panel = await openWith({ sunrise: '06:12', sunset: '17:36' })
+    const panel = await openWith({
+      sunrise: '06:12',
+      sunset: '17:36',
+      sunsetNextDay: false,
+    })
 
     expect(panel.getByText('Sunrise')).toBeDefined()
     expect(panel.getByText('06:12')).toBeDefined()
@@ -818,8 +888,44 @@ describe('sunrise and sunset in the fuller forecast', () => {
     expect(panel.getByText('17:36')).toBeDefined()
   })
 
+  it.each(['00:00', '00:01'])(
+    'reads the Reykjavik sunset at %s as next day',
+    async (sunset) => {
+      const reading = { sunrise: '02:57', sunset, sunsetNextDay: true }
+      const panel = await openWith(reading)
+
+      expect(panel.getByText(sunset).closest('dd')?.textContent).toBe(
+        `${sunset} (next day)`,
+      )
+      expect(panel.queryByRole('img', { name: 'No sunset' })).toBeNull()
+    },
+  )
+
+  it('isolates the clock and the localized next-day qualifier in Arabic', async () => {
+    const arabic = await loadCatalogue('ar')
+    mount(
+      <I18nProvider locale="ar" messages={arabic}>
+        <DayWeatherPanel
+          reading={READING}
+          sun={{ sunrise: '02:57', sunset: '00:00', sunsetNextDay: true }}
+          unit="metric"
+        />
+      </I18nProvider>,
+    )
+
+    const clock = screen.getByText('00:00')
+    const qualifier = screen.getByText('(اليوم التالي)')
+    expect(clock.matches('bdi[dir="ltr"]')).toBe(true)
+    expect(qualifier.matches('bdi')).toBe(true)
+    expect(clock.closest('dd')).toBe(qualifier.closest('dd'))
+  })
+
   it('shows a dash named for each side in polar night, never a time', async () => {
-    const panel = await openWith({ sunrise: null, sunset: null })
+    const panel = await openWith({
+      sunrise: null,
+      sunset: null,
+      sunsetNextDay: false,
+    })
 
     expect(panel.getByRole('img', { name: 'No sunrise' }).textContent).toBe('—')
     expect(panel.getByRole('img', { name: 'No sunset' }).textContent).toBe('—')
@@ -830,7 +936,7 @@ describe('sunrise and sunset in the fuller forecast', () => {
     render(
       <DayWeatherPanel
         reading={READING}
-        sun={{ sunrise: '03:54', sunset: null }}
+        sun={{ sunrise: '03:54', sunset: null, sunsetNextDay: false }}
         unit="metric"
       />,
     )

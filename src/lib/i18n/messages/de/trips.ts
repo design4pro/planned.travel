@@ -14,6 +14,50 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Noch nicht eingeplant',
+  'gallery.publish.submit': 'Zur Prüfung einreichen',
+  'gallery.publish.loadFailed':
+    'Die Veröffentlichung konnte nicht geladen werden.',
+  'gallery.publish.dialogTitle': 'Diese Reise mit der Community teilen',
+  'gallery.publish.neverShared': 'Noch nie geteilt',
+  'gallery.publish.inReview': 'In Prüfung',
+  'gallery.publish.preparing': 'Vorbereitung zur Prüfung',
+  'gallery.publish.preparationFailed': 'Vorbereitung fehlgeschlagen',
+  'gallery.publish.preparingUpdate':
+    'Version {live} ist öffentlich; Version {pending} wird für die Prüfung vorbereitet.',
+  'gallery.publish.failedUpdate':
+    'Version {live} ist öffentlich; die Vorbereitung von Version {pending} ist fehlgeschlagen.',
+  'gallery.publish.changesRequested': 'Änderungen angefordert',
+  'gallery.publish.published': 'Veröffentlicht',
+  'gallery.publish.withdrawn': 'Zurückgezogen',
+  'gallery.publish.liveAndPending':
+    'Version {live} ist öffentlich; Version {pending} wird geprüft.',
+  'gallery.publish.stalePreview':
+    'Die Reise wurde geändert oder die Vorschau ist abgelaufen. Prüfe vor dem Einreichen eine neue Vorschau.',
+  'gallery.publish.quotaExceeded':
+    'Veröffentlichungslimit erreicht. Ziehe eine andere Veröffentlichung zurück, um Platz zu schaffen.',
+  'gallery.publish.storageFull':
+    'Nicht genug Speicherplatz im Arbeitsbereich für diese Veröffentlichung.',
+  'gallery.publish.submitFailed':
+    'Die Reise konnte nicht eingereicht werden. Versuche es erneut.',
+  'gallery.publish.saved': 'Veröffentlichung aktualisiert.',
+  'gallery.publish.retry': 'Erneut versuchen',
+  'gallery.publish.submitted': 'Eingereicht',
+  'gallery.publish.curatorNote': 'Anmerkung der Redaktion',
+  'gallery.publish.copyLink': 'Link kopieren',
+  'gallery.publish.linkCopied': 'Link kopiert',
+  'gallery.publish.copyFailed':
+    'Der Link konnte nicht kopiert werden. Versuche es erneut.',
+  'gallery.publish.adminOnly':
+    'Ein Arbeitsbereichsadmin kann eine Reise einreichen.',
+  'gallery.publish.update': 'Aktualisierung veröffentlichen',
+  'gallery.publish.withdraw': 'Zurückziehen',
+  'gallery.publish.withdrawConfirm':
+    'Das Zurückziehen sperrt neue Leser. Gespeicherte, heruntergeladene oder zwischengespeicherte Kopien können nicht zurückgerufen werden.',
+  'gallery.publish.confirmWithdrawal': 'Zurückziehen bestätigen',
+  'gallery.publish.cancel': 'Abbrechen',
+  'gallery.publish.saving': 'Speichern…',
+
   'gallery.publish.expired':
     'Diese Vorschau ist abgelaufen. Erstelle vor der Bestätigung eine neue Vorschau.',
   'gallery.publish.title': 'Galerievorschau',
@@ -463,6 +507,7 @@ const messages = {
     'Vorhersage: {figures} (Höchstwert {max}, Tiefstwert {min})',
   'plan.weather.badge.unavailable': 'Wetter für diesen Tag nicht verfügbar',
   'plan.weather.badge.loading': 'Wetter wird geladen',
+  'plan.weather.badge.recordedLabel': 'Gemessen',
   'plan.weather.badge.recorded': 'Gemessen: Höchstwert {max}, Tiefstwert {min}',
   'plan.weather.badge.recordedHigh': 'Gemessen: Höchstwert {max}',
   'plan.weather.badge.recordedLow': 'Gemessen: Tiefstwert {min}',
@@ -486,11 +531,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Niederschlag',
   'plan.weather.panel.precipitationTypical': 'Typischer Niederschlag pro Tag',
   'plan.weather.panel.probability': '{percent} Wahrscheinlichkeit',
-  'plan.weather.panel.wind': 'Wind',
+  'plan.weather.panel.maximumWind': 'Maximale Windgeschwindigkeit',
+  'plan.weather.panel.meanWind': 'Mittlere Windgeschwindigkeit',
   'plan.weather.panel.sunrise': 'Sonnenaufgang',
   'plan.weather.panel.sunset': 'Sonnenuntergang',
   'plan.weather.panel.noSunrise': 'Kein Sonnenaufgang',
   'plan.weather.panel.noSunset': 'Kein Sonnenuntergang',
+  'plan.weather.panel.sunsetNextDay': '(am nächsten Tag)',
   'plan.weather.panel.slots': 'Im Tagesverlauf',
   'plan.weather.panel.slot.night': 'Nacht',
   'plan.weather.panel.slot.morning': 'Vormittag',
@@ -646,6 +693,23 @@ const messages = {
     'Jemand hat den Link geändert. Der aktuelle wird angezeigt.',
   'invite.announce.recovered':
     'Die aktuellen Linkeinstellungen werden angezeigt. Prüfe sie vor einer weiteren Änderung.',
+  'plan.dayDetail.label': 'Details für {day}',
+  'plan.dayDetail.minimise': 'Tagesdetails minimieren',
+  'plan.dayDetail.expand': 'Tagesdetails erweitern',
+  'plan.dayDetail.close': 'Tagesdetails schließen',
+  'plan.dayDetail.undated': 'Keine Daten festgelegt',
+  'plan.dayDetail.stays': 'Aufenthalte',
+  'plan.dayDetail.addStay': 'Aufenthalt hinzufügen',
+  'plan.dayDetail.noStay': 'Kein Aufenthalt an diesem Tag',
+  'plan.dayDetail.noConfirmation': 'Keine Bestätigungsnummer',
+  'plan.dayDetail.notes': 'Notizen',
+  'plan.dayDetail.noNotes': 'Keine Notizen für diesen Tag',
+  'plan.dayDetail.reservations': 'Reservierungen',
+  'plan.dayDetail.noReservations': 'Keine Reservierungen für diesen Tag',
+  'plan.dayDetail.readError':
+    'Reservierungsdetails konnten nicht geladen werden.',
+  'plan.dayDetail.retry': 'Erneut versuchen',
+  'plan.dayDetail.gone': 'Dieser Tag ist nicht mehr verfügbar.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

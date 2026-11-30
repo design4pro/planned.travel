@@ -63,7 +63,7 @@ For a bug, ready means reproducible: `om-verify-in-repo` is that gate, and the l
 
 **This section describes a layer that is not switched on here.** It rests on a product brief at `.ai/specs/product-brief.md` whose **Non-goals**, **Business rules** and **Decisions** tables carry stable ids (`N01`, `R03`, `D07`), an owner, a status and a review-by date, and are then protected in review the way `BACKWARD_COMPATIBILITY.md` protects contract surfaces — a PR contradicting an entry is a blocker until a superseding row lands with it.
 
-There is no such file in this repository, the `discovery` block is absent from `.ai/agentic.config.json`, and the four skills the layer needs — `om-setup-discovery-pipeline`, which installs it, plus the feeders `om-synthetic-users`, `om-backlog` and `om-mockup-prototype` — are exactly the four the collection has and `skills-lock.json` does not (37 of 41). So nothing above is enforced today, and a reader should not go looking for decision ids that do not exist. Turning it on starts by installing those skills, because the setup skill is itself one of the missing ones; `## This repository` says so again where the rest of the local facts are.
+There is no such file in this repository and the `discovery` block is absent from `.ai/agentic.config.json`. So nothing above is enforced today, and a reader should not go looking for decision ids that do not exist. The discovery layer is not enabled by the presence or absence of any particular skill; turning it on requires a deliberate product and workflow decision, plus its own review and validation.
 
 ## Scoping rule (SLC)
 
@@ -165,7 +165,7 @@ The `om-auto-*` skills run this process unattended and are chainable: each accep
 
 Two properties bound the whole unattended loop, and both are worth stating plainly because they are what make it safe to leave running:
 
-- **The pipeline merges into `develop` only.** A reviewed PR is squash-merged into `develop` after `om-pr-autopilot` review/QA, native CI waiting and `om-approve-merge-pr`, behind the ruleset and the QA gate (ADR 0031), `risk-high` and `security` PRs on a security and tenancy reviewer's verdict (ADR 0035); the `develop` -> `main` promotion (it carries `do-not-merge`) and every spec PR but one stay with a person: the `om-auto-write-spec` flow, and the spec task `implement-ticket` writes. The one is a spec PR `plan-to-spec` wrote: it is reviewed by an independent specialist panel (§ Delegated decisions), its verdicts are recorded in the PR body, and the pipeline merges it once CI is green (ADR 0033); a security reviewer that does not approve, or a verdict that escalates a case `decision protocol` § 5 lists, leaves it `blocked` for a person, while any other specialist's standing **revise** goes to a second specialist.
+- **The pipeline merges into `develop` only.** A reviewed PR is squash-merged into `develop` after `om-pr-autopilot` review/QA, native CI waiting and the protected Cezar merge check, behind the ruleset and the QA gate (ADR 0031), `risk-high` and `security` PRs on a security and tenancy reviewer's verdict (ADR 0035); the `develop` -> `main` promotion (it carries `do-not-merge`) and every spec PR but one stay with a person: the `om-auto-write-spec` flow, and the spec task `implement-ticket` writes. The one is a spec PR `plan-to-spec` wrote: it is reviewed by an independent specialist panel (§ Delegated decisions), its verdicts are recorded in the PR body, and the pipeline merges it once CI is green (ADR 0033); a security reviewer that does not approve, or a verdict that escalates a case `decision protocol` § 5 lists, leaves it `blocked` for a person, while any other specialist's standing **revise** goes to a second specialist.
 - **The cap is on inventory, not on rate.** `--next` and `--plan` start no implementation while three PRs wait for a person (`blocked`, or `changes-requested` untouched for 24 hours, which is an autopilot parked on a decision; QA and risk labels are the agents', ADR 0035), so a burst of intake cannot outrun the review only a person can give. Raising throughput means reviewing those PRs, not tuning the Reconciler.
 
 ## Unattended decisions
@@ -193,6 +193,9 @@ or killed project as all four shards. It emits a compact JSON result with full l
 After exit or verified timeout termination it is removed. An unverified termination instead fails
 closed as infrastructure/exit 1 without shard retry, retaining caller-owned diagnostics and group
 metadata in the receipt; see [retained diagnostic ownership](docs/agents/cezar.md).
+Stage the candidate and use `--for-commit` to bind one full run to the exact index,
+worktree and validation runtime. The normal commit hook runs lint-staged before checking this result.
+A fresh tree needs fresh validation, and an ordinary commit without the result follows its existing hook.
 `--resume` reuses successful local jobs only when the tracked content, command
 list, runtime, environment and installed manifest digest match; stage untracked inputs first.
 Ignored fixtures, services and changes inside installed packages are outside that digest, so resume
@@ -217,7 +220,7 @@ A draft runs no CI (ADR 0037), so a chain keeps its PR a draft while it still pu
 ## Repo automations
 
 The retained workflows are documented in `docs/agents/cezar.md`. They use official Cezar with
-Codex and the sole skill installation under `.agents/skills/`. Workflow contracts and reviewer
+Codex and the centralized skill installation under `.agents/skills/`. Workflow contracts and reviewer
 briefs are ordinary documents loaded through `AGENTS.md`, not additional registered skills.
 Schedules are separate operational state. The 2026-11-15 audit in
 `docs/agents/automation-audit.md` distinguishes local saved records from confirmed running jobs.
@@ -268,6 +271,14 @@ Two amendment rules are specific to this document's shape:
   PR in two shards (ADR 0016); WebKit runs nightly, not per PR (ADR 0022, #552). A PR whose diff
   stops at documentation skips them, on the `scope` job's word — there is no label that turns them
   on or off.
+- **Reporting in browser tests.** Baseline CI and nightly WebKit use the no-DSN build. A separate
+  required CI job runs the complete feedback journey with the real SDK and a throwaway loopback
+  DSN. The dedicated E2E wrapper owns a bounded, discard-only collector and a matching application
+  build; it refuses port collisions and stops with the test run. No fixture envelopes reach a
+  remote project. This focused job does not cover SDK interactions across every route or WebKit
+  navigation; issue #1849 tracks the observed WebKit delivery risk. Ordinary builds, local QA
+  and deploys retain their own reporting configuration.
+  The fixture verifies local UI and delivery, not real Sentry ingestion, reliability or quotas.
 - **Who starts a run.** No label does (ADR 0032). The Reconciler triages an issue a maintainer
   opens, implements a ready one and slices a merged spec (§ The Reconciler); a PR is driven by
   its own automations. PR repair and second opinions require an explicit request; review findings
@@ -293,14 +304,12 @@ Two amendment rules are specific to this document's shape:
 - **Sources of issues.** People, through the issue forms (blank issues are off, so every issue
   enters with a category); Sentry findings as `bug` + `priority-high`, triaged unattended and implemented only on a brief written from the code (ADR 0040);
   and follow-ups from `om-followup-issue-from-pr` and `om-review-prs`.
-- **The product layer is off.** No `.ai/specs/product-brief.md`, no `discovery` block in
-  `.ai/agentic.config.json`, and the four skills it needs — `om-setup-discovery-pipeline`,
-  `om-synthetic-users`, `om-backlog`, `om-mockup-prototype` — are the four `skills-lock.json` is
-  missing (37 of the collection's 41). So `## Product decisions as a protected contract` describes
-  nothing that is enforced here, and no decision ids exist to quote in a review. Turning it on means
-  installing those four first — `om-setup-discovery-pipeline` cannot be run before it is installed —
-  then running it and `om-discover` (that one _is_ installed); until then the Definition of Ready's
-  ticket-level tier is the only product gate. **The optional discovery layer (upstream note
+- **The product layer is off.** No `.ai/specs/product-brief.md` and no `discovery` block in
+  `.ai/agentic.config.json`. So `## Product decisions as a protected contract` describes nothing
+  that is enforced here, and no decision ids exist to quote in a review. Turning it on requires a
+  deliberate product and workflow decision, plus its own review and validation; it does not depend
+  on a fixed list of installed skills. Until then the Definition of Ready's ticket-level tier is the
+  only product gate. **The optional discovery layer (upstream note
   2026-09-07) is not adopted** — decided in #728: not now, and it stays documented as off. The
   Design stage and the Designer role above are not enabled here either.
 
