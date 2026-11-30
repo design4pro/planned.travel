@@ -1516,6 +1516,42 @@ sandbox dashboard (**Products → Discounts**), and do it at the latest when the
 
 ### 9.13 Workspace deletion billing consumer (#1740)
 
+Older destructive Workers lack the statement-time ledger EXISTS fence. Before activating any
+workspace-deletion producer, retire every older Worker and all its in-flight destructive executions;
+a mixed old/new window does not establish lease safety. After activation do not roll back to an
+unfenced destructive Worker: use a forward fix. This is a rollout prerequisite, not activation
+permission; staged AC6/AC8 contract acceptance and the existing consumer-first/provider gates remain separate requirements.
+
+The `workspace-deletion` consumer and production quarter-hour recovery share
+`workspace-deletion/runtime.ts`. The additive `refusal_reason` column is generated before deployment;
+old Workers tolerate its nullable default. Catalog validation and lease/state CAS freeze a refusal
+before fallible delivery. Failed owner notice retains PII and the deletion fence; a later change
+in membership/billing cannot restart destructive work on that ledger row. Only accepted notice,
+verified single-outcome audit and terminal CAS clear refusal PII and lift the fence. The default
+notice adapter throws until activation. Runtime emits bounded refusal events at error level and
+replaces raw errors before the shared consumer can log/retry/dead-letter them.
+AC9 stages erasure and refusal delivery through immutable requests with explicit matching-id
+acceptance before CAS. Canonical erasure resumes use opaque ids only, stable
+`person-erasure:<erasureId>:<deletionId>` and 30-second delay; nonterminal canonical deliveries
+throw retryable-not-ready, while original deliveries park without consuming. Cron reissues the
+same id after audit/CAS failure and retry exhaustion; accepted admission cannot suppress future
+admissions forever. Refusal notices use `workspace-deletion:<id>:refused`. Local recording sinks
+are contract evidence, not deployed adapters or independent acceptance. Production erasure wake
+remains blocked on the separately owned #1060 consumer and reviewed adapter; erasure inserts
+remain forbidden, and owner delivery remains a separate activation.
+Each invocation advances one leased step; cron selects at most
+five unfinished rows strictly older than fifteen minutes and advances them directly, independently
+of reminder and account-security failures. Owner rooms close before their trip rows are removed;
+erasure rooms reset first, and a failed room operation leaves that selected batch intact. Owner
+room storage retains the existing idle-alarm residual. Staging still has no quarter-hour cron.
+
+This release does not activate request/webhook producers, receipt/refusal email or the erasure engine.
+Receipt, owner-refusal notice and erasure-resume delivery are explicit runtime ports. Owner delivery
+awaits #1742 activation; erasure wake first requires the functioning #1060 handler. An
+unsupplied port throws, preserves the durable step and receipt fields, and cannot report delivery
+success. Activation must supply real idempotent adapters before creating rows requiring them;
+consumer registration or a local test is not deployment or producer-activation evidence.
+
 The `workspace-late-subscription` handler ships inert, without a webhook or driver producer. It
 uses the same `POLAR_ACCESS_TOKEN` and `POLAR_SERVER` secrets as request billing, now declared on
 `TaskSecrets`/`TaskBindings`; the Worker's existing environment bridge passes them to the consumer.
@@ -1705,11 +1741,14 @@ export, `17 4 * * 1` weekly prune — and exactly one on staging, `0 3 * * *`. T
 catalogue scrape joins both in phase D and must **not** appear before then (§15.3).
 
 The existing weekly slot also runs tenant `audit_log` retention alongside the platform audit
-prune, provider usage rollup and dead-letter retention, using `Promise.allSettled`: each job
+prune, provider usage rollup, completed workspace deletion ledger retention and dead-letter retention,
+using `Promise.allSettled`: each job
 runs even if another rejects, and the first rejection is rethrown. Tenant retention is the named
 constant `TENANT_AUDIT_RETENTION_DAYS = 400` (owner confirms), with 200 ids per delete and one
 250-batch cap across workspaces. Watch `deleted`, `batches`, `organizations`, `drained`;
-`drained: false` is an error requiring investigation. Backup/export artifact retention remains
+`drained: false` is an error requiring investigation. Workspace deletion retention removes at most
+100 `done`/`refused` rows older than 30 days per tick; unfinished rows remain recoverable. Staging
+has neither this weekly slot nor the quarter-hour recovery slot. Backup/export artifact retention remains
 unimplemented and still emits its warning. For a finished trip export that means the "kept for 7
 days" wording holds for the reader, not for the bytes: after seven days the export is neither
 listed nor downloadable and its KV pointer is gone, but the object stays under
@@ -1780,6 +1819,7 @@ or both, when one change is both:
 | `0003_calm_daredevil`       | reader-unsafe                 | Renamed `stripe_customer_id` → `provider_customer_id`, `stripe_subscription_id` → `provider_subscription_id`, `stripe_price_id` → `provider_product_id`, and swapped the two indexes over them (§9.10).                                                                                                                                                                                                                                                                                                                                                | **Not safe on code alone.** A Worker from before the phase-A release selects the three old names. Move the schema back first, or do not roll back past it.                                                                                                                                                                                                                                                                                                                                                                                       |
 | `0010_basemap_default`      | table recreate                | Rebuilt `organization_settings` to move the `map_style` default from `'planned-light'` to `'auto'`, the same idiom and the same carried-over columns and `CHECK` constraints as `0002_locale_normalisation`; `settings-map-style.test.ts` re-derives the DDL. A hand-written half then cleared each `user_settings.map_style` equal to its workspace value, and remapped workspace rows holding `'planned-light'` to `'auto'`.                                                                                                                         | Rollback is safe for the reader: the column set is unchanged and `auto` was already a catalogue id before this migration, so the older Worker reads every remapped row. The remap is one-way; nothing needs it reversed.                                                                                                                                                                                                                                                                                                                         |
 | `0011_red_cassandra_nova`   | reader-unsafe, table recreate | Ships in the first release cut after PR #450. Rebuilt `trip_favourites` onto the composite `PRIMARY KEY(trip_id, user_id)` it should have carried from `0009`, dropping the surrogate `id` column and the `trip_favourites_trip_user_unq` index that had been re-imposing the same pair. `trip_favourites_org_user_idx` is recreated unchanged. No other table references it, so the recreate copies rows under `PRAGMA foreign_keys=OFF/ON` that D1 ignores (§5) without an inbound cascade to strand, and the table carries no hand-written `CHECK`. | **Not safe on code alone, in either direction — read the deploy note below before applying it.** The old reader is `createTenantRepository`, whose `select()` and `insert()` name every column of _its own_ schema, `id` included. Prefer rolling forward. If the rollback is unavoidable, the cheap path is the one this section already names for `0003`: this table holds one row per person per starred trip and nothing else depends on it, so re-create it from the `0009` schema and accept the lost stars rather than reversing the key. |
+| `0026_chief_phalanx`        | table recreate, reader-safe   | Ships with the shared taxonomy quota prerequisite (#1842). Expands `usage_records_metric_chk` to accept `taxonomy`. The generated copy preserves every old column, usage row, index and FK, including the non-negative value CHECK; no table references `usage_records`. The quota counts live categories and tags instead of maintaining a taxonomy counter.                                                                                                                                                                                          | Apply before the new Worker. Migrations-built local D1 tests preserve populated usage history, indexes and FKs, accept every old metric write and reject invalid metrics/FKs/duplicates. Wrangler also applied it to the populated local demo database. Code rollback is reader-safe because all previous columns and metric values remain valid; leave the expanded CHECK and stored data in place. Rolling code back also removes taxonomy enforcement.                                                                                        |
 
 **Crossing `0003`, if it is ever necessary.** In order, and only with the billing screen expected
 to be down for the duration:
@@ -2139,7 +2179,7 @@ When phase D lands, the entry goes in **two** places, and both must be complete:
 "env": {
   "staging": {
     "triggers": { "crons": ["0 3 * * *", "0 4 * * 1"] }
-  }
+}
 }
 ```
 
@@ -2532,3 +2572,85 @@ is drained; changing `BETTER_AUTH_SECRET` without retaining decryptability stran
 An authorized native account deletion reserves its account before teardown, refuses while cleanup
 is pending, and resumes an interrupted reservation after one minute. Never manually clear a deletion
 reservation or delete pending cleanup records to unblock an account.
+
+## Owner workspace deletion release latch (#1742)
+
+The owner request and late-subscription webhook producers remain disabled in
+`src/server/workspace-deletion/activation.ts`. Do not enable them from merge evidence. Record
+the prior completed consumer deployment revision and time for each target environment, confirm
+both deletion handlers are deployed, and retire every unfenced Worker and in-flight destructive
+execution before activation. Apply the additive receipt-locale migration first. Legacy owner rows
+without supported locale require explicit repair before delivery; no language is guessed.
+No production deployment or activation has been performed by this implementation. See ADR 0048
+and BACKWARD_COMPATIBILITY.md for the delivery and rollback contract.
+
+## Release history import and editorial review
+
+The #1874 operator slice supplies local preview, tested import/review logic and an authenticated
+transport. **Deployed sync remains disabled:** `/api/releases/sync` has neither a trusted Git
+adapter nor a write capability. An authenticated platform admin receives `pending-evidence`;
+no flag enables production writes. No deployment receipts or main promotion are authorized here.
+Local tests assemble fake Git with local atomic D1 storage through the same publication module.
+
+Preview an immutable local revision (replace placeholders with actual values):
+
+```sh
+pnpm exec tsx scripts/releases/sync.mts --commit <full-commit-sha> --version <X.Y.Z>
+```
+
+Preview never sends a mutation. Its `diff.before: null` means no persisted baseline was queried;
+its `after` is the validated local projection. The publication module's authenticated preview
+compares the stored body to that exact Git revision when a trusted source adapter is available.
+Git remains authoritative for all original contributor credits and cutoff metadata. The command
+resolves the cutoff to a full ancestor SHA, preserving existing heading and housekeeping rules.
+
+The restricted grammar admits exactly `# X.Y.Z (YYYY-MM-DD)`, `## Highlights` paragraphs,
+flat `## ✨ Features` / `## 🐛 Fixes` lists (plain headings also accepted), optional unnested plain
+emphasis and validated HTTPS or root-relative links. `## 👥 Contributors` / `## Contributors`,
+trailing `*(@author, via @reviewer)*` credits and PR references are separate provenance.
+A standalone `<!-- changelog-cutoff: <sha> -->` or `> **Cutoff: \`<sha>\` (#N, timestamp)**`records the enumeration cutoff. Provenance remains in the exact Git revision; it is never silently
+converted to display prose. Additional prose, nested lists, blockquotes, HTML, images, embeds,
+code and unsafe links fail with`CHANGELOG.md:line:column`, before any write. Correct historical
+entries in a reviewed Git commit; the seed entry's extended blockquote is deliberately refused.
+The parser bounds the whole source to 1,000,000 UTF-8 bytes and the normalized body to 64,000
+characters, 20 summary paragraphs, 100 features and 100 fixes of at most 4,000 characters each.
+Accepted emphasis and links are stored as inert strings, never HTML or executable Markdown.
+
+Before any future authorized import, the administrator must inspect the exact revision for
+secrets, identifiers, tenant/customer information, exploit details and unreleased security work.
+Syntax screening cannot establish semantic privacy. `--screened <exact-source-hash>` explicitly
+attests this pre-import screening; it does **not** approve the entry. Editorial approval separately
+requires plain language, accuracy, safe links, privacy and security checks, acknowledged with
+`--reviewed <exact-source-hash>`. Never derive either attestation from an issue body or add either
+flag automatically. New source hashes and translations require their own review.
+
+Explicit headless operations are `import`, `approve` and `inspect`. Import/approve additionally
+require `--operation-id`, `--generation` and `--hash`. They use `--server <origin>` and the
+operator process's `RELEASE_OPERATOR_COOKIE` session, supplied by the administrator without
+printing it or putting it in a file/command argument. HTTPS is required except loopback HTTP.
+The transport sends JSON with a matching Origin, forbids redirects, times out after 15 seconds,
+and accepts no request role, workspace selector, uploaded prose or deployment fixture.
+User/curator/workspace roles, banned accounts and impersonation are denied by fresh primary
+platform authorization, including retries. Approval alone never makes a release visible.
+
+Recovery:
+
+1. **Inspect result.** Keep the original operation id, exact source commit/hash, version and
+   expected generation. `applied` committed; `unchanged` is an identical persisted result;
+   `conflict` requires inspecting state, never a blind overwrite. `refused` requires correcting
+   the input or authority; `pending-evidence` means no write capability/evidence is available.
+2. **Re-fetch evidence.** Re-read the exact Git revision, cutoff ancestry and current persisted
+   generation using `--operation inspect` with the same identity. The admin-only projection
+   includes bounded operation metadata, never audit actor identity or a tenant selector.
+3. **Retry the same operation.** After a lost response, inspect first and resend the identical
+   request and operation id. Changed inputs need a new reviewed operation; never reuse an id
+   for different content, generation or action. Audit receipts follow the existing 400-day
+   retention; an absent receipt is not proof that a prior request never applied. Compare the
+   persisted revision/generation and fail closed on uncertainty rather than guessing.
+4. **Withdraw.** If already published content is sensitive/inaccurate, use the separately
+   authorized `withdrawRelease` publication path with fresh `release:publish`, current generation,
+   stable operation id and bounded reason. This CLI deliberately exposes no withdrawal or
+   deployment fixture bypass. Withdrawal hides content without deleting Git or retained history.
+5. **Disable sync.** Leave the deployed Git/write capabilities absent (the default). If a later
+   approved adapter fails, remove its activation through that adapter's reviewed rollback
+   procedure. Retain content and audit; do not roll back production, edit the cutoff or promote main.

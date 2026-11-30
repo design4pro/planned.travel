@@ -15,10 +15,14 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 
 const output = (command, args) => {
+  const darwinLsof = process.platform === 'darwin' && command === 'lsof'
   try {
-    return execFileSync(command, args, {
+    // Avoid lsof's costly syscall isolation on macOS. Bound the whole child
+    // instead and discard its output if it fails or times out.
+    return execFileSync(command, darwinLsof ? ['-O', ...args] : args, {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
+      ...(darwinLsof && { timeout: 2000, killSignal: 'SIGKILL' }),
     }).trim()
   } catch {
     return ''
@@ -86,7 +90,17 @@ export function processInfo(pid) {
         : '',
     }
   }
-  const cwd = output('lsof', ['-a', '-p', String(pid), '-d', 'cwd', '-Fn'])
+  // Darwin supplies the vnode path without lsof statting mounted filesystems.
+  const cwd = output('lsof', [
+    '-b',
+    '-nP',
+    '-a',
+    '-p',
+    String(pid),
+    '-d',
+    'cwd',
+    '-Fn',
+  ])
     .split('\n')
     .find((line) => line.startsWith('n'))
     ?.slice(1)
@@ -235,7 +249,7 @@ export function portHolders(port) {
       })
       .map(processInfo)
   }
-  return output('lsof', ['-nP', `-iTCP:${port}`, '-sTCP:LISTEN', '-t'])
+  return output('lsof', ['-b', '-nP', `-iTCP:${port}`, '-sTCP:LISTEN', '-t'])
     .split(/\s+/)
     .filter(Boolean)
     .map(Number)

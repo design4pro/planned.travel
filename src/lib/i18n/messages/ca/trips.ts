@@ -14,6 +14,76 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Encara sense programar',
+  'gallery.publish.submit': 'Envia per a revisió',
+  'gallery.publish.loadFailed': 'No hem pogut carregar la publicació.',
+  'gallery.publish.dialogTitle': 'Comparteix aquest viatge amb la comunitat',
+  'gallery.publish.neverShared': 'Mai compartit',
+  'gallery.publish.inReview': 'En revisió',
+  'gallery.publish.preparing': 'Preparant per a la revisió',
+  'gallery.publish.preparationFailed': 'La preparació ha fallat',
+  'gallery.publish.preparingUpdate':
+    'La versió {live} és pública; s’està preparant la versió {pending} per a la revisió.',
+  'gallery.publish.failedUpdate':
+    'La versió {live} és pública; la preparació de la versió {pending} ha fallat.',
+  'gallery.publish.changesRequested': 'S’han demanat canvis',
+  'gallery.publish.published': 'Publicat',
+  'gallery.publish.withdrawn': 'Retirat',
+  'gallery.publish.liveAndPending':
+    'La versió {live} és pública; la versió {pending} està en revisió.',
+  'gallery.publish.stalePreview':
+    'El viatge ha canviat o la previsualització ha caducat. Revisa una previsualització nova abans d’enviar-lo.',
+  'gallery.publish.quotaExceeded':
+    'S’ha assolit el límit de publicacions. Retira una altra publicació per alliberar una plaça.',
+  'gallery.publish.storageFull':
+    'No hi ha prou emmagatzematge a l’espai de treball per preparar aquesta publicació.',
+  'gallery.publish.submitFailed':
+    'No hem pogut enviar aquest viatge. Torna-ho a provar.',
+  'gallery.publish.saved': 'Publicació actualitzada.',
+  'gallery.publish.retry': 'Torna-ho a provar',
+  'gallery.publish.submitted': 'Enviat',
+  'gallery.publish.curatorNote': 'Nota de l’equip revisor',
+  'gallery.publish.copyLink': 'Copia l’enllaç',
+  'gallery.publish.linkCopied': 'Enllaç copiat',
+  'gallery.publish.copyFailed':
+    'No hem pogut copiar l’enllaç. Torna-ho a provar.',
+  'gallery.publish.adminOnly':
+    'Un administrador de l’espai de treball pot enviar un viatge.',
+  'gallery.publish.update': 'Publica una actualització',
+  'gallery.publish.withdraw': 'Retira',
+  'gallery.publish.withdrawConfirm':
+    'La retirada bloqueja els nous lectors. No es poden recuperar les còpies desades, baixades o a la memòria cau.',
+  'gallery.publish.confirmWithdrawal': 'Confirma la retirada',
+  'gallery.publish.cancel': 'Cancel·la',
+  'gallery.publish.saving': 'Desant…',
+
+  'gallery.publish.expired':
+    'Aquesta previsualització ha caducat. Genera’n una de nova abans de confirmar.',
+  'gallery.publish.title': 'Previsualització de la galeria',
+  'gallery.publish.publicTitle': 'Títol públic',
+  'gallery.publish.attribution': 'Nom visible',
+  'gallery.publish.showDates': 'Inclou les dates del viatge',
+  'gallery.publish.preview': 'Mostra què es compartirà',
+  'gallery.publish.confirm': 'Confirma aquesta previsualització',
+  'gallery.publish.captureFailed':
+    'No hem pogut preparar la previsualització. Revisa els camps i torna-ho a provar.',
+  'gallery.publish.tooLarge':
+    'Aquest viatge és massa gran per previsualitzar-lo.',
+  'gallery.publish.empty': 'Buit',
+  'gallery.publish.version': 'Versió',
+  'gallery.publish.countries': 'Codis de país',
+  'gallery.publish.days': 'Dies',
+  'gallery.publish.places': 'Llocs',
+  'gallery.publish.order': 'Ordre',
+  'gallery.publish.yes': 'Sí',
+  'gallery.publish.no': 'No',
+  'gallery.publish.publicFields':
+    'El títol, el resum, el nom visible, els codis de país, els títols dels dies, els noms i les categories dels llocs i les coordenades poden ser públics. Les dates només s’inclouen si ho tries.',
+  'gallery.publish.privateFields':
+    'No s’inclouen viatgers, notes, fitxers, despeses ni reserves.',
+  'gallery.publish.freeTextWarning':
+    'Abans de confirmar, comprova si el títol, el resum, el nom visible, els títols dels dies i els noms dels llocs contenen informació personal.',
+
   'plan.photo.edit': 'Edita la imatge',
   'plan.photo.unavailable':
     'La pujada i l’edició d’imatges no estan disponibles. Es conserva la imatge actual.',
@@ -439,6 +509,7 @@ const messages = {
   'plan.weather.badge.unavailable':
     'El temps no està disponible per a aquest dia',
   'plan.weather.badge.loading': "S'està carregant el temps",
+  'plan.weather.badge.recordedLabel': 'Registrat',
   'plan.weather.badge.recorded': 'Registrat: màxima {max}, mínima {min}',
   'plan.weather.badge.recordedHigh': 'Registrat: màxima {max}',
   'plan.weather.badge.recordedLow': 'Registrat: mínima {min}',
@@ -462,11 +533,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Precipitació',
   'plan.weather.panel.precipitationTypical': 'Precipitació diària habitual',
   'plan.weather.panel.probability': '{percent} de probabilitat',
-  'plan.weather.panel.wind': 'Vent',
+  'plan.weather.panel.maximumWind': 'Vent màxim',
+  'plan.weather.panel.meanWind': 'Vent mitjà',
   'plan.weather.panel.sunrise': 'Sortida del sol',
   'plan.weather.panel.sunset': 'Posta de sol',
   'plan.weather.panel.noSunrise': 'Sense sortida del sol',
   'plan.weather.panel.noSunset': 'Sense posta de sol',
+  'plan.weather.panel.sunsetNextDay': '(l’endemà)',
   'plan.weather.panel.slots': 'Al llarg del dia',
   'plan.weather.panel.slot.night': 'Nit',
   'plan.weather.panel.slot.morning': 'Matí',
@@ -620,6 +693,23 @@ const messages = {
   'invite.refusal.changed': 'Algú ha canviat l’enllaç. Es mostra l’actual.',
   'invite.announce.recovered':
     'Es mostren els ajustos actuals de l’enllaç. Revisa’ls abans de fer un altre canvi.',
+  'plan.dayDetail.label': 'Detalls de {day}',
+  'plan.dayDetail.minimise': 'Minimitza els detalls del dia',
+  'plan.dayDetail.expand': 'Amplia els detalls del dia',
+  'plan.dayDetail.close': 'Tanca els detalls del dia',
+  'plan.dayDetail.undated': 'Dates sense definir',
+  'plan.dayDetail.stays': 'Estades',
+  'plan.dayDetail.addStay': 'Afegeix una estada',
+  'plan.dayDetail.noStay': 'Cap estada per a aquest dia',
+  'plan.dayDetail.noConfirmation': 'Sense número de confirmació',
+  'plan.dayDetail.notes': 'Anotacions',
+  'plan.dayDetail.noNotes': 'Cap nota per a aquest dia',
+  'plan.dayDetail.reservations': 'Reserves',
+  'plan.dayDetail.noReservations': 'Cap reserva per a aquest dia',
+  'plan.dayDetail.readError':
+    'No s’han pogut carregar els detalls de les reserves.',
+  'plan.dayDetail.retry': 'Torna-ho a provar',
+  'plan.dayDetail.gone': 'Aquest dia ja no està disponible.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

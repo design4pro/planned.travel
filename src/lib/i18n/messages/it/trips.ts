@@ -14,6 +14,74 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Non ancora programmato',
+  'gallery.publish.submit': 'Invia per revisione',
+  'gallery.publish.loadFailed': 'Impossibile caricare la pubblicazione.',
+  'gallery.publish.dialogTitle': 'Condividi questo viaggio con la comunità',
+  'gallery.publish.neverShared': 'Mai condiviso',
+  'gallery.publish.inReview': 'In revisione',
+  'gallery.publish.preparing': 'Preparazione per la revisione',
+  'gallery.publish.preparationFailed': 'Preparazione non riuscita',
+  'gallery.publish.preparingUpdate':
+    'La versione {live} è pubblica; la versione {pending} è in preparazione per la revisione.',
+  'gallery.publish.failedUpdate':
+    'La versione {live} è pubblica; la preparazione della versione {pending} non è riuscita.',
+  'gallery.publish.changesRequested': 'Modifiche richieste',
+  'gallery.publish.published': 'Pubblicato',
+  'gallery.publish.withdrawn': 'Ritirato',
+  'gallery.publish.liveAndPending':
+    'La versione {live} è pubblica; la versione {pending} è in revisione.',
+  'gallery.publish.stalePreview':
+    'Il viaggio è cambiato o l’anteprima è scaduta. Controlla una nuova anteprima prima di inviare.',
+  'gallery.publish.quotaExceeded':
+    'Limite di pubblicazioni raggiunto. Ritira un’altra pubblicazione per liberare un posto.',
+  'gallery.publish.storageFull':
+    'Spazio insufficiente nell’area di lavoro per preparare questa pubblicazione.',
+  'gallery.publish.submitFailed':
+    'Impossibile inviare questo viaggio. Riprova.',
+  'gallery.publish.saved': 'Pubblicazione aggiornata.',
+  'gallery.publish.retry': 'Riprova',
+  'gallery.publish.submitted': 'Inviato',
+  'gallery.publish.curatorNote': 'Nota della redazione',
+  'gallery.publish.copyLink': 'Copia link',
+  'gallery.publish.linkCopied': 'Link copiato',
+  'gallery.publish.copyFailed': 'Impossibile copiare il link. Riprova.',
+  'gallery.publish.adminOnly':
+    'Un amministratore dell’area di lavoro può inviare un viaggio.',
+  'gallery.publish.update': 'Pubblica un aggiornamento',
+  'gallery.publish.withdraw': 'Ritira',
+  'gallery.publish.withdrawConfirm':
+    'Il ritiro blocca i nuovi lettori. Le copie salvate, scaricate o nella cache non possono essere richiamate.',
+  'gallery.publish.confirmWithdrawal': 'Conferma ritiro',
+  'gallery.publish.cancel': 'Annulla',
+  'gallery.publish.saving': 'Salvataggio…',
+
+  'gallery.publish.expired':
+    'Questa anteprima è scaduta. Generane una nuova prima di confermare.',
+  'gallery.publish.title': 'Anteprima della galleria',
+  'gallery.publish.publicTitle': 'Titolo pubblico',
+  'gallery.publish.attribution': 'Nome visualizzato',
+  'gallery.publish.showDates': 'Includi le date del viaggio',
+  'gallery.publish.preview': 'Visualizza cosa verrà condiviso',
+  'gallery.publish.confirm': 'Conferma questa anteprima',
+  'gallery.publish.captureFailed':
+    'Impossibile preparare l’anteprima. Controlla i campi e riprova.',
+  'gallery.publish.tooLarge': 'Questo viaggio è troppo grande per l’anteprima.',
+  'gallery.publish.empty': 'Vuoto',
+  'gallery.publish.version': 'Versione',
+  'gallery.publish.countries': 'Codici paese',
+  'gallery.publish.days': 'Giorni',
+  'gallery.publish.places': 'Luoghi',
+  'gallery.publish.order': 'Ordine',
+  'gallery.publish.yes': 'Sì',
+  'gallery.publish.no': 'No',
+  'gallery.publish.publicFields':
+    'Titolo, riepilogo, nome visualizzato, codici paese, titoli dei giorni, nomi e categorie dei luoghi e le loro coordinate possono essere pubblici. Le date sono incluse solo se lo scegli.',
+  'gallery.publish.privateFields':
+    'Viaggiatori, note, file, costi e prenotazioni non sono inclusi.',
+  'gallery.publish.freeTextWarning':
+    'Prima di confermare, verifica la presenza di informazioni personali nel titolo, nel riepilogo, nel nome visualizzato, nei titoli dei giorni e nei nomi dei luoghi.',
+
   'plan.photo.edit': 'Modifica immagine',
   'plan.photo.unavailable':
     'Il caricamento e la modifica delle immagini non sono disponibili. L’immagine attuale viene mantenuta.',
@@ -443,6 +511,7 @@ const messages = {
     'Previsione: {figures} (massima {max}, minima {min})',
   'plan.weather.badge.unavailable': 'Meteo non disponibile per questo giorno',
   'plan.weather.badge.loading': 'Caricamento del meteo',
+  'plan.weather.badge.recordedLabel': 'Registrato',
   'plan.weather.badge.recorded': 'Registrato: massima {max}, minima {min}',
   'plan.weather.badge.recordedHigh': 'Registrato: massima {max}',
   'plan.weather.badge.recordedLow': 'Registrato: minima {min}',
@@ -467,11 +536,13 @@ const messages = {
   'plan.weather.panel.precipitationTypical':
     'Precipitazioni giornaliere tipiche',
   'plan.weather.panel.probability': '{percent} di probabilità',
-  'plan.weather.panel.wind': 'Vento',
+  'plan.weather.panel.maximumWind': 'Velocità massima del vento',
+  'plan.weather.panel.meanWind': 'Velocità media del vento',
   'plan.weather.panel.sunrise': 'Alba',
   'plan.weather.panel.sunset': 'Tramonto',
   'plan.weather.panel.noSunrise': 'Nessuna alba',
   'plan.weather.panel.noSunset': 'Nessun tramonto',
+  'plan.weather.panel.sunsetNextDay': '(il giorno seguente)',
   'plan.weather.panel.slots': 'Nel corso della giornata',
   'plan.weather.panel.slot.night': 'Notte',
   'plan.weather.panel.slot.morning': 'Mattina',
@@ -624,6 +695,23 @@ const messages = {
     'Qualcuno ha modificato il link. Viene mostrato quello attuale.',
   'invite.announce.recovered':
     'Sono mostrate le impostazioni attuali del link. Controllale prima di un’altra modifica.',
+  'plan.dayDetail.label': 'Dettagli di {day}',
+  'plan.dayDetail.minimise': 'Riduci dettagli del giorno',
+  'plan.dayDetail.expand': 'Espandi dettagli del giorno',
+  'plan.dayDetail.close': 'Chiudi dettagli del giorno',
+  'plan.dayDetail.undated': 'Date non impostate',
+  'plan.dayDetail.stays': 'Soggiorni',
+  'plan.dayDetail.addStay': 'Aggiungi soggiorno',
+  'plan.dayDetail.noStay': 'Nessun soggiorno per questo giorno',
+  'plan.dayDetail.noConfirmation': 'Nessun numero di conferma',
+  'plan.dayDetail.notes': 'Note',
+  'plan.dayDetail.noNotes': 'Nessuna nota per questo giorno',
+  'plan.dayDetail.reservations': 'Prenotazioni',
+  'plan.dayDetail.noReservations': 'Nessuna prenotazione per questo giorno',
+  'plan.dayDetail.readError':
+    'Impossibile caricare i dettagli delle prenotazioni.',
+  'plan.dayDetail.retry': 'Riprova',
+  'plan.dayDetail.gone': 'Questo giorno non è più disponibile.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

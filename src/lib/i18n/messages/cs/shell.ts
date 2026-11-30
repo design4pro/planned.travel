@@ -30,6 +30,22 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/shell'
 
 const messages = {
+  'validation.visibleName': 'Zadejte alespoň jeden viditelný znak.',
+  'dashboard.mascot.notification': 'Čeká na vás oznámení.',
+  'dashboard.mascot.actionNotification': 'Oznámení čeká na vaši odpověď.',
+  'dashboard.mascot.event': 'Naplánovaná událost začíná {date}.',
+  'dashboard.mascot.openEvent': 'Zobrazit plán cesty',
+  'dashboard.mascot.empty': 'Momentálně nejsou žádné návrhy.',
+  'dashboard.mascot.sourceUnavailable': 'Některé návrhy se nepodařilo načíst.',
+  'dashboard.mascot.retry': 'Zkusit znovu',
+  'dashboard.mascot.reservation': 'Potvrzená rezervace začíná {date}.',
+  'dashboard.mascot.openReservation': 'Zobrazit rezervace',
+  'dashboard.mascot.openChat': 'Otevřít cestovní chat',
+  'dashboard.mascot.chatUnavailableTitle': 'Cestovní chat není dostupný',
+  'dashboard.mascot.chatUnavailableBody':
+    'Oznámení a podrobnosti cesty si můžete stále prohlédnout.',
+  'dashboard.mascot.openInbox': 'Otevřít oznámení',
+  'dashboard.mascot.pause': 'Pozastavit animaci',
   'account.platformConsole': 'Konzole platformy',
   'toaster.label': 'Oznámení',
   /* -------------------------------------------------------------- navigation */
@@ -371,6 +387,12 @@ const messages = {
   'admin.denied.body':
     'Pokud to potřebujete, požádejte vlastníka nebo správce tohoto prostoru o změnu své funkce.',
   'admin.denied.action': 'Zpět na přehled',
+  'admin.nav.label': 'Správa pracovního prostoru',
+  'admin.nav.overview': 'Přehled',
+  'admin.nav.members': 'Členové',
+  'admin.nav.audit': 'Auditní záznamy',
+  'admin.members.error': 'Členy se nepodařilo načíst',
+  'admin.audit.error': 'Nedávnou aktivitu se nepodařilo načíst',
   'admin.eyebrow': 'Konzole pracovního prostoru',
   'admin.description': 'Tarif {plan} · vytvořeno {date}',
   'admin.createdUnknown': 'nedávno',
@@ -398,8 +420,8 @@ const messages = {
   'admin.stat.storageUnit': 'z {limit}',
   'admin.stat.storageUnlimited': 'bez limitu',
   'admin.stat.storageCaption': 'Soubory, fotky a exporty',
-  'admin.stat.audit': 'Záznamy auditu',
-  'admin.stat.auditCaption': 'Nejnovější aktivita je níže',
+  'admin.stat.audit': 'Nedávné záznamy auditu',
+  'admin.stat.auditCaption': 'Až 25 nejnovějších záznamů v auditu',
   'admin.stat.plan': 'Tarif',
   'admin.stat.planCaption': 'Limity se hlídají na hranici repozitářů',
 
@@ -642,6 +664,10 @@ const messages = {
   'editTrip.currencyLocked':
     'Tato cesta už obsahuje ceny, proto tady nejde změnit měnu rozpočtu. Použijte na záložce Náklady tlačítko „Změnit měnu rozpočtu“, nebo nastavte zpět {current} a uložte ostatní změny.',
   'editTrip.currencyReadonly': 'Měna rozpočtu se mění na záložce Náklady.',
+  'editTrip.currencyUnsaved':
+    'Před otevřením záložky Náklady změny uložte nebo zrušte.',
+  'editTrip.currencyArchived':
+    'Měnu rozpočtu nelze změnit, dokud je cesta archivovaná.',
   'editTrip.currencyLink': 'Otevřít záložku Náklady',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Smazat „{title}“ nadobro?',

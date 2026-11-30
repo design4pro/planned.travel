@@ -2,14 +2,20 @@
  * Place categories — the tenant-owned taxonomy behind map pin colours and itinerary icons.
  *
  * Categories are per tenant rather than global so a workspace can rename or recolour them, which is
- * why {@link ensureDefaultCategories} seeds a starter set on first use instead of shipping a fixed
- * global list.
+ * why the development seeder uses {@link ensureDefaultCategories} rather than a global list.
  */
 
-import { and, asc, count, eq, ne } from 'drizzle-orm'
+import { and, asc, count, eq, ne, sql } from 'drizzle-orm'
 import { z } from 'zod'
-import { categories, places } from '#/server/db/schema'
-import { createTenantRepository, tenantFilter } from './base'
+import { categories, categoryInitializations, places, newId } from '#/server/db/schema'
+import { createTenantRepository, prepareTenantInsert, tenantFilter } from './base'
+import {
+  taxonomyCapacity,
+  taxonomyLimit,
+  refuseTaxonomyQuota,
+} from './taxonomy-quota'
+import { runAtomicBatch } from './batch'
+import { isUniqueConstraintViolation, NotFoundError, RepositoryError } from './context'
 import {
   colourSchema,
   definedOnly,
@@ -23,6 +29,7 @@ import type { Category } from '#/server/db/types'
 import type { TenantScope } from './base'
 
 export const categoriesRepository = createTenantRepository(categories, 'category')
+const initializations = createTenantRepository(categoryInitializations, 'category initialization')
 
 /* -------------------------------------------------------------------------------------------------
  * Inputs
@@ -51,7 +58,7 @@ export type UpdateCategoryInput = z.infer<typeof updateCategoryInput>
 
 export async function listCategories(scope: TenantScope): Promise<Array<Category>> {
   return categoriesRepository.findMany(scope, {
-    orderBy: [asc(categories.sortOrder), asc(categories.name)],
+    orderBy: [asc(categories.sortOrder), asc(categories.name), asc(categories.id)],
   })
 }
 
@@ -118,8 +125,27 @@ export async function createCategory(
   input: CreateCategoryInput,
 ): Promise<Category> {
   const values = createCategoryInput.parse(input)
-  const slug = await reserveSlug(scope, values.slug ?? values.name)
-  return categoriesRepository.insert(scope, { ...values, slug })
+  await ensureDefaultCategories(scope)
+  const limit = await taxonomyLimit(scope)
+  for (let attempt = 0; attempt < 25; attempt += 1) {
+    const slug = await reserveSlug(scope, values.slug ?? values.name)
+    try {
+      const [row] = await prepareTenantInsert(
+        scope,
+        categories,
+        { ...values, slug },
+        taxonomyCapacity(scope, limit),
+      ).returning()
+      if (!row) return refuseTaxonomyQuota(scope, limit)
+      return row
+    } catch (error) {
+      if (!isUniqueConstraintViolation(error)) throw error
+    }
+  }
+  throw new RepositoryError(
+    'Category slug conflicts exhausted retries.',
+    'CONFLICT',
+  )
 }
 
 export async function updateCategory(
@@ -134,14 +160,57 @@ export async function updateCategory(
   )
 }
 
+/** Move one observed adjacent pair from an immutable tenant snapshot, or write nothing. */
+export async function moveCategory(
+  scope: TenantScope,
+  categoryId: string,
+  direction: 'up' | 'down',
+): Promise<void> {
+  const rows = await listCategories(scope)
+  const index = rows.findIndex((row) => row.id === categoryId)
+  const current = rows[index]
+  if (!current) throw new NotFoundError('category', categoryId)
+  const offset = direction === 'up' ? -1 : 1
+  const neighbor = rows[index + offset]
+  if (!neighbor) throw new RepositoryError('Category order changed.', 'CONFLICT')
+
+  const moved = await scope.db.all<{ id: string }>(sql`
+    with ordered as materialized (
+      select id, sort_order, row_number() over (order by sort_order, name, id) as rank
+      from ${categories} where ${tenantFilter(scope, categories)}
+    ), pair as materialized (
+      select current.rank as current_rank, neighbor.rank as neighbor_rank
+      from ordered current, ordered neighbor
+      where current.id = ${current.id} and current.sort_order = ${current.sortOrder}
+        and neighbor.id = ${neighbor.id} and neighbor.sort_order = ${neighbor.sortOrder}
+        and neighbor.rank = current.rank + ${offset}
+        and (select count(*) from ordered) = ${rows.length}
+    ), final as materialized (
+      select ordered.id, case
+        when rank = pair.current_rank then pair.neighbor_rank
+        when rank = pair.neighbor_rank then pair.current_rank
+        else rank end as new_rank
+      from ordered cross join pair
+    )
+    update ${categories}
+    set sort_order = (select new_rank from final where final.id = ${categories.id}),
+      updated_at = ${Date.now()}
+    where ${tenantFilter(scope, categories)}
+      and id in (select id from final)
+    returning id
+  `)
+  if (moved.length !== rows.length) {
+    throw new RepositoryError('Category order changed.', 'CONFLICT')
+  }
+}
+
 /** Deleting a category leaves its places behind: the FK is `ON DELETE SET NULL`. */
 export async function deleteCategory(scope: TenantScope, categoryId: string): Promise<void> {
   await categoriesRepository.requireRemove(scope, categoryId)
 }
 
 /**
- * The starter taxonomy a new workspace gets. Marked `isSystem` so the settings UI can offer
- * "restore defaults" without guessing which rows the tenant added themselves.
+ * The starter taxonomy a new workspace gets. `isSystem` records provenance only.
  */
 const DEFAULT_CATEGORIES: ReadonlyArray<{
   readonly name: string
@@ -160,20 +229,48 @@ const DEFAULT_CATEGORIES: ReadonlyArray<{
   { name: 'Transport', slug: 'transport', icon: 'train-front', colour: '#0E7490', sortOrder: 8 },
 ]
 
-/**
- * Seeds the starter taxonomy the first time a workspace needs it. Idempotent: it only inserts the
- * slugs that are missing, so calling it on every dashboard load is safe.
- */
-export async function ensureDefaultCategories(scope: TenantScope): Promise<Array<Category>> {
-  const existing = await listCategories(scope)
-  const known = new Set(existing.map((row) => row.slug))
-  const missing = DEFAULT_CATEGORIES.filter((row) => !known.has(row.slug))
-  if (missing.length === 0) {
-    return existing
-  }
-  await categoriesRepository.insertMany(
-    scope,
-    missing.map((row) => ({ ...row, isSystem: true })),
+/** Prepare a workspace once; reads stay pure and intentional emptiness survives retries. */
+export async function ensureDefaultCategories(
+  scope: TenantScope,
+): Promise<Array<Category>> {
+  if (await initializations.findOne(scope, sql`1`)) return listCategories(scope)
+  const unmarked = sql`not exists (select 1 from ${categoryInitializations}
+    where ${tenantFilter(scope, categoryInitializations)})`
+  const hasCategories = sql`exists (select 1 from ${categories}
+    where ${tenantFilter(scope, categories)})`
+  const candidates = JSON.stringify(
+    DEFAULT_CATEGORIES.map((row) => ({
+      ...row,
+      id: newId(),
+      createdAt: Number(categories.createdAt.defaultFn?.()),
+      updatedAt: Number(categories.updatedAt.defaultFn?.()),
+    })),
   )
+  await runAtomicBatch(scope, [
+    scope.db.insert(categories).select(sql`
+      with starters as materialized (
+        select value from json_each(${candidates})
+        where ${unmarked} and not (${hasCategories})
+      )
+      select json_extract(value, '$.id'), ${scope.ctx.organizationId},
+        json_extract(value, '$.name'), json_extract(value, '$.slug'),
+        json_extract(value, '$.colour'), json_extract(value, '$.icon'), 1,
+        json_extract(value, '$.sortOrder'), json_extract(value, '$.createdAt'),
+        json_extract(value, '$.updatedAt') from starters
+    `),
+    prepareTenantInsert(
+      scope,
+      categoryInitializations,
+      { initializedAt: new Date() },
+      // Invalid JSON aborts the transaction if a trigger skipped any part of the seed.
+      sql`${unmarked} and case
+        when changes() = 8 or (changes() = 0 and ${hasCategories}) then 1
+        else json('incomplete category initialization') end`,
+    ),
+    // Also refuse a silently skipped marker before committing the seed.
+    scope.db
+      .select({ valid: sql`json(case when not (${unmarked}) then '{}' else '' end)` })
+      .from(sql`(select 1)`),
+  ])
   return listCategories(scope)
 }

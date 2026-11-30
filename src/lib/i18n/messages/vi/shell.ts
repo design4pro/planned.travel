@@ -50,6 +50,23 @@ import type En from '../en/shell'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'validation.visibleName': 'Nhập ít nhất một ký tự hiển thị.',
+  'dashboard.mascot.notification': 'Bạn có một thông báo đang chờ.',
+  'dashboard.mascot.actionNotification':
+    'Có một thông báo đang chờ bạn phản hồi.',
+  'dashboard.mascot.event': 'Một sự kiện đã lên kế hoạch bắt đầu vào {date}.',
+  'dashboard.mascot.openEvent': 'Xem kế hoạch chuyến đi',
+  'dashboard.mascot.empty': 'Hiện chưa có gợi ý nào.',
+  'dashboard.mascot.sourceUnavailable': 'Không thể tải một số gợi ý.',
+  'dashboard.mascot.retry': 'Thử lại',
+  'dashboard.mascot.reservation': 'Đặt chỗ đã xác nhận bắt đầu vào {date}.',
+  'dashboard.mascot.openReservation': 'Xem đặt chỗ',
+  'dashboard.mascot.openChat': 'Mở trò chuyện du lịch',
+  'dashboard.mascot.chatUnavailableTitle': 'Trò chuyện du lịch không khả dụng',
+  'dashboard.mascot.chatUnavailableBody':
+    'Bạn vẫn có thể xem thông báo và chi tiết chuyến đi.',
+  'dashboard.mascot.openInbox': 'Mở thông báo',
+  'dashboard.mascot.pause': 'Tạm dừng hoạt ảnh',
   'account.platformConsole': 'Bảng điều khiển nền tảng',
   'toaster.label': 'Thông báo',
   'nav.primary': 'Các mục chính',
@@ -319,6 +336,12 @@ const messages = {
   'admin.denied.body':
     'Nhờ chủ sở hữu hoặc quản trị viên đổi vai trò của bạn nếu bạn thật sự cần.',
   'admin.denied.action': 'Về bảng điều khiển',
+  'admin.nav.label': 'Quản trị không gian làm việc',
+  'admin.nav.overview': 'Tổng quan',
+  'admin.nav.members': 'Thành viên',
+  'admin.nav.audit': 'Kiểm toán',
+  'admin.members.error': 'Không tải được thành viên',
+  'admin.audit.error': 'Không tải được hoạt động gần đây',
   'admin.eyebrow': 'Bảng quản trị không gian làm việc',
   'admin.description': 'Gói {plan} · tạo ngày {date}',
   'admin.createdUnknown': 'gần đây',
@@ -336,8 +359,8 @@ const messages = {
   'admin.stat.storageUnit': 'trên {limit}',
   'admin.stat.storageUnlimited': 'không giới hạn',
   'admin.stat.storageCaption': 'Tệp, ảnh và bản xuất',
-  'admin.stat.audit': 'Mục nhật ký',
-  'admin.stat.auditCaption': 'Hoạt động mới nhất hiện ở bên dưới',
+  'admin.stat.audit': 'Bản ghi kiểm toán gần đây',
+  'admin.stat.auditCaption': 'Tối đa 25 bản ghi mới nhất trong Kiểm toán',
   'admin.stat.plan': 'Gói',
   'admin.stat.planCaption': 'Hạn mức được áp ngay tại tầng dữ liệu',
 
@@ -561,6 +584,10 @@ const messages = {
   'editTrip.currencyLocked':
     'Chuyến đi này đã có giá, nên không thể đổi tiền tệ của ngân sách tại đây. Hãy dùng nút “Đổi tiền tệ của ngân sách” ở tab Chi phí, hoặc đặt lại {current} để lưu các thay đổi khác.',
   'editTrip.currencyReadonly': 'Tiền tệ của ngân sách được đổi ở tab Chi phí.',
+  'editTrip.currencyUnsaved':
+    'Hãy lưu hoặc hủy các thay đổi trước khi mở tab Chi phí.',
+  'editTrip.currencyArchived':
+    'Không thể đổi đơn vị tiền tệ của ngân sách khi chuyến đi đã được lưu trữ.',
   'editTrip.currencyLink': 'Mở tab Chi phí',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Xóa vĩnh viễn “{title}”?',

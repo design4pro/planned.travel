@@ -27,6 +27,24 @@ import type En from '../en/shell'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'validation.visibleName': 'Adj meg legalább egy látható karaktert.',
+  'dashboard.mascot.notification': 'Egy értesítés vár rád.',
+  'dashboard.mascot.actionNotification': 'Egy értesítés a válaszodra vár.',
+  'dashboard.mascot.event': 'Egy tervezett esemény ekkor kezdődik: {date}.',
+  'dashboard.mascot.openEvent': 'Útiterv megtekintése',
+  'dashboard.mascot.empty': 'Jelenleg nincsenek javaslatok.',
+  'dashboard.mascot.sourceUnavailable':
+    'Néhány javaslatot nem sikerült betölteni.',
+  'dashboard.mascot.retry': 'Újra',
+  'dashboard.mascot.reservation':
+    'Egy megerősített foglalás kezdőnapja: {date}.',
+  'dashboard.mascot.openReservation': 'Foglalások megtekintése',
+  'dashboard.mascot.openChat': 'Utazási csevegés megnyitása',
+  'dashboard.mascot.chatUnavailableTitle': 'Az utazási csevegés nem érhető el',
+  'dashboard.mascot.chatUnavailableBody':
+    'Az értesítéseket és az utazás adatait továbbra is megtekintheti.',
+  'dashboard.mascot.openInbox': 'Értesítések megnyitása',
+  'dashboard.mascot.pause': 'Animáció szüneteltetése',
   'account.platformConsole': 'Platformkonzol',
   'toaster.label': 'Értesítések',
   /* -------------------------------------------------------------- navigation */
@@ -346,6 +364,12 @@ const messages = {
   'admin.denied.body':
     'Ha szükséges, kérje meg a munkaterület tulajdonosát vagy egy adminját, hogy módosítsa a szerepkörét.',
   'admin.denied.action': 'Vissza az irányítópultra',
+  'admin.nav.label': 'Munkaterület kezelése',
+  'admin.nav.overview': 'Áttekintés',
+  'admin.nav.members': 'Tagok',
+  'admin.nav.audit': 'Napló',
+  'admin.members.error': 'A tagok betöltése nem sikerült',
+  'admin.audit.error': 'A legutóbbi tevékenység betöltése nem sikerült',
   'admin.eyebrow': 'Munkaterület-konzol',
   'admin.description': '{plan} csomag · létrehozva {date}',
   'admin.createdUnknown': 'nemrég',
@@ -369,8 +393,8 @@ const messages = {
   'admin.stat.storageUnit': '{limit} keretből',
   'admin.stat.storageUnlimited': 'nincs korlát',
   'admin.stat.storageCaption': 'Fájlok, fotók és exportok',
-  'admin.stat.audit': 'Naplóbejegyzések',
-  'admin.stat.auditCaption': 'A legutóbbi tevékenység lentebb látszik',
+  'admin.stat.audit': 'Legutóbbi naplóbejegyzések',
+  'admin.stat.auditCaption': 'Legfeljebb 25 legutóbbi bejegyzés a naplóban',
   'admin.stat.plan': 'Csomag',
   'admin.stat.planCaption': 'A korlátok az adattár határán érvényesülnek',
 
@@ -613,6 +637,10 @@ const messages = {
     'Ennek az utazásnak már vannak árai, ezért a költségvetés pénznemét itt nem lehet módosítani. A Költségek fülön használd a Költségvetés pénznemének módosítása gombot, vagy állítsd vissza {current} értékre, hogy a többi módosításod mentődjön.',
   'editTrip.currencyReadonly':
     'A költségvetés pénznemét a Költségek fülön lehet módosítani.',
+  'editTrip.currencyUnsaved':
+    'A Költségek fül megnyitása előtt mentsd vagy vesd el a módosításokat.',
+  'editTrip.currencyArchived':
+    'A költségvetés pénzneme nem módosítható, amíg az utazás archiválva van.',
   'editTrip.currencyLink': 'A Költségek fül megnyitása',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Véglegesen törlöd ezt: „{title}”?',

@@ -18,7 +18,7 @@ import { Route as authRegisterRouteImport } from './routes/(auth)/register'
 import { Route as authResetPasswordRouteImport } from './routes/(auth)/reset-password'
 import { Route as authTwoFactorRouteImport } from './routes/(auth)/two-factor'
 import { Route as authVerifyEmailRouteImport } from './routes/(auth)/verify-email'
-import { Route as AppAdminRouteImport } from './routes/_app/admin'
+import { Route as AppAdminRouteRouteImport } from './routes/_app/admin/route'
 import { Route as AppAtlasRouteImport } from './routes/_app/atlas'
 import { Route as AppConsoleRouteRouteImport } from './routes/_app/console/route'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
@@ -31,6 +31,9 @@ import { Route as JoinTokenRouteImport } from './routes/join/$token'
 import { Route as LegalPrivacyRouteImport } from './routes/legal/privacy'
 import { Route as LegalTermsRouteImport } from './routes/legal/terms'
 import { Route as authAcceptInvitationInvitationIdRouteImport } from './routes/(auth)/accept-invitation.$invitationId'
+import { Route as AppAdminIndexRouteImport } from './routes/_app/admin/index'
+import { Route as AppAdminAuditRouteImport } from './routes/_app/admin/audit'
+import { Route as AppAdminMembersRouteImport } from './routes/_app/admin/members'
 import { Route as AppCollectionsIndexRouteImport } from './routes/_app/collections/index'
 import { Route as AppCollectionsCollectionIdRouteImport } from './routes/_app/collections/$collectionId'
 import { Route as AppConsoleIndexRouteImport } from './routes/_app/console/index'
@@ -45,6 +48,7 @@ import { Route as AppSettingsBillingRouteImport } from './routes/_app/settings/b
 import { Route as AppSettingsLanguageRouteImport } from './routes/_app/settings/language'
 import { Route as AppSettingsNotificationsRouteImport } from './routes/_app/settings/notifications'
 import { Route as AppSettingsOrganizationRouteImport } from './routes/_app/settings/organization'
+import { Route as AppSettingsPlacesRouteImport } from './routes/_app/settings/places'
 import { Route as AppSettingsSecurityRouteImport } from './routes/_app/settings/security'
 import { Route as AppSettingsTwoFactorRouteImport } from './routes/_app/settings/two-factor'
 import { Route as AppTripsIndexRouteImport } from './routes/_app/trips/index'
@@ -53,6 +57,7 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiDevSeedRouteImport } from './routes/api/dev/seed'
 import { Route as ApiFeedSplatRouteImport } from './routes/api/feed/$'
 import { Route as ApiPolarWebhookRouteImport } from './routes/api/polar/webhook'
+import { Route as ApiReleasesSyncRouteImport } from './routes/api/releases/sync'
 import { Route as ApiSandcastleSplatRouteImport } from './routes/api/sandcastle/$'
 import { Route as ApiTilesSplatRouteImport } from './routes/api/tiles/$'
 import { Route as ApiTripRoomTripIdRouteImport } from './routes/api/trip-room/$tripId'
@@ -113,7 +118,7 @@ const authVerifyEmailRoute = authVerifyEmailRouteImport.update({
   path: '/verify-email',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppAdminRoute = AppAdminRouteImport.update({
+const AppAdminRouteRoute = AppAdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
   getParentRoute: () => AppRouteRoute,
@@ -180,6 +185,21 @@ const authAcceptInvitationInvitationIdRoute =
     path: '/accept-invitation/$invitationId',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AppAdminIndexRoute = AppAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppAdminRouteRoute,
+} as any)
+const AppAdminAuditRoute = AppAdminAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AppAdminRouteRoute,
+} as any)
+const AppAdminMembersRoute = AppAdminMembersRouteImport.update({
+  id: '/members',
+  path: '/members',
+  getParentRoute: () => AppAdminRouteRoute,
+} as any)
 const AppCollectionsIndexRoute = AppCollectionsIndexRouteImport.update({
   id: '/collections/',
   path: '/collections/',
@@ -252,6 +272,11 @@ const AppSettingsOrganizationRoute = AppSettingsOrganizationRouteImport.update({
   path: '/organization',
   getParentRoute: () => AppSettingsRouteRoute,
 } as any)
+const AppSettingsPlacesRoute = AppSettingsPlacesRouteImport.update({
+  id: '/places',
+  path: '/places',
+  getParentRoute: () => AppSettingsRouteRoute,
+} as any)
 const AppSettingsSecurityRoute = AppSettingsSecurityRouteImport.update({
   id: '/security',
   path: '/security',
@@ -290,6 +315,11 @@ const ApiFeedSplatRoute = ApiFeedSplatRouteImport.update({
 const ApiPolarWebhookRoute = ApiPolarWebhookRouteImport.update({
   id: '/api/polar/webhook',
   path: '/api/polar/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiReleasesSyncRoute = ApiReleasesSyncRouteImport.update({
+  id: '/api/releases/sync',
+  path: '/api/releases/sync',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSandcastleSplatRoute = ApiSandcastleSplatRouteImport.update({
@@ -372,6 +402,7 @@ const ApiTripsTripIdCoverRoute = ApiTripsTripIdCoverRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
+  '/admin': typeof AppAdminRouteRouteWithChildren
   '/console': typeof AppConsoleRouteRouteWithChildren
   '/settings': typeof AppSettingsRouteRouteWithChildren
   '/forgot-password': typeof authForgotPasswordRoute
@@ -380,7 +411,6 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof authResetPasswordRoute
   '/two-factor': typeof authTwoFactorRoute
   '/verify-email': typeof authVerifyEmailRoute
-  '/admin': typeof AppAdminRoute
   '/atlas': typeof AppAtlasRoute
   '/dashboard': typeof AppDashboardRoute
   '/notifications': typeof AppNotificationsRoute
@@ -392,6 +422,8 @@ export interface FileRoutesByFullPath {
   '/legal/terms': typeof LegalTermsRoute
   '/trips/$tripId': typeof AppTripsTripIdRouteRouteWithChildren
   '/accept-invitation/$invitationId': typeof authAcceptInvitationInvitationIdRoute
+  '/admin/audit': typeof AppAdminAuditRoute
+  '/admin/members': typeof AppAdminMembersRoute
   '/collections/$collectionId': typeof AppCollectionsCollectionIdRoute
   '/console/providers': typeof AppConsoleProvidersRoute
   '/console/sandcastle': typeof AppConsoleSandcastleRoute
@@ -402,15 +434,18 @@ export interface FileRoutesByFullPath {
   '/settings/language': typeof AppSettingsLanguageRoute
   '/settings/notifications': typeof AppSettingsNotificationsRoute
   '/settings/organization': typeof AppSettingsOrganizationRoute
+  '/settings/places': typeof AppSettingsPlacesRoute
   '/settings/security': typeof AppSettingsSecurityRoute
   '/settings/two-factor': typeof AppSettingsTwoFactorRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/dev/seed': typeof ApiDevSeedRoute
   '/api/feed/$': typeof ApiFeedSplatRoute
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
+  '/api/releases/sync': typeof ApiReleasesSyncRoute
   '/api/sandcastle/$': typeof ApiSandcastleSplatRoute
   '/api/tiles/$': typeof ApiTilesSplatRoute
   '/api/trip-room/$tripId': typeof ApiTripRoomTripIdRoute
+  '/admin/': typeof AppAdminIndexRoute
   '/collections/': typeof AppCollectionsIndexRoute
   '/console/': typeof AppConsoleIndexRoute
   '/journey/': typeof AppJourneyIndexRoute
@@ -438,7 +473,6 @@ export interface FileRoutesByTo {
   '/reset-password': typeof authResetPasswordRoute
   '/two-factor': typeof authTwoFactorRoute
   '/verify-email': typeof authVerifyEmailRoute
-  '/admin': typeof AppAdminRoute
   '/atlas': typeof AppAtlasRoute
   '/dashboard': typeof AppDashboardRoute
   '/notifications': typeof AppNotificationsRoute
@@ -449,6 +483,8 @@ export interface FileRoutesByTo {
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
   '/accept-invitation/$invitationId': typeof authAcceptInvitationInvitationIdRoute
+  '/admin/audit': typeof AppAdminAuditRoute
+  '/admin/members': typeof AppAdminMembersRoute
   '/collections/$collectionId': typeof AppCollectionsCollectionIdRoute
   '/console/providers': typeof AppConsoleProvidersRoute
   '/console/sandcastle': typeof AppConsoleSandcastleRoute
@@ -458,15 +494,18 @@ export interface FileRoutesByTo {
   '/settings/language': typeof AppSettingsLanguageRoute
   '/settings/notifications': typeof AppSettingsNotificationsRoute
   '/settings/organization': typeof AppSettingsOrganizationRoute
+  '/settings/places': typeof AppSettingsPlacesRoute
   '/settings/security': typeof AppSettingsSecurityRoute
   '/settings/two-factor': typeof AppSettingsTwoFactorRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/dev/seed': typeof ApiDevSeedRoute
   '/api/feed/$': typeof ApiFeedSplatRoute
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
+  '/api/releases/sync': typeof ApiReleasesSyncRoute
   '/api/sandcastle/$': typeof ApiSandcastleSplatRoute
   '/api/tiles/$': typeof ApiTilesSplatRoute
   '/api/trip-room/$tripId': typeof ApiTripRoomTripIdRoute
+  '/admin': typeof AppAdminIndexRoute
   '/collections': typeof AppCollectionsIndexRoute
   '/console': typeof AppConsoleIndexRoute
   '/journey': typeof AppJourneyIndexRoute
@@ -490,6 +529,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_app': typeof AppRouteRouteWithChildren
   '/pricing': typeof PricingRoute
+  '/_app/admin': typeof AppAdminRouteRouteWithChildren
   '/_app/console': typeof AppConsoleRouteRouteWithChildren
   '/_app/settings': typeof AppSettingsRouteRouteWithChildren
   '/(auth)/forgot-password': typeof authForgotPasswordRoute
@@ -498,7 +538,6 @@ export interface FileRoutesById {
   '/(auth)/reset-password': typeof authResetPasswordRoute
   '/(auth)/two-factor': typeof authTwoFactorRoute
   '/(auth)/verify-email': typeof authVerifyEmailRoute
-  '/_app/admin': typeof AppAdminRoute
   '/_app/atlas': typeof AppAtlasRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/notifications': typeof AppNotificationsRoute
@@ -510,6 +549,8 @@ export interface FileRoutesById {
   '/legal/terms': typeof LegalTermsRoute
   '/_app/trips/$tripId': typeof AppTripsTripIdRouteRouteWithChildren
   '/(auth)/accept-invitation/$invitationId': typeof authAcceptInvitationInvitationIdRoute
+  '/_app/admin/audit': typeof AppAdminAuditRoute
+  '/_app/admin/members': typeof AppAdminMembersRoute
   '/_app/collections/$collectionId': typeof AppCollectionsCollectionIdRoute
   '/_app/console/providers': typeof AppConsoleProvidersRoute
   '/_app/console/sandcastle': typeof AppConsoleSandcastleRoute
@@ -520,15 +561,18 @@ export interface FileRoutesById {
   '/_app/settings/language': typeof AppSettingsLanguageRoute
   '/_app/settings/notifications': typeof AppSettingsNotificationsRoute
   '/_app/settings/organization': typeof AppSettingsOrganizationRoute
+  '/_app/settings/places': typeof AppSettingsPlacesRoute
   '/_app/settings/security': typeof AppSettingsSecurityRoute
   '/_app/settings/two-factor': typeof AppSettingsTwoFactorRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/dev/seed': typeof ApiDevSeedRoute
   '/api/feed/$': typeof ApiFeedSplatRoute
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
+  '/api/releases/sync': typeof ApiReleasesSyncRoute
   '/api/sandcastle/$': typeof ApiSandcastleSplatRoute
   '/api/tiles/$': typeof ApiTilesSplatRoute
   '/api/trip-room/$tripId': typeof ApiTripRoomTripIdRoute
+  '/_app/admin/': typeof AppAdminIndexRoute
   '/_app/collections/': typeof AppCollectionsIndexRoute
   '/_app/console/': typeof AppConsoleIndexRoute
   '/_app/journey/': typeof AppJourneyIndexRoute
@@ -552,6 +596,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/pricing'
+    | '/admin'
     | '/console'
     | '/settings'
     | '/forgot-password'
@@ -560,7 +605,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/two-factor'
     | '/verify-email'
-    | '/admin'
     | '/atlas'
     | '/dashboard'
     | '/notifications'
@@ -572,6 +616,8 @@ export interface FileRouteTypes {
     | '/legal/terms'
     | '/trips/$tripId'
     | '/accept-invitation/$invitationId'
+    | '/admin/audit'
+    | '/admin/members'
     | '/collections/$collectionId'
     | '/console/providers'
     | '/console/sandcastle'
@@ -582,15 +628,18 @@ export interface FileRouteTypes {
     | '/settings/language'
     | '/settings/notifications'
     | '/settings/organization'
+    | '/settings/places'
     | '/settings/security'
     | '/settings/two-factor'
     | '/api/auth/$'
     | '/api/dev/seed'
     | '/api/feed/$'
     | '/api/polar/webhook'
+    | '/api/releases/sync'
     | '/api/sandcastle/$'
     | '/api/tiles/$'
     | '/api/trip-room/$tripId'
+    | '/admin/'
     | '/collections/'
     | '/console/'
     | '/journey/'
@@ -618,7 +667,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/two-factor'
     | '/verify-email'
-    | '/admin'
     | '/atlas'
     | '/dashboard'
     | '/notifications'
@@ -629,6 +677,8 @@ export interface FileRouteTypes {
     | '/legal/privacy'
     | '/legal/terms'
     | '/accept-invitation/$invitationId'
+    | '/admin/audit'
+    | '/admin/members'
     | '/collections/$collectionId'
     | '/console/providers'
     | '/console/sandcastle'
@@ -638,15 +688,18 @@ export interface FileRouteTypes {
     | '/settings/language'
     | '/settings/notifications'
     | '/settings/organization'
+    | '/settings/places'
     | '/settings/security'
     | '/settings/two-factor'
     | '/api/auth/$'
     | '/api/dev/seed'
     | '/api/feed/$'
     | '/api/polar/webhook'
+    | '/api/releases/sync'
     | '/api/sandcastle/$'
     | '/api/tiles/$'
     | '/api/trip-room/$tripId'
+    | '/admin'
     | '/collections'
     | '/console'
     | '/journey'
@@ -669,6 +722,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_app'
     | '/pricing'
+    | '/_app/admin'
     | '/_app/console'
     | '/_app/settings'
     | '/(auth)/forgot-password'
@@ -677,7 +731,6 @@ export interface FileRouteTypes {
     | '/(auth)/reset-password'
     | '/(auth)/two-factor'
     | '/(auth)/verify-email'
-    | '/_app/admin'
     | '/_app/atlas'
     | '/_app/dashboard'
     | '/_app/notifications'
@@ -689,6 +742,8 @@ export interface FileRouteTypes {
     | '/legal/terms'
     | '/_app/trips/$tripId'
     | '/(auth)/accept-invitation/$invitationId'
+    | '/_app/admin/audit'
+    | '/_app/admin/members'
     | '/_app/collections/$collectionId'
     | '/_app/console/providers'
     | '/_app/console/sandcastle'
@@ -699,15 +754,18 @@ export interface FileRouteTypes {
     | '/_app/settings/language'
     | '/_app/settings/notifications'
     | '/_app/settings/organization'
+    | '/_app/settings/places'
     | '/_app/settings/security'
     | '/_app/settings/two-factor'
     | '/api/auth/$'
     | '/api/dev/seed'
     | '/api/feed/$'
     | '/api/polar/webhook'
+    | '/api/releases/sync'
     | '/api/sandcastle/$'
     | '/api/tiles/$'
     | '/api/trip-room/$tripId'
+    | '/_app/admin/'
     | '/_app/collections/'
     | '/_app/console/'
     | '/_app/journey/'
@@ -746,6 +804,7 @@ export interface RootRouteChildren {
   ApiDevSeedRoute: typeof ApiDevSeedRoute
   ApiFeedSplatRoute: typeof ApiFeedSplatRoute
   ApiPolarWebhookRoute: typeof ApiPolarWebhookRoute
+  ApiReleasesSyncRoute: typeof ApiReleasesSyncRoute
   ApiSandcastleSplatRoute: typeof ApiSandcastleSplatRoute
   ApiTilesSplatRoute: typeof ApiTilesSplatRoute
   ApiTripRoomTripIdRoute: typeof ApiTripRoomTripIdRoute
@@ -821,7 +880,7 @@ declare module '@tanstack/react-router' {
       id: '/_app/admin'
       path: '/admin'
       fullPath: '/admin'
-      preLoaderRoute: typeof AppAdminRouteImport
+      preLoaderRoute: typeof AppAdminRouteRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/_app/atlas': {
@@ -907,6 +966,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/accept-invitation/$invitationId'
       preLoaderRoute: typeof authAcceptInvitationInvitationIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_app/admin/': {
+      id: '/_app/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AppAdminIndexRouteImport
+      parentRoute: typeof AppAdminRouteRoute
+    }
+    '/_app/admin/audit': {
+      id: '/_app/admin/audit'
+      path: '/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AppAdminAuditRouteImport
+      parentRoute: typeof AppAdminRouteRoute
+    }
+    '/_app/admin/members': {
+      id: '/_app/admin/members'
+      path: '/members'
+      fullPath: '/admin/members'
+      preLoaderRoute: typeof AppAdminMembersRouteImport
+      parentRoute: typeof AppAdminRouteRoute
     }
     '/_app/collections/': {
       id: '/_app/collections/'
@@ -1006,6 +1086,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsOrganizationRouteImport
       parentRoute: typeof AppSettingsRouteRoute
     }
+    '/_app/settings/places': {
+      id: '/_app/settings/places'
+      path: '/places'
+      fullPath: '/settings/places'
+      preLoaderRoute: typeof AppSettingsPlacesRouteImport
+      parentRoute: typeof AppSettingsRouteRoute
+    }
     '/_app/settings/security': {
       id: '/_app/settings/security'
       path: '/security'
@@ -1060,6 +1147,13 @@ declare module '@tanstack/react-router' {
       path: '/api/polar/webhook'
       fullPath: '/api/polar/webhook'
       preLoaderRoute: typeof ApiPolarWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/releases/sync': {
+      id: '/api/releases/sync'
+      path: '/api/releases/sync'
+      fullPath: '/api/releases/sync'
+      preLoaderRoute: typeof ApiReleasesSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/sandcastle/$': {
@@ -1170,6 +1264,22 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AppAdminRouteRouteChildren {
+  AppAdminAuditRoute: typeof AppAdminAuditRoute
+  AppAdminMembersRoute: typeof AppAdminMembersRoute
+  AppAdminIndexRoute: typeof AppAdminIndexRoute
+}
+
+const AppAdminRouteRouteChildren: AppAdminRouteRouteChildren = {
+  AppAdminAuditRoute: AppAdminAuditRoute,
+  AppAdminMembersRoute: AppAdminMembersRoute,
+  AppAdminIndexRoute: AppAdminIndexRoute,
+}
+
+const AppAdminRouteRouteWithChildren = AppAdminRouteRoute._addFileChildren(
+  AppAdminRouteRouteChildren,
+)
+
 interface AppConsoleUsersRouteChildren {
   AppConsoleUsersUserIdRoute: typeof AppConsoleUsersUserIdRoute
   AppConsoleUsersIndexRoute: typeof AppConsoleUsersIndexRoute
@@ -1208,6 +1318,7 @@ interface AppSettingsRouteRouteChildren {
   AppSettingsLanguageRoute: typeof AppSettingsLanguageRoute
   AppSettingsNotificationsRoute: typeof AppSettingsNotificationsRoute
   AppSettingsOrganizationRoute: typeof AppSettingsOrganizationRoute
+  AppSettingsPlacesRoute: typeof AppSettingsPlacesRoute
   AppSettingsSecurityRoute: typeof AppSettingsSecurityRoute
   AppSettingsTwoFactorRoute: typeof AppSettingsTwoFactorRoute
   AppSettingsIndexRoute: typeof AppSettingsIndexRoute
@@ -1219,6 +1330,7 @@ const AppSettingsRouteRouteChildren: AppSettingsRouteRouteChildren = {
   AppSettingsLanguageRoute: AppSettingsLanguageRoute,
   AppSettingsNotificationsRoute: AppSettingsNotificationsRoute,
   AppSettingsOrganizationRoute: AppSettingsOrganizationRoute,
+  AppSettingsPlacesRoute: AppSettingsPlacesRoute,
   AppSettingsSecurityRoute: AppSettingsSecurityRoute,
   AppSettingsTwoFactorRoute: AppSettingsTwoFactorRoute,
   AppSettingsIndexRoute: AppSettingsIndexRoute,
@@ -1255,9 +1367,9 @@ const AppTripsTripIdRouteRouteWithChildren =
   AppTripsTripIdRouteRoute._addFileChildren(AppTripsTripIdRouteRouteChildren)
 
 interface AppRouteRouteChildren {
+  AppAdminRouteRoute: typeof AppAdminRouteRouteWithChildren
   AppConsoleRouteRoute: typeof AppConsoleRouteRouteWithChildren
   AppSettingsRouteRoute: typeof AppSettingsRouteRouteWithChildren
-  AppAdminRoute: typeof AppAdminRoute
   AppAtlasRoute: typeof AppAtlasRoute
   AppDashboardRoute: typeof AppDashboardRoute
   AppNotificationsRoute: typeof AppNotificationsRoute
@@ -1272,9 +1384,9 @@ interface AppRouteRouteChildren {
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppAdminRouteRoute: AppAdminRouteRouteWithChildren,
   AppConsoleRouteRoute: AppConsoleRouteRouteWithChildren,
   AppSettingsRouteRoute: AppSettingsRouteRouteWithChildren,
-  AppAdminRoute: AppAdminRoute,
   AppAtlasRoute: AppAtlasRoute,
   AppDashboardRoute: AppDashboardRoute,
   AppNotificationsRoute: AppNotificationsRoute,
@@ -1311,6 +1423,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiDevSeedRoute: ApiDevSeedRoute,
   ApiFeedSplatRoute: ApiFeedSplatRoute,
   ApiPolarWebhookRoute: ApiPolarWebhookRoute,
+  ApiReleasesSyncRoute: ApiReleasesSyncRoute,
   ApiSandcastleSplatRoute: ApiSandcastleSplatRoute,
   ApiTilesSplatRoute: ApiTilesSplatRoute,
   ApiTripRoomTripIdRoute: ApiTripRoomTripIdRoute,

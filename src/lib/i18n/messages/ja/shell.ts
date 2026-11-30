@@ -17,6 +17,22 @@ import type En from '../en/shell'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'validation.visibleName': '表示される文字を1文字以上入力してください。',
+  'dashboard.mascot.notification': '通知が届いています。',
+  'dashboard.mascot.actionNotification': '返信を待っている通知があります。',
+  'dashboard.mascot.event': '予定されたイベントが{date}に始まります。',
+  'dashboard.mascot.openEvent': '旅行プランを見る',
+  'dashboard.mascot.empty': '現在、おすすめはありません。',
+  'dashboard.mascot.sourceUnavailable':
+    '一部のおすすめを読み込めませんでした。',
+  'dashboard.mascot.retry': '再試行',
+  'dashboard.mascot.reservation': '確認済みの予約は{date}に始まります。',
+  'dashboard.mascot.openReservation': '予約を見る',
+  'dashboard.mascot.openChat': '旅行チャットを開く',
+  'dashboard.mascot.chatUnavailableTitle': '旅行チャットは利用できません',
+  'dashboard.mascot.chatUnavailableBody': '通知や旅行の詳細は引き続き確認できます。',
+  'dashboard.mascot.openInbox': '通知を開く',
+  'dashboard.mascot.pause': 'アニメーションを一時停止',
   'account.platformConsole': 'プラットフォーム管理画面',
   'toaster.label': '通知',
   'nav.primary': '主なセクション',
@@ -280,6 +296,12 @@ const messages = {
   'admin.denied.body':
     '必要なときは、このワークスペースのオーナーか管理者に役割を変えてもらってください。',
   'admin.denied.action': 'ダッシュボードに戻る',
+  'admin.nav.label': 'ワークスペース管理',
+  'admin.nav.overview': '概要',
+  'admin.nav.members': 'メンバー',
+  'admin.nav.audit': '監査',
+  'admin.members.error': 'メンバーを読み込めませんでした',
+  'admin.audit.error': '最近のアクティビティを読み込めませんでした',
   'admin.eyebrow': 'ワークスペースコンソール',
   'admin.description': '{plan}プラン · {date}作成',
   'admin.createdUnknown': '最近',
@@ -295,8 +317,8 @@ const messages = {
   'admin.stat.storageUnit': '上限 {limit}',
   'admin.stat.storageUnlimited': '上限なし',
   'admin.stat.storageCaption': 'ファイル、写真、書き出したデータ',
-  'admin.stat.audit': '監査ログ',
-  'admin.stat.auditCaption': '直近の動きを下に表示しています',
+  'admin.stat.audit': '最近の監査記録',
+  'admin.stat.auditCaption': '監査の最新記録を最大25件',
   'admin.stat.plan': 'プラン',
   'admin.stat.planCaption': '上限はリポジトリの境界で守られます',
   'admin.quotas.label': '上限',
@@ -513,6 +535,10 @@ const messages = {
   'editTrip.currencyLocked':
     'この旅行にはすでに金額が入っているため、予算の通貨はここでは変更できません。「費用」タブの「予算の通貨を変更」を使うか、ほかの変更を保存するには通貨を {current} に戻してください。',
   'editTrip.currencyReadonly': '予算の通貨は「費用」タブで変更します。',
+  'editTrip.currencyUnsaved':
+    '費用タブを開く前に、変更を保存するか取り消してください。',
+  'editTrip.currencyArchived':
+    '旅行がアーカイブされている間は、予算通貨を変更できません。',
   'editTrip.currencyLink': '「費用」タブを開く',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': '「{title}」を完全に削除しますか？',

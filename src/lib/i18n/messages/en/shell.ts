@@ -65,6 +65,23 @@
 import type { NamespaceMessages } from '../../types'
 
 const messages = {
+  'validation.visibleName': 'Enter at least one visible character.',
+  'dashboard.mascot.notification': 'A notification is waiting.',
+  'dashboard.mascot.actionNotification':
+    'A notification is waiting for your response.',
+  'dashboard.mascot.event': 'A planned event starts on {date}.',
+  'dashboard.mascot.openEvent': 'View trip plan',
+  'dashboard.mascot.empty': 'No suggestions right now.',
+  'dashboard.mascot.sourceUnavailable': 'Some suggestions could not be loaded.',
+  'dashboard.mascot.retry': 'Try again',
+  'dashboard.mascot.reservation': 'A confirmed reservation starts on {date}.',
+  'dashboard.mascot.openReservation': 'View reservations',
+  'dashboard.mascot.openChat': 'Open travel chat',
+  'dashboard.mascot.chatUnavailableTitle': 'Travel chat is unavailable',
+  'dashboard.mascot.chatUnavailableBody':
+    'You can still check your notifications and trip details.',
+  'dashboard.mascot.openInbox': 'Open notifications',
+  'dashboard.mascot.pause': 'Pause animation',
   'account.platformConsole': 'Platform console',
   'toaster.label': 'Notifications',
   /* -------------------------------------------------------------- navigation */
@@ -417,6 +434,12 @@ const messages = {
   'admin.denied.body':
     'Ask an owner or an admin of this workspace to change your role if you need it.',
   'admin.denied.action': 'Back to the dashboard',
+  'admin.nav.label': 'Workspace administration',
+  'admin.nav.overview': 'Overview',
+  'admin.nav.members': 'Members',
+  'admin.nav.audit': 'Audit',
+  'admin.members.error': 'Members did not load',
+  'admin.audit.error': 'Recent activity did not load',
   'admin.eyebrow': 'Workspace console',
   'admin.description': '{plan} plan · created {date}',
   'admin.createdUnknown': 'recently',
@@ -440,8 +463,8 @@ const messages = {
   'admin.stat.storageUnit': 'of {limit}',
   'admin.stat.storageUnlimited': 'no cap',
   'admin.stat.storageCaption': 'Files, photos and exports',
-  'admin.stat.audit': 'Audit entries',
-  'admin.stat.auditCaption': 'Most recent activity shown below',
+  'admin.stat.audit': 'Recent audit entries',
+  'admin.stat.auditCaption': 'Up to 25 latest entries in Audit',
   'admin.stat.plan': 'Plan',
   'admin.stat.planCaption': 'Quotas are enforced at the repository boundary',
 
@@ -686,6 +709,10 @@ const messages = {
     'This trip already has prices in it, so its budget currency can’t be changed here. Use Change budget currency on the Costs tab, or set it back to {current} to save your other changes.',
   'editTrip.currencyReadonly':
     'The budget currency is changed from the Costs tab.',
+  'editTrip.currencyUnsaved':
+    'Save or cancel your changes before opening the Costs tab.',
+  'editTrip.currencyArchived':
+    'The budget currency can’t be changed while the trip is archived.',
   'editTrip.currencyLink': 'Open the Costs tab',
   /* ------------------------------ the delete-trip dialog */
   'deleteTrip.title': 'Delete “{title}” for good?',

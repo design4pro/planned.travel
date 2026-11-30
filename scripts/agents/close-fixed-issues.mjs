@@ -246,6 +246,7 @@ function normalizePr(pr) {
     baseRefName: pr.base.ref,
     headRefName: pr.head.ref,
     isDraft: pr.draft,
+    changedFiles: pr.changed_files,
   }
 }
 
@@ -301,6 +302,10 @@ function main() {
   if (typeof config.baseBranch !== 'string' || !config.baseBranch)
     throw new Error('Missing configured baseBranch.')
   options.baseBranch = config.baseBranch
+  if (options.apply)
+    throw new Error(
+      'Legacy --apply is retired. Use om-close-fixed-issues with atomic item ownership.',
+    )
   const gh = (args, input) => {
     try {
       return execFileSync('gh', args, {
@@ -403,18 +408,27 @@ function main() {
       let settled = true
       try {
         const pr = getPr(prNumber)
-        const files = read([
-          'api',
-          '--paginate',
-          '--slurp',
-          `repos/${options.repo}/pulls/${pr.number}/files?per_page=100`,
-        ]).flat()
-        pr.specOnly = specOnlyFiles(files)
-        const numbers = parseCloseLinks(pr)
+        let numbers = parseCloseLinks(pr)
         if (!numbers.length)
           console.log(
             `#${pr.number}: skipped; no explicit closing keywords outside code.`,
           )
+        else {
+          if (pr.changedFiles === 0) {
+            numbers = []
+            console.log(
+              `#${pr.number}: skipped; the merged PR has no changed files.`,
+            )
+          } else {
+            const files = read([
+              'api',
+              '--paginate',
+              '--slurp',
+              `repos/${options.repo}/pulls/${pr.number}/files?per_page=100`,
+            ]).flat()
+            pr.specOnly = specOnlyFiles(files)
+          }
+        }
         for (const number of numbers) {
           try {
             const plan = reconcilePair(pr, number, options, tracker)

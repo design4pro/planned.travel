@@ -14,6 +14,75 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Zatím nenaplánováno',
+  'gallery.publish.submit': 'Odeslat ke kontrole',
+  'gallery.publish.loadFailed': 'Publikaci se nepodařilo načíst.',
+  'gallery.publish.dialogTitle': 'Sdílet tuto cestu s komunitou',
+  'gallery.publish.neverShared': 'Dosud nesdíleno',
+  'gallery.publish.inReview': 'Probíhá kontrola',
+  'gallery.publish.preparing': 'Příprava ke kontrole',
+  'gallery.publish.preparationFailed': 'Příprava selhala',
+  'gallery.publish.preparingUpdate':
+    'Verze {live} je veřejná; verze {pending} se připravuje ke kontrole.',
+  'gallery.publish.failedUpdate':
+    'Verze {live} je veřejná; příprava verze {pending} selhala.',
+  'gallery.publish.changesRequested': 'Požadovány změny',
+  'gallery.publish.published': 'Zveřejněno',
+  'gallery.publish.withdrawn': 'Staženo',
+  'gallery.publish.liveAndPending':
+    'Verze {live} je veřejná; verze {pending} se kontroluje.',
+  'gallery.publish.stalePreview':
+    'Cesta se změnila nebo náhled vypršel. Před odesláním zkontrolujte nový náhled.',
+  'gallery.publish.quotaExceeded':
+    'Dosažen limit publikací. Stažením jiné publikace uvolníte místo.',
+  'gallery.publish.storageFull':
+    'V pracovním prostoru není dost úložiště pro přípravu publikace.',
+  'gallery.publish.submitFailed':
+    'Cestu se nepodařilo odeslat. Zkuste to znovu.',
+  'gallery.publish.saved': 'Publikace aktualizována.',
+  'gallery.publish.retry': 'Zkusit znovu',
+  'gallery.publish.submitted': 'Odesláno',
+  'gallery.publish.curatorNote': 'Poznámka redakce',
+  'gallery.publish.copyLink': 'Kopírovat odkaz',
+  'gallery.publish.linkCopied': 'Odkaz zkopírován',
+  'gallery.publish.copyFailed':
+    'Odkaz se nepodařilo zkopírovat. Zkuste to znovu.',
+  'gallery.publish.adminOnly':
+    'Cestu může odeslat správce pracovního prostoru.',
+  'gallery.publish.update': 'Zveřejnit aktualizaci',
+  'gallery.publish.withdraw': 'Stáhnout',
+  'gallery.publish.withdrawConfirm':
+    'Stažení zablokuje nové čtenáře. Uložené, stažené nebo mezipaměťové kopie nelze odvolat.',
+  'gallery.publish.confirmWithdrawal': 'Potvrdit stažení',
+  'gallery.publish.cancel': 'Zrušit',
+  'gallery.publish.saving': 'Ukládání…',
+
+  'gallery.publish.expired':
+    'Tento náhled vypršel. Před potvrzením vytvořte nový náhled.',
+  'gallery.publish.title': 'Náhled galerie',
+  'gallery.publish.publicTitle': 'Veřejný název',
+  'gallery.publish.attribution': 'Zobrazované jméno',
+  'gallery.publish.showDates': 'Zahrnout data cesty',
+  'gallery.publish.preview': 'Zobrazit sdílený obsah',
+  'gallery.publish.confirm': 'Potvrdit tento náhled',
+  'gallery.publish.captureFailed':
+    'Náhled se nepodařilo připravit. Zkontrolujte pole a zkuste to znovu.',
+  'gallery.publish.tooLarge': 'Tato cesta je pro náhled příliš velká.',
+  'gallery.publish.empty': 'Prázdné',
+  'gallery.publish.version': 'Verze',
+  'gallery.publish.countries': 'Kódy zemí',
+  'gallery.publish.days': 'Dny',
+  'gallery.publish.places': 'Místa',
+  'gallery.publish.order': 'Pořadí',
+  'gallery.publish.yes': 'Ano',
+  'gallery.publish.no': 'Ne',
+  'gallery.publish.publicFields':
+    'Název, shrnutí, zobrazované jméno, kódy zemí, názvy dnů, názvy a kategorie míst a jejich souřadnice mohou být veřejné. Data budou zahrnuta jen podle vaší volby.',
+  'gallery.publish.privateFields':
+    'Cestující, poznámky, soubory, náklady a rezervace nejsou zahrnuty.',
+  'gallery.publish.freeTextWarning':
+    'Před potvrzením zkontrolujte osobní údaje v názvu, shrnutí, zobrazovaném jménu, názvech dnů a míst.',
+
   'plan.photo.edit': 'Upravit obrázek',
   'plan.photo.unavailable':
     'Nahrávání a úpravy obrázků nejsou dostupné. Aktuální obrázek zůstane zachován.',
@@ -443,6 +512,7 @@ const messages = {
     'Předpověď: {figures} (maximum {max}, minimum {min})',
   'plan.weather.badge.unavailable': 'Počasí pro tento den není k dispozici',
   'plan.weather.badge.loading': 'Načítání počasí',
+  'plan.weather.badge.recordedLabel': 'Naměřeno',
   'plan.weather.badge.recorded': 'Naměřeno: maximum {max}, minimum {min}',
   'plan.weather.badge.recordedHigh': 'Naměřeno: maximum {max}',
   'plan.weather.badge.recordedLow': 'Naměřeno: minimum {min}',
@@ -466,11 +536,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Srážky',
   'plan.weather.panel.precipitationTypical': 'Typické srážky za den',
   'plan.weather.panel.probability': 'pravděpodobnost {percent}',
-  'plan.weather.panel.wind': 'Vítr',
+  'plan.weather.panel.maximumWind': 'Maximální rychlost větru',
+  'plan.weather.panel.meanWind': 'Průměrná rychlost větru',
   'plan.weather.panel.sunrise': 'Východ slunce',
   'plan.weather.panel.sunset': 'Západ slunce',
   'plan.weather.panel.noSunrise': 'Žádný východ slunce',
   'plan.weather.panel.noSunset': 'Žádný západ slunce',
+  'plan.weather.panel.sunsetNextDay': '(následující den)',
   'plan.weather.panel.slots': 'Během dne',
   'plan.weather.panel.slot.night': 'Noc',
   'plan.weather.panel.slot.morning': 'Dopoledne',
@@ -619,6 +691,22 @@ const messages = {
   'invite.refusal.changed': 'Někdo odkaz změnil. Zobrazuje se aktuální.',
   'invite.announce.recovered':
     'Zobrazují se aktuální nastavení odkazu. Před další změnou je zkontrolujte.',
+  'plan.dayDetail.label': 'Podrobnosti: {day}',
+  'plan.dayDetail.minimise': 'Sbalit podrobnosti dne',
+  'plan.dayDetail.expand': 'Rozbalit podrobnosti dne',
+  'plan.dayDetail.close': 'Zavřít podrobnosti dne',
+  'plan.dayDetail.undated': 'Data nejsou nastavena',
+  'plan.dayDetail.stays': 'Pobyty',
+  'plan.dayDetail.addStay': 'Přidat pobyt',
+  'plan.dayDetail.noStay': 'Pro tento den není pobyt',
+  'plan.dayDetail.noConfirmation': 'Bez čísla potvrzení',
+  'plan.dayDetail.notes': 'Poznámky',
+  'plan.dayDetail.noNotes': 'Pro tento den nejsou poznámky',
+  'plan.dayDetail.reservations': 'Rezervace',
+  'plan.dayDetail.noReservations': 'Pro tento den nejsou rezervace',
+  'plan.dayDetail.readError': 'Podrobnosti rezervací se nepodařilo načíst.',
+  'plan.dayDetail.retry': 'Zkusit znovu',
+  'plan.dayDetail.gone': 'Tento den již není dostupný.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

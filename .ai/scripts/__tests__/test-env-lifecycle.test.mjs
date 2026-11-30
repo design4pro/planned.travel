@@ -8,6 +8,7 @@ import {
   mkdtempSync,
   readFileSync,
   readdirSync,
+  realpathSync,
   rmSync,
   writeFileSync,
 } from 'node:fs'
@@ -41,7 +42,7 @@ const pid = () =>
   Number(readFileSync(join(root, '.ai/qa/dev-server.pid'), 'utf8'))
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'test-env-lifecycle-'))
+  root = realpathSync(mkdtempSync(join(tmpdir(), 'test-env-lifecycle-')))
   for (const dir of [
     'bin',
     '.ai/scripts',
@@ -213,6 +214,56 @@ exec "${process.execPath}" "$@"`,
     )
     expect(live(child.pid)).toBe(false)
   })
+  it('waits for the seed endpoint before invoking its short CLI probe', async () => {
+    stub(
+      'curl',
+      'for arg do case "$arg" in */api/dev/seed) touch seed-ready ;; esac; done\nexit 0',
+    )
+    writeFileSync(
+      join(root, 'scripts/seed/seed.mjs'),
+      "import { existsSync } from 'node:fs'; if (!existsSync('seed-ready')) throw new Error('Seed route has not compiled')",
+    )
+
+    await run()
+  })
+
+  it('applies pending migrations before booting and seeding an existing database', async () => {
+    stub(
+      'pnpm',
+      'if [ "$1" = db:migrate:local ]; then touch schema-ready; fi\necho "Version 1.65.1"',
+    )
+    writeFileSync(
+      join(root, 'node_modules/vite/bin/vite.js'),
+      "const fs = require('node:fs'); fs.writeFileSync('boot-schema', String(fs.existsSync('schema-ready'))); setInterval(() => {}, 1000)",
+    )
+    writeFileSync(
+      join(root, 'scripts/seed/seed.mjs'),
+      "import { existsSync } from 'node:fs'; if (!existsSync('schema-ready')) throw new Error('Pending migrations were not applied')",
+    )
+
+    await run()
+
+    await expect.poll(() => existsSync(join(root, 'boot-schema'))).toBe(true)
+    expect(readFileSync(join(root, 'boot-schema'), 'utf8')).toBe('true')
+  })
+
+  it('does not start or seed when a pending migration fails', async () => {
+    stub(
+      'pnpm',
+      'if [ "$1" = db:migrate:local ]; then exit 1; fi\necho "Version 1.65.1"',
+    )
+    writeFileSync(
+      join(root, 'scripts/seed/seed.mjs'),
+      "import { writeFileSync } from 'node:fs'; writeFileSync('seed-ran', '')",
+    )
+
+    await expect(run()).rejects.toThrow()
+
+    expect(existsSync(join(root, '.ai/qa/dev-server.pid'))).toBe(false)
+    expect(existsSync(join(root, 'seed-ran'))).toBe(false)
+    expect(existsSync(join(root, '.ai/qa/test-env.json'))).toBe(false)
+  })
+
   it.each([0, 1])(
     'aligns the selected origin before boot when provisioning check returns %s',
     async (checkStatus) => {

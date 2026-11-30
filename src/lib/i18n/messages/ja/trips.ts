@@ -14,6 +14,74 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'まだ予定されていません',
+  'gallery.publish.submit': '審査に送信',
+  'gallery.publish.loadFailed': '公開情報を読み込めませんでした。',
+  'gallery.publish.dialogTitle': 'この旅行をコミュニティと共有',
+  'gallery.publish.neverShared': '未共有',
+  'gallery.publish.inReview': '審査中',
+  'gallery.publish.preparing': '審査の準備中',
+  'gallery.publish.preparationFailed': '準備に失敗しました',
+  'gallery.publish.preparingUpdate':
+    'バージョン{live}は公開中、バージョン{pending}は審査の準備中です。',
+  'gallery.publish.failedUpdate':
+    'バージョン{live}は公開中です。バージョン{pending}の準備に失敗しました。',
+  'gallery.publish.changesRequested': '変更が必要です',
+  'gallery.publish.published': '公開済み',
+  'gallery.publish.withdrawn': '取り下げ済み',
+  'gallery.publish.liveAndPending':
+    'バージョン{live}は公開中、バージョン{pending}は審査中です。',
+  'gallery.publish.stalePreview':
+    '旅行が変更されたか、プレビューの有効期限が切れました。送信前に新しいプレビューを確認してください。',
+  'gallery.publish.quotaExceeded':
+    '公開数の上限に達しました。他の公開を取り下げて枠を空けてください。',
+  'gallery.publish.storageFull':
+    '公開の準備に必要なワークスペースのストレージが不足しています。',
+  'gallery.publish.submitFailed':
+    '旅行を送信できませんでした。もう一度お試しください。',
+  'gallery.publish.saved': '公開情報を更新しました。',
+  'gallery.publish.retry': '再試行',
+  'gallery.publish.submitted': '送信日',
+  'gallery.publish.curatorNote': '編集者からのメモ',
+  'gallery.publish.copyLink': 'リンクをコピー',
+  'gallery.publish.linkCopied': 'リンクをコピーしました',
+  'gallery.publish.copyFailed':
+    'リンクをコピーできませんでした。もう一度お試しください。',
+  'gallery.publish.adminOnly': 'ワークスペースの管理者が旅行を送信できます。',
+  'gallery.publish.update': '更新を公開',
+  'gallery.publish.withdraw': '取り下げる',
+  'gallery.publish.withdrawConfirm':
+    '取り下げると新しい閲覧者はアクセスできなくなります。保存、ダウンロード、キャッシュされたコピーは回収できません。',
+  'gallery.publish.confirmWithdrawal': '取り下げを確認',
+  'gallery.publish.cancel': 'キャンセル',
+  'gallery.publish.saving': '保存中…',
+
+  'gallery.publish.expired':
+    'このプレビューの有効期限が切れました。確認する前に新しいプレビューを作成してください。',
+  'gallery.publish.title': 'ギャラリーのプレビュー',
+  'gallery.publish.publicTitle': '公開タイトル',
+  'gallery.publish.attribution': '表示名',
+  'gallery.publish.showDates': '旅行の日付を含める',
+  'gallery.publish.preview': '共有する内容を確認',
+  'gallery.publish.confirm': 'このプレビューを確認',
+  'gallery.publish.captureFailed':
+    'プレビューを準備できませんでした。入力内容を確認して再試行してください。',
+  'gallery.publish.tooLarge': 'この旅行は大きすぎるためプレビューできません。',
+  'gallery.publish.empty': '空欄',
+  'gallery.publish.version': 'バージョン',
+  'gallery.publish.countries': '国コード',
+  'gallery.publish.days': '日程',
+  'gallery.publish.places': '場所',
+  'gallery.publish.order': '順序',
+  'gallery.publish.yes': 'はい',
+  'gallery.publish.no': 'いいえ',
+  'gallery.publish.publicFields':
+    'タイトル、概要、表示名、国コード、日程のタイトル、場所の名前とカテゴリ、および座標が公開される場合があります。日付は選択した場合のみ含まれます。',
+  'gallery.publish.privateFields':
+    '旅行者、メモ、ファイル、費用、予約は含まれません。',
+  'gallery.publish.freeTextWarning':
+    '確認する前に、タイトル、概要、表示名、日程のタイトル、場所の名前に個人情報が含まれていないか確認してください。',
+
   'plan.photo.edit': '画像を編集',
   'plan.photo.unavailable':
     '画像のアップロードと編集は利用できません。現在の画像は保持されます。',
@@ -413,6 +481,7 @@ const messages = {
     '予報: {figures}（最高 {max}、最低 {min}）',
   'plan.weather.badge.unavailable': 'この日の天気は取得できません',
   'plan.weather.badge.loading': '天気を読み込み中',
+  'plan.weather.badge.recordedLabel': '観測値',
   'plan.weather.badge.recorded': '観測値: 最高 {max}、 最低 {min}',
   'plan.weather.badge.recordedHigh': '観測値: 最高 {max}',
   'plan.weather.badge.recordedLow': '観測値: 最低 {min}',
@@ -435,11 +504,13 @@ const messages = {
   'plan.weather.panel.precipitation': '降水量',
   'plan.weather.panel.precipitationTypical': '平年の1日あたり降水量',
   'plan.weather.panel.probability': '降水確率 {percent}',
-  'plan.weather.panel.wind': '風',
+  'plan.weather.panel.maximumWind': '最大風速',
+  'plan.weather.panel.meanWind': '平均風速',
   'plan.weather.panel.sunrise': '日の出',
   'plan.weather.panel.sunset': '日の入り',
   'plan.weather.panel.noSunrise': '日の出なし',
   'plan.weather.panel.noSunset': '日の入りなし',
+  'plan.weather.panel.sunsetNextDay': '（翌日）',
   'plan.weather.panel.slots': '時間帯別',
   'plan.weather.panel.slot.night': '深夜',
   'plan.weather.panel.slot.morning': '午前',
@@ -588,6 +659,22 @@ const messages = {
     '別の人がリンクを変更しました。現在のリンクを表示しています。',
   'invite.announce.recovered':
     '現在のリンク設定を表示しています。次の変更を行う前に確認してください。',
+  'plan.dayDetail.label': '{day}の詳細',
+  'plan.dayDetail.minimise': '日の詳細を最小化',
+  'plan.dayDetail.expand': '日の詳細を展開',
+  'plan.dayDetail.close': '日の詳細を閉じる',
+  'plan.dayDetail.undated': '日付未設定',
+  'plan.dayDetail.stays': '宿泊',
+  'plan.dayDetail.addStay': '宿泊を追加',
+  'plan.dayDetail.noStay': 'この日の宿泊はありません',
+  'plan.dayDetail.noConfirmation': '確認番号はありません',
+  'plan.dayDetail.notes': 'メモ',
+  'plan.dayDetail.noNotes': 'この日のメモはありません',
+  'plan.dayDetail.reservations': '予約',
+  'plan.dayDetail.noReservations': 'この日の予約はありません',
+  'plan.dayDetail.readError': '予約の詳細を読み込めませんでした。',
+  'plan.dayDetail.retry': '再試行',
+  'plan.dayDetail.gone': 'この日は利用できなくなりました。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -14,6 +14,75 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Ще не заплановано',
+  'gallery.publish.submit': 'Надіслати на перевірку',
+  'gallery.publish.loadFailed': 'Не вдалося завантажити публікацію.',
+  'gallery.publish.dialogTitle': 'Поділитися подорожжю зі спільнотою',
+  'gallery.publish.neverShared': 'Ще не оприлюднено',
+  'gallery.publish.inReview': 'На перевірці',
+  'gallery.publish.preparing': 'Підготовка до перевірки',
+  'gallery.publish.preparationFailed': 'Помилка підготовки',
+  'gallery.publish.preparingUpdate':
+    'Версія {live} загальнодоступна; версія {pending} готується до перевірки.',
+  'gallery.publish.failedUpdate':
+    'Версія {live} загальнодоступна; підготовка версії {pending} не вдалася.',
+  'gallery.publish.changesRequested': 'Запитано зміни',
+  'gallery.publish.published': 'Опубліковано',
+  'gallery.publish.withdrawn': 'Відкликано',
+  'gallery.publish.liveAndPending':
+    'Версія {live} загальнодоступна; версія {pending} на перевірці.',
+  'gallery.publish.stalePreview':
+    'Подорож змінилася або термін перегляду минув. Перед надсиланням перевірте новий перегляд.',
+  'gallery.publish.quotaExceeded':
+    'Досягнуто ліміту публікацій. Відкличте іншу публікацію, щоб звільнити місце.',
+  'gallery.publish.storageFull':
+    'Недостатньо місця в робочому просторі для підготовки публікації.',
+  'gallery.publish.submitFailed':
+    'Не вдалося надіслати подорож. Спробуйте ще раз.',
+  'gallery.publish.saved': 'Публікацію оновлено.',
+  'gallery.publish.retry': 'Спробувати ще раз',
+  'gallery.publish.submitted': 'Надіслано',
+  'gallery.publish.curatorNote': 'Примітка редактора',
+  'gallery.publish.copyLink': 'Копіювати посилання',
+  'gallery.publish.linkCopied': 'Посилання скопійовано',
+  'gallery.publish.copyFailed':
+    'Не вдалося скопіювати посилання. Спробуйте ще раз.',
+  'gallery.publish.adminOnly':
+    'Адміністратор робочого простору може надіслати подорож.',
+  'gallery.publish.update': 'Опублікувати оновлення',
+  'gallery.publish.withdraw': 'Відкликати',
+  'gallery.publish.withdrawConfirm':
+    'Відкликання блокує нових читачів. Збережені, завантажені та кешовані копії відкликати неможливо.',
+  'gallery.publish.confirmWithdrawal': 'Підтвердити відкликання',
+  'gallery.publish.cancel': 'Скасувати',
+  'gallery.publish.saving': 'Збереження…',
+
+  'gallery.publish.expired':
+    'Термін дії перегляду минув. Перед підтвердженням створіть новий.',
+  'gallery.publish.title': 'Попередній перегляд галереї',
+  'gallery.publish.publicTitle': 'Публічна назва',
+  'gallery.publish.attribution': 'Відображуване ім’я',
+  'gallery.publish.showDates': 'Включити дати подорожі',
+  'gallery.publish.preview': 'Переглянути дані для поширення',
+  'gallery.publish.confirm': 'Підтвердити цей перегляд',
+  'gallery.publish.captureFailed':
+    'Не вдалося підготувати перегляд. Перевірте поля та спробуйте ще раз.',
+  'gallery.publish.tooLarge': 'Ця подорож завелика для перегляду.',
+  'gallery.publish.empty': 'Порожньо',
+  'gallery.publish.version': 'Версія',
+  'gallery.publish.countries': 'Коди країн',
+  'gallery.publish.days': 'Дні',
+  'gallery.publish.places': 'Місця',
+  'gallery.publish.order': 'Порядок',
+  'gallery.publish.yes': 'Так',
+  'gallery.publish.no': 'Ні',
+  'gallery.publish.publicFields':
+    'Назва, опис, відображуване ім’я, коди країн, назви днів, назви й категорії місць та їхні координати можуть стати публічними. Дати включаються лише за вашим вибором.',
+  'gallery.publish.privateFields':
+    'Мандрівники, нотатки, файли, витрати та бронювання не включаються.',
+  'gallery.publish.freeTextWarning':
+    'Перед підтвердженням перевірте назву, опис, відображуване ім’я, назви днів і місць на наявність особистих даних.',
+
   'plan.photo.edit': 'Редагувати зображення',
   'plan.photo.unavailable':
     'Завантаження та редагування зображень недоступні. Поточне зображення зберігається.',
@@ -449,6 +518,7 @@ const messages = {
     'Прогноз: {figures} (максимум {max}, мінімум {min})',
   'plan.weather.badge.unavailable': 'Погода на цей день недоступна',
   'plan.weather.badge.loading': 'Завантаження погоди',
+  'plan.weather.badge.recordedLabel': 'Зафіксовано',
   'plan.weather.badge.recorded': 'Зафіксовано: максимум {max}, мінімум {min}',
   'plan.weather.badge.recordedHigh': 'Зафіксовано: максимум {max}',
   'plan.weather.badge.recordedLow': 'Зафіксовано: мінімум {min}',
@@ -472,11 +542,13 @@ const messages = {
   'plan.weather.panel.precipitation': 'Опади',
   'plan.weather.panel.precipitationTypical': 'Типові опади за день',
   'plan.weather.panel.probability': 'імовірність {percent}',
-  'plan.weather.panel.wind': 'Вітер',
+  'plan.weather.panel.maximumWind': 'Максимальна швидкість вітру',
+  'plan.weather.panel.meanWind': 'Середня швидкість вітру',
   'plan.weather.panel.sunrise': 'Схід сонця',
   'plan.weather.panel.sunset': 'Захід сонця',
   'plan.weather.panel.noSunrise': 'Немає сходу сонця',
   'plan.weather.panel.noSunset': 'Немає заходу сонця',
+  'plan.weather.panel.sunsetNextDay': '(наступного дня)',
   'plan.weather.panel.slots': 'Протягом дня',
   'plan.weather.panel.slot.night': 'Ніч',
   'plan.weather.panel.slot.morning': 'Ранок',
@@ -626,6 +698,22 @@ const messages = {
   'invite.refusal.changed': 'Хтось змінив посилання. Показано поточне.',
   'invite.announce.recovered':
     'Показано поточні налаштування посилання. Перевірте їх перед наступною зміною.',
+  'plan.dayDetail.label': 'Деталі: {day}',
+  'plan.dayDetail.minimise': 'Згорнути деталі дня',
+  'plan.dayDetail.expand': 'Розгорнути деталі дня',
+  'plan.dayDetail.close': 'Закрити деталі дня',
+  'plan.dayDetail.undated': 'Дати не задано',
+  'plan.dayDetail.stays': 'Проживання',
+  'plan.dayDetail.addStay': 'Додати проживання',
+  'plan.dayDetail.noStay': 'На цей день немає проживання',
+  'plan.dayDetail.noConfirmation': 'Немає номера підтвердження',
+  'plan.dayDetail.notes': 'Нотатки',
+  'plan.dayDetail.noNotes': 'На цей день немає нотаток',
+  'plan.dayDetail.reservations': 'Бронювання',
+  'plan.dayDetail.noReservations': 'На цей день немає бронювань',
+  'plan.dayDetail.readError': 'Не вдалося завантажити деталі бронювань.',
+  'plan.dayDetail.retry': 'Спробувати ще раз',
+  'plan.dayDetail.gone': 'Цей день більше недоступний.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

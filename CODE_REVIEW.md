@@ -18,6 +18,14 @@ and §7; docs/agents/CODING_STANDARDS.md distils them and is the `reviewChecklis
 A red required check or a conflicted head is reported as a blocker together with the full code
 review, never instead of it.
 
+Release-content contract only: [ADR 0051](docs/adr/0051-bounded-release-content-contract.md)
+admits exactly seven content/release tables in `repos/content.ts` and `repos/releases.ts`
+with `Database`, separate from the four catalog members and FU-3. Fresh admin permission,
+single-owner audit preparation and fail-closed atomic batching are mandatory. Runtime work
+needs fresh security approval; this amendment grants no production writes or main promotion.
+Only reviewed exact-version release prose may use whole-entry English with entry `lang`/`dir`
+and localized notice; interface messages retain 23-locale parity and no fallback.
+
 ## Blockers: the floor
 
 These are mechanical and admit no judgement. The pre-migration pipeline enforced them with a
@@ -39,9 +47,9 @@ floor guard script; the review now does.
 ## Layering contract (blockers)
 
 - **SQL only in `src/server/repos`**, through the tenant-scoped base repository; the tenant filter
-  must not be removable. The stated exceptions are four, and closed (SPEC §6, ADR 0049): the bounded `repos/account-security.ts` account-auth capability, `src/server/auth/provisioning.ts` (Better Auth identity tables `user`, `organization`, `member` only, never imported from the tenant schema, with the participation anchor written through `auth/participation.ts`; a fourth table is a blocker), the `…Unscoped` shape below and `src/server/catalog` (global tables including the driver-only workspace deletion ledger, one
+  must not be removable. The stated exceptions are five, and closed (SPEC §6, ADR 0049, ADR 0051): the bounded `repos/account-security.ts` account-auth capability, `src/server/auth/provisioning.ts` (Better Auth identity tables `user`, `organization`, `member` only, never imported from the tenant schema, with the participation anchor written through `auth/participation.ts`; a fourth table is a blocker), the `…Unscoped` shape below and `src/server/catalog` (global tables including the driver-only workspace deletion ledger, one
   reminder discovery read, the erasure catalog with ids-only discovery and system-actor cleanup and one ids-only tenant audit retention
-  discovery read, docs/SPEC.md §5 and §6). The one other writer is `src/server/auth/participation.ts`, the auth layer's write-only `INSERT OR IGNORE` into `workspace_participants` (SPEC §5, ADR 0043): it is no precedent for any other table. SQL anywhere else is a blocker. An `…Unscoped` function in `src/server/repos` may instead take a plain `Database` under SPEC §5 FU-3: an `Unscoped` suffix, a file-header justification, one named production caller per function, and a narrow projection that cannot return tenant content. Grep `Unscoped` callers; any caller outside the named one is a blocker.
+  discovery read, docs/SPEC.md §5 and §6). The one other writer is `src/server/auth/participation.ts`, the auth layer's write-only `INSERT OR IGNORE` into `workspace_participants` (SPEC §5, ADR 0043): it is no precedent for any other table. SQL anywhere else is a blocker. The fifth is the bounded seven-table content/release repository exception in SPEC §5 and ADR 0051, owned only by `repos/content.ts` and `repos/releases.ts` with a plain `Database`; it does not expand catalog or FU-3. An `…Unscoped` function in `src/server/repos` may instead take a plain `Database` under SPEC §5 FU-3: an `Unscoped` suffix, a file-header justification, one named production caller per function, and a narrow projection that cannot return tenant content. Grep `Unscoped` callers; any caller outside the named one is a blocker.
 - **The account-auth exception is closed** (ADR 0049, SPEC §5/§6): only `repos/account-security.ts`,
   with branded account capabilities from `auth/account-authority.ts`, the named callers and bounded
   scheduled-cleanup capability. No tenant content, organization/member access, client account selector,
@@ -79,6 +87,13 @@ floor guard script; the review now does.
   union; `src/server/queue/handlers/email.ts` delivers.
 - **D1 migrations are additive** - a running Worker must survive the migrate-then-deploy window.
   See BACKWARD_COMPATIBILITY.md.
+
+- **Workspace deletion authority is checked inside each destructive SQL statement** (SPEC §§5–6,
+  ADR 0048): only the named catalog EXISTS sibling and boolean diagnostic accompany the admission
+  anti-exists. Keep tenant/member/subscription checks, closed operation-state mapping and SQLite
+  statement-time expiry. Empty SELECT/zero-row DELETE must distinguish lost lease from business
+  refusal and real missing organization. Never add authority fields to request input. Require real
+  SQLite deferred-room and post-construction final-DELETE races and retirement of old Workers.
 
 ## Mutation recovery (should fix)
 
@@ -121,7 +136,7 @@ floor guard script; the review now does.
 
 User-facing copy is never hardcoded. A new string means a new key in `en` and in every other locale
 under `src/lib/i18n/messages/` in the same PR; the parity test enforces the set. Rendering a literal
-string, or adding a key to `en` only, is a blocker. Procedure: the `i18n-messages` skill;
+string, or adding a key to `en` only, is a blocker. Procedure: `.agents/policies/i18n.md`;
 contract: docs/SPEC.md §9. RTL (`ar`) layouts use logical properties, never `left`/`right`; the safe-area insets (`gutter-x`, `px-safe`) are the exception, because they belong to the screen and not to the reading direction.
 The one bounded exception is server refusal copy (§9 rule 10): a new name in
 `AUTHORED_ERROR_NAMES` without the same PR amending that rule is a blocker.
@@ -140,7 +155,12 @@ The one bounded exception is server refusal copy (§9 rule 10): a new name in
 New logic has tests at the seams the ticket names, not implementation-coupled and not tautological.
 Component tests run in the `ui` vitest project, server code in `server`, and tooling and policy
 files in `tooling` (vitest.config.ts). A new e2e journey belongs in `e2e/` and must run against the
-3030-3040 port range that `playwright.config.ts` insists on.
+3030-3040 port range enforced by both `e2e.browser.config.ts` and `e2e.config.ts`.
+During the owner-requested e2e-inc migration, `docs/testing/e2e-inventory.json`
+maps every original behavior to its e2e-inc engine. Originals are retired only
+after equivalent Chromium and applicable WebKit execution. The custom browser
+engine preserves unsupported portable-API assertions, device profiles, isolation
+and failure evidence; Playwright is a driver and assertion library only.
 
 An assertion on the order of rows a test wrote itself holds only if the query's `ORDER BY` puts
 those rows in that order. Rows written in the same millisecond tie on `created_at` and on `newId()`'s
@@ -185,13 +205,13 @@ check without that failing probe is a should-fix (#1209, #1283).
   "none" in the PR body's grep box on a PR that changed behaviour counts as unchecked (#880, #925,
   #964, #977, #798; waiting specs also in #682's and #819's runs). The grep also covers the OLD
   text, not only the new name: a PR that rewrites a user-facing sentence or label greps a distinctive
-  phrase of the old one over `e2e/` and the test files (`e2e/journeys.spec.ts` still asserted the old sentence in #1366, found only by the product-owner review; a surface moved to the catalogue broke
+  phrase of the old one over `e2e/` and the test files (`e2e/browser/journeys.e2e.ts` still asserted the old sentence in #1366, found only by the product-owner review; a surface moved to the catalogue broke
   tests that found it by English labels in #1549), an invariant by its constant name as well as the
   feature's words (`DEAD_KEYS` sat in a waiting spec the feature grep missed, #1314), and a count a
   skill override repeats is searched in the overrides too (#1434). A `docs/plans/` file headed
   "Migrated" and "frozen" is not edited (#968 reverted it): the stale statement goes in the PR body.
 - **Widening what an unattended run accepts names every input it now admits.** A PR that drops or
-  loosens a filter, trusted-author list or trigger of an automation, schedule or `afk-*` skill
+  loosens a filter, trusted-author list or trigger of an automation, schedule or workflow contract
   (`authors`, labels, who may comment, which issue sources) lists the input classes the old filter
   excluded - bot and dependency PRs, a stranger's comment, a Sentry-filed issue, a spec-only diff -
   and shows each is still refused or handled. An input that can then reach Bash or a merge without a
@@ -219,6 +239,9 @@ The reviewer confirms the PR body's checklist against the diff:
 4. UI changes are visually verified light and dark, desktop and mobile, by the blind A/B pair
    from `scripts/visual/capture.mjs`; both frames are attached to the PR (`om-auto-qa-pr`
    produces them). A UI diff without the pair carries `needs-qa` and cannot merge without it.
+   The explicit base-absent unmounted-screen exception in SPEC is the sole alternative here:
+   require its complete non-comparative evidence and unanimous panel approval; otherwise the
+   missing-pair block remains.
 5. No TODOs, placeholder copy, `console.log`, or commented-out code.
 6. Files outside the ticket's ownership are untouched; anything noticed elsewhere goes under
    "Noticed but not touching" in the PR body.
