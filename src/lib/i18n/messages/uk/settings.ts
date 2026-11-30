@@ -33,6 +33,34 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'Історія випусків',
+  'nav.releases.hint': 'Дізнайтеся про покращення',
+  'releases.title': 'Історія випусків',
+  'releases.description':
+    'Покращення та виправлення, випущені в planned.travel.',
+  'releases.version': 'Версія {version}',
+  'releases.shipped': 'Випущено {date}',
+  'releases.updated': 'Опис оновлено {date}',
+  'releases.features': 'Покращення',
+  'releases.fixes': 'Виправлення',
+  'releases.empty.title': 'Описів випусків поки немає',
+  'releases.empty.body':
+    'Тут з’являться опубліковані покращення та виправлення.',
+  'releases.error':
+    'Не вдалося завантажити історію випусків. Спробуйте ще раз.',
+  'releases.olderError':
+    'Не вдалося завантажити старі випуски. Поточний список збережено.',
+  'releases.retry': 'Спробувати ще раз',
+  'releases.loading': 'Завантаження історії випусків…',
+  'releases.older': 'Показати старі випуски',
+  'releases.fallback': 'Ці описи доступні англійською мовою.',
+  'releases.loaded': {
+    one: 'Завантажено {value} старий випуск.',
+    few: 'Завантажено {value} старі випуски.',
+    many: 'Завантажено {value} старих випусків.',
+    other: 'Завантажено {value} старого випуску.',
+  },
+
   'workspace.invite.invite': 'Запросити',
   'workspace.invite.resend': 'Надіслати повторно',
   'workspace.invite.revoke': 'Відкликати',
@@ -653,15 +681,31 @@ const messages = {
   'passkeys.rename.placeholder': 'Дайте назву, наприклад Робочий телефон',
   'passkeys.rename.saving': 'Зберігаємо назву',
   'passkeys.rename.saved': 'Назву збережено',
-  'passkeys.rename.failed': 'Назву не збережено',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'Скасувати',
+  'passkeys.rename.save': 'Зберегти',
+  'passkeys.rename.failed': 'Не вдалося зберегти назву. Спробуйте ще раз.',
+  'passkeys.rename.missing':
+    'Не вдалося зберегти назву. Перезавантажте сторінку та перевірте список ключів доступу.',
+  'passkeys.rename.unknown':
+    'Не вдалося підтвердити збереження. Перезавантажте сторінку й перевірте список ключів доступу.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Видалити: {name}',
   'passkeys.delete.title': 'Видалити цей ключ доступу?',
-  'passkeys.delete.body': 'Ви більше не зможете входити за допомогою: {name}.',
+  'passkeys.delete.body':
+    'Ви більше не зможете входити в цей обліковий запис за допомогою {name}.',
   'passkeys.delete.password': 'Пароль',
   'passkeys.delete.passwordHint': 'Введіть пароль для підтвердження.',
+  'passkeys.delete.unnamed': 'цього ключа доступу без назви',
+  'passkeys.delete.savedEntry':
+    'Збережений запис може залишитися на пристрої або в менеджері паролів.',
   'passkeys.delete.confirmOnly':
-    'Ваш обліковий запис не має пароля. Підтвердьте, що хочете видалити цей ключ доступу.',
+    'Ви й надалі можете користуватися іншими налаштованими способами входу. Щоб видалити ключ доступу, потрібно ввійти нещодавно. Якщо сеанс розпочався давно, увійдіть знову.',
+  'passkeys.delete.impersonated':
+    'Ви не можете видалити ключ доступу, діючи від імені іншого облікового запису.',
+  'passkeys.delete.refreshed':
+    'Цей ключ доступу був недоступний. Список оновлено.',
+  'passkeys.delete.unknown':
+    'Не вдалося підтвердити видалення. Список ключів доступу оновлено.',
   'passkeys.delete.confirm': 'Видалити ключ доступу',
   'passkeys.delete.cancel': 'Скасувати',
   'passkeys.delete.wrongPassword': 'Цей пароль неправильний.',
@@ -810,6 +854,58 @@ const messages = {
     'Оновіть сторінку, щоб скористатися новими перевірками безпеки.',
   'twoFactor.security.unavailable':
     'Зміни безпеки недоступні. Оновіть сторінку, щоб перевірити знову.',
+  'workspace.delete.email.deleted': 'Робочий простір видалено',
+  'workspace.delete.email.receipt':
+    'Простір {name} видалено назавжди. Ваш обліковий запис залишається активним.',
+  'workspace.delete.email.refused': 'Видалення простору відхилено',
+  'workspace.delete.email.refusal': 'Не вдалося видалити {name}. {reason}',
+  'workspace.delete.email.billing-unavailable':
+    'Не вдалося перевірити оплату. Спробуйте ще раз.',
+  'workspace.delete.email.live-subscription':
+    'Чинна підписка перешкоджає видаленню.',
+  'workspace.delete.email.has-other-members':
+    'У цьому просторі ще є інші учасники.',
+  'workspace.delete.email.footer':
+    'Ви надіслали запит на видалення цього робочого простору.',
+
+  'taxonomy.title': 'Категорії місць',
+  'taxonomy.description': 'Упорядкуйте місця в цьому робочому просторі.',
+  'taxonomy.addCategory': 'Додати категорію',
+  'taxonomy.readOnly':
+    'Категоріями можуть керувати власники та адміністратори простору.',
+  'taxonomy.empty':
+    'Категорій поки немає. Місця можуть залишатися без категорії.',
+  'taxonomy.placeCount': 'Місця: {count}',
+  'taxonomy.moveUp': 'Перемістити {name} вище',
+  'taxonomy.moveDown': 'Перемістити {name} нижче',
+  'taxonomy.rename': 'Перейменувати {name}',
+  'taxonomy.delete': 'Видалити {name}',
+  'taxonomy.deleteTitle': 'Видалити категорію {name}?',
+  'taxonomy.deleteImpact': 'Місця, що залишаться без категорії: {count}.',
+  'taxonomy.deletePreserves':
+    'Місця буде збережено. Кількість може змінюватися, поки інші редагують. Збережені місця з цією категорією також залишаться без категорії.',
+  'taxonomy.loadFailed': 'Не вдалося завантажити категорії. Спробуйте ще раз.',
+  'taxonomy.unknownOutcome': 'Перевіряємо, чи збережено зміну.',
+  'taxonomy.reconcileFailed':
+    'Не вдалося підтвердити збереження. Оновіть дані перед повторною спробою.',
+  'taxonomy.stale':
+    'Категорії змінилися під час редагування. Перегляньте актуальний список.',
+  'taxonomy.permissionChanged':
+    'Ваші права в просторі змінилися. Ви досі можете переглядати категорії.',
+  'taxonomy.usage': 'Використано {used} із {limit} місць для категорій і тегів',
+  'taxonomy.unlimited':
+    'Використано місць для категорій і тегів: {used}. Без обмежень.',
+  'taxonomy.limitReached':
+    'Досягнуто ліміту категорій і тегів. Видаліть невикористаний запис перед додаванням нового.',
+  'taxonomy.moved': 'Категорію {name} переміщено.',
+  'taxonomy.saved': 'Категорію збережено.',
+  'taxonomy.deleted': 'Категорію видалено. Місця збережено.',
+  'taxonomy.reload': 'Оновити',
+  'taxonomy.review':
+    'Перегляньте актуальний список перед повторною спробою. Чернетку збережено.',
+  'taxonomy.colourInvalid': 'Введіть шістнадцятковий колір, наприклад #3b82f6.',
+  'taxonomy.categoryRemoved':
+    'Цю категорію видалено. Виберіть іншу або залиште місце без категорії.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -30,7 +30,8 @@ for (const ddl of ['schema', 'migrations'] as const) {
       harness = await createHarness({ ddl })
       tenant = await harness.seedTenant('taxonomy')
       await subscribeTenant(tenant.scope, 'free')
-      for (const row of await ensureDefaultCategories(tenant.scope)) await deleteCategory(tenant.scope, row.id)
+      for (const row of await ensureDefaultCategories(tenant.scope))
+        await deleteCategory(tenant.scope, row.id)
     })
     afterEach(() => harness.close())
 
@@ -74,7 +75,8 @@ for (const ddl of ['schema', 'migrations'] as const) {
 
     it('does not count or reuse another tenant’s taxonomy', async () => {
       const other = await harness.seedTenant('other')
-      for (const row of await ensureDefaultCategories(other.scope)) await deleteCategory(other.scope, row.id)
+      for (const row of await ensureDefaultCategories(other.scope))
+        await deleteCategory(other.scope, row.id)
       await createCategory(other.scope, { name: 'Culture' })
       const foreign = await resolveTags(other.scope, ['Cafe'])
       await limit(2)

@@ -17,8 +17,9 @@ const {
   passwordRequired: PASSWORD_REQUIRED,
   invalidPassword: INVALID_PASSWORD,
   notFound,
+  impersonated: IMPERSONATED,
 } = PASSKEY_ERROR_CODES
-/** The passkey is not on the account (anymore): the removal's goal already holds. */
+/** The passkey is unavailable in the account addressed by the request. */
 export const PASSKEY_NOT_FOUND = notFound
 
 /** A sentence for the status region, and whether it comes with the Sign in again action. */
@@ -68,29 +69,39 @@ export function loadFailureNotice(failure: AuthFailure): PasskeyNotice {
   )
 }
 
-/**
- * Why a name was not saved. A `401` and a `429` say so by name, as everywhere on this screen;
- * anything else (a refused or impersonated session, a passkey that is gone, a dropped connection)
- * is the one sentence "The name was not saved".
- */
+/** Recovery guidance chosen from the rename endpoint's public failure contract. */
 export function renameFailureNotice(failure: AuthFailure): PasskeyNotice {
-  return (
-    sharedNotice(failure) ?? notice('settings.passkeys.rename.failed', 'danger')
-  )
+  const shared = sharedNotice(failure)
+  if (shared !== null) return shared
+  if (failure.code === PASSKEY_NOT_FOUND) {
+    return notice('settings.passkeys.rename.missing', 'danger')
+  }
+  if (failure.status === 0) {
+    return notice('settings.passkeys.rename.unknown', 'danger')
+  }
+  return notice('settings.passkeys.rename.failed', 'danger')
 }
 
 /**
  * A refused removal, and where it is shown. A password refusal belongs to the password field, which
  * takes focus; every other refusal (session not fresh or ended, rate limit, an impersonated session,
  * a dropped connection) is the one alert inside the dialog. A passkey that is gone is not a refusal:
- * the dialog treats `PASSKEY_NOT_FOUND` as removed before it asks for one.
+ * the dialog delegates `PASSKEY_NOT_FOUND` to list recovery.
  */
 export interface DeleteFailure {
   readonly target: 'password' | 'alert'
+  readonly dismissOnly?: boolean
   readonly notice: PasskeyNotice
 }
 
 export function deleteFailure(failure: AuthFailure): DeleteFailure {
+  if (failure.code === IMPERSONATED) {
+    return {
+      target: 'alert',
+      notice: notice('settings.passkeys.delete.impersonated', 'danger'),
+      dismissOnly: true,
+    }
+  }
   if (failure.code === 'PASSWORD_ATTEMPTS_RESULT_UNKNOWN') {
     return {
       target: 'alert',

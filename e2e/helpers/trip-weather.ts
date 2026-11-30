@@ -70,7 +70,7 @@ export function dayRegion(page: Page, title: string): Locator {
   return page.getByRole('region', { name: new RegExp(`^${escaped}, `) })
 }
 
-/** A day's map-focus toggle, independent of its separate disclosure control. */
+/** The Day reading control, independent of its separate disclosure control. */
 export function dayHeader(region: Locator): Locator {
   return region.getByRole('button').and(region.locator('[aria-pressed]'))
 }
