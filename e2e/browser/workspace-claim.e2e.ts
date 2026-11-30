@@ -1,6 +1,7 @@
 import { expect, browserTest } from '../driver/test'
 import type { Page } from '@playwright/test'
 import { DEMO_EMAIL, signIn } from '../helpers/session.ts'
+import { settle } from '../helpers/settle.ts'
 
 const test = browserTest()
 
@@ -50,6 +51,7 @@ async function switchTo(page: Page, workspace: string): Promise<void> {
 
 async function tripTitles(page: Page): Promise<string> {
   await page.goto('/trips', { waitUntil: 'networkidle' })
+  await settle(page, { name: 'trips', path: '/trips', ready: 'main' })
   return page.getByRole('main').innerText()
 }
 

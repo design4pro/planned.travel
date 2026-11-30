@@ -14,6 +14,49 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Δεν έχει προγραμματιστεί ακόμη',
+  'gallery.publish.submit': 'Υποβολή για έλεγχο',
+  'gallery.publish.loadFailed': 'Δεν ήταν δυνατή η φόρτωση της δημοσίευσης.',
+  'gallery.publish.dialogTitle': 'Μοιραστείτε το ταξίδι με την κοινότητα',
+  'gallery.publish.neverShared': 'Δεν έχει κοινοποιηθεί',
+  'gallery.publish.inReview': 'Υπό έλεγχο',
+  'gallery.publish.preparing': 'Προετοιμασία για έλεγχο',
+  'gallery.publish.preparationFailed': 'Η προετοιμασία απέτυχε',
+  'gallery.publish.preparingUpdate':
+    'Η έκδοση {live} είναι δημόσια· η έκδοση {pending} προετοιμάζεται για έλεγχο.',
+  'gallery.publish.failedUpdate':
+    'Η έκδοση {live} είναι δημόσια· η προετοιμασία της έκδοσης {pending} απέτυχε.',
+  'gallery.publish.changesRequested': 'Ζητήθηκαν αλλαγές',
+  'gallery.publish.published': 'Δημοσιεύτηκε',
+  'gallery.publish.withdrawn': 'Αποσύρθηκε',
+  'gallery.publish.liveAndPending':
+    'Η έκδοση {live} είναι δημόσια· η έκδοση {pending} ελέγχεται.',
+  'gallery.publish.stalePreview':
+    'Το ταξίδι άλλαξε ή η προεπισκόπηση έληξε. Ελέγξτε νέα προεπισκόπηση πριν την υποβολή.',
+  'gallery.publish.quotaExceeded':
+    'Συμπληρώθηκε το όριο δημοσιεύσεων. Αποσύρετε άλλη δημοσίευση για να ελευθερωθεί θέση.',
+  'gallery.publish.storageFull':
+    'Δεν υπάρχει αρκετός χώρος αποθήκευσης στον χώρο εργασίας για αυτή τη δημοσίευση.',
+  'gallery.publish.submitFailed':
+    'Δεν ήταν δυνατή η υποβολή του ταξιδιού. Δοκιμάστε ξανά.',
+  'gallery.publish.saved': 'Η δημοσίευση ενημερώθηκε.',
+  'gallery.publish.retry': 'Δοκιμάστε ξανά',
+  'gallery.publish.submitted': 'Υποβλήθηκε',
+  'gallery.publish.curatorNote': 'Σημείωση επιμελητή',
+  'gallery.publish.copyLink': 'Αντιγραφή συνδέσμου',
+  'gallery.publish.linkCopied': 'Ο σύνδεσμος αντιγράφηκε',
+  'gallery.publish.copyFailed':
+    'Δεν ήταν δυνατή η αντιγραφή του συνδέσμου. Δοκιμάστε ξανά.',
+  'gallery.publish.adminOnly':
+    'Ένας διαχειριστής του χώρου εργασίας μπορεί να υποβάλει ταξίδι.',
+  'gallery.publish.update': 'Δημοσίευση ενημέρωσης',
+  'gallery.publish.withdraw': 'Απόσυρση',
+  'gallery.publish.withdrawConfirm':
+    'Η απόσυρση αποκλείει νέους αναγνώστες. Αποθηκευμένα, ληφθέντα ή προσωρινά αντίγραφα δεν ανακαλούνται.',
+  'gallery.publish.confirmWithdrawal': 'Επιβεβαίωση απόσυρσης',
+  'gallery.publish.cancel': 'Ακύρωση',
+  'gallery.publish.saving': 'Αποθήκευση…',
+
   'gallery.publish.expired':
     'Αυτή η προεπισκόπηση έληξε. Δημιουργήστε νέα πριν την επιβεβαίωση.',
   'gallery.publish.title': 'Προεπισκόπηση συλλογής',
@@ -462,6 +505,7 @@ const messages = {
   'plan.weather.badge.unavailable':
     'Ο καιρός δεν είναι διαθέσιμος για αυτή την ημέρα',
   'plan.weather.badge.loading': 'Φόρτωση καιρού',
+  'plan.weather.badge.recordedLabel': 'Καταγραφή',
   'plan.weather.badge.recorded': 'Καταγραφή: μέγιστη {max}, ελάχιστη {min}',
   'plan.weather.badge.recordedHigh': 'Καταγραφή: μέγιστη {max}',
   'plan.weather.badge.recordedLow': 'Καταγραφή: ελάχιστη {min}',
@@ -485,7 +529,8 @@ const messages = {
   'plan.weather.panel.precipitation': 'Βροχόπτωση',
   'plan.weather.panel.precipitationTypical': 'Τυπική ημερήσια βροχόπτωση',
   'plan.weather.panel.probability': 'Πιθανότητα {percent}',
-  'plan.weather.panel.wind': 'Άνεμος',
+  'plan.weather.panel.maximumWind': 'Μέγιστη ταχύτητα ανέμου',
+  'plan.weather.panel.meanWind': 'Μέση ταχύτητα ανέμου',
   'plan.weather.panel.sunrise': 'Ανατολή ηλίου',
   'plan.weather.panel.sunset': 'Δύση ηλίου',
   'plan.weather.panel.noSunrise': 'Χωρίς ανατολή ηλίου',
@@ -650,6 +695,23 @@ const messages = {
     'Κάποιος άλλαξε τον σύνδεσμο. Εμφανίζεται ο τρέχων.',
   'invite.announce.recovered':
     'Εμφανίζονται οι τρέχουσες ρυθμίσεις του συνδέσμου. Ελέγξτε τις πριν από άλλη αλλαγή.',
+  'plan.dayDetail.label': 'Λεπτομέρειες για {day}',
+  'plan.dayDetail.minimise': 'Ελαχιστοποίηση λεπτομερειών ημέρας',
+  'plan.dayDetail.expand': 'Ανάπτυξη λεπτομερειών ημέρας',
+  'plan.dayDetail.close': 'Κλείσιμο λεπτομερειών ημέρας',
+  'plan.dayDetail.undated': 'Δεν έχουν οριστεί ημερομηνίες',
+  'plan.dayDetail.stays': 'Διαμονές',
+  'plan.dayDetail.addStay': 'Προσθήκη διαμονής',
+  'plan.dayDetail.noStay': 'Καμία διαμονή για αυτή την ημέρα',
+  'plan.dayDetail.noConfirmation': 'Χωρίς αριθμό επιβεβαίωσης',
+  'plan.dayDetail.notes': 'Σημειώσεις',
+  'plan.dayDetail.noNotes': 'Καμία σημείωση για αυτή την ημέρα',
+  'plan.dayDetail.reservations': 'Κρατήσεις',
+  'plan.dayDetail.noReservations': 'Καμία κράτηση για αυτή την ημέρα',
+  'plan.dayDetail.readError':
+    'Δεν ήταν δυνατή η φόρτωση των λεπτομερειών κρατήσεων.',
+  'plan.dayDetail.retry': 'Δοκιμή ξανά',
+  'plan.dayDetail.gone': 'Αυτή η ημέρα δεν είναι πλέον διαθέσιμη.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

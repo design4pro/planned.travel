@@ -29,6 +29,33 @@ import type En from '../en/settings'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'nav.releases': 'سجل الإصدارات',
+  'nav.releases.hint': 'اكتشف التحسينات',
+  'releases.title': 'سجل الإصدارات',
+  'releases.description': 'التحسينات والإصلاحات التي أُطلقت في planned.travel.',
+  'releases.version': 'الإصدار {version}',
+  'releases.shipped': 'صدر في {date}',
+  'releases.updated': 'حُدثت الملاحظات في {date}',
+  'releases.features': 'التحسينات',
+  'releases.fixes': 'الإصلاحات',
+  'releases.empty.title': 'لا توجد ملاحظات إصدار بعد',
+  'releases.empty.body': 'ستظهر هنا التحسينات والإصلاحات المنشورة.',
+  'releases.error': 'تعذر تحميل سجل الإصدارات. حاول مجددًا.',
+  'releases.olderError':
+    'تعذر تحميل الإصدارات الأقدم. ما زالت قائمتك الحالية متاحة.',
+  'releases.retry': 'إعادة المحاولة',
+  'releases.loading': 'جارٍ تحميل سجل الإصدارات…',
+  'releases.older': 'عرض الإصدارات الأقدم',
+  'releases.fallback': 'هذه الملاحظات متاحة باللغة الإنجليزية.',
+  'releases.loaded': {
+    zero: 'لم تُحمّل إصدارات أقدم ({value}).',
+    one: 'حُمّل إصدار أقدم واحد ({value}).',
+    two: 'حُمّل إصداران أقدم ({value}).',
+    few: 'حُمّلت {value} إصدارات أقدم.',
+    many: 'حُمّل {value} إصدارًا أقدم.',
+    other: 'حُمّل {value} إصدار أقدم.',
+  },
+
   'workspace.invite.invite': 'دعوة',
   'workspace.invite.resend': 'إعادة الإرسال',
   'workspace.invite.revoke': 'إلغاء',
@@ -108,8 +135,7 @@ const messages = {
   'profile.regional.saved': 'حُفظت تفضيلاتك',
   'profile.regional.saveFailed': 'لم تُحفظ تفضيلاتك',
   'profile.language.label': 'اللغة',
-  'profile.language.hint':
-    'تُختار في شاشة خاصة بها، حيث كل لغة مكتوبة بحروفها.',
+  'profile.language.hint': 'تُختار في شاشة خاصة بها، حيث كل لغة مكتوبة بحروفها.',
   'profile.language.action': 'تغيير',
   'profile.timezone.label': 'المنطقة الزمنية',
   'profile.timezone.hint': 'مواعيد المغادرة والوصول تُعرض وفق هذه المنطقة.',
@@ -328,8 +354,7 @@ const messages = {
   'workspace.invitations.title': 'الدعوات',
   'workspace.invitations.description': 'من دُعي ولم ينضم بعد.',
   'workspace.invitations.emptyTitle': 'لا دعوات معلّقة',
-  'workspace.invitations.emptyBody':
-    'كل من دُعي إلى مساحة العمل هذه انضم فعلًا.',
+  'workspace.invitations.emptyBody': 'كل من دُعي إلى مساحة العمل هذه انضم فعلًا.',
   'workspace.invitations.expires': 'تنتهي في {date}',
   'workspace.invitations.expiresSoon': 'قريبًا',
   'workspace.defaults.title': 'الإعدادات المشتركة',
@@ -461,8 +486,7 @@ const messages = {
   'billing.interval.yearly': 'سنويًا',
   'billing.plan.free.name': 'مجانية',
   'billing.plan.free.tagline': 'خطّط لرحلتيك القادمتين',
-  'billing.plan.free.feature.trips':
-    'رحلتان في وقت واحد وما يصل إلى 150 مكانًا',
+  'billing.plan.free.feature.trips': 'رحلتان في وقت واحد وما يصل إلى 150 مكانًا',
   'billing.plan.free.feature.itinerary': 'برنامج يوم بيوم وخريطة',
   'billing.plan.free.feature.lists': 'قوائم حزم وميزانيات بسيطة',
   'billing.plan.free.feature.atlas': 'خريطة العالم التي تتابع أين كنت',
@@ -637,15 +661,29 @@ const messages = {
   'passkeys.rename.placeholder': 'سمّه، مثل هاتف العمل',
   'passkeys.rename.saving': 'جارٍ حفظ الاسم',
   'passkeys.rename.saved': 'تم حفظ الاسم',
-  'passkeys.rename.failed': 'لم يتم حفظ الاسم',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'إلغاء',
+  'passkeys.rename.save': 'حفظ',
+  'passkeys.rename.failed': 'لم يُحفظ الاسم. حاول مرة أخرى.',
+  'passkeys.rename.missing':
+    'لم يُحفظ الاسم. أعد تحميل الصفحة وتحقق من قائمة مفاتيح المرور.',
+  'passkeys.rename.unknown':
+    'تعذّر تأكيد الحفظ. أعد تحميل الصفحة وتحقق من قائمة مفاتيح المرور.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'إزالة {name}',
   'passkeys.delete.title': 'هل تريد إزالة مفتاح المرور هذا؟',
-  'passkeys.delete.body': 'لن تتمكن بعد الآن من تسجيل الدخول باستخدام {name}.',
+  'passkeys.delete.body':
+    'لن تتمكن بعد الآن من تسجيل الدخول إلى هذا الحساب باستخدام {name}.',
   'passkeys.delete.password': 'كلمة المرور',
   'passkeys.delete.passwordHint': 'أدخل كلمة المرور للتأكيد.',
+  'passkeys.delete.unnamed': 'مفتاح المرور هذا الذي لا يحمل اسمًا',
+  'passkeys.delete.savedEntry':
+    'قد يبقى مفتاح المرور محفوظًا على جهازك أو في مدير كلمات المرور.',
   'passkeys.delete.confirmOnly':
-    'حسابك لا يحتوي على كلمة مرور. أكّد أنك تريد إزالة مفتاح المرور هذا.',
+    'يمكنك الاستمرار في استخدام طرق تسجيل الدخول الأخرى التي أعددتها. تتطلب إزالة مفتاح المرور تسجيل دخول حديثًا. إذا كانت جلستك قديمة، فستحتاج إلى تسجيل الدخول مجددًا.',
+  'passkeys.delete.impersonated':
+    'لا يمكنك إزالة مفتاح مرور أثناء استخدام حساب آخر بالنيابة عن صاحبه.',
+  'passkeys.delete.refreshed': 'مفتاح المرور هذا غير متاح. تم تحديث القائمة.',
+  'passkeys.delete.unknown': 'تعذّر تأكيد الإزالة. حُدّثت قائمة مفاتيح المرور.',
   'passkeys.delete.confirm': 'إزالة مفتاح المرور',
   'passkeys.delete.cancel': 'إلغاء',
   'passkeys.delete.wrongPassword': 'كلمة المرور هذه غير صحيحة.',
@@ -790,6 +828,51 @@ const messages = {
   'twoFactor.security.upgrade': 'حدّث الصفحة لاستخدام فحوص الأمان الجديدة.',
   'twoFactor.security.unavailable':
     'تغييرات الأمان غير متاحة. أعد التحميل للتحقق مجددًا.',
+  'workspace.delete.email.deleted': 'تم حذف مساحة العمل',
+  'workspace.delete.email.receipt': 'تم حذف {name} نهائيًا. يبقى حسابك نشطًا.',
+  'workspace.delete.email.refused': 'تم رفض حذف مساحة العمل',
+  'workspace.delete.email.refusal': 'تعذر حذف {name}. {reason}',
+  'workspace.delete.email.billing-unavailable':
+    'تعذر التحقق من الفوترة. يرجى المحاولة مجددًا.',
+  'workspace.delete.email.live-subscription': 'يمنع اشتراك سارٍ عملية الحذف.',
+  'workspace.delete.email.has-other-members':
+    'لا يزال هناك أعضاء آخرون في مساحة العمل هذه.',
+  'workspace.delete.email.footer': 'لقد طلبت حذف مساحة العمل هذه.',
+
+  'taxonomy.title': 'فئات الأماكن',
+  'taxonomy.description': 'نظّم الأماكن في مساحة العمل هذه.',
+  'taxonomy.addCategory': 'إضافة فئة',
+  'taxonomy.readOnly': 'يمكن لمالكي مساحة العمل ومسؤوليها إدارة الفئات.',
+  'taxonomy.empty': 'لا توجد فئات بعد. يمكن أن تبقى الأماكن بلا فئة.',
+  'taxonomy.placeCount': 'الأماكن: {count}',
+  'taxonomy.moveUp': 'نقل {name} إلى أعلى',
+  'taxonomy.moveDown': 'نقل {name} إلى أسفل',
+  'taxonomy.rename': 'إعادة تسمية {name}',
+  'taxonomy.delete': 'حذف {name}',
+  'taxonomy.deleteTitle': 'حذف الفئة {name}؟',
+  'taxonomy.deleteImpact': 'الأماكن التي ستصبح بلا فئة: {count}.',
+  'taxonomy.deletePreserves':
+    'ستُحفظ الأماكن. قد يتغير العدد أثناء تعديل الآخرين. ستصبح الأماكن المحفوظة التي تستخدم هذه الفئة بلا فئة أيضًا.',
+  'taxonomy.loadFailed': 'تعذر تحميل الفئات. حاول مرة أخرى.',
+  'taxonomy.unknownOutcome': 'جارٍ التحقق من حفظ التغيير.',
+  'taxonomy.reconcileFailed':
+    'تعذر تأكيد الحالة المحفوظة. أعد التحميل قبل المحاولة مجددًا.',
+  'taxonomy.stale': 'تغيرت الفئات أثناء التعديل. راجع القائمة الحالية.',
+  'taxonomy.permissionChanged':
+    'تغير إذنك في مساحة العمل. لا يزال بإمكانك عرض الفئات.',
+  'taxonomy.usage': 'تم استخدام {used} من {limit} خانة للفئات والوسوم',
+  'taxonomy.unlimited': 'خانات الفئات والوسوم المستخدمة: {used}. بلا حد.',
+  'taxonomy.limitReached':
+    'تم بلوغ حد الفئات والوسوم. أزل إدخالًا غير مستخدم قبل إضافة آخر.',
+  'taxonomy.moved': 'تم نقل {name}.',
+  'taxonomy.saved': 'تم حفظ الفئة.',
+  'taxonomy.deleted': 'تم حذف الفئة. تم الاحتفاظ بالأماكن.',
+  'taxonomy.reload': 'إعادة التحميل',
+  'taxonomy.review':
+    'راجع القائمة الحالية قبل المحاولة مجددًا. تم الاحتفاظ بالمسودة.',
+  'taxonomy.colourInvalid': 'أدخل لونًا سداسيًا عشريًا، مثل #3b82f6.',
+  'taxonomy.categoryRemoved':
+    'تمت إزالة هذه الفئة. اختر فئة أخرى أو اترك المكان بلا فئة.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

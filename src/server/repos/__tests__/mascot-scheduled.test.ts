@@ -132,43 +132,37 @@ describe('mascot scheduled candidates', () => {
   it('checks real inclusive dates before limiting', async () => {
     harness = await createHarness()
     const tenant = await harness.seedTenant('mascot-dates')
-    await harness.db
-      .insert(trips)
-      .values({
-        id: 'trip',
-        organizationId: tenant.organizationId,
-        createdBy: tenant.ownerUserId,
-        title: 'Trip',
-        slug: 'trip',
-        visibility: 'organization',
-      })
+    await harness.db.insert(trips).values({
+      id: 'trip',
+      organizationId: tenant.organizationId,
+      createdBy: tenant.ownerUserId,
+      title: 'Trip',
+      slug: 'trip',
+      visibility: 'organization',
+    })
     for (let i = 0; i < 51; i++) {
-      await harness.db
-        .insert(reservations)
-        .values({
-          id: `invalid-${i}`,
-          organizationId: tenant.organizationId,
-          tripId: 'trip',
-          title: 'Invalid',
-          status: 'confirmed',
-          startDate: '2024-02-30',
-        })
+      await harness.db.insert(reservations).values({
+        id: `invalid-${i}`,
+        organizationId: tenant.organizationId,
+        tripId: 'trip',
+        title: 'Invalid',
+        status: 'confirmed',
+        startDate: '2024-02-30',
+      })
     }
     for (const [id, startDate] of [
       ['first', '2024-02-28'],
       ['last', '2024-03-06'],
       ['late', '2024-03-07'],
     ]) {
-      await harness.db
-        .insert(reservations)
-        .values({
-          id,
-          organizationId: tenant.organizationId,
-          tripId: 'trip',
-          title: id,
-          status: 'confirmed',
-          startDate,
-        })
+      await harness.db.insert(reservations).values({
+        id,
+        organizationId: tenant.organizationId,
+        tripId: 'trip',
+        title: id,
+        status: 'confirmed',
+        startDate,
+      })
     }
     expect(
       (await listMascotScheduled(tenant.scope, '2024-02-28')).candidates.map(

@@ -14,6 +14,49 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Aún sin programar',
+  'gallery.publish.submit': 'Enviar para revisión',
+  'gallery.publish.loadFailed': 'No pudimos cargar la publicación.',
+  'gallery.publish.dialogTitle': 'Compartir este viaje con la comunidad',
+  'gallery.publish.neverShared': 'Nunca compartido',
+  'gallery.publish.inReview': 'En revisión',
+  'gallery.publish.preparing': 'Preparando para revisión',
+  'gallery.publish.preparationFailed': 'Error de preparación',
+  'gallery.publish.preparingUpdate':
+    'La versión {live} es pública; la versión {pending} se está preparando para revisión.',
+  'gallery.publish.failedUpdate':
+    'La versión {live} es pública; la preparación de la versión {pending} falló.',
+  'gallery.publish.changesRequested': 'Se solicitaron cambios',
+  'gallery.publish.published': 'Publicado',
+  'gallery.publish.withdrawn': 'Retirado',
+  'gallery.publish.liveAndPending':
+    'La versión {live} es pública; la versión {pending} está en revisión.',
+  'gallery.publish.stalePreview':
+    'El viaje cambió o la vista previa caducó. Revisa una nueva vista previa antes de enviarlo.',
+  'gallery.publish.quotaExceeded':
+    'Límite de publicaciones alcanzado. Retira otra publicación para liberar un espacio.',
+  'gallery.publish.storageFull':
+    'No hay suficiente almacenamiento en el espacio de trabajo para preparar esta publicación.',
+  'gallery.publish.submitFailed':
+    'No pudimos enviar este viaje. Inténtalo de nuevo.',
+  'gallery.publish.saved': 'Publicación actualizada.',
+  'gallery.publish.retry': 'Intentar de nuevo',
+  'gallery.publish.submitted': 'Enviado',
+  'gallery.publish.curatorNote': 'Nota del equipo de revisión',
+  'gallery.publish.copyLink': 'Copiar enlace',
+  'gallery.publish.linkCopied': 'Enlace copiado',
+  'gallery.publish.copyFailed':
+    'No pudimos copiar el enlace. Inténtalo de nuevo.',
+  'gallery.publish.adminOnly':
+    'Un administrador del espacio de trabajo puede enviar un viaje.',
+  'gallery.publish.update': 'Publicar actualización',
+  'gallery.publish.withdraw': 'Retirar',
+  'gallery.publish.withdrawConfirm':
+    'La retirada bloquea nuevos lectores. No se pueden recuperar las copias guardadas, descargadas o en caché.',
+  'gallery.publish.confirmWithdrawal': 'Confirmar retirada',
+  'gallery.publish.cancel': 'Cancelar',
+  'gallery.publish.saving': 'Guardando…',
+
   'gallery.publish.expired':
     'Esta vista previa ha caducado. Genera una nueva antes de confirmar.',
   'gallery.publish.title': 'Vista previa de la galería',
@@ -468,6 +511,7 @@ const messages = {
   'plan.weather.badge.unavailable':
     'El tiempo no está disponible para este día',
   'plan.weather.badge.loading': 'Cargando el tiempo',
+  'plan.weather.badge.recordedLabel': 'Registrado',
   'plan.weather.badge.recorded': 'Registrado: máxima {max}, mínima {min}',
   'plan.weather.badge.recordedHigh': 'Registrado: máxima {max}',
   'plan.weather.badge.recordedLow': 'Registrado: mínima {min}',
@@ -491,7 +535,8 @@ const messages = {
   'plan.weather.panel.precipitation': 'Precipitación',
   'plan.weather.panel.precipitationTypical': 'Precipitación diaria habitual',
   'plan.weather.panel.probability': '{percent} de probabilidad',
-  'plan.weather.panel.wind': 'Viento',
+  'plan.weather.panel.maximumWind': 'Viento máximo',
+  'plan.weather.panel.meanWind': 'Viento medio',
   'plan.weather.panel.sunrise': 'Salida del sol',
   'plan.weather.panel.sunset': 'Puesta del sol',
   'plan.weather.panel.noSunrise': 'Sin salida del sol',
@@ -651,6 +696,23 @@ const messages = {
   'invite.refusal.changed': 'Alguien cambió el enlace. Se muestra el actual.',
   'invite.announce.recovered':
     'Se muestran los ajustes actuales del enlace. Revísalos antes de hacer otro cambio.',
+  'plan.dayDetail.label': 'Detalles de {day}',
+  'plan.dayDetail.minimise': 'Minimizar detalles del día',
+  'plan.dayDetail.expand': 'Ampliar detalles del día',
+  'plan.dayDetail.close': 'Cerrar detalles del día',
+  'plan.dayDetail.undated': 'Fechas sin definir',
+  'plan.dayDetail.stays': 'Estancias',
+  'plan.dayDetail.addStay': 'Añadir estancia',
+  'plan.dayDetail.noStay': 'No hay estancia para este día',
+  'plan.dayDetail.noConfirmation': 'Sin número de confirmación',
+  'plan.dayDetail.notes': 'Notas',
+  'plan.dayDetail.noNotes': 'No hay notas para este día',
+  'plan.dayDetail.reservations': 'Reservas',
+  'plan.dayDetail.noReservations': 'No hay reservas para este día',
+  'plan.dayDetail.readError':
+    'No se pudieron cargar los detalles de las reservas.',
+  'plan.dayDetail.retry': 'Reintentar',
+  'plan.dayDetail.gone': 'Este día ya no está disponible.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

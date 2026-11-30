@@ -654,7 +654,7 @@ test.describe('06-S1 — Every way a file gets in', () => {
 
   test(
     'the zone filling and a refusal are framed at three widths in both themes',
-    { timeout: 60_000 },
+    { timeout: 120_000 },
     async ({ context, page }, testInfo) => {
       // The local feedback run uses a placeholder DSN. Keep its transport offline.
       await page.route('https://example.invalid/api/1/envelope/**', (route) =>

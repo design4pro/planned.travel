@@ -54,14 +54,9 @@ export const pollInputSchema = z.object({
     .refine(hasVisibleCharacter, { message: 'shell.validation.visibleName' }),
   options: z
     .array(
-      z
-        .string()
-        .trim()
-        .min(1)
-        .max(120)
-        .refine(hasVisibleCharacter, {
-          message: 'shell.validation.visibleName',
-        }),
+      z.string().trim().min(1).max(120).refine(hasVisibleCharacter, {
+        message: 'shell.validation.visibleName',
+      }),
     )
     .min(2)
     .max(12)

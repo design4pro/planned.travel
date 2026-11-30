@@ -30,6 +30,33 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'Cronologia delle versioni',
+  'nav.releases.hint': 'Scopri i miglioramenti',
+  'releases.title': 'Cronologia delle versioni',
+  'releases.description':
+    'Miglioramenti e correzioni pubblicati su planned.travel.',
+  'releases.version': 'Versione {version}',
+  'releases.shipped': 'Pubblicata il {date}',
+  'releases.updated': 'Note aggiornate il {date}',
+  'releases.features': 'Miglioramenti',
+  'releases.fixes': 'Correzioni',
+  'releases.empty.title': 'Ancora nessuna nota di rilascio',
+  'releases.empty.body':
+    'Qui appariranno i miglioramenti e le correzioni pubblicati.',
+  'releases.error':
+    'Impossibile caricare la cronologia delle versioni. Riprova.',
+  'releases.olderError':
+    'Impossibile caricare le versioni precedenti. L’elenco attuale rimane disponibile.',
+  'releases.retry': 'Riprova',
+  'releases.loading': 'Caricamento della cronologia delle versioni…',
+  'releases.older': 'Mostra versioni precedenti',
+  'releases.fallback': 'Queste note sono disponibili in inglese.',
+  'releases.loaded': {
+    one: 'Versioni precedenti caricate: {value}.',
+    many: 'Versioni precedenti caricate: {value}.',
+    other: 'Versioni precedenti caricate: {value}.',
+  },
+
   'workspace.invite.invite': 'Invita',
   'workspace.invite.resend': 'Invia di nuovo',
   'workspace.invite.revoke': 'Revoca',
@@ -650,15 +677,31 @@ const messages = {
   'passkeys.rename.placeholder': 'Dalle un nome, ad esempio Telefono di lavoro',
   'passkeys.rename.saving': 'Salvataggio del nome',
   'passkeys.rename.saved': 'Nome salvato',
-  'passkeys.rename.failed': 'Il nome non è stato salvato',
-  // 09-S1c: taking a passkey away.
+  'passkeys.rename.cancel': 'Annulla',
+  'passkeys.rename.save': 'Salva',
+  'passkeys.rename.failed': 'Il nome non è stato salvato. Riprova.',
+  'passkeys.rename.missing':
+    'Il nome non è stato salvato. Ricarica la pagina e controlla l’elenco delle passkey.',
+  'passkeys.rename.unknown':
+    'Non è stato possibile confermare il salvataggio. Ricarica la pagina e controlla l’elenco delle passkey.',
+  'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Rimuovi {name}',
   'passkeys.delete.title': 'Rimuovere questa chiave d’accesso?',
-  'passkeys.delete.body': 'Non potrai più accedere con {name}.',
+  'passkeys.delete.body':
+    'Non potrai più accedere a questo account con {name}.',
   'passkeys.delete.password': 'La tua password',
   'passkeys.delete.passwordHint': 'Inserisci la tua password per confermare.',
+  'passkeys.delete.unnamed': 'questa passkey senza nome',
+  'passkeys.delete.savedEntry':
+    'Una voce salvata potrebbe rimanere sul dispositivo o nel gestore delle password.',
   'passkeys.delete.confirmOnly':
-    'Il tuo account non ha una password. Conferma di voler rimuovere questa chiave d’accesso.',
+    'Puoi continuare a usare gli altri metodi di accesso configurati. Per rimuovere una passkey devi aver effettuato l’accesso di recente. Se la sessione è meno recente, dovrai accedere di nuovo.',
+  'passkeys.delete.impersonated':
+    'Non puoi rimuovere una passkey mentre agisci per conto di un altro account.',
+  'passkeys.delete.refreshed':
+    'Questa passkey non era disponibile. L’elenco è stato aggiornato.',
+  'passkeys.delete.unknown':
+    'Non è stato possibile confermare la rimozione. L’elenco delle passkey è stato aggiornato.',
   'passkeys.delete.confirm': 'Rimuovi la chiave d’accesso',
   'passkeys.delete.cancel': 'Annulla',
   'passkeys.delete.wrongPassword': 'Questa password non è corretta.',
@@ -808,6 +851,59 @@ const messages = {
     'Aggiorna la pagina per usare i nuovi controlli di sicurezza.',
   'twoFactor.security.unavailable':
     'Le modifiche di sicurezza non sono disponibili. Ricarica per verificare di nuovo.',
+  'workspace.delete.email.deleted': 'Spazio di lavoro eliminato',
+  'workspace.delete.email.receipt':
+    '{name} è stato eliminato definitivamente. Il tuo account resta attivo.',
+  'workspace.delete.email.refused': 'Eliminazione dello spazio rifiutata',
+  'workspace.delete.email.refusal': 'Impossibile eliminare {name}. {reason}',
+  'workspace.delete.email.billing-unavailable':
+    'Non è stato possibile verificare la fatturazione. Riprova.',
+  'workspace.delete.email.live-subscription':
+    'Un abbonamento in corso impedisce l’eliminazione.',
+  'workspace.delete.email.has-other-members':
+    'Altri membri appartengono ancora a questo spazio.',
+  'workspace.delete.email.footer':
+    'Hai richiesto l’eliminazione di questo spazio di lavoro.',
+
+  'taxonomy.title': 'Categorie dei luoghi',
+  'taxonomy.description': 'Organizza i luoghi di questo spazio di lavoro.',
+  'taxonomy.addCategory': 'Aggiungi categoria',
+  'taxonomy.readOnly':
+    'Proprietari e amministratori dello spazio possono gestire le categorie.',
+  'taxonomy.empty':
+    'Nessuna categoria ancora. I luoghi possono restare senza categoria.',
+  'taxonomy.placeCount': 'Luoghi: {count}',
+  'taxonomy.moveUp': 'Sposta {name} in alto',
+  'taxonomy.moveDown': 'Sposta {name} in basso',
+  'taxonomy.rename': 'Rinomina {name}',
+  'taxonomy.delete': 'Elimina {name}',
+  'taxonomy.deleteTitle': 'Eliminare la categoria {name}?',
+  'taxonomy.deleteImpact': 'Luoghi che resteranno senza categoria: {count}.',
+  'taxonomy.deletePreserves':
+    'I luoghi saranno conservati. Il numero può cambiare mentre altri modificano. Anche i luoghi salvati con questa categoria resteranno senza categoria.',
+  'taxonomy.loadFailed': 'Impossibile caricare le categorie. Riprova.',
+  'taxonomy.unknownOutcome': 'Verifica del salvataggio della modifica.',
+  'taxonomy.reconcileFailed':
+    'Impossibile confermare lo stato salvato. Ricarica prima di riprovare.',
+  'taxonomy.stale':
+    'Le categorie sono cambiate durante la modifica. Controlla l’elenco aggiornato.',
+  'taxonomy.permissionChanged':
+    'I tuoi permessi nello spazio sono cambiati. Puoi ancora vedere le categorie.',
+  'taxonomy.usage': '{used} spazi per categorie e tag utilizzati su {limit}',
+  'taxonomy.unlimited':
+    'Spazi per categorie e tag utilizzati: {used}. Nessun limite.',
+  'taxonomy.limitReached':
+    'Limite di categorie e tag raggiunto. Rimuovi una voce inutilizzata prima di aggiungerne un’altra.',
+  'taxonomy.moved': '{name} è stato spostato.',
+  'taxonomy.saved': 'Categoria salvata.',
+  'taxonomy.deleted': 'Categoria eliminata. I luoghi sono stati conservati.',
+  'taxonomy.reload': 'Ricarica',
+  'taxonomy.review':
+    'Controlla l’elenco aggiornato prima di riprovare. La bozza è conservata.',
+  'taxonomy.colourInvalid':
+    'Inserisci un colore esadecimale, ad esempio #3b82f6.',
+  'taxonomy.categoryRemoved':
+    'Questa categoria è stata rimossa. Scegline un’altra o lascia il luogo senza categoria.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
