@@ -16,6 +16,27 @@ import type En from '../en/settings'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'nav.releases': '릴리스 기록',
+  'nav.releases.hint': '개선 사항 살펴보기',
+  'releases.title': '릴리스 기록',
+  'releases.description':
+    'planned.travel에 출시된 개선 사항과 수정 사항입니다.',
+  'releases.version': '버전 {version}',
+  'releases.shipped': '출시일 {date}',
+  'releases.updated': '노트 수정일 {date}',
+  'releases.features': '개선 사항',
+  'releases.fixes': '수정 사항',
+  'releases.empty.title': '아직 릴리스 노트가 없습니다',
+  'releases.empty.body': '게시된 개선 사항과 수정 사항이 여기에 표시됩니다.',
+  'releases.error': '릴리스 기록을 불러올 수 없습니다. 다시 시도해 주세요.',
+  'releases.olderError':
+    '이전 릴리스를 불러올 수 없습니다. 현재 목록은 그대로 유지됩니다.',
+  'releases.retry': '다시 시도',
+  'releases.loading': '릴리스 기록을 불러오는 중…',
+  'releases.older': '이전 릴리스 보기',
+  'releases.fallback': '이 노트는 영어로 제공됩니다.',
+  'releases.loaded': { other: '이전 릴리스 {value}개를 불러왔습니다.' },
+
   'workspace.invite.invite': '초대',
   'workspace.invite.resend': '다시 보내기',
   'workspace.invite.revoke': '취소',
@@ -584,11 +605,20 @@ const messages = {
   'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': '{name} 삭제',
   'passkeys.delete.title': '이 패스키를 삭제할까요?',
-  'passkeys.delete.body': '이제 {name}(으)로는 로그인할 수 없어요.',
+  'passkeys.delete.body': '더 이상 {name}(으)로 이 계정에 로그인할 수 없어요.',
   'passkeys.delete.password': '비밀번호',
   'passkeys.delete.passwordHint': '확인을 위해 비밀번호를 입력해 주세요.',
+  'passkeys.delete.unnamed': '이 이름 없는 패스키',
+  'passkeys.delete.savedEntry':
+    '기기나 비밀번호 관리자에 저장된 항목은 남아 있을 수 있습니다.',
   'passkeys.delete.confirmOnly':
-    '이 계정에는 비밀번호가 없어요. 이 패스키를 삭제하는 것이 맞는지 확인해 주세요.',
+    '설정한 다른 로그인 방법은 계속 사용할 수 있습니다. 패스키를 삭제하려면 최근에 로그인한 세션이 필요합니다. 로그인한 지 오래되었다면 다시 로그인해야 합니다.',
+  'passkeys.delete.impersonated':
+    '다른 계정으로 대신 작업하는 동안에는 패스키를 삭제할 수 없습니다.',
+  'passkeys.delete.refreshed':
+    '이 패스키를 사용할 수 없었습니다. 목록을 새로고침했습니다.',
+  'passkeys.delete.unknown':
+    '삭제 여부를 확인할 수 없습니다. 패스키 목록을 새로 고쳤습니다.',
   'passkeys.delete.confirm': '패스키 삭제',
   'passkeys.delete.cancel': '취소',
   'passkeys.delete.wrongPassword': '비밀번호가 맞지 않아요.',

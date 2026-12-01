@@ -455,7 +455,8 @@ const messages = {
     'Nie możesz wykonać tej zmiany. Poproś właściciela przestrzeni o nadanie roli właściciela lub zmianę właściciela.',
   'admin.members.role.lastOwner':
     'Przestrzeń musi mieć właściciela. Najpierw nadaj tę rolę innemu członkowi.',
-  'admin.members.role.notFound': 'Tej osoby nie ma już w przestrzeni. Lista została odświeżona.',
+  'admin.members.role.notFound':
+    'Tej osoby nie ma już w przestrzeni. Lista została odświeżona.',
   'admin.members.role.failed': 'Nie udało się zmienić roli. Spróbuj ponownie.',
   'admin.members.role.demote.title': 'Zmienić swoją rolę?',
   'admin.members.role.demote.admin':

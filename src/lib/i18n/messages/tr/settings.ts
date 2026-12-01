@@ -25,6 +25,31 @@ import type En from '../en/settings'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'nav.releases': 'Sürüm geçmişi',
+  'nav.releases.hint': 'İyileştirmelere göz atın',
+  'releases.title': 'Sürüm geçmişi',
+  'releases.description':
+    'planned.travel için yayımlanan iyileştirmeler ve düzeltmeler.',
+  'releases.version': 'Sürüm {version}',
+  'releases.shipped': 'Yayım tarihi: {date}',
+  'releases.updated': 'Notlar güncellendi: {date}',
+  'releases.features': 'İyileştirmeler',
+  'releases.fixes': 'Düzeltmeler',
+  'releases.empty.title': 'Henüz sürüm notu yok',
+  'releases.empty.body':
+    'Yayımlanan iyileştirmeler ve düzeltmeler burada görünecek.',
+  'releases.error': 'Sürüm geçmişi yüklenemedi. Yeniden deneyin.',
+  'releases.olderError':
+    'Eski sürümler yüklenemedi. Mevcut listeniz korunuyor.',
+  'releases.retry': 'Yeniden dene',
+  'releases.loading': 'Sürüm geçmişi yükleniyor…',
+  'releases.older': 'Eski sürümleri göster',
+  'releases.fallback': 'Bu notlar İngilizce olarak sunulmaktadır.',
+  'releases.loaded': {
+    one: 'Yüklenen eski sürümler: {value}.',
+    other: 'Yüklenen eski sürümler: {value}.',
+  },
+
   'workspace.invite.invite': 'Davet et',
   'workspace.invite.resend': 'Yeniden gönder',
   'workspace.invite.revoke': 'İptal et',
@@ -640,11 +665,20 @@ const messages = {
   'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Kaldır: {name}',
   'passkeys.delete.title': 'Bu geçiş anahtarı kaldırılsın mı?',
-  'passkeys.delete.body': 'Artık şununla giriş yapamayacaksınız: {name}.',
+  'passkeys.delete.body': 'Artık bu hesaba {name} ile giriş yapamayacaksınız.',
   'passkeys.delete.password': 'Şifre',
   'passkeys.delete.passwordHint': 'Onaylamak için şifrenizi girin.',
+  'passkeys.delete.unnamed': 'bu adsız geçiş anahtarı',
+  'passkeys.delete.savedEntry':
+    'Kayıtlı giriş cihazınızda veya parola yöneticinizde kalabilir.',
   'passkeys.delete.confirmOnly':
-    'Hesabınızın şifresi yok. Bu geçiş anahtarını kaldırmak istediğinizi onaylayın.',
+    'Ayarladığınız diğer oturum açma yöntemlerini kullanmaya devam edebilirsiniz. Geçiş anahtarını kaldırmak için kısa süre önce oturum açmış olmanız gerekir. Oturumunuz eskiyse tekrar oturum açmanız gerekir.',
+  'passkeys.delete.impersonated':
+    'Başka bir hesap adına işlem yaparken geçiş anahtarı kaldıramazsınız.',
+  'passkeys.delete.refreshed':
+    'Bu geçiş anahtarı kullanılamıyordu. Liste yenilendi.',
+  'passkeys.delete.unknown':
+    'Kaldırma işlemi doğrulanamadı. Geçiş anahtarı listesi yenilendi.',
   'passkeys.delete.confirm': 'Geçiş anahtarını kaldır',
   'passkeys.delete.cancel': 'İptal',
   'passkeys.delete.wrongPassword': 'Bu şifre doğru değil.',

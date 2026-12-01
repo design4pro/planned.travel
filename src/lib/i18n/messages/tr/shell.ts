@@ -407,7 +407,8 @@ const messages = {
     'Bu değişikliği yapamazsınız. Sahip rolü vermek veya bir sahibin rolünü değiştirmek için bir çalışma alanı sahibine başvurun.',
   'admin.members.role.lastOwner':
     'Çalışma alanının bir sahibi olmalıdır. Önce başka bir üyeyi sahip yapın.',
-  'admin.members.role.notFound': 'Bu kişi artık çalışma alanında değil. Liste yenilendi.',
+  'admin.members.role.notFound':
+    'Bu kişi artık çalışma alanında değil. Liste yenilendi.',
   'admin.members.role.failed': 'Rol değiştirilemedi. Yeniden deneyin.',
   'admin.members.role.demote.title': 'Kendi rolünüz değiştirilsin mi?',
   'admin.members.role.demote.admin':

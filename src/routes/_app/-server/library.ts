@@ -889,14 +889,9 @@ export const createJourneyFn = createServerFn({ method: 'POST' })
   .validator(
     z
       .object({
-        title: z
-          .string()
-          .trim()
-          .min(1)
-          .max(120)
-          .refine(hasVisibleCharacter, {
-            message: 'shell.validation.visibleName',
-          }),
+        title: z.string().trim().min(1).max(120).refine(hasVisibleCharacter, {
+          message: 'shell.validation.visibleName',
+        }),
         subtitle: z.string().trim().max(160),
         tripId: z.string().trim().max(64),
         startedOn: dateOrEmpty,

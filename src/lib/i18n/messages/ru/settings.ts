@@ -33,6 +33,33 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'История выпусков',
+  'nav.releases.hint': 'Посмотрите, что улучшилось',
+  'releases.title': 'История выпусков',
+  'releases.description':
+    'Улучшения и исправления, выпущенные в planned.travel.',
+  'releases.version': 'Версия {version}',
+  'releases.shipped': 'Выпущено {date}',
+  'releases.updated': 'Описание обновлено {date}',
+  'releases.features': 'Улучшения',
+  'releases.fixes': 'Исправления',
+  'releases.empty.title': 'Описаний выпусков пока нет',
+  'releases.empty.body':
+    'Здесь появятся опубликованные улучшения и исправления.',
+  'releases.error': 'Не удалось загрузить историю выпусков. Повторите попытку.',
+  'releases.olderError':
+    'Не удалось загрузить старые выпуски. Текущий список сохранён.',
+  'releases.retry': 'Повторить',
+  'releases.loading': 'Загрузка истории выпусков…',
+  'releases.older': 'Показать старые выпуски',
+  'releases.fallback': 'Эти описания доступны на английском языке.',
+  'releases.loaded': {
+    one: 'Загружен {value} старый выпуск.',
+    few: 'Загружено {value} старых выпуска.',
+    many: 'Загружено {value} старых выпусков.',
+    other: 'Загружено {value} старого выпуска.',
+  },
+
   'workspace.invite.invite': 'Пригласить',
   'workspace.invite.resend': 'Отправить повторно',
   'workspace.invite.revoke': 'Отозвать',
@@ -74,7 +101,7 @@ const messages = {
   'nav.admin': 'Консоль рабочего пространства',
   'nav.admin.hint': 'Участники, приглашения и последние действия',
   'nav.billing': 'Оплата',
-  'nav.billing.hint': 'Тариф, места и счета',
+  'nav.billing.hint': 'Тариф, участники и счета',
 
   /* ----------------------------------------------------------------- shared */
   'action.save': 'Сохранить изменения',
@@ -674,11 +701,21 @@ const messages = {
   'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Удалить: {name}',
   'passkeys.delete.title': 'Удалить этот ключ доступа?',
-  'passkeys.delete.body': 'Вы больше не сможете входить с помощью: {name}.',
+  'passkeys.delete.body':
+    'Вы больше не сможете входить в этот аккаунт с помощью {name}.',
   'passkeys.delete.password': 'Пароль',
   'passkeys.delete.passwordHint': 'Введите пароль для подтверждения.',
+  'passkeys.delete.unnamed': 'этого ключа доступа без названия',
+  'passkeys.delete.savedEntry':
+    'Сохранённая запись может остаться на устройстве или в менеджере паролей.',
   'passkeys.delete.confirmOnly':
-    'У вашей учётной записи нет пароля. Подтвердите, что хотите удалить этот ключ доступа.',
+    'Вы по-прежнему можете пользоваться другими настроенными способами входа. Для удаления ключа доступа нужно недавно войти в аккаунт. Если сеанс начался давно, войдите снова.',
+  'passkeys.delete.impersonated':
+    'Нельзя удалить ключ доступа, пока вы действуете от имени другого аккаунта.',
+  'passkeys.delete.refreshed':
+    'Этот ключ доступа был недоступен. Список обновлён.',
+  'passkeys.delete.unknown':
+    'Не удалось подтвердить удаление. Список ключей доступа обновлён.',
   'passkeys.delete.confirm': 'Удалить ключ доступа',
   'passkeys.delete.cancel': 'Отмена',
   'passkeys.delete.wrongPassword': 'Этот пароль неверный.',

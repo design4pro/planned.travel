@@ -1,6 +1,8 @@
 import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import { generateMigrations } from '../generate.mjs'
 import { releaseVersionTriggers } from '../release-version-triggers.mjs'
@@ -16,6 +18,20 @@ const create = () =>
     path(),
     'CREATE TABLE `content_versions` (`id` text PRIMARY KEY);',
   )
+it('runs the CLI without interpreting the package-manager executable as JavaScript', () => {
+  const result = spawnSync(
+    process.execPath,
+    [fileURLToPath(new URL('../generate.mjs', import.meta.url)), '--help'],
+    {
+      env: { ...process.env, npm_execpath: '/not-a-javascript-launcher' },
+      encoding: 'utf8',
+    },
+  )
+  expect(result.error).toBeUndefined()
+  expect(result.status, result.stderr).toBe(0)
+  expect(result.stdout).toContain('generate')
+})
+
 it('generates trigger DDL once, preserves arguments and remains byte-idempotent', () => {
   const args = ['--name', 'release']
   expect(

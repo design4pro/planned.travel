@@ -46,6 +46,29 @@
 import type { NamespaceMessages } from '../../types'
 
 const messages = {
+  'nav.releases': 'Release history',
+  'nav.releases.hint': 'See what has improved',
+  'releases.title': 'Release history',
+  'releases.description': 'Improvements and fixes shipped in planned.travel.',
+  'releases.version': 'Version {version}',
+  'releases.shipped': 'Released {date}',
+  'releases.updated': 'Notes updated {date}',
+  'releases.features': 'Improvements',
+  'releases.fixes': 'Fixes',
+  'releases.empty.title': 'No release notes yet',
+  'releases.empty.body': 'Published improvements and fixes will appear here.',
+  'releases.error': 'Release history could not be loaded. Try again.',
+  'releases.olderError':
+    'Older releases could not be loaded. Your current list is still here.',
+  'releases.retry': 'Retry',
+  'releases.loading': 'Loading release history…',
+  'releases.older': 'Show older releases',
+  'releases.fallback': 'These notes are available in English.',
+  'releases.loaded': {
+    one: '{value} older release loaded.',
+    other: '{value} older releases loaded.',
+  },
+
   'workspace.invite.invite': 'Invite',
   'workspace.invite.resend': 'Resend',
   'workspace.invite.revoke': 'Revoke',
@@ -726,11 +749,21 @@ const messages = {
   'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Remove {name}',
   'passkeys.delete.title': 'Remove this passkey?',
-  'passkeys.delete.body': 'You will no longer be able to sign in with {name}.',
+  'passkeys.delete.body':
+    'You will no longer be able to sign in to this account with {name}.',
   'passkeys.delete.password': 'Password',
   'passkeys.delete.passwordHint': 'Enter your password to confirm.',
+  'passkeys.delete.unnamed': 'this unnamed passkey',
+  'passkeys.delete.savedEntry':
+    'A saved entry may remain on your device or in your password manager.',
   'passkeys.delete.confirmOnly':
-    'Your account has no password. Confirm that you want to remove this passkey.',
+    'You can still use your other configured sign-in methods. Removing a passkey requires a recent sign-in. If your session is older, you’ll need to sign in again.',
+  'passkeys.delete.impersonated':
+    'You can’t remove a passkey while impersonating another account.',
+  'passkeys.delete.refreshed':
+    'That passkey was unavailable. The list was refreshed.',
+  'passkeys.delete.unknown':
+    'Removal could not be confirmed. The passkey list was refreshed.',
   'passkeys.delete.confirm': 'Remove passkey',
   'passkeys.delete.cancel': 'Cancel',
   'passkeys.delete.wrongPassword': 'That password is not right.',

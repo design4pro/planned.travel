@@ -21,6 +21,32 @@ import type En from '../en/settings'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'nav.releases': 'Ιστορικό εκδόσεων',
+  'nav.releases.hint': 'Δείτε τις βελτιώσεις',
+  'releases.title': 'Ιστορικό εκδόσεων',
+  'releases.description':
+    'Βελτιώσεις και διορθώσεις που κυκλοφόρησαν στο planned.travel.',
+  'releases.version': 'Έκδοση {version}',
+  'releases.shipped': 'Κυκλοφόρησε στις {date}',
+  'releases.updated': 'Οι σημειώσεις ενημερώθηκαν στις {date}',
+  'releases.features': 'Βελτιώσεις',
+  'releases.fixes': 'Διορθώσεις',
+  'releases.empty.title': 'Δεν υπάρχουν ακόμη σημειώσεις έκδοσης',
+  'releases.empty.body':
+    'Εδώ θα εμφανίζονται οι δημοσιευμένες βελτιώσεις και διορθώσεις.',
+  'releases.error':
+    'Δεν ήταν δυνατή η φόρτωση του ιστορικού εκδόσεων. Δοκιμάστε ξανά.',
+  'releases.olderError':
+    'Δεν ήταν δυνατή η φόρτωση παλαιότερων εκδόσεων. Η τρέχουσα λίστα παραμένει διαθέσιμη.',
+  'releases.retry': 'Δοκιμάστε ξανά',
+  'releases.loading': 'Φόρτωση ιστορικού εκδόσεων…',
+  'releases.older': 'Εμφάνιση παλαιότερων εκδόσεων',
+  'releases.fallback': 'Αυτές οι σημειώσεις είναι διαθέσιμες στα αγγλικά.',
+  'releases.loaded': {
+    one: 'Παλαιότερες εκδόσεις που φορτώθηκαν: {value}.',
+    other: 'Παλαιότερες εκδόσεις που φορτώθηκαν: {value}.',
+  },
+
   'workspace.invite.invite': 'Πρόσκληση',
   'workspace.invite.resend': 'Επαναποστολή',
   'workspace.invite.revoke': 'Ανάκληση',
@@ -653,12 +679,22 @@ const messages = {
   'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Αφαίρεση του {name}',
   'passkeys.delete.title': 'Να αφαιρεθεί αυτό το κλειδί πρόσβασης;',
-  'passkeys.delete.body': 'Δεν θα μπορείτε πια να συνδέεστε με το {name}.',
+  'passkeys.delete.body':
+    'Δεν θα μπορείς πλέον να συνδέεσαι σε αυτόν τον λογαριασμό με το {name}.',
   'passkeys.delete.password': 'Κωδικός πρόσβασης',
   'passkeys.delete.passwordHint':
     'Εισαγάγετε τον κωδικό πρόσβασής σας για επιβεβαίωση.',
+  'passkeys.delete.unnamed': 'κλειδί πρόσβασης χωρίς όνομα',
+  'passkeys.delete.savedEntry':
+    'Μια αποθηκευμένη καταχώριση μπορεί να παραμείνει στη συσκευή σου ή στη διαχείριση κωδικών πρόσβασης.',
   'passkeys.delete.confirmOnly':
-    'Ο λογαριασμός σας δεν έχει κωδικό πρόσβασης. Επιβεβαιώστε ότι θέλετε να αφαιρέσετε αυτό το κλειδί πρόσβασης.',
+    'Μπορείς να συνεχίσεις να χρησιμοποιείς τις άλλες μεθόδους σύνδεσης που έχεις ρυθμίσει. Η αφαίρεση απαιτεί πρόσφατη σύνδεση. Αν η συνεδρία σου είναι παλαιότερη, θα χρειαστεί να συνδεθείς ξανά.',
+  'passkeys.delete.impersonated':
+    'Δεν μπορείς να αφαιρέσεις κλειδί πρόσβασης όσο ενεργείς ως άλλος λογαριασμός.',
+  'passkeys.delete.refreshed':
+    'Αυτό το κλειδί πρόσβασης δεν ήταν διαθέσιμο. Η λίστα ανανεώθηκε.',
+  'passkeys.delete.unknown':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αφαίρεσης. Η λίστα κλειδιών πρόσβασης ανανεώθηκε.',
   'passkeys.delete.confirm': 'Αφαίρεση κλειδιού πρόσβασης',
   'passkeys.delete.cancel': 'Ακύρωση',
   'passkeys.delete.wrongPassword':

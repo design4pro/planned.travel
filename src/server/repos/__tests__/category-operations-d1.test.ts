@@ -60,29 +60,25 @@ it('moves atomically with ties and races and preserves current references on mig
       )
     const db = drizzle(binding)
     const now = new Date()
-    await db
-      .insert(user)
-      .values({
-        id: 'owner',
-        name: 'Owner',
-        email: 'owner@example.test',
-        emailVerified: true,
-        createdAt: now,
-        updatedAt: now,
-      })
+    await db.insert(user).values({
+      id: 'owner',
+      name: 'Owner',
+      email: 'owner@example.test',
+      emailVerified: true,
+      createdAt: now,
+      updatedAt: now,
+    })
     for (const id of ['alpha', 'beta']) {
       await db
         .insert(organization)
         .values({ id, name: id, slug: id, createdAt: now, updatedAt: now })
-      await db
-        .insert(member)
-        .values({
-          id: `member-${id}`,
-          userId: 'owner',
-          organizationId: id,
-          role: 'owner',
-          createdAt: now,
-        })
+      await db.insert(member).values({
+        id: `member-${id}`,
+        userId: 'owner',
+        organizationId: id,
+        role: 'owner',
+        createdAt: now,
+      })
     }
     const alpha = createScope(db, {
       organizationId: 'alpha',
@@ -96,17 +92,15 @@ it('moves atomically with ties and races and preserves current references on mig
       for (const row of await ensureDefaultCategories(scope))
         await deleteCategory(scope, row.id)
     }
-    await db
-      .insert(categories)
-      .values(
-        ['c', 'b', 'a'].map((id) => ({
-          id,
-          organizationId: 'alpha',
-          name: 'Same',
-          slug: id,
-          sortOrder: 20,
-        })),
-      )
+    await db.insert(categories).values(
+      ['c', 'b', 'a'].map((id) => ({
+        id,
+        organizationId: 'alpha',
+        name: 'Same',
+        slug: id,
+        sortOrder: 20,
+      })),
+    )
     const foreign = await createCategory(beta, { name: 'Same' })
     const results = await Promise.allSettled([
       moveCategory(alpha, 'b', 'up'),
@@ -134,14 +128,12 @@ it('moves atomically with ties and races and preserves current references on mig
     expect(await listCategories(alpha)).toEqual(rows)
     await binding.prepare('DROP TRIGGER interrupt_move').run()
     for (let index = 0; index < 110; index++)
-      await db
-        .insert(categories)
-        .values({
-          organizationId: 'alpha',
-          name: 'Bulk',
-          slug: `bulk-${index}`,
-          sortOrder: 50,
-        })
+      await db.insert(categories).values({
+        organizationId: 'alpha',
+        name: 'Bulk',
+        slug: `bulk-${index}`,
+        sortOrder: 50,
+      })
     await moveCategory(alpha, 'c', 'up')
     rows = await listCategories(alpha)
     expect(rows[1].id).toBe('c')

@@ -29,8 +29,7 @@ const messages = {
   'anchor.modules': 'الوحدات',
   /* ----------------------------------------------- /pricing */
   'visual.dropOnDay': 'أفلِتها في اليوم {day}',
-  'legal.summaryNote':
-    'الخلاصة هنا لتُقرأ. والذي يُطبَّق فعلًا هو ما في الأسفل.',
+  'legal.summaryNote': 'الخلاصة هنا لتُقرأ. والذي يُطبَّق فعلًا هو ما في الأسفل.',
   'visual.daysTravelled': 'أيام السفر',
   'visual.acrossEveryTrip': 'في كل الرحلات',
   'visual.mapFilled': 'اكتمل {percent}٪ من الخريطة',
@@ -274,8 +273,7 @@ const messages = {
   'pricing.feature.free.tripsDetail': 'أرشِف واحدة لتبدأ أخرى',
   'pricing.feature.solo.modules': 'كل وحدات التخطيط',
   'pricing.feature.solo.modulesDetail': 'الحجوزات، المفكرة، الميزانيات، الحِزم',
-  'pricing.feature.crew.membersDetail':
-    'الفاتورة لكل عضو، تُغيّرها وقت ما تشاء',
+  'pricing.feature.crew.membersDetail': 'الفاتورة لكل عضو، تُغيّرها وقت ما تشاء',
   'pricing.feature.crew.realtimeDetail': 'مؤشرات مباشرة ومزامنة فورية',
   'pricing.feature.crew.supportDetail': 'رد من شخص خلال يوم عمل واحد',
 

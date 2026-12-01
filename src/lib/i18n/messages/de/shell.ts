@@ -431,7 +431,8 @@ const messages = {
     'Der Workspace muss einen Eigentümer behalten. Mache zuerst ein anderes Mitglied zum Eigentümer.',
   'admin.members.role.notFound':
     'Diese Person gehört nicht mehr zum Arbeitsbereich. Die Liste wurde aktualisiert.',
-  'admin.members.role.failed': 'Die Rolle konnte nicht geändert werden. Versuche es noch einmal.',
+  'admin.members.role.failed':
+    'Die Rolle konnte nicht geändert werden. Versuche es noch einmal.',
   'admin.members.role.demote.title': 'Eigene Rolle ändern?',
   'admin.members.role.demote.admin':
     'Du kannst keine Workspace-Eigentümer mehr verwalten. Nur ein anderer Eigentümer kann deine Rolle wiederherstellen.',
@@ -733,7 +734,8 @@ const messages = {
   'trips.card.copying': 'Wird kopiert',
   'trips.card.copyingLabel': '{title} wird noch kopiert',
   'trips.card.copyingReason': 'Warte, bis die Kopie fertig ist.',
-  'trips.card.archivedReason': 'Stelle diese Reise wieder her, um sie zu bearbeiten.',
+  'trips.card.archivedReason':
+    'Stelle diese Reise wieder her, um sie zu bearbeiten.',
   'metric.trips': 'Reisen',
   'metric.places': 'Orte',
   'metric.members': 'Mitglieder',

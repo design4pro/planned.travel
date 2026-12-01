@@ -1121,7 +1121,10 @@ export async function updateTrip(
       ? undefined
       : await reserveTripSlug(scope, values.slug, tripId)
 
-  if (values.coverImageKey !== undefined && values.coverImageKey !== existing.coverImageKey) {
+  if (
+    values.coverImageKey !== undefined &&
+    values.coverImageKey !== existing.coverImageKey
+  ) {
     await retainTripStorage(scope, tripId)
   }
   const patch = { ...values, ...(slug === undefined ? {} : { slug }) }
@@ -1783,14 +1786,27 @@ export async function finishTripCopy(
   const values = definedOnly(finishTripCopyInput.parse(cover))
   const key = values.coverImageKey
   const canPublish = key ? retainedCoverPredicate(scope, key) : sql`true`
-  const rows = await scope.db.update(trips).set({
-    ...values,
-    ...(key ? {
-      coverImageKey: sql`case when (${canPublish}) then ${key} else null end`,
-      coverImageUrl: sql`case when (${canPublish}) then ${values.coverImageUrl ?? null} else null end`,
-    } : {}),
-    copyPendingAt: null,
-  }).where(tenantFilter(scope, trips, eq(trips.id, tripId), isNotNull(trips.copyPendingAt))).returning()
+  const rows = await scope.db
+    .update(trips)
+    .set({
+      ...values,
+      ...(key
+        ? {
+            coverImageKey: sql`case when (${canPublish}) then ${key} else null end`,
+            coverImageUrl: sql`case when (${canPublish}) then ${values.coverImageUrl ?? null} else null end`,
+          }
+        : {}),
+      copyPendingAt: null,
+    })
+    .where(
+      tenantFilter(
+        scope,
+        trips,
+        eq(trips.id, tripId),
+        isNotNull(trips.copyPendingAt),
+      ),
+    )
+    .returning()
   return rows[0] ?? requireOwnedTrip(scope, tripId)
 }
 

@@ -655,23 +655,39 @@ export type PlatformAuditEntryInput = Omit<
 
 /** Closed release actions; existing after-commit callers retain their non-throwing contract. */
 export const RELEASE_ACTIONS = [
-  'release.imported', 'release.reviewed', 'release.translation_reviewed',
-  'release.deployment_recorded', 'release.published', 'release.withdrawn',
+  'release.imported',
+  'release.reviewed',
+  'release.translation_reviewed',
+  'release.deployment_recorded',
+  'release.published',
+  'release.withdrawn',
 ] as const satisfies ReadonlyArray<PlatformAuditAction>
 
-const releaseAuditSchema = z.strictObject({
-  action: z.enum(RELEASE_ACTIONS),
-  entityId: identifierSchema,
-  operationId: identifierSchema,
-  operationHash: z.string().regex(/^[a-f0-9]{64}$/).optional(),
-  versionId: identifierSchema.optional(),
-  locale: z.enum(LOCALE_TAGS).optional(),
-  sourceHash: z.string().regex(/^[a-f0-9]{64}$/).optional(),
-  generation: z.number().int().nonnegative().safe().optional(),
-  reason: z.enum(['sensitive', 'inaccurate', 'other']).optional(),
-}).refine((entry) => entry.action === 'release.translation_reviewed'
-  ? entry.locale !== undefined && entry.versionId !== undefined && entry.sourceHash !== undefined
-  : entry.locale === undefined)
+const releaseAuditSchema = z
+  .strictObject({
+    action: z.enum(RELEASE_ACTIONS),
+    entityId: identifierSchema,
+    operationId: identifierSchema,
+    operationHash: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
+    versionId: identifierSchema.optional(),
+    locale: z.enum(LOCALE_TAGS).optional(),
+    sourceHash: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
+    generation: z.number().int().nonnegative().safe().optional(),
+    reason: z.enum(['sensitive', 'inaccurate', 'other']).optional(),
+  })
+  .refine((entry) =>
+    entry.action === 'release.translation_reviewed'
+      ? entry.locale !== undefined &&
+        entry.versionId !== undefined &&
+        entry.sourceHash !== undefined
+      : entry.locale === undefined,
+  )
 
 /** Validate and construct only; the bounded repositories execute this with their mutations. */
 export function preparePlatformAudit(
@@ -680,17 +696,27 @@ export function preparePlatformAudit(
   entry: z.input<typeof releaseAuditSchema>,
 ) {
   const parsedActor = platformActorSchema.parse(actor)
-  if (parsedActor.actorKind !== 'human' || resolvePlatformRole(parsedActor.role) !== 'admin') {
+  if (
+    parsedActor.actorKind !== 'human' ||
+    resolvePlatformRole(parsedActor.role) !== 'admin'
+  ) {
     throw new Error('Release audit requires a platform admin.')
   }
   const parsed = releaseAuditSchema.parse(entry)
   const { action, entityId, ...metadata } = parsed
   return db.insert(platformAuditLog).values({
     // The principal audit row is the durable operation claim; retries cannot reapply an old id.
-    id: action === 'release.deployment_recorded' ? `${parsed.operationId}:receipt` : parsed.operationId,
-    actorUserId: parsedActor.userId, actorKind: parsedActor.actorKind,
-    actorRole: resolvePlatformRole(parsedActor.role), tokenId: null,
-    action, entityId, entityType: entityTypeForAction(action),
+    id:
+      action === 'release.deployment_recorded'
+        ? `${parsed.operationId}:receipt`
+        : parsed.operationId,
+    actorUserId: parsedActor.userId,
+    actorKind: parsedActor.actorKind,
+    actorRole: resolvePlatformRole(parsedActor.role),
+    tokenId: null,
+    action,
+    entityId,
+    entityType: entityTypeForAction(action),
     changes: { before: null, after: metadata },
   })
 }
@@ -1082,19 +1108,10 @@ export async function readPlatformAuditByEntity(
 export const PLATFORM_AUDIT_PRUNE_BATCH_SIZE = 200
 
 /**
- * Statements per run: 250 of them, so one weekly invocation removes at most 50 000 rows.
- *
- * The number is a rate, not a size. The prune has to remove at least a week's writes every week or
- * the table grows past its 400-day window for ever, so the ceiling is what decides the busiest
- * platform this schedule can serve: 50 000 a week is a sustained 7 100 audit rows a day, which is
- * far above any volume the console, the catalogue and the MCP surface produce together. The earlier
- * 10 000 was a sustained 1 430 a day, which a bulk catalogue import can exceed on its own.
- *
- * Raising it costs nothing the bound was protecting against, because the bound that matters is
- * {@link PLATFORM_AUDIT_PRUNE_BATCH_SIZE}: each statement still names at most 200 ids, so no single
- * query grows with the backlog. What grows is the number of sequential D1 round trips — 250 of them
- * at a few milliseconds each, on a cron with no user waiting on it, and almost no CPU because only
- * 200 ids are materialised at a time.
+ * Module ceiling: 250 statements and 50,000 rows per run. The shared weekly scheduler supplies
+ * 200 batches (40,000 rows), reserving invocation-wide D1 query capacity for sibling jobs.
+ * Each statement still names at most {@link PLATFORM_AUDIT_PRUNE_BATCH_SIZE} ids, so neither a
+ * query nor the number of sequential D1 round trips grows with the backlog.
  *
  * A run that still hits the cap reports `drained: false`, and docs/ARCHITECTURE.md §9 names that as
  * a number worth alerting on — so {@link prunePlatformAuditLog} raises it at `error` rather than

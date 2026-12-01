@@ -2,7 +2,7 @@
 export const TENANT_AUDIT_RETENTION_DAYS = 400
 /** A subselect bounds ids without binding one SQL parameter per id. */
 export const TENANT_AUDIT_PRUNE_BATCH_SIZE = 200
-/** One shared weekly budget: at most 50,000 rows across all workspaces. */
+/** Module ceiling: 50,000 rows across workspaces; the weekly scheduler supplies 200 batches. */
 export const TENANT_AUDIT_PRUNE_MAX_BATCHES = 250
 
 export function tenantAuditCutoff(now: Date): Date {

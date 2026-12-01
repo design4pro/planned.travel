@@ -448,7 +448,8 @@ const messages = {
     'Tuto změnu nemůžete provést. Požádejte vlastníka prostoru o udělení role vlastníka nebo změnu vlastníka.',
   'admin.members.role.lastOwner':
     'Pracovní prostor musí mít vlastníka. Nejprve tuto roli přidělte jinému členovi.',
-  'admin.members.role.notFound': 'Tato osoba už v pracovním prostoru není. Seznam byl obnoven.',
+  'admin.members.role.notFound':
+    'Tato osoba už v pracovním prostoru není. Seznam byl obnoven.',
   'admin.members.role.failed': 'Roli se nepodařilo změnit. Zkuste to znovu.',
   'admin.members.role.demote.title': 'Změnit vlastní roli?',
   'admin.members.role.demote.admin':
@@ -757,7 +758,8 @@ const messages = {
   'trips.card.copying': 'Kopíruje se',
   'trips.card.copyingLabel': '{title} se ještě kopíruje',
   'trips.card.copyingReason': 'Počkejte, až kopírování skončí.',
-  'trips.card.archivedReason': 'Chcete-li tuto cestu upravit, nejdřív ji obnovte.',
+  'trips.card.archivedReason':
+    'Chcete-li tuto cestu upravit, nejdřív ji obnovte.',
   'metric.trips': 'Cesty',
   'metric.places': 'Místa',
   'metric.members': 'Členové',

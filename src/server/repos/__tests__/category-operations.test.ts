@@ -122,14 +122,12 @@ it('refuses a changed neighbor snapshot and rolls back a database failure', asyn
 
 it('keeps move bindings bounded even for a list larger than the D1 parameter limit', async () => {
   for (let index = 0; index < 130; index++)
-    await harness.db
-      .insert(categories)
-      .values({
-        organizationId: tenant.organizationId,
-        name: 'Same',
-        slug: `row-${index}`,
-        sortOrder: 0,
-      })
+    await harness.db.insert(categories).values({
+      organizationId: tenant.organizationId,
+      name: 'Same',
+      slug: `row-${index}`,
+      sortOrder: 0,
+    })
   const before = await listCategories(tenant.scope)
   harness.statements.length = 0
   await moveCategory(tenant.scope, before[100].id, 'up')

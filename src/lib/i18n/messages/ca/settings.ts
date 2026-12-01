@@ -30,6 +30,32 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'Historial de versions',
+  'nav.releases.hint': 'Descobreix les millores',
+  'releases.title': 'Historial de versions',
+  'releases.description': 'Millores i correccions publicades a planned.travel.',
+  'releases.version': 'Versió {version}',
+  'releases.shipped': 'Publicada el {date}',
+  'releases.updated': 'Notes actualitzades el {date}',
+  'releases.features': 'Millores',
+  'releases.fixes': 'Correccions',
+  'releases.empty.title': 'Encara no hi ha notes de versió',
+  'releases.empty.body':
+    'Aquí apareixeran les millores i correccions publicades.',
+  'releases.error':
+    'No s’ha pogut carregar l’historial de versions. Torna-ho a provar.',
+  'releases.olderError':
+    'No s’han pogut carregar les versions anteriors. La llista actual continua aquí.',
+  'releases.retry': 'Torna-ho a provar',
+  'releases.loading': 'S’està carregant l’historial de versions…',
+  'releases.older': 'Mostra versions anteriors',
+  'releases.fallback': 'Aquestes notes estan disponibles en anglès.',
+  'releases.loaded': {
+    one: 'Versions anteriors carregades: {value}.',
+    many: 'Versions anteriors carregades: {value}.',
+    other: 'Versions anteriors carregades: {value}.',
+  },
+
   'workspace.invite.invite': 'Convida',
   'workspace.invite.resend': 'Torna a enviar',
   'workspace.invite.revoke': 'Revoca',
@@ -663,11 +689,21 @@ const messages = {
   'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Elimina {name}',
   'passkeys.delete.title': 'Vols eliminar aquesta clau d’accés?',
-  'passkeys.delete.body': 'Ja no podràs iniciar la sessió amb {name}.',
+  'passkeys.delete.body':
+    'Ja no podràs iniciar sessió en aquest compte amb {name}.',
   'passkeys.delete.password': 'Contrasenya',
   'passkeys.delete.passwordHint': 'Introdueix la contrasenya per confirmar-ho.',
+  'passkeys.delete.unnamed': 'aquesta clau d’accés sense nom',
+  'passkeys.delete.savedEntry':
+    'És possible que en quedi una còpia al dispositiu o al gestor de contrasenyes.',
   'passkeys.delete.confirmOnly':
-    'El teu compte no té contrasenya. Confirma que vols eliminar aquesta clau d’accés.',
+    'Pots continuar fent servir els altres mètodes d’inici de sessió que hagis configurat. Per eliminar una clau d’accés, cal haver iniciat sessió fa poc. Si la sessió és antiga, hauràs de tornar a iniciar-la.',
+  'passkeys.delete.impersonated':
+    'No pots eliminar una clau d’accés mentre actues en nom d’un altre compte.',
+  'passkeys.delete.refreshed':
+    'Aquesta clau d’accés no estava disponible. S’ha actualitzat la llista.',
+  'passkeys.delete.unknown':
+    'No s’ha pogut confirmar l’eliminació. S’ha actualitzat la llista de claus d’accés.',
   'passkeys.delete.confirm': 'Elimina la clau d’accés',
   'passkeys.delete.cancel': 'Cancel·la',
   'passkeys.delete.wrongPassword': 'Aquesta contrasenya no és correcta.',

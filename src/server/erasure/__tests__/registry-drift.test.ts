@@ -40,7 +40,8 @@ const authSchemaSource = readFileSync(
 /** `table.column` for every column the two schema modules declare, as drizzle describes them. */
 function declaredColumns(): Set<string> {
   const exported: Array<unknown> = Object.values({
-    ...authSchema, ...accountSecuritySchema,
+    ...authSchema,
+    ...accountSecuritySchema,
     ...domainSchema,
   })
   const keys = new Set<string>()
@@ -112,7 +113,8 @@ describe('the registry against the schema', () => {
         !(entry.table === 'notifications' && entry.column === 'sender_user_id'),
     )
     expect(findRegistryDrift(shrunk, authSchemaSource, registry)).toEqual({
-      missing: [], surplus: [],
+      missing: [],
+      surplus: [],
     })
     expect(() => assertUserRefBaseline(shrunk)).toThrow()
   })
@@ -175,7 +177,9 @@ describe('every entry', () => {
         entry.outcome === 'keep' || entry.alternative?.outcome === 'keep',
     ).map((entry) => entry.table)
     expect(kept.length).toBeGreaterThan(0)
-    expect(new Set(kept)).toEqual(new Set(['platform_audit_log', 'workspace_deletions']))
+    expect(new Set(kept)).toEqual(
+      new Set(['platform_audit_log', 'workspace_deletions']),
+    )
   })
 
   it('removes the participation anchor after the verification sweep, and nothing else then', () => {

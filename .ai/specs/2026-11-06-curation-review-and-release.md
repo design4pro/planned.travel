@@ -1,12 +1,12 @@
 # Curation: review, verdicts and release to KV
 
-| Field | Value |
-| --- | --- |
-| **Status** | ready |
-| **Issue** | none |
-| **Spec PR** | #1865 |
-| **Implementation** | none |
-| **Plan** | 13-S2 (docs/plans/13-community-gallery.md) |
+| Field              | Value                                      |
+| ------------------ | ------------------------------------------ |
+| **Status**         | ready                                      |
+| **Issue**          | none                                       |
+| **Spec PR**        | #1865                                      |
+| **Implementation** | none                                       |
+| **Plan**           | 13-S2 (docs/plans/13-community-gallery.md) |
 
 ## TLDR
 
@@ -28,22 +28,22 @@ The complete slice is submission-to-review integration, verdicts, recoverable re
 
 ## Architecture and owners
 
-| Owner | Responsibility and change |
-| --- | --- |
-| `src/server/repos/community.ts` | Extend 13-S1's tenant repository with version-specific transitions, durable work, policy tombstones and the explicitly admitted moderation capability below. |
-| `src/server/fns/console/community.ts` | Sole production caller of all gallery moderation Unscoped functions; permissions, snapshot reads, result projection and orchestration. Plain async handlers. |
-| `src/routes/_app/console/-server/community.ts` | The only createServerFn wrappers on each console RPC path, with strict Zod validators. |
-| `src/routes/_app/console/curation.tsx`, `src/components/gallery/curation-screen.tsx` | Route orchestration and presentation-only review UI. |
-| `src/routes/_app/console/-ui/console-nav.tsx` | Add the curation link using the existing console capability mechanism. No workspace shell isCurator flag or user-menu duplicate. |
-| `src/server/community/read-model.ts` | Strict versioned public document schemas, immutable key helpers and bounded page rendering. |
-| `src/server/queue/handlers/community-release.ts` | Complete 13-S1's release/retract worker, version fencing and publication progress; use its durable recovery dispatcher. |
-| `src/server/community/release-index.ts` | Own generation construction, KV writes and recovery orchestration; no SQL here. |
-| `src/server/catalog/community-index.ts` | Sole SQL owner of a new platform index-control singleton, with no tenant-repository import or tenant content projection. Supply its guarded statements for the same D1 transaction as visibility changes. |
-| `src/server/notifications/dispatch.ts` and gallery notification work in the community repository | Extend the existing event dispatch contract, recipients, translations and durable exactly-once in-app admission. |
-| `src/routes/_app/trips/$tripId/collab.tsx` and its server loader | Mount 13-S1's existing dialog and expose server-derived canPublish, independent of the section-configuration action. |
-| `src/lib/i18n/messages/<locale>/console.ts`, `trips.ts` | Curation chrome in console, submission and notification copy in trips, all 23 locales. |
-| `src/server/db/schema.ts`, generated `drizzle/`, queue schemas/dispatch/recovery | Additive coordination fields and durable work integration below; retain the existing schema and scheduler owners. |
-| `docs/SPEC.md`, `docs/ACCESS.md`, `BACKWARD_COMPATIBILITY.md`, new focused ADR, related owner docblocks | Admit the exact moderation/public-projection exceptions and semantics before enabling the implementation. |
+| Owner                                                                                                   | Responsibility and change                                                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/server/repos/community.ts`                                                                         | Extend 13-S1's tenant repository with version-specific transitions, durable work, policy tombstones and the explicitly admitted moderation capability below.                                              |
+| `src/server/fns/console/community.ts`                                                                   | Sole production caller of all gallery moderation Unscoped functions; permissions, snapshot reads, result projection and orchestration. Plain async handlers.                                              |
+| `src/routes/_app/console/-server/community.ts`                                                          | The only createServerFn wrappers on each console RPC path, with strict Zod validators.                                                                                                                    |
+| `src/routes/_app/console/curation.tsx`, `src/components/gallery/curation-screen.tsx`                    | Route orchestration and presentation-only review UI.                                                                                                                                                      |
+| `src/routes/_app/console/-ui/console-nav.tsx`                                                           | Add the curation link using the existing console capability mechanism. No workspace shell isCurator flag or user-menu duplicate.                                                                          |
+| `src/server/community/read-model.ts`                                                                    | Strict versioned public document schemas, immutable key helpers and bounded page rendering.                                                                                                               |
+| `src/server/queue/handlers/community-release.ts`                                                        | Complete 13-S1's release/retract worker, version fencing and publication progress; use its durable recovery dispatcher.                                                                                   |
+| `src/server/community/release-index.ts`                                                                 | Own generation construction, KV writes and recovery orchestration; no SQL here.                                                                                                                           |
+| `src/server/catalog/community-index.ts`                                                                 | Sole SQL owner of a new platform index-control singleton, with no tenant-repository import or tenant content projection. Supply its guarded statements for the same D1 transaction as visibility changes. |
+| `src/server/notifications/dispatch.ts` and gallery notification work in the community repository        | Extend the existing event dispatch contract, recipients, translations and durable exactly-once in-app admission.                                                                                          |
+| `src/routes/_app/trips/$tripId/collab.tsx` and its server loader                                        | Mount 13-S1's existing dialog and expose server-derived canPublish, independent of the section-configuration action.                                                                                      |
+| `src/lib/i18n/messages/<locale>/console.ts`, `trips.ts`                                                 | Curation chrome in console, submission and notification copy in trips, all 23 locales.                                                                                                                    |
+| `src/server/db/schema.ts`, generated `drizzle/`, queue schemas/dispatch/recovery                        | Additive coordination fields and durable work integration below; retain the existing schema and scheduler owners.                                                                                         |
+| `docs/SPEC.md`, `docs/ACCESS.md`, `BACKWARD_COMPATIBILITY.md`, new focused ADR, related owner docblocks | Admit the exact moderation/public-projection exceptions and semantics before enabling the implementation.                                                                                                 |
 
 Deletion integration belongs to `src/server/repos/trips.ts`, `src/server/queue/handlers/trip-purge.ts`, `src/server/billing/workspace-deletion.ts`, `src/server/catalog/workspace-deletions.ts` (recovery ledger only), and `src/server/erasure/registry.ts` / `stores.ts` / `verify.ts`. The implemented predecessor may add a dedicated deletion driver; its actual owner and routing must be named in the phase-1 ticket before dependent tickets become ready. Catalog index control owns only its singleton statements, never tenant mutations.
 
@@ -53,12 +53,12 @@ Tests travel with their owners: `repos/__tests__/community.test.ts`, `tenant-iso
 
 Explicitly amend SPEC §5 FU-3/§6 and ACCESS's permission/projection sections in the implementation. Existing permissions are reused with these newly enumerated gallery meanings, not presumed to authorize tenant content today:
 
-| Call | Permission |
-| --- | --- |
-| Queue and immutable submitted preview | catalog:read |
-| Request changes | catalog:write |
-| Approve | catalog:publish |
-| Policy takedown | share:revoke |
+| Call                                  | Permission      |
+| ------------------------------------- | --------------- |
+| Queue and immutable submitted preview | catalog:read    |
+| Request changes                       | catalog:write   |
+| Approve                               | catalog:publish |
+| Policy takedown                       | share:revoke    |
 
 Each call uses the existing `openConsoleCall` / `requirePermission` and primary session-authority path. No active workspace is needed for platform curation. Tenant owners/admins with platform role user, banned operators and impersonated sessions are refused before any data access. Navigation is a courtesy; direct RPC calls enforce the same permission. Recheck current operator standing in the atomic verdict commit so revocation during preview or I/O cannot authorize a mutation.
 
@@ -130,14 +130,14 @@ An approval acknowledgement says approved/awaiting release. The shared read-mode
 
 All public server-function inputs use Zod strict objects; no organization, actor or storage key is accepted. Route wrappers call plain server handlers once, following the providers console pattern; binding-free wire/handler modules permit Node tests.
 
-| Function | Input and result |
-| --- | --- |
-| loadCurationQueue (GET) | `{ status?, cursor? }`; bounded page plus cursor and operational counts. |
-| loadCurationDetail (POST) | `{ publicationId, version }`; allowlisted snapshot, review metadata, review token/expiry, permissions and live/pending/release status. POST because it issues a stored review token. |
-| approveSubmissionFn (POST) | `{ publicationId, version, reviewToken }`; accepted/current progress or stale conflict. |
-| declineSubmissionFn (POST) | Above plus `note`; committed changes-requested result or stale conflict. |
-| takedownPublicationFn (POST) | `{ publicationId, expectedRevision, note }`; authoritative withdrawn state plus cleanup progress. |
-| retryGalleryReleaseFn (POST) | `{ publicationId, version, expectedRevision }`; existing or newly retried durable work, authorized with catalog:publish. |
+| Function                     | Input and result                                                                                                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| loadCurationQueue (GET)      | `{ status?, cursor? }`; bounded page plus cursor and operational counts.                                                                                                             |
+| loadCurationDetail (POST)    | `{ publicationId, version }`; allowlisted snapshot, review metadata, review token/expiry, permissions and live/pending/release status. POST because it issues a stored review token. |
+| approveSubmissionFn (POST)   | `{ publicationId, version, reviewToken }`; accepted/current progress or stale conflict.                                                                                              |
+| declineSubmissionFn (POST)   | Above plus `note`; committed changes-requested result or stale conflict.                                                                                                             |
+| takedownPublicationFn (POST) | `{ publicationId, expectedRevision, note }`; authoritative withdrawn state plus cleanup progress.                                                                                    |
+| retryGalleryReleaseFn (POST) | `{ publicationId, version, expectedRevision }`; existing or newly retried durable work, authorized with catalog:publish.                                                             |
 
 Use existing diagnostic/refusal conventions and localized client fallbacks; add no authored-error exception. The mounted dialog reuses 13-S1's load, preview, submit, withdraw and retry-preparation functions, disclosure and complete preview contract unchanged. Changing form fields or source invalidates confirmation as before. Server-derived canPublish requires tenant admin/owner AND private-trip access and current writable trip state. Platform curator status alone never enables publishing.
 
@@ -159,47 +159,47 @@ Use labels and descriptions, visible focus, logical properties/RTL, WCAG 2.2 AA 
 
 Reuse predecessor keys under trips.gallery.publish and existing generic actions/validation. Add these en keys and original translations to all 23 locales in the implementing slice; console keys belong in console.ts, publisher/notification keys in trips.ts. Interpolate formatted numbers, not raw locale-dependent values.
 
-| Key | English |
-| --- | --- |
-| console.curation.title | Review shared trips |
-| console.curation.emptyTitle | The queue is clear |
-| console.curation.emptyBody | New submissions appear here when they are ready for review. |
-| console.curation.preparing | Preparing for review |
-| console.curation.inReview | Ready for review |
-| console.curation.changesRequested | Changes requested |
-| console.curation.approve | Approve this version |
-| console.curation.decline | Request changes |
-| console.curation.takedown | Take down publication |
-| console.curation.reason | Reason |
-| console.curation.reasonRequired | Enter a reason. |
-| console.curation.reasonTooLong | Use 500 characters or fewer. |
-| console.curation.takedownConfirm | This stops publication and prevents resubmission. Previously downloaded copies may remain. |
-| console.curation.loadFailed | We could not load the review. Try again. |
-| console.curation.invalidSnapshot | This snapshot could not be verified and cannot be approved. |
-| console.curation.stale | This submission changed. Open the latest version before deciding. |
-| console.curation.expired | Your review expired. Reload the snapshot before deciding. |
-| console.curation.approved | Approved. Publication is being prepared. |
-| console.curation.releaseFailed | Publication failed. Retry this approved version. |
-| console.curation.capacityBlocked | The Gallery has reached its current capacity. An operator must free space before this approved version can be published. |
-| console.curation.prepared | Approved and prepared. Public access is not available yet. |
-| trips.gallery.publish.prepared | Your trip is approved and prepared. We will notify you when it is available in the Gallery. |
-| trips.gallery.publish.reasonExpired | This publication was taken down. The review reason is no longer available. |
-| console.curation.published | This version is published. |
-| console.curation.previousLive | Version {version} is still published. |
-| console.curation.cleanupPending | Access is stopped. Cleanup is still in progress. |
-| console.curation.preparationFailed | Preparation failed |
-| console.curation.liveVersion | Published version |
-| console.curation.pendingVersion | Submitted version |
-| console.curation.reviewChanged | The queue was updated. |
-| trips.gallery.publish.policyRemoved | This publication was taken down and cannot be submitted again. |
-| trips.gallery.notifications.approved.title | Your trip was approved |
-| trips.gallery.notifications.approved.body | {title} was approved and is being prepared for publication. |
-| trips.gallery.notifications.published.title | Your trip is published |
-| trips.gallery.notifications.published.body | {title} is now available in the Gallery. |
-| trips.gallery.notifications.changesRequested.title | Changes are needed |
-| trips.gallery.notifications.changesRequested.body | Open {title} to read the review and submit an updated version. |
-| trips.gallery.notifications.takenDown.title | Publication stopped |
-| trips.gallery.notifications.takenDown.body | Publication of {title} was stopped. Open the trip to check its review status. |
+| Key                                                | English                                                                                                                  |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| console.curation.title                             | Review shared trips                                                                                                      |
+| console.curation.emptyTitle                        | The queue is clear                                                                                                       |
+| console.curation.emptyBody                         | New submissions appear here when they are ready for review.                                                              |
+| console.curation.preparing                         | Preparing for review                                                                                                     |
+| console.curation.inReview                          | Ready for review                                                                                                         |
+| console.curation.changesRequested                  | Changes requested                                                                                                        |
+| console.curation.approve                           | Approve this version                                                                                                     |
+| console.curation.decline                           | Request changes                                                                                                          |
+| console.curation.takedown                          | Take down publication                                                                                                    |
+| console.curation.reason                            | Reason                                                                                                                   |
+| console.curation.reasonRequired                    | Enter a reason.                                                                                                          |
+| console.curation.reasonTooLong                     | Use 500 characters or fewer.                                                                                             |
+| console.curation.takedownConfirm                   | This stops publication and prevents resubmission. Previously downloaded copies may remain.                               |
+| console.curation.loadFailed                        | We could not load the review. Try again.                                                                                 |
+| console.curation.invalidSnapshot                   | This snapshot could not be verified and cannot be approved.                                                              |
+| console.curation.stale                             | This submission changed. Open the latest version before deciding.                                                        |
+| console.curation.expired                           | Your review expired. Reload the snapshot before deciding.                                                                |
+| console.curation.approved                          | Approved. Publication is being prepared.                                                                                 |
+| console.curation.releaseFailed                     | Publication failed. Retry this approved version.                                                                         |
+| console.curation.capacityBlocked                   | The Gallery has reached its current capacity. An operator must free space before this approved version can be published. |
+| console.curation.prepared                          | Approved and prepared. Public access is not available yet.                                                               |
+| trips.gallery.publish.prepared                     | Your trip is approved and prepared. We will notify you when it is available in the Gallery.                              |
+| trips.gallery.publish.reasonExpired                | This publication was taken down. The review reason is no longer available.                                               |
+| console.curation.published                         | This version is published.                                                                                               |
+| console.curation.previousLive                      | Version {version} is still published.                                                                                    |
+| console.curation.cleanupPending                    | Access is stopped. Cleanup is still in progress.                                                                         |
+| console.curation.preparationFailed                 | Preparation failed                                                                                                       |
+| console.curation.liveVersion                       | Published version                                                                                                        |
+| console.curation.pendingVersion                    | Submitted version                                                                                                        |
+| console.curation.reviewChanged                     | The queue was updated.                                                                                                   |
+| trips.gallery.publish.policyRemoved                | This publication was taken down and cannot be submitted again.                                                           |
+| trips.gallery.notifications.approved.title         | Your trip was approved                                                                                                   |
+| trips.gallery.notifications.approved.body          | {title} was approved and is being prepared for publication.                                                              |
+| trips.gallery.notifications.published.title        | Your trip is published                                                                                                   |
+| trips.gallery.notifications.published.body         | {title} is now available in the Gallery.                                                                                 |
+| trips.gallery.notifications.changesRequested.title | Changes are needed                                                                                                       |
+| trips.gallery.notifications.changesRequested.body  | Open {title} to read the review and submit an updated version.                                                           |
+| trips.gallery.notifications.takenDown.title        | Publication stopped                                                                                                      |
+| trips.gallery.notifications.takenDown.body         | Publication of {title} was stopped. Open the trip to check its review status.                                            |
 
 Re-use the existing localized pagination, retry, cancel and generic field labels. If missing, the implementation adds equivalent keys to every locale in the same commit, following i18n-messages. Dates, counts, status and notification rendering must agree across SSR/hydration.
 
@@ -227,17 +227,17 @@ At most seven tracer-bullet tickets after the predecessor's implementation, each
 
 ## Resolved assumptions (autonomous defaults)
 
-| # | Question | Applied default | Why |
-| --- | --- | --- | --- |
-| 1 | Which curation authority and SQL boundary apply? | Platform console, existing explicitly amended permission meanings, closed named community moderation exceptions. | Security and tenancy specialist, high confidence: option B respects the current role separation; no invented tenant membership or catalog graph widening. |
-| 2 | What must verdicts and takedown preserve? | Exact immutable review, atomic audit/work, D1 authority, policy fence and existing storage/deletion lifecycle. | Security and tenancy specialist, high confidence: prevents stale approvals and resurrected content; no fictional saved-trip implementation. |
-| 3 | How is the shared index safe under concurrent workers? | Immutable bounded generations and primary D1 CAS activation; explicit catalog control-table admission and a separately named projection. | Architect specialist, high confidence: stale puts cannot overwrite the winning generation; durable rebuild prevents permanent omission. |
-| 4 | What stage scope and missing foundations are assumed? | Complete stage after 13-S1 implementation; no public routes or saved-trip implementation. | Architect specialist, high confidence: keep dependency and complete review-to-release scope explicit. |
-| 5 | How are slug collisions handled? | Full opaque publication-id suffix, fixed non-Latin fallback and unique-index bounded collision retry. | Architect specialist, high confidence, identifies the plan's six-character collision claim as false; the full-id variant preserves identity without a new ID facility. |
-| 6 | What limits apply? | 1,000 live entries, 1 MiB index, 50 queue rows, 15-minute bounded review tokens; fail visibly at capacity. | Applied conservative design defaults within the architect's bounded-generation condition; public availability may pause during rebuild. |
-| 7 | Why no mockup or implementation proof? | Text-only design; gate and PR publication belong to the next two workflow steps. | The current assignment is step 1 of 3, and this worktree has no shared browser environment descriptor. |
-| 8 | Is the named stage coherent and complete? | Approve after conditions: no public availability claim before 13-S3, bounded publisher-visible reason, explicit capacity recovery. | Product owner specialist, high confidence, round 2: all three conditions accepted; no remaining conditions. |
-| 9 | Does the cross-tenant design satisfy the security boundary? | Approve. | Security and tenancy specialist, high confidence, final confirmation at 870a56e2: bounded reason retention, receipt guards, catalog boundary and safety/public activation gates accepted; implementation tests remain required. |
-| 10 | Is the accessibility design implementable? | Approve. | Accessibility specialist, high confidence: keyboard/focus, error association, async announcements and responsive/RTL requirements accepted; rendered checks remain implementation work. |
-| 11 | Are the architecture and delivery seams ready? | Approve. | Software architect specialist, high confidence, round 2: canonical SQL byte accounting, zero-row receipt guards, safety-before-activation and deletion owners accepted. |
-| 12 | Are traveller-facing states and copy coherent? | Approve. | UX specialist, high confidence, round 2: prepared/public gating, reason retention and capacity guidance accepted. |
+| #   | Question                                                    | Applied default                                                                                                                          | Why                                                                                                                                                                                                                             |
+| --- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Which curation authority and SQL boundary apply?            | Platform console, existing explicitly amended permission meanings, closed named community moderation exceptions.                         | Security and tenancy specialist, high confidence: option B respects the current role separation; no invented tenant membership or catalog graph widening.                                                                       |
+| 2   | What must verdicts and takedown preserve?                   | Exact immutable review, atomic audit/work, D1 authority, policy fence and existing storage/deletion lifecycle.                           | Security and tenancy specialist, high confidence: prevents stale approvals and resurrected content; no fictional saved-trip implementation.                                                                                     |
+| 3   | How is the shared index safe under concurrent workers?      | Immutable bounded generations and primary D1 CAS activation; explicit catalog control-table admission and a separately named projection. | Architect specialist, high confidence: stale puts cannot overwrite the winning generation; durable rebuild prevents permanent omission.                                                                                         |
+| 4   | What stage scope and missing foundations are assumed?       | Complete stage after 13-S1 implementation; no public routes or saved-trip implementation.                                                | Architect specialist, high confidence: keep dependency and complete review-to-release scope explicit.                                                                                                                           |
+| 5   | How are slug collisions handled?                            | Full opaque publication-id suffix, fixed non-Latin fallback and unique-index bounded collision retry.                                    | Architect specialist, high confidence, identifies the plan's six-character collision claim as false; the full-id variant preserves identity without a new ID facility.                                                          |
+| 6   | What limits apply?                                          | 1,000 live entries, 1 MiB index, 50 queue rows, 15-minute bounded review tokens; fail visibly at capacity.                               | Applied conservative design defaults within the architect's bounded-generation condition; public availability may pause during rebuild.                                                                                         |
+| 7   | Why no mockup or implementation proof?                      | Text-only design; gate and PR publication belong to the next two workflow steps.                                                         | The current assignment is step 1 of 3, and this worktree has no shared browser environment descriptor.                                                                                                                          |
+| 8   | Is the named stage coherent and complete?                   | Approve after conditions: no public availability claim before 13-S3, bounded publisher-visible reason, explicit capacity recovery.       | Product owner specialist, high confidence, round 2: all three conditions accepted; no remaining conditions.                                                                                                                     |
+| 9   | Does the cross-tenant design satisfy the security boundary? | Approve.                                                                                                                                 | Security and tenancy specialist, high confidence, final confirmation at 870a56e2: bounded reason retention, receipt guards, catalog boundary and safety/public activation gates accepted; implementation tests remain required. |
+| 10  | Is the accessibility design implementable?                  | Approve.                                                                                                                                 | Accessibility specialist, high confidence: keyboard/focus, error association, async announcements and responsive/RTL requirements accepted; rendered checks remain implementation work.                                         |
+| 11  | Are the architecture and delivery seams ready?              | Approve.                                                                                                                                 | Software architect specialist, high confidence, round 2: canonical SQL byte accounting, zero-row receipt guards, safety-before-activation and deletion owners accepted.                                                         |
+| 12  | Are traveller-facing states and copy coherent?              | Approve.                                                                                                                                 | UX specialist, high confidence, round 2: prepared/public gating, reason retention and capacity guidance accepted.                                                                                                               |

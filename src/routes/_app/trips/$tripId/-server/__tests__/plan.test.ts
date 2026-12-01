@@ -228,11 +228,16 @@ describe('readPlanBoard', () => {
     const categories = await import('#/server/repos/categories')
     const first = await readPlanBoard(viewer, fixture.tripId)
     expect(first.categories).toHaveLength(8)
-    for (const row of await categories.listCategories(owner)) await categories.deleteCategory(owner, row.id)
+    for (const row of await categories.listCategories(owner))
+      await categories.deleteCategory(owner, row.id)
     expect((await readPlanBoard(viewer, fixture.tripId)).categories).toEqual([])
-    const preparation = vi.spyOn(categories, 'ensureDefaultCategories').mockRejectedValueOnce(new Error('initialization unavailable'))
+    const preparation = vi
+      .spyOn(categories, 'ensureDefaultCategories')
+      .mockRejectedValueOnce(new Error('initialization unavailable'))
     try {
-      await expect(readPlanBoard(viewer, fixture.tripId)).rejects.toThrow('initialization unavailable')
+      await expect(readPlanBoard(viewer, fixture.tripId)).rejects.toThrow(
+        'initialization unavailable',
+      )
     } finally {
       preparation.mockRestore()
     }

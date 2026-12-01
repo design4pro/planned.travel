@@ -1240,6 +1240,10 @@
    layer these would lose and the widget would quietly wear Sentry's purple.
    ========================================================================== */
 
+body[data-feedback-open] {
+  overflow: hidden !important;
+}
+
 #sentry-feedback {
   --font-family: var(--font-ui);
   --font-size: var(--text-body);
@@ -1281,6 +1285,16 @@ html[dir='rtl'] #sentry-feedback {
     max(0px, calc(var(--safe-left) - var(--page-margin)));
 }
 
+/* On narrow Files screens the actor follows the content, clear of the fixed tab bar. */
+@media (width < 40rem) {
+  html:has([data-part='file-library']) #sentry-feedback {
+    --pt-feedback-actor-position: static;
+    display: flex;
+    justify-content: flex-end;
+    padding-block-end: var(--pt-feedback-bottom);
+  }
+}
+
 /* From `lg` the tab bar is gone and so is its clearance. */
 @media (width >= 64rem) {
   #sentry-feedback {
@@ -1289,52 +1303,123 @@ html[dir='rtl'] #sentry-feedback {
 }
 
 /* The hit target stays still; only the illustration travels inside its lane. */
-.pt-mascot-launcher { container-type: inline-size; --pt-mascot-direction: 1; }
-.pt-mascot-launcher:dir(rtl) { --pt-mascot-direction: -1; }
-.pt-mascot-pose, .pt-mascot-reaction { transform-origin: 54px 72px; }
+.pt-mascot-launcher {
+  container-type: inline-size;
+  --pt-mascot-direction: 1;
+}
+.pt-mascot-launcher:dir(rtl) {
+  --pt-mascot-direction: -1;
+}
+.pt-mascot-pose,
+.pt-mascot-reaction {
+  transform-origin: 54px 72px;
+}
 
 @keyframes pt-mascot-travel {
-  0%, 25%, 100% { transform: translateX(0); }
-  26.25%, 70% { transform: translateX(calc((100cqw - 88px) * var(--pt-mascot-direction))); }
-  71.25% { transform: translateX(0); }
+  0%,
+  25%,
+  100% {
+    transform: translateX(0);
+  }
+  26.25%,
+  70% {
+    transform: translateX(calc((100cqw - 88px) * var(--pt-mascot-direction)));
+  }
+  71.25% {
+    transform: translateX(0);
+  }
 }
 
 @keyframes pt-mascot-travel-eager {
-  0%, 25%, 100% { transform: translateX(0); }
-  26.6667%, 70% { transform: translateX(calc((100cqw - 88px) * var(--pt-mascot-direction))); }
-  71.6667% { transform: translateX(0); }
+  0%,
+  25%,
+  100% {
+    transform: translateX(0);
+  }
+  26.6667%,
+  70% {
+    transform: translateX(calc((100cqw - 88px) * var(--pt-mascot-direction)));
+  }
+  71.6667% {
+    transform: translateX(0);
+  }
 }
 
 @keyframes pt-mascot-travel-countdown {
-  0%, 25%, 100% { transform: translateX(0); }
-  27.5%, 70% { transform: translateX(calc((100cqw - 88px) * var(--pt-mascot-direction))); }
-  72.5% { transform: translateX(0); }
+  0%,
+  25%,
+  100% {
+    transform: translateX(0);
+  }
+  27.5%,
+  70% {
+    transform: translateX(calc((100cqw - 88px) * var(--pt-mascot-direction)));
+  }
+  72.5% {
+    transform: translateX(0);
+  }
 }
 
 @keyframes pt-mascot-rest {
-  0%, 80%, 100% { transform: translateY(0) rotate(0deg); }
-  90% { transform: translateY(-3px) rotate(-3deg); }
+  0%,
+  80%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  90% {
+    transform: translateY(-3px) rotate(-3deg);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .pt-mascot-bird:where([data-moving='true']:not([data-reduced])) {
     animation: pt-mascot-travel 16s var(--ease-out-quint) infinite;
   }
-  .pt-mascot-bird:where([data-moving='true']:not([data-reduced])) .pt-mascot-pose {
+  .pt-mascot-bird:where([data-moving='true']:not([data-reduced]))
+    .pt-mascot-pose {
     animation: pt-mascot-rest 2s ease-in-out infinite;
   }
-  .pt-mascot-bird[data-band='eager'][data-moving='true']:not([data-reduced]) { animation-name: pt-mascot-travel-eager; animation-duration: 12s; }
-  .pt-mascot-bird[data-band='countdown'][data-moving='true']:not([data-reduced]) { animation-name: pt-mascot-travel-countdown; animation-duration: 8s; }
-  .pt-mascot-bird[data-paused], .pt-mascot-bird[data-hidden],
-  .pt-mascot-bird[data-paused] .pt-mascot-pose, .pt-mascot-bird[data-hidden] .pt-mascot-pose,
-  .pt-mascot-launcher:is(:hover, :focus-visible, [aria-expanded='true'], [aria-busy='true']) .pt-mascot-bird,
-  .pt-mascot-launcher:is(:hover, :focus-visible, [aria-expanded='true'], [aria-busy='true']) .pt-mascot-pose {
+  .pt-mascot-bird[data-band='eager'][data-moving='true']:not([data-reduced]) {
+    animation-name: pt-mascot-travel-eager;
+    animation-duration: 12s;
+  }
+  .pt-mascot-bird[data-band='countdown'][data-moving='true']:not(
+      [data-reduced]
+    ) {
+    animation-name: pt-mascot-travel-countdown;
+    animation-duration: 8s;
+  }
+  .pt-mascot-bird[data-paused],
+  .pt-mascot-bird[data-hidden],
+  .pt-mascot-bird[data-paused] .pt-mascot-pose,
+  .pt-mascot-bird[data-hidden] .pt-mascot-pose,
+  .pt-mascot-launcher:is(
+      :hover,
+      :focus-visible,
+      [aria-expanded='true'],
+      [aria-busy='true']
+    )
+    .pt-mascot-bird,
+  .pt-mascot-launcher:is(
+      :hover,
+      :focus-visible,
+      [aria-expanded='true'],
+      [aria-busy='true']
+    )
+    .pt-mascot-pose {
     animation-play-state: paused;
   }
   .pt-mascot-bird:not([data-reduced]) .pt-mascot-reaction {
     transition: transform 200ms var(--ease-out-quint);
   }
-  .pt-mascot-launcher:is(:hover, :focus-visible, [aria-expanded='true'], [aria-busy='true']) .pt-mascot-bird:not([data-reduced]) .pt-mascot-reaction {
+  .pt-mascot-launcher:is(
+      :hover,
+      :focus-visible,
+      [aria-expanded='true'],
+      [aria-busy='true']
+    )
+    .pt-mascot-bird:not([data-reduced])
+    .pt-mascot-reaction {
     transform: translateY(-4px) rotate(-8deg);
   }
 }

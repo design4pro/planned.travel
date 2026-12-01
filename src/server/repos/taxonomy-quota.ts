@@ -37,7 +37,9 @@ export async function refuseTaxonomyQuota(
 }
 
 /** The live shared meter, read through the same tenant predicate as growing writes. */
-export async function readTaxonomyMeter(scope: TenantScope): Promise<{ used: number; limit: number }> {
+export async function readTaxonomyMeter(
+  scope: TenantScope,
+): Promise<{ used: number; limit: number }> {
   const [rows, limit] = await Promise.all([
     scope.db.select({ used: taxonomyUsage(scope) }).from(sql`(select 1)`),
     taxonomyLimit(scope),

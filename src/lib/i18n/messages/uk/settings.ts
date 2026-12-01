@@ -33,6 +33,34 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'Історія випусків',
+  'nav.releases.hint': 'Дізнайтеся про покращення',
+  'releases.title': 'Історія випусків',
+  'releases.description':
+    'Покращення та виправлення, випущені в planned.travel.',
+  'releases.version': 'Версія {version}',
+  'releases.shipped': 'Випущено {date}',
+  'releases.updated': 'Опис оновлено {date}',
+  'releases.features': 'Покращення',
+  'releases.fixes': 'Виправлення',
+  'releases.empty.title': 'Описів випусків поки немає',
+  'releases.empty.body':
+    'Тут з’являться опубліковані покращення та виправлення.',
+  'releases.error':
+    'Не вдалося завантажити історію випусків. Спробуйте ще раз.',
+  'releases.olderError':
+    'Не вдалося завантажити старі випуски. Поточний список збережено.',
+  'releases.retry': 'Спробувати ще раз',
+  'releases.loading': 'Завантаження історії випусків…',
+  'releases.older': 'Показати старі випуски',
+  'releases.fallback': 'Ці описи доступні англійською мовою.',
+  'releases.loaded': {
+    one: 'Завантажено {value} старий випуск.',
+    few: 'Завантажено {value} старі випуски.',
+    many: 'Завантажено {value} старих випусків.',
+    other: 'Завантажено {value} старого випуску.',
+  },
+
   'workspace.invite.invite': 'Запросити',
   'workspace.invite.resend': 'Надіслати повторно',
   'workspace.invite.revoke': 'Відкликати',
@@ -73,7 +101,7 @@ const messages = {
   'nav.admin': 'Консоль робочого простору',
   'nav.admin.hint': 'Учасники, запрошення та останні дії',
   'nav.billing': 'Оплата',
-  'nav.billing.hint': 'Тариф, місця та рахунки',
+  'nav.billing.hint': 'Тариф, учасники та рахунки',
 
   /* ----------------------------------------------------------------- shared */
   'action.save': 'Зберегти зміни',
@@ -663,11 +691,21 @@ const messages = {
   'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Видалити: {name}',
   'passkeys.delete.title': 'Видалити цей ключ доступу?',
-  'passkeys.delete.body': 'Ви більше не зможете входити за допомогою: {name}.',
+  'passkeys.delete.body':
+    'Ви більше не зможете входити в цей обліковий запис за допомогою {name}.',
   'passkeys.delete.password': 'Пароль',
   'passkeys.delete.passwordHint': 'Введіть пароль для підтвердження.',
+  'passkeys.delete.unnamed': 'цього ключа доступу без назви',
+  'passkeys.delete.savedEntry':
+    'Збережений запис може залишитися на пристрої або в менеджері паролів.',
   'passkeys.delete.confirmOnly':
-    'Ваш обліковий запис не має пароля. Підтвердьте, що хочете видалити цей ключ доступу.',
+    'Ви й надалі можете користуватися іншими налаштованими способами входу. Щоб видалити ключ доступу, потрібно ввійти нещодавно. Якщо сеанс розпочався давно, увійдіть знову.',
+  'passkeys.delete.impersonated':
+    'Ви не можете видалити ключ доступу, діючи від імені іншого облікового запису.',
+  'passkeys.delete.refreshed':
+    'Цей ключ доступу був недоступний. Список оновлено.',
+  'passkeys.delete.unknown':
+    'Не вдалося підтвердити видалення. Список ключів доступу оновлено.',
   'passkeys.delete.confirm': 'Видалити ключ доступу',
   'passkeys.delete.cancel': 'Скасувати',
   'passkeys.delete.wrongPassword': 'Цей пароль неправильний.',

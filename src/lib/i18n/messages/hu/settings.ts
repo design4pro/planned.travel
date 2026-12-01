@@ -24,6 +24,32 @@ import type En from '../en/settings'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'nav.releases': 'Kiadási előzmények',
+  'nav.releases.hint': 'Tekintsd meg a fejlesztéseket',
+  'releases.title': 'Kiadási előzmények',
+  'releases.description':
+    'A planned.travel megjelent fejlesztései és javításai.',
+  'releases.version': '{version} verzió',
+  'releases.shipped': 'Megjelent: {date}',
+  'releases.updated': 'Jegyzetek frissítve: {date}',
+  'releases.features': 'Fejlesztések',
+  'releases.fixes': 'Javítások',
+  'releases.empty.title': 'Még nincsenek kiadási jegyzetek',
+  'releases.empty.body':
+    'Itt jelennek majd meg a közzétett fejlesztések és javítások.',
+  'releases.error':
+    'Nem sikerült betölteni a kiadási előzményeket. Próbáld újra.',
+  'releases.olderError':
+    'Nem sikerült betölteni a régebbi kiadásokat. A jelenlegi lista továbbra is elérhető.',
+  'releases.retry': 'Újrapróbálás',
+  'releases.loading': 'Kiadási előzmények betöltése…',
+  'releases.older': 'Régebbi kiadások megjelenítése',
+  'releases.fallback': 'Ezek a jegyzetek angolul érhetők el.',
+  'releases.loaded': {
+    one: 'Betöltött régebbi kiadások: {value}.',
+    other: 'Betöltött régebbi kiadások: {value}.',
+  },
+
   'workspace.invite.invite': 'Meghívás',
   'workspace.invite.resend': 'Újraküldés',
   'workspace.invite.revoke': 'Visszavonás',
@@ -64,7 +90,7 @@ const messages = {
   'nav.admin': 'Munkaterület konzol',
   'nav.admin.hint': 'Tagok, meghívók és legutóbbi tevékenység',
   'nav.billing': 'Számlázás',
-  'nav.billing.hint': 'Csomag, helyek és számlák',
+  'nav.billing.hint': 'Csomag, tagok és számlák',
 
   /* ----------------------------------------------------------------- shared */
   'action.save': 'Változtatások mentése',
@@ -649,11 +675,21 @@ const messages = {
   'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': '{name} eltávolítása',
   'passkeys.delete.title': 'Eltávolítja ezt a belépési kulcsot?',
-  'passkeys.delete.body': 'Ezzel többé nem tud bejelentkezni: {name}.',
+  'passkeys.delete.body':
+    'Ebbe a fiókba többé nem tudsz bejelentkezni ezzel: {name}.',
   'passkeys.delete.password': 'Jelszó',
   'passkeys.delete.passwordHint': 'A megerősítéshez adja meg a jelszavát.',
+  'passkeys.delete.unnamed': 'ez a névtelen hozzáférési kulcs',
+  'passkeys.delete.savedEntry':
+    'A mentett bejegyzés az eszközödön vagy a jelszókezelőben maradhat.',
   'passkeys.delete.confirmOnly':
-    'A fiókjának nincs jelszava. Erősítse meg, hogy el szeretné távolítani ezt a belépési kulcsot.',
+    'A többi beállított bejelentkezési módot továbbra is használhatod. Az eltávolításhoz friss bejelentkezés szükséges. Ha régebben jelentkeztél be, jelentkezz be újra.',
+  'passkeys.delete.impersonated':
+    'Másik fiók nevében nem távolíthatsz el hozzáférési kulcsot.',
+  'passkeys.delete.refreshed':
+    'Ez a hozzáférési kulcs nem volt elérhető. A lista frissült.',
+  'passkeys.delete.unknown':
+    'Az eltávolítást nem sikerült megerősíteni. A hozzáférési kulcsok listája frissült.',
   'passkeys.delete.confirm': 'Belépési kulcs eltávolítása',
   'passkeys.delete.cancel': 'Mégse',
   'passkeys.delete.wrongPassword': 'Ez a jelszó nem helyes.',

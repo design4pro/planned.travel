@@ -439,6 +439,10 @@ export function FileLibrary({
     (file) => kindFilter === 'all' || file.kind === kindFilter,
   )
   const running = activeTasks(queue)
+  const uploadStatus =
+    running.length === 0
+      ? ''
+      : t('modules.files.status.uploadingCount', { count: running.length })
   const failed = failedTasks(queue)
   const ratio = limitBytes <= 0 ? 0 : workspaceBytes / limitBytes
   const full = Number.isFinite(limitBytes) && ratio >= 1
@@ -535,7 +539,7 @@ export function FileLibrary({
   )
 
   return (
-    <div className="flex min-w-0 flex-col gap-5">
+    <div data-part="file-library" className="flex min-w-0 flex-col gap-5">
       {canWrite ? (
         <input
           ref={inputRef}
@@ -564,6 +568,7 @@ export function FileLibrary({
 
       {canWrite ? (
         <ModulePanel
+          wrapHeader
           label={t('modules.files.action.add')}
           count={t('modules.files.storage.perFile', {
             size: formatStorage(MAX_FILE_BYTES),
@@ -682,6 +687,10 @@ export function FileLibrary({
             </Button>
           </div>
 
+          <div role="status" className="sr-only">
+            {uploadStatus}
+          </div>
+
           {queue.tasks.length === 0 ? null : (
             <div className="mt-4 flex flex-col gap-3">
               {running.length === 0 ? null : (
@@ -690,9 +699,7 @@ export function FileLibrary({
                   max={1}
                   size="sm"
                   tone="brand"
-                  label={t('modules.files.status.uploadingCount', {
-                    count: running.length,
-                  })}
+                  label={uploadStatus}
                   valueText={`${Math.round(overallProgress(queue) * 100)}%`}
                 />
               )}

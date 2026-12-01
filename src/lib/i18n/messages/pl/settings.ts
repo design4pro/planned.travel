@@ -36,6 +36,32 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'Historia wydań',
+  'nav.releases.hint': 'Zobacz, co ulepszyliśmy',
+  'releases.title': 'Historia wydań',
+  'releases.description': 'Ulepszenia i poprawki wprowadzone w planned.travel.',
+  'releases.version': 'Wersja {version}',
+  'releases.shipped': 'Wydano {date}',
+  'releases.updated': 'Opis zaktualizowano {date}',
+  'releases.features': 'Ulepszenia',
+  'releases.fixes': 'Poprawki',
+  'releases.empty.title': 'Nie ma jeszcze opisów wydań',
+  'releases.empty.body':
+    'Tutaj pojawią się opublikowane ulepszenia i poprawki.',
+  'releases.error': 'Nie udało się wczytać historii wydań. Spróbuj ponownie.',
+  'releases.olderError':
+    'Nie udało się wczytać starszych wydań. Obecna lista jest nadal dostępna.',
+  'releases.retry': 'Spróbuj ponownie',
+  'releases.loading': 'Wczytywanie historii wydań…',
+  'releases.older': 'Pokaż starsze wydania',
+  'releases.fallback': 'Te opisy są dostępne w języku angielskim.',
+  'releases.loaded': {
+    one: 'Wczytano {value} starsze wydanie.',
+    few: 'Wczytano {value} starsze wydania.',
+    many: 'Wczytano {value} starszych wydań.',
+    other: 'Wczytano {value} starszego wydania.',
+  },
+
   'workspace.invite.invite': 'Zaproś',
   'workspace.invite.resend': 'Wyślij ponownie',
   'workspace.invite.revoke': 'Cofnij',
@@ -75,7 +101,7 @@ const messages = {
   'nav.admin': 'Konsola przestrzeni roboczej',
   'nav.admin.hint': 'Członkowie, zaproszenia i ostatnia aktywność',
   'nav.billing': 'Płatności',
-  'nav.billing.hint': 'Plan, miejsca i faktury',
+  'nav.billing.hint': 'Plan, członkowie i faktury',
 
   /* ----------------------------------------------------------------- shared */
   'action.save': 'Zapisz zmiany',
@@ -448,7 +474,7 @@ const messages = {
   'billing.quota.unlimited': 'Bez limitu',
   'billing.quota.places': 'Miejsca',
   'billing.quota.placesHint':
-    'We wszystkich podróżach tej przestrzeni roboczej',
+    'We wszystkich wyjazdach tej przestrzeni roboczej',
   'billing.quota.exhausted.places': 'Limit miejsc został wykorzystany',
   'billing.quota.over.places': 'Limit miejsc przekroczony o {value}',
   'billing.quota.noLimit': 'W tym planie bez limitu',
@@ -676,11 +702,21 @@ const messages = {
   'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Usuń: {name}',
   'passkeys.delete.title': 'Usunąć ten klucz dostępu?',
-  'passkeys.delete.body': 'Nie zalogujesz się już przy użyciu: {name}.',
+  'passkeys.delete.body':
+    'Nie zalogujesz się już na to konto przy użyciu {name}.',
   'passkeys.delete.password': 'Hasło',
   'passkeys.delete.passwordHint': 'Wpisz hasło, aby potwierdzić.',
+  'passkeys.delete.unnamed': 'tego klucza dostępu bez nazwy',
+  'passkeys.delete.savedEntry':
+    'Zapis klucza może pozostać na urządzeniu lub w menedżerze haseł.',
   'passkeys.delete.confirmOnly':
-    'Twoje konto nie ma hasła. Potwierdź, że chcesz usunąć ten klucz dostępu.',
+    'Nadal możesz korzystać z innych skonfigurowanych metod logowania. Usunięcie klucza dostępu wymaga niedawnego logowania. Jeśli sesja trwa dłużej, zaloguj się ponownie.',
+  'passkeys.delete.impersonated':
+    'Nie możesz usunąć klucza dostępu podczas działania w imieniu innego konta.',
+  'passkeys.delete.refreshed':
+    'Ten klucz dostępu był niedostępny. Lista została odświeżona.',
+  'passkeys.delete.unknown':
+    'Nie udało się potwierdzić usunięcia. Lista kluczy dostępu została odświeżona.',
   'passkeys.delete.confirm': 'Usuń klucz dostępu',
   'passkeys.delete.cancel': 'Anuluj',
   'passkeys.delete.wrongPassword': 'To hasło jest nieprawidłowe.',
