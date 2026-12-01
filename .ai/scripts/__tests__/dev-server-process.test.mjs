@@ -60,14 +60,16 @@ it('reclaims the port of an orphaned holder', async () => {
     const [ready] = await once(child.stdout, 'data')
     const port = Number(ready.toString().trim())
     rmSync(cwd, { recursive: true, force: true })
+    // Listen before reclaiming: the child may exit while reclaim waits for it.
+    const exited = once(child, 'exit')
     expect(await reclaimOrphanedHolders(port)).toBe(true)
-    await once(child, 'exit')
+    await exited
     expect(() => process.kill(child.pid, 0)).toThrow()
   } finally {
     child.kill('SIGTERM')
     rmSync(cwd, { recursive: true, force: true })
   }
-}, 20_000)
+})
 
 it('reads Linux start time after a command name containing spaces and parentheses', () => {
   const fields = ['S', '42', ...Array(17).fill('0'), '987654']
