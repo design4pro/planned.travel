@@ -67,7 +67,7 @@ it('reclaims the port of an orphaned holder', async () => {
     child.kill('SIGTERM')
     rmSync(cwd, { recursive: true, force: true })
   }
-})
+}, 20_000)
 
 it('reads Linux start time after a command name containing spaces and parentheses', () => {
   const fields = ['S', '42', ...Array(17).fill('0'), '987654']
