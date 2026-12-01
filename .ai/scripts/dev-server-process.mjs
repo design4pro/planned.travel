@@ -241,16 +241,40 @@ export function portHolders(port) {
     .map(processInfo)
 }
 
+// A holder whose working directory is gone is unambiguous garbage: nothing can serve from a deleted worktree.
+const orphaned = (holder) =>
+  Boolean(holder.cwd) && !existsSync(holder.cwd.replace(/ \(deleted\)$/, ''))
+
 export function describePortHolders(port) {
   const holders = portHolders(port)
   if (!holders.length) return `  :${port} holder not visible to this user\n`
   return holders
-    .map((holder) => {
-      const orphaned =
-        holder.cwd && !existsSync(holder.cwd.replace(/ \(deleted\)$/, ''))
-      return `  :${port} pid ${holder.pid} cwd ${holder.cwd || 'unavailable'}${orphaned ? ' ORPHANED' : ''}\n`
-    })
+    .map(
+      (holder) =>
+        `  :${port} pid ${holder.pid} cwd ${holder.cwd || 'unavailable'}${orphaned(holder) ? ' ORPHANED' : ''}\n`,
+    )
     .join('')
+}
+
+// Signals only orphaned holders, and only after re-checking that the pid still names the same process.
+export async function reclaimOrphanedHolders(port) {
+  let reclaimed = false
+  for (const holder of portHolders(port)) {
+    if (holder.pid === process.pid || !orphaned(holder) || !live(holder.pid))
+      continue
+    const current = processInfo(holder.pid)
+    if (current.cwd !== holder.cwd || current.started !== holder.started)
+      continue
+    try {
+      process.kill(holder.pid, 'SIGTERM')
+    } catch {
+      continue
+    }
+    for (let attempt = 0; attempt < 30 && live(holder.pid); attempt++)
+      await sleep(100)
+    reclaimed = true
+  }
+  return reclaimed
 }
 
 if (
