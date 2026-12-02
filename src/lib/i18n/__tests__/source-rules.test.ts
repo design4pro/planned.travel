@@ -155,14 +155,7 @@ const SENTENCE_TEXT = /^\s*[A-Z][a-z]+(?: [a-zA-Z'’,-]+)+[.!?]?\s*$/
  * `path relative to the trips route:literal` pairs that predate the gate. Phase 2
  * of #666 (PR #1983) moves these; remove the entries when it lands.
  */
-const KNOWN_UNCATALOGUED: ReadonlyArray<string> = [
-  '$tripId/lists.tsx:The lists did not load',
-  '$tripId/lists.tsx:Lists',
-  '$tripId/lists.tsx:Packed',
-  '$tripId/lists.tsx:Pack weight',
-  '$tripId/lists.tsx:Still open',
-  '$tripId/lists.tsx:Everything, across every list',
-]
+const KNOWN_UNCATALOGUED: ReadonlyArray<string> = []
 
 function tripUiSources(directory: string): Array<string> {
   return readdirSync(directory, { recursive: true })

@@ -272,11 +272,7 @@ import {
   transportsRepository,
   unlinkTransportsFromDays,
 } from '../transports'
-import {
-  countFavourites,
-  listFavouriteTripIds,
-  setFavourite,
-} from '../trip-favourites'
+import { countFavourites, setFavourite } from '../trip-favourites'
 import { readTripCardFacts } from '../trip-cards'
 import {
   addTripMember,
@@ -431,7 +427,7 @@ const { downloadTripExport, listTripExports } =
 /** The confirm's ports, stubbed to throw for the same reason: a refused confirm reaches neither. */
 const unreachedPorts: Parameters<typeof confirmBookingImport>[3] = {
   enqueueRollup: () => {
-    throw new Error("enqueueRollup is not reached: no place is written.")
+    throw new Error('enqueueRollup is not reached: no place is written.')
   },
   announce: () => {
     throw new Error('announce is not reached: nothing here is written.')
@@ -1309,12 +1305,17 @@ describe('tenant isolation', () => {
       ] as const) {
         const scope = actor.tenant.scopeFor(actor.tenant.ownerUserId, 'member')
         for (const call of [
-          () => updateCollection(scope, target.collectionId, { name: 'Forged' }),
+          () =>
+            updateCollection(scope, target.collectionId, { name: 'Forged' }),
           () => deleteCollection(scope, target.collectionId),
           () => deleteCollectionConfirmed(scope, target.collectionId, 'Forged'),
           () => collectionDeleteSummary(scope, target.collectionId),
           () =>
-            setCollectionPlaceStatus(scope, target.collectionPlaceId, 'visited'),
+            setCollectionPlaceStatus(
+              scope,
+              target.collectionPlaceId,
+              'visited',
+            ),
         ])
           await expect(call()).rejects.toMatchObject({ code: 'NOT_FOUND' })
         expect(
@@ -4924,11 +4925,18 @@ describe('tenant isolation', () => {
       await setFavourite(scope, alpha.tripId, true)
       await setFavourite(beta.tenant.scope, beta.tripId, true)
 
-      expect(await listFavouriteTripIds(scope)).toEqual([alpha.tripId])
-      expect(await countFavourites(scope)).toBe(1)
-      expect(await listFavouriteTripIds(beta.tenant.scope)).toEqual([
+      const asAlpha = await readTripCardFacts(scope, [
+        alpha.tripId,
         beta.tripId,
       ])
+      expect(asAlpha.get(alpha.tripId)?.isFavourite).toBe(true)
+      expect(asAlpha.has(beta.tripId)).toBe(false)
+      expect(await countFavourites(scope)).toBe(1)
+      expect(
+        (await readTripCardFacts(beta.tenant.scope, [beta.tripId])).get(
+          beta.tripId,
+        )?.isFavourite,
+      ).toBe(true)
     })
   })
   /**
@@ -4944,7 +4952,10 @@ describe('tenant isolation', () => {
       keys: ReadonlyArray<string>,
       bucket: FakeBucket,
     ): Promise<void> {
-      await createTripPurgeHandler(() => harness.db)({ keys: [...keys] }, purgeContext(orgId, bucket))
+      await createTripPurgeHandler(() => harness.db)(
+        { keys: [...keys] },
+        purgeContext(orgId, bucket),
+      )
     }
 
     /** The key `seedWorld` recorded for that tenant's one file. */
@@ -7509,7 +7520,9 @@ describe('tenant isolation', () => {
   describe('collaboration section configuration', () => {
     it('hides a foreign trip and leaves its stored configuration and timestamps byte-identical', async () => {
       const readForeignTrip = () =>
-        harness.sqlite.prepare('SELECT * FROM trips WHERE id = ?').get(beta.tripId)
+        harness.sqlite
+          .prepare('SELECT * FROM trips WHERE id = ?')
+          .get(beta.tripId)
       const before = readForeignTrip()
       await expect(
         setTripCollabSections(alpha.tenant.scope, beta.tripId, {
@@ -7524,7 +7537,10 @@ describe('tenant isolation', () => {
   describe('older conversation pages', () => {
     it('scopes foreign and arbitrary cursors, message ids and reactions without changing B', async () => {
       const scope = alpha.tenant.scope
-      await postMessage(scope, { tripId: alpha.tripId, body: 'another A message' })
+      await postMessage(scope, {
+        tripId: alpha.tripId,
+        body: 'another A message',
+      })
       const before = await collabRows(beta.tenant.scope)
       expect((await listMessages(scope, beta.tripId)).items).toEqual([])
       await expect(
@@ -7547,8 +7563,14 @@ describe('tenant isolation', () => {
     it('counts the whole non-deleted thread of one trip, inside the tenant', async () => {
       const scope = alpha.tenant.scope
       const own = await countMessages(scope, alpha.tripId)
-      const kept = await postMessage(scope, { tripId: alpha.tripId, body: 'kept' })
-      const gone = await postMessage(scope, { tripId: alpha.tripId, body: 'gone' })
+      const kept = await postMessage(scope, {
+        tripId: alpha.tripId,
+        body: 'kept',
+      })
+      const gone = await postMessage(scope, {
+        tripId: alpha.tripId,
+        body: 'gone',
+      })
       await deleteMessage(scope, alpha.tripId, gone.id)
 
       expect(kept.id).not.toBe(gone.id)

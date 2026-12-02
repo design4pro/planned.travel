@@ -93,21 +93,6 @@ export async function setFavourite(
   }
 }
 
-/**
- * The ids of the trips the acting user has starred and may still read.
- *
- * Ids rather than rows because that is what the callers want: a trip list already holds the rows
- * and needs only to know which of them carry the reader's star.
- */
-export async function listFavouriteTripIds(
-  scope: TenantScope,
-): Promise<Array<string>> {
-  const rows = await readableTrips(scope).findMany({
-    where: favouritedTripFilter(scope),
-  })
-  return rows.map((trip) => trip.id)
-}
-
 /** How many trips the acting user has starred — the trips index's Favourites figure. */
 export async function countFavourites(scope: TenantScope): Promise<number> {
   return readableTrips(scope).count(favouritedTripFilter(scope))
