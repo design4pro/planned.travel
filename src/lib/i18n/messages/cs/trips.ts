@@ -560,6 +560,14 @@ const messages = {
     'Data předpovědi: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Zdroj dat: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Zatím žádné dny',
+  'plan.emptyDays.body':
+    'Zadejte pro {trip} datum odjezdu a návratu a tady se objeví jeden sloupec na každý den, připravený pro místa, která jste si uložili.',
+  'plan.picking.lead': 'Klepnutím na mapu umístěte',
+  'plan.picking.stop': 'Zastavit umísťování tohoto špendlíku',
+  'plan.pinsHint':
+    'Špendlíky patří ke dni, ke kterému náleží. Přetažením řádku ho přesunete.',
+  'plan.mapLabel': 'Mapa: {trip}',
   'plan.workspace.resizeItinerary': 'Změnit šířku itineráře',
   'plan.workspace.resizePlaces': 'Změnit šířku míst',
   'plan.workspace.toggleDay': 'Rozbalit nebo sbalit {day}',

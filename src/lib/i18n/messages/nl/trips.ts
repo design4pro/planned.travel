@@ -545,6 +545,14 @@ const messages = {
     'Voorspellingsgegevens: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Gegevens: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Nog geen dagen',
+  'plan.emptyDays.body':
+    'Vul voor {trip} een vertrek- en een terugkeerdatum in, dan verschijnt hier per dag een kolom voor de plaatsen die je hebt verzameld.',
+  'plan.picking.lead': 'Tik op de kaart om te plaatsen',
+  'plan.picking.stop': 'Stop met deze pin plaatsen',
+  'plan.pinsHint':
+    'Pins horen bij de dag waartoe ze behoren. Sleep een rij om hem te verplaatsen.',
+  'plan.mapLabel': 'Kaart van {trip}',
   'plan.workspace.resizeItinerary': 'Reisplanbreedte aanpassen',
   'plan.workspace.resizePlaces': 'Plaatsenbreedte aanpassen',
   'plan.workspace.toggleDay': '{day} uit- of inklappen',

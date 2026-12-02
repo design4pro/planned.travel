@@ -565,6 +565,14 @@ const messages = {
   'plan.weather.attribution.metNorway': 'Дані прогнозу: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Дані: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Днів ще немає',
+  'plan.emptyDays.body':
+    'Вкажіть для {trip} дати виїзду та повернення, і тут з’явиться колонка для кожного дня, готова для зібраних місць.',
+  'plan.picking.lead': 'Торкніться карти, щоб поставити',
+  'plan.picking.stop': 'Припинити постановку цієї мітки',
+  'plan.pinsHint':
+    'Мітки належать до дня, до якого прив’язані. Перетягніть рядок, щоб перемістити його.',
+  'plan.mapLabel': 'Карта: {trip}',
   'plan.workspace.resizeItinerary': 'Змінити ширину маршруту',
   'plan.workspace.resizePlaces': 'Змінити ширину місць',
   'plan.workspace.toggleDay': 'Розгорнути або згорнути {day}',

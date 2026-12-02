@@ -533,6 +533,14 @@ const messages = {
   'plan.weather.attribution.metNorway': 'Data prakiraan: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Sumber data: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Belum ada hari',
+  'plan.emptyDays.body':
+    'Isi tanggal berangkat dan pulang untuk {trip}, lalu satu kolom per hari akan muncul di sini, siap untuk tempat yang sudah Anda kumpulkan.',
+  'plan.picking.lead': 'Ketuk peta untuk menempatkan',
+  'plan.picking.stop': 'Berhenti menempatkan pin ini',
+  'plan.pinsHint':
+    'Pin mengikuti hari yang menjadi miliknya. Seret baris untuk memindahkannya.',
+  'plan.mapLabel': 'Peta {trip}',
   'plan.workspace.resizeItinerary': 'Ubah lebar rencana perjalanan',
   'plan.workspace.resizePlaces': 'Ubah lebar tempat',
   'plan.workspace.toggleDay': 'Buka atau tutup {day}',
