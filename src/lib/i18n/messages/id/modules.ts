@@ -1395,6 +1395,22 @@ const messages = {
   'collections.leave.body': 'Perubahan koleksi Anda akan hilang.',
   'collections.leave.stay': 'Tetap di sini',
   'collections.leave.discard': 'Buang dan keluar',
+  'lists.page.error': 'Daftar gagal dimuat',
+  'lists.page.noItems': 'Belum ada item',
+  'lists.page.packedOf': '{done} dari {total} sudah dikemas',
+  'lists.stat.packed': 'Sudah dikemas',
+  'lists.stat.ofTotal': 'dari {total}',
+  'lists.stat.nothingYet': 'Belum ada apa pun di daftar',
+  'lists.stat.percentOfEverything': '{percent} dari keseluruhan',
+  'lists.stat.lists': 'Daftar',
+  'lists.stat.sharedList': { other: '{count} daftar bersama' },
+  'lists.stat.packWeight': 'Berat kemasan',
+  'lists.stat.noWeights': 'Belum ada berat yang dicatat',
+  'lists.stat.heaviest': 'terberat: {name}',
+  'lists.stat.stillOpen': 'Masih terbuka',
+  'lists.stat.everythingPacked': 'Semua sudah dikemas',
+  'lists.stat.waitingToBeTicked': 'Item menunggu untuk dicentang',
+  'lists.progress.everything': 'Semua, di seluruh daftar',
 } satisfies TranslationOf<typeof En>
 
 export default messages

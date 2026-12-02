@@ -1509,6 +1509,26 @@ const messages = {
   'collections.leave.body': 'Le modifiche alla raccolta andranno perse.',
   'collections.leave.stay': 'Resta',
   'collections.leave.discard': 'Scarta ed esci',
+  'lists.page.error': 'Impossibile caricare le liste',
+  'lists.page.noItems': 'Nessun elemento per ora',
+  'lists.page.packedOf': '{done} di {total} riposti',
+  'lists.stat.packed': 'Riposti',
+  'lists.stat.ofTotal': 'di {total}',
+  'lists.stat.nothingYet': 'Nulla nelle liste per ora',
+  'lists.stat.percentOfEverything': '{percent} del totale',
+  'lists.stat.lists': 'Liste',
+  'lists.stat.sharedList': {
+    one: '{count} lista condivisa',
+    many: '{count} liste condivise',
+    other: '{count} liste condivise',
+  },
+  'lists.stat.packWeight': 'Peso dello zaino',
+  'lists.stat.noWeights': 'Nessun peso registrato',
+  'lists.stat.heaviest': 'la più pesante: {name}',
+  'lists.stat.stillOpen': 'Ancora aperti',
+  'lists.stat.everythingPacked': 'Tutto riposto',
+  'lists.stat.waitingToBeTicked': 'Elementi in attesa di essere spuntati',
+  'lists.progress.everything': 'Tutto, in tutte le liste',
 } satisfies TranslationOf<typeof En>
 
 export default messages

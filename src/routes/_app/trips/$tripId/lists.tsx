@@ -3,7 +3,7 @@ import { createFileRoute, useRouteContext } from '@tanstack/react-router'
 import { CheckCheck, Scale } from 'lucide-react'
 
 import { requireFound } from '#/lib/absence'
-import { useLocale } from '#/lib/i18n'
+import { useLocale, useTranslate } from '#/lib/i18n'
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
 import {
@@ -13,12 +13,7 @@ import {
 } from '#/components/modules/lists'
 import { Card, Progress, StatCard } from '#/components/ui'
 import { loadTripLists } from '../../-server/trip'
-import {
-  formatNumber,
-  formatPercent,
-  formatWeight,
-  pluralise,
-} from '../../-lib/format'
+import { formatNumber, formatPercent, formatWeight } from '../../-lib/format'
 import { HeaderSkeleton, RowsSkeleton, StatsSkeleton } from '../../-ui/scaffold'
 import { TripModuleHeader } from '../../-ui/trip-header'
 
@@ -26,15 +21,21 @@ export const Route = createFileRoute('/_app/trips/$tripId/lists')({
   loader: async ({ params }) =>
     requireFound(await loadTripLists({ data: { tripId: params.tripId } })),
   pendingComponent: ListsPending,
-  errorComponent: ({ error }) => (
-    <AppFrame>
-      <ErrorPanel error={error} title="The lists did not load" />
-    </AppFrame>
-  ),
+  errorComponent: ListsError,
   component: ListsPage,
 })
 
+function ListsError({ error }: { error: Error }) {
+  const t = useTranslate()
+  return (
+    <AppFrame>
+      <ErrorPanel error={error} title={t('modules.lists.page.error')} />
+    </AppFrame>
+  )
+}
+
 function ListsPage() {
+  const t = useTranslate()
   const locale = useLocale()
   const data = Route.useLoaderData()
   const { tripId } = Route.useParams()
@@ -56,11 +57,14 @@ function ListsPage() {
     <AppFrame>
       <AppSections>
         <TripModuleHeader
-          title="Lists"
+          title={t('shell.trip.tab.lists')}
           description={
             overall.total === 0
-              ? 'No items yet'
-              : `${formatNumber(overall.done, locale)} of ${formatNumber(overall.total, locale)} packed · ${formatPercent(overall.ratio, locale)}`
+              ? t('modules.lists.page.noItems')
+              : `${t('modules.lists.page.packedOf', {
+                  done: formatNumber(overall.done, locale),
+                  total: formatNumber(overall.total, locale),
+                })} · ${formatPercent(overall.ratio, locale)}`
           }
           actions={
             data.canWrite ? (
@@ -75,40 +79,46 @@ function ListsPage() {
               <StatCard
                 tone="inverse"
                 icon={<CheckCheck />}
-                label="Packed"
+                label={t('modules.lists.stat.packed')}
                 value={overall.done}
-                unit={`of ${formatNumber(overall.total, locale)}`}
+                unit={t('modules.lists.stat.ofTotal', {
+                  total: formatNumber(overall.total, locale),
+                })}
                 caption={
                   overall.total === 0
-                    ? 'Nothing on the lists yet'
-                    : `${formatPercent(overall.ratio, locale)} of everything`
+                    ? t('modules.lists.stat.nothingYet')
+                    : t('modules.lists.stat.percentOfEverything', {
+                        percent: formatPercent(overall.ratio, locale),
+                      })
                 }
               />
               <StatCard
-                label="Lists"
+                label={t('modules.lists.stat.lists')}
                 value={data.lists.length}
-                caption={pluralise(
-                  data.lists.filter((list) => list.ownerUserId === null).length,
-                  'shared list',
-                )}
+                caption={t('modules.lists.stat.sharedList', {
+                  count: data.lists.filter((list) => list.ownerUserId === null)
+                    .length,
+                })}
               />
               <StatCard
                 icon={<Scale />}
-                label="Pack weight"
-                value={formatWeight(overall.weightGrams)}
+                label={t('modules.lists.stat.packWeight')}
+                value={formatWeight(overall.weightGrams, locale)}
                 caption={
                   heaviest === undefined || heaviest.weight === 0
-                    ? 'No weights recorded'
-                    : `heaviest: ${heaviest.list.name}`
+                    ? t('modules.lists.stat.noWeights')
+                    : t('modules.lists.stat.heaviest', {
+                        name: heaviest.list.name,
+                      })
                 }
               />
               <StatCard
-                label="Still open"
+                label={t('modules.lists.stat.stillOpen')}
                 value={overall.open}
                 caption={
                   overall.complete
-                    ? 'Everything is packed'
-                    : 'Items waiting to be ticked'
+                    ? t('modules.lists.stat.everythingPacked')
+                    : t('modules.lists.stat.waitingToBeTicked')
                 }
               />
             </div>
@@ -119,7 +129,7 @@ function ListsPage() {
                 max={Math.max(overall.total, 1)}
                 size="lg"
                 tone={overall.complete ? 'success' : 'brand'}
-                label="Everything, across every list"
+                label={t('modules.lists.progress.everything')}
                 valueText={`${formatNumber(overall.done, locale)} / ${formatNumber(overall.total, locale)}`}
               />
             </Card>

@@ -1500,6 +1500,26 @@ const messages = {
   'collections.leave.body': 'As alterações na sua coleção serão perdidas.',
   'collections.leave.stay': 'Ficar',
   'collections.leave.discard': 'Descartar e sair',
+  'lists.page.error': 'Não foi possível carregar as listas',
+  'lists.page.noItems': 'Nenhum item ainda',
+  'lists.page.packedOf': '{done} de {total} embalados',
+  'lists.stat.packed': 'Embalados',
+  'lists.stat.ofTotal': 'de {total}',
+  'lists.stat.nothingYet': 'Nada nas listas ainda',
+  'lists.stat.percentOfEverything': '{percent} do total',
+  'lists.stat.lists': 'Listas',
+  'lists.stat.sharedList': {
+    one: '{count} lista compartilhada',
+    many: '{count} listas compartilhadas',
+    other: '{count} listas compartilhadas',
+  },
+  'lists.stat.packWeight': 'Peso da mochila',
+  'lists.stat.noWeights': 'Nenhum peso registrado',
+  'lists.stat.heaviest': 'a mais pesada: {name}',
+  'lists.stat.stillOpen': 'Ainda em aberto',
+  'lists.stat.everythingPacked': 'Tudo embalado',
+  'lists.stat.waitingToBeTicked': 'Itens esperando serem marcados',
+  'lists.progress.everything': 'Tudo, em todas as listas',
 } satisfies TranslationOf<typeof En>
 
 export default messages

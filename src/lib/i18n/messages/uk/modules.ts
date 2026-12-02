@@ -1528,6 +1528,27 @@ const messages = {
   'collections.leave.body': 'Зміни в колекції буде втрачено.',
   'collections.leave.stay': 'Залишитися',
   'collections.leave.discard': 'Відхилити зміни й вийти',
+  'lists.page.error': 'Не вдалося завантажити списки',
+  'lists.page.noItems': 'Поки що немає елементів',
+  'lists.page.packedOf': 'Упаковано {done} з {total}',
+  'lists.stat.packed': 'Упаковано',
+  'lists.stat.ofTotal': 'з {total}',
+  'lists.stat.nothingYet': 'У списках поки що порожньо',
+  'lists.stat.percentOfEverything': '{percent} від усього',
+  'lists.stat.lists': 'Списки',
+  'lists.stat.sharedList': {
+    one: '{count} спільний список',
+    few: '{count} спільні списки',
+    many: '{count} спільних списків',
+    other: '{count} спільних списків',
+  },
+  'lists.stat.packWeight': 'Вага спорядження',
+  'lists.stat.noWeights': 'Вагу не записано',
+  'lists.stat.heaviest': 'найважчий: {name}',
+  'lists.stat.stillOpen': 'Ще відкрито',
+  'lists.stat.everythingPacked': 'Усе упаковано',
+  'lists.stat.waitingToBeTicked': 'Пункти, що чекають позначки',
+  'lists.progress.everything': 'Усе, по всіх списках',
 } satisfies TranslationOf<typeof En>
 
 export default messages
