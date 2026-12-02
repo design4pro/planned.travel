@@ -152,8 +152,8 @@ const COPY_PROP =
 const SENTENCE_TEXT = /^\s*[A-Z][a-z]+(?: [a-zA-Z'’,-]+)+[.!?]?\s*$/
 
 /**
- * `path relative to the trips route:literal` pairs that predate the gate. Phase 2
- * of #666 (PR #1983) moves these; remove the entries when it lands.
+ * `path relative to the trips route:literal` pairs that predate the gate. Empty:
+ * the ratchet holds, so any new hardcoded trip copy fails the gate.
  */
 const KNOWN_UNCATALOGUED: ReadonlyArray<string> = []
 
