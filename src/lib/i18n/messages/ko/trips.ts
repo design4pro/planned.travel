@@ -526,6 +526,13 @@ const messages = {
   'plan.weather.attribution.metNorway': '예보 데이터: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     '데이터: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': '아직 날짜가 없습니다',
+  'plan.emptyDays.body':
+    '{trip}의 출발일과 귀국일을 입력하면 모은 장소를 담을 날짜별 열이 여기에 나타납니다.',
+  'plan.picking.lead': '지도를 탭해서 핀 놓기',
+  'plan.picking.stop': '이 핀 놓기 중지',
+  'plan.pinsHint': '핀은 속한 날짜를 따릅니다. 행을 끌어서 옮기세요.',
+  'plan.mapLabel': '{trip} 지도',
   'plan.workspace.resizeItinerary': '일정 너비 조절',
   'plan.workspace.resizePlaces': '장소 너비 조절',
   'plan.workspace.toggleDay': '{day} 펼치기 또는 접기',

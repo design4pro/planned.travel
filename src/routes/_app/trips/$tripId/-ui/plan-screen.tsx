@@ -1486,11 +1486,10 @@ export function PlanScreen({
       {model.days.length === 0 ? (
         <div className="px-2 py-6 text-center">
           <SectionLabel as="h3" className="justify-center">
-            No days yet
+            {t('trips.plan.emptyDays.title')}
           </SectionLabel>
           <p className="mt-2 text-caption text-ink-3">
-            Give {tripTitle} a departure and a return date and one column per
-            day appears here, ready for the places you have collected.
+            {t('trips.plan.emptyDays.body', { trip: tripTitle })}
           </p>
         </div>
       ) : (
@@ -1616,9 +1615,7 @@ export function PlanScreen({
         {walked > 0 ? ` · ${formatMetres(walked)} between stops` : ''}
       </p>
       <p className="text-caption text-ink-4">
-        {editable
-          ? 'Pins carry the day they belong to. Drag a row to move it.'
-          : readOnlyReason}
+        {editable ? t('trips.plan.pinsHint') : readOnlyReason}
       </p>
     </div>
   )
@@ -1742,7 +1739,7 @@ export function PlanScreen({
         resizeRightLabel={t('trips.plan.workspace.resizePlaces')}
       >
         <MapCanvas
-          label={`Map of ${tripTitle}`}
+          label={t('trips.plan.mapLabel', { trip: tripTitle })}
           bounds={initialBounds}
           padding={padding}
           className="absolute inset-0"
@@ -1843,12 +1840,12 @@ export function PlanScreen({
               className="shrink-0 text-brand"
             />
             <span className="min-w-0 truncate text-caption text-ink-2">
-              Tap the map to place{' '}
+              {t('trips.plan.picking.lead')}{' '}
               <span className="font-semibold text-ink">{picking.name}</span>
             </span>
             <IconButton
               icon={<X />}
-              label="Stop placing this pin"
+              label={t('trips.plan.picking.stop')}
               size="sm"
               variant="ghost"
               onClick={() => setPicking(null)}

@@ -527,6 +527,14 @@ const messages = {
   'plan.weather.attribution.metNorway': '予報データ: MET Norway、CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'データ: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'まだ日程がありません',
+  'plan.emptyDays.body':
+    '{trip} の出発日と帰着日を入力すると、集めた場所に合わせて、日ごとの列がここに表示されます。',
+  'plan.picking.lead': '地図をタップしてピンを置く',
+  'plan.picking.stop': 'このピンの配置を終了',
+  'plan.pinsHint':
+    'ピンは所属する日に紐づきます。行をドラッグして移動できます。',
+  'plan.mapLabel': '{trip} の地図',
   'plan.workspace.resizeItinerary': '旅程の幅を変更',
   'plan.workspace.resizePlaces': '場所パネルの幅を変更',
   'plan.workspace.toggleDay': '{day}を展開または折りたたむ',

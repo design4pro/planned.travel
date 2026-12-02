@@ -571,6 +571,14 @@ const messages = {
   'plan.weather.attribution.metNorway': 'Dane prognozy: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Dane: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Brak jeszcze dni',
+  'plan.emptyDays.body':
+    'Podaj dla {trip} datę wyjazdu i powrotu, a tutaj pojawi się kolumna dla każdego dnia, gotowa na zebrane miejsca.',
+  'plan.picking.lead': 'Dotknij mapy, aby umieścić',
+  'plan.picking.stop': 'Przestań umieszczać tę pinezkę',
+  'plan.pinsHint':
+    'Pinezki należą do dnia, do którego są przypisane. Przeciągnij wiersz, aby go przenieść.',
+  'plan.mapLabel': 'Mapa: {trip}',
   'plan.workspace.resizeItinerary': 'Zmień szerokość planu',
   'plan.workspace.resizePlaces': 'Zmień szerokość miejsc',
   'plan.workspace.toggleDay': 'Rozwiń lub zwiń {day}',

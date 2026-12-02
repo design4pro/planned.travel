@@ -753,6 +753,13 @@ const messages = {
   'plan.weather.attribution.metNorway': 'Forecast data: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Data: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'No days yet',
+  'plan.emptyDays.body':
+    'Give {trip} a departure and a return date and one column per day appears here, ready for the places you have collected.',
+  'plan.picking.lead': 'Tap the map to place',
+  'plan.picking.stop': 'Stop placing this pin',
+  'plan.pinsHint': 'Pins carry the day they belong to. Drag a row to move it.',
+  'plan.mapLabel': 'Map of {trip}',
   'plan.workspace.resizeItinerary': 'Resize itinerary',
   'plan.workspace.resizePlaces': 'Resize places',
   'plan.workspace.toggleDay': 'Expand or collapse {day}',

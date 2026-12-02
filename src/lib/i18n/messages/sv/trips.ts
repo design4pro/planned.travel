@@ -537,6 +537,14 @@ const messages = {
   'plan.weather.attribution.metNorway': 'Prognosdata: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Datakälla: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Inga dagar än',
+  'plan.emptyDays.body':
+    'Ange en avresedag och en hemresedag för {trip} så visas här en kolumn per dag, redo för de platser du samlat.',
+  'plan.picking.lead': 'Tryck på kartan för att placera',
+  'plan.picking.stop': 'Sluta placera den här nålen',
+  'plan.pinsHint':
+    'Nålar tillhör den dag de hör till. Dra en rad för att flytta den.',
+  'plan.mapLabel': 'Karta över {trip}',
   'plan.workspace.resizeItinerary': 'Ändra resplanens bredd',
   'plan.workspace.resizePlaces': 'Ändra platsernas bredd',
   'plan.workspace.toggleDay': 'Expandera eller fäll ihop {day}',

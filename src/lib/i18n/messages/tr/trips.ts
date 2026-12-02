@@ -536,6 +536,14 @@ const messages = {
     'Tahmin verileri: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Veriler: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Henüz gün yok',
+  'plan.emptyDays.body':
+    '{trip} için bir gidiş ve dönüş tarihi girin; topladığınız yerler için her güne bir sütun burada görünür.',
+  'plan.picking.lead': 'Yerleştirmek için haritaya dokunun',
+  'plan.picking.stop': 'Bu iğneyi yerleştirmeyi durdur',
+  'plan.pinsHint':
+    'İğneler ait oldukları güne bağlıdır. Taşımak için bir satırı sürükleyin.',
+  'plan.mapLabel': '{trip} haritası',
   'plan.workspace.resizeItinerary': 'Gezi planını yeniden boyutlandır',
   'plan.workspace.resizePlaces': 'Yerleri yeniden boyutlandır',
   'plan.workspace.toggleDay': '{day} bölümünü genişlet veya daralt',

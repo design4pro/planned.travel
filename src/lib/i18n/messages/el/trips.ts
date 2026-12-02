@@ -553,6 +553,14 @@ const messages = {
     'Δεδομένα πρόγνωσης: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Δεδομένα: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Δεν υπάρχουν ακόμη ημέρες',
+  'plan.emptyDays.body':
+    'Με ημερομηνία αναχώρησης και επιστροφής για το {trip} εμφανίζεται εδώ μια στήλη για κάθε ημέρα, έτοιμη για τα μέρη που έχετε συλλέξει.',
+  'plan.picking.lead': 'Πατήστε στον χάρτη για να τοποθετήσετε',
+  'plan.picking.stop': 'Διακοπή τοποθέτησης αυτής της πινέζας',
+  'plan.pinsHint':
+    'Οι πινέζες ανήκουν στην ημέρα στην οποία ανήκουν. Σύρετε μια γραμμή για να τη μετακινήσετε.',
+  'plan.mapLabel': 'Χάρτης του {trip}',
   'plan.workspace.resizeItinerary': 'Αλλαγή πλάτους προγράμματος',
   'plan.workspace.resizePlaces': 'Αλλαγή πλάτους τοποθεσιών',
   'plan.workspace.toggleDay': 'Ανάπτυξη ή σύμπτυξη {day}',

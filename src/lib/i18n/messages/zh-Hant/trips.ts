@@ -493,6 +493,13 @@ const messages = {
   'plan.weather.attribution.metNorway': '預報資料：MET Norway，CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     '資料：NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': '還沒有日程',
+  'plan.emptyDays.body':
+    '為{trip}填寫出發與返回日期後，這裡會為每一天顯示一欄，用來放您收集的地點。',
+  'plan.picking.lead': '點擊地圖以放置',
+  'plan.picking.stop': '停止放置此標記',
+  'plan.pinsHint': '標記會歸屬於其所在的那一天。拖曳一列即可移動。',
+  'plan.mapLabel': '{trip}地圖',
   'plan.workspace.resizeItinerary': '調整行程寬度',
   'plan.workspace.resizePlaces': '調整地點寬度',
   'plan.workspace.toggleDay': '展開或收合{day}',

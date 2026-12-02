@@ -554,6 +554,14 @@ const messages = {
     'Dados da previsão: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Dados: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Ainda não há dias',
+  'plan.emptyDays.body':
+    'Informe uma data de ida e de volta para {trip} e aqui aparecerá uma coluna por dia, pronta para os lugares que você reuniu.',
+  'plan.picking.lead': 'Toque no mapa para posicionar',
+  'plan.picking.stop': 'Parar de posicionar este pino',
+  'plan.pinsHint':
+    'Os pinos seguem o dia ao qual pertencem. Arraste uma linha para movê-la.',
+  'plan.mapLabel': 'Mapa de {trip}',
   'plan.workspace.resizeItinerary': 'Redimensionar itinerário',
   'plan.workspace.resizePlaces': 'Redimensionar lugares',
   'plan.workspace.toggleDay': 'Expandir ou recolher {day}',

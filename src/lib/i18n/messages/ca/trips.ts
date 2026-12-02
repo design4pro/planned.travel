@@ -557,6 +557,14 @@ const messages = {
     'Dades de la previsió: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Dades: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Encara no hi ha dies',
+  'plan.emptyDays.body':
+    'Indica a {trip} una data d’arribada i una de sortida i aquí apareixerà una columna per cada dia, a punt per als llocs que has reunit.',
+  'plan.picking.lead': 'Toca el mapa per situar',
+  'plan.picking.stop': 'Atura la col·locació d’aquest punt',
+  'plan.pinsHint':
+    'Els punts porten el dia al qual pertanyen. Arrossega una fila per moure-la.',
+  'plan.mapLabel': 'Mapa de {trip}',
   'plan.workspace.resizeItinerary': 'Canvia l’amplada de l’itinerari',
   'plan.workspace.resizePlaces': 'Canvia l’amplada dels llocs',
   'plan.workspace.toggleDay': 'Desplega o plega {day}',

@@ -572,6 +572,13 @@ const messages = {
   'plan.weather.attribution.metNorway': 'بيانات التنبؤ: MET Norway، CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'البيانات: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'لا توجد أيام بعد',
+  'plan.emptyDays.body':
+    'حدّد تاريخ الوصول والمغادرة لـ{trip} وسيظهر هنا عمود لكل يوم، جاهز للأماكن التي جمعتها.',
+  'plan.picking.lead': 'اضغط على الخريطة لوضع',
+  'plan.picking.stop': 'إيقاف وضع هذا الدبوس',
+  'plan.pinsHint': 'تحمل الدبابيس اليوم الذي تنتمي إليه. اسحب صفًا لنقله.',
+  'plan.mapLabel': 'خريطة {trip}',
   'plan.workspace.resizeItinerary': 'تغيير عرض برنامج الرحلة',
   'plan.workspace.resizePlaces': 'تغيير عرض الأماكن',
   'plan.workspace.toggleDay': 'توسيع أو طي {day}',

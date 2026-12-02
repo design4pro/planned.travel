@@ -546,6 +546,14 @@ const messages = {
     'Előrejelzési adatok: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Adatok: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Még nincsenek napok',
+  'plan.emptyDays.body':
+    'Adjon meg indulási és visszaérkezési dátumot a(z) {trip} utazáshoz, és itt minden naphoz megjelenik egy oszlop a begyűjtött helyekkel.',
+  'plan.picking.lead': 'Koppintson a térképre az elhelyezéshez',
+  'plan.picking.stop': 'Ennek a jelölőnek az elhelyezésének leállítása',
+  'plan.pinsHint':
+    'A jelölők azt a napot mutatják, amelyhez tartoznak. Húzzon egy sort az áthelyezéshez.',
+  'plan.mapLabel': '{trip} térképe',
   'plan.workspace.resizeItinerary': 'Útiterv átméretezése',
   'plan.workspace.resizePlaces': 'Helyek átméretezése',
   'plan.workspace.toggleDay': '{day} kibontása vagy összecsukása',

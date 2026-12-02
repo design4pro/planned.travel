@@ -528,6 +528,14 @@ const messages = {
   'plan.weather.attribution.metNorway': 'Dữ liệu dự báo: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Dữ liệu: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Chưa có ngày nào',
+  'plan.emptyDays.body':
+    'Nhập ngày đi và ngày về cho {trip}, khi đó mỗi ngày sẽ có một cột ở đây để chứa các địa điểm bạn đã thu thập.',
+  'plan.picking.lead': 'Chạm vào bản đồ để đặt',
+  'plan.picking.stop': 'Dừng đặt ghim này',
+  'plan.pinsHint':
+    'Ghim thuộc về ngày mà nó được gán. Kéo một dòng để di chuyển.',
+  'plan.mapLabel': 'Bản đồ {trip}',
   'plan.workspace.resizeItinerary': 'Đổi chiều rộng lịch trình',
   'plan.workspace.resizePlaces': 'Đổi chiều rộng địa điểm',
   'plan.workspace.toggleDay': 'Mở rộng hoặc thu gọn {day}',

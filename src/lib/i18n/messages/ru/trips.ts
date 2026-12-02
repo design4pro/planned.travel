@@ -567,6 +567,14 @@ const messages = {
     'Данные прогноза: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Данные: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Дней пока нет',
+  'plan.emptyDays.body':
+    'Укажите для {trip} даты отъезда и возвращения, и здесь появится колонка для каждого дня, готовая для собранных мест.',
+  'plan.picking.lead': 'Нажмите на карту, чтобы поставить',
+  'plan.picking.stop': 'Прекратить постановку этой метки',
+  'plan.pinsHint':
+    'Метки относятся к тому дню, к которому принадлежат. Перетащите строку, чтобы переместить её.',
+  'plan.mapLabel': 'Карта: {trip}',
   'plan.workspace.resizeItinerary': 'Изменить ширину маршрута',
   'plan.workspace.resizePlaces': 'Изменить ширину мест',
   'plan.workspace.toggleDay': 'Развернуть или свернуть {day}',
