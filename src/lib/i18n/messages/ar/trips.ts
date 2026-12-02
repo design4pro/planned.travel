@@ -14,6 +14,7 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'لم تتم جدولته بعد',
   'gallery.publish.submit': 'إرسال للمراجعة',
   'gallery.publish.loadFailed': 'تعذر تحميل المنشور.',
   'gallery.publish.dialogTitle': 'شارك هذه الرحلة مع المجتمع',
@@ -571,6 +572,13 @@ const messages = {
   'plan.weather.attribution.metNorway': 'بيانات التنبؤ: MET Norway، CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'البيانات: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'لا توجد أيام بعد',
+  'plan.emptyDays.body':
+    'حدّد تاريخ الوصول والمغادرة لـ{trip} وسيظهر هنا عمود لكل يوم، جاهز للأماكن التي جمعتها.',
+  'plan.picking.lead': 'اضغط على الخريطة لوضع',
+  'plan.picking.stop': 'إيقاف وضع هذا الدبوس',
+  'plan.pinsHint': 'تحمل الدبابيس اليوم الذي تنتمي إليه. اسحب صفًا لنقله.',
+  'plan.mapLabel': 'خريطة {trip}',
   'plan.workspace.resizeItinerary': 'تغيير عرض برنامج الرحلة',
   'plan.workspace.resizePlaces': 'تغيير عرض الأماكن',
   'plan.workspace.toggleDay': 'توسيع أو طي {day}',
@@ -695,6 +703,22 @@ const messages = {
   'invite.refusal.changed': 'غيّر شخص آخر الرابط. يُعرض الرابط الحالي.',
   'invite.announce.recovered':
     'تُعرض إعدادات الرابط الحالية. تحقق منها قبل إجراء تغيير آخر.',
+  'plan.dayDetail.label': 'تفاصيل {day}',
+  'plan.dayDetail.minimise': 'تصغير تفاصيل اليوم',
+  'plan.dayDetail.expand': 'توسيع تفاصيل اليوم',
+  'plan.dayDetail.close': 'إغلاق تفاصيل اليوم',
+  'plan.dayDetail.undated': 'لم تُحدَّد التواريخ',
+  'plan.dayDetail.stays': 'الإقامات',
+  'plan.dayDetail.addStay': 'إضافة إقامة',
+  'plan.dayDetail.noStay': 'لا توجد إقامة لهذا اليوم',
+  'plan.dayDetail.noConfirmation': 'لا يوجد رقم تأكيد',
+  'plan.dayDetail.notes': 'ملاحظات',
+  'plan.dayDetail.noNotes': 'لا توجد ملاحظات لهذا اليوم',
+  'plan.dayDetail.reservations': 'الحجوزات',
+  'plan.dayDetail.noReservations': 'لا توجد حجوزات لهذا اليوم',
+  'plan.dayDetail.readError': 'تعذّر تحميل تفاصيل الحجوزات.',
+  'plan.dayDetail.retry': 'إعادة المحاولة',
+  'plan.dayDetail.gone': 'لم يعد هذا اليوم متاحًا.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

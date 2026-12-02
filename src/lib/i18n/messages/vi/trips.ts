@@ -14,6 +14,7 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Chưa được lên lịch',
   'gallery.publish.submit': 'Gửi xét duyệt',
   'gallery.publish.loadFailed': 'Không thể tải bài xuất bản.',
   'gallery.publish.dialogTitle': 'Chia sẻ chuyến đi này với cộng đồng',
@@ -527,6 +528,14 @@ const messages = {
   'plan.weather.attribution.metNorway': 'Dữ liệu dự báo: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Dữ liệu: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Chưa có ngày nào',
+  'plan.emptyDays.body':
+    'Nhập ngày đi và ngày về cho {trip}, khi đó mỗi ngày sẽ có một cột ở đây để chứa các địa điểm bạn đã thu thập.',
+  'plan.picking.lead': 'Chạm vào bản đồ để đặt',
+  'plan.picking.stop': 'Dừng đặt ghim này',
+  'plan.pinsHint':
+    'Ghim thuộc về ngày mà nó được gán. Kéo một dòng để di chuyển.',
+  'plan.mapLabel': 'Bản đồ {trip}',
   'plan.workspace.resizeItinerary': 'Đổi chiều rộng lịch trình',
   'plan.workspace.resizePlaces': 'Đổi chiều rộng địa điểm',
   'plan.workspace.toggleDay': 'Mở rộng hoặc thu gọn {day}',
@@ -656,6 +665,22 @@ const messages = {
     'Người khác đã đổi liên kết. Đang hiển thị liên kết hiện tại.',
   'invite.announce.recovered':
     'Đang hiển thị cài đặt liên kết hiện tại. Hãy kiểm tra trước khi thay đổi tiếp.',
+  'plan.dayDetail.label': 'Chi tiết {day}',
+  'plan.dayDetail.minimise': 'Thu gọn chi tiết ngày',
+  'plan.dayDetail.expand': 'Mở rộng chi tiết ngày',
+  'plan.dayDetail.close': 'Đóng chi tiết ngày',
+  'plan.dayDetail.undated': 'Chưa đặt ngày',
+  'plan.dayDetail.stays': 'Lưu trú',
+  'plan.dayDetail.addStay': 'Thêm lưu trú',
+  'plan.dayDetail.noStay': 'Không có lưu trú cho ngày này',
+  'plan.dayDetail.noConfirmation': 'Không có mã xác nhận',
+  'plan.dayDetail.notes': 'Ghi chú',
+  'plan.dayDetail.noNotes': 'Không có ghi chú cho ngày này',
+  'plan.dayDetail.reservations': 'Đặt chỗ',
+  'plan.dayDetail.noReservations': 'Không có đặt chỗ cho ngày này',
+  'plan.dayDetail.readError': 'Không thể tải chi tiết đặt chỗ.',
+  'plan.dayDetail.retry': 'Thử lại',
+  'plan.dayDetail.gone': 'Ngày này không còn khả dụng.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

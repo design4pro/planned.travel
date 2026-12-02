@@ -29,6 +29,30 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'Versionshistorik',
+  'nav.releases.hint': 'Se vad som har förbättrats',
+  'releases.title': 'Versionshistorik',
+  'releases.description':
+    'Förbättringar och rättningar som har släppts i planned.travel.',
+  'releases.version': 'Utgåva {version}',
+  'releases.shipped': 'Släppt {date}',
+  'releases.updated': 'Anteckningar uppdaterade {date}',
+  'releases.features': 'Förbättringar',
+  'releases.fixes': 'Rättningar',
+  'releases.empty.title': 'Inga versionsanteckningar ännu',
+  'releases.empty.body': 'Publicerade förbättringar och rättningar visas här.',
+  'releases.error': 'Versionshistoriken kunde inte laddas. Försök igen.',
+  'releases.olderError':
+    'Äldre versioner kunde inte laddas. Din nuvarande lista finns kvar.',
+  'releases.retry': 'Försök igen',
+  'releases.loading': 'Laddar versionshistorik…',
+  'releases.older': 'Visa äldre versioner',
+  'releases.fallback': 'Dessa anteckningar finns på engelska.',
+  'releases.loaded': {
+    one: 'Inlästa äldre versioner: {value}.',
+    other: 'Inlästa äldre versioner: {value}.',
+  },
+
   'workspace.invite.invite': 'Bjud in',
   'workspace.invite.resend': 'Skicka igen',
   'workspace.invite.revoke': 'Återkalla',
@@ -68,7 +92,7 @@ const messages = {
   'nav.admin': 'Arbetsytans konsol',
   'nav.admin.hint': 'Medlemmar, inbjudningar och senaste aktivitet',
   'nav.billing': 'Fakturering',
-  'nav.billing.hint': 'Abonnemang, platser och fakturor',
+  'nav.billing.hint': 'Abonnemang, medlemmar och fakturor',
 
   /* ----------------------------------------------------------------- shared */
   'action.save': 'Spara ändringarna',
@@ -646,11 +670,21 @@ const messages = {
   'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Ta bort {name}',
   'passkeys.delete.title': 'Ta bort den här lösenordsnyckeln?',
-  'passkeys.delete.body': 'Du kommer inte längre kunna logga in med {name}.',
+  'passkeys.delete.body':
+    'Du kan inte längre logga in på det här kontot med {name}.',
   'passkeys.delete.password': 'Lösenord',
   'passkeys.delete.passwordHint': 'Ange ditt lösenord för att bekräfta.',
+  'passkeys.delete.unnamed': 'den här namnlösa lösenordsnyckeln',
+  'passkeys.delete.savedEntry':
+    'En sparad post kan finnas kvar på din enhet eller i din lösenordshanterare.',
   'passkeys.delete.confirmOnly':
-    'Ditt konto har inget lösenord. Bekräfta att du vill ta bort den här lösenordsnyckeln.',
+    'Du kan fortfarande använda dina andra konfigurerade inloggningsmetoder. Du måste ha loggat in nyligen för att ta bort en lösenordsnyckel. Om sessionen är äldre behöver du logga in igen.',
+  'passkeys.delete.impersonated':
+    'Du kan inte ta bort en lösenordsnyckel när du agerar som ett annat konto.',
+  'passkeys.delete.refreshed':
+    'Lösenordsnyckeln var inte tillgänglig. Listan har uppdaterats.',
+  'passkeys.delete.unknown':
+    'Det gick inte att bekräfta borttagningen. Lösenordsnyckellistan har uppdaterats.',
   'passkeys.delete.confirm': 'Ta bort lösenordsnyckel',
   'passkeys.delete.cancel': 'Avbryt',
   'passkeys.delete.wrongPassword': 'Lösenordet stämmer inte.',

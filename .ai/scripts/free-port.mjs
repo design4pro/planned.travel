@@ -16,7 +16,10 @@
 // Prints the port on stdout. TEST_ENV_PORT_WAIT_SECONDS (default 300) bounds the wait,
 // TEST_ENV_PORT_POLL_SECONDS (default 5) spaces the re-scans.
 import { connect } from 'node:net'
-import { describePortHolders } from './dev-server-process.mjs'
+import {
+  describePortHolders,
+  reclaimOrphanedHolders,
+} from './dev-server-process.mjs'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 
@@ -76,7 +79,13 @@ async function main([host, min, max]) {
     max: Number(max),
     waitMs: waitSeconds * 1000,
     pollMs: pollSeconds * 1000,
-    isBusy: (candidate) => portBusy(host, candidate),
+    isBusy: async (candidate) => {
+      if (!(await portBusy(host, candidate))) return false
+      // Issue #407: a holder left behind by a deleted worktree frees its port here, not after the wait.
+      return (await reclaimOrphanedHolders(candidate))
+        ? portBusy(host, candidate)
+        : true
+    },
     pause: (ms) => {
       if (!announced) {
         announced = true

@@ -32,7 +32,12 @@ import {
   TripRoleError,
   updateFile,
 } from '#/server/repos'
-import { abandonStorage, cleanupStorage, purgeStorageKey, writeStorageObject } from '#/server/storage/admission'
+import {
+  abandonStorage,
+  cleanupStorage,
+  purgeStorageKey,
+  writeStorageObject,
+} from '#/server/storage/admission'
 import { appScope, filesBucket, mirrorToRoom, orNull, patch } from './context'
 import {
   FILE_KIND_VALUES,
@@ -191,31 +196,43 @@ export const uploadTripFileFn = createServerFn({ method: 'POST' })
     let reservationId: string | undefined
     try {
       const reservation = await reserveStorage(scope, {
-        tripId: trip.id, storageKey, sizeBytes: request.file.size,
+        tripId: trip.id,
+        storageKey,
+        sizeBytes: request.file.size,
         kind: request.kind ?? defaultKindFor(filename, contentType),
       })
       reservationId = reservation.id
-      await writeStorageObject(scope, bucket, reservation, request.file.stream(), {
-      httpMetadata: {
-        contentType,
-        contentDisposition: contentDispositionFor(filename),
-      },
-      customMetadata: {
-        organizationId: scope.ctx.organizationId,
-        tripId: trip.id,
-        uploadedBy: scope.ctx.userId,
-      },
-      })
+      await writeStorageObject(
+        scope,
+        bucket,
+        reservation,
+        request.file.stream(),
+        {
+          httpMetadata: {
+            contentType,
+            contentDisposition: contentDispositionFor(filename),
+          },
+          customMetadata: {
+            organizationId: scope.ctx.organizationId,
+            tripId: trip.id,
+            uploadedBy: scope.ctx.userId,
+          },
+        },
+      )
 
-      const row = await recordFile(scope, {
-        tripId: trip.id,
-        storageKey,
-        filename,
-        contentType,
-        sizeBytes: request.file.size,
-        kind: request.kind ?? defaultKindFor(filename, contentType),
-        description: request.description,
-      }, reservationId)
+      const row = await recordFile(
+        scope,
+        {
+          tripId: trip.id,
+          storageKey,
+          filename,
+          contentType,
+          sizeBytes: request.file.size,
+          kind: request.kind ?? defaultKindFor(filename, contentType),
+          description: request.description,
+        },
+        reservationId,
+      )
 
       await mirrorToRoom(scope, trip.id, [
         patch('trip', trip.id, { filesChangedAt: Date.now() }),
@@ -253,13 +270,15 @@ export const uploadTripFileFn = createServerFn({ method: 'POST' })
     } catch (cause) {
       // Settlement protects a published object even if a later notification fails.
       if (reservationId !== undefined) {
-        await abandonStorage(scope, bucket, reservationId).catch(() => undefined)
+        await abandonStorage(scope, bucket, reservationId).catch(
+          () => undefined,
+        )
       }
       return refuse(
         'rejected',
         cause instanceof TripArchivedError ||
-        cause instanceof TripRoleError ||
-        cause instanceof QuotaExceededError
+          cause instanceof TripRoleError ||
+          cause instanceof QuotaExceededError
           ? cause.message
           : 'The upload could not be recorded. Try again in a moment.',
       )
@@ -273,7 +292,9 @@ export const updateTripFileFn = createServerFn({ method: 'POST' })
     z.object({
       tripId: z.string().trim().min(1).max(64),
       fileId: z.string().trim().min(1).max(64),
-      filename: z.string().trim().min(1).max(160).refine(hasVisibleCharacter, { message: 'shell.validation.visibleName' }),
+      filename: z.string().trim().min(1).max(160).refine(hasVisibleCharacter, {
+        message: 'shell.validation.visibleName',
+      }),
       kind: z.enum(FILE_KIND_VALUES),
       description: z.string().trim().max(2000),
     }),
@@ -310,7 +331,7 @@ export const deleteTripFileFn = createServerFn({ method: 'POST' })
 
     // The guards come first, on the trip the stored row names: the cover clear below is a write, and
     // a viewer, an archived trip or a file of another trip must not reach it.
-    if (await getFile(scope, data.fileId) === null) {
+    if ((await getFile(scope, data.fileId)) === null) {
       await requireTripForFileWrite(scope, data.tripId)
       const removed = await removedFileStorage(scope, data.tripId, data.fileId)
       if (!removed) throw new NotFoundError('file', data.fileId)

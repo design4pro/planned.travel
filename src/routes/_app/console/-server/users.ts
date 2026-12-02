@@ -254,14 +254,9 @@ export const loadConsoleAccount = createServerFn({ method: 'GET' })
 export const createConsoleAccount = createServerFn({ method: 'POST' })
   .validator(
     z.object({
-      name: z
-        .string()
-        .trim()
-        .min(1)
-        .max(120)
-        .refine(hasVisibleCharacter, {
-          message: 'shell.validation.visibleName',
-        }),
+      name: z.string().trim().min(1).max(120).refine(hasVisibleCharacter, {
+        message: 'shell.validation.visibleName',
+      }),
       email: z.string().trim().min(3).max(320),
       /**
        * Length is deliberately not restated. The product's policy is two constants in

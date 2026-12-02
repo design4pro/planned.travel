@@ -14,6 +14,7 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Belum dijadwalkan',
   'gallery.publish.submit': 'Kirim untuk ditinjau',
   'gallery.publish.loadFailed': 'Publikasi tidak dapat dimuat.',
   'gallery.publish.dialogTitle': 'Bagikan perjalanan ini kepada komunitas',
@@ -532,6 +533,14 @@ const messages = {
   'plan.weather.attribution.metNorway': 'Data prakiraan: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Sumber data: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Belum ada hari',
+  'plan.emptyDays.body':
+    'Isi tanggal berangkat dan pulang untuk {trip}, lalu satu kolom per hari akan muncul di sini, siap untuk tempat yang sudah Anda kumpulkan.',
+  'plan.picking.lead': 'Ketuk peta untuk menempatkan',
+  'plan.picking.stop': 'Berhenti menempatkan pin ini',
+  'plan.pinsHint':
+    'Pin mengikuti hari yang menjadi miliknya. Seret baris untuk memindahkannya.',
+  'plan.mapLabel': 'Peta {trip}',
   'plan.workspace.resizeItinerary': 'Ubah lebar rencana perjalanan',
   'plan.workspace.resizePlaces': 'Ubah lebar tempat',
   'plan.workspace.toggleDay': 'Buka atau tutup {day}',
@@ -664,6 +673,22 @@ const messages = {
     'Orang lain mengubah tautan. Tautan terbaru ditampilkan.',
   'invite.announce.recovered':
     'Pengaturan tautan saat ini ditampilkan. Periksa sebelum mengubah lagi.',
+  'plan.dayDetail.label': 'Detail {day}',
+  'plan.dayDetail.minimise': 'Perkecil detail hari',
+  'plan.dayDetail.expand': 'Perluas detail hari',
+  'plan.dayDetail.close': 'Tutup detail hari',
+  'plan.dayDetail.undated': 'Tanggal belum diatur',
+  'plan.dayDetail.stays': 'Penginapan',
+  'plan.dayDetail.addStay': 'Tambah penginapan',
+  'plan.dayDetail.noStay': 'Tidak ada penginapan untuk hari ini',
+  'plan.dayDetail.noConfirmation': 'Tidak ada nomor konfirmasi',
+  'plan.dayDetail.notes': 'Catatan',
+  'plan.dayDetail.noNotes': 'Tidak ada catatan untuk hari ini',
+  'plan.dayDetail.reservations': 'Reservasi',
+  'plan.dayDetail.noReservations': 'Tidak ada reservasi untuk hari ini',
+  'plan.dayDetail.readError': 'Detail reservasi tidak dapat dimuat.',
+  'plan.dayDetail.retry': 'Coba lagi',
+  'plan.dayDetail.gone': 'Hari ini tidak lagi tersedia.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

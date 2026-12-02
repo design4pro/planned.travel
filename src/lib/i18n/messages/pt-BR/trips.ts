@@ -14,6 +14,7 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Ainda não agendado',
   'gallery.publish.submit': 'Enviar para análise',
   'gallery.publish.loadFailed': 'Não foi possível carregar a publicação.',
   'gallery.publish.dialogTitle': 'Compartilhar esta viagem com a comunidade',
@@ -553,6 +554,14 @@ const messages = {
     'Dados da previsão: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Dados: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Ainda não há dias',
+  'plan.emptyDays.body':
+    'Informe uma data de ida e de volta para {trip} e aqui aparecerá uma coluna por dia, pronta para os lugares que você reuniu.',
+  'plan.picking.lead': 'Toque no mapa para posicionar',
+  'plan.picking.stop': 'Parar de posicionar este pino',
+  'plan.pinsHint':
+    'Os pinos seguem o dia ao qual pertencem. Arraste uma linha para movê-la.',
+  'plan.mapLabel': 'Mapa de {trip}',
   'plan.workspace.resizeItinerary': 'Redimensionar itinerário',
   'plan.workspace.resizePlaces': 'Redimensionar lugares',
   'plan.workspace.toggleDay': 'Expandir ou recolher {day}',
@@ -687,6 +696,23 @@ const messages = {
     'Alguém alterou o link. O atual está sendo exibido.',
   'invite.announce.recovered':
     'As configurações atuais do link estão sendo exibidas. Confira antes de alterar novamente.',
+  'plan.dayDetail.label': 'Detalhes de {day}',
+  'plan.dayDetail.minimise': 'Minimizar detalhes do dia',
+  'plan.dayDetail.expand': 'Expandir detalhes do dia',
+  'plan.dayDetail.close': 'Fechar detalhes do dia',
+  'plan.dayDetail.undated': 'Datas não definidas',
+  'plan.dayDetail.stays': 'Estadias',
+  'plan.dayDetail.addStay': 'Adicionar estadia',
+  'plan.dayDetail.noStay': 'Nenhuma estadia neste dia',
+  'plan.dayDetail.noConfirmation': 'Sem número de confirmação',
+  'plan.dayDetail.notes': 'Notas',
+  'plan.dayDetail.noNotes': 'Nenhuma nota neste dia',
+  'plan.dayDetail.reservations': 'Reservas',
+  'plan.dayDetail.noReservations': 'Nenhuma reserva neste dia',
+  'plan.dayDetail.readError':
+    'Não foi possível carregar os detalhes das reservas.',
+  'plan.dayDetail.retry': 'Tentar novamente',
+  'plan.dayDetail.gone': 'Este dia não está mais disponível.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

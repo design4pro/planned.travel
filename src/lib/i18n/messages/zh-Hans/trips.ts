@@ -14,6 +14,7 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': '尚未安排',
   'gallery.publish.submit': '提交审核',
   'gallery.publish.loadFailed': '无法加载发布信息。',
   'gallery.publish.dialogTitle': '与社区分享此行程',
@@ -492,6 +493,13 @@ const messages = {
   'plan.weather.attribution.metNorway': '预报数据：MET Norway，CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     '数据：NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': '还没有日程',
+  'plan.emptyDays.body':
+    '为{trip}填写出发和返回日期后，这里会为每一天显示一列，用来放您收集的地点。',
+  'plan.picking.lead': '点击地图以放置',
+  'plan.picking.stop': '停止放置此标记',
+  'plan.pinsHint': '标记会归属于其所在的那一天。拖动一行即可移动。',
+  'plan.mapLabel': '{trip}地图',
   'plan.workspace.resizeItinerary': '调整行程宽度',
   'plan.workspace.resizePlaces': '调整地点宽度',
   'plan.workspace.toggleDay': '展开或收起{day}',
@@ -600,6 +608,22 @@ const messages = {
   'invite.refusal.notOwner': '只有旅行所有者才能更改邀请链接。',
   'invite.refusal.changed': '其他人已更改链接。正在显示当前链接。',
   'invite.announce.recovered': '正在显示当前链接设置。再次更改前请先检查。',
+  'plan.dayDetail.label': '{day}详情',
+  'plan.dayDetail.minimise': '最小化当日详情',
+  'plan.dayDetail.expand': '展开当日详情',
+  'plan.dayDetail.close': '关闭当日详情',
+  'plan.dayDetail.undated': '尚未设置日期',
+  'plan.dayDetail.stays': '住宿',
+  'plan.dayDetail.addStay': '添加住宿',
+  'plan.dayDetail.noStay': '当日无住宿',
+  'plan.dayDetail.noConfirmation': '无确认号码',
+  'plan.dayDetail.notes': '备注',
+  'plan.dayDetail.noNotes': '当日无备注',
+  'plan.dayDetail.reservations': '预订',
+  'plan.dayDetail.noReservations': '当日无预订',
+  'plan.dayDetail.readError': '无法加载预订详情。',
+  'plan.dayDetail.retry': '重试',
+  'plan.dayDetail.gone': '此日已不可用。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

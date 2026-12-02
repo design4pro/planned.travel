@@ -14,6 +14,7 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Henüz planlanmadı',
   'gallery.publish.submit': 'İncelemeye gönder',
   'gallery.publish.loadFailed': 'Yayın yüklenemedi.',
   'gallery.publish.dialogTitle': 'Bu geziyi toplulukla paylaş',
@@ -535,6 +536,14 @@ const messages = {
     'Tahmin verileri: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Veriler: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Henüz gün yok',
+  'plan.emptyDays.body':
+    '{trip} için bir gidiş ve dönüş tarihi girin; topladığınız yerler için her güne bir sütun burada görünür.',
+  'plan.picking.lead': 'Yerleştirmek için haritaya dokunun',
+  'plan.picking.stop': 'Bu iğneyi yerleştirmeyi durdur',
+  'plan.pinsHint':
+    'İğneler ait oldukları güne bağlıdır. Taşımak için bir satırı sürükleyin.',
+  'plan.mapLabel': '{trip} haritası',
   'plan.workspace.resizeItinerary': 'Gezi planını yeniden boyutlandır',
   'plan.workspace.resizePlaces': 'Yerleri yeniden boyutlandır',
   'plan.workspace.toggleDay': '{day} bölümünü genişlet veya daralt',
@@ -664,6 +673,22 @@ const messages = {
     'Başka biri bağlantıyı değiştirdi. Güncel bağlantı gösteriliyor.',
   'invite.announce.recovered':
     'Güncel bağlantı ayarları gösteriliyor. Yeni bir değişiklikten önce kontrol edin.',
+  'plan.dayDetail.label': '{day} ayrıntıları',
+  'plan.dayDetail.minimise': 'Gün ayrıntılarını küçült',
+  'plan.dayDetail.expand': 'Gün ayrıntılarını genişlet',
+  'plan.dayDetail.close': 'Gün ayrıntılarını kapat',
+  'plan.dayDetail.undated': 'Tarihler belirlenmedi',
+  'plan.dayDetail.stays': 'Konaklamalar',
+  'plan.dayDetail.addStay': 'Konaklama ekle',
+  'plan.dayDetail.noStay': 'Bu gün için konaklama yok',
+  'plan.dayDetail.noConfirmation': 'Onay numarası yok',
+  'plan.dayDetail.notes': 'Notlar',
+  'plan.dayDetail.noNotes': 'Bu gün için not yok',
+  'plan.dayDetail.reservations': 'Rezervasyonlar',
+  'plan.dayDetail.noReservations': 'Bu gün için rezervasyon yok',
+  'plan.dayDetail.readError': 'Rezervasyon ayrıntıları yüklenemedi.',
+  'plan.dayDetail.retry': 'Yeniden dene',
+  'plan.dayDetail.gone': 'Bu gün artık kullanılamıyor.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -29,6 +29,33 @@ import type En from '../en/settings'
 import type { TranslationOf } from '../../types'
 
 const messages = {
+  'nav.releases': 'سجل الإصدارات',
+  'nav.releases.hint': 'اكتشف التحسينات',
+  'releases.title': 'سجل الإصدارات',
+  'releases.description': 'التحسينات والإصلاحات التي أُطلقت في planned.travel.',
+  'releases.version': 'الإصدار {version}',
+  'releases.shipped': 'صدر في {date}',
+  'releases.updated': 'حُدثت الملاحظات في {date}',
+  'releases.features': 'التحسينات',
+  'releases.fixes': 'الإصلاحات',
+  'releases.empty.title': 'لا توجد ملاحظات إصدار بعد',
+  'releases.empty.body': 'ستظهر هنا التحسينات والإصلاحات المنشورة.',
+  'releases.error': 'تعذر تحميل سجل الإصدارات. حاول مجددًا.',
+  'releases.olderError':
+    'تعذر تحميل الإصدارات الأقدم. ما زالت قائمتك الحالية متاحة.',
+  'releases.retry': 'إعادة المحاولة',
+  'releases.loading': 'جارٍ تحميل سجل الإصدارات…',
+  'releases.older': 'عرض الإصدارات الأقدم',
+  'releases.fallback': 'هذه الملاحظات متاحة باللغة الإنجليزية.',
+  'releases.loaded': {
+    zero: 'لم تُحمّل إصدارات أقدم ({value}).',
+    one: 'حُمّل إصدار أقدم واحد ({value}).',
+    two: 'حُمّل إصداران أقدم ({value}).',
+    few: 'حُمّلت {value} إصدارات أقدم.',
+    many: 'حُمّل {value} إصدارًا أقدم.',
+    other: 'حُمّل {value} إصدار أقدم.',
+  },
+
   'workspace.invite.invite': 'دعوة',
   'workspace.invite.resend': 'إعادة الإرسال',
   'workspace.invite.revoke': 'إلغاء',
@@ -644,11 +671,19 @@ const messages = {
   'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'إزالة {name}',
   'passkeys.delete.title': 'هل تريد إزالة مفتاح المرور هذا؟',
-  'passkeys.delete.body': 'لن تتمكن بعد الآن من تسجيل الدخول باستخدام {name}.',
+  'passkeys.delete.body':
+    'لن تتمكن بعد الآن من تسجيل الدخول إلى هذا الحساب باستخدام {name}.',
   'passkeys.delete.password': 'كلمة المرور',
   'passkeys.delete.passwordHint': 'أدخل كلمة المرور للتأكيد.',
+  'passkeys.delete.unnamed': 'مفتاح المرور هذا الذي لا يحمل اسمًا',
+  'passkeys.delete.savedEntry':
+    'قد يبقى مفتاح المرور محفوظًا على جهازك أو في مدير كلمات المرور.',
   'passkeys.delete.confirmOnly':
-    'حسابك لا يحتوي على كلمة مرور. أكّد أنك تريد إزالة مفتاح المرور هذا.',
+    'يمكنك الاستمرار في استخدام طرق تسجيل الدخول الأخرى التي أعددتها. تتطلب إزالة مفتاح المرور تسجيل دخول حديثًا. إذا كانت جلستك قديمة، فستحتاج إلى تسجيل الدخول مجددًا.',
+  'passkeys.delete.impersonated':
+    'لا يمكنك إزالة مفتاح مرور أثناء استخدام حساب آخر بالنيابة عن صاحبه.',
+  'passkeys.delete.refreshed': 'مفتاح المرور هذا غير متاح. تم تحديث القائمة.',
+  'passkeys.delete.unknown': 'تعذّر تأكيد الإزالة. حُدّثت قائمة مفاتيح المرور.',
   'passkeys.delete.confirm': 'إزالة مفتاح المرور',
   'passkeys.delete.cancel': 'إلغاء',
   'passkeys.delete.wrongPassword': 'كلمة المرور هذه غير صحيحة.',

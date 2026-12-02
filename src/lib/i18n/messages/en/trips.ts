@@ -17,6 +17,7 @@
 import type { NamespaceMessages } from '../../types'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Not scheduled yet',
   'gallery.publish.submit': 'Submit for review',
   'gallery.publish.loadFailed': 'We could not load the publication.',
   'gallery.publish.dialogTitle': 'Share this trip with the community',
@@ -752,6 +753,13 @@ const messages = {
   'plan.weather.attribution.metNorway': 'Forecast data: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Data: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'No days yet',
+  'plan.emptyDays.body':
+    'Give {trip} a departure and a return date and one column per day appears here, ready for the places you have collected.',
+  'plan.picking.lead': 'Tap the map to place',
+  'plan.picking.stop': 'Stop placing this pin',
+  'plan.pinsHint': 'Pins carry the day they belong to. Drag a row to move it.',
+  'plan.mapLabel': 'Map of {trip}',
   'plan.workspace.resizeItinerary': 'Resize itinerary',
   'plan.workspace.resizePlaces': 'Resize places',
   'plan.workspace.toggleDay': 'Expand or collapse {day}',
@@ -881,6 +889,22 @@ const messages = {
     'Someone else changed the link. Showing the current one.',
   'invite.announce.recovered':
     'Showing the current link settings. Check them before making another change.',
+  'plan.dayDetail.label': 'Details for {day}',
+  'plan.dayDetail.minimise': 'Minimise day details',
+  'plan.dayDetail.expand': 'Expand day details',
+  'plan.dayDetail.close': 'Close day details',
+  'plan.dayDetail.undated': 'Dates not set',
+  'plan.dayDetail.stays': 'Stays',
+  'plan.dayDetail.addStay': 'Add stay',
+  'plan.dayDetail.noStay': 'No stay for this day',
+  'plan.dayDetail.noConfirmation': 'No confirmation number',
+  'plan.dayDetail.notes': 'Notes',
+  'plan.dayDetail.noNotes': 'No notes for this day',
+  'plan.dayDetail.reservations': 'Reservations',
+  'plan.dayDetail.noReservations': 'No reservations for this day',
+  'plan.dayDetail.readError': 'Reservation details could not be loaded.',
+  'plan.dayDetail.retry': 'Retry',
+  'plan.dayDetail.gone': 'This day is no longer available.',
 } as const satisfies NamespaceMessages
 
 export default messages

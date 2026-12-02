@@ -33,6 +33,31 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'Historie vydání',
+  'nav.releases.hint': 'Podívejte se na vylepšení',
+  'releases.title': 'Historie vydání',
+  'releases.description': 'Vylepšení a opravy vydané v planned.travel.',
+  'releases.version': 'Verze {version}',
+  'releases.shipped': 'Vydáno {date}',
+  'releases.updated': 'Poznámky aktualizovány {date}',
+  'releases.features': 'Vylepšení',
+  'releases.fixes': 'Opravy',
+  'releases.empty.title': 'Zatím žádné poznámky k vydání',
+  'releases.empty.body': 'Zde se objeví zveřejněná vylepšení a opravy.',
+  'releases.error': 'Historii vydání se nepodařilo načíst. Zkuste to znovu.',
+  'releases.olderError':
+    'Starší vydání se nepodařilo načíst. Aktuální seznam je stále k dispozici.',
+  'releases.retry': 'Zkusit znovu',
+  'releases.loading': 'Načítání historie vydání…',
+  'releases.older': 'Zobrazit starší vydání',
+  'releases.fallback': 'Tyto poznámky jsou dostupné v angličtině.',
+  'releases.loaded': {
+    one: 'Načteno {value} starší vydání.',
+    few: 'Načtena {value} starší vydání.',
+    many: 'Načteno {value} staršího vydání.',
+    other: 'Načteno {value} starších vydání.',
+  },
+
   'workspace.invite.invite': 'Pozvat',
   'workspace.invite.resend': 'Odeslat znovu',
   'workspace.invite.revoke': 'Odvolat',
@@ -73,7 +98,7 @@ const messages = {
   'nav.admin': 'Konzole pracovního prostoru',
   'nav.admin.hint': 'Členové, pozvánky a nedávná aktivita',
   'nav.billing': 'Platby',
-  'nav.billing.hint': 'Tarif, místa a faktury',
+  'nav.billing.hint': 'Tarif, členové a faktury',
 
   /* ----------------------------------------------------------------- shared */
   'action.save': 'Uložit změny',
@@ -657,11 +682,20 @@ const messages = {
   'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Odebrat {name}',
   'passkeys.delete.title': 'Odebrat tento přístupový klíč?',
-  'passkeys.delete.body': 'Pomocí {name} se už nebudete moci přihlásit.',
+  'passkeys.delete.body': 'Pomocí {name} se už k tomuto účtu nepřihlásíte.',
   'passkeys.delete.password': 'Heslo',
   'passkeys.delete.passwordHint': 'Pro potvrzení zadejte své heslo.',
+  'passkeys.delete.unnamed': 'tohoto přístupového klíče bez názvu',
+  'passkeys.delete.savedEntry':
+    'Uložená položka může zůstat v zařízení nebo ve správci hesel.',
   'passkeys.delete.confirmOnly':
-    'Váš účet nemá heslo. Potvrďte, že chcete tento přístupový klíč odebrat.',
+    'Ostatní nastavené způsoby přihlášení můžete dál používat. Odebrání přístupového klíče vyžaduje nedávné přihlášení. Pokud je relace starší, budete se muset přihlásit znovu.',
+  'passkeys.delete.impersonated':
+    'Při vystupování za jiný účet nelze odebrat přístupový klíč.',
+  'passkeys.delete.refreshed':
+    'Přístupový klíč nebyl dostupný. Seznam se obnovil.',
+  'passkeys.delete.unknown':
+    'Odebrání se nepodařilo potvrdit. Seznam přístupových klíčů byl obnoven.',
   'passkeys.delete.confirm': 'Odebrat přístupový klíč',
   'passkeys.delete.cancel': 'Zrušit',
   'passkeys.delete.wrongPassword': 'Toto heslo není správné.',

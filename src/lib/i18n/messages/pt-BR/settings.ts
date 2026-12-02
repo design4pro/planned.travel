@@ -30,6 +30,31 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'Histórico de versões',
+  'nav.releases.hint': 'Confira as melhorias',
+  'releases.title': 'Histórico de versões',
+  'releases.description': 'Melhorias e correções lançadas no planned.travel.',
+  'releases.version': 'Versão {version}',
+  'releases.shipped': 'Lançada em {date}',
+  'releases.updated': 'Notas atualizadas em {date}',
+  'releases.features': 'Melhorias',
+  'releases.fixes': 'Correções',
+  'releases.empty.title': 'Ainda não há notas de versão',
+  'releases.empty.body': 'As melhorias e correções publicadas aparecerão aqui.',
+  'releases.error':
+    'Não foi possível carregar o histórico de versões. Tente novamente.',
+  'releases.olderError':
+    'Não foi possível carregar as versões anteriores. Sua lista atual continua disponível.',
+  'releases.retry': 'Tentar novamente',
+  'releases.loading': 'Carregando o histórico de versões…',
+  'releases.older': 'Mostrar versões anteriores',
+  'releases.fallback': 'Estas notas estão disponíveis em inglês.',
+  'releases.loaded': {
+    one: 'Versões anteriores carregadas: {value}.',
+    many: 'Versões anteriores carregadas: {value}.',
+    other: 'Versões anteriores carregadas: {value}.',
+  },
+
   'workspace.invite.invite': 'Convidar',
   'workspace.invite.resend': 'Reenviar',
   'workspace.invite.revoke': 'Revogar',
@@ -656,11 +681,20 @@ const messages = {
   'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': 'Remover {name}',
   'passkeys.delete.title': 'Remover esta chave de acesso?',
-  'passkeys.delete.body': 'Você não poderá mais entrar com {name}.',
+  'passkeys.delete.body': 'Você não poderá mais entrar nesta conta com {name}.',
   'passkeys.delete.password': 'Senha',
   'passkeys.delete.passwordHint': 'Digite a sua senha para confirmar.',
+  'passkeys.delete.unnamed': 'esta chave de acesso sem nome',
+  'passkeys.delete.savedEntry':
+    'Uma entrada salva pode permanecer no seu dispositivo ou no gerenciador de senhas.',
   'passkeys.delete.confirmOnly':
-    'Sua conta não tem senha. Confirme que você quer remover esta chave de acesso.',
+    'Você ainda pode usar os outros métodos de login configurados. Para remover uma chave de acesso, você precisa ter feito login recentemente. Se a sessão for antiga, será preciso entrar novamente.',
+  'passkeys.delete.impersonated':
+    'Você não pode remover uma chave de acesso enquanto atua em nome de outra conta.',
+  'passkeys.delete.refreshed':
+    'Essa chave de acesso não estava disponível. A lista foi atualizada.',
+  'passkeys.delete.unknown':
+    'Não foi possível confirmar a remoção. A lista de chaves de acesso foi atualizada.',
   'passkeys.delete.confirm': 'Remover chave de acesso',
   'passkeys.delete.cancel': 'Cancelar',
   'passkeys.delete.wrongPassword': 'Essa senha não está correta.',

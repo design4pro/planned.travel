@@ -14,6 +14,7 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Még nincs ütemezve',
   'gallery.publish.submit': 'Beküldés ellenőrzésre',
   'gallery.publish.loadFailed': 'Nem sikerült betölteni a közzétételt.',
   'gallery.publish.dialogTitle': 'Oszd meg ezt az utat a közösséggel',
@@ -545,6 +546,14 @@ const messages = {
     'Előrejelzési adatok: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Adatok: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Még nincsenek napok',
+  'plan.emptyDays.body':
+    'Adjon meg indulási és visszaérkezési dátumot a(z) {trip} utazáshoz, és itt minden naphoz megjelenik egy oszlop a begyűjtött helyekkel.',
+  'plan.picking.lead': 'Koppintson a térképre az elhelyezéshez',
+  'plan.picking.stop': 'Ennek a jelölőnek az elhelyezésének leállítása',
+  'plan.pinsHint':
+    'A jelölők azt a napot mutatják, amelyhez tartoznak. Húzzon egy sort az áthelyezéshez.',
+  'plan.mapLabel': '{trip} térképe',
   'plan.workspace.resizeItinerary': 'Útiterv átméretezése',
   'plan.workspace.resizePlaces': 'Helyek átméretezése',
   'plan.workspace.toggleDay': '{day} kibontása vagy összecsukása',
@@ -681,6 +690,22 @@ const messages = {
     'Valaki módosította a hivatkozást. Az aktuális látható.',
   'invite.announce.recovered':
     'A hivatkozás aktuális beállításai láthatók. Ellenőrizd őket a következő módosítás előtt.',
+  'plan.dayDetail.label': '{day} részletei',
+  'plan.dayDetail.minimise': 'Nap részleteinek összecsukása',
+  'plan.dayDetail.expand': 'Nap részleteinek kibontása',
+  'plan.dayDetail.close': 'Nap részleteinek bezárása',
+  'plan.dayDetail.undated': 'Nincsenek dátumok',
+  'plan.dayDetail.stays': 'Szállások',
+  'plan.dayDetail.addStay': 'Szállás hozzáadása',
+  'plan.dayDetail.noStay': 'Erre a napra nincs szállás',
+  'plan.dayDetail.noConfirmation': 'Nincs visszaigazolási szám',
+  'plan.dayDetail.notes': 'Jegyzetek',
+  'plan.dayDetail.noNotes': 'Erre a napra nincsenek jegyzetek',
+  'plan.dayDetail.reservations': 'Foglalások',
+  'plan.dayDetail.noReservations': 'Erre a napra nincsenek foglalások',
+  'plan.dayDetail.readError': 'Nem sikerült betölteni a foglalások részleteit.',
+  'plan.dayDetail.retry': 'Újra',
+  'plan.dayDetail.gone': 'Ez a nap már nem érhető el.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

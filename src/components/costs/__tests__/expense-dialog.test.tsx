@@ -140,430 +140,438 @@ const valueOf = (field: HTMLElement): string =>
 
 // Each test opens the currency list several times with a real pointer; on the CI runner a test with
 // three or four picks passes 5 s (#1238 failed on it three times, #1242).
-describe('the expense dialog’s suggested converted figure', { timeout: 20_000 }, () => {
-  it('pre-fills the figure the last frozen rate implies when the currency is picked before the amount', async () => {
-    const user = hand()
-    open(SUGGESTED)
-
-    await pickCurrency(user, 'GBP')
-    expect(valueOf(convertedField())).toBe('')
-    await user.type(amountField(), '100.00')
-
-    expect(valueOf(convertedField())).toBe('115.00')
-    expect(screen.getByText(SUGGESTED_HINT)).toBeTruthy()
-  })
-
-  it('pre-fills it just the same when the amount is typed before the currency is picked', async () => {
-    const user = hand()
-    open(SUGGESTED)
-
-    await user.type(amountField(), '100.00')
-    await pickCurrency(user, 'GBP')
-
-    expect(valueOf(convertedField())).toBe('115.00')
-  })
-
-  it('follows later changes of the amount and of the currency', async () => {
-    const user = hand()
-    open(SUGGESTED)
-
-    await pickCurrency(user, 'GBP')
-    await user.type(amountField(), '100.00')
-    await user.clear(amountField())
-    await user.type(amountField(), '200.00')
-    expect(valueOf(convertedField())).toBe('230.00')
-
-    await pickCurrency(user, 'USD')
-    expect(valueOf(convertedField())).toBe('100.00')
-  })
-
-  it('shows an empty field and today’s hint for a currency with no suggestion, and for an empty amount', async () => {
-    const user = hand()
-    open(SUGGESTED)
-
-    await pickCurrency(user, 'GBP')
-    expect(screen.getByText(STATIC_HINT)).toBeTruthy()
-
-    await user.type(amountField(), '100.00')
-    await pickCurrency(user, 'JPY')
-    expect(valueOf(convertedField())).toBe('')
-    expect(
-      screen.getByText('What JPY came to in EUR on your statement.'),
-    ).toBeTruthy()
-
-    // The flag stays up: going back to a suggested currency suggests again.
-    await pickCurrency(user, 'GBP')
-    expect(valueOf(convertedField())).toBe('115.00')
-  })
-
-  it('stops following the moment the reader types in the field, and then says what today’s hint says', async () => {
-    const user = hand()
-    open(SUGGESTED)
-
-    await pickCurrency(user, 'GBP')
-    await user.type(amountField(), '100.00')
-    await user.type(convertedField(), '0')
-    expect(valueOf(convertedField())).toBe('115.000')
-
-    await user.clear(amountField())
-    await user.type(amountField(), '200.00')
-    await pickCurrency(user, 'USD')
-
-    expect(valueOf(convertedField())).toBe('115.000')
-    expect(screen.queryByText(/Suggested from the rate/)).toBeNull()
-    expect(screen.getByText(/^1 USD = /)).toBeTruthy()
-  })
-
-  it('does not bring the suggestion back after the reader clears the field', async () => {
-    const user = hand()
-    open(SUGGESTED)
-
-    await pickCurrency(user, 'GBP')
-    await user.type(amountField(), '100.00')
-    await user.clear(convertedField())
-    await user.clear(amountField())
-    await user.type(amountField(), '200.00')
-
-    expect(valueOf(convertedField())).toBe('')
-    expect(screen.getByText(STATIC_HINT)).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Add expense' })).toHaveProperty(
-      'disabled',
-      true,
-    )
-  })
-
-  it('never suggests for an expense that was already foreign, even after an amount or currency change', async () => {
-    const user = hand()
-    open(SUGGESTED, {
-      expense: expenseRow({
-        amountMinor: 11_000,
-        originalAmountMinor: 10_000,
-        originalCurrency: 'GBP',
-      }),
-    })
-
-    expect(valueOf(convertedField())).toBe('110.00')
-    await user.clear(amountField())
-    await user.type(amountField(), '200.00')
-    expect(valueOf(convertedField())).toBe('110.00')
-
-    await pickCurrency(user, 'USD')
-    expect(valueOf(convertedField())).toBe('110.00')
-    expect(screen.queryByText(/Suggested from the rate/)).toBeNull()
-  })
-
-  it('names the trip’s own rate in the hint, not the one the rounded figure implies', async () => {
-    const user = hand()
-    open({ GBP: { rate: 1.1537, observedOn: '2026-05-12' } })
-
-    await pickCurrency(user, 'GBP')
-    await user.type(amountField(), '1.00')
-
-    // 1.00 GBP rounds to 1.15 EUR, which would imply 1.15, not the 1.1537 the trip froze.
-    expect(valueOf(convertedField())).toBe('1.15')
-    expect(
-      screen.getByText(
-        /^Suggested from the rate used on this trip on 12 May 2026 \(\u20661 GBP = 1\.1537 EUR\u2069\)\./,
-      ),
-    ).toBeTruthy()
-  })
-
-  it('suggests nothing when the typed amount converts to less than the smallest unit', async () => {
-    const user = hand()
-    open({ GBP: { rate: 0.001, observedOn: '2026-05-12' } })
-
-    await pickCurrency(user, 'GBP')
-    await user.type(amountField(), '1.00')
-
-    expect(valueOf(convertedField())).toBe('')
-    expect(screen.getByText(STATIC_HINT)).toBeTruthy()
-    expect(screen.queryByText(/Suggested from the rate/)).toBeNull()
-  })
-
-  it('suggests for a trip-currency expense that is switched to a foreign currency', async () => {
-    const user = hand()
-    open(SUGGESTED, { expense: expenseRow({}) })
-
-    await pickCurrency(user, 'GBP')
-
-    // The seeded 60.00 is now read as pounds.
-    expect(valueOf(convertedField())).toBe('69.00')
-    expect(
-      screen.getByText(/^Suggested from the rate used on this trip/),
-    ).toBeTruthy()
-  })
-
-  it.each([
-    ['a null suggestedRate', null],
-    ['a missing suggestedRate', undefined],
-    ['an empty map', {}],
-  ])('behaves exactly as before with %s', async (_name, suggestedRate) => {
-    const user = hand()
-    open(suggestedRate)
-
-    await pickCurrency(user, 'GBP')
-    await user.type(amountField(), '100.00')
-
-    expect(valueOf(convertedField())).toBe('')
-    expect(convertedField().getAttribute('placeholder')).toBe('0.00')
-    expect(screen.getByText(STATIC_HINT)).toBeTruthy()
-    expect(screen.queryByText(/Suggested from the rate/)).toBeNull()
-  })
-
-  it('reaches screen readers through the field’s described-by wiring, with no live region', async () => {
-    const user = hand()
-    open(SUGGESTED)
-
-    await pickCurrency(user, 'GBP')
-    await user.type(amountField(), '100.00')
-
-    const hint = screen.getByText(SUGGESTED_HINT)
-    const describedBy = convertedField().getAttribute('aria-describedby') ?? ''
-    expect(describedBy.split(' ')).toContain(hint.id)
-    expect(document.querySelector('[aria-live]')).toBeNull()
-    expect(document.activeElement).not.toBe(convertedField())
-  })
-
-  it('saves exactly the figure shown, as an amount pair and no rate', async () => {
-    const onSubmit = vi.fn(async (_value: ExpenseFormValue) => {})
-    const user = hand()
-    open(SUGGESTED, { onSubmit })
-
-    await user.type(screen.getByLabelText(/^What was it for/), 'Pub lunch')
-    await pickCurrency(user, 'GBP')
-    await user.type(amountField(), '100.00')
-    await user.click(screen.getByRole('button', { name: 'Add expense' }))
-
-    const sent = onSubmit.mock.calls[0]?.[0]
-    expect(sent).toMatchObject({
-      amountMinor: 11_500,
-      originalAmountMinor: 10_000,
-      originalCurrency: 'GBP',
-    })
-    expect(Object.keys(sent ?? {})).not.toContain('exchangeRate')
-  })
-
-  describe('when the trip’s currency changed while it was open', () => {
-    const REFUSAL = 'costs.refusal.tripCurrencyChanged'
-
-    function dialog(
-      tripCurrency: string,
-      onSubmit: (value: ExpenseFormValue) => Promise<void>,
-      expense: CostsExpense | null = null,
-    ) {
-      return (
-        <I18nProvider locale="en" messages={EN}>
-          <ExpenseDialog
-            open
-            onOpenChange={() => {}}
-            expense={expense}
-            people={PEOPLE}
-            viewerUserId="u1"
-            tripCurrency={tripCurrency}
-            categories={[{ value: 'food', label: 'Food', icon: null }]}
-            defaultCategory="food"
-            today="2026-10-12"
-            suggestedRate={null}
-            onSubmit={onSubmit}
-          />
-        </I18nProvider>
-      )
-    }
-
-    async function refuseOnce(user: ReturnType<typeof userEvent.setup>) {
-      const onSubmit = vi
-        .fn<(value: ExpenseFormValue) => Promise<void>>()
-        .mockRejectedValueOnce(new Error(REFUSAL))
-        .mockResolvedValue(undefined)
-      const view = render(dialog('EUR', onSubmit))
-      await user.type(screen.getByLabelText(/^What was it for/), 'Pub lunch')
-      await user.type(amountField(), '4000')
-      await user.click(screen.getByRole('button', { name: 'Add expense' }))
-      await vi.waitFor(() => expect(onSubmit).toHaveBeenCalledOnce())
-      return { onSubmit, view }
-    }
-
-    it('keeps the digits, names the new currency on the amount and moves the currency control to it', async () => {
+describe(
+  'the expense dialog’s suggested converted figure',
+  { timeout: 20_000 },
+  () => {
+    it('pre-fills the figure the last frozen rate implies when the currency is picked before the amount', async () => {
       const user = hand()
-      const { view, onSubmit } = await refuseOnce(user)
+      open(SUGGESTED)
 
-      view.rerender(dialog('JPY', onSubmit))
+      await pickCurrency(user, 'GBP')
+      expect(valueOf(convertedField())).toBe('')
+      await user.type(amountField(), '100.00')
 
-      expect(await screen.findByDisplayValue('4000')).toBe(amountField())
-      expect(amountField().getAttribute('aria-invalid')).toBe('true')
+      expect(valueOf(convertedField())).toBe('115.00')
+      expect(screen.getByText(SUGGESTED_HINT)).toBeTruthy()
+    })
+
+    it('pre-fills it just the same when the amount is typed before the currency is picked', async () => {
+      const user = hand()
+      open(SUGGESTED)
+
+      await user.type(amountField(), '100.00')
+      await pickCurrency(user, 'GBP')
+
+      expect(valueOf(convertedField())).toBe('115.00')
+    })
+
+    it('follows later changes of the amount and of the currency', async () => {
+      const user = hand()
+      open(SUGGESTED)
+
+      await pickCurrency(user, 'GBP')
+      await user.type(amountField(), '100.00')
+      await user.clear(amountField())
+      await user.type(amountField(), '200.00')
+      expect(valueOf(convertedField())).toBe('230.00')
+
+      await pickCurrency(user, 'USD')
+      expect(valueOf(convertedField())).toBe('100.00')
+    })
+
+    it('shows an empty field and today’s hint for a currency with no suggestion, and for an empty amount', async () => {
+      const user = hand()
+      open(SUGGESTED)
+
+      await pickCurrency(user, 'GBP')
+      expect(screen.getByText(STATIC_HINT)).toBeTruthy()
+
+      await user.type(amountField(), '100.00')
+      await pickCurrency(user, 'JPY')
+      expect(valueOf(convertedField())).toBe('')
       expect(
-        screen.getByText(/budget currency of this trip is now JPY/),
+        screen.getByText('What JPY came to in EUR on your statement.'),
       ).toBeTruthy()
-      expect(
-        screen.getByRole('combobox', {
-          name: 'Currency',
-        }).textContent,
-      ).toContain('JPY')
-      expect(screen.queryByText(REFUSAL)).toBeNull()
+
+      // The flag stays up: going back to a suggested currency suggests again.
+      await pickCurrency(user, 'GBP')
+      expect(valueOf(convertedField())).toBe('115.00')
     })
 
-    it('does not save the old digits until the reader has touched the amount, then sends them in the new currency', async () => {
+    it('stops following the moment the reader types in the field, and then says what today’s hint says', async () => {
       const user = hand()
-      const { view, onSubmit } = await refuseOnce(user)
-      view.rerender(dialog('JPY', onSubmit))
-      await screen.findByDisplayValue('4000')
+      open(SUGGESTED)
 
-      const add = screen.getByRole('button', { name: 'Add expense' })
-      expect(add).toHaveProperty('disabled', true)
+      await pickCurrency(user, 'GBP')
+      await user.type(amountField(), '100.00')
+      await user.type(convertedField(), '0')
+      expect(valueOf(convertedField())).toBe('115.000')
 
       await user.clear(amountField())
-      await user.type(amountField(), '4000')
-      expect(add).toHaveProperty('disabled', false)
-      await user.click(add)
+      await user.type(amountField(), '200.00')
+      await pickCurrency(user, 'USD')
 
-      await vi.waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(2))
-      expect(onSubmit.mock.calls[1]?.[0]).toMatchObject({
-        amountMinor: 4_000,
-        currency: 'JPY',
-        originalAmountMinor: null,
-        originalCurrency: null,
-      })
+      expect(valueOf(convertedField())).toBe('115.000')
+      expect(screen.queryByText(/Suggested from the rate/)).toBeNull()
+      expect(screen.getByText(/^1 USD = /)).toBeTruthy()
     })
 
-    it('stops naming the currency as soon as the amount is edited', async () => {
+    it('does not bring the suggestion back after the reader clears the field', async () => {
       const user = hand()
-      const { view, onSubmit } = await refuseOnce(user)
-      view.rerender(dialog('JPY', onSubmit))
-      await screen.findByDisplayValue('4000')
+      open(SUGGESTED)
 
-      await user.type(amountField(), '5')
+      await pickCurrency(user, 'GBP')
+      await user.type(amountField(), '100.00')
+      await user.clear(convertedField())
+      await user.clear(amountField())
+      await user.type(amountField(), '200.00')
 
+      expect(valueOf(convertedField())).toBe('')
+      expect(screen.getByText(STATIC_HINT)).toBeTruthy()
       expect(
-        screen.queryByText(/budget currency of this trip is now/),
-      ).toBeNull()
+        screen.getByRole('button', { name: 'Add expense' }),
+      ).toHaveProperty('disabled', true)
     })
 
-    it('leaves a receipt currency the reader chose on purpose, and drops the converted figure that was in the old currency', async () => {
-      const onSubmit = vi
-        .fn<(value: ExpenseFormValue) => Promise<void>>()
-        .mockRejectedValueOnce(new Error(REFUSAL))
+    it('never suggests for an expense that was already foreign, even after an amount or currency change', async () => {
       const user = hand()
-      const view = render(dialog('EUR', onSubmit))
+      open(SUGGESTED, {
+        expense: expenseRow({
+          amountMinor: 11_000,
+          originalAmountMinor: 10_000,
+          originalCurrency: 'GBP',
+        }),
+      })
+
+      expect(valueOf(convertedField())).toBe('110.00')
+      await user.clear(amountField())
+      await user.type(amountField(), '200.00')
+      expect(valueOf(convertedField())).toBe('110.00')
+
+      await pickCurrency(user, 'USD')
+      expect(valueOf(convertedField())).toBe('110.00')
+      expect(screen.queryByText(/Suggested from the rate/)).toBeNull()
+    })
+
+    it('names the trip’s own rate in the hint, not the one the rounded figure implies', async () => {
+      const user = hand()
+      open({ GBP: { rate: 1.1537, observedOn: '2026-05-12' } })
+
+      await pickCurrency(user, 'GBP')
+      await user.type(amountField(), '1.00')
+
+      // 1.00 GBP rounds to 1.15 EUR, which would imply 1.15, not the 1.1537 the trip froze.
+      expect(valueOf(convertedField())).toBe('1.15')
+      expect(
+        screen.getByText(
+          /^Suggested from the rate used on this trip on 12 May 2026 \(\u20661 GBP = 1\.1537 EUR\u2069\)\./,
+        ),
+      ).toBeTruthy()
+    })
+
+    it('suggests nothing when the typed amount converts to less than the smallest unit', async () => {
+      const user = hand()
+      open({ GBP: { rate: 0.001, observedOn: '2026-05-12' } })
+
+      await pickCurrency(user, 'GBP')
+      await user.type(amountField(), '1.00')
+
+      expect(valueOf(convertedField())).toBe('')
+      expect(screen.getByText(STATIC_HINT)).toBeTruthy()
+      expect(screen.queryByText(/Suggested from the rate/)).toBeNull()
+    })
+
+    it('suggests for a trip-currency expense that is switched to a foreign currency', async () => {
+      const user = hand()
+      open(SUGGESTED, { expense: expenseRow({}) })
+
+      await pickCurrency(user, 'GBP')
+
+      // The seeded 60.00 is now read as pounds.
+      expect(valueOf(convertedField())).toBe('69.00')
+      expect(
+        screen.getByText(/^Suggested from the rate used on this trip/),
+      ).toBeTruthy()
+    })
+
+    it.each([
+      ['a null suggestedRate', null],
+      ['a missing suggestedRate', undefined],
+      ['an empty map', {}],
+    ])('behaves exactly as before with %s', async (_name, suggestedRate) => {
+      const user = hand()
+      open(suggestedRate)
+
+      await pickCurrency(user, 'GBP')
+      await user.type(amountField(), '100.00')
+
+      expect(valueOf(convertedField())).toBe('')
+      expect(convertedField().getAttribute('placeholder')).toBe('0.00')
+      expect(screen.getByText(STATIC_HINT)).toBeTruthy()
+      expect(screen.queryByText(/Suggested from the rate/)).toBeNull()
+    })
+
+    it('reaches screen readers through the field’s described-by wiring, with no live region', async () => {
+      const user = hand()
+      open(SUGGESTED)
+
+      await pickCurrency(user, 'GBP')
+      await user.type(amountField(), '100.00')
+
+      const hint = screen.getByText(SUGGESTED_HINT)
+      const describedBy =
+        convertedField().getAttribute('aria-describedby') ?? ''
+      expect(describedBy.split(' ')).toContain(hint.id)
+      expect(document.querySelector('[aria-live]')).toBeNull()
+      expect(document.activeElement).not.toBe(convertedField())
+    })
+
+    it('saves exactly the figure shown, as an amount pair and no rate', async () => {
+      const onSubmit = vi.fn(async (_value: ExpenseFormValue) => {})
+      const user = hand()
+      open(SUGGESTED, { onSubmit })
+
       await user.type(screen.getByLabelText(/^What was it for/), 'Pub lunch')
       await pickCurrency(user, 'GBP')
       await user.type(amountField(), '100.00')
-      await user.type(convertedField(), '115.00')
       await user.click(screen.getByRole('button', { name: 'Add expense' }))
-      await vi.waitFor(() => expect(onSubmit).toHaveBeenCalledOnce())
 
-      view.rerender(dialog('JPY', onSubmit))
-
-      expect(await screen.findByDisplayValue('100.00')).toBe(amountField())
-      expect(
-        screen.getByRole('combobox', {
-          name: 'Currency',
-        }).textContent,
-      ).toContain('GBP')
-      expect(screen.getByLabelText(/^Converted to JPY/)).toHaveProperty(
-        'value',
-        '',
-      )
-      expect(
-        screen.getByText(/budget currency of this trip is now JPY/),
-      ).toBeTruthy()
-    })
-
-    it('takes the keyboard to the amount and says so in the dialog when the refreshed currency has not arrived', async () => {
-      const user = hand()
-      await refuseOnce(user)
-
-      await vi.waitFor(() => expect(document.activeElement).toBe(amountField()))
-      expect(screen.getByText('That did not save')).toBeTruthy()
-      expect(
-        screen.getByText(/current currency could not be confirmed/),
-      ).toBeTruthy()
-      expect(screen.queryByText(REFUSAL)).toBeNull()
-      expect(
-        screen.getByRole('button', { name: 'Add expense' }),
-      ).toHaveProperty('disabled', false)
-    })
-
-    it('keeps the stored receipt amount of a foreign-currency expense and only drops the converted figure', async () => {
-      const onSubmit = vi
-        .fn<(value: ExpenseFormValue) => Promise<void>>()
-        .mockRejectedValueOnce(new Error(REFUSAL))
-      const user = hand()
-      const stored = expenseRow({
+      const sent = onSubmit.mock.calls[0]?.[0]
+      expect(sent).toMatchObject({
         amountMinor: 11_500,
-        currency: 'EUR',
         originalAmountMinor: 10_000,
         originalCurrency: 'GBP',
-        exchangeRate: 1.15,
-        shares: [
-          { userId: 'u1', shareMinor: 5_750, weight: 1, isSettled: false },
-          { userId: 'u2', shareMinor: 5_750, weight: 1, isSettled: false },
-        ],
       })
-      const view = render(dialog('EUR', onSubmit, stored))
-      await user.click(screen.getByRole('button', { name: 'Save changes' }))
-      await vi.waitFor(() => expect(onSubmit).toHaveBeenCalledOnce())
-
-      view.rerender(dialog('JPY', onSubmit, stored))
-
-      expect(await screen.findByText(/now JPY/)).toBeTruthy()
-      expect(amountField()).toHaveProperty('value', '100.00')
-      expect(screen.getByLabelText(/^Converted to JPY/)).toHaveProperty(
-        'value',
-        '',
-      )
+      expect(Object.keys(sent ?? {})).not.toContain('exchangeRate')
     })
 
-    it('drops the stored digits of an edited expense once the trip has moved on, so they are not saved as new-currency figures', async () => {
-      const onSubmit = vi
-        .fn<(value: ExpenseFormValue) => Promise<void>>()
-        .mockRejectedValueOnce(new Error(REFUSAL))
-      const user = hand()
-      const stored = expenseRow({
-        amountMinor: 6_000,
-        currency: 'EUR',
-        shares: [
-          { userId: 'u1', shareMinor: 3_000, weight: 1, isSettled: false },
-          { userId: 'u2', shareMinor: 3_000, weight: 1, isSettled: false },
-        ],
+    describe('when the trip’s currency changed while it was open', () => {
+      const REFUSAL = 'costs.refusal.tripCurrencyChanged'
+
+      function dialog(
+        tripCurrency: string,
+        onSubmit: (value: ExpenseFormValue) => Promise<void>,
+        expense: CostsExpense | null = null,
+      ) {
+        return (
+          <I18nProvider locale="en" messages={EN}>
+            <ExpenseDialog
+              open
+              onOpenChange={() => {}}
+              expense={expense}
+              people={PEOPLE}
+              viewerUserId="u1"
+              tripCurrency={tripCurrency}
+              categories={[{ value: 'food', label: 'Food', icon: null }]}
+              defaultCategory="food"
+              today="2026-10-12"
+              suggestedRate={null}
+              onSubmit={onSubmit}
+            />
+          </I18nProvider>
+        )
+      }
+
+      async function refuseOnce(user: ReturnType<typeof userEvent.setup>) {
+        const onSubmit = vi
+          .fn<(value: ExpenseFormValue) => Promise<void>>()
+          .mockRejectedValueOnce(new Error(REFUSAL))
+          .mockResolvedValue(undefined)
+        const view = render(dialog('EUR', onSubmit))
+        await user.type(screen.getByLabelText(/^What was it for/), 'Pub lunch')
+        await user.type(amountField(), '4000')
+        await user.click(screen.getByRole('button', { name: 'Add expense' }))
+        await vi.waitFor(() => expect(onSubmit).toHaveBeenCalledOnce())
+        return { onSubmit, view }
+      }
+
+      it('keeps the digits, names the new currency on the amount and moves the currency control to it', async () => {
+        const user = hand()
+        const { view, onSubmit } = await refuseOnce(user)
+
+        view.rerender(dialog('JPY', onSubmit))
+
+        expect(await screen.findByDisplayValue('4000')).toBe(amountField())
+        expect(amountField().getAttribute('aria-invalid')).toBe('true')
+        expect(
+          screen.getByText(/budget currency of this trip is now JPY/),
+        ).toBeTruthy()
+        expect(
+          screen.getByRole('combobox', {
+            name: 'Currency',
+          }).textContent,
+        ).toContain('JPY')
+        expect(screen.queryByText(REFUSAL)).toBeNull()
       })
-      const view = render(dialog('EUR', onSubmit, stored))
-      await user.click(screen.getByRole('button', { name: 'Save changes' }))
-      await vi.waitFor(() => expect(onSubmit).toHaveBeenCalledOnce())
 
-      view.rerender(dialog('JPY', onSubmit, stored))
+      it('does not save the old digits until the reader has touched the amount, then sends them in the new currency', async () => {
+        const user = hand()
+        const { view, onSubmit } = await refuseOnce(user)
+        view.rerender(dialog('JPY', onSubmit))
+        await screen.findByDisplayValue('4000')
 
-      expect(await screen.findByText(/now JPY/)).toBeTruthy()
-      expect(amountField()).toHaveProperty('value', '')
-      expect(
-        screen.getByRole('button', { name: 'Save changes' }),
-      ).toHaveProperty('disabled', true)
-    })
+        const add = screen.getByRole('button', { name: 'Add expense' })
+        expect(add).toHaveProperty('disabled', true)
 
-    it('adopts the new currency once when it arrives before the refusal is handled', async () => {
-      const user = hand()
-      let rerender: (ui: ReactElement) => void = () => {}
-      const onSubmit = vi
-        .fn<(value: ExpenseFormValue) => Promise<void>>()
-        .mockImplementationOnce(async () => {
-          rerender(dialog('JPY', onSubmit))
-          throw new Error(REFUSAL)
+        await user.clear(amountField())
+        await user.type(amountField(), '4000')
+        expect(add).toHaveProperty('disabled', false)
+        await user.click(add)
+
+        await vi.waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(2))
+        expect(onSubmit.mock.calls[1]?.[0]).toMatchObject({
+          amountMinor: 4_000,
+          currency: 'JPY',
+          originalAmountMinor: null,
+          originalCurrency: null,
         })
-        .mockResolvedValue(undefined)
-      rerender = render(dialog('EUR', onSubmit)).rerender
-      await user.type(screen.getByLabelText(/^What was it for/), 'Pub lunch')
-      await user.type(amountField(), '4000')
-      await user.click(screen.getByRole('button', { name: 'Add expense' }))
+      })
 
-      expect(await screen.findByText(/now JPY/)).toBeTruthy()
-      await vi.waitFor(() => expect(document.activeElement).toBe(amountField()))
-      expect(amountField()).toHaveProperty('value', '4000')
-      expect(screen.queryByText('That did not save')).toBeNull()
-      expect(
-        screen.getByRole('button', { name: 'Add expense' }),
-      ).toHaveProperty('disabled', true)
+      it('stops naming the currency as soon as the amount is edited', async () => {
+        const user = hand()
+        const { view, onSubmit } = await refuseOnce(user)
+        view.rerender(dialog('JPY', onSubmit))
+        await screen.findByDisplayValue('4000')
+
+        await user.type(amountField(), '5')
+
+        expect(
+          screen.queryByText(/budget currency of this trip is now/),
+        ).toBeNull()
+      })
+
+      it('leaves a receipt currency the reader chose on purpose, and drops the converted figure that was in the old currency', async () => {
+        const onSubmit = vi
+          .fn<(value: ExpenseFormValue) => Promise<void>>()
+          .mockRejectedValueOnce(new Error(REFUSAL))
+        const user = hand()
+        const view = render(dialog('EUR', onSubmit))
+        await user.type(screen.getByLabelText(/^What was it for/), 'Pub lunch')
+        await pickCurrency(user, 'GBP')
+        await user.type(amountField(), '100.00')
+        await user.type(convertedField(), '115.00')
+        await user.click(screen.getByRole('button', { name: 'Add expense' }))
+        await vi.waitFor(() => expect(onSubmit).toHaveBeenCalledOnce())
+
+        view.rerender(dialog('JPY', onSubmit))
+
+        expect(await screen.findByDisplayValue('100.00')).toBe(amountField())
+        expect(
+          screen.getByRole('combobox', {
+            name: 'Currency',
+          }).textContent,
+        ).toContain('GBP')
+        expect(screen.getByLabelText(/^Converted to JPY/)).toHaveProperty(
+          'value',
+          '',
+        )
+        expect(
+          screen.getByText(/budget currency of this trip is now JPY/),
+        ).toBeTruthy()
+      })
+
+      it('takes the keyboard to the amount and says so in the dialog when the refreshed currency has not arrived', async () => {
+        const user = hand()
+        await refuseOnce(user)
+
+        await vi.waitFor(() =>
+          expect(document.activeElement).toBe(amountField()),
+        )
+        expect(screen.getByText('That did not save')).toBeTruthy()
+        expect(
+          screen.getByText(/current currency could not be confirmed/),
+        ).toBeTruthy()
+        expect(screen.queryByText(REFUSAL)).toBeNull()
+        expect(
+          screen.getByRole('button', { name: 'Add expense' }),
+        ).toHaveProperty('disabled', false)
+      })
+
+      it('keeps the stored receipt amount of a foreign-currency expense and only drops the converted figure', async () => {
+        const onSubmit = vi
+          .fn<(value: ExpenseFormValue) => Promise<void>>()
+          .mockRejectedValueOnce(new Error(REFUSAL))
+        const user = hand()
+        const stored = expenseRow({
+          amountMinor: 11_500,
+          currency: 'EUR',
+          originalAmountMinor: 10_000,
+          originalCurrency: 'GBP',
+          exchangeRate: 1.15,
+          shares: [
+            { userId: 'u1', shareMinor: 5_750, weight: 1, isSettled: false },
+            { userId: 'u2', shareMinor: 5_750, weight: 1, isSettled: false },
+          ],
+        })
+        const view = render(dialog('EUR', onSubmit, stored))
+        await user.click(screen.getByRole('button', { name: 'Save changes' }))
+        await vi.waitFor(() => expect(onSubmit).toHaveBeenCalledOnce())
+
+        view.rerender(dialog('JPY', onSubmit, stored))
+
+        expect(await screen.findByText(/now JPY/)).toBeTruthy()
+        expect(amountField()).toHaveProperty('value', '100.00')
+        expect(screen.getByLabelText(/^Converted to JPY/)).toHaveProperty(
+          'value',
+          '',
+        )
+      })
+
+      it('drops the stored digits of an edited expense once the trip has moved on, so they are not saved as new-currency figures', async () => {
+        const onSubmit = vi
+          .fn<(value: ExpenseFormValue) => Promise<void>>()
+          .mockRejectedValueOnce(new Error(REFUSAL))
+        const user = hand()
+        const stored = expenseRow({
+          amountMinor: 6_000,
+          currency: 'EUR',
+          shares: [
+            { userId: 'u1', shareMinor: 3_000, weight: 1, isSettled: false },
+            { userId: 'u2', shareMinor: 3_000, weight: 1, isSettled: false },
+          ],
+        })
+        const view = render(dialog('EUR', onSubmit, stored))
+        await user.click(screen.getByRole('button', { name: 'Save changes' }))
+        await vi.waitFor(() => expect(onSubmit).toHaveBeenCalledOnce())
+
+        view.rerender(dialog('JPY', onSubmit, stored))
+
+        expect(await screen.findByText(/now JPY/)).toBeTruthy()
+        expect(amountField()).toHaveProperty('value', '')
+        expect(
+          screen.getByRole('button', { name: 'Save changes' }),
+        ).toHaveProperty('disabled', true)
+      })
+
+      it('adopts the new currency once when it arrives before the refusal is handled', async () => {
+        const user = hand()
+        let rerender: (ui: ReactElement) => void = () => {}
+        const onSubmit = vi
+          .fn<(value: ExpenseFormValue) => Promise<void>>()
+          .mockImplementationOnce(async () => {
+            rerender(dialog('JPY', onSubmit))
+            throw new Error(REFUSAL)
+          })
+          .mockResolvedValue(undefined)
+        rerender = render(dialog('EUR', onSubmit)).rerender
+        await user.type(screen.getByLabelText(/^What was it for/), 'Pub lunch')
+        await user.type(amountField(), '4000')
+        await user.click(screen.getByRole('button', { name: 'Add expense' }))
+
+        expect(await screen.findByText(/now JPY/)).toBeTruthy()
+        await vi.waitFor(() =>
+          expect(document.activeElement).toBe(amountField()),
+        )
+        expect(amountField()).toHaveProperty('value', '4000')
+        expect(screen.queryByText('That did not save')).toBeNull()
+        expect(
+          screen.getByRole('button', { name: 'Add expense' }),
+        ).toHaveProperty('disabled', true)
+      })
     })
-  })
-})
+  },
+)
 
 describe('the split of an expense that names someone who has left the trip', () => {
   const DEPARTED: ReadonlyArray<CostsDepartedPerson> = [
@@ -606,7 +614,9 @@ describe('the split of an expense that names someone who has left the trip', () 
     })
 
     const row = screen
-      .getByRole('checkbox', { name: 'Include Removed traveller in this split' })
+      .getByRole('checkbox', {
+        name: 'Include Removed traveller in this split',
+      })
       .closest('li')
     expect(row?.textContent).toContain('Removed traveller')
   })
@@ -761,7 +771,12 @@ describe('the people a new line of money may name, once someone has left the wor
     },
   ]
   const deeBox = (): HTMLElement | null =>
-    screen.queryByRole('checkbox', { name: Costs['split.includeFor'].replace('{name}', Costs['person.removed']) })
+    screen.queryByRole('checkbox', {
+      name: Costs['split.includeFor'].replace(
+        '{name}',
+        Costs['person.removed'],
+      ),
+    })
 
   async function payerNames(
     user: ReturnType<typeof userEvent.setup>,
@@ -781,7 +796,9 @@ describe('the people a new line of money may name, once someone has left the wor
     expect(screen.getByRole('checkbox', { name: /Include Bo/ })).toBeTruthy()
     const names = await payerNames(user)
     expect(names.some((name) => name?.includes('Bo'))).toBe(true)
-    expect(names.some((name) => name?.includes(Costs['person.removed']))).toBe(false)
+    expect(names.some((name) => name?.includes(Costs['person.removed']))).toBe(
+      false,
+    )
 
     await user.keyboard('{Escape}')
     await user.type(screen.getByLabelText(/^What was it for/), 'Pub lunch')
@@ -807,9 +824,11 @@ describe('the people a new line of money may name, once someone has left the wor
     })
 
     expect(deeBox()?.getAttribute('aria-checked')).toBe('true')
-    expect((await payerNames(user)).some((name) => name?.includes(Costs['person.removed']))).toBe(
-      true,
-    )
+    expect(
+      (await payerNames(user)).some((name) =>
+        name?.includes(Costs['person.removed']),
+      ),
+    ).toBe(true)
   })
 
   it('keeps her in the split of an edited expense she shares but did not pay', () => {
@@ -839,9 +858,11 @@ describe('the people a new line of money may name, once someone has left the wor
       }),
     })
 
-    expect((await payerNames(user)).some((name) => name?.includes(Costs['person.removed']))).toBe(
-      true,
-    )
+    expect(
+      (await payerNames(user)).some((name) =>
+        name?.includes(Costs['person.removed']),
+      ),
+    ).toBe(true)
   })
 
   it('does not offer her on an edited expense that does not carry her', async () => {
@@ -856,9 +877,11 @@ describe('the people a new line of money may name, once someone has left the wor
     })
 
     expect(deeBox()).toBeNull()
-    expect((await payerNames(user)).some((name) => name?.includes(Costs['person.removed']))).toBe(
-      false,
-    )
+    expect(
+      (await payerNames(user)).some((name) =>
+        name?.includes(Costs['person.removed']),
+      ),
+    ).toBe(false)
   })
 })
 
@@ -1040,7 +1063,9 @@ describe('the expense dialog in the reader’s language (#1217)', () => {
     openIn(PL.locale, PL.messages)
 
     await user.click(
-      screen.getByRole('combobox', { name: copyOf(PL.messages, 'costs.field.currency') }),
+      screen.getByRole('combobox', {
+        name: copyOf(PL.messages, 'costs.field.currency'),
+      }),
     )
 
     expect(descriptionOf('EUR')).toBe('euro')
@@ -1112,7 +1137,9 @@ describe('the payer of an expense whose payer has left the trip', () => {
       departedPeople: [{ userId: 'u9', name: null, image: null }],
     })
 
-    expect(await payerOptions(user)).toContain('Removed traveller · Left the trip')
+    expect(await payerOptions(user)).toContain(
+      'Removed traveller · Left the trip',
+    )
   })
 
   it('offers a departed person on no new expense', async () => {

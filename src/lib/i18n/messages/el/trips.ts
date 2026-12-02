@@ -14,6 +14,7 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Δεν έχει προγραμματιστεί ακόμη',
   'gallery.publish.submit': 'Υποβολή για έλεγχο',
   'gallery.publish.loadFailed': 'Δεν ήταν δυνατή η φόρτωση της δημοσίευσης.',
   'gallery.publish.dialogTitle': 'Μοιραστείτε το ταξίδι με την κοινότητα',
@@ -552,6 +553,14 @@ const messages = {
     'Δεδομένα πρόγνωσης: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Δεδομένα: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Δεν υπάρχουν ακόμη ημέρες',
+  'plan.emptyDays.body':
+    'Με ημερομηνία αναχώρησης και επιστροφής για το {trip} εμφανίζεται εδώ μια στήλη για κάθε ημέρα, έτοιμη για τα μέρη που έχετε συλλέξει.',
+  'plan.picking.lead': 'Πατήστε στον χάρτη για να τοποθετήσετε',
+  'plan.picking.stop': 'Διακοπή τοποθέτησης αυτής της πινέζας',
+  'plan.pinsHint':
+    'Οι πινέζες ανήκουν στην ημέρα στην οποία ανήκουν. Σύρετε μια γραμμή για να τη μετακινήσετε.',
+  'plan.mapLabel': 'Χάρτης του {trip}',
   'plan.workspace.resizeItinerary': 'Αλλαγή πλάτους προγράμματος',
   'plan.workspace.resizePlaces': 'Αλλαγή πλάτους τοποθεσιών',
   'plan.workspace.toggleDay': 'Ανάπτυξη ή σύμπτυξη {day}',
@@ -694,6 +703,23 @@ const messages = {
     'Κάποιος άλλαξε τον σύνδεσμο. Εμφανίζεται ο τρέχων.',
   'invite.announce.recovered':
     'Εμφανίζονται οι τρέχουσες ρυθμίσεις του συνδέσμου. Ελέγξτε τις πριν από άλλη αλλαγή.',
+  'plan.dayDetail.label': 'Λεπτομέρειες για {day}',
+  'plan.dayDetail.minimise': 'Ελαχιστοποίηση λεπτομερειών ημέρας',
+  'plan.dayDetail.expand': 'Ανάπτυξη λεπτομερειών ημέρας',
+  'plan.dayDetail.close': 'Κλείσιμο λεπτομερειών ημέρας',
+  'plan.dayDetail.undated': 'Δεν έχουν οριστεί ημερομηνίες',
+  'plan.dayDetail.stays': 'Διαμονές',
+  'plan.dayDetail.addStay': 'Προσθήκη διαμονής',
+  'plan.dayDetail.noStay': 'Καμία διαμονή για αυτή την ημέρα',
+  'plan.dayDetail.noConfirmation': 'Χωρίς αριθμό επιβεβαίωσης',
+  'plan.dayDetail.notes': 'Σημειώσεις',
+  'plan.dayDetail.noNotes': 'Καμία σημείωση για αυτή την ημέρα',
+  'plan.dayDetail.reservations': 'Κρατήσεις',
+  'plan.dayDetail.noReservations': 'Καμία κράτηση για αυτή την ημέρα',
+  'plan.dayDetail.readError':
+    'Δεν ήταν δυνατή η φόρτωση των λεπτομερειών κρατήσεων.',
+  'plan.dayDetail.retry': 'Δοκιμή ξανά',
+  'plan.dayDetail.gone': 'Αυτή η ημέρα δεν είναι πλέον διαθέσιμη.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -76,7 +76,7 @@ Together with our seven application resources, the current runtime dictionary is
 | `share`      | `read` · `revoke`                                                                                                                          |
 | `provider`   | `read` · `configure`                                                                                                                       |
 | `sandcastle` | `read`                                                                                                                                     |
-| `release` | `review` · `publish` |
+| `release`    | `review` · `publish`                                                                                                                       |
 
 **The current runtime dictionary is closed at nine resources.** ADR 0051's `release` resource
 (`review`, `publish`) is implemented by the bounded local/preview persistence slice (#1873).
@@ -93,15 +93,15 @@ statement nobody in this document has ruled on.
 
 ### 1.2 What our seven application resources cover
 
-| Resource     | Tables it governs                                                    | `read`                                                                                                                              | `write`                                                                      | `publish` / `run` / `revoke`                                    |
-| ------------ | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| `catalog`    | `catalog_places`, `catalog_ingest`, `catalog_place_sources`          | See rows that are not `published` - the review queue, retired records, raw ingest payloads                                          | Create and update a catalogue record; promote, merge or reject an ingest row | `publish`: move a record's `status` to `published` or `retired` |
-| `pack`       | `place_packs`, `place_pack_places`                                   | See packs that are not `published`                                                                                                  | Create and update a pack, set its places and their order                     | `publish`: publish or retire a pack                             |
-| `source`     | `catalog_sources`, `catalog_runs`                                    | See sources and their run history                                                                                                   | -                                                                            | `run`: enable or disable a source, and start a run now          |
-| `share`      | `share_links` (every tenant's), through the moderation surface only  | The moderation list defined in §3.4, reached the one legal way §2.4 specifies                                                       | -                                                                            | `revoke`: stamp `revoked_at` on a share link                    |
-| `provider`   | `provider_registry`, `provider_usage`                                | Inspect provider controls and usage                                                                                                 | `configure`: change provider limits/policy                                   | -                                                               |
-| `sandcastle` | No table at all - the `SandcastleRegistry` Durable Object (ADR 0009) | The run registry as `/console/sandcastle` shows it: live runs, the issues each holds, orphaned WIP branches, recently finished runs | -                                                                            | -                                                               |
-| `release` | The seven shared content/release tables (ADR 0051) | Authenticated published whitelist; no separate read permission | `review`: import and approve exact source revisions or translations | `publish`: receipt, pointer and withdrawal transitions; no production caller in #1873 |
+| Resource     | Tables it governs                                                    | `read`                                                                                                                              | `write`                                                                      | `publish` / `run` / `revoke`                                                          |
+| ------------ | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `catalog`    | `catalog_places`, `catalog_ingest`, `catalog_place_sources`          | See rows that are not `published` - the review queue, retired records, raw ingest payloads                                          | Create and update a catalogue record; promote, merge or reject an ingest row | `publish`: move a record's `status` to `published` or `retired`                       |
+| `pack`       | `place_packs`, `place_pack_places`                                   | See packs that are not `published`                                                                                                  | Create and update a pack, set its places and their order                     | `publish`: publish or retire a pack                                                   |
+| `source`     | `catalog_sources`, `catalog_runs`                                    | See sources and their run history                                                                                                   | -                                                                            | `run`: enable or disable a source, and start a run now                                |
+| `share`      | `share_links` (every tenant's), through the moderation surface only  | The moderation list defined in §3.4, reached the one legal way §2.4 specifies                                                       | -                                                                            | `revoke`: stamp `revoked_at` on a share link                                          |
+| `provider`   | `provider_registry`, `provider_usage`                                | Inspect provider controls and usage                                                                                                 | `configure`: change provider limits/policy                                   | -                                                                                     |
+| `sandcastle` | No table at all - the `SandcastleRegistry` Durable Object (ADR 0009) | The run registry as `/console/sandcastle` shows it: live runs, the issues each holds, orphaned WIP branches, recently finished runs | -                                                                            | -                                                                                     |
+| `release`    | The seven shared content/release tables (ADR 0051)                   | Authenticated published whitelist; no separate read permission                                                                      | `review`: import and approve exact source revisions or translations          | `publish`: receipt, pointer and withdrawal transitions; no production caller in #1873 |
 
 A `published` catalogue or pack row needs **no** statement: it is readable by an entitled tenant
 through `src/server/catalog`, and readable without a session only through the whitelisted
@@ -923,20 +923,20 @@ Twelve columns, and this is the whole list. `docs/CATALOG.md` §2.12 depends on 
 not own it, and deliberately reproduces none of it: it points here for the columns, the indexes and
 the retention rather than restating them, so there is one list and it is this one.
 
-| Column          | Type                                                   | Null | Notes                                                                                                                                                                                       |
-| --------------- | ------------------------------------------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`            | `pk()`                                                 | no   | nanoid, house convention; deletion evidence uses `workspace-deletion:<deletionId>` to make retries unique                                                                                   |
-| `actor_user_id` | `userRef('actor_user_id')`                             | yes  | The human, or the owner of the MCP token. `NULL` only when `actor_kind = 'system'`                                                                                                          |
-| `actor_kind`    | text, `enumCheck()`                                    | no   | `human` · `agent` · `system`                                                                                                                                                                |
-| `actor_role`    | text                                                   | yes  | The platform role held **at the moment of the action**: `admin`, `curator` or `user`. `NULL` only when `actor_kind = 'system'`                                                              |
-| `token_id`      | text, FK → `staff_api_tokens.id`, `on delete restrict` | yes  | The credential the call arrived on. Non-`NULL` exactly when `actor_kind = 'agent'`, and `NULL` for every other kind                                                                         |
-| `action`        | text                                                   | no   | Lowercase dotted verb from the closed list in §4.2                                                                                                                                          |
+| Column          | Type                                                   | Null | Notes                                                                                                                                                                                                   |
+| --------------- | ------------------------------------------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`            | `pk()`                                                 | no   | nanoid, house convention; deletion evidence uses `workspace-deletion:<deletionId>` to make retries unique                                                                                               |
+| `actor_user_id` | `userRef('actor_user_id')`                             | yes  | The human, or the owner of the MCP token. `NULL` only when `actor_kind = 'system'`                                                                                                                      |
+| `actor_kind`    | text, `enumCheck()`                                    | no   | `human` · `agent` · `system`                                                                                                                                                                            |
+| `actor_role`    | text                                                   | yes  | The platform role held **at the moment of the action**: `admin`, `curator` or `user`. `NULL` only when `actor_kind = 'system'`                                                                          |
+| `token_id`      | text, FK → `staff_api_tokens.id`, `on delete restrict` | yes  | The credential the call arrived on. Non-`NULL` exactly when `actor_kind = 'agent'`, and `NULL` for every other kind                                                                                     |
+| `action`        | text                                                   | no   | Lowercase dotted verb from the closed list in §4.2                                                                                                                                                      |
 | `entity_type`   | text                                                   | no   | `catalog_place` · `catalog_ingest` · `place_pack` · `catalog_source` · `user` · `session` · `staff_api_token` · `share_link` · `provider` · `workspace` · `release`. The mapping to `action` is in §4.2 |
-| `entity_id`     | text                                                   | yes  | The row the action touched. `NULL` only for an action whose entity does not exist yet or no longer does                                                                                     |
-| `changes`       | text, JSON                                             | yes  | `{ before, after }` - the fields that moved, on both sides                                                                                                                                  |
-| `ip`            | text                                                   | yes  | The request IP, bounded (§4.1a). `NULL` for `system`                                                                                                                                        |
-| `user_agent`    | text                                                   | yes  | The request's `User-Agent` header and nothing else, bounded (§4.1a). `NULL` when the request sent none                                                                                      |
-| `created_at`    | `createdAt()`                                          | no   | Append time                                                                                                                                                                                 |
+| `entity_id`     | text                                                   | yes  | The row the action touched. `NULL` only for an action whose entity does not exist yet or no longer does                                                                                                 |
+| `changes`       | text, JSON                                             | yes  | `{ before, after }` - the fields that moved, on both sides                                                                                                                                              |
+| `ip`            | text                                                   | yes  | The request IP, bounded (§4.1a). `NULL` for `system`                                                                                                                                                    |
+| `user_agent`    | text                                                   | yes  | The request's `User-Agent` header and nothing else, bounded (§4.1a). `NULL` when the request sent none                                                                                                  |
+| `created_at`    | `createdAt()`                                          | no   | Append time                                                                                                                                                                                             |
 
 This shape adopts the change `docs/CATALOG.md` files as its §13.9 and sketches in its §2.12 - a
 real `token_id` foreign key in place of a token identity smuggled through `user_agent`. That
@@ -1085,19 +1085,19 @@ take the second; no third form exists.
 Everything before the verb fixes the `entity_type` written beside it, so §4.4's query never has to
 guess which prefix belongs to which table:
 
-| Action prefix        | `entity_type`     |
-| -------------------- | ----------------- |
-| `catalog_place.*`    | `catalog_place`   |
-| `catalog_ingest.*`   | `catalog_ingest`  |
-| `place_pack.*`       | `place_pack`      |
-| `catalog_source.*`   | `catalog_source`  |
-| `platform.user.*`    | `user`            |
-| `platform.session.*` | `session`         |
-| `platform.token.*`   | `staff_api_token` |
-| `platform.share.*`   | `share_link`      |
-| `platform.workspace.*` | `workspace` |
-| `provider.*`         | `provider`        |
-| `release.*`          | `release`         |
+| Action prefix          | `entity_type`     |
+| ---------------------- | ----------------- |
+| `catalog_place.*`      | `catalog_place`   |
+| `catalog_ingest.*`     | `catalog_ingest`  |
+| `place_pack.*`         | `place_pack`      |
+| `catalog_source.*`     | `catalog_source`  |
+| `platform.user.*`      | `user`            |
+| `platform.session.*`   | `session`         |
+| `platform.token.*`     | `staff_api_token` |
+| `platform.share.*`     | `share_link`      |
+| `platform.workspace.*` | `workspace`       |
+| `provider.*`           | `provider`        |
+| `release.*`            | `release`         |
 
 **The list is closed.** Every action this platform can ever write is below. A new action is an
 edit to this table, in the commit that adds the code that writes it.
@@ -1309,8 +1309,9 @@ The weekly `17 4 * * 1` slot also removes tenant rows strictly older than **400 
 (`TENANT_AUDIT_RETENTION_DAYS`, owner confirms), keeping the cutoff itself. Session-less,
 keyset-paged organisation-id discovery precedes tenant-scoped deletes by `created_at` alone.
 The system uses reserved placeholder `system:tenant-audit-retention` with role `member`, never
-an actual member's identity. Statements name at most 200 ids, with one 250-batch cap for the
-whole run. Counts (`deleted`, `batches`, `organizations`, `drained`) are structured logs;
+an actual member's identity. Statements name at most 200 ids. The module permits up to 250
+batches for the whole run; the shared weekly invocation supplies 200 to reserve D1 capacity
+for sibling jobs. Counts (`deleted`, `batches`, `organizations`, `drained`) are structured logs;
 `drained: false` is an error. No audit entry is written about retention itself.
 The trip history panel, overview activity list and action-count chart consequently stop showing
 activity older than 400 days once pruned. No UI setting changes this constant.

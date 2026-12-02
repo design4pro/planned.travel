@@ -14,6 +14,7 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Zatím nenaplánováno',
   'gallery.publish.submit': 'Odeslat ke kontrole',
   'gallery.publish.loadFailed': 'Publikaci se nepodařilo načíst.',
   'gallery.publish.dialogTitle': 'Sdílet tuto cestu s komunitou',
@@ -559,6 +560,14 @@ const messages = {
     'Data předpovědi: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Zdroj dat: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Zatím žádné dny',
+  'plan.emptyDays.body':
+    'Zadejte pro {trip} datum odjezdu a návratu a tady se objeví jeden sloupec na každý den, připravený pro místa, která jste si uložili.',
+  'plan.picking.lead': 'Klepnutím na mapu umístěte',
+  'plan.picking.stop': 'Zastavit umísťování tohoto špendlíku',
+  'plan.pinsHint':
+    'Špendlíky patří ke dni, ke kterému náleží. Přetažením řádku ho přesunete.',
+  'plan.mapLabel': 'Mapa: {trip}',
   'plan.workspace.resizeItinerary': 'Změnit šířku itineráře',
   'plan.workspace.resizePlaces': 'Změnit šířku míst',
   'plan.workspace.toggleDay': 'Rozbalit nebo sbalit {day}',
@@ -690,6 +699,22 @@ const messages = {
   'invite.refusal.changed': 'Někdo odkaz změnil. Zobrazuje se aktuální.',
   'invite.announce.recovered':
     'Zobrazují se aktuální nastavení odkazu. Před další změnou je zkontrolujte.',
+  'plan.dayDetail.label': 'Podrobnosti: {day}',
+  'plan.dayDetail.minimise': 'Sbalit podrobnosti dne',
+  'plan.dayDetail.expand': 'Rozbalit podrobnosti dne',
+  'plan.dayDetail.close': 'Zavřít podrobnosti dne',
+  'plan.dayDetail.undated': 'Data nejsou nastavena',
+  'plan.dayDetail.stays': 'Pobyty',
+  'plan.dayDetail.addStay': 'Přidat pobyt',
+  'plan.dayDetail.noStay': 'Pro tento den není pobyt',
+  'plan.dayDetail.noConfirmation': 'Bez čísla potvrzení',
+  'plan.dayDetail.notes': 'Poznámky',
+  'plan.dayDetail.noNotes': 'Pro tento den nejsou poznámky',
+  'plan.dayDetail.reservations': 'Rezervace',
+  'plan.dayDetail.noReservations': 'Pro tento den nejsou rezervace',
+  'plan.dayDetail.readError': 'Podrobnosti rezervací se nepodařilo načíst.',
+  'plan.dayDetail.retry': 'Zkusit znovu',
+  'plan.dayDetail.gone': 'Tento den již není dostupný.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

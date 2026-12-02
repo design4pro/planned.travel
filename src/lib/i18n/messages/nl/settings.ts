@@ -31,6 +31,32 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'Versiegeschiedenis',
+  'nav.releases.hint': 'Bekijk de verbeteringen',
+  'releases.title': 'Versiegeschiedenis',
+  'releases.description':
+    'Verbeteringen en oplossingen die in planned.travel zijn uitgebracht.',
+  'releases.version': 'Versie {version}',
+  'releases.shipped': 'Uitgebracht op {date}',
+  'releases.updated': 'Notities bijgewerkt op {date}',
+  'releases.features': 'Verbeteringen',
+  'releases.fixes': 'Oplossingen',
+  'releases.empty.title': 'Nog geen versienotities',
+  'releases.empty.body':
+    'Gepubliceerde verbeteringen en oplossingen verschijnen hier.',
+  'releases.error':
+    'De versiegeschiedenis kon niet worden geladen. Probeer het opnieuw.',
+  'releases.olderError':
+    'Oudere versies konden niet worden geladen. Je huidige lijst blijft beschikbaar.',
+  'releases.retry': 'Opnieuw proberen',
+  'releases.loading': 'Versiegeschiedenis laden…',
+  'releases.older': 'Oudere versies tonen',
+  'releases.fallback': 'Deze notities zijn beschikbaar in het Engels.',
+  'releases.loaded': {
+    one: 'Geladen oudere versies: {value}.',
+    other: 'Geladen oudere versies: {value}.',
+  },
+
   'workspace.invite.invite': 'Uitnodigen',
   'workspace.invite.resend': 'Opnieuw versturen',
   'workspace.invite.revoke': 'Intrekken',
@@ -71,7 +97,7 @@ const messages = {
   'nav.admin': 'Werkruimteconsole',
   'nav.admin.hint': 'Leden, uitnodigingen en recente activiteit',
   'nav.billing': 'Facturering',
-  'nav.billing.hint': 'Abonnement, plaatsen en facturen',
+  'nav.billing.hint': 'Abonnement, leden en facturen',
 
   /* ----------------------------------------------------------------- shared */
   'action.save': 'Wijzigingen opslaan',
@@ -656,11 +682,21 @@ const messages = {
   'passkeys.rename.failedFor': '{name}: {detail}',
   'passkeys.delete.action': '{name} verwijderen',
   'passkeys.delete.title': 'Deze toegangssleutel verwijderen?',
-  'passkeys.delete.body': 'Je kunt dan niet meer inloggen met {name}.',
+  'passkeys.delete.body':
+    'Je kunt dan niet meer op dit account inloggen met {name}.',
   'passkeys.delete.password': 'Wachtwoord',
   'passkeys.delete.passwordHint': 'Voer ter bevestiging je wachtwoord in.',
+  'passkeys.delete.unnamed': 'deze naamloze passkey',
+  'passkeys.delete.savedEntry':
+    'Op je apparaat of in je wachtwoordbeheerder kan een opgeslagen vermelding achterblijven.',
   'passkeys.delete.confirmOnly':
-    'Je account heeft geen wachtwoord. Bevestig dat je deze toegangssleutel wilt verwijderen.',
+    'Je kunt je andere ingestelde inlogmethoden blijven gebruiken. Om een passkey te verwijderen moet je onlangs zijn ingelogd. Bij een oudere sessie moet je opnieuw inloggen.',
+  'passkeys.delete.impersonated':
+    'Je kunt geen passkey verwijderen terwijl je namens een ander account werkt.',
+  'passkeys.delete.refreshed':
+    'Die passkey was niet beschikbaar. De lijst is vernieuwd.',
+  'passkeys.delete.unknown':
+    'De verwijdering kon niet worden bevestigd. De lijst met toegangssleutels is vernieuwd.',
   'passkeys.delete.confirm': 'Toegangssleutel verwijderen',
   'passkeys.delete.cancel': 'Annuleren',
   'passkeys.delete.wrongPassword': 'Dat wachtwoord klopt niet.',

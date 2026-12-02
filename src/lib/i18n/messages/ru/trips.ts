@@ -14,6 +14,7 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Пока не запланировано',
   'gallery.publish.submit': 'Отправить на проверку',
   'gallery.publish.loadFailed': 'Не удалось загрузить публикацию.',
   'gallery.publish.dialogTitle': 'Поделиться поездкой с сообществом',
@@ -566,6 +567,14 @@ const messages = {
     'Данные прогноза: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Данные: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Дней пока нет',
+  'plan.emptyDays.body':
+    'Укажите для {trip} даты отъезда и возвращения, и здесь появится колонка для каждого дня, готовая для собранных мест.',
+  'plan.picking.lead': 'Нажмите на карту, чтобы поставить',
+  'plan.picking.stop': 'Прекратить постановку этой метки',
+  'plan.pinsHint':
+    'Метки относятся к тому дню, к которому принадлежат. Перетащите строку, чтобы переместить её.',
+  'plan.mapLabel': 'Карта: {trip}',
   'plan.workspace.resizeItinerary': 'Изменить ширину маршрута',
   'plan.workspace.resizePlaces': 'Изменить ширину мест',
   'plan.workspace.toggleDay': 'Развернуть или свернуть {day}',
@@ -702,6 +711,22 @@ const messages = {
   'invite.refusal.changed': 'Кто-то изменил ссылку. Показана текущая.',
   'invite.announce.recovered':
     'Показаны текущие настройки ссылки. Проверьте их перед следующим изменением.',
+  'plan.dayDetail.label': 'Подробности: {day}',
+  'plan.dayDetail.minimise': 'Свернуть подробности дня',
+  'plan.dayDetail.expand': 'Развернуть подробности дня',
+  'plan.dayDetail.close': 'Закрыть подробности дня',
+  'plan.dayDetail.undated': 'Даты не заданы',
+  'plan.dayDetail.stays': 'Проживание',
+  'plan.dayDetail.addStay': 'Добавить проживание',
+  'plan.dayDetail.noStay': 'На этот день нет проживания',
+  'plan.dayDetail.noConfirmation': 'Нет номера подтверждения',
+  'plan.dayDetail.notes': 'Заметки',
+  'plan.dayDetail.noNotes': 'На этот день нет заметок',
+  'plan.dayDetail.reservations': 'Бронирования',
+  'plan.dayDetail.noReservations': 'На этот день нет бронирований',
+  'plan.dayDetail.readError': 'Не удалось загрузить подробности бронирований.',
+  'plan.dayDetail.retry': 'Повторить',
+  'plan.dayDetail.gone': 'Этот день больше недоступен.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

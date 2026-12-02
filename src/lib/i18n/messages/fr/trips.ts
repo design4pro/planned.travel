@@ -14,6 +14,7 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Pas encore planifié',
   'gallery.publish.submit': 'Soumettre pour révision',
   'gallery.publish.loadFailed': 'Nous n’avons pas pu charger la publication.',
   'gallery.publish.dialogTitle': 'Partager ce voyage avec la communauté',
@@ -564,6 +565,14 @@ const messages = {
     'Données de prévision : MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Données : NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Aucune journée pour le moment',
+  'plan.emptyDays.body':
+    'Renseignez une date de départ et de retour pour {trip} : une colonne par jour apparaît ici, prête pour les lieux que vous avez réunis.',
+  'plan.picking.lead': 'Touchez la carte pour placer',
+  'plan.picking.stop': 'Arrêter de placer cette épingle',
+  'plan.pinsHint':
+    'Les épingles indiquent le jour auquel elles appartiennent. Faites glisser une ligne pour la déplacer.',
+  'plan.mapLabel': 'Carte de {trip}',
   'plan.workspace.resizeItinerary': 'Redimensionner l’itinéraire',
   'plan.workspace.resizePlaces': 'Redimensionner les lieux',
   'plan.workspace.toggleDay': 'Déplier ou replier {day}',
@@ -703,6 +712,23 @@ const messages = {
     'Quelqu’un a modifié le lien. Le lien actuel est affiché.',
   'invite.announce.recovered':
     'Les paramètres actuels du lien sont affichés. Vérifiez-les avant toute autre modification.',
+  'plan.dayDetail.label': 'Détails de {day}',
+  'plan.dayDetail.minimise': 'Réduire les détails du jour',
+  'plan.dayDetail.expand': 'Développer les détails du jour',
+  'plan.dayDetail.close': 'Fermer les détails du jour',
+  'plan.dayDetail.undated': 'Dates non définies',
+  'plan.dayDetail.stays': 'Séjours',
+  'plan.dayDetail.addStay': 'Ajouter un séjour',
+  'plan.dayDetail.noStay': 'Aucun séjour pour ce jour',
+  'plan.dayDetail.noConfirmation': 'Aucun numéro de confirmation',
+  'plan.dayDetail.notes': 'Annotations',
+  'plan.dayDetail.noNotes': 'Aucune note pour ce jour',
+  'plan.dayDetail.reservations': 'Réservations',
+  'plan.dayDetail.noReservations': 'Aucune réservation pour ce jour',
+  'plan.dayDetail.readError':
+    'Impossible de charger les détails des réservations.',
+  'plan.dayDetail.retry': 'Réessayer',
+  'plan.dayDetail.gone': 'Ce jour n’est plus disponible.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

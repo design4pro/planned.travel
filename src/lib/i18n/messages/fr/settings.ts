@@ -31,6 +31,33 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/settings'
 
 const messages = {
+  'nav.releases': 'Historique des versions',
+  'nav.releases.hint': 'Découvrez les améliorations',
+  'releases.title': 'Historique des versions',
+  'releases.description':
+    'Améliorations et corrections publiées dans planned.travel.',
+  'releases.version': 'Version n° {version}',
+  'releases.shipped': 'Publiée le {date}',
+  'releases.updated': 'Notes mises à jour le {date}',
+  'releases.features': 'Améliorations',
+  'releases.fixes': 'Corrections',
+  'releases.empty.title': 'Aucune note de version pour le moment',
+  'releases.empty.body':
+    'Les améliorations et corrections publiées apparaîtront ici.',
+  'releases.error':
+    'Impossible de charger l’historique des versions. Réessayez.',
+  'releases.olderError':
+    'Impossible de charger les anciennes versions. Votre liste actuelle reste disponible.',
+  'releases.retry': 'Réessayer',
+  'releases.loading': 'Chargement de l’historique des versions…',
+  'releases.older': 'Afficher les anciennes versions',
+  'releases.fallback': 'Ces notes sont disponibles en anglais.',
+  'releases.loaded': {
+    one: 'Anciennes versions chargées : {value}.',
+    many: 'Anciennes versions chargées : {value}.',
+    other: 'Anciennes versions chargées : {value}.',
+  },
+
   'workspace.invite.invite': 'Inviter',
   'workspace.invite.resend': 'Renvoyer',
   'workspace.invite.revoke': 'Révoquer',
@@ -666,12 +693,22 @@ const messages = {
   'passkeys.rename.failedFor': '{name} : {detail}',
   'passkeys.delete.action': 'Supprimer {name}',
   'passkeys.delete.title': 'Supprimer cette clé d’accès ?',
-  'passkeys.delete.body': 'Vous ne pourrez plus vous connecter avec {name}.',
+  'passkeys.delete.body':
+    'Vous ne pourrez plus vous connecter à ce compte avec {name}.',
   'passkeys.delete.password': 'Mot de passe',
   'passkeys.delete.passwordHint':
     'Saisissez votre mot de passe pour confirmer.',
+  'passkeys.delete.unnamed': 'cette clé d’accès sans nom',
+  'passkeys.delete.savedEntry':
+    'Une entrée enregistrée peut rester sur votre appareil ou dans votre gestionnaire de mots de passe.',
   'passkeys.delete.confirmOnly':
-    'Votre compte n’a pas de mot de passe. Confirmez que vous voulez supprimer cette clé d’accès.',
+    'Vos autres méthodes de connexion configurées restent utilisables. Pour supprimer une clé d’accès, vous devez vous être connecté récemment. Si votre session est ancienne, vous devrez vous reconnecter.',
+  'passkeys.delete.impersonated':
+    'Vous ne pouvez pas supprimer une clé d’accès lorsque vous agissez au nom d’un autre compte.',
+  'passkeys.delete.refreshed':
+    'Cette clé d’accès n’était pas disponible. La liste a été actualisée.',
+  'passkeys.delete.unknown':
+    'La suppression n’a pas pu être confirmée. La liste des clés d’accès a été actualisée.',
   'passkeys.delete.confirm': 'Supprimer la clé d’accès',
   'passkeys.delete.cancel': 'Annuler',
   'passkeys.delete.wrongPassword': 'Ce mot de passe n’est pas le bon.',

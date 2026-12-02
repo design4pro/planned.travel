@@ -422,7 +422,8 @@ const messages = {
     'De werkruimte moet een eigenaar houden. Maak eerst een ander lid eigenaar.',
   'admin.members.role.notFound':
     'Deze persoon zit niet meer in de werkruimte. De lijst is vernieuwd.',
-  'admin.members.role.failed': 'De rol kon niet worden gewijzigd. Probeer het opnieuw.',
+  'admin.members.role.failed':
+    'De rol kon niet worden gewijzigd. Probeer het opnieuw.',
   'admin.members.role.demote.title': 'Je rol wijzigen?',
   'admin.members.role.demote.admin':
     'Je kunt geen werkruimte-eigenaars meer beheren. Alleen een andere eigenaar kan je rol herstellen.',

@@ -14,6 +14,7 @@ import type { TranslationOf } from '../../types'
 import type En from '../en/trips'
 
 const messages = {
+  'plan.placeDetail.unscheduled': 'Ще не заплановано',
   'gallery.publish.submit': 'Надіслати на перевірку',
   'gallery.publish.loadFailed': 'Не вдалося завантажити публікацію.',
   'gallery.publish.dialogTitle': 'Поділитися подорожжю зі спільнотою',
@@ -564,6 +565,14 @@ const messages = {
   'plan.weather.attribution.metNorway': 'Дані прогнозу: MET Norway, CC BY 4.0',
   'plan.weather.attribution.nasaPower':
     'Дані: NASA Langley Research Center POWER Project',
+  'plan.emptyDays.title': 'Днів ще немає',
+  'plan.emptyDays.body':
+    'Вкажіть для {trip} дати виїзду та повернення, і тут з’явиться колонка для кожного дня, готова для зібраних місць.',
+  'plan.picking.lead': 'Торкніться карти, щоб поставити',
+  'plan.picking.stop': 'Припинити постановку цієї мітки',
+  'plan.pinsHint':
+    'Мітки належать до дня, до якого прив’язані. Перетягніть рядок, щоб перемістити його.',
+  'plan.mapLabel': 'Карта: {trip}',
   'plan.workspace.resizeItinerary': 'Змінити ширину маршруту',
   'plan.workspace.resizePlaces': 'Змінити ширину місць',
   'plan.workspace.toggleDay': 'Розгорнути або згорнути {day}',
@@ -697,6 +706,22 @@ const messages = {
   'invite.refusal.changed': 'Хтось змінив посилання. Показано поточне.',
   'invite.announce.recovered':
     'Показано поточні налаштування посилання. Перевірте їх перед наступною зміною.',
+  'plan.dayDetail.label': 'Деталі: {day}',
+  'plan.dayDetail.minimise': 'Згорнути деталі дня',
+  'plan.dayDetail.expand': 'Розгорнути деталі дня',
+  'plan.dayDetail.close': 'Закрити деталі дня',
+  'plan.dayDetail.undated': 'Дати не задано',
+  'plan.dayDetail.stays': 'Проживання',
+  'plan.dayDetail.addStay': 'Додати проживання',
+  'plan.dayDetail.noStay': 'На цей день немає проживання',
+  'plan.dayDetail.noConfirmation': 'Немає номера підтвердження',
+  'plan.dayDetail.notes': 'Нотатки',
+  'plan.dayDetail.noNotes': 'На цей день немає нотаток',
+  'plan.dayDetail.reservations': 'Бронювання',
+  'plan.dayDetail.noReservations': 'На цей день немає бронювань',
+  'plan.dayDetail.readError': 'Не вдалося завантажити деталі бронювань.',
+  'plan.dayDetail.retry': 'Спробувати ще раз',
+  'plan.dayDetail.gone': 'Цей день більше недоступний.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
