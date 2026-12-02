@@ -225,6 +225,20 @@
       "when": 1794863225546,
       "tag": "0031_classy_black_crow",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "6",
+      "when": 1796236546510,
+      "tag": "0032_massive_marvex",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "6",
+      "when": 1796236555922,
+      "tag": "0033_clammy_victor_mancha",
+      "breakpoints": true
     }
   ]
 }

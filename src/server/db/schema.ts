@@ -294,6 +294,8 @@ export const TRANSPORT_STATUSES = [
   'cancelled',
   'completed',
 ] as const
+/** Providers a saved connection can come from; null means the traveller entered it. */
+export const TRANSPORT_SOURCES = ['here'] as const
 export const RESERVATION_TYPES = [
   'accommodation',
   'restaurant',
@@ -1242,9 +1244,14 @@ export const transports = sqliteTable(
     currency: currency(),
     notes: text('notes'),
     sortOrder: sortOrder(),
+    /** Where the connection came from. Null on a journey the traveller entered by hand. */
+    sourceProvider: text('source_provider'),
+    /** When the provider returned the connection; a HERE connection expires 30 days after it. */
+    retrievedAt: integer('retrieved_at', { mode: 'timestamp_ms' }),
     ...timestamps(),
   },
   (t) => [
+    enumCheck('transports_source_chk', t.sourceProvider, TRANSPORT_SOURCES),
     index('transports_org_trip_idx').on(t.organizationId, t.tripId),
     index('transports_trip_departure_idx').on(t.tripId, t.departureDate),
     index('transports_org_status_idx').on(t.organizationId, t.status),
