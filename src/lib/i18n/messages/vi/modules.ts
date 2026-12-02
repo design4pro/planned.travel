@@ -1373,6 +1373,22 @@ const messages = {
   'collections.leave.body': 'Các thay đổi trong bộ sưu tập sẽ bị mất.',
   'collections.leave.stay': 'Ở lại',
   'collections.leave.discard': 'Bỏ thay đổi và rời đi',
+  'lists.page.error': 'Không tải được danh sách',
+  'lists.page.noItems': 'Chưa có mục nào',
+  'lists.page.packedOf': 'Đã đóng gói {done}/{total}',
+  'lists.stat.packed': 'Đã đóng gói',
+  'lists.stat.ofTotal': 'trên {total}',
+  'lists.stat.nothingYet': 'Chưa có gì trong danh sách',
+  'lists.stat.percentOfEverything': '{percent} tổng số',
+  'lists.stat.lists': 'Danh sách',
+  'lists.stat.sharedList': { other: '{count} danh sách chung' },
+  'lists.stat.packWeight': 'Trọng lượng hành lý',
+  'lists.stat.noWeights': 'Chưa ghi trọng lượng',
+  'lists.stat.heaviest': 'nặng nhất: {name}',
+  'lists.stat.stillOpen': 'Còn lại',
+  'lists.stat.everythingPacked': 'Đã đóng gói hết',
+  'lists.stat.waitingToBeTicked': 'Mục đang chờ đánh dấu',
+  'lists.progress.everything': 'Tất cả, trên mọi danh sách',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1277,6 +1277,22 @@ const messages = {
   'collections.leave.body': '你对收藏集的更改将丢失。',
   'collections.leave.stay': '留下',
   'collections.leave.discard': '放弃更改并离开',
+  'lists.page.error': '无法加载清单',
+  'lists.page.noItems': '还没有条目',
+  'lists.page.packedOf': '已打包 {done}/{total}',
+  'lists.stat.packed': '已打包',
+  'lists.stat.ofTotal': '共 {total}',
+  'lists.stat.nothingYet': '清单上还没有内容',
+  'lists.stat.percentOfEverything': '占全部的 {percent}',
+  'lists.stat.lists': '清单',
+  'lists.stat.sharedList': { other: '{count} 个共享清单' },
+  'lists.stat.packWeight': '行李重量',
+  'lists.stat.noWeights': '尚未记录重量',
+  'lists.stat.heaviest': '最重：{name}',
+  'lists.stat.stillOpen': '未完成',
+  'lists.stat.everythingPacked': '全部已打包',
+  'lists.stat.waitingToBeTicked': '等待勾选的条目',
+  'lists.progress.everything': '所有清单的总计',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1427,6 +1427,25 @@ const messages = {
   'collections.leave.body': 'Koleksiyon değişiklikleriniz kaybolacak.',
   'collections.leave.stay': 'Kal',
   'collections.leave.discard': 'Değişiklikleri sil ve ayrıl',
+  'lists.page.error': 'Listeler yüklenemedi',
+  'lists.page.noItems': 'Henüz öğe yok',
+  'lists.page.packedOf': '{total} öğeden {done} tanesi paketlendi',
+  'lists.stat.packed': 'Paketlendi',
+  'lists.stat.ofTotal': 'toplam {total}',
+  'lists.stat.nothingYet': 'Listelerde henüz bir şey yok',
+  'lists.stat.percentOfEverything': 'Hepsinin {percent}',
+  'lists.stat.lists': 'Listeler',
+  'lists.stat.sharedList': {
+    one: '{count} paylaşılan liste',
+    other: '{count} paylaşılan liste',
+  },
+  'lists.stat.packWeight': 'Paket ağırlığı',
+  'lists.stat.noWeights': 'Kayıtlı ağırlık yok',
+  'lists.stat.heaviest': 'en ağır: {name}',
+  'lists.stat.stillOpen': 'Hâlâ açık',
+  'lists.stat.everythingPacked': 'Her şey paketlendi',
+  'lists.stat.waitingToBeTicked': 'İşaretlenmeyi bekleyen öğeler',
+  'lists.progress.everything': 'Hepsi, tüm listeler genelinde',
 } satisfies TranslationOf<typeof En>
 
 export default messages
