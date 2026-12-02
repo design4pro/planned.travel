@@ -1359,6 +1359,22 @@ const messages = {
   'collections.leave.body': 'コレクションへの変更は失われます。',
   'collections.leave.stay': 'ここに留まる',
   'collections.leave.discard': '変更を破棄して移動',
+  'lists.page.error': 'リストを読み込めませんでした',
+  'lists.page.noItems': 'まだ項目がありません',
+  'lists.page.packedOf': '{done} / {total} 梱包済み',
+  'lists.stat.packed': '梱包済み',
+  'lists.stat.ofTotal': '全{total}件',
+  'lists.stat.nothingYet': 'リストにはまだ何もありません',
+  'lists.stat.percentOfEverything': '全体の{percent}',
+  'lists.stat.lists': 'リスト',
+  'lists.stat.sharedList': { other: '共有リスト {count} 件' },
+  'lists.stat.packWeight': '荷物の重さ',
+  'lists.stat.noWeights': '重さの記録がありません',
+  'lists.stat.heaviest': '最も重い: {name}',
+  'lists.stat.stillOpen': '未完了',
+  'lists.stat.everythingPacked': 'すべて梱包済み',
+  'lists.stat.waitingToBeTicked': 'チェック待ちの項目',
+  'lists.progress.everything': 'すべてのリストの合計',
 } satisfies TranslationOf<typeof En>
 
 export default messages

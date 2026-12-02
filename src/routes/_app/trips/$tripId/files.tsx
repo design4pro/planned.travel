@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 import { requireFound } from '#/lib/absence'
-import { useTranslate } from '#/lib/i18n'
+import { useLocale, useTranslate } from '#/lib/i18n'
 import { FileImage, HardDrive, Ticket } from 'lucide-react'
 
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
@@ -16,6 +16,7 @@ import {
 } from '#/components/modules/files'
 import { PlacesPanel } from '#/components/modules/files/places-panel'
 import { Button, Card, Progress, StatCard } from '#/components/ui'
+import { formatNumber } from '#/lib/format'
 import { formatStorage } from '#/lib/plans'
 import { loadTripFiles } from '../../-server/trip'
 import { HeaderSkeleton, RowsSkeleton, StatsSkeleton } from '../../-ui/scaffold'
@@ -47,6 +48,7 @@ function FilesError({ error }: { error: Error }) {
 
 function FilesPage() {
   const t = useTranslate()
+  const locale = useLocale()
   const { export: exportId } = Route.useSearch()
   const exportHeading = useRef<HTMLDivElement>(null)
   const data = Route.useLoaderData()
@@ -131,7 +133,7 @@ function FilesPage() {
             caption={
               hasLimit
                 ? t('modules.files.storage.percentUsed', {
-                    percent: Math.round(ratio * 100),
+                    percent: formatNumber(Math.round(ratio * 100), locale),
                   })
                 : t('modules.files.storage.unlimited')
             }

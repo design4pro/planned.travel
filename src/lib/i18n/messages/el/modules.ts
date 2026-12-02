@@ -1468,6 +1468,25 @@ const messages = {
   'collections.leave.body': 'Οι αλλαγές στη συλλογή σας θα χαθούν.',
   'collections.leave.stay': 'Παραμονή',
   'collections.leave.discard': 'Απόρριψη και έξοδος',
+  'lists.page.error': 'Οι λίστες δεν φορτώθηκαν',
+  'lists.page.noItems': 'Δεν υπάρχουν στοιχεία ακόμα',
+  'lists.page.packedOf': '{done} από {total} συσκευασμένα',
+  'lists.stat.packed': 'Συσκευασμένα',
+  'lists.stat.ofTotal': 'από {total}',
+  'lists.stat.nothingYet': 'Δεν υπάρχει τίποτα στις λίστες ακόμα',
+  'lists.stat.percentOfEverything': '{percent} από όλα',
+  'lists.stat.lists': 'Λίστες',
+  'lists.stat.sharedList': {
+    one: '{count} κοινή λίστα',
+    other: '{count} κοινές λίστες',
+  },
+  'lists.stat.packWeight': 'Βάρος αποσκευών',
+  'lists.stat.noWeights': 'Δεν έχει καταγραφεί βάρος',
+  'lists.stat.heaviest': 'το βαρύτερο: {name}',
+  'lists.stat.stillOpen': 'Ακόμα ανοιχτά',
+  'lists.stat.everythingPacked': 'Όλα συσκευασμένα',
+  'lists.stat.waitingToBeTicked': 'Στοιχεία που περιμένουν να σημειωθούν',
+  'lists.progress.everything': 'Όλα, σε όλες τις λίστες',
 } satisfies TranslationOf<typeof En>
 
 export default messages

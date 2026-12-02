@@ -1521,6 +1521,27 @@ const messages = {
   'collections.leave.body': 'Změny kolekce budou ztraceny.',
   'collections.leave.stay': 'Zůstat',
   'collections.leave.discard': 'Zahodit a odejít',
+  'lists.page.error': 'Seznamy se nepodařilo načíst',
+  'lists.page.noItems': 'Zatím žádné položky',
+  'lists.page.packedOf': '{done} z {total} sbaleno',
+  'lists.stat.packed': 'Sbaleno',
+  'lists.stat.ofTotal': 'z {total}',
+  'lists.stat.nothingYet': 'Na seznamech zatím nic není',
+  'lists.stat.percentOfEverything': '{percent} ze všeho',
+  'lists.stat.lists': 'Seznamy',
+  'lists.stat.sharedList': {
+    one: '{count} sdílený seznam',
+    few: '{count} sdílené seznamy',
+    many: '{count} sdíleného seznamu',
+    other: '{count} sdílených seznamů',
+  },
+  'lists.stat.packWeight': 'Hmotnost balení',
+  'lists.stat.noWeights': 'Hmotnosti nejsou zaznamenány',
+  'lists.stat.heaviest': 'nejtěžší: {name}',
+  'lists.stat.stillOpen': 'Stále otevřeno',
+  'lists.stat.everythingPacked': 'Vše sbaleno',
+  'lists.stat.waitingToBeTicked': 'Položky čekají na odškrtnutí',
+  'lists.progress.everything': 'Vše napříč všemi seznamy',
 } satisfies TranslationOf<typeof En>
 
 export default messages

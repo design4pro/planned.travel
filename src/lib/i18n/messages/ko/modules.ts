@@ -1341,6 +1341,22 @@ const messages = {
   'collections.leave.body': '컬렉션 변경 사항이 사라집니다.',
   'collections.leave.stay': '머무르기',
   'collections.leave.discard': '변경 사항을 버리고 나가기',
+  'lists.page.error': '목록을 불러오지 못했습니다',
+  'lists.page.noItems': '아직 항목이 없습니다',
+  'lists.page.packedOf': '{total}개 중 {done}개 챙김',
+  'lists.stat.packed': '챙김',
+  'lists.stat.ofTotal': '전체 {total}개',
+  'lists.stat.nothingYet': '목록에 아직 아무것도 없습니다',
+  'lists.stat.percentOfEverything': '전체의 {percent}',
+  'lists.stat.lists': '목록',
+  'lists.stat.sharedList': { other: '공유 목록 {count}개' },
+  'lists.stat.packWeight': '짐 무게',
+  'lists.stat.noWeights': '기록된 무게가 없습니다',
+  'lists.stat.heaviest': '가장 무거운 목록: {name}',
+  'lists.stat.stillOpen': '아직 남은 항목',
+  'lists.stat.everythingPacked': '모두 챙겼습니다',
+  'lists.stat.waitingToBeTicked': '체크를 기다리는 항목',
+  'lists.progress.everything': '모든 목록에 걸친 전체',
 } satisfies TranslationOf<typeof En>
 
 export default messages
