@@ -133,3 +133,87 @@ describe('the shipped i18n source', () => {
     )
   })
 })
+
+/**
+ * Trip UI copy reaches the screen only through `t()`, so the 23-locale catalogue
+ * is the one place a sentence can be translated. A literal in a copy prop or a
+ * bare sentence in JSX text bypasses it silently: every locale but English
+ * shows the English string, and the parity test cannot see it.
+ *
+ * The check is a line scan, not a parser, so it is deliberately narrow: copy
+ * props holding a string literal, and JSX text lines that read as a sentence.
+ * Each entry in `KNOWN_UNCATALOGUED` is a literal still waiting to move; the
+ * list is a ratchet, so an entry that no longer matches must be removed.
+ */
+const TRIP_UI_ROOT = join(process.cwd(), 'src', 'routes', '_app', 'trips')
+
+const COPY_PROP =
+  /\b(?:label|placeholder|aria-label|title|hint|alt|emptyText|description)=(?:"([^"{}]*[A-Za-z]{2}[^"{}]*)"|\{\s*(["'])([^"']*[A-Za-z]{2}[^"']*)\2\s*\})/g
+const SENTENCE_TEXT = /^\s*[A-Z][a-z]+(?: [a-zA-Z'’,-]+)+[.!?]?\s*$/
+
+/**
+ * `path relative to the trips route:literal` pairs that predate the gate. Phase 2
+ * of #666 (PR #1983) moves these; remove the entries when it lands.
+ */
+const KNOWN_UNCATALOGUED: ReadonlyArray<string> = [
+  '$tripId/lists.tsx:The lists did not load',
+  '$tripId/lists.tsx:Lists',
+  '$tripId/lists.tsx:Packed',
+  '$tripId/lists.tsx:Pack weight',
+  '$tripId/lists.tsx:Still open',
+  '$tripId/lists.tsx:Everything, across every list',
+]
+
+function tripUiSources(directory: string): Array<string> {
+  return readdirSync(directory, { recursive: true })
+    .map(String)
+    .filter(
+      (name) =>
+        name.endsWith('.tsx') &&
+        !name.includes('__tests__') &&
+        !name.endsWith('.test.tsx'),
+    )
+    .map((name) => join(directory, name))
+}
+
+function uncataloguedCopy(): Array<string> {
+  const found: Array<string> = []
+  for (const path of tripUiSources(TRIP_UI_ROOT)) {
+    const relative = path
+      .slice(TRIP_UI_ROOT.length + 1)
+      .split(sep)
+      .join('/')
+    const source = readFileSync(path, 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      (block) => block.replace(/[^\n]/g, ' '),
+    )
+    for (const line of source.split('\n').filter((l) => !COMMENT.test(l))) {
+      for (const match of line.matchAll(COPY_PROP)) {
+        found.push(`${relative}:${match[1] ?? match[3]}`)
+      }
+      if (SENTENCE_TEXT.test(line)) found.push(`${relative}:${line.trim()}`)
+    }
+  }
+  return found.sort()
+}
+
+describe('trip UI copy', () => {
+  it('reaches the screen through the catalogue, not a literal', () => {
+    const offenders = uncataloguedCopy().filter(
+      (entry) => !KNOWN_UNCATALOGUED.includes(entry),
+    )
+    expect(
+      offenders,
+      'hardcoded trip copy: add the key to every locale under messages/*/trips.ts or modules.ts and render it with t()',
+    ).toEqual([])
+  })
+
+  it('drops a known literal from the ratchet once it has moved', () => {
+    const present = new Set(uncataloguedCopy())
+    const stale = KNOWN_UNCATALOGUED.filter((entry) => !present.has(entry))
+    expect(
+      stale,
+      'remove these entries from KNOWN_UNCATALOGUED: the copy is catalogued now',
+    ).toEqual([])
+  })
+})
