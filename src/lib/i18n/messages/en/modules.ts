@@ -1624,6 +1624,25 @@ const messages = {
   'collections.leave.body': 'Your collection changes will be lost.',
   'collections.leave.stay': 'Stay',
   'collections.leave.discard': 'Discard and leave',
+  'lists.page.error': 'The lists did not load',
+  'lists.page.noItems': 'No items yet',
+  'lists.page.packedOf': '{done} of {total} packed',
+  'lists.stat.packed': 'Packed',
+  'lists.stat.ofTotal': 'of {total}',
+  'lists.stat.nothingYet': 'Nothing on the lists yet',
+  'lists.stat.percentOfEverything': '{percent} of everything',
+  'lists.stat.lists': 'Lists',
+  'lists.stat.sharedList': {
+    one: '{count} shared list',
+    other: '{count} shared lists',
+  },
+  'lists.stat.packWeight': 'Pack weight',
+  'lists.stat.noWeights': 'No weights recorded',
+  'lists.stat.heaviest': 'heaviest: {name}',
+  'lists.stat.stillOpen': 'Still open',
+  'lists.stat.everythingPacked': 'Everything is packed',
+  'lists.stat.waitingToBeTicked': 'Items waiting to be ticked',
+  'lists.progress.everything': 'Everything, across every list',
 } as const satisfies NamespaceMessages
 
 export default messages

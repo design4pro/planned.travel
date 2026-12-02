@@ -1277,6 +1277,22 @@ const messages = {
   'collections.leave.body': '你對收藏集的變更將遺失。',
   'collections.leave.stay': '留下',
   'collections.leave.discard': '捨棄變更並離開',
+  'lists.page.error': '無法載入清單',
+  'lists.page.noItems': '還沒有項目',
+  'lists.page.packedOf': '已打包 {done}/{total}',
+  'lists.stat.packed': '已打包',
+  'lists.stat.ofTotal': '共 {total}',
+  'lists.stat.nothingYet': '清單上還沒有內容',
+  'lists.stat.percentOfEverything': '佔全部的 {percent}',
+  'lists.stat.lists': '清單',
+  'lists.stat.sharedList': { other: '{count} 個共享清單' },
+  'lists.stat.packWeight': '行李重量',
+  'lists.stat.noWeights': '尚未記錄重量',
+  'lists.stat.heaviest': '最重：{name}',
+  'lists.stat.stillOpen': '未完成',
+  'lists.stat.everythingPacked': '全部已打包',
+  'lists.stat.waitingToBeTicked': '等待勾選的項目',
+  'lists.progress.everything': '所有清單的總計',
 } satisfies TranslationOf<typeof En>
 
 export default messages

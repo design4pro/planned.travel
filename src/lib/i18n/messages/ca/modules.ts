@@ -1507,6 +1507,26 @@ const messages = {
   'collections.leave.body': 'Es perdran els canvis de la col·lecció.',
   'collections.leave.stay': 'Queda’t',
   'collections.leave.discard': 'Descarta i surt',
+  'lists.page.error': "No s'han pogut carregar les llistes",
+  'lists.page.noItems': 'Encara no hi ha elements',
+  'lists.page.packedOf': '{done} de {total} empaquetats',
+  'lists.stat.packed': 'Empaquetats',
+  'lists.stat.ofTotal': 'de {total}',
+  'lists.stat.nothingYet': 'Encara no hi ha res a les llistes',
+  'lists.stat.percentOfEverything': '{percent} del total',
+  'lists.stat.lists': 'Llistes',
+  'lists.stat.sharedList': {
+    one: '{count} llista compartida',
+    many: '{count} llistes compartides',
+    other: '{count} llistes compartides',
+  },
+  'lists.stat.packWeight': 'Pes de la motxilla',
+  'lists.stat.noWeights': "No s'ha registrat cap pes",
+  'lists.stat.heaviest': 'el més pesant: {name}',
+  'lists.stat.stillOpen': 'Encara pendents',
+  'lists.stat.everythingPacked': 'Tot empaquetat',
+  'lists.stat.waitingToBeTicked': 'Elements pendents de marcar',
+  'lists.progress.everything': 'Tot, a totes les llistes',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1444,6 +1444,25 @@ const messages = {
   'collections.leave.body': 'A gyűjtemény módosításai elvesznek.',
   'collections.leave.stay': 'Maradás',
   'collections.leave.discard': 'Elvetés és kilépés',
+  'lists.page.error': 'A listák betöltése nem sikerült',
+  'lists.page.noItems': 'Még nincsenek elemek',
+  'lists.page.packedOf': '{done} / {total} becsomagolva',
+  'lists.stat.packed': 'Becsomagolva',
+  'lists.stat.ofTotal': 'összesen {total}',
+  'lists.stat.nothingYet': 'Még semmi sincs a listákon',
+  'lists.stat.percentOfEverything': '{percent} az összesből',
+  'lists.stat.lists': 'Listák',
+  'lists.stat.sharedList': {
+    one: '{count} megosztott lista',
+    other: '{count} megosztott lista',
+  },
+  'lists.stat.packWeight': 'Csomag súlya',
+  'lists.stat.noWeights': 'Nincs rögzített súly',
+  'lists.stat.heaviest': 'legnehezebb: {name}',
+  'lists.stat.stillOpen': 'Még nyitott',
+  'lists.stat.everythingPacked': 'Minden be van csomagolva',
+  'lists.stat.waitingToBeTicked': 'Pipálásra váró elemek',
+  'lists.progress.everything': 'Minden, az összes listán át',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1457,6 +1457,25 @@ const messages = {
   'collections.leave.body': 'Je wijzigingen aan de collectie gaan verloren.',
   'collections.leave.stay': 'Blijven',
   'collections.leave.discard': 'Verwerpen en verlaten',
+  'lists.page.error': 'De lijsten konden niet worden geladen',
+  'lists.page.noItems': 'Nog geen items',
+  'lists.page.packedOf': '{done} van {total} ingepakt',
+  'lists.stat.packed': 'Ingepakt',
+  'lists.stat.ofTotal': 'van {total}',
+  'lists.stat.nothingYet': 'Nog niets op de lijsten',
+  'lists.stat.percentOfEverything': '{percent} van alles',
+  'lists.stat.lists': 'Lijsten',
+  'lists.stat.sharedList': {
+    one: '{count} gedeelde lijst',
+    other: '{count} gedeelde lijsten',
+  },
+  'lists.stat.packWeight': 'Pakgewicht',
+  'lists.stat.noWeights': 'Geen gewichten vastgelegd',
+  'lists.stat.heaviest': 'zwaarst: {name}',
+  'lists.stat.stillOpen': 'Nog open',
+  'lists.stat.everythingPacked': 'Alles ingepakt',
+  'lists.stat.waitingToBeTicked': 'Items wachten op een vinkje',
+  'lists.progress.everything': 'Alles, over alle lijsten heen',
 } satisfies TranslationOf<typeof En>
 
 export default messages

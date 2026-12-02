@@ -1431,6 +1431,25 @@ const messages = {
   'collections.leave.body': 'Dina ändringar i samlingen går förlorade.',
   'collections.leave.stay': 'Stanna',
   'collections.leave.discard': 'Kasta ändringar och lämna',
+  'lists.page.error': 'Listorna kunde inte laddas',
+  'lists.page.noItems': 'Inga objekt ännu',
+  'lists.page.packedOf': '{done} av {total} packade',
+  'lists.stat.packed': 'Packade',
+  'lists.stat.ofTotal': 'av {total}',
+  'lists.stat.nothingYet': 'Inget på listorna ännu',
+  'lists.stat.percentOfEverything': '{percent} av allt',
+  'lists.stat.lists': 'Listor',
+  'lists.stat.sharedList': {
+    one: '{count} delad lista',
+    other: '{count} delade listor',
+  },
+  'lists.stat.packWeight': 'Packvikt',
+  'lists.stat.noWeights': 'Ingen vikt registrerad',
+  'lists.stat.heaviest': 'tyngst: {name}',
+  'lists.stat.stillOpen': 'Fortfarande öppet',
+  'lists.stat.everythingPacked': 'Allt packat',
+  'lists.stat.waitingToBeTicked': 'Objekt som väntar på att bockas av',
+  'lists.progress.everything': 'Allt, över alla listor',
 } satisfies TranslationOf<typeof En>
 
 export default messages

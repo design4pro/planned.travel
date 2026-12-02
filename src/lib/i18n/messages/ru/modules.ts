@@ -1532,6 +1532,27 @@ const messages = {
   'collections.leave.body': 'Изменения в коллекции будут потеряны.',
   'collections.leave.stay': 'Остаться',
   'collections.leave.discard': 'Отменить изменения и выйти',
+  'lists.page.error': 'Не удалось загрузить списки',
+  'lists.page.noItems': 'Пока нет элементов',
+  'lists.page.packedOf': 'Упаковано {done} из {total}',
+  'lists.stat.packed': 'Упаковано',
+  'lists.stat.ofTotal': 'из {total}',
+  'lists.stat.nothingYet': 'В списках пока пусто',
+  'lists.stat.percentOfEverything': '{percent} от всего',
+  'lists.stat.lists': 'Списки',
+  'lists.stat.sharedList': {
+    one: '{count} общий список',
+    few: '{count} общих списка',
+    many: '{count} общих списков',
+    other: '{count} общих списка',
+  },
+  'lists.stat.packWeight': 'Вес снаряжения',
+  'lists.stat.noWeights': 'Веса не записаны',
+  'lists.stat.heaviest': 'самый тяжёлый: {name}',
+  'lists.stat.stillOpen': 'Ещё не готово',
+  'lists.stat.everythingPacked': 'Всё упаковано',
+  'lists.stat.waitingToBeTicked': 'Пункты, ждущие отметки',
+  'lists.progress.everything': 'Всё, по всем спискам',
 } satisfies TranslationOf<typeof En>
 
 export default messages
