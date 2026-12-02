@@ -25,6 +25,7 @@ import {
   sum,
 } from 'drizzle-orm'
 import { z } from 'zod'
+import type { TRANSPORT_SOURCES } from '#/server/db/schema'
 import {
   TRANSPORT_MODES,
   TRANSPORT_STATUSES,
@@ -852,6 +853,12 @@ export const saveTransportInput = z.object({
 })
 export type SaveTransportInput = z.input<typeof saveTransportInput>
 
+/** Where a saved journey's connection came from, stamped by the server on a provider save only. */
+export type TransportProvenance = {
+  sourceProvider: (typeof TRANSPORT_SOURCES)[number]
+  retrievedAt: Date
+}
+
 /**
  * How far from the server's clock the time prefix of a client-minted Transport id may lie, in
  * either direction. Lists order by sort order and then by `id`, so a prefix the client forged would
@@ -915,6 +922,7 @@ function requireNewTitle(title: string | undefined): string {
 export async function saveTransport(
   scope: TenantScope,
   input: SaveTransportInput,
+  provenance: TransportProvenance | null = null,
 ): Promise<SavedTransport> {
   const { tripId, transportId, intent, record, chain, expectedTripCurrency } =
     saveTransportInput.parse(input)
@@ -957,7 +965,12 @@ export async function saveTransport(
     previousLegs,
   )
   // An omitted field is left out of the update's `SET`, so it keeps the stored value.
-  const values = { ...definedOnly(record), ...endpoints }
+  // Provenance comes from the server, never the client record, so a traveller cannot mark a row as a HERE connection.
+  const values = {
+    ...definedOnly(record),
+    ...endpoints,
+    ...(provenance ?? {}),
+  }
 
   await requireDayPair(
     scope,
@@ -1227,26 +1240,31 @@ export async function saveSearchedConnection(
     throw new TransportRefusalError()
   }
 
-  return saveTransport(scope, {
-    tripId: values.tripId,
-    expectedTripCurrency: values.expectedTripCurrency,
-    transportId: existing?.id ?? newId(),
-    intent: existing === null ? 'create' : 'edit',
-    record:
-      existing === null
-        ? {
-            mode: values.mode,
-            title: values.title,
-            priceMinor: values.priceMinor,
-            currency: values.currency,
-          }
-        : {},
-    chain: {
-      stations: values.stations,
-      legs:
+  return saveTransport(
+    scope,
+    {
+      tripId: values.tripId,
+      expectedTripCurrency: values.expectedTripCurrency,
+      transportId: existing?.id ?? newId(),
+      intent: existing === null ? 'create' : 'edit',
+      record:
         existing === null
-          ? values.legs
-          : await carryAnchors(scope, existing, values.legs),
+          ? {
+              mode: values.mode,
+              title: values.title,
+              priceMinor: values.priceMinor,
+              currency: values.currency,
+            }
+          : {},
+      chain: {
+        stations: values.stations,
+        legs:
+          existing === null
+            ? values.legs
+            : await carryAnchors(scope, existing, values.legs),
+      },
     },
-  })
+    // Every connection this path saves came from a provider search, so a re-search refreshes its clock.
+    { sourceProvider: 'here', retrievedAt: new Date() },
+  )
 }

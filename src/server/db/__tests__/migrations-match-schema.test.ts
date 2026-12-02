@@ -49,7 +49,6 @@ const DEPLOYED_WITHOUT_ON_DELETE: ReadonlyArray<string> = [
   'day_accommodations.reservation_id',
   'expenses.cost_category_id',
   'reservations.expense_id',
-  'transports.arrival_day_id',
 ]
 
 /** `read` applied to every table of `sqlite`, keyed by table name, so a failure names the table. */

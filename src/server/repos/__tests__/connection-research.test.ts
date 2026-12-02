@@ -677,3 +677,59 @@ describe('a saved connection that is searched again', () => {
     })
   })
 })
+
+describe('the provenance of a saved connection', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+  let tripId: string
+
+  beforeEach(async () => {
+    harness = await createHarness()
+    tenant = await harness.seedTenant('provenance')
+    const trip = await createTrip(tenant.scope, {
+      title: 'Sanyo line',
+      startDate: '2026-04-10',
+      endDate: '2026-04-14',
+      currency: 'JPY',
+    })
+    tripId = trip.id
+  })
+
+  afterEach(() => {
+    harness.close()
+  })
+
+  it('records HERE as the source and the retrieval time on a searched connection', async () => {
+    const before = Date.now()
+    const saved = await saveSearchedConnection(tenant.scope, {
+      tripId,
+      mode: 'train',
+      title: 'Osaka to Tokyo',
+      stations: [OSAKA, TOKYO],
+      legs: [{}],
+    })
+    const row = await getTransport(tenant.scope, saved.transport.id)
+    expect(row?.sourceProvider).toBe('here')
+    expect(row?.retrievedAt).not.toBeNull()
+    expect(row!.retrievedAt!.getTime()).toBeGreaterThanOrEqual(before)
+  })
+
+  it('leaves the source empty on a connection entered by hand', async () => {
+    const saved = await saveSearchedConnection(tenant.scope, {
+      tripId,
+      mode: 'train',
+      title: 'Osaka to Tokyo',
+      stations: [OSAKA, TOKYO],
+      legs: [{}],
+    })
+    const manual = await createTransport(tenant.scope, {
+      tripId,
+      mode: 'train',
+      title: 'Hand-entered',
+    })
+    expect(saved.transport.sourceProvider).toBe('here')
+    const row = await getTransport(tenant.scope, manual.id)
+    expect(row?.sourceProvider).toBeNull()
+    expect(row?.retrievedAt).toBeNull()
+  })
+})
