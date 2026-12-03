@@ -11,6 +11,7 @@ import {
   matchesOwner,
   progressOf,
   selectAllState,
+  weightSummary,
 } from '../list-utils'
 
 import type { ListItemLike } from '../list-utils'
@@ -244,5 +245,25 @@ describe('selectAllState', () => {
 
   it('is unchecked for an empty list rather than mixed', () => {
     expect(selectAllState([])).toBe(false)
+  })
+
+  it('says nothing about weight until something is packed or a limit is set', () => {
+    expect(weightSummary(0, null, 'en')).toBeNull()
+  })
+
+  it('reads the packed weight alone when there is no limit', () => {
+    expect(weightSummary(2500, null, 'en')).toEqual({
+      key: 'modules.lists.weight.packed',
+      params: { weight: '2.5 kg' },
+    })
+  })
+
+  it('switches to the over key once the packed weight passes the limit', () => {
+    expect(weightSummary(5000, 4000, 'en')?.key).toBe(
+      'modules.lists.weight.packedOfOver',
+    )
+    expect(weightSummary(4000, 4000, 'en')?.key).toBe(
+      'modules.lists.weight.packedOf',
+    )
   })
 })

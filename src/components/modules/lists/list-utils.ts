@@ -9,7 +9,8 @@
  * screen resolves them. That keeps this file pure and free of English.
  */
 
-import type { MessageKey } from '#/lib/i18n'
+import { formatWeight } from '#/lib/format'
+import type { Locale, MessageKey } from '#/lib/i18n'
 
 export interface ListItemLike {
   readonly id: string
@@ -211,4 +212,38 @@ export function selectAllState(
     return false
   }
   return done === items.length ? true : 'indeterminate'
+}
+
+/**
+ * The weight line under a packing list: what is packed, and against which
+ * limit if there is one. `null` means there is nothing to say yet: no weight
+ * packed and no limit set.
+ */
+export function weightSummary(
+  weightGrams: number,
+  weightLimitGrams: number | null,
+  locale: Locale,
+): {
+  readonly key: MessageKey
+  readonly params: Record<string, string>
+} | null {
+  if (weightGrams === 0 && weightLimitGrams === null) {
+    return null
+  }
+  const overLimit = weightLimitGrams !== null && weightGrams > weightLimitGrams
+  const weight = formatWeight(weightGrams, locale)
+  if (weightLimitGrams === null) {
+    return {
+      key: overLimit
+        ? 'modules.lists.weight.packedOver'
+        : 'modules.lists.weight.packed',
+      params: { weight },
+    }
+  }
+  return {
+    key: overLimit
+      ? 'modules.lists.weight.packedOfOver'
+      : 'modules.lists.weight.packedOf',
+    params: { weight, limit: formatWeight(weightLimitGrams, locale) },
+  }
 }
