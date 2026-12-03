@@ -751,6 +751,17 @@ export const trips = sqliteTable(
      */
     copyPendingAt: integer('copy_pending_at', { mode: 'timestamp_ms' }),
     /**
+     * When the trip was archived; null while it is active. The weekly retention job deletes an
+     * archived trip once this is more than a year old (issue #813). Restoring clears it.
+     */
+    archivedAt: integer('archived_at', { mode: 'timestamp_ms' }),
+    /**
+     * When the retention job scheduled the archived trip for deletion; null otherwise. Soft: the
+     * trip stays restorable for 30 days from this instant, then the job hard-deletes it. Restoring
+     * clears it (issue #813).
+     */
+    deletedAt: integer('deleted_at', { mode: 'timestamp_ms' }),
+    /**
      * Which collaboration sections this trip shows, keyed by section id. Null means every
      * section defaults on. `src/lib/collab-sections.ts` resolves stored records and owns the
      * vocabulary; `setTripCollabSections` in `src/server/repos/collab.ts` validates each switch

@@ -327,8 +327,14 @@ function strandedTripFilter(scope: TenantScope): SQL {
 export async function countTripsAgainstPlan(
   scope: TenantScope,
 ): Promise<number> {
-  return tripsRepository.count(scope, not(strandedTripFilter(scope)))
+  return tripsRepository.count(
+    scope,
+    and(not(strandedTripFilter(scope)), eq(trips.isArchived, false)),
+  )
 }
+
+/** Archived trips a single account may keep. Past it the user deletes the oldest before archiving another. */
+export const ARCHIVED_TRIPS_PER_ACCOUNT = 10
 
 /** The three reads a trip reader needs, with {@link readableTripFilter} already inside them. */
 export interface ReadableTrips {
@@ -1179,7 +1185,21 @@ export async function archiveTrip(
   tripId: string,
 ): Promise<Trip> {
   await requireOwnedTrip(scope, tripId)
-  return tripsRepository.requireUpdate(scope, tripId, { isArchived: true })
+  const archivedByOwner = await tripsRepository.count(
+    scope,
+    and(eq(trips.isArchived, true), eq(trips.createdBy, scope.ctx.userId)),
+  )
+  if (archivedByOwner >= ARCHIVED_TRIPS_PER_ACCOUNT) {
+    throw new RepositoryError(
+      'The archive is full. Delete your oldest archived trip before archiving another.',
+      'ARCHIVE_FULL',
+    )
+  }
+  return tripsRepository.requireUpdate(scope, tripId, {
+    isArchived: true,
+    archivedAt: new Date(),
+    deletedAt: null,
+  })
 }
 
 /**
@@ -1199,6 +1219,8 @@ export async function restoreTrip(
   const trip = await requireOwnedTrip(scope, tripId)
   return tripsRepository.requireUpdate(scope, tripId, {
     isArchived: false,
+    archivedAt: null,
+    deletedAt: null,
     ...(trip.status === 'archived' ? { status: 'planning' } : {}),
   })
 }
