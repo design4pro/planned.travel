@@ -308,13 +308,11 @@ function Balances({
                     aria-hidden
                     className="relative mt-1.5 h-1.5 rounded-full bg-surface-inset"
                   >
-                    <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-edge" />
+                    <span className="absolute inset-y-0 start-1/2 w-px -translate-x-1/2 bg-edge" />
                     <span
                       className={cn(
                         'absolute inset-y-0 rounded-full',
-                        positive
-                          ? 'left-1/2 bg-success'
-                          : 'right-1/2 bg-danger',
+                        positive ? 'start-1/2 bg-success' : 'end-1/2 bg-danger',
                       )}
                       style={{ width }}
                     />
