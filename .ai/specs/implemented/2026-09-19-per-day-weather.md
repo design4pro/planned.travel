@@ -1,11 +1,11 @@
 # Weather for every day of a trip, from free sources we are licensed to use
 
-| Field              | Value                                                         |
-| ------------------ | ------------------------------------------------------------- |
-| **Status**         | in-progress                                                   |
-| **Issue**          | #631                                                          |
-| **Spec PR**        | #636                                                          |
-| **Implementation** | #1003, #1004, #1044, #1046, #1192, #1197, #1501, #1610, #1654 |
+| Field              | Value                                                                       |
+| ------------------ | --------------------------------------------------------------------------- |
+| **Status**         | implemented                                                                 |
+| **Issue**          | #631                                                                        |
+| **Spec PR**        | #636                                                                        |
+| **Implementation** | #1003, #1004, #1044, #1046, #1192, #1197, #1204, #1209, #1501, #1610, #1654 |
 
 ## 📝 TLDR
 
@@ -424,7 +424,7 @@ export const loadTripWeather: ServerFn<
   is omitted, never filled with interpolated values.
 
   **Day-detail integration is a separate slice.** The design for #124 in
-  [Day detail](implemented/2026-10-16-planner-day-detail.md) keeps the existing weather Popover when the Day
+  [Day detail](2026-10-16-planner-day-detail.md) keeps the existing weather Popover when the Day
   panel first ships: its brief excludes weather implementation. A later integration slice moves
   `DayWeatherPanel` into the declared region, removes the badge's Popover, and makes badge activation
   open Day detail with focus on that region. The badge, current data and reading states stay; the
