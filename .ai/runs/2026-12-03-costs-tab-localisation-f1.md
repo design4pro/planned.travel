@@ -19,9 +19,11 @@ Risks:
 
 ## Progress
 
+PR: #1996 (draft, Status: in-progress)
+
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
 
 ### Phase 1: Logical CSS in balances bar
 
-- [ ] 1.1 Replace physical left/right positioning with logical start/end in rail.tsx
-- [ ] 1.2 Run validation gate and open PR
+- [x] 1.1 Replace physical left/right positioning with logical start/end in rail.tsx - e707e2db
+- [x] 1.2 Run validation gate and open PR - e707e2db
