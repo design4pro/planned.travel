@@ -147,7 +147,7 @@ const INLINE_TRANSFORM =
  * long as a drag offset is in play.
  */
 const DRAG_OWNED: ReadonlySet<string> = new Set([
-  'src/components/modules/lists/lists-board.tsx',
+  'src/components/modules/lists/list-panel.tsx',
   'src/components/planner/note-row.tsx',
   'src/components/planner/stop-row.tsx',
   'src/components/planner/transport-row.tsx',
