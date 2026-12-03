@@ -27,7 +27,7 @@ Proposed. Shown only as a recommendation; the maintainer decides.
 2. **Write: delete only.** A workspace owner or admin may delete a stranded trip. The action is limited to trips that are still stranded at the moment of the write (checked inside the same transaction). It is not a general bypass of `requireOwnedTrip`.
 3. **No handover.** Nothing in this ADR lets a non-member read or receive a private trip.
 4. **Audit.** Every count query that returns a non-zero result is not audited. Every deletion writes an audit row (actor, workspace, trip id, the stranded predicate's outcome at write time, time). The row holds no trip content. Audit rows are kept for 12 months and then deleted automatically (#812, decision 5).
-5. **Deletion mechanics.** Deletion goes through the existing trip-lifecycle purge so R2 objects are released by the queue, as for any other trip deletion. It does not add a second deletion path (cf. ADR 0048, one path to delete a workspace).
+5. **Deletion mechanics.** Deletion goes through the existing trip-lifecycle purge so R2 objects are released by the queue, as for any other trip deletion. It does not add a second deletion path. ADR 0048 (one path to delete a workspace) governs workspace deletion only and does not cover trip deletion.
 6. **Scope of the privileged path.** It is a dedicated, named function in `server/repos` that takes the workspace and trip ids and enforces the stranded predicate itself. It is tenant-scoped. It is not an `…Unscoped` function and does not widen `requireOwnedTrip`.
 
 ADR 0007's rule on reads stays as it is for everything except the count in point 1.
