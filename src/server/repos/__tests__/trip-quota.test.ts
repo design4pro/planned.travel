@@ -16,11 +16,14 @@
 import { and, eq } from 'drizzle-orm'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { member, user } from '#/server/db/auth-schema'
-import { QuotaExceededError } from '../context'
+import { QuotaExceededError, RepositoryError } from '../context'
 import {
+  ARCHIVED_TRIPS_PER_ACCOUNT,
   addTripMember,
+  archiveTrip,
   countTripsAgainstPlan,
   createTrip,
+  restoreTrip,
   startTripCopy,
   tripsRepository,
 } from '../trips'
@@ -187,5 +190,53 @@ describe('the trips quota and a stranded trip', () => {
 
     expect(await countTripsAgainstPlan(alpha.scope)).toBe(1)
     expect(await countTripsAgainstPlan(beta.scope)).toBe(2)
+  })
+})
+
+describe('archived trips and the free plan quota', () => {
+  let harness: Harness
+  let alpha: SeededTenant
+
+  beforeEach(async () => {
+    harness = await createHarness()
+    alpha = await harness.seedTenant('alpha')
+  })
+
+  afterEach(() => {
+    harness.close()
+  })
+
+  it('frees a slot when a trip is archived', async () => {
+    const first = await createTrip(alpha.scope, { title: 'First' })
+    await createTrip(alpha.scope, { title: 'Second' })
+    await archiveTrip(alpha.scope, first.id)
+
+    expect(await countTripsAgainstPlan(alpha.scope)).toBe(1)
+    await expect(createTrip(alpha.scope, { title: 'Third' })).resolves.toEqual(
+      expect.objectContaining({ title: 'Third' }),
+    )
+  })
+
+  it('refuses to archive an eleventh trip while ten are already archived', async () => {
+    for (let i = 0; i < ARCHIVED_TRIPS_PER_ACCOUNT; i++) {
+      const trip = await createTrip(alpha.scope, { title: `Trip ${i}` })
+      await archiveTrip(alpha.scope, trip.id)
+    }
+    const extra = await createTrip(alpha.scope, { title: 'Extra' })
+
+    const refused = await captureError(() => archiveTrip(alpha.scope, extra.id))
+    expect(refused).toBeInstanceOf(RepositoryError)
+    expect(refused).toMatchObject({ code: 'ARCHIVE_FULL' })
+  })
+
+  it('restoring an archived trip counts it against the plan again and clears its archive marks', async () => {
+    const first = await createTrip(alpha.scope, { title: 'First' })
+    await archiveTrip(alpha.scope, first.id)
+    const restored = await restoreTrip(alpha.scope, first.id)
+
+    expect(restored.isArchived).toBe(false)
+    expect(restored.archivedAt).toBeNull()
+    expect(restored.deletedAt).toBeNull()
+    expect(await countTripsAgainstPlan(alpha.scope)).toBe(1)
   })
 })
