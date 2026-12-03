@@ -57,11 +57,8 @@ import {
   updateTrip,
   updateTripMember,
 } from '../trips'
-import {
-  countFavourites,
-  listFavouriteTripIds,
-  setFavourite,
-} from '../trip-favourites'
+import { countFavourites, setFavourite } from '../trip-favourites'
+import { readTripCardFacts } from '../trip-cards'
 import { createDayNote, daysRepository, listTripDays, updateDay } from '../days'
 import { createExpense } from '../expenses'
 import { recordFile } from '../files'
@@ -874,7 +871,9 @@ describe('trip lifecycle', () => {
         await captureError(() => requireTrip(tenant.scope, trip.id)),
       ).toBeInstanceOf(NotFoundError)
       // The star goes with the trip too, so a cleared favourites count is not a stale row's doing.
-      expect(await listFavouriteTripIds(tenant.scope)).toEqual([])
+      expect(await readTripCardFacts(tenant.scope, [trip.id])).toEqual(
+        new Map(),
+      )
     })
   })
 
@@ -945,8 +944,15 @@ describe('trip lifecycle', () => {
       await setFavourite(tenant.scope, mine.id, true)
       await setFavourite(outsider, theirs.id, true)
 
-      expect(await listFavouriteTripIds(tenant.scope)).toEqual([mine.id])
-      expect(await listFavouriteTripIds(outsider)).toEqual([theirs.id])
+      const asOwner = await readTripCardFacts(tenant.scope, [
+        mine.id,
+        theirs.id,
+      ])
+      expect(asOwner.get(mine.id)?.isFavourite).toBe(true)
+      expect(asOwner.get(theirs.id)?.isFavourite).toBe(false)
+      const asOutsider = await readTripCardFacts(outsider, [mine.id, theirs.id])
+      expect(asOutsider.get(theirs.id)?.isFavourite).toBe(true)
+      expect(asOutsider.get(mine.id)?.isFavourite).toBe(false)
       expect(await countFavourites(tenant.scope)).toBe(1)
       expect(await countFavourites(outsider)).toBe(1)
     })
@@ -985,7 +991,10 @@ describe('trip lifecycle', () => {
       })
 
       await setFavourite(outsider, trip.id, true)
-      expect(await listFavouriteTripIds(outsider)).toEqual([trip.id])
+      expect(
+        (await readTripCardFacts(outsider, [trip.id])).get(trip.id)
+          ?.isFavourite,
+      ).toBe(true)
       expect(await countFavourites(tenant.scope)).toBe(0)
     })
   })

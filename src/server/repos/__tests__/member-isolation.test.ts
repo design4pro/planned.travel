@@ -142,11 +142,7 @@ import {
   removeTripGuest,
   renameTripGuest,
 } from '../trip-guests'
-import {
-  countFavourites,
-  listFavouriteTripIds,
-  setFavourite,
-} from '../trip-favourites'
+import { countFavourites, setFavourite } from '../trip-favourites'
 import {
   createTransport,
   deleteTransport,
@@ -322,7 +318,10 @@ describe('member isolation', () => {
         expect(refused?.status === 'rejected' && refused.reason).toMatchObject({
           code: 'JOURNEY_ENTRY_SOURCES_CHANGED',
         })
-        const stored = await journeyEntriesRepository.requireById(scope, entry.id)
+        const stored = await journeyEntriesRepository.requireById(
+          scope,
+          entry.id,
+        )
         if (stored.checkInId) {
           expect(stored.sourceTripId).toBe(fixture.tripId)
           expect(stored.sourcePlaceId).toBe(fixture.placeId)
@@ -493,7 +492,9 @@ describe('member isolation', () => {
       expect(counts.total).toBe(0)
       expect(counts.archived).toBe(0)
       expect(await countFavourites(stranger)).toBe(0)
-      expect(await listFavouriteTripIds(stranger)).toEqual([])
+      expect(await readTripCardFacts(stranger, [fixture.tripId])).toEqual(
+        new Map(),
+      )
       expect(
         Object.values(counts.byStatus).filter((value) => value > 0),
       ).toEqual([])
@@ -795,7 +796,9 @@ describe('member isolation', () => {
       expect(
         await captureError(() => setFavourite(stranger, fixture.tripId, true)),
       ).toBeInstanceOf(NotFoundError)
-      expect(await listFavouriteTripIds(stranger)).toEqual([])
+      expect(await readTripCardFacts(stranger, [fixture.tripId])).toEqual(
+        new Map(),
+      )
       expect(await countFavourites(stranger)).toBe(0)
     })
 
@@ -1006,11 +1009,19 @@ describe('member isolation', () => {
     it('and any reader may star it, privately to themselves', async () => {
       await setFavourite(stranger, fixture.tripId, true)
 
-      expect(await listFavouriteTripIds(stranger)).toEqual([fixture.tripId])
+      expect(
+        (await readTripCardFacts(stranger, [fixture.tripId])).get(
+          fixture.tripId,
+        )?.isFavourite,
+      ).toBe(true)
       expect(await countFavourites(stranger)).toBe(1)
       // The owner's own shortlist is untouched: the star is one person's, and the trip row carries
       // no trace of somebody else having made it.
-      expect(await listFavouriteTripIds(alpha.scope)).toEqual([])
+      expect(
+        (await readTripCardFacts(alpha.scope, [fixture.tripId])).get(
+          fixture.tripId,
+        )?.isFavourite,
+      ).toBe(false)
       expect(await countFavourites(alpha.scope)).toBe(0)
       expect(await listTrips(alpha.scope, { favourite: true })).toEqual([])
     })

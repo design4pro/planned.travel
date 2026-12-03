@@ -28,12 +28,12 @@ import {
   createExpense,
   createReservation,
   createTransport,
-  listFavouriteTripIds,
   listTrips,
   recordFile,
   requireTrip,
   updateTrip as writeTripRow,
 } from '#/server/repos'
+import { readTripCardFacts } from '#/server/repos/trip-cards'
 import {
   createHarness,
   subscribeTenant,
@@ -514,7 +514,10 @@ describe('the travel-statistics fan-out', () => {
     // shelving a trip, bringing it back and bookmarking it all leave every member's statistics where
     // they were. The star is read back so this is a silence over a write that happened.
     expect(sent()).toEqual([])
-    expect(await listFavouriteTripIds(tenant.scope)).toEqual([tripId])
+    expect(
+      (await readTripCardFacts(tenant.scope, [tripId])).get(tripId)
+        ?.isFavourite,
+    ).toBe(true)
   })
 
   it('sends nothing when an archived trip refuses the edit', async () => {
@@ -1371,7 +1374,8 @@ describe('the trip room after a lifecycle write', () => {
 
   it('does not reset a room when D1 refuses the deletion', async () => {
     const tripId = await sketchTrip()
-    harness.sqlite.exec(`CREATE TRIGGER refuse_trip_delete BEFORE DELETE ON trips
+    harness.sqlite
+      .exec(`CREATE TRIGGER refuse_trip_delete BEFORE DELETE ON trips
       BEGIN SELECT RAISE(ABORT, 'Deletion refused'); END`)
 
     await expect(deleteTrip({ tripId })).rejects.toThrow()
@@ -1387,7 +1391,9 @@ describe('the trip room after a lifecycle write', () => {
       userId: await tenant.addUser('Companion'),
       role: 'editor',
     })
-    await expect(deleteTrip({ tripId, confirmTitle: 'wrong' })).rejects.toThrow()
+    await expect(
+      deleteTrip({ tripId, confirmTitle: 'wrong' }),
+    ).rejects.toThrow()
     expect(stubs.reset).toEqual([])
     expect(await canReadTrip(tenant.scope, tripId)).toBe(true)
   })
