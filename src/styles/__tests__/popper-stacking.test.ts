@@ -140,7 +140,7 @@ describe('the in-page elevation band it was split from', () => {
 
   it('still carries the two layers that are meant to sit under a dialog', () => {
     expect(read('components', 'ui', 'glass-panel.tsx')).toContain('z-dropdown')
-    expect(read('components', 'modules', 'lists', 'lists-board.tsx')).toContain(
+    expect(read('components', 'modules', 'lists', 'list-panel.tsx')).toContain(
       'z-dropdown',
     )
   })

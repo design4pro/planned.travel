@@ -33,3 +33,6 @@ export interface ListData {
   readonly weightLimitGrams: number | null
   readonly items: ReadonlyArray<ListItemData>
 }
+
+/** A list item plus the derived done flag the rows render from. */
+export type RenderedItem = ListItemData & { readonly isDone: boolean }
