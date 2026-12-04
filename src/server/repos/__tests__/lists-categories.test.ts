@@ -6,16 +6,20 @@
  * workspace never sees another workspace's groups.
  */
 
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import {
+  adoptListCategories,
   createList,
+  createListCategory,
+  deleteListCategory,
   listItems,
   listPackingCategories,
   packingCategoriesRepository,
+  renameListCategory,
 } from '../lists'
 import { createTrip } from '../trips'
-import { createHarness } from './harness'
+import { captureError, createHarness } from './harness'
 import type { Harness, SeededTenant } from './harness'
 
 function tableCount(harness: Harness, table: string): number {
@@ -107,5 +111,250 @@ describe('reading packing groups', () => {
     })
 
     expect(await listPackingCategories(intruder.scope, list.id)).toEqual([])
+  })
+})
+
+describe('adopting legacy string headings', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+
+  beforeEach(async () => {
+    harness = await createHarness({ ddl: 'migrations' })
+    tenant = await harness.seedTenant('adoption')
+  })
+
+  afterEach(() => {
+    harness.close()
+  })
+
+  function insertLegacy(
+    tripId: string,
+    listId: string,
+    rows: Array<{ id: string; category: string | null }>,
+  ): void {
+    rows.forEach((row, index) => {
+      const category = row.category === null ? 'null' : `'${row.category}'`
+      harness.sqlite.exec(
+        `insert into packing_items (id, organization_id, trip_id, list_id, name, category, sort_order, is_done, created_at, updated_at)
+         values ('${row.id}', '${tenant.scope.ctx.organizationId}', '${tripId}', '${listId}', 'Item ${index}', ${category}, ${index}, 0, 0, 0)`,
+      )
+    })
+  }
+
+  it('turns each distinct heading into a group and links its items', async () => {
+    const trip = await createTrip(tenant.scope, { title: 'Trip' })
+    const list = await createList(tenant.scope, {
+      tripId: trip.id,
+      name: 'Packing',
+    })
+    insertLegacy(trip.id, list.id, [
+      { id: 'a1', category: 'Clothes' },
+      { id: 'b1', category: 'Toiletries' },
+      { id: 'a2', category: 'Clothes' },
+      { id: 'none', category: null },
+      { id: 'blank', category: '   ' },
+    ])
+
+    expect(await adoptListCategories(tenant.scope, trip.id, list.id)).toBe(2)
+
+    const groups = await listPackingCategories(tenant.scope, list.id)
+    expect(groups.map((group) => group.name)).toEqual(['Clothes', 'Toiletries'])
+    const items = await listItems(tenant.scope, list.id)
+    const byId = new Map(items.map((item) => [item.id, item]))
+    expect(byId.get('a1')?.categoryId).toBe(groups[0]?.id)
+    expect(byId.get('a2')?.categoryId).toBe(groups[0]?.id)
+    expect(byId.get('b1')?.categoryId).toBe(groups[1]?.id)
+    expect(byId.get('none')?.categoryId).toBeNull()
+    expect(byId.get('blank')?.categoryId).toBeNull()
+    expect(byId.get('a1')?.category).toBe('Clothes')
+  })
+
+  it('refuses a list that belongs to another trip', async () => {
+    const trip = await createTrip(tenant.scope, { title: 'Trip' })
+    const other = await createTrip(tenant.scope, { title: 'Other' })
+    const list = await createList(tenant.scope, {
+      tripId: trip.id,
+      name: 'Packing',
+    })
+    insertLegacy(trip.id, list.id, [{ id: 'a1', category: 'Clothes' }])
+
+    await expect(
+      adoptListCategories(tenant.scope, other.id, list.id),
+    ).rejects.toThrow()
+    expect(await listPackingCategories(tenant.scope, list.id)).toEqual([])
+  })
+
+  it('places a new group after the adopted headings', async () => {
+    const trip = await createTrip(tenant.scope, { title: 'Trip' })
+    const list = await createList(tenant.scope, {
+      tripId: trip.id,
+      name: 'Packing',
+    })
+    insertLegacy(trip.id, list.id, [
+      { id: 'a1', category: 'Clothes' },
+      { id: 'b1', category: 'Toiletries' },
+    ])
+
+    const created = await createListCategory(tenant.scope, list.id, 'Documents')
+
+    const groups = await listPackingCategories(tenant.scope, list.id)
+    expect(groups.map((group) => group.name)).toEqual([
+      'Clothes',
+      'Toiletries',
+      'Documents',
+    ])
+    expect(created.sortOrder).toBe(2)
+  })
+
+  it('accepts 40 groups and refuses the 41st', async () => {
+    const trip = await createTrip(tenant.scope, { title: 'Trip' })
+    const list = await createList(tenant.scope, {
+      tripId: trip.id,
+      name: 'Packing',
+    })
+    for (let index = 0; index < 40; index += 1) {
+      await createListCategory(tenant.scope, list.id, `Group ${index}`)
+    }
+
+    const error = await captureError(() =>
+      createListCategory(tenant.scope, list.id, 'Group 40'),
+    )
+    expect(error).toMatchObject({ code: 'LIST_LIMIT' })
+    expect(await listPackingCategories(tenant.scope, list.id)).toHaveLength(40)
+  })
+
+  it('counts pending legacy headings against the ceiling', async () => {
+    const trip = await createTrip(tenant.scope, { title: 'Trip' })
+    const list = await createList(tenant.scope, {
+      tripId: trip.id,
+      name: 'Packing',
+    })
+    insertLegacy(
+      trip.id,
+      list.id,
+      Array.from({ length: 40 }, (_, index) => ({
+        id: `legacy-${index}`,
+        category: `Heading ${index}`,
+      })),
+    )
+
+    const error = await captureError(() =>
+      createListCategory(tenant.scope, list.id, 'One more'),
+    )
+    expect(error).toMatchObject({ code: 'LIST_LIMIT' })
+    expect(await listPackingCategories(tenant.scope, list.id)).toEqual([])
+  })
+})
+
+describe('renaming and deleting packing groups', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+
+  beforeEach(async () => {
+    harness = await createHarness({ ddl: 'migrations' })
+    tenant = await harness.seedTenant('rename-delete')
+  })
+
+  afterEach(() => {
+    harness.close()
+  })
+
+  function insertLinked(
+    tripId: string,
+    listId: string,
+    groupId: string,
+    rows: Array<{ id: string; name: string }>,
+  ): void {
+    rows.forEach((row, index) => {
+      harness.sqlite.exec(
+        `insert into packing_items (id, organization_id, trip_id, list_id, name, category, category_id, sort_order, is_done, created_at, updated_at)
+         values ('${row.id}', '${tenant.scope.ctx.organizationId}', '${tripId}', '${listId}', '${row.name}', 'Clothes', '${groupId}', ${index}, 0, 0, 0)`,
+      )
+    })
+  }
+
+  async function seedGroup(name: string) {
+    const trip = await createTrip(tenant.scope, { title: 'Trip' })
+    const list = await createList(tenant.scope, {
+      tripId: trip.id,
+      name: 'Bag',
+    })
+    const group = await createListCategory(tenant.scope, list.id, name)
+    return { trip, list, group }
+  }
+
+  it('renames the group and rewrites the string mirror of its items', async () => {
+    const { trip, list, group } = await seedGroup('Clothes')
+    insertLinked(trip.id, list.id, group.id, [
+      { id: 'item-socks', name: 'Socks' },
+    ])
+
+    const renamed = await renameListCategory(
+      tenant.scope,
+      trip.id,
+      group.id,
+      '  Garments ',
+    )
+
+    expect(renamed.name).toBe('Garments')
+    const [stored] = await listItems(tenant.scope, list.id)
+    expect(stored).toMatchObject({
+      id: 'item-socks',
+      category: 'Garments',
+      categoryId: group.id,
+    })
+  })
+
+  it('refuses a duplicate name case-insensitively', async () => {
+    const { trip, list, group } = await seedGroup('Clothes')
+    await createListCategory(tenant.scope, list.id, 'Toiletries')
+
+    const error = await captureError(() =>
+      renameListCategory(tenant.scope, trip.id, group.id, 'TOILETRIES'),
+    )
+    expect(error).toMatchObject({ code: 'INVALID' })
+  })
+
+  it('throws NotFoundError when the group belongs to another trip', async () => {
+    const { list, group } = await seedGroup('Clothes')
+    const otherTrip = await createTrip(tenant.scope, { title: 'Other' })
+
+    const error = await captureError(() =>
+      renameListCategory(tenant.scope, otherTrip.id, group.id, 'Renamed'),
+    )
+    expect(error).toMatchObject({ code: 'NOT_FOUND' })
+    expect(list.id).toBeDefined()
+  })
+
+  it('releases items on delete, keeping their ids and clearing both fields', async () => {
+    const { trip, list, group } = await seedGroup('Clothes')
+    insertLinked(trip.id, list.id, group.id, [
+      { id: 'item-socks', name: 'Socks' },
+      { id: 'item-shirt', name: 'Shirt' },
+    ])
+
+    const released = await deleteListCategory(tenant.scope, trip.id, group.id)
+
+    expect(released).toBe(2)
+    expect(tableCount(harness, 'packing_categories')).toBe(0)
+    const items = await listItems(tenant.scope, list.id)
+    expect(items.map((item) => item.id).sort()).toEqual([
+      'item-shirt',
+      'item-socks',
+    ])
+    for (const item of items) {
+      expect(item).toMatchObject({ categoryId: null, category: null })
+    }
+  })
+
+  it('throws NotFoundError on delete when the group belongs to another trip', async () => {
+    const { list, group } = await seedGroup('Clothes')
+    const otherTrip = await createTrip(tenant.scope, { title: 'Other' })
+
+    const error = await captureError(() =>
+      deleteListCategory(tenant.scope, otherTrip.id, group.id),
+    )
+    expect(error).toMatchObject({ code: 'NOT_FOUND' })
+    expect(await listPackingCategories(tenant.scope, list.id)).toHaveLength(1)
   })
 })
