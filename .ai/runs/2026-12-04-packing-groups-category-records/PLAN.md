@@ -10,7 +10,7 @@
 | Phase | Step | Title                                                                                        | Exec   | Status | Commit   |
 | ----- | ---- | -------------------------------------------------------------------------------------------- | ------ | ------ | -------- |
 | 2     | 2.0  | Schema, migration and erasure registry                                                       | inline | done   | f76ce31a |
-| 2     | 2.1  | Batch helpers and category read/list repository                                              | inline | done   | pending  |
+| 2     | 2.1  | Batch helpers and category read/list repository                                              | inline | done   | 4257ccaa |
 | 2     | 2.2  | Adoption of string headings (adoptStringCategories, createListCategory, adoptListCategories) | inline | todo   |          |
 | 2     | 2.3  | Rename and delete categories with string mirror and released count                           | inline | todo   |          |
 | 2     | 2.4  | Item writers take categoryId; invariant I1/I2 checks; reorderListItems batch                 | inline | todo   |          |
