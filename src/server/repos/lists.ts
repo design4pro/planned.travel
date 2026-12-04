@@ -17,6 +17,7 @@ import {
   eq,
   isNotNull,
   isNull,
+  ne,
   sql,
   sum,
 } from 'drizzle-orm'
@@ -293,6 +294,7 @@ export async function deleteList(
 }
 
 const CATEGORY_NAME_MAX = 200
+const CATEGORY_NAME_MAX_CREATE = 60
 
 /** UI entry point: checks the list belongs to the authorised trip before adopting its headings. */
 export async function adoptListCategories(
@@ -431,6 +433,131 @@ export async function createListCategory(
     name: trimmed,
     sortOrder: (existing[0]?.sortOrder ?? -1) + 1 + pendingHeadings,
   })
+}
+
+/** Resolves a group under the authorised trip (I2); the group must belong to that trip's list. */
+async function requireCategoryForTrip(
+  scope: TenantScope,
+  tripId: string,
+  categoryId: string,
+): Promise<PackingCategory> {
+  const category = await packingCategoriesRepository.requireById(
+    scope,
+    categoryId,
+  )
+  const list = await packingListsRepository.requireById(scope, category.listId)
+  if (list.tripId !== tripId) {
+    throw new NotFoundError('list category', categoryId)
+  }
+  return category
+}
+
+/**
+ * Renames a group and rewrites the string mirror of its items in one batch (I1). Names are trimmed,
+ * 1 to 60 characters, and unique within the list case-insensitively.
+ */
+export async function renameListCategory(
+  scope: TenantScope,
+  tripId: string,
+  categoryId: string,
+  name: string,
+): Promise<PackingCategory> {
+  const category = await requireCategoryForTrip(scope, tripId, categoryId)
+  const trimmed = name.trim()
+  if (trimmed.length === 0 || trimmed.length > CATEGORY_NAME_MAX_CREATE) {
+    throw new RepositoryError(
+      'Group name must be 1 to 60 characters',
+      'INVALID',
+    )
+  }
+  const clash = await scope.db
+    .select({ id: packingCategories.id })
+    .from(packingCategories)
+    .where(
+      tenantFilter(
+        scope,
+        packingCategories,
+        and(
+          eq(packingCategories.listId, category.listId),
+          sql`lower(${packingCategories.name}) = lower(${trimmed})`,
+          ne(packingCategories.id, categoryId),
+        ),
+      ),
+    )
+    .limit(1)
+  if (clash.length > 0) {
+    throw new RepositoryError(
+      'A group with this name already exists',
+      'INVALID',
+    )
+  }
+  await runBatch(scope, [
+    scope.db
+      .update(packingCategories)
+      .set({ name: trimmed })
+      .where(
+        tenantFilter(
+          scope,
+          packingCategories,
+          eq(packingCategories.id, categoryId),
+        ),
+      ),
+    scope.db
+      .update(packingItems)
+      .set({ category: trimmed })
+      .where(
+        tenantFilter(
+          scope,
+          packingItems,
+          eq(packingItems.categoryId, categoryId),
+        ),
+      ),
+  ])
+  return { ...category, name: trimmed }
+}
+
+/**
+ * Deletes a group. Its items stay on the list as loose items with the same ids: the UPDATE runs
+ * before the DELETE because the foreign key has no cascade on D1. Returns the number of released items.
+ */
+export async function deleteListCategory(
+  scope: TenantScope,
+  tripId: string,
+  categoryId: string,
+): Promise<number> {
+  await requireCategoryForTrip(scope, tripId, categoryId)
+  const released = await scope.db
+    .select({ id: packingItems.id })
+    .from(packingItems)
+    .where(
+      tenantFilter(
+        scope,
+        packingItems,
+        eq(packingItems.categoryId, categoryId),
+      ),
+    )
+  await runBatch(scope, [
+    scope.db
+      .update(packingItems)
+      .set({ categoryId: null, category: null })
+      .where(
+        tenantFilter(
+          scope,
+          packingItems,
+          eq(packingItems.categoryId, categoryId),
+        ),
+      ),
+    scope.db
+      .delete(packingCategories)
+      .where(
+        tenantFilter(
+          scope,
+          packingCategories,
+          eq(packingCategories.id, categoryId),
+        ),
+      ),
+  ])
+  return released.length
 }
 
 async function countPendingHeadings(
