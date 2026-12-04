@@ -48,6 +48,7 @@ import type { Harness } from '#/server/repos/__tests__/harness'
 const DEPLOYED_WITHOUT_ON_DELETE: ReadonlyArray<string> = [
   'day_accommodations.reservation_id',
   'expenses.cost_category_id',
+  'packing_items.category_id',
   'reservations.expense_id',
   'transports.arrival_day_id',
 ]
