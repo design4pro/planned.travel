@@ -169,6 +169,8 @@ export type NewSettlement = typeof schema.settlements.$inferInsert
 
 export type PackingList = typeof schema.packingLists.$inferSelect
 export type NewPackingList = typeof schema.packingLists.$inferInsert
+export type PackingCategory = typeof schema.packingCategories.$inferSelect
+export type NewPackingCategory = typeof schema.packingCategories.$inferInsert
 export type PackingItem = typeof schema.packingItems.$inferSelect
 export type NewPackingItem = typeof schema.packingItems.$inferInsert
 export type PackingTemplate = typeof schema.packingTemplates.$inferSelect
