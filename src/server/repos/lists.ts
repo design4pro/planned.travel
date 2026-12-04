@@ -9,7 +9,17 @@
  * `packing_categories` and are read by {@link listPackingCategories}.
  */
 
-import { and, asc, count, desc, eq, sum } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  isNotNull,
+  isNull,
+  sql,
+  sum,
+} from 'drizzle-orm'
 import { z } from 'zod'
 import {
   ITEM_PRIORITIES,
@@ -23,6 +33,12 @@ import {
 } from '#/server/db/schema'
 import { allOf, createTenantRepository, tenantFilter } from './base'
 import { boundParametersPerRow, chunkFor, runBatch } from './batch'
+import { NotFoundError, RepositoryError } from './context'
+import {
+  canAddGroup,
+  canAdoptHeadings,
+  MAX_CATEGORIES_PER_LIST,
+} from './list-utils'
 import { requireTrip } from './trips'
 import {
   colourSchema,
@@ -274,6 +290,170 @@ export async function deleteList(
   listId: string,
 ): Promise<void> {
   await packingListsRepository.requireRemove(scope, listId)
+}
+
+const CATEGORY_NAME_MAX = 200
+
+/** UI entry point: checks the list belongs to the authorised trip before adopting its headings. */
+export async function adoptListCategories(
+  scope: TenantScope,
+  tripId: string,
+  listId: string,
+): Promise<number> {
+  const list = await packingListsRepository.requireById(scope, listId)
+  if (list.tripId !== tripId) {
+    throw new NotFoundError('packing list', listId)
+  }
+  return adoptStringCategories(scope, list.id)
+}
+
+/**
+ * Turns the legacy string headings of a list into group rows and links their items. This is the only
+ * code that creates a group from a string. Returns the number of groups created; a list with no
+ * string headings writes nothing. Overlapping calls converge on the same rows via the unique index.
+ */
+export async function adoptStringCategories(
+  scope: TenantScope,
+  listId: string,
+): Promise<number> {
+  const list = await packingListsRepository.requireById(scope, listId)
+  const organizationId = scope.ctx.organizationId
+
+  const headingRows = await scope.db
+    .select({
+      name: sql<string>`trim(${packingItems.category})`,
+      firstSeen: sql<number>`min(${packingItems.sortOrder})`,
+    })
+    .from(packingItems)
+    .where(
+      tenantFilter(
+        scope,
+        packingItems,
+        eq(packingItems.listId, listId),
+        isNotNull(packingItems.category),
+        isNull(packingItems.categoryId),
+      ),
+    )
+    .groupBy(sql`trim(${packingItems.category})`)
+    .orderBy(sql`min(${packingItems.sortOrder})`)
+
+  const headings = headingRows
+    .map((row) => row.name)
+    .filter((name) => name.length > 0)
+    .map((name) => name.slice(0, CATEGORY_NAME_MAX))
+  const distinct = [...new Set(headings)]
+  if (distinct.length === 0) {
+    return 0
+  }
+
+  const existing = await packingCategoriesRepository.findMany(scope, {
+    where: eq(packingCategories.listId, listId),
+    orderBy: [desc(packingCategories.sortOrder)],
+  })
+  if (!canAdoptHeadings(existing.length, distinct.length)) {
+    throw new RepositoryError(
+      `A list can hold at most ${MAX_CATEGORIES_PER_LIST} groups`,
+      'LIST_LIMIT',
+    )
+  }
+  const base = (existing[0]?.sortOrder ?? -1) + 1
+
+  const statements: Array<BatchStatement> = []
+  const rows = distinct.map((name, rank) => ({
+    id: newId(),
+    organizationId,
+    tripId: list.tripId,
+    listId,
+    name,
+    sortOrder: base + rank,
+  }))
+  const size = chunkFor(boundParametersPerRow(packingCategories))
+  for (let start = 0; start < rows.length; start += size) {
+    statements.push(
+      scope.db
+        .insert(packingCategories)
+        .values(rows.slice(start, start + size))
+        .onConflictDoNothing({
+          target: [packingCategories.listId, packingCategories.name],
+        }),
+    )
+  }
+  statements.push(
+    scope.db
+      .update(packingItems)
+      .set({
+        categoryId: sql`(select ${packingCategories.id} from ${packingCategories} where ${packingCategories.listId} = ${packingItems.listId} and ${packingCategories.name} = substr(trim(${packingItems.category}), 1, ${CATEGORY_NAME_MAX}) and ${packingCategories.organizationId} = ${organizationId} limit 1)`,
+      })
+      .where(
+        tenantFilter(
+          scope,
+          packingItems,
+          eq(packingItems.listId, listId),
+          isNotNull(packingItems.category),
+          isNull(packingItems.categoryId),
+        ),
+      ),
+  )
+  await runBatch(scope, statements)
+
+  return rows.length
+}
+
+/** Creates one group, adopting the list's legacy headings in the same batch so the ceiling counts both. */
+export async function createListCategory(
+  scope: TenantScope,
+  listId: string,
+  name: string,
+): Promise<PackingCategory> {
+  const list = await packingListsRepository.requireById(scope, listId)
+  const trimmed = name.trim()
+  if (trimmed.length === 0 || trimmed.length > CATEGORY_NAME_MAX) {
+    throw new RepositoryError(
+      'Group name must be 1 to 200 characters',
+      'INVALID',
+    )
+  }
+  const existing = await packingCategoriesRepository.findMany(scope, {
+    where: eq(packingCategories.listId, listId),
+    orderBy: [desc(packingCategories.sortOrder)],
+  })
+  const pendingHeadings = await countPendingHeadings(scope, listId)
+  if (!canAddGroup(existing.length, pendingHeadings)) {
+    throw new RepositoryError(
+      `A list can hold at most ${MAX_CATEGORIES_PER_LIST} groups`,
+      'LIST_LIMIT',
+    )
+  }
+  await adoptStringCategories(scope, list.id)
+  return packingCategoriesRepository.insert(scope, {
+    tripId: list.tripId,
+    listId,
+    name: trimmed,
+    sortOrder: (existing[0]?.sortOrder ?? -1) + 1 + pendingHeadings,
+  })
+}
+
+async function countPendingHeadings(
+  scope: TenantScope,
+  listId: string,
+): Promise<number> {
+  const rows = await scope.db
+    .selectDistinct({ name: sql<string>`trim(${packingItems.category})` })
+    .from(packingItems)
+    .where(
+      tenantFilter(
+        scope,
+        packingItems,
+        eq(packingItems.listId, listId),
+        isNotNull(packingItems.category),
+        isNull(packingItems.categoryId),
+      ),
+    )
+  return new Set(
+    rows
+      .map((row) => row.name.slice(0, CATEGORY_NAME_MAX))
+      .filter((name) => name.length > 0),
+  ).size
 }
 
 /**
