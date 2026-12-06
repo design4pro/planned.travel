@@ -6,4 +6,3 @@ yarn.lock
 
 # Preserve Wrangler runtime declarations; only the environment header is adjusted.
 worker-configuration.d.ts
-.ai/browsers

@@ -61,14 +61,8 @@ e2e/.auth
 /*.webp
 /*.mjs
 
-# Tracked on purpose: a product screenshot, not a capture artefact.
-!billing-light.png
-
 # pnpm's fallback store, when pnpm cannot reach its default store directory.
 .pnpm-store/
-
-# Blind A/B frames from scripts/visual/capture.mjs (the `--out` its docs suggest).
-.sandcastle-shots/
 
 # Local basemap cache for e2e (pulled from R2).
 .e2e-tiles/
