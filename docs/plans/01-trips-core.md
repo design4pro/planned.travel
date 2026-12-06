@@ -206,7 +206,7 @@ reading would build something that already exists or miss something that does no
 Grilled on 2026-08-28 against the reference (`wiki: Trip-Members-and-Sharing`, `wiki:
 Admin-Permissions`, `wiki: My-Trips-Dashboard`, `wiki: Day-Plans-and-Notes`, `wiki: Creating-a-Trip`)
 and against the code at HEAD. Each decision is applied in the stage named; the glossary entries it
-produced are in `CONTEXT.md` and the one architectural record is `docs/adr/0007`. A stage that finds
+produced are in `GLOSSARY.md` and the one architectural record is `docs/adr/0007`. A stage that finds
 its own text disagreeing with this table follows the table.
 
 | #   | Decision                                                                                                                                                                                                                                                                                                                   | Lands in                                           |
@@ -956,7 +956,7 @@ is looking rather than in a consumer they cannot see.
   `assertQuota(scope, 'trips', await countTripsAgainstPlan(scope))` as its **first** write-path
   statement, before the insert and before any child row, copying `createTrip`'s call at
   `src/server/repos/trips.ts:315`. Usage is a live `COUNT(*)`, never `usage_records`. Since #810 that
-  count leaves out a stranded trip, one nobody remaining in the workspace can read (CONTEXT.md). Since #813 it
+  count leaves out a stranded trip, one nobody remaining in the workspace can read (GLOSSARY.md). Since #813 it
   also leaves out archived trips (`isArchived = true`), which are capped separately at 10 per account. The metric is a
   catalogue metric resolved by `resolveLimits()` in `src/server/billing/limits.ts:227` and is
   deliberately absent from `PLAN_QUOTAS`; nothing is added to either.

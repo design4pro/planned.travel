@@ -85,7 +85,7 @@ no runtime authority. No unresolved design question remains.
 All SQL remains in tenant-scoped repositories. Server functions derive TenantScope from the session;
 no client organization ID becomes authority. Routes call functions, functions call handlers/repos,
 and never another server function. `components/ui` stays presentational. No dependency changes.
-Add the glossary term in CONTEXT.md in this design change; no separate vocabulary for tags is needed.
+Add the glossary term in GLOSSARY.md in this design change; no separate vocabulary for tags is needed.
 
 ## Foundations prerequisite: quota
 

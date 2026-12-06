@@ -96,27 +96,12 @@ EMAIL_API_KEY=
 CLOUDFLARE_ACCOUNT_ID=
 # Scoped API token with `D1:read` on this account only.
 CLOUDFLARE_API_TOKEN=
-# UUID of the D1 database to export — the `database_id` in wrangler.jsonc.
-D1_DATABASE_ID=
 
 
 # ── PDF itinerary export (optional; falls back to an HTML export) ────────────
 
 # API token with `Browser Rendering:edit`. Needs CLOUDFLARE_ACCOUNT_ID too.
 BROWSER_RENDERING_API_TOKEN=
-
-
-# ── Catalogue scrape (optional; the weekly cron logs and skips without it) ───
-
-# https://www.firecrawl.dev → account → API keys. Bearer token for the scrape
-# and crawl calls behind the catalogue pipeline, used from queue handlers only.
-FIRECRAWL_API_KEY=
-
-# Firecrawl account settings → Advanced tab. It is one account-wide value, not
-# one per endpoint: the same secret signs every delivery to every URL on the
-# account. Set it whenever the key above is set — a key without a secret is
-# the expensive combination, since the crawl is billed and then rejected.
-FIRECRAWL_WEBHOOK_SECRET=
 
 
 # ── Connection search (optional; the search refuses without it) ──────────────

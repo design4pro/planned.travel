@@ -15,11 +15,10 @@ Run these sequentially against the seeded local `E2E_BUILD=1` preview:
 
 ```sh
 export E2E_PREVIEW=1
-pnpm e2e:verify-engine
 CI=true E2E_WEBKIT=1 pnpm e2e:native
 CI=true pnpm e2e:browser --target chromium
 CI=true E2E_WEBKIT=1 pnpm e2e:browser --target mobile-safari
-SENTRY_AUTH_TOKEN= VITE_SENTRY_DSN= VALIDATION_MAX_WORKERS=1 GOMAXPROCS=2 node scripts/ci/validation.mjs
+pnpm lint && pnpm typecheck && pnpm test
 ```
 
 Set `E2E_BASE_URL` to this checkout's owned origin before running either engine.

@@ -1,6 +1,6 @@
 /**
  * The map hand-off: a place, or a day's placed stops in visiting order, as a link into the
- * map application the reader actually navigates with (`CONTEXT.md`, *Map hand-off*).
+ * map application the reader actually navigates with (`GLOSSARY.md`, *Map hand-off*).
  *
  * Each target is a documented public URL format, so nothing here is a guess about an
  * app's private scheme:

@@ -29,7 +29,7 @@ Vietnamese an additional cardinal category that the shipped catalogue does not
 declare. Do not change translations or relax parity tests to accommodate a
 different local runtime during this migration.
 Provision a fresh checkout with `pnpm worktree:bootstrap`. For an automated QA
-port, run `sh .ai/scripts/test-env-up.sh --force`, then read `baseUrl` from
+port, run restart the dev server, then read `baseUrl` from
 `.ai/qa/test-env.json` and export it as both `E2E_BASE_URL` and
 `PLAYWRIGHT_BASE_URL`. Do not open the credentials file. Commands that need custom
 credentials may source the descriptor's `credentialsFile` without printing it.
@@ -52,32 +52,13 @@ failure from either. Use `e2e:native` or `e2e:browser` for target/name filters.
 origin, one worker, zero retries and bounded deadlines. They refuse ports outside
 3030-3040 locally unless `PLAYWRIGHT_ALLOW_ANY_PORT=1` is deliberately set.
 
-`bash .ai/scripts/e2e.sh` provisions the owned environment and runs both Chromium
-suites. An `e2e/native/` or `e2e/browser/` selector chooses its configuration;
+`pnpm e2e:all` runs both Chromium suites against the owned environment. An `e2e/native/` or `e2e/browser/` selector chooses its configuration;
 mixed selectors are rejected. The retained `-g` alias maps to `--grep`; filter
 patterns remain single arguments and are never treated as file selectors. Never
 run against an arbitrary remote database.
 
-Ordinary local runs, baseline CI shards and nightly WebKit do not select
-`@feedback-sdk` journeys. Baseline CI and nightly retain the no-DSN application
-build. Tag every SDK-dependent journey so it runs in the dedicated lane:
-`day-detail.e2e.ts` covers compact controls and submission, while
-`feedback-focus.e2e.ts` covers dismissal focus and draft-preserving resizing.
-Run the real SDK journeys separately against their throwaway collector:
-
-```sh
-node scripts/ci/feedback-e2e.ts
-```
-
-Start the owned QA environment first. This command replaces its dev server with
-a matching fixture build and preview on the descriptor's origin, owns the
-loopback collector for the run, and stops both when finished. It never patches
-local reporting configuration or reuses a pre-existing collector. Restart
-`sh .ai/scripts/test-env-up.sh --force` afterward for ordinary development QA.
-CI uses `node scripts/ci/feedback-e2e.ts --prepared` only after the composite
-action built and started the matching SDK preview; the protected aggregate
-requires this lane as well as both baseline shards. Fixture delivery proves
-local UI and envelope transport, not real Sentry ingestion or reliability.
+Third-party widgets (the Sentry feedback form, for one) are not tested end to end: only our own
+wiring and scrubbing are covered, by unit tests.
 
 For an `E2E_BUILD=1` preview, set `E2E_PREVIEW=1`. The fixture date is already
 compiled into that build, so both engines omit the development clock header and
@@ -102,7 +83,7 @@ operations retain exact assertions and auto-waiting, but do not become portable
 `screen` actions, per-action replay recordings or model tools. No raw browser
 handle is exposed to an agent. Observations explicitly report truncated page
 text. Failures capture all live pages with secure-field masks; timeout capture
-precedes context cleanup. Cleanup failures remain failures. `pnpm e2e:verify-engine` exercises assertion,
+precedes context cleanup. Cleanup failures remain failures. The engine probes exercise assertion,
 serial-member timeout and teardown failures through the actual CLI, then checks
 the real iPhone profile and independent cookies. These probes use `node:test`
 outside the unit-suite glob because the unit job does not install browsers.

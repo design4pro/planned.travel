@@ -5,9 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        The Reconciler triages the idea: it adds the SDLC labels and writes the Agent Brief (SDLC.md).
-        When it is time, a human adds `spec`: the spec lands in `.ai/specs/` on a design-only PR, and only a
-        merged spec gets built. Write what you know; leave the rest.
+        A spec lands in `.ai/specs/` on a design-only PR before anything is built. Write what you know; leave the rest.
   - type: textarea
     id: problem
     attributes:

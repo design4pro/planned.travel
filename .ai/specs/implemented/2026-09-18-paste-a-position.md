@@ -109,7 +109,7 @@ coordinate with `latitudeSchema` / `longitudeSchema` (`src/server/repos/places.t
 **The client parser is a convenience, never a validation.** A hand-crafted request is rejected by the
 same schema whether or not anything was pasted, and that division does not move.
 
-"Position" here means a geographic lat/lng pair. `CONTEXT.md` uses "position" for a stop's place in
+"Position" here means a geographic lat/lng pair. `GLOSSARY.md` uses "position" for a stop's place in
 a day's order. The module name follows the issue and the plan. The exported type is `GeoPosition`,
 so the two senses never share an identifier.
 
@@ -379,4 +379,4 @@ call without it. Together they are one reviewable change of one module, one dial
 | Q5  | Does degrees-minutes without seconds (`34°58.027'N`) count as DMS?           | Yes, with seconds optional.                                                                                                                            | Garmin and many hiking sites emit it, and it is the same grammar with one group optional.                                                                       |
 | Q6  | Does parsing also run on typing or blur?                                     | No, on paste only.                                                                                                                                     | Rewriting a field mid-keystroke is the failure the issue warns about. Paste is the one moment the whole string is known.                                        |
 | Q7  | Precision of the filled values?                                              | Six decimals, trailing zeros dropped.                                                                                                                  | About 0.1 m, beyond any pin's accuracy, and short enough to read in the hint.                                                                                   |
-| Q8  | "Position" collides with `CONTEXT.md`'s stop order.                          | Keep the issue's `position.ts` / `parsePosition`, and name the type `GeoPosition`.                                                                     | The plan and the issue already use the name. The distinct type keeps the two senses apart in code without a rename across the plan.                             |
+| Q8  | "Position" collides with `GLOSSARY.md`'s stop order.                         | Keep the issue's `position.ts` / `parsePosition`, and name the type `GeoPosition`.                                                                     | The plan and the issue already use the name. The distinct type keeps the two senses apart in code without a rename across the plan.                             |

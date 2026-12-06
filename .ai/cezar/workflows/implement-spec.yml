@@ -1,9 +1,0 @@
-name: implement-spec
-description: Build a merged spec on one implementation PR to develop; review loop and UI verification included.
-steps:
-  - id: bootstrap
-    name: Provision the worktree (deps, routes, secrets, D1, basemap)
-    command: bash .ai/scripts/bootstrap.sh --profile worktree --no-seed
-  - id: implement
-    name: om-auto-implement-spec
-    prompt: 'om-auto-implement-spec {{task}}'

@@ -1408,7 +1408,7 @@ wave-0 stage: wave 1 does not open before it lands.
 
 Closes none. It supplies the table `01-S1` (`01-trips-core.md`, wave 1) writes and `01-S7` (wave 5)
 reads: a favourite is one person's bookmark on a trip they may read, private to that person
-(`CONTEXT.md`, **Favourite**). The reference product has no trip favourite at all; ours existed as
+(`GLOSSARY.md`, **Favourite**). The reference product has no trip favourite at all; ours existed as
 `trips.is_favourite`, one flag shared by every member, which the grilling found to be the wrong shape
 and which this stage leaves in place, dead and documented, because dropping a column is a table
 rebuild on SQLite.

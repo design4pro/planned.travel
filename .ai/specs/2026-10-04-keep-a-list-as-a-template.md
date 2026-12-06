@@ -83,7 +83,7 @@ list. Can I keep it, and start the next trip from it?_
 | `src/components/modules/shared/controls.tsx` — edit: `RowMenu` gains an optional `triggerRef` (Phase 2); `ConfirmDialog` gains an optional `onClosed` (Phase 3)                                                                                               | `e2e/` — no declaration is added (see Verification)                                                                    |
 | `src/components/modules/lists/__tests__/save-template-dialog.test.tsx`, `template-dialog.test.tsx` — new                                                                                                                                                      |                                                                                                                        |
 | `src/lib/i18n/messages/<locale>/modules.ts` — edit, **all 23 locales**                                                                                                                                                                                        |                                                                                                                        |
-| `CONTEXT.md` — a **Template** entry (Phase 2, extended in Phase 3)                                                                                                                                                                                            |                                                                                                                        |
+| `GLOSSARY.md` — a **Template** entry (Phase 2, extended in Phase 3)                                                                                                                                                                                           |                                                                                                                        |
 | This spec's `Status` / `Implementation` rows, the regenerated `.ai/specs/README.md`, any document a phase's grep names                                                                                                                                        |                                                                                                                        |
 
 **The plan's file-ownership reasoning no longer binds.** `05-S2` forbids any edit under
@@ -296,7 +296,7 @@ asChild` and exposes no ref, so Phase 2 adds an optional `triggerRef` prop forwa
 rather than from a place ("Open a list's menu" would be false if the `05-S1` toolbar hosts the entry).
 `lists.template.dialogBody` ("A template is a list you have saved before…", `en/modules.ts:606-607`),
 which becomes wrong once a member sees a colleague's template, is reworded to the workspace-wide meaning,
-in all 23 locales. `CONTEXT.md` gains a **Template** entry next to **Pack**: a named, reusable copy of a
+in all 23 locales. `GLOSSARY.md` gains a **Template** entry next to **Pack**: a named, reusable copy of a
 list's items, held by the workspace and visible to every member of it; applying one adds a new
 list to a trip. (Phase 3 appends who may remove one.)
 
@@ -379,7 +379,7 @@ always-present button, so a brand-new workspace can reach it and read its empty 
   connection and try again." (`delete.failed`). The action passes `failure: delete.toastFailed` **and**
   `fallback: delete.failed`, so no hardcoded English default reaches the toast.
 - `save.limit.templates` gains its advice here: "Your workspace keeps at most {max} templates. Delete
-  one you no longer use, then save this one." (changed in all 23 locales), and the `CONTEXT.md`
+  one you no longer use, then save this one." (changed in all 23 locales), and the `GLOSSARY.md`
   **Template** entry gains "Only the person who saved it, or a workspace owner or admin, removes it."
 - No rename control, no private/shared toggle, no badge claiming either, and no **Replace** (see
   Out of scope): none has a repository write behind it.
@@ -421,7 +421,7 @@ Tests, first: see the Implementation Plan.
   `src/server/repos/lists.ts` (the existing owner of templates); the save/clash/ordinal logic —
   `src/server/fns/list-template-writes.ts`; the server-function surface —
   `src/server/fns/list-templates.ts`; the Save dialog — `save-template-dialog.tsx`; the library —
-  `TemplateDialog` where it already is; the glossary term — `CONTEXT.md`. No new directory, no new
+  `TemplateDialog` where it already is; the glossary term — `GLOSSARY.md`. No new directory, no new
   primitive.
 - **Seams.** `components/modules/lists` calls only `#/server/fns/*` (the existing pattern in
   `list-dialogs.tsx`); it imports nothing from `src/server/repos`. `list-templates.ts` is imported by
@@ -605,7 +605,7 @@ Phase in brackets.
    other callers render and behave as before); the "Template saved" toast fires only on `saved`, after
    the dialog has closed; the failure toast's title and body are `save.toastFailed` and `save.failed`.
 8. [2] The empty library body names the entry by its label; `dialogBody` is reworded; the saved template
-   is in the library at its next open; `CONTEXT.md` has the **Template** entry.
+   is in the library at its next open; `GLOSSARY.md` has the **Template** entry.
 9. [3] `deleteTemplate`: author and workspace `admin`/`owner` may delete; a `member` deleting another's
    template is `ForbiddenError` with the rows unchanged; a foreign tenant's id is `NotFoundError`;
    the FK cascade removes the template's items. (`deleteTemplate` has no test today: these are its first.)
@@ -626,7 +626,7 @@ Phase in brackets.
 12. [2] Every Phase 2 key exists in all 23 locales, and the changed `empty.body` and `dialogBody` are
     changed in all 23; `pnpm test` (parity) is green.
 13. [3] Every Phase 3 key exists in all 23 locales, and the changed `save.limit.templates` is changed in
-    all 23; `pnpm test` (parity) is green; `CONTEXT.md`'s **Template** entry names who may remove one.
+    all 23; `pnpm test` (parity) is green; `GLOSSARY.md`'s **Template** entry names who may remove one.
 14. [2, 3] The cross-tenant function-layer cases pass (`saveListAsTemplate` naming another tenant's trip
     or list is `NotFoundError`; another workspace's same-named template is not a conflict; a foreign
     template id answers `deleted` without effect) and the repository cases in the isolation block pass.
@@ -695,7 +695,7 @@ and phase number, and by issue number once that spec's tickets exist.
 3. Append the Phase 1 isolation case to `tenant-isolation.test.ts`.
 4. Docs grep (the rule in `AGENTS.md`, recorded in the PR template): `createTemplate`,
    `createTemplateFromList`, `MAX_BOUND_PARAMETERS`, `LST-04` across `docs/`, `.ai/`, `src/`,
-   `CONTEXT.md`; update what states what this phase changes.
+   `GLOSSARY.md`; update what states what this phase changes.
 
 ### Phase 2 — Save
 
@@ -721,9 +721,9 @@ and phase number, and by issue number once that spec's tickets exist.
    export through `index.ts`; `data-part="template-library"` on the existing "From a template" button (in `list-toolbar.tsx` once `05-S1` Phase 1 has moved it),
    `template-save` on the menu item and `template-save-submit` on the button.
 4. Change `lists.template.empty.body` and `dialogBody`, and add the Phase 2 keys, in all 23 locales; add the
-   **Template** entry to `CONTEXT.md`.
+   **Template** entry to `GLOSSARY.md`.
 5. Docs grep: `LST-04`, `lists.template.`, `Save a list as a template`, `packing_templates`,
-   `createTemplateFromList`, `CONTEXT.md` **Pack**/**Template**.
+   `createTemplateFromList`, `GLOSSARY.md` **Pack**/**Template**.
 
 ### Phase 3 — Delete
 
@@ -744,7 +744,7 @@ and phase number, and by issue number once that spec's tickets exist.
 3. `list-dialogs.tsx`: the Delete `IconButton`, the `ConfirmDialog`, the local removal and in-place
    re-read, the status line; `data-part="template-delete"` per row for the capture.
 4. Add the Phase 3 keys and the changed `save.limit.templates` to all 23 locales (the `delete.body` plural
-   with every branch each locale needs); append the removal sentence to the `CONTEXT.md` entry.
+   with every branch each locale needs); append the removal sentence to the `GLOSSARY.md` entry.
 5. Docs grep: `deleteTemplate`, `TemplateDialog`, `canDelete`, `From a template`, `ConfirmDialog`.
 
 ## Verification
@@ -788,7 +788,7 @@ the repository.
 | 15  | Are the phases slices or layers, and in what order (panel: product owner, round 1 and 2; traveller)?                                       | Three: Phase 1 the `createTemplate` prefactoring (verified by tests only: no template exists in any workspace; a layer by `SDLC.md`'s wording, so it is named as the prefactoring ticket and not as a slice), Phase 2 Save end to end, Phase 3 Delete end to end. Save before Delete, resolving the product owner's "Delete has nothing to act on" against the traveller's "the limit sentence advises deleting" in favour of the slice rule: the limit sentence ships without the advice and Phase 3 adds it in all 23 locales.                                                    | A change that works only once a later ticket lands is a layer, not a slice (`SDLC.md`); the cost of the order is one changed copy key.                                                                                                                  |
 | 16  | How does a refusal or a failure reach the reader (panel: traveller)?                                                                       | `ForbiddenError` and `TripRoleError` become `{ status: 'forbidden' }` results with localised keys (`delete.forbidden`, `save.forbidden`); a `NotFoundError` on delete is `deleted` (idempotent); every thrown failure shows a "check your connection" sentence; both `useAction` calls pass `failure` **and** `fallback` keys so no English default reaches a toast; the saved toast fires only on `saved`.                                                                                                                                                                         | Neither error is localised authored copy, and the client could not tell "you may not" from a dropped connection; a retried delete must not claim a connection problem; a static success toast would announce "saved" on a conflict.                     |
 | 17  | How are focus and announcements handled (panel: accessibility)?                                                                            | Conflict alert gets an explicit `role="alert"` and `aria-live="assertive"` and is the input's `aria-describedby`; the input is `readOnly` while saving and focus is re-set after each non-saved result; focus returns to the list menu's trigger (the opener item is gone); disclosure is the dialog description; after a delete the rows are replaced in place with a defined focus target and a polite in-dialog status line, and nothing is announced or moved until the confirmation (`ConfirmDialog.onClosed`) has fully closed; the saved toast waits for `onCloseAutoFocus`. | `Alert tone="warning"` is `role="status"` by default; a disabled focused control drops focus; the toaster and the page behind a modal are hidden from assistive technology until the exit animation ends.                                               |
-| 18  | Glossary, copy and read cost (panel: product owner, security, traveller).                                                                  | `CONTEXT.md` gains a **Template** entry in Phase 2 (the removal sentence in Phase 3) and `dialogBody` is reworded; `empty.body` and `save.toastBody` interpolate the labels of the controls they name from `lists.template.save.menu` and `lists.template.from`; the library's read cost is written down as accepted, with follow-up F3.                                                                                                                                                                                                                                            | The concept now has a visibility and a deletion rule no document owns; a locale cannot quote a button name that does not exist in that language; 100 templates of 500 items would read 50,000 rows per library open, which no real template approaches. |
+| 18  | Glossary, copy and read cost (panel: product owner, security, traveller).                                                                  | `GLOSSARY.md` gains a **Template** entry in Phase 2 (the removal sentence in Phase 3) and `dialogBody` is reworded; `empty.body` and `save.toastBody` interpolate the labels of the controls they name from `lists.template.save.menu` and `lists.template.from`; the library's read cost is written down as accepted, with follow-up F3.                                                                                                                                                                                                                                           | The concept now has a visibility and a deletion rule no document owns; a locale cannot quote a button name that does not exist in that language; 100 templates of 500 items would read 50,000 rows per library open, which no real template approaches. |
 | 19  | How does a long name behave and how are the name field and dialog guarded (panel: traveller)?                                              | Prefill cut to 120, `maxLength={120}`, Save disabled on an empty trimmed name, Enter submits, a footer Cancel, no way to close while saving; long names wrap (`whitespace-normal`, `[overflow-wrap:anywhere]`) in the conflict button and the confirmation title, asserted by class in jsdom.                                                                                                                                                                                                                                                                                       | The list title allows 200 characters and Zod's English message must never reach a traveller; `Button` is `whitespace-nowrap` and the dialog `overflow-hidden`, so a long name would be clipped at 360px.                                                |
 
 ## Panel verdicts

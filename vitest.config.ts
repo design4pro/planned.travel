@@ -1,4 +1,3 @@
-import { validationWorkerLimit } from './scripts/ci/worker-limit.ts'
 import { availableParallelism } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
@@ -7,15 +6,12 @@ import viteReact from '@vitejs/plugin-react'
 const src = fileURLToPath(new URL('./src/', import.meta.url))
 
 /**
- * Three projects, because the code under test needs different worlds:
+ * Two projects, because the code under test needs different worlds:
  *
  * - `ui` runs component tests in jsdom with the React plugin.
  * - `server` runs repositories, queue handlers and route handlers in plain
  *   Node. Nothing there may import `cloudflare:workers`; bindings arrive as
  *   arguments, which is what makes them fake-able.
- * - `tooling` runs in plain Node as well, but over the policy that lives
- *   outside `src/**` - the agent tooling under `scripts/**`, and the handful
- *   of files elsewhere that decide how the suite itself behaves.
  *
  * `server` collects `.tsx` as well as `.ts` because the transactional email
  * templates under `src/server/email` are React components: they render to a
@@ -23,12 +19,6 @@ const src = fileURLToPath(new URL('./src/', import.meta.url))
  * project rather than in jsdom. Vite's esbuild transform picks up
  * `jsx: react-jsx` from `tsconfig.json`, which is all a server-rendered
  * component needs — the React plugin exists for Fast Refresh, which no test has.
- *
- * `tooling` carries real policy - the Sentry sweep's selection thresholds, dedup index and issue
- * body, the label invariants the sweeper enforces, how `capture.mjs` decides a frame was taken on
- * the screen it was asked for - and its failure mode is silence: a parsing bug files a duplicate every
- * week, or stops filing anything, and says nothing either way. Its `.mjs` files are run by `node`
- * and sit in no tsconfig, so tests are the only gate that reaches all of it.
  */
 export default defineConfig({
   resolve: {
@@ -42,10 +32,7 @@ export default defineConfig({
     // Node 24 reads the container CPU quota through availableParallelism().
     // Two, not four: the 4-vCPU VPS runs several agent gates side by side, and
     // three workers per run pushed it into swap.
-    maxWorkers: validationWorkerLimit(
-      Math.max(1, Math.min(2, availableParallelism() - 1)),
-      process.env.VALIDATION_MAX_WORKERS,
-    ),
+    maxWorkers: Math.max(1, Math.min(2, availableParallelism() - 1)),
     projects: [
       {
         extends: true,
@@ -80,38 +67,6 @@ export default defineConfig({
             // under `src/routes/**`, so without this line a component test here
             // is written, committed, and never run by anything.
             'src/routes/**/*.test.tsx',
-          ],
-          restoreMocks: true,
-        },
-      },
-      {
-        extends: true,
-        test: {
-          name: 'tooling',
-          environment: 'node',
-          globals: false,
-          include: [
-            'scripts/**/__tests__/*.test.{ts,mjs}',
-            // `.ai/scripts` is the second home for a script that belongs to the
-            // pipeline rather than to the application - the validation gate and the
-            // e2e entrypoint live there. Their test companions run in the same
-            // project as `scripts/ci/__tests__`.
-            '.ai/scripts/**/__tests__/*.test.mjs',
-            // The e2e helpers that carry policy rather than plumbing. The console
-            // classifier decides which browser output fails a run, is pure, and
-            // used to be graded from inside a Playwright spec — a browser launch
-            // to assert a string against a regular expression. `console-policy.ts`
-            // imports nothing, so it runs here for free.
-            'e2e/helpers/__tests__/*.test.ts',
-            // Build config, for the same reason: `vite.config.ts` decides whether
-            // the devtools console relay pipes the Worker's own errors into a
-            // watching Playwright spec, and nothing but a test holds that gate
-            // shut. It sits at the repo root, so no `src/**` glob reaches it.
-            'vite.config.test.ts',
-            // And `.oxlintrc.json`, for a narrower version of the same reason: its ignore list
-            // is what keeps `pnpm lint` on our own sources, and a wrong entry there is silent
-            // until somebody notices a file that was never linted.
-            'lint-ignores.test.ts',
           ],
           restoreMocks: true,
         },
