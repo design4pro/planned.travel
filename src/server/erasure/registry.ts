@@ -263,6 +263,13 @@ export const ERASURE_REGISTRY: ReadonlyArray<ErasureEntry> = [
     "A personal list (owner set) is only the person's, and its items go with it. A shared list (owner null) is untouched.",
   ),
   userRef(
+    'packing_category_members',
+    'user_id',
+    LISTS,
+    'remove',
+    "A member assignment is only the person's: the group it points at stays with the list.",
+  ),
+  userRef(
     'packing_items',
     'assigned_to',
     LISTS,

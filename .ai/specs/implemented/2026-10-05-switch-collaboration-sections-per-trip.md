@@ -5,7 +5,7 @@
 | **Status**         | implemented                                        |
 | **Issue**          | #906                                               |
 | **Spec PR**        | #903                                               |
-| **Implementation** | #1271, #1290, #1308, #1328, #1338                         |
+| **Implementation** | #1271, #1290, #1308, #1328, #1338                  |
 | **Plan**           | 07-S2 (docs/plans/07-collaboration-and-sharing.md) |
 
 ## 📝 TLDR
@@ -87,7 +87,7 @@ way?_ and _On my phone I want the notes, not the transcript above them._
 | `e2e/collaboration-and-sharing.spec.ts` - new: one `test.describe('07-S2 - ...')` with one journey                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |                                                                                                                  |
 | `src/lib/i18n/messages/<locale>/trips.ts` - edit, **all 23 locales**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |                                                                                                                  |
 | `src/lib/atlas/layout.ts` - edit: one derived literal class for the sticky tab bar, with its test (Phase 4)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |                                                                                                                  |
-| `CONTEXT.md` - a **Collaboration section** entry (Phase 3)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                                                                                                                  |
+| `GLOSSARY.md` - a **Collaboration section** entry (Phase 3)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |                                                                                                                  |
 | This spec's `Status` / `Implementation` rows, the regenerated `.ai/specs/README.md`, any document a phase's grep names                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |                                                                                                                  |
 
 **The plan's file-ownership reasoning no longer binds.** It held `trips.ts` and the screen's files
@@ -350,7 +350,7 @@ and the layout changes under them. Three things keep that from hurting a travell
 A peer's selected section that disappears falls back with `activeCollabSection`. A message posted from a stale tab into
 a switched-off conversation still lands and still notifies the members: off is a display choice (below).
 
-**Glossary:** `CONTEXT.md` gains **Collaboration section** - one of the independently switchable parts of a trip's
+**Glossary:** `GLOSSARY.md` gains **Collaboration section** - one of the independently switchable parts of a trip's
 collaboration screen (the conversation, the notes, the polls). Switching one off hides it for everyone on the trip
 and deletes nothing; it is a **display choice, not access control**: the data stays readable and writable elsewhere
 (message previews in notifications, a future share-link `collab` scope, `docs/ACCESS.md` §3.1), and the section
@@ -360,7 +360,7 @@ sections" navigation (the trip's tabs), which is a different thing with a simila
 
 **Documents:** the `trips.collab_modules` docblock in `schema.ts` ("that validation lands with `07-S2`, and until it does nothing reads or
 writes the column") is rewritten to say where the validation lives; a grep for `collab_modules`, `collab-board`, `collab-dialogs`,
-`fns/collab`, `loadTripCollab` and `postMessageFn` over `src docs scripts .ai CONTEXT.md` is run on every head and the terms recorded in the PR.
+`fns/collab`, `loadTripCollab` and `postMessageFn` over `src docs scripts .ai GLOSSARY.md` is run on every head and the terms recorded in the PR.
 
 Tests, first:
 

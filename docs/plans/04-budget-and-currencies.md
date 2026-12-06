@@ -687,7 +687,7 @@ Three surfaces change, and only in the ways listed:
 - **Toolbar.** A compact display-currency indicator — the code the figures on screen are in — and a
   `DropdownMenu` behind it with the three choices the server section fixes: "Each trip in its own
   currency" (writes `NULL`), the workspace's default named with its code, and every code a frozen
-  rate from the trip's budget currency answers for (the ordered pair is never inverted, `CONTEXT.md`
+  rate from the trip's budget currency answers for (the ordered pair is never inverted, `GLOSSARY.md`
   "Frozen rate"), so each enabled choice converts. Choosing one calls `setDisplayCurrencyFn` and reloads the
   payload. Codes that would need a live rate are rendered **disabled with the reason in their
   description**, not hidden — a control that silently omits the thing a reader is looking for is

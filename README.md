@@ -35,23 +35,16 @@ are documented in [End-to-end testing](docs/testing/e2e.md).
 - Feature branches (`codex/*`, `feat/*`, …) → pull request to **`develop`**.
 - Merging to `develop` auto-deploys **staging**: https://staging.planned.travel
   (`deploy-staging.yml`).
-- Promotion is a pull request `develop` → **`main`**, opened automatically after
-  every merge into `develop` (`promote-develop.yml`); merging deploys
+- Promotion is a manual pull request `develop` → **`main`**; merging deploys
   **production**: https://planned.travel (`deploy.yml`).
 - CI (`ci.yml`) runs lint · typecheck · unit tests · build plus the critical
   journeys on every pull request to `develop` and `main`. Nothing compares a
   screenshot (ADR 0016): a journey asserts that a screen answers, renders,
-  hydrates, says nothing in the console and can be acted on. A deliberate
-  visual change is judged by the blind A/B pair (`scripts/visual/capture.mjs`),
-  at review.
+  hydrates, says nothing in the console and can be acted on.
 
 ## Working with agents
 
-- Use the official Cezar CLI with the Codex runner, or work directly in Codex. Read
-  `AGENTS.md`; project skills live only in `.agents/skills/` and project policies in `.agents/policies/`.
-- Start a retained workflow explicitly, such as `triage` or `implement-ticket`, following
-  `docs/agents/cezar.md`. Existing host schedules require a separate cutover; opening an issue
-  does not by itself establish that an allocator is running.
+- Read `CLAUDE.md`; project skills live in `.agents/skills/`, issue-tracker and domain config in `docs/agents/`.
 - Run `pnpm worktree:bootstrap` in a fresh checkout. Remote environments use the explicit
   setup in `docs/CLOUD.md`; there is no installed SessionStart hook.
 

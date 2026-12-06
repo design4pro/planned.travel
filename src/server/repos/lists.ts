@@ -3,8 +3,10 @@
  * built from.
  *
  * A list belongs to a trip and optionally to one traveller (`ownerUserId`); a template belongs to the
- * tenant and is copied into a trip by {@link applyTemplateToTrip}, which writes the list and all of
- * its items in a single batch so a half-copied checklist can never be observed.
+ * tenant and is copied into a trip by {@link applyTemplateToTrip}, which inserts the list and its
+ * items through `insertMany`, one statement per table, so a half-copied checklist is not visible
+ * to readers only once the caller has finished. Category (group) records live in
+ * `packing_categories` and are read by {@link listPackingCategories}.
  */
 
 import { and, asc, count, desc, eq, sum } from 'drizzle-orm'
@@ -13,6 +15,7 @@ import {
   ITEM_PRIORITIES,
   LIST_KINDS,
   newId,
+  packingCategories,
   packingItems,
   packingLists,
   packingTemplateItems,
@@ -33,6 +36,7 @@ import {
   titleSchema,
 } from './validation'
 import type {
+  PackingCategory,
   PackingItem,
   PackingList,
   PackingTemplate,
@@ -41,9 +45,22 @@ import type {
 import type { TenantScope } from './base'
 import type { BatchStatement } from './batch'
 
-export const packingListsRepository = createTenantRepository(packingLists, 'list')
-export const packingItemsRepository = createTenantRepository(packingItems, 'list item')
-export const packingTemplatesRepository = createTenantRepository(packingTemplates, 'list template')
+export const packingListsRepository = createTenantRepository(
+  packingLists,
+  'list',
+)
+export const packingItemsRepository = createTenantRepository(
+  packingItems,
+  'list item',
+)
+export const packingCategoriesRepository = createTenantRepository(
+  packingCategories,
+  'list category',
+)
+export const packingTemplatesRepository = createTenantRepository(
+  packingTemplates,
+  'list template',
+)
 export const packingTemplateItemsRepository = createTenantRepository(
   packingTemplateItems,
   'list template item',
@@ -94,7 +111,10 @@ const itemFields = {
 export const createListItemInput = z.object({ listId: idSchema, ...itemFields })
 export type CreateListItemInput = z.infer<typeof createListItemInput>
 
-export const updateListItemInput = z.object({ ...itemFields, name: titleSchema.optional() })
+export const updateListItemInput = z.object({
+  ...itemFields,
+  name: titleSchema.optional(),
+})
 export type UpdateListItemInput = z.infer<typeof updateListItemInput>
 
 export const createTemplateInput = z.object({
@@ -131,7 +151,21 @@ export async function listTripLists(
   })
 }
 
-export async function listItems(scope: TenantScope, listId: string): Promise<Array<PackingItem>> {
+/** Groups (category records) of one list, in display order. Read-only. */
+export async function listPackingCategories(
+  scope: TenantScope,
+  listId: string,
+): Promise<Array<PackingCategory>> {
+  return packingCategoriesRepository.findMany(scope, {
+    where: eq(packingCategories.listId, listId),
+    orderBy: [asc(packingCategories.sortOrder), asc(packingCategories.id)],
+  })
+}
+
+export async function listItems(
+  scope: TenantScope,
+  listId: string,
+): Promise<Array<PackingItem>> {
   return packingItemsRepository.findMany(scope, {
     where: eq(packingItems.listId, listId),
     orderBy: [asc(packingItems.sortOrder), asc(packingItems.id)],
@@ -168,7 +202,10 @@ export async function listTripListsWithProgress(
       )
       .groupBy(packingItems.listId),
     scope.db
-      .select({ listId: packingItems.listId, value: sum(packingItems.weightGrams) })
+      .select({
+        listId: packingItems.listId,
+        value: sum(packingItems.weightGrams),
+      })
       .from(packingItems)
       .where(tenantFilter(scope, packingItems, eq(packingItems.tripId, tripId)))
       .groupBy(packingItems.listId),
@@ -176,7 +213,9 @@ export async function listTripListsWithProgress(
 
   const totalBy = new Map(totals.map((row) => [row.listId, row.value]))
   const doneBy = new Map(done.map((row) => [row.listId, row.value]))
-  const weightBy = new Map(weights.map((row) => [row.listId, Number(row.value ?? 0)]))
+  const weightBy = new Map(
+    weights.map((row) => [row.listId, Number(row.value ?? 0)]),
+  )
 
   return lists.map((list) => ({
     ...list,
@@ -193,8 +232,15 @@ export async function listItemsAssignedTo(
   userId: string,
 ): Promise<Array<PackingItem>> {
   return packingItemsRepository.findMany(scope, {
-    where: and(eq(packingItems.tripId, tripId), eq(packingItems.assignedTo, userId)),
-    orderBy: [asc(packingItems.isDone), asc(packingItems.dueDate), asc(packingItems.sortOrder)],
+    where: and(
+      eq(packingItems.tripId, tripId),
+      eq(packingItems.assignedTo, userId),
+    ),
+    orderBy: [
+      asc(packingItems.isDone),
+      asc(packingItems.dueDate),
+      asc(packingItems.sortOrder),
+    ],
   })
 }
 
@@ -202,7 +248,10 @@ export async function listItemsAssignedTo(
  * Writes
  * ---------------------------------------------------------------------------------------------- */
 
-export async function createList(scope: TenantScope, input: CreateListInput): Promise<PackingList> {
+export async function createList(
+  scope: TenantScope,
+  input: CreateListInput,
+): Promise<PackingList> {
   const values = createListInput.parse(input)
   await requireTrip(scope, values.tripId)
   return packingListsRepository.insert(scope, values)
@@ -220,7 +269,10 @@ export async function updateList(
   )
 }
 
-export async function deleteList(scope: TenantScope, listId: string): Promise<void> {
+export async function deleteList(
+  scope: TenantScope,
+  listId: string,
+): Promise<void> {
   await packingListsRepository.requireRemove(scope, listId)
 }
 
@@ -244,7 +296,10 @@ export async function createListItem(
 }
 
 /** One past the highest `sort_order` currently in the list. */
-async function nextItemSortOrder(scope: TenantScope, listId: string): Promise<number> {
+async function nextItemSortOrder(
+  scope: TenantScope,
+  listId: string,
+): Promise<number> {
   const rows = await packingItemsRepository.findMany(scope, {
     where: eq(packingItems.listId, listId),
     orderBy: [desc(packingItems.sortOrder)],
@@ -277,12 +332,18 @@ export async function setListItemDone(
   })
 }
 
-export async function deleteListItem(scope: TenantScope, itemId: string): Promise<void> {
+export async function deleteListItem(
+  scope: TenantScope,
+  itemId: string,
+): Promise<void> {
   await packingItemsRepository.requireRemove(scope, itemId)
 }
 
 /** Unticks every item of a list — "reset for the next trip". */
-export async function resetList(scope: TenantScope, listId: string): Promise<number> {
+export async function resetList(
+  scope: TenantScope,
+  listId: string,
+): Promise<number> {
   await packingListsRepository.requireById(scope, listId)
   const rows = await packingItemsRepository.updateWhere(
     scope,
@@ -296,8 +357,12 @@ export async function resetList(scope: TenantScope, listId: string): Promise<num
  * Templates
  * ---------------------------------------------------------------------------------------------- */
 
-export async function listTemplates(scope: TenantScope): Promise<Array<PackingTemplate>> {
-  return packingTemplatesRepository.findMany(scope, { orderBy: [asc(packingTemplates.name)] })
+export async function listTemplates(
+  scope: TenantScope,
+): Promise<Array<PackingTemplate>> {
+  return packingTemplatesRepository.findMany(scope, {
+    orderBy: [asc(packingTemplates.name)],
+  })
 }
 
 export async function listTemplateItems(
@@ -306,7 +371,10 @@ export async function listTemplateItems(
 ): Promise<Array<PackingTemplateItem>> {
   return packingTemplateItemsRepository.findMany(scope, {
     where: eq(packingTemplateItems.templateId, templateId),
-    orderBy: [asc(packingTemplateItems.sortOrder), asc(packingTemplateItems.id)],
+    orderBy: [
+      asc(packingTemplateItems.sortOrder),
+      asc(packingTemplateItems.id),
+    ],
   })
 }
 
@@ -339,14 +407,21 @@ export async function createTemplate(
   }))
   const size = chunkFor(boundParametersPerRow(packingTemplateItems))
   for (let start = 0; start < rows.length; start += size) {
-    statements.push(scope.db.insert(packingTemplateItems).values(rows.slice(start, start + size)))
+    statements.push(
+      scope.db
+        .insert(packingTemplateItems)
+        .values(rows.slice(start, start + size)),
+    )
   }
   await runBatch(scope, statements)
 
   return packingTemplatesRepository.requireById(scope, templateId)
 }
 
-export async function deleteTemplate(scope: TenantScope, templateId: string): Promise<void> {
+export async function deleteTemplate(
+  scope: TenantScope,
+  templateId: string,
+): Promise<void> {
   await packingTemplatesRepository.requireRemove(scope, templateId)
 }
 
@@ -358,12 +433,19 @@ export interface AppliedTemplate {
 /** Copies a template into a trip as a new list. Both ids are re-read inside the tenant first. */
 export async function applyTemplateToTrip(
   scope: TenantScope,
-  input: { readonly templateId: string; readonly tripId: string; readonly name?: string },
+  input: {
+    readonly templateId: string
+    readonly tripId: string
+    readonly name?: string
+  },
 ): Promise<AppliedTemplate> {
   const templateId = idSchema.parse(input.templateId)
   const tripId = idSchema.parse(input.tripId)
 
-  const template = await packingTemplatesRepository.requireById(scope, templateId)
+  const template = await packingTemplatesRepository.requireById(
+    scope,
+    templateId,
+  )
   await requireTrip(scope, tripId)
   const templateItems = await listTemplateItems(scope, templateId)
 

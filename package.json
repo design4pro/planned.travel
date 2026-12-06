@@ -12,12 +12,10 @@
   "scripts": {
     "dev": "vite dev --port 3000",
     "generate-routes": "tsr generate",
-    "generate-spec-index": "node --import tsx scripts/specs/index.ts",
     "build": "vite build && node scripts/check-server-fn-manifest.mjs",
     "preview": "vite preview",
     "lint": "oxlint",
     "format": "prettier --write . && oxlint --fix",
-    "check": "prettier --check .",
     "deploy": "pnpm run build && wrangler deploy",
     "deploy:staging": "CLOUDFLARE_ENV=staging pnpm run deploy",
     "typecheck": "tsc --noEmit --checkers 2",
@@ -34,13 +32,10 @@
     "cf-typegen": "wrangler types",
     "worktree:bootstrap": "bash scripts/worktree/bootstrap.sh",
     "prepare": "husky",
-    "sentry-triage": "tsx scripts/sentry-triage/sentry-triage.ts",
-    "install-skills": "node scripts/agents/sync-skills.mjs",
     "test:e2e": "e2e run",
     "e2e:native": "e2e run",
     "e2e:all": "node scripts/e2e/run.mjs",
-    "e2e:browser": "e2e run --config e2e.browser.config.ts",
-    "e2e:verify-engine": "node --test scripts/e2e/engine-probes.test.mjs"
+    "e2e:browser": "e2e run --config e2e.browser.config.ts"
   },
   "lint-staged": {
     "*": "prettier --ignore-unknown --write"

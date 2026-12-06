@@ -67,7 +67,7 @@ re-linked and no one adopts it. This is the one decision the spec leaves for the
 
 ## Consequences
 
-- SPEC §5 (FU-3 and the auth-layer paragraph), SPEC §6 and `CONTEXT.md` are amended in the spec's pull request. The
+- SPEC §5 (FU-3 and the auth-layer paragraph), SPEC §6 and `GLOSSARY.md` are amended in the spec's pull request. The
   "organization is the only unit of billing" sentence is no longer true.
 - Free's metered allowance (geocoding 200, weather 300 a month) multiplies by the number of carried workspaces: up to 19
   per owner of the sponsor. Accepted, and stated in the spec for a person.

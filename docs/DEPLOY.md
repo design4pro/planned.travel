@@ -331,9 +331,9 @@ whose authority, with which token" answerable in one indexed query.
 ## 6. Set every secret
 
 **This section and `.dev.vars.example` describe the same secret list, with no carve-out.** The
-template on disk carries every name below, including all six of the newer ones —
-`POLAR_ACCESS_TOKEN`, `POLAR_WEBHOOK_SECRET`, `POLAR_SERVER`, `FIRECRAWL_API_KEY`,
-`FIRECRAWL_WEBHOOK_SECRET`, `MCP_TOKEN_PEPPER` — each with the acquisition steps for it, and its
+template on disk carries every name below, including all four of the newer ones —
+`POLAR_ACCESS_TOKEN`, `POLAR_WEBHOOK_SECRET`, `POLAR_SERVER`,
+`MCP_TOKEN_PEPPER` — each with the acquisition steps for it, and its
 header now claims completeness rather than an omission. Phase A is what closed the gap: the
 superseded billing pair the template used to leave to this section is gone from the code that read
 it, so there is nothing left for the two files to disagree about.
@@ -381,11 +381,8 @@ pnpm exec wrangler secret put APPLE_CLIENT_SECRET
 pnpm exec wrangler secret put APPLE_APP_BUNDLE_IDENTIFIER
 pnpm exec wrangler secret put CLOUDFLARE_ACCOUNT_ID       # nightly D1 backup
 pnpm exec wrangler secret put CLOUDFLARE_API_TOKEN        # scoped: D1:read
-pnpm exec wrangler secret put D1_DATABASE_ID              # the id from §1
 pnpm exec wrangler secret put BROWSER_RENDERING_API_TOKEN # PDF export
-pnpm exec wrangler secret put FIRECRAWL_API_KEY           # catalogue scrape — phase D, §15.1
 pnpm exec wrangler secret put HERE_API_KEY                # connection search — ADR 0011
-pnpm exec wrangler secret put FIRECRAWL_WEBHOOK_SECRET    # crawl callbacks  — phase D, §15.2
 openssl rand -base64 32 | pnpm exec wrangler secret put MCP_TOKEN_PEPPER  # phase E, §14.3
 ```
 

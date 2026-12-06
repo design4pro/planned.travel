@@ -1,11 +1,11 @@
 # Promotion codes on subscribe and plan change, and a free-unlock pool on staging
 
-| Field              | Value |
-| ------------------ | ----- |
+| Field              | Value       |
+| ------------------ | ----------- |
 | **Status**         | in-progress |
-| **Issue**          | #599  |
-| **Spec PR**        | #600  |
-| **Implementation** | none  |
+| **Issue**          | #599        |
+| **Spec PR**        | #600        |
+| **Implementation** | none        |
 
 ## 📝 TLDR
 
@@ -35,7 +35,7 @@ staging can unlock Solo or Crew without a card. The script refuses to run agains
   after the 14-day trial, a renewal. No shared, repeatable way exists to put a staging workspace on
   Solo or Crew, which is also what §9.11's unwalked acceptance matrix needs.
 - Vocabulary: the brief's "pakiety" (packages) are the paid **plans** `solo` and `crew`
-  (`src/lib/plans.ts:28`). **Pack** in `CONTEXT.md` is a packing list and is unrelated.
+  (`src/lib/plans.ts:28`). **Pack** in `GLOSSARY.md` is a packing list and is unrelated.
 
 ## 📝 Proposed Solution
 

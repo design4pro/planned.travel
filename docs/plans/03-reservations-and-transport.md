@@ -265,7 +265,7 @@ effort **S|M|L**. `` on the line under `### Stage id`, because a stage with no p
   into it rots for everybody at once — an earlier draft cited `TRANSPORT_MODES` at a line that now
   holds a comment about sort keys and `EXPENSE_CATEGORIES` at one that now holds a coordinate check.
   A table name, a column name or an exported tuple is unique under `grep` and survives the growth.
-- **The vocabulary is `CONTEXT.md`'s, and three words in it are easy to get wrong.** A **leg** is the
+- **The vocabulary is `GLOSSARY.md`'s, and three words in it are easy to get wrong.** A **leg** is the
   part of a transport between two consecutive stations, never a whole transport and never a
   "leg"; a **stay** is the lodging across a run of nights, and "accommodation" names the table
   rather than the concept; a **stop** is a place put on a day at a position in that day's order, and
