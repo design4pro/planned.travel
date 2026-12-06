@@ -61,27 +61,31 @@ jobs:
         run: pnpm build
 
   test:
-    name: unit tests
+    name: unit (${{ matrix.project }})
     if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ${{ fromJSON(vars.RUNNER_CI || '["self-hosted","linux","X64","ci"]') }}
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [ui, server]
     steps:
       - name: Check out
         uses: actions/checkout@v7
       - name: Set up the toolchain
         uses: ./.github/actions/setup
       - name: Run the suite
-        run: pnpm test
+        run: pnpm exec vitest run --project ${{ matrix.project }}
 
   e2e:
-    name: e2e (${{ matrix.shard }}/2)
+    name: e2e (${{ matrix.shard }}/3)
     if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ${{ fromJSON(vars.RUNNER_CI || '["self-hosted","linux","X64","ci"]') }}
     timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3]
     steps:
       - name: Check out
         uses: actions/checkout@v7
@@ -100,10 +104,28 @@ jobs:
           E2E_BASE_URL: http://localhost:3000
         run: pnpm exec e2e run --target chromium --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
+  # Stable names for the required checks in the `develop` and `main` rulesets; the
+  # matrix jobs above are an implementation detail that may be resharded freely.
+  unit-gate:
+    name: unit tests
+    needs: [test]
+    if: ${{ always() && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
+    runs-on: ${{ fromJSON(vars.RUNNER_CI || '["self-hosted","linux","X64","ci"]') }}
+    steps:
+      - run: test "${{ needs.test.result }}" = "success"
+
+  e2e-gate:
+    name: e2e · merged report
+    needs: [e2e]
+    if: ${{ always() && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
+    runs-on: ${{ fromJSON(vars.RUNNER_CI || '["self-hosted","linux","X64","ci"]') }}
+    steps:
+      - run: test "${{ needs.e2e.result }}" = "success"
+
   deploy-staging:
     name: deploy · staging
-    needs: [verify, test, e2e]
-    if: ${{ !cancelled() && needs.verify.result == 'success' && needs.test.result == 'success' && needs.e2e.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/develop' }}
+    needs: [verify, unit-gate, e2e-gate]
+    if: ${{ !cancelled() && needs.verify.result == 'success' && needs.unit-gate.result == 'success' && needs.e2e-gate.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/develop' }}
     uses: ./.github/workflows/deploy-staging.yml
     secrets: inherit
 
@@ -114,7 +136,7 @@ jobs:
       issues: write
       pull-requests: write
     name: deploy · production
-    needs: [verify, test, e2e]
-    if: ${{ !cancelled() && needs.verify.result == 'success' && needs.test.result == 'success' && needs.e2e.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    needs: [verify, unit-gate, e2e-gate]
+    if: ${{ !cancelled() && needs.verify.result == 'success' && needs.unit-gate.result == 'success' && needs.e2e-gate.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     uses: ./.github/workflows/deploy.yml
     secrets: inherit

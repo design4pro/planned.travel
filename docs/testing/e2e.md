@@ -57,26 +57,8 @@ mixed selectors are rejected. The retained `-g` alias maps to `--grep`; filter
 patterns remain single arguments and are never treated as file selectors. Never
 run against an arbitrary remote database.
 
-Ordinary local runs, baseline CI shards and nightly WebKit do not select
-`@feedback-sdk` journeys. Baseline CI and nightly retain the no-DSN application
-build. Tag every SDK-dependent journey so it runs in the dedicated lane:
-`day-detail.e2e.ts` covers compact controls and submission, while
-`feedback-focus.e2e.ts` covers dismissal focus and draft-preserving resizing.
-Run the real SDK journeys separately against their throwaway collector:
-
-```sh
-node scripts/ci/feedback-e2e.ts
-```
-
-Start the owned QA environment first. This command replaces its dev server with
-a matching fixture build and preview on the descriptor's origin, owns the
-loopback collector for the run, and stops both when finished. It never patches
-local reporting configuration or reuses a pre-existing collector. Restart
-restart the dev server afterward for ordinary development QA.
-CI uses `node scripts/ci/feedback-e2e.ts --prepared` only after the composite
-action built and started the matching SDK preview; the protected aggregate
-requires this lane as well as both baseline shards. Fixture delivery proves
-local UI and envelope transport, not real Sentry ingestion or reliability.
+Third-party widgets (the Sentry feedback form, for one) are not tested end to end: only our own
+wiring and scrubbing are covered, by unit tests.
 
 For an `E2E_BUILD=1` preview, set `E2E_PREVIEW=1`. The fixture date is already
 compiled into that build, so both engines omit the development clock header and
