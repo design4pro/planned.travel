@@ -5,6 +5,10 @@ import { useSession } from '../helpers/session'
 const test = browserTest()
 test.configure({ timeout: 120_000 })
 
+// The report-a-problem widget only exists in a build with the Sentry feedback
+// fixture, which CI no longer produces. Run with E2E_FEEDBACK=1 against such a build.
+test.skip(process.env.E2E_FEEDBACK !== '1', 'needs the feedback SDK build')
+
 test('feedback returns focus after Cancel and Escape @chromium-only @feedback-sdk', async ({
   page,
 }) => {
