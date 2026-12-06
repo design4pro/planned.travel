@@ -1,8 +1,5 @@
 {
   "include": ["**/*.ts", "**/*.tsx", "prettier.config.js", "vite.config.js"],
-
-  // Cezar's worktrees live under `.ai/cezar/worktrees/`, a dot-directory the wildcard
-  // patterns above never enter, so the default exclude is all this needs.
   "exclude": ["node_modules"],
 
   "compilerOptions": {

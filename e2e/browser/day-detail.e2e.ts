@@ -9,7 +9,6 @@ import { callsServerFn } from '../helpers/server-fn'
 import { showDays } from '../helpers/trip-weather'
 import { restingCamera } from '../helpers/places-and-maps'
 import { readCaptureState, settle } from '../helpers/settle'
-import { feedbackEnabled } from '../../scripts/ci/feedback-selection'
 
 const test = browserTest()
 test.configure({ timeout: 120_000 })
@@ -923,7 +922,7 @@ test('overlapping Stays keep their actual windows and chronological order', asyn
   ).toBeVisible()
 })
 
-if (feedbackEnabled(process.env))
+if (process.env.E2E_FEEDBACK === '1')
   test(
     'short planner controls and feedback stay usable by pointer @chromium-only @feedback-sdk',
     { timeout: 180_000 },

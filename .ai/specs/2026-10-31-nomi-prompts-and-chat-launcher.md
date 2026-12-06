@@ -59,7 +59,7 @@ Route orchestration passes data and adapters to the UI. Do not put fetching into
 
 No migration, persistent entity or public API is added by this design task. Future normalized candidates are a narrow projection: stable source kind/id, occurrence key, authorized internal destination, localized message key/params, date or validated instant/zone, and ranking fields. Do not pass whole `ReservationCard` objects: confirmation numbers, notes, prices and provider URLs are unnecessary. A candidate is never an authorization grant.
 
-A **dashboard prompt** is one passive suggestion based on data the current traveller may read. Its owner is the dashboard interaction policy. A **nearby suggestion** is a dashboard prompt based on a separately consented approximate location lookup, not a saved Place or a delivered Reminder. These terms are added to `CONTEXT.md`.
+A **dashboard prompt** is one passive suggestion based on data the current traveller may read. Its owner is the dashboard interaction policy. A **nearby suggestion** is a dashboard prompt based on a separately consented approximate location lookup, not a saved Place or a delivered Reminder. These terms are added to `GLOSSARY.md`.
 
 ### Event selection and time
 

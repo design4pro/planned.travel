@@ -729,7 +729,7 @@ export const trips = sqliteTable(
     /**
      * @deprecated The favourite is one person's, and lives in `trip_favourites`
      * ({@link tripFavourites}) — one row per person and trip. This column is a single boolean
-     * shared by every member, so it records nobody's choice (`CONTEXT.md`, **Favourite**) and no
+     * shared by every member, so it records nobody's choice (`GLOSSARY.md`, **Favourite**) and no
      * new code may read or write it. It stays rather than being dropped because dropping a column
      * is a table rebuild on SQLite, which docs/DEPLOY.md §5 admits only through the register in
      * its §12.
@@ -874,7 +874,7 @@ export const days = sqliteTable(
 
 /**
  * One person's bookmark on a trip they may read: private to them, showing nothing to anyone else
- * and granting nothing (`CONTEXT.md`, **Favourite**). The row's existence *is* the favourite, so
+ * and granting nothing (`GLOSSARY.md`, **Favourite**). The row's existence *is* the favourite, so
  * unfavouriting is a delete and there is no column a writer could ever update — hence `createdAt()`
  * alone, as `place_tags` and the other immutable join rows in this file do, and not `timestamps()`.
  *
@@ -3309,7 +3309,7 @@ export const providerUsage = sqliteTable(
  *
  * **It carries no `organization_id`, and that is the point.** An airport belongs to no workspace,
  * so there is no tenant discriminator for a filter to be forgotten on — a stated exception
- * to the tenant-scoped repository rule (`AGENTS.md`, docs/SPEC.md §6). Reads go through
+ * to the tenant-scoped repository rule (`CLAUDE.md`, docs/SPEC.md §6). Reads go through
  * `src/server/catalog/**` when `03-S2` writes them, never through `createTenantRepository()`.
  *
  * **A build-time artefact, not a provider.** The rows are loaded from a committed artefact built

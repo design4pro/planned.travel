@@ -1,3 +1,2 @@
-# Blank issues are off: every issue enters with its category label (SDLC.md, ADR 0018), which is
-# what the Reconciler's triage and the om-* skills rely on.
+# Blank issues are off: every issue enters through a form with its category label.
 blank_issues_enabled: false

@@ -2,11 +2,7 @@
 
 ## 1. Runner and ownership
 
-Use the official Cezar CLI with Codex, or a direct Codex session. `AGENTS.md` routes the
-project instructions and `.agents/skills/` contains the only installed skills. Follow
-[the Cezar guide](agents/cezar.md) for workflows, claims and host cutover. The former
-Claude Cloud hook configuration is retired; no automatic session provisioning is installed.
-The legacy `scripts/cloud/session-start.sh` remains an explicit compatibility helper only.
+Use Claude Code. `CLAUDE.md` holds the project instructions and `.agents/skills/` the installed skills. No automatic session provisioning is installed.
 
 A remote checkout does not inherit local credentials, MCP connections or host schedules.
 Configure the selected runner's environment explicitly. No change here provisions a cloud
@@ -31,8 +27,7 @@ bash scripts/worktree/bootstrap.sh --profile cloud
 The cloud profile uses port 3000 and throwaway local secrets, provisions local D1, and does
 not seed or start the app. Follow the commands printed by bootstrap when a demo workspace
 is needed. [The bootstrap guide](../scripts/worktree/README.md) defines the profiles and
-ownership checks. Automated browser rounds use `.ai/scripts/test-env-up.sh` and its reserved
-port range; do not point a test at another checkout's server.
+ownership checks. Do not point a test at another checkout's server.
 
 ### 2.3 Optional basemap
 
@@ -48,10 +43,9 @@ an old object is small from its name alone.
 
 ## 3. Verification and delivery
 
-Run the configured gate with `node scripts/ci/validation.mjs`. Use Node 24 directly on PATH;
+Run `pnpm lint`, `pnpm typecheck` and `pnpm test`. Use Node 24 directly on PATH;
 a shell wrapper around `node` can change process identities used by lifecycle tests.
-UI changes also require the applicable journeys and visual evidence in
-`.agents/policies/verification.md`. Run only against the environment owned by this checkout. During the e2e-inc migration,
+UI changes also need the applicable e2e journeys. Run only against the environment owned by this checkout. During the e2e-inc migration,
 `pnpm e2e:all` executes both required runners; `E2E_BASE_URL` and
 `PLAYWRIGHT_BASE_URL` must name that same server. See [End-to-end testing](testing/e2e.md)
 for native scenarios, the retained browser assertions and Codex MCP/Actions usage.

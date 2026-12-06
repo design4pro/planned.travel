@@ -98,7 +98,7 @@ A person who pays for Solo or Crew and uses workspaces to separate a family holi
 
 ## 📝 Proposed Solution
 
-### Vocabulary (`CONTEXT.md` gains three entries and a corrected one in this spec's PR)
+### Vocabulary (`GLOSSARY.md` gains three entries and a corrected one in this spec's PR)
 
 - **Sponsoring subscription** - the paid subscription of one workspace (the **sponsor workspace**) when it also carries
   workspaces its owner created.

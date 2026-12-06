@@ -6,7 +6,7 @@
  * airport, a station). A transport may hang off a day, but it does not have to.
  *
  * A long-distance journey is a **chain of stations** rather than a pair of them, and the part
- * between two consecutive stations is a **leg** (`CONTEXT.md`). Legs are rows in `transport_legs`
+ * between two consecutive stations is a **leg** (`GLOSSARY.md`). Legs are rows in `transport_legs`
  * and are written only by {@link saveTransport}, through one planner for the rows; a transport
  * with no rows there is read as the one-leg chain its own flat endpoints already describe, which is
  * why nothing was backfilled and why every journey recorded before chains existed keeps reading

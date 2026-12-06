@@ -13,7 +13,7 @@
  * language with four plural categories, and no amount of translating the
  * surrounding words fixes it.
  *
- * **A transport is not a leg.** `CONTEXT.md` reserves "leg" for the part of a
+ * **A transport is not a leg.** `GLOSSARY.md` reserves "leg" for the part of a
  * transport between two consecutive stations; a whole journey is a transport.
  * The `transports.*` copy below predated that glossary and said "leg" for both,
  * which the chain editor would have made unreadable: "Add a leg" carrying a

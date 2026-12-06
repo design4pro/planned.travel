@@ -73,7 +73,7 @@ they take it from its owner.
 Owns: `src/routes/_app/passkeys.tsx`, `src/routes/_app/-ui/passkey-manager.tsx`, the passkey additions to `src/lib/auth/client.ts`,
 the endpoint changes in `src/server/auth/passkey/plugin.ts`, `src/routes/_app/-lib/passkey-errors.ts`, the `passkeys.*` block of
 `messages/*/settings.ts` (23 files), the allow-list additions to `src/routes/_app/settings/-lib/__tests__/copy-rules.test.ts`, a **Passkey**
-entry in `CONTEXT.md`, a sentence in `docs/ACCESS.md` §6.4, the tests below and `e2e/account-and-settings.spec.ts`.
+entry in `GLOSSARY.md`, a sentence in `docs/ACCESS.md` §6.4, the tests below and `e2e/account-and-settings.spec.ts`.
 
 Does **not** touch: `src/routes/_app/settings/security.tsx` (stage `09-S3`), `src/server/auth/index.ts` (`09-S3` edits it; the rate-limit
 rules live in the plugin, see Resolved assumption 2; the one exception is the client-address fix of the Rate limits paragraph, if its proof fails), `src/routes/(auth)/*` (`09-S2` and `09-S3` repair `/two-factor` and
@@ -528,7 +528,7 @@ slicer cuts exactly these three (at most eight is the limit; this stage needs th
    `copy-rules.test.ts` allow-list, `pnpm generate-routes`; component tests.
 4. `e2e/account-and-settings.spec.ts` minted: the page answers, hydrates, console silent; Chromium-only serial walk that adds a passkey with a
    virtual authenticator.
-5. `CONTEXT.md`: a **Passkey** entry (it has none today).
+5. `GLOSSARY.md`: a **Passkey** entry (it has none today).
 
 ### Phase 2 - name a passkey (09-S1b)
 
@@ -626,7 +626,7 @@ Reviewed before the PR opened, through `afk-decide`: "approve this spec for unat
 
 | Specialist           | Round 1                 | Conditions applied in this spec                                                                                                                                                                             | Round 2                                                                                                                                         |
 | -------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Product owner        | approve with conditions | `passkey-errors.ts` in the copy gate; rename rate rule and isolation case into ticket b; isolation ACs split by ticket; `CONTEXT.md` entry a definite step                                                  | approve with conditions: fallback name moved to ticket a, `requiresPassword` moved to ticket c (applied)                                        |
+| Product owner        | approve with conditions | `passkey-errors.ts` in the copy gate; rename rate rule and isolation case into ticket b; isolation ACs split by ticket; `GLOSSARY.md` entry a definite step                                                 | approve with conditions: fallback name moved to ticket a, `requiresPassword` moved to ticket c (applied)                                        |
 | Software architect   | approve with conditions | `passkey-errors.ts` in the copy gate; `passkeys.add.added` read by ticket a; the verify body must still pass Zod; rate rules asserted by shape and once over HTTP; placeholders replaced                    | approve (optional edits applied: per-path failure keys, admin plugin in the test instance)                                                      |
 | Security and tenancy | approve with conditions | impersonation veto on four endpoints; fresh session for registration; one `hasPassword` definition; ceiling before `createVerificationValue`; `register/options` rule; sessions-stay edge case; ACCESS §6.4 | approve with conditions: `impersonatedBy != null`, empty-string case tested (applied); approves as risk-high / security work                    |
 | Accessibility        | approve with conditions | focus after every outcome; per-row Rename; visible Field label; one always-mounted status region; limit line described-by; delete dialog errors and focus; list semantics; `dir="auto"`                     | approve with conditions: focus to the list heading when Add is disabled, stale outcome focus, one in-dialog alert, native `required` (applied)  |

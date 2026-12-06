@@ -83,7 +83,7 @@ export const settlementsRepository = createTenantRepository(
 /**
  * Trip roles that may change a trip's money: its expenses, their shares, its payments and its
  * planned budget lines. A `viewer` reads the ledger, and so does a workspace member who only sees an
- * organization-visible trip (`CONTEXT.md`, "Trip member").
+ * organization-visible trip (`GLOSSARY.md`, "Trip member").
  *
  * An alias of {@link TRIP_WRITE_ROLES}, the trip's one writer-role list, read from `trip-roles.ts`
  * rather than `trips.ts` because this module is reached from `trips.ts` through an import cycle and

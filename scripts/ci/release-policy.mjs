@@ -1,5 +1,5 @@
 export const highRiskPath = (path) =>
-  /^(?:drizzle\/|\.github\/|\.claude\/|\.agents\/|\.ai\/|scripts\/|src\/server\/(?:auth\/|billing\/|public\/|db\/|repos\/(?:base|billing)|queue\/handlers\/billing)|wrangler\.|package\.json|pnpm-lock|SDLC\.md|CODE_REVIEW\.md|AGENTS\.md|BACKWARD_COMPATIBILITY\.md)/.test(
+  /^(?:drizzle\/|\.github\/|\.claude\/|\.agents\/|\.ai\/|scripts\/|src\/server\/(?:auth\/|billing\/|public\/|db\/|repos\/(?:base|billing)|queue\/handlers\/billing)|wrangler\.|package\.json|pnpm-lock|SDLC\.md|CODE_REVIEW\.md|CLAUDE\.md|BACKWARD_COMPATIBILITY\.md)/.test(
     path,
   )
 

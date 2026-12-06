@@ -1,5 +1,0 @@
-name: backlog
-description: Report issue readiness without tracker writes or agent dispatch.
-steps:
-  - id: report
-    command: node .ai/scripts/backlog-status.mjs --json

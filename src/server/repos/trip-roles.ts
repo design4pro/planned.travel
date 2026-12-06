@@ -3,7 +3,7 @@ import type { TripRole } from './trips'
 /**
  * Trip roles that may change a trip's content: its plan, bookings, transports, money, files,
  * conversation and exports. A `viewer` reads the trip, and so does a workspace member who only sees
- * an organization-visible one (`CONTEXT.md`, "Trip member").
+ * an organization-visible one (`GLOSSARY.md`, "Trip member").
  *
  * The one place the "owner or editor may write" rule is spelled (`docs/SPEC.md` §8, one concept, one
  * owner); every writer hands it to {@link assertTripRole} and every write control reads it through
