@@ -1712,6 +1712,50 @@ export const packingLists = sqliteTable(
   ],
 )
 
+/** A named group of packing items on one list (Phase 2 of #851). */
+export const packingCategories = sqliteTable(
+  'packing_categories',
+  {
+    id: pk(),
+    organizationId: orgRef(),
+    tripId: text('trip_id')
+      .notNull()
+      .references(() => trips.id, { onDelete: 'cascade' }),
+    listId: text('list_id')
+      .notNull()
+      .references(() => packingLists.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    sortOrder: sortOrder(),
+    ...timestamps(),
+  },
+  (t) => [
+    index('packing_categories_org_trip_idx').on(t.organizationId, t.tripId),
+    index('packing_categories_list_sort_idx').on(t.listId, t.sortOrder),
+    uniqueIndex('packing_categories_list_name_unq').on(t.listId, t.name),
+  ],
+)
+
+/** Who a group is for. Written in Phase 2, read from Phase 6 onward. */
+export const packingCategoryMembers = sqliteTable(
+  'packing_category_members',
+  {
+    id: pk(),
+    organizationId: orgRef(),
+    categoryId: text('category_id')
+      .notNull()
+      .references(() => packingCategories.id, { onDelete: 'cascade' }),
+    userId: userRef('user_id'),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index('packing_category_members_org_idx').on(
+      t.organizationId,
+      t.categoryId,
+    ),
+    uniqueIndex('packing_category_members_unq').on(t.categoryId, t.userId),
+  ],
+)
+
 export const packingItems = sqliteTable(
   'packing_items',
   {
@@ -1725,6 +1769,10 @@ export const packingItems = sqliteTable(
       .references(() => packingLists.id, { onDelete: 'cascade' }),
     name: text('name').notNull(),
     category: text('category'),
+    /** The group record this item sits in; `category` keeps mirroring its name (invariant I1). */
+    categoryId: text('category_id').references(() => packingCategories.id, {
+      onDelete: 'set null',
+    }),
     description: text('description'),
     quantity: integer('quantity').notNull().default(1),
     weightGrams: integer('weight_grams'),
@@ -1742,6 +1790,7 @@ export const packingItems = sqliteTable(
     index('packing_items_list_done_idx').on(t.listId, t.isDone),
     index('packing_items_org_assigned_idx').on(t.organizationId, t.assignedTo),
     index('packing_items_due_date_idx').on(t.dueDate),
+    index('packing_items_category_idx').on(t.organizationId, t.categoryId),
     enumCheck('packing_items_priority_chk', t.priority, ITEM_PRIORITIES),
     nonNegativeCheck('packing_items_quantity_chk', t.quantity),
     nonNegativeCheck('packing_items_weight_chk', t.weightGrams),
