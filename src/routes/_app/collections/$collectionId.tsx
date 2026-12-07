@@ -1,4 +1,5 @@
 import { Link, createFileRoute, useRouter } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { CollectionActions } from '#/components/collections/collection-actions'
@@ -485,7 +486,7 @@ function CollectionPending() {
   )
 }
 
-function CollectionError({ error }: { error: Error }) {
+function CollectionError({ error }: ErrorComponentProps) {
   const t = useTranslate()
   return (
     <AppFrame>

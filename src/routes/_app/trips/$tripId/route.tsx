@@ -5,6 +5,7 @@ import {
   notFound,
   useRouterState,
 } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 
 import { AppFrame } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
@@ -52,7 +53,7 @@ export const Route = createFileRoute('/_app/trips/$tripId')({
   component: TripLayout,
 })
 
-function TripError({ error }: { error: Error }) {
+function TripError({ error }: ErrorComponentProps) {
   const t = useTranslate()
 
   return (

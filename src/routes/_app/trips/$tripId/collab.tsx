@@ -5,6 +5,7 @@ import {
   useRouteContext,
   useRouter,
 } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
@@ -33,7 +34,7 @@ export const Route = createFileRoute('/_app/trips/$tripId/collab')({
   component: CollabPage,
 })
 
-function CollabError({ error }: { error: Error }) {
+function CollabError({ error }: ErrorComponentProps) {
   const t = useTranslate()
 
   return (

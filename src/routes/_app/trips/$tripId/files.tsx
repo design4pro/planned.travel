@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 import { z } from 'zod'
 import { requireFound } from '#/lib/absence'
 import { useLocale, useTranslate } from '#/lib/i18n'
@@ -37,7 +38,7 @@ export const Route = createFileRoute('/_app/trips/$tripId/files')({
   component: FilesPage,
 })
 
-function FilesError({ error }: { error: Error }) {
+function FilesError({ error }: ErrorComponentProps) {
   const t = useTranslate()
   return (
     <AppFrame>

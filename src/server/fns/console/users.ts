@@ -26,8 +26,8 @@
  *   objects with closed key sets — `{ name }` and `{ email, emailVerified }` — so the column is not
  *   reachable from the console at all, and the ban verbs are the only path to it.
  * - **A permanent ban clears a stale expiry, and restores the ban the account actually held if the
- *   second step fails.** `banUser` cannot write `banExpires: null` and `unbanUser` is the only
- *   endpoint that can, so the transition is two calls; {@link applyBan} carries the compensation
+ *   second step fails.** Before Better Auth 1.7.7 `banUser` could not write `banExpires: null`, so
+ *   the transition is two calls; {@link applyBan} carries the compensation
  *   that keeps a failure from leaving the account *un*banned - and keys it on `banned` and on
  *   remaining time, so a leftover expiry over an unbanned or already-lapsed account is never put
  *   back as a ban that was never imposed. One audit row on the way through: the clearing write is
@@ -629,6 +629,9 @@ export async function deletePlatformUser(
 
 /**
  * Applies the ban itself, in whichever of the two shapes the target's current state needs.
+ *
+ * Better Auth 1.7.7 writes `banExpires: null` itself, so the account below of why a permanent ban
+ * takes two calls describes 1.7.1. The two-step form is still correct, only no longer required.
  *
  * Permanent is the awkward one, and it is awkward because of the dependency rather than by choice.
  * `banUser` builds `banExpires: ctx.body.banExpiresIn ? getDate(…) : opts?.defaultBanExpiresIn ?

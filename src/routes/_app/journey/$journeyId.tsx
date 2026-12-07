@@ -1,4 +1,5 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 import {
   Camera,
   ChevronLeft,
@@ -49,7 +50,7 @@ export const Route = createFileRoute('/_app/journey/$journeyId')({
   component: StoryPage,
 })
 
-function StoryError({ error }: { error: Error }) {
+function StoryError({ error }: ErrorComponentProps) {
   const t = useTranslate()
 
   return (
