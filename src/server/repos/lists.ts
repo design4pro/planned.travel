@@ -9,7 +9,18 @@
  * `packing_categories` and are read by {@link listPackingCategories}.
  */
 
-import { and, asc, count, desc, eq, sum } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  isNotNull,
+  isNull,
+  ne,
+  sql,
+  sum,
+} from 'drizzle-orm'
 import { z } from 'zod'
 import {
   ITEM_PRIORITIES,
@@ -23,6 +34,12 @@ import {
 } from '#/server/db/schema'
 import { allOf, createTenantRepository, tenantFilter } from './base'
 import { boundParametersPerRow, chunkFor, runBatch } from './batch'
+import { NotFoundError, RepositoryError } from './context'
+import {
+  canAddGroup,
+  canAdoptHeadings,
+  MAX_CATEGORIES_PER_LIST,
+} from './list-utils'
 import { requireTrip } from './trips'
 import {
   colourSchema,
@@ -245,6 +262,49 @@ export async function listItemsAssignedTo(
 }
 
 /* -------------------------------------------------------------------------------------------------
+ * Trip ownership of a child id
+ *
+ * `requireTrip` authorises the trip a caller names; nothing in it says that a list or item id sent
+ * with it belongs to that trip. A writer that takes an id off the wire resolves it here first, and a
+ * foreign id is answered exactly as a missing one.
+ * ---------------------------------------------------------------------------------------------- */
+
+export async function requireTripList(
+  scope: TenantScope,
+  tripId: string,
+  listId: string,
+): Promise<PackingList> {
+  const list = await packingListsRepository.requireById(scope, listId)
+  if (list.tripId !== tripId) {
+    throw new NotFoundError('list', listId)
+  }
+  return list
+}
+
+/**
+ * Every id, checked before the caller writes any of them. With `listId`, each item must also be on
+ * that list. One read of the trip's items, so the check is not limited by D1's parameter ceiling.
+ */
+export async function requireTripItems(
+  scope: TenantScope,
+  tripId: string,
+  itemIds: ReadonlyArray<string>,
+  listId?: string,
+): Promise<void> {
+  const rows = await packingItemsRepository.findMany(scope, {
+    where: allOf(
+      eq(packingItems.tripId, tripId),
+      listId === undefined ? undefined : eq(packingItems.listId, listId),
+    ),
+  })
+  const known = new Set(rows.map((row) => row.id))
+  const foreign = itemIds.find((itemId) => !known.has(itemId))
+  if (foreign !== undefined) {
+    throw new NotFoundError('list item', foreign)
+  }
+}
+
+/* -------------------------------------------------------------------------------------------------
  * Writes
  * ---------------------------------------------------------------------------------------------- */
 
@@ -274,6 +334,296 @@ export async function deleteList(
   listId: string,
 ): Promise<void> {
   await packingListsRepository.requireRemove(scope, listId)
+}
+
+const CATEGORY_NAME_MAX = 200
+const CATEGORY_NAME_MAX_CREATE = 60
+
+/** UI entry point: checks the list belongs to the authorised trip before adopting its headings. */
+export async function adoptListCategories(
+  scope: TenantScope,
+  tripId: string,
+  listId: string,
+): Promise<number> {
+  const list = await packingListsRepository.requireById(scope, listId)
+  if (list.tripId !== tripId) {
+    throw new NotFoundError('packing list', listId)
+  }
+  return adoptStringCategories(scope, list.id)
+}
+
+/**
+ * Turns the legacy string headings of a list into group rows and links their items. This is the only
+ * code that creates a group from a string. Returns the number of groups created; a list with no
+ * string headings writes nothing. Overlapping calls converge on the same rows via the unique index.
+ */
+export async function adoptStringCategories(
+  scope: TenantScope,
+  listId: string,
+): Promise<number> {
+  const list = await packingListsRepository.requireById(scope, listId)
+  const organizationId = scope.ctx.organizationId
+
+  const headingRows = await scope.db
+    .select({
+      name: sql<string>`trim(${packingItems.category})`,
+      firstSeen: sql<number>`min(${packingItems.sortOrder})`,
+    })
+    .from(packingItems)
+    .where(
+      tenantFilter(
+        scope,
+        packingItems,
+        eq(packingItems.listId, listId),
+        isNotNull(packingItems.category),
+        isNull(packingItems.categoryId),
+      ),
+    )
+    .groupBy(sql`trim(${packingItems.category})`)
+    .orderBy(sql`min(${packingItems.sortOrder})`)
+
+  const headings = headingRows
+    .map((row) => row.name)
+    .filter((name) => name.length > 0)
+    .map((name) => name.slice(0, CATEGORY_NAME_MAX))
+  const distinct = [...new Set(headings)]
+  if (distinct.length === 0) {
+    return 0
+  }
+
+  const existing = await packingCategoriesRepository.findMany(scope, {
+    where: eq(packingCategories.listId, listId),
+    orderBy: [desc(packingCategories.sortOrder)],
+  })
+  if (!canAdoptHeadings(existing.length, distinct.length)) {
+    throw new RepositoryError(
+      `A list can hold at most ${MAX_CATEGORIES_PER_LIST} groups`,
+      'LIST_LIMIT',
+    )
+  }
+  const base = (existing[0]?.sortOrder ?? -1) + 1
+
+  const statements: Array<BatchStatement> = []
+  const rows = distinct.map((name, rank) => ({
+    id: newId(),
+    organizationId,
+    tripId: list.tripId,
+    listId,
+    name,
+    sortOrder: base + rank,
+  }))
+  const size = chunkFor(boundParametersPerRow(packingCategories))
+  for (let start = 0; start < rows.length; start += size) {
+    statements.push(
+      scope.db
+        .insert(packingCategories)
+        .values(rows.slice(start, start + size))
+        .onConflictDoNothing({
+          target: [packingCategories.listId, packingCategories.name],
+        }),
+    )
+  }
+  statements.push(
+    scope.db
+      .update(packingItems)
+      .set({
+        categoryId: sql`(select ${packingCategories.id} from ${packingCategories} where ${packingCategories.listId} = ${packingItems.listId} and ${packingCategories.name} = substr(trim(${packingItems.category}), 1, ${CATEGORY_NAME_MAX}) and ${packingCategories.organizationId} = ${organizationId} limit 1)`,
+      })
+      .where(
+        tenantFilter(
+          scope,
+          packingItems,
+          eq(packingItems.listId, listId),
+          isNotNull(packingItems.category),
+          isNull(packingItems.categoryId),
+        ),
+      ),
+  )
+  await runBatch(scope, statements)
+
+  return rows.length
+}
+
+/** Creates one group, adopting the list's legacy headings in the same batch so the ceiling counts both. */
+export async function createListCategory(
+  scope: TenantScope,
+  listId: string,
+  name: string,
+): Promise<PackingCategory> {
+  const list = await packingListsRepository.requireById(scope, listId)
+  const trimmed = name.trim()
+  if (trimmed.length === 0 || trimmed.length > CATEGORY_NAME_MAX) {
+    throw new RepositoryError(
+      'Group name must be 1 to 200 characters',
+      'INVALID',
+    )
+  }
+  const existing = await packingCategoriesRepository.findMany(scope, {
+    where: eq(packingCategories.listId, listId),
+    orderBy: [desc(packingCategories.sortOrder)],
+  })
+  const pendingHeadings = await countPendingHeadings(scope, listId)
+  if (!canAddGroup(existing.length, pendingHeadings)) {
+    throw new RepositoryError(
+      `A list can hold at most ${MAX_CATEGORIES_PER_LIST} groups`,
+      'LIST_LIMIT',
+    )
+  }
+  await adoptStringCategories(scope, list.id)
+  return packingCategoriesRepository.insert(scope, {
+    tripId: list.tripId,
+    listId,
+    name: trimmed,
+    sortOrder: (existing[0]?.sortOrder ?? -1) + 1 + pendingHeadings,
+  })
+}
+
+/** Resolves a group under the authorised trip (I2); the group must belong to that trip's list. */
+async function requireCategoryForTrip(
+  scope: TenantScope,
+  tripId: string,
+  categoryId: string,
+): Promise<PackingCategory> {
+  const category = await packingCategoriesRepository.requireById(
+    scope,
+    categoryId,
+  )
+  const list = await packingListsRepository.requireById(scope, category.listId)
+  if (list.tripId !== tripId) {
+    throw new NotFoundError('list category', categoryId)
+  }
+  return category
+}
+
+/**
+ * Renames a group and rewrites the string mirror of its items in one batch (I1). Names are trimmed,
+ * 1 to 60 characters, and unique within the list case-insensitively.
+ */
+export async function renameListCategory(
+  scope: TenantScope,
+  tripId: string,
+  categoryId: string,
+  name: string,
+): Promise<PackingCategory> {
+  const category = await requireCategoryForTrip(scope, tripId, categoryId)
+  const trimmed = name.trim()
+  if (trimmed.length === 0 || trimmed.length > CATEGORY_NAME_MAX_CREATE) {
+    throw new RepositoryError(
+      'Group name must be 1 to 60 characters',
+      'INVALID',
+    )
+  }
+  const clash = await scope.db
+    .select({ id: packingCategories.id })
+    .from(packingCategories)
+    .where(
+      tenantFilter(
+        scope,
+        packingCategories,
+        and(
+          eq(packingCategories.listId, category.listId),
+          sql`lower(${packingCategories.name}) = lower(${trimmed})`,
+          ne(packingCategories.id, categoryId),
+        ),
+      ),
+    )
+    .limit(1)
+  if (clash.length > 0) {
+    throw new RepositoryError(
+      'A group with this name already exists',
+      'INVALID',
+    )
+  }
+  await runBatch(scope, [
+    scope.db
+      .update(packingCategories)
+      .set({ name: trimmed })
+      .where(
+        tenantFilter(
+          scope,
+          packingCategories,
+          eq(packingCategories.id, categoryId),
+        ),
+      ),
+    scope.db
+      .update(packingItems)
+      .set({ category: trimmed })
+      .where(
+        tenantFilter(
+          scope,
+          packingItems,
+          eq(packingItems.categoryId, categoryId),
+        ),
+      ),
+  ])
+  return { ...category, name: trimmed }
+}
+
+/**
+ * Deletes a group. Its items stay on the list as loose items with the same ids: the UPDATE runs
+ * before the DELETE because the foreign key has no cascade on D1. Returns the number of released items.
+ */
+export async function deleteListCategory(
+  scope: TenantScope,
+  tripId: string,
+  categoryId: string,
+): Promise<number> {
+  await requireCategoryForTrip(scope, tripId, categoryId)
+  const released = await scope.db
+    .select({ id: packingItems.id })
+    .from(packingItems)
+    .where(
+      tenantFilter(
+        scope,
+        packingItems,
+        eq(packingItems.categoryId, categoryId),
+      ),
+    )
+  await runBatch(scope, [
+    scope.db
+      .update(packingItems)
+      .set({ categoryId: null, category: null })
+      .where(
+        tenantFilter(
+          scope,
+          packingItems,
+          eq(packingItems.categoryId, categoryId),
+        ),
+      ),
+    scope.db
+      .delete(packingCategories)
+      .where(
+        tenantFilter(
+          scope,
+          packingCategories,
+          eq(packingCategories.id, categoryId),
+        ),
+      ),
+  ])
+  return released.length
+}
+
+async function countPendingHeadings(
+  scope: TenantScope,
+  listId: string,
+): Promise<number> {
+  const rows = await scope.db
+    .selectDistinct({ name: sql<string>`trim(${packingItems.category})` })
+    .from(packingItems)
+    .where(
+      tenantFilter(
+        scope,
+        packingItems,
+        eq(packingItems.listId, listId),
+        isNotNull(packingItems.category),
+        isNull(packingItems.categoryId),
+      ),
+    )
+  return new Set(
+    rows
+      .map((row) => row.name.slice(0, CATEGORY_NAME_MAX))
+      .filter((name) => name.length > 0),
+  ).size
 }
 
 /**

@@ -3,7 +3,13 @@
 import '#/components/ui/__tests__/test-env'
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react'
 
 import { TooltipProvider } from '#/components/ui'
 import { I18nProvider } from '#/lib/i18n'
@@ -11,6 +17,7 @@ import { namespaceCatalogue } from '#/lib/i18n/__tests__/namespace-translate'
 import Modules from '#/lib/i18n/messages/en/modules'
 import Shell from '#/lib/i18n/messages/en/shell'
 import Ui from '#/lib/i18n/messages/en/ui'
+import { setListItemsDoneFn } from '#/server/fns/lists'
 import { ListsBoard } from '../lists-board'
 
 import type { Catalogue } from '#/lib/i18n'
@@ -126,11 +133,41 @@ describe('ListsBoard', () => {
     expect(screen.queryByRole('button', { name: /Reorder/u })).toBeNull()
     expect(screen.queryByLabelText('Add an item to this list')).toBeNull()
     expect(screen.queryByRole('button', { name: 'From a template' })).toBeNull()
+    expect(screen.queryByRole('checkbox')).toBeNull()
     expect(
-      screen
-        .getByRole('checkbox', { name: 'Sunscreen' })
-        .hasAttribute('disabled'),
-    ).toBe(true)
+      screen.getByText('Still to do', { selector: '.sr-only' }),
+    ).not.toBeNull()
+  })
+
+  it('reads a ticked item as done to a reader, on an archived trip too', () => {
+    mount(
+      [{ ...PACKING, items: [{ ...PACKING.items[0], isDone: true }] }],
+      false,
+      true,
+    )
+
+    expect(screen.queryByRole('checkbox')).toBeNull()
+    expect(screen.getByText('Done', { selector: '.sr-only' })).not.toBeNull()
+  })
+
+  it('rolls an optimistic tick back when the server refuses it', async () => {
+    let refuse = (): void => {}
+    vi.mocked(setListItemsDoneFn).mockImplementationOnce(
+      () =>
+        new Promise((_resolve, reject) => {
+          refuse = () => reject(new Error('A viewer may not change this trip.'))
+        }),
+    )
+    mount([PACKING], true)
+    const box = () => screen.getByRole('checkbox', { name: /Sunscreen/u })
+
+    fireEvent.click(box())
+    expect(box().getAttribute('aria-checked')).toBe('true')
+
+    refuse()
+    await waitFor(() =>
+      expect(box().getAttribute('aria-checked')).toBe('false'),
+    )
   })
 
   it('says why, for a viewer, and offers no way to start a list on an empty board', () => {

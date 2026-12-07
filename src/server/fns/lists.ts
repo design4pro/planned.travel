@@ -1,9 +1,8 @@
 /**
  * Write paths for the trip's checklists.
  *
- * Every handler re-reads the trip inside the caller's tenant before it touches a
- * child row — the repository layer's guarantee, surfaced at the route boundary —
- * and every input is parsed by Zod here *and* again inside the repository, so a
+ * Every writer passes {@link writableListsTrip} and then ties each list and item
+ * id it was sent to that trip, before it writes anything. Every input is parsed by Zod here *and* again inside the repository, so a
  * hand-rolled request cannot smuggle a field past the form.
  */
 import { hasVisibleCharacter } from '#/lib/workspace-name'
@@ -19,13 +18,20 @@ import {
   deleteListItem,
   listTemplateItems,
   listTemplates,
+  TRIP_WRITE_ROLES,
+  assertTripRole,
   requireTrip,
+  requireTripItems,
+  requireTripList,
+  requireWritableTrip,
   resetList,
   setListItemDone,
   updateList,
   updateListItem,
 } from '#/server/repos'
 import { appScope, mirrorToRoom, orNull, patch, tombstone } from './context'
+
+import type { TenantScope } from '#/server/repos'
 
 /* ------------------------------------------------------------------ inputs */
 
@@ -87,13 +93,28 @@ export const updateListItemInputSchema = z.object({
   ...itemFields,
 })
 
+/* ------------------------------------------------------------------- guard */
+
+/**
+ * The one guard of every list writer: the trip is visible, then not archived, then the caller is its
+ * owner or an editor. It authorises the trip only; a child id still needs `requireTripList` or
+ * `requireTripItems`.
+ */
+async function writableListsTrip(
+  scope: TenantScope,
+  id: string,
+): Promise<void> {
+  await requireWritableTrip(scope, id)
+  await assertTripRole(scope, id, TRIP_WRITE_ROLES)
+}
+
 /* -------------------------------------------------------------------- lists */
 
 export const createListFn = createServerFn({ method: 'POST' })
   .validator(createListInputSchema)
   .handler(async ({ data }): Promise<{ readonly listId: string }> => {
     const scope = await appScope()
-    await requireTrip(scope, data.tripId)
+    await writableListsTrip(scope, data.tripId)
 
     const list = await createList(scope, {
       tripId: data.tripId,
@@ -115,7 +136,8 @@ export const updateListFn = createServerFn({ method: 'POST' })
   .validator(updateListInputSchema)
   .handler(async ({ data }): Promise<{ readonly listId: string }> => {
     const scope = await appScope()
-    await requireTrip(scope, data.tripId)
+    await writableListsTrip(scope, data.tripId)
+    await requireTripList(scope, data.tripId, data.listId)
 
     await updateList(scope, data.listId, {
       name: data.name,
@@ -136,7 +158,8 @@ export const deleteListFn = createServerFn({ method: 'POST' })
   .validator(z.object({ tripId, listId: rowId }))
   .handler(async ({ data }): Promise<{ readonly deleted: true }> => {
     const scope = await appScope()
-    await requireTrip(scope, data.tripId)
+    await writableListsTrip(scope, data.tripId)
+    await requireTripList(scope, data.tripId, data.listId)
     await deleteList(scope, data.listId)
 
     await mirrorToRoom(scope, data.tripId, [
@@ -150,7 +173,8 @@ export const resetListFn = createServerFn({ method: 'POST' })
   .validator(z.object({ tripId, listId: rowId }))
   .handler(async ({ data }): Promise<{ readonly cleared: number }> => {
     const scope = await appScope()
-    await requireTrip(scope, data.tripId)
+    await writableListsTrip(scope, data.tripId)
+    await requireTripList(scope, data.tripId, data.listId)
     const cleared = await resetList(scope, data.listId)
 
     await mirrorToRoom(scope, data.tripId, [
@@ -165,7 +189,8 @@ export const createListItemFn = createServerFn({ method: 'POST' })
   .validator(createListItemInputSchema)
   .handler(async ({ data }): Promise<{ readonly itemId: string }> => {
     const scope = await appScope()
-    await requireTrip(scope, data.tripId)
+    await writableListsTrip(scope, data.tripId)
+    await requireTripList(scope, data.tripId, data.listId)
 
     const item = await createListItem(scope, {
       listId: data.listId,
@@ -191,7 +216,8 @@ export const updateListItemFn = createServerFn({ method: 'POST' })
   .validator(updateListItemInputSchema)
   .handler(async ({ data }): Promise<{ readonly itemId: string }> => {
     const scope = await appScope()
-    await requireTrip(scope, data.tripId)
+    await writableListsTrip(scope, data.tripId)
+    await requireTripItems(scope, data.tripId, [data.itemId])
 
     await updateListItem(scope, data.itemId, {
       name: data.name,
@@ -212,7 +238,8 @@ export const deleteListItemFn = createServerFn({ method: 'POST' })
   .validator(z.object({ tripId, itemId: rowId }))
   .handler(async ({ data }): Promise<{ readonly deleted: true }> => {
     const scope = await appScope()
-    await requireTrip(scope, data.tripId)
+    await writableListsTrip(scope, data.tripId)
+    await requireTripItems(scope, data.tripId, [data.itemId])
     await deleteListItem(scope, data.itemId)
 
     await mirrorToRoom(scope, data.tripId, [
@@ -236,7 +263,8 @@ export const setListItemsDoneFn = createServerFn({ method: 'POST' })
   )
   .handler(async ({ data }): Promise<{ readonly changed: number }> => {
     const scope = await appScope()
-    await requireTrip(scope, data.tripId)
+    await writableListsTrip(scope, data.tripId)
+    await requireTripItems(scope, data.tripId, data.itemIds)
 
     await Promise.all(
       data.itemIds.map((itemId) => setListItemDone(scope, itemId, data.isDone)),
@@ -263,7 +291,9 @@ export const reorderListItemsFn = createServerFn({ method: 'POST' })
   )
   .handler(async ({ data }): Promise<{ readonly ordered: number }> => {
     const scope = await appScope()
-    await requireTrip(scope, data.tripId)
+    await writableListsTrip(scope, data.tripId)
+    await requireTripList(scope, data.tripId, data.listId)
+    await requireTripItems(scope, data.tripId, data.itemIds, data.listId)
 
     await Promise.all(
       data.itemIds.map((itemId, index) =>
@@ -326,7 +356,7 @@ export const applyListTemplateFn = createServerFn({ method: 'POST' })
       data,
     }): Promise<{ readonly listId: string; readonly itemCount: number }> => {
       const scope = await appScope()
-      await requireTrip(scope, data.tripId)
+      await writableListsTrip(scope, data.tripId)
 
       const applied = await applyTemplateToTrip(scope, {
         templateId: data.templateId,

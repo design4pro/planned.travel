@@ -1,4 +1,4 @@
-import { Pencil, Trash2, UserRound } from 'lucide-react'
+import { Check, Circle, Pencil, Trash2, UserRound } from 'lucide-react'
 import {
   Avatar,
   Badge,
@@ -56,23 +56,36 @@ export function ItemRow({
         <span aria-hidden className="hidden size-6 shrink-0 sm:block" />
       )}
 
-      <Checkbox
-        size="sm"
-        checked={item.isDone}
-        disabled={!canWrite}
-        onCheckedChange={(next) => onTick(next === true)}
-        aria-label={
-          canWrite
-            ? t(
-                item.isDone
-                  ? 'modules.lists.action.untickItem'
-                  : 'modules.lists.action.tickOffItem',
-                { name: item.name },
-              )
-            : item.name
-        }
-        className="shrink-0"
-      />
+      {canWrite ? (
+        <Checkbox
+          size="sm"
+          checked={item.isDone}
+          onCheckedChange={(next) => onTick(next === true)}
+          aria-label={t(
+            item.isDone
+              ? 'modules.lists.action.untickItem'
+              : 'modules.lists.action.tickOffItem',
+            { name: item.name },
+          )}
+          className="shrink-0"
+        />
+      ) : (
+        // A read-out, not a disabled control: the reader may not tick, but still sees what is done.
+        <span className="grid size-4 shrink-0 place-items-center text-ink-4">
+          {item.isDone ? (
+            <Check aria-hidden className="size-4" />
+          ) : (
+            <Circle aria-hidden className="size-3" />
+          )}
+          <span className="sr-only">
+            {t(
+              item.isDone
+                ? 'modules.lists.filter.done'
+                : 'modules.lists.filter.todo',
+            )}
+          </span>
+        </span>
+      )}
 
       <span className="flex min-w-0 flex-1 items-baseline gap-2">
         <span

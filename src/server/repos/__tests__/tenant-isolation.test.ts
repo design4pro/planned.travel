@@ -190,6 +190,8 @@ import {
   applyTemplateToTrip,
   createList,
   createListItem,
+  requireTripItems,
+  requireTripList,
   createTemplate,
   listTemplateItems,
   listTemplates,
@@ -1860,6 +1862,39 @@ describe('tenant isolation', () => {
       expect((await getEffectiveSettings(beta.tenant.scope)).mapStyle).toBe(
         'auto',
       )
+    })
+  })
+
+  describe('a list or item id of another trip of the same workspace (#865)', () => {
+    it('is answered as not found, alone or among the trip’s own ids', async () => {
+      const scope = alpha.tenant.scope
+      const second = await createTrip(scope, {
+        title: 'Second trip',
+        startDate: '2026-06-01',
+        endDate: '2026-06-02',
+        currency: 'EUR',
+      })
+      const list = await createList(scope, {
+        tripId: second.id,
+        name: 'Other trip’s list',
+      })
+      const item = await createListItem(scope, {
+        listId: list.id,
+        name: 'Other trip’s item',
+      })
+
+      const attempts: ReadonlyArray<() => Promise<unknown>> = [
+        () => requireTripList(scope, alpha.tripId, list.id),
+        () => requireTripItems(scope, alpha.tripId, [item.id]),
+        () =>
+          requireTripItems(scope, alpha.tripId, [alpha.listItemId, item.id]),
+        () => requireTripItems(scope, alpha.tripId, [item.id], alpha.listId),
+        () => requireTripList(scope, alpha.tripId, beta.listId),
+        () => requireTripItems(scope, alpha.tripId, [beta.listItemId]),
+      ]
+      for (const attempt of attempts) {
+        expect(await captureError(attempt)).toBeInstanceOf(NotFoundError)
+      }
     })
   })
 
