@@ -1,0 +1,272 @@
+/**
+ * The list writers' guard, at the server-function seam (#865): who may write, which trips may be
+ * written, and that an id of another trip is refused before anything is stored or broadcast.
+ *
+ * Every POST export of `../lists` must appear in {@link payloads}; the first case fails otherwise, so
+ * a new writer cannot skip these refusals.
+ */
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+import {
+  TripArchivedError,
+  TripRoleError,
+  addTripMember,
+  archiveTrip,
+  createList,
+  createListItem,
+  createTemplate,
+  createTrip,
+  listItems,
+  listTripLists,
+} from '#/server/repos'
+import { NotFoundError } from '#/server/repos/context'
+import { captureError, createHarness } from '#/server/repos/__tests__/harness'
+
+import type { TenantScope } from '#/server/repos'
+
+const stubs = vi.hoisted(() => ({
+  scope: undefined as TenantScope | undefined,
+  mirror: vi.fn(async (): Promise<void> => undefined),
+}))
+
+/** `../context` imports `cloudflare:workers`. */
+vi.mock('../context', () => ({
+  appScope: async () => stubs.scope,
+  mirrorToRoom: stubs.mirror,
+  patch: () => ({}),
+  tombstone: () => ({}),
+  orNull: (value: string) => (value.trim() === '' ? null : value.trim()),
+}))
+
+/** The Start compiler normally supplies the RPC adapter. Keep its method, validator and handler. */
+vi.mock('@tanstack/react-start', () => ({
+  createServerFn: ({ method }: { method: string }) => ({
+    validator: (schema: { parse: (input: unknown) => unknown }) => ({
+      handler: (handler: (input: { data: unknown }) => Promise<unknown>) =>
+        Object.assign(
+          async (input: { data: unknown }) =>
+            handler({ data: schema.parse(input.data) }),
+          { method },
+        ),
+    }),
+  }),
+}))
+
+const fns = (await import('../lists')) as unknown as Record<
+  string,
+  ((input: { data: unknown }) => Promise<unknown>) & { method: string }
+>
+
+interface Target {
+  readonly tripId: string
+  readonly listId: string
+  readonly itemId: string
+}
+
+const listFields = {
+  name: 'Renamed',
+  kind: 'packing',
+  colour: '',
+  ownerUserId: '',
+  weightLimitGrams: 0,
+}
+const itemFields = {
+  name: 'Renamed',
+  category: '',
+  quantity: 1,
+  weightGrams: 0,
+  assignedTo: '',
+  priority: 'normal',
+}
+
+let templateId: string
+
+const payloads: Record<string, (target: Target) => object> = {
+  createListFn: ({ tripId }) => ({ tripId, ...listFields }),
+  updateListFn: ({ tripId, listId }) => ({ tripId, listId, ...listFields }),
+  deleteListFn: ({ tripId, listId }) => ({ tripId, listId }),
+  resetListFn: ({ tripId, listId }) => ({ tripId, listId }),
+  createListItemFn: ({ tripId, listId }) => ({
+    tripId,
+    listId,
+    ...itemFields,
+  }),
+  updateListItemFn: ({ tripId, itemId }) => ({
+    tripId,
+    itemId,
+    ...itemFields,
+  }),
+  deleteListItemFn: ({ tripId, itemId }) => ({ tripId, itemId }),
+  setListItemsDoneFn: ({ tripId, itemId }) => ({
+    tripId,
+    itemIds: [itemId],
+    isDone: false,
+  }),
+  reorderListItemsFn: ({ tripId, listId, itemId }) => ({
+    tripId,
+    listId,
+    itemIds: [itemId],
+  }),
+  applyListTemplateFn: ({ tripId }) => ({ tripId, templateId, name: '' }),
+}
+
+let owner: TenantScope
+let editor: TenantScope
+let viewer: TenantScope
+/** A trip the editor and the viewer are on. */
+let mine: Target
+/** A trip of the same workspace that only its owner is on. */
+let other: Target
+
+async function seedTrip(title: string): Promise<Target> {
+  const trip = await createTrip(owner, {
+    title,
+    startDate: '2026-04-10',
+    endDate: '2026-04-12',
+    currency: 'EUR',
+  })
+  const list = await createList(owner, { tripId: trip.id, name: title })
+  const item = await createListItem(owner, { listId: list.id, name: title })
+  return { tripId: trip.id, listId: list.id, itemId: item.id }
+}
+
+/** Every stored list and item of both trips. */
+async function stored() {
+  return Promise.all(
+    [mine, other].map(async ({ tripId }) => {
+      const lists = await listTripLists(owner, tripId)
+      return {
+        lists,
+        items: await Promise.all(lists.map(({ id }) => listItems(owner, id))),
+      }
+    }),
+  )
+}
+
+async function expectRefused(
+  actor: TenantScope,
+  name: string,
+  data: object,
+  error: new (...args: never[]) => Error,
+): Promise<void> {
+  const before = await stored()
+  stubs.scope = actor
+  const writer = fns[name]
+  expect(await captureError(() => writer({ data }))).toBeInstanceOf(error)
+  expect(await stored()).toEqual(before)
+  expect(stubs.mirror).not.toHaveBeenCalled()
+}
+
+beforeEach(async () => {
+  stubs.mirror.mockClear()
+  const harness = await createHarness()
+  const tenant = await harness.seedTenant('list-writers')
+  owner = tenant.scope
+  mine = await seedTrip('Mine')
+  other = await seedTrip('Other')
+  const editorId = await tenant.addUser('An editor')
+  const viewerId = await tenant.addUser('A viewer')
+  await addTripMember(owner, {
+    tripId: mine.tripId,
+    userId: editorId,
+    role: 'editor',
+  })
+  await addTripMember(owner, {
+    tripId: mine.tripId,
+    userId: viewerId,
+    role: 'viewer',
+  })
+  editor = tenant.scopeFor(editorId)
+  viewer = tenant.scopeFor(viewerId)
+  const template = await createTemplate(owner, {
+    name: 'City break',
+    items: [{ name: 'Passport' }],
+  })
+  templateId = template.id
+})
+
+const writers = Object.keys(payloads)
+
+describe('list writers', () => {
+  it('names every POST export of the module', () => {
+    const posted = Object.keys(fns).filter(
+      (name) => fns[name].method === 'POST',
+    )
+    expect(posted.sort()).toEqual([...writers].sort())
+  })
+
+  it.each(writers)('%s refuses a viewer', async (name) => {
+    await expectRefused(viewer, name, payloads[name](mine), TripRoleError)
+  })
+
+  it.each(writers)('%s refuses an archived trip', async (name) => {
+    await archiveTrip(owner, mine.tripId)
+    await expectRefused(owner, name, payloads[name](mine), TripArchivedError)
+  })
+
+  it.each(writers)('%s lets an editor write', async (name) => {
+    stubs.scope = editor
+    await fns[name]({ data: payloads[name](mine) })
+    expect(stubs.mirror).toHaveBeenCalled()
+  })
+
+  // `createListFn` and `applyListTemplateFn` take no child id: their foreign id is the trip itself.
+  it.each(['createListFn', 'applyListTemplateFn'])(
+    '%s refuses a trip of the same workspace the editor is not on',
+    async (name) => {
+      await expectRefused(editor, name, payloads[name](other), NotFoundError)
+    },
+  )
+
+  it.each(
+    writers.filter(
+      (name) => name !== 'createListFn' && name !== 'applyListTemplateFn',
+    ),
+  )('%s refuses an id of another trip', async (name) => {
+    const forged = { ...other, tripId: mine.tripId }
+    await expectRefused(editor, name, payloads[name](forged), NotFoundError)
+  })
+
+  it('writes none of a bulk tick that carries one foreign item', async () => {
+    await expectRefused(
+      editor,
+      'setListItemsDoneFn',
+      {
+        tripId: mine.tripId,
+        itemIds: [mine.itemId, other.itemId],
+        isDone: true,
+      },
+      NotFoundError,
+    )
+  })
+
+  it('writes none of a reorder that carries one foreign item', async () => {
+    await expectRefused(
+      editor,
+      'reorderListItemsFn',
+      {
+        tripId: mine.tripId,
+        listId: mine.listId,
+        itemIds: [mine.itemId, other.itemId],
+      },
+      NotFoundError,
+    )
+  })
+
+  it('refuses to reorder an item of another list of the same trip', async () => {
+    const second = await createList(owner, {
+      tripId: mine.tripId,
+      name: 'Second',
+    })
+    const item = await createListItem(owner, {
+      listId: second.id,
+      name: 'Elsewhere',
+    })
+    await expectRefused(
+      editor,
+      'reorderListItemsFn',
+      { tripId: mine.tripId, listId: mine.listId, itemIds: [item.id] },
+      NotFoundError,
+    )
+  })
+})

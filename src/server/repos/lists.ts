@@ -262,6 +262,49 @@ export async function listItemsAssignedTo(
 }
 
 /* -------------------------------------------------------------------------------------------------
+ * Trip ownership of a child id
+ *
+ * `requireTrip` authorises the trip a caller names; nothing in it says that a list or item id sent
+ * with it belongs to that trip. A writer that takes an id off the wire resolves it here first, and a
+ * foreign id is answered exactly as a missing one.
+ * ---------------------------------------------------------------------------------------------- */
+
+export async function requireTripList(
+  scope: TenantScope,
+  tripId: string,
+  listId: string,
+): Promise<PackingList> {
+  const list = await packingListsRepository.requireById(scope, listId)
+  if (list.tripId !== tripId) {
+    throw new NotFoundError('list', listId)
+  }
+  return list
+}
+
+/**
+ * Every id, checked before the caller writes any of them. With `listId`, each item must also be on
+ * that list. One read of the trip's items, so the check is not limited by D1's parameter ceiling.
+ */
+export async function requireTripItems(
+  scope: TenantScope,
+  tripId: string,
+  itemIds: ReadonlyArray<string>,
+  listId?: string,
+): Promise<void> {
+  const rows = await packingItemsRepository.findMany(scope, {
+    where: allOf(
+      eq(packingItems.tripId, tripId),
+      listId === undefined ? undefined : eq(packingItems.listId, listId),
+    ),
+  })
+  const known = new Set(rows.map((row) => row.id))
+  const foreign = itemIds.find((itemId) => !known.has(itemId))
+  if (foreign !== undefined) {
+    throw new NotFoundError('list item', foreign)
+  }
+}
+
+/* -------------------------------------------------------------------------------------------------
  * Writes
  * ---------------------------------------------------------------------------------------------- */
 
