@@ -383,9 +383,6 @@ const messages = {
   'lists.item.field.label': 'Onderdeel',
   'lists.item.field.placeholder': 'Paspoort',
   'field.category': 'Categorie',
-  'lists.item.field.categoryHint':
-    'Groepeert de lijst onder een kop. Optioneel.',
-  'lists.item.field.categoryPlaceholder': 'Documenten',
   'lists.item.field.priority': 'Prioriteit',
   'lists.priorityChoice.high': 'Hoog — niet vergeten',
   'lists.priorityChoice.low': 'Laag — als er ruimte is',
@@ -448,9 +445,9 @@ const messages = {
   'lists.menu.reset': 'Opnieuw instellen voor de volgende reis',
   'lists.menu.dragOrderLong':
     'Overschakelen naar een volgorde die je kunt slepen',
-  'lists.menu.groupAgain': 'Weer op categorie groeperen',
+  'lists.menu.groupAgain': 'Weer in groepen tonen',
   'lists.menu.dragOrder': 'Overschakelen naar een sleepbare volgorde',
-  'lists.menu.groupByCategory': 'Op categorie groeperen',
+  'lists.menu.groupByCategory': 'In groepen tonen',
   'lists.weight.packed': '{weight} ingepakt',
   'lists.weight.packedOver': '{weight} ingepakt — boven de limiet',
   'lists.weight.packedOf': '{weight} ingepakt van {limit} toegestaan',
@@ -466,6 +463,27 @@ const messages = {
   'lists.items.todoEmpty.body':
     'Elk item op deze lijst is afgevinkt. Ga naar ‘{label}’ om ze te zien.',
   'lists.category.other': 'Al het overige',
+  'lists.group.add': 'Groep toevoegen',
+  'lists.group.addAria': 'Groep toevoegen aan {list}',
+  'lists.group.dialog.addTitle': 'Groep toevoegen',
+  'lists.group.field.name': 'Groepsnaam',
+  'lists.group.field.namePlaceholder': 'Kleding',
+  'lists.group.error.name': 'Een groepsnaam is 1 tot 60 tekens.',
+  'lists.group.error.duplicate': 'Deze lijst heeft al een groep met die naam.',
+  'lists.group.error.ceiling': 'Een lijst bevat maximaal {max} groepen.',
+  'lists.item.error.ceiling': 'Een lijst bevat maximaal {max} items.',
+  'lists.group.toast.added': 'Groep toegevoegd',
+  'lists.group.toast.addFailed': 'De groep is niet toegevoegd.',
+  'lists.group.toast.addFailedBody': 'Probeer het zo nog eens.',
+  'lists.group.empty': 'Nog niets in deze groep',
+  'lists.group.addItem': 'Item toevoegen aan {name}',
+  'lists.item.field.group': 'Groep',
+  'lists.item.field.groupHint':
+    'Optioneel. Items zonder groep staan onder ‘Al het overige’.',
+  'lists.item.field.groupNone': 'Geen groep',
+  'lists.item.field.groupLegacy':
+    'Staat nu onder ‘{heading}’, wat nog geen groep is.',
+  'lists.items.empty.viewerBody': 'Er is nog niets aan deze lijst toegevoegd.',
   'lists.dnd.fallbackName': 'dit item',
   'lists.dnd.picked': '{name} opgepakt.',
   'lists.dnd.dropped': '{name} neergezet. De nieuwe volgorde wordt opgeslagen.',
@@ -473,8 +491,7 @@ const messages = {
   'lists.menu.editItem': 'Item bewerken…',
   'lists.quickAdd.placeholder': 'Typ een item en druk op Enter',
   'lists.quickAdd.aria': 'Een item aan deze lijst toevoegen',
-  'lists.quickAdd.detailsHint':
-    'Toevoegen met een gewicht, categorie of persoon',
+  'lists.quickAdd.detailsHint': 'Toevoegen met gewicht, groep of persoon',
   'lists.quickAdd.detailsAria': 'Een item met alle gegevens toevoegen',
   'lists.show': 'Weergeven',
   'lists.priority.high': 'Hoog',
@@ -496,7 +513,7 @@ const messages = {
   },
 
   'lists.item.dialog.body':
-    'Alles behalve de naam is optioneel — een gewicht maakt het pakgewicht echt, en een categorie groepeert de lijst.',
+    'Alles behalve de naam is optioneel — een gewicht maakt het paktotaal echt en een groep zet het item onder een kopje.',
   'lists.template.dialogBody':
     'Een sjabloon is een lijst die je eerder hebt opgeslagen. Er een toepassen kopieert hem als nieuwe lijst op deze reis — het origineel blijft ongemoeid.',
 

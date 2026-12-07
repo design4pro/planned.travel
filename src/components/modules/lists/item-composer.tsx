@@ -3,6 +3,7 @@ import { useId, useState } from 'react'
 import { Plus } from 'lucide-react'
 import { Button, FieldError, IconButton, Input, Tooltip } from '#/components/ui'
 import { useTranslate } from '#/lib/i18n'
+import { MAX_ITEMS_PER_LIST } from '#/lib/lists/limits'
 import { createListItemFn } from '#/server/fns/lists'
 import { useAction } from '../shared'
 
@@ -11,15 +12,18 @@ import { useAction } from '../shared'
 /**
  * The fastest way to fill a list: one field in the panel foot, Enter to add,
  * focus kept so the next item can be typed straight away. The full dialog is one
- * click away for the things that need a weight, a category or an owner.
+ * click away for the things that need a weight, a group or an owner.
  */
 export function InlineItemComposer({
   tripId,
   listId,
+  full,
   onOpenFullForm,
 }: {
   tripId: string
   listId: string
+  /** The list holds as many items as it may. The field stays, and says why it refuses. */
+  full: boolean
   onOpenFullForm: () => void
 }) {
   const t = useTranslate()
@@ -30,11 +34,12 @@ export function InlineItemComposer({
 
   const trimmed = value.trim()
   const canAdd = hasVisibleCharacter(trimmed) && !add.pending
+  const ceilingId = useId()
   const nameErrorId = useId()
   const invalidName = value !== '' && !hasVisibleCharacter(value)
 
   async function submit(): Promise<void> {
-    if (!canAdd) {
+    if (!canAdd || full) {
       return
     }
     const result = await add.run({
@@ -42,7 +47,6 @@ export function InlineItemComposer({
         tripId,
         listId,
         name: trimmed,
-        category: '',
         quantity: 1,
         weightGrams: 0,
         assignedTo: '',
@@ -69,7 +73,11 @@ export function InlineItemComposer({
         placeholder={t('modules.lists.quickAdd.placeholder')}
         aria-label={t('modules.lists.quickAdd.aria')}
         aria-invalid={invalidName || undefined}
-        aria-describedby={invalidName ? nameErrorId : undefined}
+        aria-describedby={
+          [invalidName ? nameErrorId : null, full ? ceilingId : null]
+            .filter(Boolean)
+            .join(' ') || undefined
+        }
         maxLength={120}
         autoComplete="off"
         className="min-w-0 flex-1"
@@ -80,7 +88,9 @@ export function InlineItemComposer({
         variant="subtle"
         size="sm"
         shape="pill"
-        disabled={!canAdd}
+        disabled={!full && !canAdd}
+        aria-disabled={full || undefined}
+        aria-describedby={full ? ceilingId : undefined}
       >
         {t('modules.lists.action.add')}
       </Button>
@@ -94,6 +104,11 @@ export function InlineItemComposer({
           onClick={onOpenFullForm}
         />
       </Tooltip>
+      {full ? (
+        <p id={ceilingId} className="w-full text-caption text-ink-3">
+          {t('modules.lists.item.error.ceiling', { max: MAX_ITEMS_PER_LIST })}
+        </p>
+      ) : null}
       {invalidName ? (
         <FieldError id={nameErrorId} className="w-full">
           {t('shell.validation.visibleName')}

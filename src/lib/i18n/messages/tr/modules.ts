@@ -378,9 +378,6 @@ const messages = {
   'lists.item.field.label': 'Madde',
   'lists.item.field.placeholder': 'Pasaport',
   'field.category': 'Kategori',
-  'lists.item.field.categoryHint':
-    'Listeyi bir başlık altında toplar. İsteğe bağlı.',
-  'lists.item.field.categoryPlaceholder': 'Belgeler',
   'lists.item.field.priority': 'Öncelik',
   'lists.priorityChoice.high': 'Yüksek — sakın unutma',
   'lists.priorityChoice.low': 'Düşük — yer kalırsa',
@@ -440,9 +437,9 @@ const messages = {
   'lists.menu.untickAll': 'Bütün işaretleri kaldır',
   'lists.menu.reset': 'Sıradaki yolculuk için sıfırla',
   'lists.menu.dragOrderLong': 'Sürükleyebileceğin bir sıraya geç',
-  'lists.menu.groupAgain': 'Yeniden kategoriye göre grupla',
+  'lists.menu.groupAgain': 'Yeniden gruplar halinde göster',
   'lists.menu.dragOrder': 'Sürüklenebilir bir sıraya geç',
-  'lists.menu.groupByCategory': 'Kategoriye göre grupla',
+  'lists.menu.groupByCategory': 'Gruplar halinde göster',
   'lists.weight.packed': '{weight} yerleşti',
   'lists.weight.packedOver': '{weight} yerleşti — sınırın üstünde',
   'lists.weight.packedOf': '{limit} sınırından {weight} yerleşti',
@@ -458,6 +455,27 @@ const messages = {
   'lists.items.todoEmpty.body':
     'Bu listedeki her madde işaretli. Görmek için “{label}” seçeneğine geç.',
   'lists.category.other': 'Geri kalan her şey',
+  'lists.group.add': 'Grup ekle',
+  'lists.group.addAria': '{list} listesine grup ekle',
+  'lists.group.dialog.addTitle': 'Grup ekle',
+  'lists.group.field.name': 'Grup adı',
+  'lists.group.field.namePlaceholder': 'Giysiler',
+  'lists.group.error.name': 'Grup adı 1 ile 60 karakter arasında olur.',
+  'lists.group.error.duplicate': 'Bu listede bu adda bir grup zaten var.',
+  'lists.group.error.ceiling': 'Bir liste en fazla {max} grup alır.',
+  'lists.item.error.ceiling': 'Bir liste en fazla {max} öğe alır.',
+  'lists.group.toast.added': 'Grup eklendi',
+  'lists.group.toast.addFailed': 'Grup eklenemedi.',
+  'lists.group.toast.addFailedBody': 'Biraz sonra yeniden deneyin.',
+  'lists.group.empty': 'Bu grupta henüz bir şey yok',
+  'lists.group.addItem': '{name} grubuna öğe ekle',
+  'lists.item.field.group': 'Grup',
+  'lists.item.field.groupHint':
+    'İsteğe bağlı. Grubu olmayan öğeler “Diğer her şey” altında durur.',
+  'lists.item.field.groupNone': 'Grup yok',
+  'lists.item.field.groupLegacy':
+    'Şu anda henüz grup olmayan “{heading}” başlığı altında.',
+  'lists.items.empty.viewerBody': 'Bu listeye henüz bir şey eklenmedi.',
   'lists.dnd.fallbackName': 'bu maddeyi',
   'lists.dnd.picked': '{name} kaldırıldı.',
   'lists.dnd.dropped': '{name} bırakıldı. Yeni sıra kaydediliyor.',
@@ -465,7 +483,7 @@ const messages = {
   'lists.menu.editItem': 'Maddeyi düzenle…',
   'lists.quickAdd.placeholder': 'Bir madde yaz ve Enter’a bas',
   'lists.quickAdd.aria': 'Bu listeye bir madde ekle',
-  'lists.quickAdd.detailsHint': 'Ağırlık, kategori ya da kişiyle birlikte ekle',
+  'lists.quickAdd.detailsHint': 'Ağırlık, grup veya sorumlu ile ekle',
   'lists.quickAdd.detailsAria': 'Bütün ayrıntılarıyla bir madde ekle',
   'lists.show': 'Göster',
   'lists.priority.high': 'Yüksek',
@@ -487,7 +505,7 @@ const messages = {
   },
 
   'lists.item.dialog.body':
-    'Adı dışında her şey isteğe bağlı — ağırlık verirsen bavul toplamı gerçek olur, kategori verirsen liste gruplanır.',
+    'Ad dışında her şey isteğe bağlı — ağırlık toplam yükü gerçek kılar, grup ise öğeyi bir başlığın altına koyar.',
   'lists.template.dialogBody':
     'Şablon, daha önce kaydettiğin bir listedir. Bir tanesini uygulamak onu bu yolculukta yeni bir liste olarak kopyalar — özgün hâli olduğu gibi kalır.',
 

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
 import {
-  groupByCategory,
+  groupItems,
   isItemPriority,
   isListKind,
   isUngrouped,
-  knownCategories,
+  legacyHeadings,
   listKindLabel,
   matchesFilter,
   matchesOwner,
@@ -13,6 +13,7 @@ import {
   selectAllState,
   weightSummary,
 } from '../list-utils'
+import { canAddGroup, canAdoptHeadings } from '#/lib/lists/limits'
 
 import type { ListItemLike } from '../list-utils'
 
@@ -20,6 +21,7 @@ function item(overrides: Partial<ListItemLike> & { id: string }): ListItemLike {
   return {
     name: `Item ${overrides.id}`,
     category: null,
+    categoryId: null,
     quantity: 1,
     weightGrams: null,
     isDone: false,
@@ -81,103 +83,102 @@ describe('matchesOwner', () => {
   })
 })
 
-describe('groupByCategory', () => {
-  it('groups by category in first-use order', () => {
-    const groups = groupByCategory([
-      item({ id: '1', category: 'Clothes' }),
-      item({ id: '2', category: 'Tech' }),
-      item({ id: '3', category: 'Clothes' }),
+const GROUPS = [
+  { id: 'tech', name: 'Tech' },
+  { id: 'clothes', name: 'Clothes' },
+]
+
+describe('groupItems', () => {
+  it('keeps the groups in their own order, an empty one included', () => {
+    const groups = groupItems(GROUPS, [
+      item({ id: '1', categoryId: 'clothes', category: 'Clothes' }),
     ])
 
-    expect(groups.map((group) => group.category)).toEqual(['Clothes', 'Tech'])
-    expect(groups[0]?.items.map((entry) => entry.id)).toEqual(['1', '3'])
+    expect(groups.map((group) => [group.kind, group.name])).toEqual([
+      ['record', 'Tech'],
+      ['record', 'Clothes'],
+    ])
+    expect(groups[0]?.items).toEqual([])
   })
 
   it('keeps the traveller’s own order inside a group', () => {
-    const groups = groupByCategory([
-      item({ id: 'c', category: 'Clothes' }),
-      item({ id: 'a', category: 'Clothes' }),
-      item({ id: 'b', category: 'Clothes' }),
+    const groups = groupItems(GROUPS, [
+      item({ id: 'c', categoryId: 'tech' }),
+      item({ id: 'a', categoryId: 'tech' }),
+      item({ id: 'b', categoryId: 'tech' }),
     ])
 
     expect(groups[0]?.items.map((entry) => entry.id)).toEqual(['c', 'a', 'b'])
   })
 
-  it('collects un-categorised items into one trailing group', () => {
-    const groups = groupByCategory([
+  it('draws old headings after the groups, in first-use order, then the loose rows', () => {
+    const groups = groupItems(GROUPS, [
       item({ id: '1' }),
-      item({ id: '2', category: 'Tech' }),
-      item({ id: '3' }),
+      item({ id: '2', category: ' Snacks' }),
+      item({ id: '3', category: 'Beach' }),
+      item({ id: '4', category: 'Snacks ' }),
     ])
 
-    expect(groups.map((group) => group.category)).toEqual(['Tech', null])
-    expect(groups[1]?.items.map((entry) => entry.id)).toEqual(['1', '3'])
-  })
-
-  it('treats blank and whitespace-only categories as un-categorised', () => {
-    const groups = groupByCategory([
-      item({ id: '1', category: '   ' }),
-      item({ id: '2', category: '' }),
+    expect(groups.map((group) => [group.kind, group.name])).toEqual([
+      ['record', 'Tech'],
+      ['record', 'Clothes'],
+      ['legacy', 'Snacks'],
+      ['legacy', 'Beach'],
+      ['loose', null],
     ])
-
-    expect(groups).toHaveLength(1)
-    expect(groups[0]?.category).toBeNull()
+    expect(groups[2]?.items.map((entry) => entry.id)).toEqual(['2', '4'])
   })
 
-  it('trims a category so " Tech" and "Tech" are one group', () => {
-    const groups = groupByCategory([
-      item({ id: '1', category: ' Tech' }),
-      item({ id: '2', category: 'Tech ' }),
-    ])
+  it('treats a blank heading as loose', () => {
+    const groups = groupItems(
+      [],
+      [item({ id: '1', category: '   ' }), item({ id: '2', category: '' })],
+    )
 
-    expect(groups).toHaveLength(1)
-    expect(groups[0]?.category).toBe('Tech')
+    expect(groups.map((group) => group.kind)).toEqual(['loose'])
   })
 
-  it('returns nothing for an empty list', () => {
-    expect(groupByCategory([])).toEqual([])
+  it('returns nothing for an empty list with no groups', () => {
+    expect(groupItems([], [])).toEqual([])
+  })
+})
+
+describe('legacyHeadings', () => {
+  it('lists each old heading once and skips rows that are on a group', () => {
+    expect(
+      legacyHeadings([
+        item({ id: '1', category: 'Tech', categoryId: 'tech' }),
+        item({ id: '2', category: 'Beach' }),
+        item({ id: '3', category: ' Beach ' }),
+        item({ id: '4', category: '  ' }),
+      ]),
+    ).toEqual(['Beach'])
   })
 })
 
 describe('isUngrouped', () => {
-  it('is true when nothing is categorised, so no headings are drawn', () => {
-    expect(isUngrouped(groupByCategory([item({ id: '1' })]))).toBe(true)
-    expect(isUngrouped(groupByCategory([]))).toBe(true)
+  it('is true when there is no heading to draw', () => {
+    expect(isUngrouped(groupItems([], [item({ id: '1' })]))).toBe(true)
+    expect(isUngrouped(groupItems([], []))).toBe(true)
   })
 
-  it('is false as soon as one item carries a category', () => {
+  it('is false for an empty group or an old heading', () => {
+    expect(isUngrouped(groupItems(GROUPS, []))).toBe(false)
     expect(
-      isUngrouped(groupByCategory([item({ id: '1', category: 'Tech' })])),
-    ).toBe(false)
-  })
-
-  it('is false for a mix, so the loose group gets its own heading', () => {
-    expect(
-      isUngrouped(
-        groupByCategory([
-          item({ id: '1', category: 'Tech' }),
-          item({ id: '2' }),
-        ]),
-      ),
+      isUngrouped(groupItems([], [item({ id: '1', category: 'Tech' })])),
     ).toBe(false)
   })
 })
 
-describe('knownCategories', () => {
-  it('lists each category once, alphabetically', () => {
-    expect(
-      knownCategories([
-        item({ id: '1', category: 'Tech' }),
-        item({ id: '2', category: 'Clothes' }),
-        item({ id: '3', category: 'Tech' }),
-      ]),
-    ).toEqual(['Clothes', 'Tech'])
-  })
-
-  it('ignores blanks', () => {
-    expect(
-      knownCategories([item({ id: '1', category: '  ' }), item({ id: '2' })]),
-    ).toEqual([])
+describe('group ceilings', () => {
+  it.each([
+    [39, true, true],
+    [40, false, true],
+    [41, false, false],
+  ])('with %i headings', (count, mayAdd, mayAdopt) => {
+    expect(canAddGroup(count, 0)).toBe(mayAdd)
+    expect(canAddGroup(0, count)).toBe(mayAdd)
+    expect(canAdoptHeadings(0, count)).toBe(mayAdopt)
   })
 })
 

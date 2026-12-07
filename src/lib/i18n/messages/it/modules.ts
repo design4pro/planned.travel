@@ -394,9 +394,6 @@ const messages = {
   'lists.item.field.label': 'Voce',
   'lists.item.field.placeholder': 'Passaporto',
   'field.category': 'Categoria',
-  'lists.item.field.categoryHint':
-    'Raggruppa la lista sotto un titolo. Facoltativo.',
-  'lists.item.field.categoryPlaceholder': 'Documenti',
   'lists.item.field.priority': 'Priorità',
   'lists.priorityChoice.high': 'Alta — da non dimenticare',
   'lists.priorityChoice.low': 'Bassa — se c’è spazio',
@@ -458,9 +455,9 @@ const messages = {
   'lists.menu.untickAll': 'Dispunta tutto',
   'lists.menu.reset': 'Azzera per il prossimo viaggio',
   'lists.menu.dragOrderLong': 'Passa a un ordine che puoi trascinare',
-  'lists.menu.groupAgain': 'Raggruppa di nuovo per categoria',
+  'lists.menu.groupAgain': 'Mostra di nuovo a gruppi',
   'lists.menu.dragOrder': 'Passa a un ordine trascinabile',
-  'lists.menu.groupByCategory': 'Raggruppa per categoria',
+  'lists.menu.groupByCategory': 'Mostra a gruppi',
   'lists.weight.packed': '{weight} in valigia',
   'lists.weight.packedOver': '{weight} in valigia — oltre il limite',
   'lists.weight.packedOf': '{weight} in valigia su {limit} consentiti',
@@ -476,6 +473,29 @@ const messages = {
   'lists.items.todoEmpty.body':
     'Ogni voce di questa lista è spuntata. Passa a «{label}» per vederle.',
   'lists.category.other': 'Tutto il resto',
+  'lists.group.add': 'Aggiungi un gruppo',
+  'lists.group.addAria': 'Aggiungi un gruppo a {list}',
+  'lists.group.dialog.addTitle': 'Aggiungi un gruppo',
+  'lists.group.field.name': 'Nome del gruppo',
+  'lists.group.field.namePlaceholder': 'Abbigliamento',
+  'lists.group.error.name': 'Il nome di un gruppo va da 1 a 60 caratteri.',
+  'lists.group.error.duplicate':
+    'In questa lista c’è già un gruppo con questo nome.',
+  'lists.group.error.ceiling': 'Una lista contiene fino a {max} gruppi.',
+  'lists.item.error.ceiling': 'Una lista contiene fino a {max} elementi.',
+  'lists.group.toast.added': 'Gruppo aggiunto',
+  'lists.group.toast.addFailed': 'Il gruppo non è stato aggiunto.',
+  'lists.group.toast.addFailedBody': 'Riprova tra un momento.',
+  'lists.group.empty': 'Ancora niente in questo gruppo',
+  'lists.group.addItem': 'Aggiungi un elemento a {name}',
+  'lists.item.field.group': 'Gruppo',
+  'lists.item.field.groupHint':
+    'Facoltativo. Gli elementi senza gruppo finiscono in «Tutto il resto».',
+  'lists.item.field.groupNone': 'Nessun gruppo',
+  'lists.item.field.groupLegacy':
+    'Ora è sotto «{heading}», che non è ancora un gruppo.',
+  'lists.items.empty.viewerBody':
+    'Non è ancora stato aggiunto niente a questa lista.',
   'lists.dnd.fallbackName': 'questa voce',
   'lists.dnd.picked': '{name} preso.',
   'lists.dnd.dropped': '{name} lasciato. Il nuovo ordine è in salvataggio.',
@@ -483,8 +503,7 @@ const messages = {
   'lists.menu.editItem': 'Modifica la voce…',
   'lists.quickAdd.placeholder': 'Scrivi una voce e premi Invio',
   'lists.quickAdd.aria': 'Aggiungi una voce a questa lista',
-  'lists.quickAdd.detailsHint':
-    'Aggiungi con un peso, una categoria o una persona',
+  'lists.quickAdd.detailsHint': 'Aggiungi con peso, gruppo o responsabile',
   'lists.quickAdd.detailsAria': 'Aggiungi una voce con tutti i dettagli',
   'lists.show': 'Mostra',
   'lists.priority.high': 'Alta',
@@ -509,7 +528,7 @@ const messages = {
   },
 
   'lists.item.dialog.body':
-    'Tutto tranne il nome è facoltativo — un peso rende reale il totale della valigia, e una categoria raggruppa la lista.',
+    'Tutto tranne il nome è facoltativo: il peso rende vero il totale del bagaglio e il gruppo mette l’elemento sotto un titolo.',
   'lists.template.dialogBody':
     'Un modello è una lista che hai già salvato. Applicarlo la copia come nuova lista in questo viaggio — l’originale resta com’è.',
 

@@ -392,9 +392,6 @@ const messages = {
   'lists.item.field.label': 'Пункт',
   'lists.item.field.placeholder': 'Паспорт',
   'field.category': 'Категория',
-  'lists.item.field.categoryHint':
-    'Группирует список под заголовком. Необязательно.',
-  'lists.item.field.categoryPlaceholder': 'Документы',
   'lists.item.field.priority': 'Приоритет',
   'lists.priorityChoice.high': 'Высокий — не забыть',
   'lists.priorityChoice.low': 'Низкий — если останется место',
@@ -456,9 +453,9 @@ const messages = {
   'lists.menu.untickAll': 'Снять все отметки',
   'lists.menu.reset': 'Сбросить к следующей поездке',
   'lists.menu.dragOrderLong': 'Перейти к порядку, который можно перетаскивать',
-  'lists.menu.groupAgain': 'Снова группировать по категориям',
+  'lists.menu.groupAgain': 'Снова показать по группам',
   'lists.menu.dragOrder': 'Перейти к перетаскиваемому порядку',
-  'lists.menu.groupByCategory': 'Группировать по категориям',
+  'lists.menu.groupByCategory': 'Показать по группам',
   'lists.weight.packed': 'Уложено {weight}',
   'lists.weight.packedOver': 'Уложено {weight} — сверх предела',
   'lists.weight.packedOf': 'Уложено {weight} из {limit} разрешённых',
@@ -474,6 +471,28 @@ const messages = {
   'lists.items.todoEmpty.body':
     'Каждый пункт этого списка отмечен. Переключитесь на «{label}», чтобы их увидеть.',
   'lists.category.other': 'Всё остальное',
+  'lists.group.add': 'Добавить группу',
+  'lists.group.addAria': 'Добавить группу в список {list}',
+  'lists.group.dialog.addTitle': 'Добавить группу',
+  'lists.group.field.name': 'Название группы',
+  'lists.group.field.namePlaceholder': 'Одежда',
+  'lists.group.error.name': 'Название группы — от 1 до 60 символов.',
+  'lists.group.error.duplicate':
+    'В этом списке уже есть группа с таким названием.',
+  'lists.group.error.ceiling': 'В списке помещается до {max} групп.',
+  'lists.item.error.ceiling': 'В списке помещается до {max} позиций.',
+  'lists.group.toast.added': 'Группа добавлена',
+  'lists.group.toast.addFailed': 'Не удалось добавить группу.',
+  'lists.group.toast.addFailedBody': 'Повторите попытку чуть позже.',
+  'lists.group.empty': 'В этой группе пока ничего нет',
+  'lists.group.addItem': 'Добавить позицию в группу {name}',
+  'lists.item.field.group': 'Группа',
+  'lists.item.field.groupHint':
+    'Необязательно. Позиции без группы попадают в «Всё остальное».',
+  'lists.item.field.groupNone': 'Без группы',
+  'lists.item.field.groupLegacy':
+    'Сейчас под заголовком «{heading}», который ещё не является группой.',
+  'lists.items.empty.viewerBody': 'В этот список пока ничего не добавили.',
   'lists.dnd.fallbackName': 'этот пункт',
   'lists.dnd.picked': 'Взято: {name}.',
   'lists.dnd.dropped': 'Отпущено: {name}. Новый порядок сохраняется.',
@@ -481,7 +500,7 @@ const messages = {
   'lists.menu.editItem': 'Изменить пункт…',
   'lists.quickAdd.placeholder': 'Впишите пункт и нажмите Enter',
   'lists.quickAdd.aria': 'Добавить пункт в этот список',
-  'lists.quickAdd.detailsHint': 'Добавить с весом, категорией или человеком',
+  'lists.quickAdd.detailsHint': 'Добавить с весом, группой или ответственным',
   'lists.quickAdd.detailsAria': 'Добавить пункт со всеми подробностями',
   'lists.show': 'Показать',
   'lists.priority.high': 'Высокий',
@@ -509,7 +528,7 @@ const messages = {
   },
 
   'lists.item.dialog.body':
-    'Всё, кроме названия, необязательно: вес делает общий вес сборов настоящим, а категория группирует список.',
+    'Всё, кроме названия, необязательно: вес делает общий вес багажа настоящим, а группа ставит позицию под заголовок.',
   'lists.template.dialogBody':
     'Шаблон — это список, который вы уже сохранили. Применение копирует его как новый список в этой поездке; исходный остаётся нетронутым.',
 

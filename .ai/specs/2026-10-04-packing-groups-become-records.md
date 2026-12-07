@@ -5,7 +5,7 @@
 | **Status**         | ready                                      |
 | **Issue**          | none                                       |
 | **Spec PR**        | #846                                       |
-| **Implementation** | none                                       |
+| **Implementation** | #2003, #2016                               |
 | **Plan**           | 05-S1 (docs/plans/05-packing-and-todos.md) |
 
 ## 📝 TLDR
@@ -1045,3 +1045,18 @@ nothing, and nothing added here constructs an `Intl` formatter.
 | 32  | Does the stage build the group-header bulk tick the plan sources?    | Yes, in Phase 4: "Tick / Untick everything in this group" through the existing `setListItemsDoneFn`, no new server function.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Decided by the product owner sub-agent (confidence medium): the plan cites it as a source of `LST-01 → done`, and the board already ticks in bulk per list.                                                                                                                                                                                        |
 | 33  | Panel verdicts, round 2                                              | Product owner: approve, no conditions (high). Accessibility: approve, no conditions (high). Software architect: approve with conditions (medium). Security and tenancy: approve with conditions (high), and approves the `risk-high` Phase 2 for unattended implementation once its two edits are in. UX (traveller): approve with conditions (high). Every round-2 condition applied in the third commit (the `tripId` on `reorderListCategories` and on every item writer call, `titleParams`, `weightSummary(..., locale)`, `canAdoptHeadings`, the 200-id slices for the group tick, the copy sentence, the `movedOut` and `viewerBody` keys, the authored-error wording, the statement and trim wording). | Decided by the five specialist sub-agents: none answered `revise`, none escalated. The two-round limit of `afk-plan-to-spec` § 5 is spent; every remaining item was a wording or signature fix with no design change, so no third round was run.                                                                                                   |
 | 34  | Independent specification review of the PR (`om-pr-autopilot` row 3) | Two majors and five minors, none about the codebase, all applied: `categoryId` is `.optional()` in both item functions with `category` accepted and ignored for one release (`BACKWARD_COMPATIBILITY.md` §2); the same-trip check is per request through a new `reorderListItems`, not per row; the dialog duplicate check includes legacy headings; `seedStarterCategories` refuses non-packing lists; the copier's whole-trip batch size is a stated risk; `docs/ARCHITECTURE.md` path; 29 starter keys.                                                                                                                                                                                                     |
+
+## Amendment
+
+**Phase 2 shipped as two tickets** (#2003 and #2016 for #851, then #852).
+
+- #851: the records, adding a group, the item dialog's group select, adoption on add, the empty group,
+  the ceilings, and every writer of the heading string moved onto the record. It exposes one new server
+  function, `createListCategoryFn`; `reorderListItemsFn`, the item writers and `applyListTemplateFn`
+  kept the guards #2013 gave them.
+- #852: rename, delete, the group header's menu, the legacy block with **Make them groups**
+  (`adoptListCategoriesFn`) and their focus rules. Until it lands, an old heading is read-only and is
+  converted only when a group is added to its list. The repository functions for all three exist and
+  have no role or archive check, so each server function needs `writableListsTrip` and the child's
+  trip check before it is exposed.
+- Phases 4 and 6 are blocked by #852, because both extend the header menu it builds.

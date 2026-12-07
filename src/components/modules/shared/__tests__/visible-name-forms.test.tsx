@@ -24,6 +24,7 @@ vi.mock('#/server/fns/lists', () => ({
   createListFn: vi.fn(),
   updateListFn: vi.fn(),
   createListItemFn: vi.fn(),
+  createListCategoryFn: vi.fn(),
   updateListItemFn: vi.fn(),
   applyListTemplateFn: vi.fn(),
   loadListTemplatesFn: vi.fn(),
@@ -41,7 +42,13 @@ const cases = [
   ['list name', <ListDialog {...common} people={[]} />, /Name/],
   [
     'item name',
-    <ItemDialog {...common} listId="list" people={[]} categories={[]} />,
+    <ItemDialog
+      {...common}
+      listId="list"
+      people={[]}
+      groups={[]}
+      full={false}
+    />,
     /Item/,
   ],
   ['poll question', <PollDialog {...common} canWrite />, /Question/],

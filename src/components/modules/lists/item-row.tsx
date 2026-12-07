@@ -20,6 +20,8 @@ import type { ListItemData, PersonOption, RenderedItem } from './types'
 
 /* ---------------------------------------------------------------- item row */
 
+export const ROW_DIVIDER = 'not-last:border-b not-last:border-edge-faint'
+
 export function ItemRow({
   item,
   people,

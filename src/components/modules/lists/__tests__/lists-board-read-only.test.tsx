@@ -38,6 +38,7 @@ const EN: Catalogue = {
 
 vi.mock('#/server/fns/lists', () => ({
   createListItemFn: vi.fn(),
+  createListCategoryFn: vi.fn(),
   deleteListFn: vi.fn(),
   deleteListItemFn: vi.fn(),
   resetListFn: vi.fn(),
@@ -64,11 +65,13 @@ const PACKING: ListData = {
   colour: null,
   ownerUserId: null,
   weightLimitGrams: null,
+  categories: [],
   items: [
     {
       id: 'item-1',
       name: 'Sunscreen',
       category: null,
+      categoryId: null,
       quantity: 1,
       weightGrams: null,
       isDone: false,

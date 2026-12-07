@@ -389,9 +389,6 @@ const messages = {
   'lists.item.field.label': 'Eintrag',
   'lists.item.field.placeholder': 'Reisepass',
   'field.category': 'Kategorie',
-  'lists.item.field.categoryHint':
-    'Gruppiert die Liste unter einer Überschrift. Optional.',
-  'lists.item.field.categoryPlaceholder': 'Dokumente',
   'lists.item.field.priority': 'Priorität',
   'lists.priorityChoice.high': 'Hoch — nicht vergessen',
   'lists.priorityChoice.low': 'Niedrig — wenn Platz ist',
@@ -455,9 +452,9 @@ const messages = {
   'lists.menu.reset': 'Für die nächste Reise zurücksetzen',
   'lists.menu.dragOrderLong':
     'Auf eine Reihenfolge umschalten, die du ziehen kannst',
-  'lists.menu.groupAgain': 'Wieder nach Kategorie gruppieren',
+  'lists.menu.groupAgain': 'Wieder in Gruppen anzeigen',
   'lists.menu.dragOrder': 'Auf eine ziehbare Reihenfolge umschalten',
-  'lists.menu.groupByCategory': 'Nach Kategorie gruppieren',
+  'lists.menu.groupByCategory': 'In Gruppen anzeigen',
   'lists.weight.packed': '{weight} eingepackt',
   'lists.weight.packedOver': '{weight} eingepackt — über dem Limit',
   'lists.weight.packedOf': '{weight} eingepackt von {limit} erlaubt',
@@ -473,6 +470,28 @@ const messages = {
   'lists.items.todoEmpty.body':
     'Jeder Eintrag auf dieser Liste ist abgehakt. Wechsle zu „{label}“, um sie zu sehen.',
   'lists.category.other': 'Alles Übrige',
+  'lists.group.add': 'Gruppe hinzufügen',
+  'lists.group.addAria': 'Gruppe zu {list} hinzufügen',
+  'lists.group.dialog.addTitle': 'Gruppe hinzufügen',
+  'lists.group.field.name': 'Name der Gruppe',
+  'lists.group.field.namePlaceholder': 'Kleidung',
+  'lists.group.error.name': 'Ein Gruppenname hat 1 bis 60 Zeichen.',
+  'lists.group.error.duplicate':
+    'Diese Liste hat schon eine Gruppe mit diesem Namen.',
+  'lists.group.error.ceiling': 'Eine Liste fasst bis zu {max} Gruppen.',
+  'lists.item.error.ceiling': 'Eine Liste fasst bis zu {max} Einträge.',
+  'lists.group.toast.added': 'Gruppe hinzugefügt',
+  'lists.group.toast.addFailed': 'Die Gruppe wurde nicht hinzugefügt.',
+  'lists.group.toast.addFailedBody': 'Versuch es gleich noch einmal.',
+  'lists.group.empty': 'In dieser Gruppe ist noch nichts',
+  'lists.group.addItem': 'Eintrag zu {name} hinzufügen',
+  'lists.item.field.group': 'Gruppe',
+  'lists.item.field.groupHint':
+    'Optional. Einträge ohne Gruppe stehen unter „Alles Übrige“.',
+  'lists.item.field.groupNone': 'Keine Gruppe',
+  'lists.item.field.groupLegacy':
+    'Steht jetzt unter „{heading}“, was noch keine Gruppe ist.',
+  'lists.items.empty.viewerBody': 'Auf dieser Liste steht noch nichts.',
   'lists.dnd.fallbackName': 'diesen Eintrag',
   'lists.dnd.picked': '{name} aufgenommen.',
   'lists.dnd.dropped':
@@ -481,7 +500,7 @@ const messages = {
   'lists.menu.editItem': 'Eintrag bearbeiten…',
   'lists.quickAdd.placeholder': 'Eintrag eingeben und Enter drücken',
   'lists.quickAdd.aria': 'Einen Eintrag zu dieser Liste hinzufügen',
-  'lists.quickAdd.detailsHint': 'Mit Gewicht, Kategorie oder Person hinzufügen',
+  'lists.quickAdd.detailsHint': 'Mit Gewicht, Gruppe oder Person hinzufügen',
   'lists.quickAdd.detailsAria': 'Einen Eintrag mit allen Angaben hinzufügen',
   'lists.show': 'Anzeigen',
   'lists.priority.high': 'Hoch',
@@ -503,7 +522,7 @@ const messages = {
   },
 
   'lists.item.dialog.body':
-    'Alles außer dem Namen ist optional — ein Gewicht macht die Packsumme echt, und eine Kategorie gruppiert die Liste.',
+    'Alles außer dem Namen ist optional — ein Gewicht macht die Packsumme echt, und eine Gruppe stellt den Eintrag unter eine Überschrift.',
   'lists.template.dialogBody':
     'Eine Vorlage ist eine Liste, die du schon gespeichert hast. Sie anzuwenden kopiert sie als neue Liste auf diese Reise — das Original bleibt unberührt.',
 
