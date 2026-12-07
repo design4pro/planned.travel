@@ -21,7 +21,7 @@ const { fromCrossJSON } = createRequire(
 
 const { defaultSerovalPlugins } = createRequire(
   import.meta.resolve('@tanstack/react-router'),
-)('@tanstack/router-core') as { defaultSerovalPlugins: unknown[] }
+)('@tanstack/router-core/ssr/client') as { defaultSerovalPlugins: unknown[] }
 
 const test = browserTest()
 // Both browser targets share one local fixture and demo locale.
