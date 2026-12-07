@@ -456,6 +456,7 @@ const messages = {
   'billing.quota.over.places': 'Yer sınırı {value} aşıldı',
   'billing.quota.noLimit': 'Bu pakette sınır yok',
   'billing.quota.used': 'kullanılan {quota}',
+  'billing.quota.value': '{limit} sınırından {used} kullanıldı',
   'billing.quota.over.seats': {
     one: 'Bu paketin sınırının {value} koltuk üstünde',
     other: 'Bu paketin sınırının {value} koltuk üstünde',

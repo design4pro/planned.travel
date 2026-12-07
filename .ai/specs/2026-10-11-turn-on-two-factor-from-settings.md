@@ -110,7 +110,7 @@ The consequence for the design is that the stage is smaller on the manage side t
   `src/routes/(auth)/two-factor.tsx`, lifting `CodeInput` from `src/routes/(auth)/-ui/form.tsx` to
   `src/components/ui/code-input.tsx` (exported from the `ui` index; the old export removed, no re-export; its one consumer
   updated), the `twoFactor.*` keys in `src/lib/i18n/messages/en/settings.ts` and the rewording of `security.twoFactor.onHint` in all
-  23 locales, a `Backup code` term in `CONTEXT.md`, an entry in `APP_ROUTES` (`e2e/helpers/routes.ts`) and one journey in
+  23 locales, a `Backup code` term in `GLOSSARY.md`, an entry in `APP_ROUTES` (`e2e/helpers/routes.ts`) and one journey in
   `e2e/journeys.spec.ts`.
 - 09-S2c: the "Show setup key again" dialog, which mounts `TwoFactorKey`, and its keys.
 - 09-S2d: `src/lib/matrix-code/encode.ts` and its test, the SVG component, and its mounting **inside `TwoFactorKey`** (one edit, so
@@ -617,7 +617,7 @@ security decision; clearing trusted devices; sign out other devices). It is clos
 1. Lift `CodeInput` to `src/components/ui/code-input.tsx`, export it, update `two-factor.tsx`, add a small test.
 2. The `beforeLoad` in `src/routes/(auth)/two-factor.tsx`; the route, its components (`TwoFactorKey` first, then the wizard, the
    backup-code panel, the "on" view with its replace and turn-off dialogs, the no-password panel) and helpers; `pnpm generate-routes`.
-3. Copy: `twoFactor.*` keys and the `onHint` rewording in 23 locales; a `Backup code` entry in `CONTEXT.md` (marking "recovery code" as _Avoid_).
+3. Copy: `twoFactor.*` keys and the `onHint` rewording in 23 locales; a `Backup code` entry in `GLOSSARY.md` (marking "recovery code" as _Avoid_).
 4. `APP_ROUTES` entry and the journey.
 
 ### Phase 3 - second device (09-S2c)
@@ -652,7 +652,7 @@ The "Show setup key again" dialog, its call, its keys; it mounts `TwoFactorKey`.
   three steps. The scan of the rendered matrix with a phone authenticator is recorded in 09-S2d's PR.
 - Docs and CI: the terms searched before each PR are "two-factor", "two factor", "2fa", "backup code", "recovery code",
   "/two-factor", "CodeInput". At spec time the only non-plan documents are `docs/SPEC.md` (the route tree line, unchanged) and
-  `CONTEXT.md` (gains `Backup code`).
+  `GLOSSARY.md` (gains `Backup code`).
 
 ## Resolved assumptions (autonomous defaults)
 
@@ -711,7 +711,6 @@ The usual extra cost is one D1 counter read and two writes per attempt; passkey 
 Recovery: sign out and sign in again; the owner can revoke unfamiliar sessions or reset the password by email (which already revokes all sessions). Both auth and two-factor settings render the localized session-lock title and detail, with no ten-second wait; passkey removal offers Sign in again. The production shape of cf-connecting-ip and x-forwarded-for remains an open deployed-Worker QA item.
 
 If finalizing the counter fails after an endpoint succeeds, the action may already have committed. The refusal uses `PASSWORD_ATTEMPTS_RESULT_UNKNOWN`, keeps the session closed, and tells the person to keep this session open until they can sign in again, try their new password if they changed it, and use an authenticator or another signed-in session to generate another set of backup codes if they were replacing them. It never claims the mutation was rolled back or invites an automatic retry.
-
 
 ## Amendment - showing the existing setup key (#1154)
 

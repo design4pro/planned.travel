@@ -60,13 +60,13 @@ override (`ensureOrganizationSettings`, `src/server/repos/settings.ts:199`; `pro
 
 The reference row asks for a runtime and four behaviours. Everything but one is done; the one that is not is the last row.
 
-| ACC-06 behaviour                                               | State       | Evidence                                                                                                                                                                                                                                                  |
-| -------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Runtime, twenty-three languages, parity                        | done        | `src/lib/i18n/` (catalogue, negotiate, plural, interpolate, provider), `src/lib/i18n/messages/<tag>/<namespace>.ts`, `src/lib/i18n/__tests__/parity.test.ts`, `e2e/i18n-runtime-parity.spec.ts`                                                           |
-| Resolve the language through a chain, server-side              | done        | `src/server/fns/locale.ts` (`negotiateLocaleFrom`: stored user, else workspace, else visitor cookie (09-S5a), else `Accept-Language`, else `en`), called from the root `loader` in `src/routes/__root.tsx`; `<html lang dir>` server-rendered                                           |
-| Right-to-left layout                                           | done        | `ar` has `dir: 'rtl'` in `src/lib/i18n/locales.ts`; `__root.tsx` wraps the tree in a direction provider; logical properties and `rtl:` mirrors in `auth-shell.tsx`                                                                                        |
-| Choose a language **after** signing in, apply without a reload | done        | `src/routes/_app/settings/language.tsx`, `src/components/settings/language-picker.tsx`, `saveLanguagePreference` in `src/routes/_app/-server/settings.ts`, `commitLanguage` in `src/lib/i18n/commit-language.ts` (`router.invalidate()`) |
-| Choose a language **before** signing in                        | **missing** | No control in `src/routes/(auth)/**`, `src/routes/index.tsx`, `src/routes/pricing.tsx`, `src/components/marketing/**` or `src/components/layout/**`. `src/lib/i18n/negotiate.ts` is pure and reads no cookie                                              |
+| ACC-06 behaviour                                               | State       | Evidence                                                                                                                                                                                                                                      |
+| -------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Runtime, twenty-three languages, parity                        | done        | `src/lib/i18n/` (catalogue, negotiate, plural, interpolate, provider), `src/lib/i18n/messages/<tag>/<namespace>.ts`, `src/lib/i18n/__tests__/parity.test.ts`, `e2e/i18n-runtime-parity.spec.ts`                                               |
+| Resolve the language through a chain, server-side              | done        | `src/server/fns/locale.ts` (`negotiateLocaleFrom`: stored user, else workspace, else visitor cookie (09-S5a), else `Accept-Language`, else `en`), called from the root `loader` in `src/routes/__root.tsx`; `<html lang dir>` server-rendered |
+| Right-to-left layout                                           | done        | `ar` has `dir: 'rtl'` in `src/lib/i18n/locales.ts`; `__root.tsx` wraps the tree in a direction provider; logical properties and `rtl:` mirrors in `auth-shell.tsx`                                                                            |
+| Choose a language **after** signing in, apply without a reload | done        | `src/routes/_app/settings/language.tsx`, `src/components/settings/language-picker.tsx`, `saveLanguagePreference` in `src/routes/_app/-server/settings.ts`, `commitLanguage` in `src/lib/i18n/commit-language.ts` (`router.invalidate()`)      |
+| Choose a language **before** signing in                        | **missing** | No control in `src/routes/(auth)/**`, `src/routes/index.tsx`, `src/routes/pricing.tsx`, `src/components/marketing/**` or `src/components/layout/**`. `src/lib/i18n/negotiate.ts` is pure and reads no cookie                                  |
 
 One fact decides the cookie's place in the chain. `organization_settings.locale` is `NOT NULL DEFAULT 'en'`
 (`src/server/db/schema.ts:2680`), and `getEffectiveSettings` (`src/server/repos/settings.ts:334`) therefore always answers for a
@@ -319,7 +319,7 @@ the organization created in this sign-up and the user created in this sign-up.
 
 | Function / hook                                           | Input                                                                            | Output                                                    | Auth                     |
 | --------------------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------ |
-| `saveVisitorLanguage` (new, POST)                         | `{ locale }`, the 23-tag `z.enum`; anything else is a validation error           | `{ locale }`; sets `planned.locale` only when anonymous                       | none (anonymous allowed) |
+| `saveVisitorLanguage` (new, POST)                         | `{ locale }`, the 23-tag `z.enum`; anything else is a validation error           | `{ locale }`; sets `planned.locale` only when anonymous   | none (anonymous allowed) |
 | `saveLanguagePreference` (existing)                       | unchanged                                                                        | unchanged; also sets the cookie to the language in force  | session, as today        |
 | `negotiateRequestLocale` (existing, GET)                  | none                                                                             | `{ locale, dir, signedIn }`; reads the cookie as step 3   | reads the session cookie |
 | `negotiate({ user, workspace, visitor, acceptLanguage })` | `visitor` new, optional                                                          | a shipped tag                                             | pure                     |
@@ -393,7 +393,7 @@ The privacy-page sentence is English by design (SPEC §9 rule 8) and is not a ca
    the attributes in the table (header assertion), and writes no database row.
 5. `saveLanguagePreference` sets the cookie to the language in force, including after the override is cleared (the workspace
    default is then the cookie's value).
-6. `docs/SPEC.md` §9 rules 3 and 7 are amended in the same PR; `CONTEXT.md` gains **Visitor language**; the privacy page cookie
+6. `docs/SPEC.md` §9 rules 3 and 7 are amended in the same PR; `GLOSSARY.md` gains **Visitor language**; the privacy page cookie
    list gains the factual sentence (sent with every request, holds only a language code, identifies nobody, a year); the stale
    `§8.3` references in `locale.ts` and `negotiate.ts` read §9 rule 3. A test pins `vary: accept-language, cookie` on the root
    route. The grep for the changed terms (below) finds no document still saying the chain has four steps or that the picker is
@@ -491,7 +491,7 @@ Each ticket is a full path: 09-S5a from a settings save to a signed-out screen r
 2. `src/server/fns/locale.ts`: `visitorLocale` source member, `signedIn` on `NegotiatedLocale`, `saveVisitorLanguage`,
    `writeVisitorLocaleCookie`; `src/routes/__root.tsx` carries `signedIn` in `ShellData`; fixtures; tests with an injected source.
 3. `saveLanguagePreference` rewrites the cookie to the language in force; test.
-4. `docs/SPEC.md` §9 rules 3 and 7; `CONTEXT.md` **Visitor language**; the privacy page sentence; the `§8.3` comment references; a
+4. `docs/SPEC.md` §9 rules 3 and 7; `GLOSSARY.md` **Visitor language**; the privacy page sentence; the `§8.3` comment references; a
    test pinning the root `vary`.
 
 ### Phase 2 - the switcher (09-S5b)
@@ -536,7 +536,7 @@ outcomes. The switcher ticket #1173 owns `applied` / `unapplied` with their call
   recorded in the 09-S5b PR; it needs the running app).
 - Docs and CI: the terms searched before each PR are "Accept-Language", "negotiat", "language picker", "settings-only", "planned.locale",
   "cookie", "Cookies and browser storage", "visitor", "§8.3". At spec time: `docs/SPEC.md` §9 rules 3 and 7, the privacy page,
-  `CONTEXT.md`, the `locale.ts` and `negotiate.ts` comments, and the plan itself.
+  `GLOSSARY.md`, the `locale.ts` and `negotiate.ts` comments, and the plan itself.
 
 ## Resolved assumptions (autonomous defaults)
 

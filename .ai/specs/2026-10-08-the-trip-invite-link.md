@@ -50,7 +50,7 @@ to decide (Phasing, last row).
 Measured at HEAD (`ee99d50d`):
 
 - **No such object exists.** `grep -rn "trip_invite\|/join" src` returns nothing; `src/routes/` has no `join`
-  directory; `CONTEXT.md` has no term for it. The only things called an invitation are the workspace invitation
+  directory; `GLOSSARY.md` has no term for it. The only things called an invitation are the workspace invitation
   (Better Auth organization invitations: `accept-invitation.$invitationId.tsx`, `(auth)/-server/invitation.ts`)
   and the people screen's owner-only "add a workspace member" control (`-server/people.ts` `addTripMemberFn`).
 - **An owner can only add a person they can pick from a list.** `readTripPeople`
@@ -115,7 +115,7 @@ link, I have an account, now what?_
 | `src/lib/sentry-scrub.ts` - edit: secret redaction (Phase 3); `src/client.tsx` and `src/server/observability/sentry.ts` - edit: today only `beforeSend: scrubEvent` is wired in each, and the breadcrumb, transaction and span redaction below needs `beforeBreadcrumb` / `beforeSendTransaction` / `beforeSendSpan` hooks there; `src/lib/sentry-replay.ts` - edit: the replay network and navigation URL filters; `src/server/fns/context.ts` - edit: `scopeFor(context)` (see the join); `src/lib/__tests__/sentry-scrub.test.ts`        | `e2e/places-and-maps.spec.ts`, `e2e/trips-core.spec.ts`, `e2e/journeys.spec.ts`                    |
 | `src/server/audit/trail.ts` - edit: three action names                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | The plan file (the `Delivered:` line is added by whoever closes the last ticket)                   |
 | `src/lib/i18n/messages/<locale>/trips.ts` - edit, **all 23 locales**                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | `src/lib/i18n/messages/<locale>/auth.ts` (no new key; see Phase 1)                                 |
-| `docs/ACCESS.md` §3, §3.5, §3.6, §3.7, new §3.8, §6.4; `docs/SPEC.md` §5 and §6; `docs/DEPLOY.md` (rotation note); `CONTEXT.md` (two terms); a new ADR (next free number, 0037 or later) for the unscoped exception                                                                                                                                                                                                                                                                                                                         |                                                                                                    |
+| `docs/ACCESS.md` §3, §3.5, §3.6, §3.7, new §3.8, §6.4; `docs/SPEC.md` §5 and §6; `docs/DEPLOY.md` (rotation note); `GLOSSARY.md` (two terms); a new ADR (next free number, 0037 or later) for the unscoped exception                                                                                                                                                                                                                                                                                                                        |                                                                                                    |
 | Tests: `src/server/repos/__tests__/invites.test.ts`, `tenant-isolation.test.ts` (append), `unscoped-shape.test.ts` (extend), `src/server/public/__tests__/`, `src/server/security/__tests__/`, `-server/__tests__/invite.test.ts`, `join/-server/__tests__/join.test.ts`, component tests, `e2e/collaboration-and-sharing.spec.ts` (append the `describe`, or create the file)                                                                                                                                                              |                                                                                                    |
 
 The plan's `e2e/collaboration-and-sharing.visual.spec.ts` and `e2e/__screenshots__/...` are **struck**: ADR 0016
@@ -125,7 +125,7 @@ removed screenshot baselines; the visual judgement is the blind A/B pair (`scrip
 
 A **trip invite link** (UI: "invite link") is the single secret URL a trip owner can hand out to put workspace
 members on the trip. A **workspace invitation** is the Better Auth email invitation that makes someone a workspace
-member. `CONTEXT.md` records both; the entry for the trip invite link says "Avoid: invitation" (that noun is the
+member. `GLOSSARY.md` records both; the entry for the trip invite link says "Avoid: invitation" (that noun is the
 workspace invitation), and **all copy in this spec says "invite link"** for the trip object and reserves
 "workspace invitation" for the other. "Share link" (read-only, session-less, one named projection) is a third
 thing and stays as it is.
@@ -806,10 +806,10 @@ invitation's `/register?redirect=` link, which has the same defect, and is shipp
 3. `repos/invites.ts` (all functions above except the preview and join, which land in Phase 3) and the export line;
    the `insertTripMember` extraction in `trips.ts` (the existing `addTripMember` tests are the proof).
 4. `unscoped-shape.test.ts`; the `docs/SPEC.md` §5/§6 and `docs/ACCESS.md` §3.7 amendments and the ADR (this phase,
-   with the function); `docs/DEPLOY.md` rotation note; `CONTEXT.md` terms; `trail.ts` names (and the action-name test).
+   with the function); `docs/DEPLOY.md` rotation note; `GLOSSARY.md` terms; `trail.ts` names (and the action-name test).
 5. Tests (Tenant isolation, below), including the concurrent create / replace cases and the takeover case.
 6. A one-line `pnpm dev` check that workerd `crypto.subtle` supports HKDF, recorded in the PR.
-7. Grep (CODE_REVIEW "Docs and CI"): `grep -rn "share_links\|accept-invitation\|addTripMember\|Three surfaces\|closed" docs src CONTEXT.md`.
+7. Grep (CODE_REVIEW "Docs and CI"): `grep -rn "share_links\|accept-invitation\|addTripMember\|Three surfaces\|closed" docs src GLOSSARY.md`.
 
 ### Phase 3 - The visitor slice
 

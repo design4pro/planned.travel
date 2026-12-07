@@ -61,7 +61,7 @@ Each reads _what it is_ → _how to fix_:
 - **Data Clumps** — the same few fields or params keep travelling together. → Bundle them
   into one type and pass that.
 - **Primitive Obsession** — a primitive or string standing in for a domain concept that
-  deserves its own type. → Give the concept its own small type. (CONTEXT.md names the
+  deserves its own type. → Give the concept its own small type. (GLOSSARY.md names the
   concepts that qualify.)
 - **Repeated Switches** — the same `switch`/`if`-cascade on the same type recurs. →
   Replace with a typed map or dispatcher both sites share.

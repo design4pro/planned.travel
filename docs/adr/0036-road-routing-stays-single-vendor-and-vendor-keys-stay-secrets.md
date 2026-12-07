@@ -120,7 +120,7 @@ vendor's terms are known to be worse.
   replaces or joins what sits behind it; adopting one is a superseding ADR, then a ticket.
 - **The credential is the existing `HERE_API_KEY`.** No schema, binding, `.dev.vars.example`,
   `wrangler.jsonc` or server-function change, and no dependency, follows from this ADR. It adds no
-  `CONTEXT.md` term.
+  `GLOSSARY.md` term.
 - **Geocoding's chain (#281) and transit's cache defect (#516)** are their own tickets under their own
   ADRs. They are read against this decision only in that a vendor chain is not yet adopted anywhere.
 

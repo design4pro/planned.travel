@@ -477,6 +477,7 @@ const messages = {
   'billing.quota.over.places': 'Ліміт місць перевищено на {value}',
   'billing.quota.noLimit': 'На цьому тарифі без обмежень',
   'billing.quota.used': 'Використано: {quota}',
+  'billing.quota.value': '{used} з {limit}',
   'billing.quota.over.seats': {
     one: '{value} місце понад ліміт цього тарифу',
     few: '{value} місця понад ліміт цього тарифу',

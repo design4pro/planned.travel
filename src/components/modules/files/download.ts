@@ -7,6 +7,7 @@
  * behind the session — so the response is turned into a blob and handed to a
  * synthetic link, which is what makes the browser save it under its real name.
  */
+import { LocalizedActionError } from '#/lib/errors'
 import type { Translate } from '#/lib/i18n'
 import { downloadTripFileFn } from '#/server/fns/files'
 
@@ -97,10 +98,11 @@ export async function fetchTripFileBytes(
     data: { tripId: input.tripId, fileId: input.fileId },
   })
   if (!(response instanceof Response)) {
-    throw new Error(t?.('modules.files.error.downloadShape'))
+    throw new LocalizedActionError(t?.('modules.files.error.downloadShape'))
   }
   if (!response.ok) {
-    throw Object.assign(new Error(t && (await reasonFor(response, t))), {
+    const reason = t && (await reasonFor(response, t))
+    throw Object.assign(new LocalizedActionError(reason), {
       status: response.status,
     })
   }

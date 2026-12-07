@@ -240,7 +240,7 @@ if [ "$FORCE" = 1 ] || ! have_deps; then
   # .husky/pre-commit exits on this same CEZ_TASK_ID signal.
   #
   # Outside a run it must stay unset. This script is the documented first command in a fresh
-  # checkout (AGENTS.md, `pnpm worktree:bootstrap`), so on that first run node_modules is absent,
+  # checkout (CLAUDE.md, `pnpm worktree:bootstrap`), so on that first run node_modules is absent,
   # this branch is always taken, and skipping `prepare` unconditionally would leave a human
   # developer with core.hooksPath never set - no lint-staged, no typecheck, no tests on any of
   # their commits, silently and permanently.
@@ -447,7 +447,7 @@ fi
 # of a silent drift to the next one, which is how a seed ends up writing into
 # another checkout.
 
-PROCESS_HELPER=".ai/scripts/dev-server-process.mjs"
+PROCESS_HELPER="scripts/worktree/dev-server-process.mjs"
 mkdir -p .ai/qa
 if [ "$FORCE" = 0 ] && port_busy "$PORT" && node "$PROCESS_HELPER" owned "$PORT"; then
   say "this checkout's server is already answering on :${PORT}, reusing it"

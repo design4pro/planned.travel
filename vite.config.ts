@@ -160,7 +160,6 @@ const config = defineConfig({
     watch: {
       ignored: [
         '**/.claude/**',
-        '**/.ai/cezar/**',
         '**/.agent/**',
         '**/playwright-report/**',
         '**/test-results/**',

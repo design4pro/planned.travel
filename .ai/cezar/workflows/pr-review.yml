@@ -1,9 +1,0 @@
-name: pr-review
-description: om-auto-review-pr --autofix on one PR - code review, pipeline labels, autofix loop on agent PRs.
-steps:
-  - id: bootstrap
-    name: Provision the worktree (deps, routes, secrets, D1, basemap)
-    command: bash .ai/scripts/bootstrap.sh --profile worktree --no-seed
-  - id: review
-    name: om-auto-review-pr
-    prompt: 'om-auto-review-pr {{task}} --autofix'

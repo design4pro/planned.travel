@@ -270,7 +270,7 @@ is shipped), `src/styles/tokens.css` (no token is missing), `src/routeTree.gen.t
 nullable with no default (`src/server/db/schema.ts:728`), landed in `drizzle/0006_mighty_nehzno.sql`.
 This stage is its first reader and its first writer.
 
-**What is copied, and what is not.** The boundary is PRD #104 decision 4b and the `CONTEXT.md`
+**What is copied, and what is not.** The boundary is PRD #104 decision 4b and the `GLOSSARY.md`
 glossary entry for _Trip copy_, not this spec's invention:
 
 | Table                                 | Copied | Note                                                                                        |

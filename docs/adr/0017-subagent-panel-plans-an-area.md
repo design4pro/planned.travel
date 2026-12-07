@@ -27,7 +27,7 @@ A second planning workflow, `plan-area` (`.ai/cezar/workflows/plan-area.yml`), r
 by a panel of six project subagents in `.claude/agents/plan-*.md`, one job each: digest the plan,
 verify its claims at HEAD, recommend the domain and architecture answer, answer as the product
 owner, recommend the test seams, review the draft adversarially. The orchestrator dispatches them
-per round, decides by the rule that exists (SPEC, an ADR, CONTEXT.md, the plans README) and logs
+per round, decides by the rule that exists (SPEC, an ADR, GLOSSARY.md, the plans README) and logs
 every round with the panel's recommendations to the same `<!-- agent-grilling -->` comment the
 human flow uses.
 

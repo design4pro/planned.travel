@@ -168,7 +168,9 @@ async function mount() {
     isServer: false,
     defaultPendingMs: 0,
     defaultPendingMinMs: 0,
-    defaultErrorComponent: ({ error }) => <p>{error.message}</p>,
+    defaultErrorComponent: ({ error }) => (
+      <p>{error instanceof Error ? error.message : String(error)}</p>
+    ),
   })
   let refresh: Promise<void> = Promise.resolve()
   function Composer() {

@@ -15,6 +15,7 @@ import { I18nProvider } from '#/lib/i18n'
 import { namespaceCatalogue } from '#/lib/i18n/__tests__/namespace-translate'
 import Settings from '#/lib/i18n/messages/en/settings'
 import Ui from '#/lib/i18n/messages/en/ui'
+import PolishSettings from '#/lib/i18n/messages/pl/settings'
 import { setWorkspaceClaim } from '#/lib/workspace-claim-store'
 import { PLANS } from '#/lib/plans'
 import { Route } from '../../billing'
@@ -32,6 +33,10 @@ import type { ComponentType } from 'react'
 const EN: Catalogue = {
   ...namespaceCatalogue('settings', Settings),
   ...namespaceCatalogue('ui', Ui),
+}
+const PL: Catalogue = {
+  ...EN,
+  ...namespaceCatalogue('settings', PolishSettings),
 }
 
 /** What the stubbed route hands the page: the loader's payload and the search params. */
@@ -126,6 +131,7 @@ function payload(overrides: Partial<BillingPayload> = {}): BillingPayload {
 function renderPage(
   data: BillingPayload = payload(),
   search: Record<string, string | undefined> = {},
+  locale: 'en' | 'pl' = 'en',
 ) {
   page.data = data
   page.search = search
@@ -133,7 +139,7 @@ function renderPage(
     Route as unknown as { options: { component: ComponentType } }
   ).options.component
   return render(
-    <I18nProvider locale="en" messages={EN}>
+    <I18nProvider locale={locale} messages={locale === 'pl' ? PL : EN}>
       <BillingPage />
     </I18nProvider>,
   )
@@ -287,6 +293,155 @@ describe('places usage on the billing page', () => {
     expect(
       screen.getByText('Places').closest('[data-places-meter]')?.textContent,
     ).toContain('Unlimited')
+  })
+})
+
+describe('billing usage announcements', () => {
+  const meters = [
+    { key: 'seats', label: 'Members', scale: 1 },
+    { key: 'trips', label: 'Trips', scale: 1 },
+    { key: 'storageBytes', label: 'Storage', scale: 1024 },
+    { key: 'places', label: 'Places', scale: 1 },
+  ] as const
+
+  it.each([
+    {
+      used: 2,
+      limit: 4,
+      hints: ['2 left', '2 left', '2 KB left', '2 left'],
+    },
+    {
+      used: 4,
+      limit: 4,
+      hints: [
+        'Every seat on this plan is taken',
+        'Every trip slot on this plan is in use',
+        'The storage on this plan is full',
+        'The places allowance is used up',
+      ],
+    },
+    {
+      used: 6,
+      limit: 4,
+      hints: [
+        '2 seats over the limit on this plan',
+        '2 trip slots over the limit on this plan',
+        '2 KB over the limit on this plan',
+        'Above the places limit by 2',
+      ],
+    },
+    {
+      used: 0,
+      limit: 0,
+      hints: [
+        'Every seat on this plan is taken',
+        'Every trip slot on this plan is in use',
+        'The storage on this plan is full',
+        'The places allowance is used up',
+      ],
+    },
+    {
+      used: 2,
+      limit: 0,
+      hints: [
+        '2 seats over the limit on this plan',
+        '2 trip slots over the limit on this plan',
+        '2 KB over the limit on this plan',
+        'Above the places limit by 2',
+      ],
+    },
+  ])(
+    'associates actual usage $used of $limit and status for all four read-only meters',
+    ({ used, limit, hints }) => {
+      const entitlements = crewWorkspace({
+        quotas: {
+          seats: quota('seats', limit, used),
+          trips: quota('trips', limit, used),
+          storageBytes: quota('storageBytes', limit * 1024, used * 1024),
+        },
+      })
+      renderPage(
+        payload({ entitlements, places: { used, limit }, canManage: false }),
+      )
+
+      for (const [index, { label, scale }] of meters.entries()) {
+        const unit = scale === 1024 ? ' KB' : ''
+        const usedText = used === 0 && unit ? '0 B' : `${used}${unit}`
+        const limitText = limit === 0 && unit ? '0 B' : `${limit}${unit}`
+        const value = `${usedText} of ${limitText}`
+        const group = screen.getByRole('group', {
+          name: label,
+          description: `${value} ${hints[index]}`,
+        })
+        const bar = within(group).getByRole('progressbar', {
+          name: `${label} used`,
+          description: hints[index],
+        })
+        expect(bar.getAttribute('aria-valuetext')).toBe(value)
+        expect(within(group).getByText(value).className).toContain('sr-only')
+        expect(group.querySelector('p[aria-hidden="true"]')?.textContent).toBe(
+          `${usedText}/${limitText}`,
+        )
+      }
+      const hintIds = screen
+        .getAllByRole('progressbar')
+        .map((bar) => bar.getAttribute('aria-describedby'))
+      expect(new Set(hintIds).size).toBe(4)
+      expect(
+        screen.queryByRole('button', { name: 'Have a promotion code?' }),
+      ).toBeNull()
+    },
+  )
+
+  it('associates unlimited usage with no-limit text without inventing progress maxima', () => {
+    const entitlements = crewWorkspace({
+      quotas: {
+        seats: quota('seats', null, 17),
+        trips: quota('trips', null, 17),
+        storageBytes: quota('storageBytes', null, 17 * 1024),
+      },
+    })
+    renderPage(
+      payload({
+        entitlements,
+        places: { used: 17, limit: null },
+        canManage: false,
+      }),
+    )
+
+    for (const { label, scale } of meters) {
+      const used = scale === 1024 ? '17 KB' : '17'
+      const group = screen.getByRole('group', {
+        name: label,
+        description: `${used} of Unlimited No limit on this plan`,
+      })
+      expect(within(group).queryByRole('progressbar')).toBeNull()
+      expect(group.querySelector('[aria-valuemax]')).toBeNull()
+      expect(
+        group
+          .querySelector('p[aria-hidden="true"] svg')
+          ?.getAttribute('aria-hidden'),
+      ).toBe('true')
+      expect(group.querySelector('div[aria-hidden="true"]')).not.toBeNull()
+    }
+  })
+
+  it('localizes the relationship and status rather than announcing a capped percentage', () => {
+    renderPage(
+      payload({ places: { used: 152, limit: 150 }, canManage: false }),
+      {},
+      'pl',
+    )
+    const group = screen.getByRole('group', {
+      name: 'Miejsca',
+      description: '152 z 150 Limit miejsc przekroczony o 2',
+    })
+    const bar = within(group).getByRole('progressbar', {
+      name: 'Zużyte: Miejsca',
+      description: 'Limit miejsc przekroczony o 2',
+    })
+    expect(bar.getAttribute('aria-valuetext')).toBe('152 z 150')
+    expect(bar.getAttribute('aria-valuenow')).toBe('100')
   })
 })
 

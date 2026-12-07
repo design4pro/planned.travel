@@ -9,7 +9,7 @@
  * prose. A refusal is `null`, and the caller treats every `null` the same way.
  *
  * "Position" here is a geographic pair, not a stop's place in a day's order
- * (`CONTEXT.md`), which is why the type is `GeoPosition`.
+ * (`GLOSSARY.md`), which is why the type is `GeoPosition`.
  *
  * Every pattern is anchored and has no nested or adjacent unbounded quantifiers, so
  * matching is linear in the input; the length cap means a long paste never reaches a

@@ -28,7 +28,7 @@ sole owner of a team stays exactly as it is, and a live subscription blocks the 
 Self-service stays with plan stage `09-S3`, which then calls the same engine.
 
 The spec changes no code, schema or migration. It lands one note in `docs/plans/09-account-and-settings.md` (its R2
-sweep prefix cannot reach today's keys) and two glossary entries in `CONTEXT.md`. Retention periods, the deletion window,
+sweep prefix cannot reach today's keys) and two glossary entries in `GLOSSARY.md`. Retention periods, the deletion window,
 the legal basis for keeping anything and the privacy wording are **owner confirms** items, listed at the end and not
 decided here.
 
@@ -90,7 +90,7 @@ them it has to be erased.
 
 ## 📝 Proposed Solution
 
-### Vocabulary (CONTEXT.md gains two entries in this spec's PR)
+### Vocabulary (GLOSSARY.md gains two entries in this spec's PR)
 
 - **Erasure** - the removal, anonymisation or documented keeping of everything a person left, on request, across every
   workspace they ever took part in. _Avoid_ "account deletion" for it (that is only the `user` row), and "departure".
@@ -211,13 +211,13 @@ Three global tables, reached through `src/server/catalog` with a `system` actor:
 #### 3. Trips, by classification
 
 - **Solo private trip** (no other trip member and `visibility` of `private` or `public`, or the workspace has no other
-  member): `public` is reserved for session-less sharing and grants a signed-in reader nothing on its own (CONTEXT.md, ADR
+  member): `public` is reserved for session-less sharing and grants a signed-in reader nothing on its own (GLOSSARY.md, ADR
   0007), so it is treated as private; its share links go with the trip. Deleted as
   `deleteTrip` does, including the `trip-purge` of its R2 keys and its trip-room reset. The person is the only reader.
 - **Solo trip with `visibility = 'organization'` in a workspace that has other members:** kept and anonymised; the
   workspace's longest-standing owner becomes its trip owner (a `trip_members` row), because colleagues already read and rely on it.
 - **Shared trip where the person is the only trip owner:** the longest-standing remaining editor (else viewer), ordered by
-  `joined_at`, then `created_at`, then id, is promoted to owner. Several trip owners are allowed (CONTEXT.md), so this
+  `joined_at`, then `created_at`, then id, is promoted to owner. Several trip owners are allowed (GLOSSARY.md), so this
   can be undone by a demotion. The promoted member and the workspace owners get a notification; an `audit_log` row records
   it without personal fields.
 - **Shared trip, otherwise:** collaborators lose no rows. The person's contribution is anonymised or removed per the table above.
@@ -529,7 +529,7 @@ spec-level ones are checked now.
       private trips under ADR 0007 are covered; collaborators lose no rows.
 - [x] The self-service path follows plan 09 and calls this engine; only console `user:delete` may erase someone else,
       refused on the server.
-- [x] The spec does not enable `deleteUser` and changes no code, schema or migration; it uses CONTEXT.md vocabulary.
+- [x] The spec does not enable `deleteUser` and changes no code, schema or migration; it uses GLOSSARY.md vocabulary.
 - [x] Retention periods, the deletion window, the legal basis and the privacy wording are listed as owner confirms and not decided.
 - [x] `Issue` names #811, `Status` is `ready`, and the spec index is regenerated.
 - [ ] (Sliced tickets) Every sliced ticket ships a cross-workspace tenant-isolation test (rows of another organisation are
@@ -712,7 +712,7 @@ disagree, #1000 wins.
 | 12  | Is self-service offered here?                | No: console only; one engine entry; `09-S3` calls it and plan 09's rules 2 to 4 are superseded; a documented operator procedure; type-the-email plus a request reference.                                                                                           | Decided by the product owner sub-agent (confidence medium): plan 09 owns self-service (SPEC §8, one owner); a second reviewer adds a state with no exit.                                                                                                                    |
 | 13  | Export before deletion                       | Mentioned only; neither offered nor enforced.                                                                                                                                                                                                                       | Decided by the product owner sub-agent (confidence high): the export does not exist, enforcing it would block a legal request.                                                                                                                                              |
 | 14  | A grace window before the job                | None; the job starts at once; the window is owner confirms.                                                                                                                                                                                                         | Default applied after the two verdicts disagreed (the security sub-agent suggested a window as a mitigation, the product sub-agent warned a grace state needs an exit): the more reversible direction is immediate, since a window can be added in front later.             |
-| 15  | Does the spec edit anything but itself       | A note in `docs/plans/09-account-and-settings.md` and two `CONTEXT.md` entries.                                                                                                                                                                                     | Default applied: plan 09's sweep prefix is wrong against today's keys and the repo's docs rule asks every document that states what this changes to be updated.                                                                                                             |
+| 15  | Does the spec edit anything but itself       | A note in `docs/plans/09-account-and-settings.md` and two `GLOSSARY.md` entries.                                                                                                                                                                                    | Default applied: plan 09's sweep prefix is wrong against today's keys and the repo's docs rule asks every document that states what this changes to be updated.                                                                                                             |
 
 ## Panel verdicts
 

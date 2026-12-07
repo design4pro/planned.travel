@@ -82,6 +82,7 @@ type Stage =
   | { readonly kind: 'idle' }
   | { readonly kind: 'uploading'; readonly progress: number }
   | { readonly kind: 'uploadFailed'; readonly filename: string }
+  | { readonly kind: 'uploadRefused'; readonly message: string }
   | { readonly kind: 'reviewing' }
   | {
       readonly kind: 'partial'
@@ -165,6 +166,14 @@ export function ImportBookingsDialog({
     // `shape` stands in for `files`, which is rebuilt on every poll answer.
   }, [shape])
 
+  // The dialog stays mounted while closed, and a refusal has no retry button to clear it.
+  useEffect(() => {
+    if (open) return
+    setStage((current) =>
+      current.kind === 'uploadRefused' ? { kind: 'idle' } : current,
+    )
+  }, [open])
+
   const selected = importSelectionCount(selection)
 
   /**
@@ -239,6 +248,15 @@ export function ImportBookingsDialog({
       },
       afterStart: () => router.invalidate(),
     })
+    if (outcome.kind === 'uploadRefused') {
+      setStage(outcome)
+      try {
+        await router.invalidate()
+      } catch (cause) {
+        reportFailure(cause)
+      }
+      return
+    }
     if (outcome.kind === 'startFailed') {
       reportFailure(outcome.cause)
     }
@@ -361,6 +379,10 @@ export function ImportBookingsDialog({
                 onRetry={reset}
               />
             )}
+
+            {stage.kind === 'uploadRefused' ? (
+              <Alert tone="danger" title={stage.message} lang="en" dir="ltr" />
+            ) : null}
 
             {stage.kind === 'uploadFailed' ? (
               <Alert

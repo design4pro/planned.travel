@@ -44,20 +44,8 @@ Anything else is a hard error rather than a silently ignored typo.
 | Basemap     | APFS clone of the main checkout's local R2, else pulled from R2 | pulled from R2              |
 | Seeds       | yes                                                             | no; prints the two commands |
 
-`scripts/cloud/session-start.sh` remains a legacy compatibility helper, not an installed hook.
 New sessions select a bootstrap profile explicitly.
-Cezar workflows call the bootstrap explicitly. Codex has no implicit SessionStart hook; run `pnpm worktree:bootstrap` in a fresh checkout.
-
-## Its relationship to `.ai/scripts/test-env-up.sh`
-
-That script is the third profile and deliberately stays separate. It starts the app for the
-validation gate's e2e step, takes a port from 3030-3040 because `e2e.browser.config.ts` insists on
-the reserved range outside CI, and passes its selected port and `127.0.0.1` host to this script
-before every fresh boot.
-That reconciles owned `APP_URL` even when all fixtures already exist; a conflicting user-owned
-origin stops startup without changing the file. Provisioning remains this script's job. Folding it
-in here would couple the e2e gate to a convenience script. Use it for automated
-rounds, this one for working on the app.
+There is no implicit SessionStart hook; run `pnpm worktree:bootstrap` in a fresh checkout.
 
 ## The port, and why not 3000
 
@@ -112,5 +100,4 @@ other port use the password form. `/sign-in/email` allows ten attempts a minute.
 ## Expected noise
 
 After the seed's sign-ups the queue consumer logs `TaskConfigurationError`, because a local
-`.dev.vars` has no `EMAIL_API_KEY`. Environmental, documented in `.agents/policies/verification.md`,
-and not something `--check` reports.
+`.dev.vars` has no `EMAIL_API_KEY`. Environmental, and not something `--check` reports.

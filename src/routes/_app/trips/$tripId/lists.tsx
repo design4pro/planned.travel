@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { createFileRoute, useRouteContext } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 import { CheckCheck, Scale } from 'lucide-react'
 
 import { requireFound } from '#/lib/absence'
@@ -25,7 +26,7 @@ export const Route = createFileRoute('/_app/trips/$tripId/lists')({
   component: ListsPage,
 })
 
-function ListsError({ error }: { error: Error }) {
+function ListsError({ error }: ErrorComponentProps) {
   const t = useTranslate()
   return (
     <AppFrame>

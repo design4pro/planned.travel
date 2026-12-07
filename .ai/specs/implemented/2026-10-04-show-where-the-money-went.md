@@ -517,7 +517,7 @@ copy and tests. Phases 2 and 3 are independent of each other but both need `cate
    locales.
 5. Docs grep (the rule in `AGENTS.md`, recorded in the PR template): `ByCategory`, `swatchFor`,
    `By category`, `MNY-04`, `donut`, `CATEGORY_SWATCHES` across `docs/`, `.ai/`, `src/`,
-   `CONTEXT.md`; update what states what this phase changes.
+   `GLOSSARY.md`; update what states what this phase changes.
 
 ### Phase 2 — The legend link
 

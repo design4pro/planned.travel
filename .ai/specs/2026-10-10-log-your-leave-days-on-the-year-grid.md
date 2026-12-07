@@ -89,7 +89,7 @@ Verified against the repository at HEAD:
   validates the resolved value at the boundary (Monday for invalid or absent values), and rotates
   headings, month padding and Home/End together without creating settings rows.
 - **Two words that collide.** The entry kind `holiday` (a personal day that costs nothing) sits beside "company holiday", and the
-  shipped `en` catalogue is British English, where "holiday" is annual leave. `CONTEXT.md` defines **Day** as a trip day.
+  shipped `en` catalogue is British English, where "holiday" is annual leave. `GLOSSARY.md` defines **Day** as a trip day.
 - **Page copy at drafting.** `vacay.tsx` carried English literals (`docs/SPEC.md` §9). The allowance
   slice localised its own lines; 08-S5b now localises the page header and travellers panel in all 23 locales.
 - **Mobile chrome.** Below `lg` a fixed tab bar (`src/components/layout/mobile-nav.tsx`) and a "Report a problem" button sit at the
@@ -117,14 +117,14 @@ own vocabulary, and the public-holiday feed is not.
 | `src/lib/i18n/messages/<locale>/modules.ts` - edit, **all 23 locales**                                                                                                                                                                                                                                                                                | `src/lib/i18n/messages/en/shell.ts` (`nav.vacay`), `src/server/billing/**`, `src/lib/plans.ts` - no quota, no `MODULE_KEYS` entry                                  |
 | `src/server/repos/__tests__/tenant-isolation.test.ts`, `repositories.test.ts` - append; the allowance spec's structural allowlist test - edit (criterion 5 there)                                                                                                                                                                                     | `e2e/helpers/**` - reused, not edited                                                                                                                              |
 | `e2e/product-modules.spec.ts` - create or append (no baselines, ADR 0016)                                                                                                                                                                                                                                                                             | `src/components/ui/calendar.tsx` - its latent disabled-button tab-stop bug is noted, not fixed here                                                                |
-| `CONTEXT.md` - glossary: **Leave day** and **Company holiday** (08-S5a: both reach the screen in its legend and day names)                                                                                                                                                                                                                            |                                                                                                                                                                    |
+| `GLOSSARY.md` - glossary: **Leave day** and **Company holiday** (08-S5a: both reach the screen in its legend and day names)                                                                                                                                                                                                                           |                                                                                                                                                                    |
 | `src/routes/_app/-ui/plan-settings-dialog.tsx` (created by the allowance tickets, beside the route that calls its server function) - edit in 08-S5d and 08-S5f only                                                                                                                                                                                   |                                                                                                                                                                    |
 | `src/routes/api/dev/-seed/apply.ts` - edit in 08-S5c: it calls `setEntryRange` over whole ranges, which now skip blocked weekends and company-holiday dates, so it counts the returned `written` and accepts leaner demo data; the guard's owner rule still admits its explicit `userId`                                                              |                                                                                                                                                                    |
 | `src/server/repos/batch.ts` and its test - edit: `chunkFor` takes an optional count of parameters the statement reserves (default 0, existing callers unchanged)                                                                                                                                                                                      |                                                                                                                                                                    |
 
 Departures from the plan's owned paths (Resolved assumptions 1, 8, 10, 14): no `holiday-manager.tsx`; the pure logic lives in
 `src/lib/vacay/` not in `src/components/vacay/`; no `e2e/product-modules.visual.spec.ts` and no re-recorded `vacay-*` PNGs because
-ADR 0016 removed the baselines; `modules.ts` in all 23 locales and `CONTEXT.md` join the list; `listTripDateRanges` stays in
+ADR 0016 removed the baselines; `modules.ts` in all 23 locales and `GLOSSARY.md` join the list; `listTripDateRanges` stays in
 `vacay.ts` (the plan's reason, that another stage holds `trips.ts`, still stands).
 
 ### Who may do what
@@ -618,7 +618,7 @@ Each criterion belongs to one ticket.
    is `aria-disabled`, activating it shows its reason as visible text in the bottom region, tied to the cell and written into the polite live region so it is announced ("Weekends are blocked in this leave plan."; 08-S5d adds the pointer to the switch); this applies in "My time off" mode only; a single-day write on it is refused by the repository; a weekend cell that already holds an entry is not `aria-disabled` and offers only "Clear this day".
 9. Month and weekday names come from `format.ts` in the reader's locale; no `Intl` at render; no horizontal overflow of the headings
    at the four-column layout in `ar`, `pl`, `vi` and `zh`; the extracted `month-grid.tsx` and the legend carry no English literal.
-10. All 08-S5a copy exists in 23 locales; `CONTEXT.md` carries **Leave day** and **Company holiday**; the twelve-card skeleton matches the settled height; no
+10. All 08-S5a copy exists in 23 locales; `GLOSSARY.md` carries **Leave day** and **Company holiday**; the twelve-card skeleton matches the settled height; no
     console message on `/vacay`; zero layout shift after settle on `chromium`; both themes at 360, 1280, 2560.
 
 **08-S5b (week)**
@@ -668,7 +668,7 @@ Each criterion belongs to one ticket.
     holiday writer rejects with `NotFoundError` and B's rows are unchanged; the range write is one batch. `removeCompanyHoliday` by
     row id: a row id from B's workspace, called in A's scope, gets `NotFoundError`; a workspace member who is not on the plan gets
     `NotFoundError`; an accepted non-owner gets `PlanOwnerOnlyError`; the row survives every one of these calls.
-20. Copy and `CONTEXT.md` (**Company holiday**) say "everyone on this leave plan", never "the whole workspace"; the ticket text says
+20. Copy and `GLOSSARY.md` (**Company holiday**) say "everyone on this leave plan", never "the whole workspace"; the ticket text says
     that until the shared-plan stage lands a plan has one person. The mode change is announced through the live region and carried in each grid's name; mode copy uses two full keys, not a label in a sentence. The blocked rule applies in "My time off" mode only: in company mode a company-holiday cell is operable (it is the cell the owner clears), and recording or clearing company holidays shows and announces the `vacay.status.company.*` lines.
 21. "Company holidays" off hides the dashed border/tint and the mode control and keeps the rows; on, a personal run leaves those dates
     out. `holidaysEnabled` has no control; `addHolidayCalendar` / `removeHolidayCalendar` have no production caller; reference row
@@ -750,7 +750,7 @@ part one logs one day with its kind (guarded `setEntry`, `setVacayEntryFn`, the 
 3. `loadVacayGridFn`, `setVacayEntryFn`, `clearVacayEntriesFn`, `__tests__/vacay.test.ts` on the pattern of
    `src/server/fns/__tests__/atlas.test.ts` (plain exported functions for anything that returns a result).
 4. `DayCell`, `MonthGrid` (extracted from `vacay.tsx`, names from `format.ts`), `DayPicker`, `BottomRegion` (status strip, alert),
-   `VacayPending`, the keys in 23 locales, `CONTEXT.md`.
+   `VacayPending`, the keys in 23 locales, `GLOSSARY.md`.
 5. `e2e/product-modules.spec.ts`: `test.describe('08-S5a ...')`.
 
 ### Phase 2 - week (08-S5b)
@@ -780,7 +780,7 @@ part one logs one day with its kind (guarded `setEntry`, `setVacayEntryFn`, the 
 1. Guard `addCompanyHoliday` / `removeCompanyHoliday` in place; `setCompanyHolidayRange`, `clearCompanyHolidays`; tests and the
    allowlist edit.
 2. The two server functions, `ModeControl`, the company picker, the grid name, the settings row and its `pick`, keys,
-   `CONTEXT.md`.
+   `GLOSSARY.md`.
 
 ## Verification
 

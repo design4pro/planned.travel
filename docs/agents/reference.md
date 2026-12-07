@@ -39,7 +39,7 @@ surfaces below. This file only routes you there and says which surface answers w
   judge an A/B pair — it takes pixels only, writes no notes, and neither it nor the critic ever
   opens the reference source.
 - **Citations**: in specs, tickets and plans, cite reference behavior as `` `wiki: <Page-Name>` ``
-  with no URL, and describe it in planned.travel's own vocabulary (CONTEXT.md).
+  with no URL, and describe it in planned.travel's own vocabulary (GLOSSARY.md).
 - **Captures land outside this repository** — an untracked screenshot in the repo root already
   broke the boundary once (SPEC §2, "capture hygiene"). Use the session scratchpad.
 - **The reference cannot settle everything**: several console/account surfaces are ours by

@@ -465,8 +465,6 @@ export interface TaskSecrets {
   CLOUDFLARE_ACCOUNT_ID?: string
   /** Scoped API token: `D1:read` for backups. */
   CLOUDFLARE_API_TOKEN?: string
-  /** Uuid of the D1 database to export. */
-  D1_DATABASE_ID?: string
   /** Optional token enabling real PDF rendering for exports. */
   BROWSER_RENDERING_API_TOKEN?: string
 }
