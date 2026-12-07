@@ -1257,8 +1257,7 @@ describe('banning an account', () => {
 
     await ban({ userId: target.id, reason: 'permanent' })
 
-    // `banUser` cannot write `banExpires: null` — the adapter factory skips `undefined` on an
-    // update — so a leftover expiry would auto-unban the account at its next sign-in.
+    // A leftover expiry would auto-unban the account at its next sign-in.
     expect(unbanSpy).toHaveBeenCalledTimes(1)
     const row = userRow(target.id)
     expect(row.banned).toBe(1)
@@ -1268,9 +1267,9 @@ describe('banning an account', () => {
     expect(await rowsFor('platform.user.banned')).toHaveLength(1)
   })
 
-  it('leaves the expiry in place when the plugin is left to write it', async () => {
-    // The control for the case above, and the trap named against the real library: an update that
-    // omits `banExpires` does not clear it, so the permanent ban would lift itself.
+  it('has the plugin itself clear an old expiry on a permanent ban', async () => {
+    // Better Auth 1.7.1 left the old date in place, which is why the console unbans first. 1.7.7
+    // writes null itself; this fails if a later version stops doing so.
     const target = seedUser({
       banned: false,
       banExpires: new Date('2020-01-01T00:00:00.000Z'),
@@ -1281,9 +1280,7 @@ describe('banning an account', () => {
       headers: new Headers({ cookie: jarHeader(callerJar) }),
     })
 
-    expect(userRow(target.id).ban_expires).toBe(
-      new Date('2020-01-01T00:00:00.000Z').getTime(),
-    )
+    expect(userRow(target.id).ban_expires).toBeNull()
   })
 
   it('does not run the clearing write when there is no expiry to clear', async () => {

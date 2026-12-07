@@ -12,6 +12,7 @@ import {
 import { authSchema } from '#/server/db/auth-schema'
 import { readPlatformRole } from '#/server/fns/console/adapter-reads'
 import { createLogger } from '#/server/observability'
+import { accountIssuerField, stampAccountIssuer } from './account-issuer'
 import { resolvePlatformRole } from './access'
 import { DISABLED_PATHS, adminOptions } from './admin-options'
 import { authDb, authRepositoryDb } from './db'
@@ -128,8 +129,7 @@ const SELF_AUDITING_BAN_PATHS: ReadonlySet<string> = new Set([
 ])
 
 type BanAuditAction =
-  | typeof PLATFORM_ACTIONS.USER_BANNED
-  | typeof PLATFORM_ACTIONS.USER_UNBANNED
+  typeof PLATFORM_ACTIONS.USER_BANNED | typeof PLATFORM_ACTIONS.USER_UNBANNED
 
 /**
  * Ban changes seen in `update.before`, waiting for their row to commit.
@@ -331,11 +331,16 @@ function buildAuth() {
     secret: authSecret(),
     trustedOrigins: trustedOrigins(),
 
-    database: (options: Parameters<ReturnType<typeof drizzleAdapter>>[0]) => authority.guardAdapter(guardMemberDeletion(drizzleAdapter(db, {
-      provider: 'sqlite',
-      schema: authSchema,
-      usePlural: false,
-    })(options))),
+    database: (options: Parameters<ReturnType<typeof drizzleAdapter>>[0]) =>
+      authority.guardAdapter(
+        guardMemberDeletion(
+          drizzleAdapter(db, {
+            provider: 'sqlite',
+            schema: authSchema,
+            usePlural: false,
+          })(options),
+        ),
+      ),
 
     // Sessions, OAuth state and rate-limit counters live at the edge in KV;
     // D1 remains the durable record so a KV miss degrades to a slower read
@@ -404,6 +409,7 @@ function buildAuth() {
     socialProviders: socialProviders(),
 
     account: {
+      additionalFields: accountIssuerField,
       accountLinking: {
         enabled: true,
         // Only providers that assert a verified address may auto-link, so a
@@ -459,9 +465,13 @@ function buildAuth() {
     // end their own session (#1093; its `before` half is the `roomEvictionPrepare` plugin below), and
     // deletes the cached session blobs a password reset, revoke-all or revoking password change ended (#1176),
     // and ends the other sessions a revoke-other-sessions missed because the per-user index did not name them (#1240).
-    hooks: { before: createTwoFactorEnableGuard(authority.enforced), after: roomEvictionHook },
+    hooks: {
+      before: createTwoFactorEnableGuard(authority.enforced),
+      after: roomEvictionHook,
+    },
 
     databaseHooks: {
+      account: { create: { before: stampAccountIssuer } },
       user: {
         create: {
           after: async (user, context) => {
@@ -526,7 +536,9 @@ function buildAuth() {
               session.userId,
             )
             if (!organizationId) return
-            return { data: { ...session, activeOrganizationId: organizationId } }
+            return {
+              data: { ...session, activeOrganizationId: organizationId },
+            }
           },
         },
         // Every change of `activeOrganizationId` passes through `updateSession`: set-active,
@@ -591,13 +603,28 @@ function buildAuth() {
       // its behalf. Nothing here replaces the hooks below; both run.
       admin(adminOptions),
       authority.plugin,
-      accountSessionManagement(db, authority, authority.enforced, async () => sweepAccountSecurity(db, {
-        key: authSecret(), store: sessionStore(), now: Date.now(),
-        discoveryDb: authRepositoryDb(),
-        publish: async (userId, accountSecurityOperationId, organizations) => {
-          await enqueueTasks(taskQueue(), organizations.map((orgId) => ({ kind: 'trip-room-evict' as const, orgId, payload: { userId, accountSecurityOperationId } })))
-        },
-      })),
+      accountSessionManagement(db, authority, authority.enforced, async () =>
+        sweepAccountSecurity(db, {
+          key: authSecret(),
+          store: sessionStore(),
+          now: Date.now(),
+          discoveryDb: authRepositoryDb(),
+          publish: async (
+            userId,
+            accountSecurityOperationId,
+            organizations,
+          ) => {
+            await enqueueTasks(
+              taskQueue(),
+              organizations.map((orgId) => ({
+                kind: 'trip-room-evict' as const,
+                orgId,
+                payload: { userId, accountSecurityOperationId },
+              })),
+            )
+          },
+        }),
+      ),
 
       // Reads the person a session-ending endpoint is about before it deletes the session (#1093).
       roomEvictionPrepare,
