@@ -455,6 +455,7 @@ const messages = {
   'billing.quota.over.places': 'Batas tempat terlampaui sebanyak {value}',
   'billing.quota.noLimit': 'Tidak ada batas pada paket ini',
   'billing.quota.used': '{quota} terpakai',
+  'billing.quota.value': '{used} dari {limit}',
   'billing.quota.over.seats': {
     other: '{value} kursi melebihi batas paket ini',
   },

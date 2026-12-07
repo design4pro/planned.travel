@@ -479,6 +479,7 @@ const messages = {
   'billing.quota.over.places': 'Limit miejsc przekroczony o {value}',
   'billing.quota.noLimit': 'W tym planie bez limitu',
   'billing.quota.used': 'Zużyte: {quota}',
+  'billing.quota.value': '{used} z {limit}',
   'billing.quota.over.seats': {
     one: '{value} miejsce powyżej limitu tego planu',
     few: '{value} miejsca powyżej limitu tego planu',

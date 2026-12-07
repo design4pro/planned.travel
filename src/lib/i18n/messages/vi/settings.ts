@@ -457,6 +457,7 @@ const messages = {
   'billing.quota.over.places': 'Vượt giới hạn địa điểm thêm {value}',
   'billing.quota.noLimit': 'Gói này không có hạn mức',
   'billing.quota.used': 'Đã dùng {quota}',
+  'billing.quota.value': '{used} trên {limit}',
   'billing.quota.over.seats': {
     other: 'Vượt {value} chỗ so với hạn mức của gói này',
   },

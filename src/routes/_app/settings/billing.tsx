@@ -748,6 +748,7 @@ function UsageMeters({
   places: { used: number; limit: number | null }
 }) {
   const t = useTranslate()
+  const usageId = useId()
   return (
     <SettingsSection
       title={t('settings.billing.usage.title')}
@@ -757,13 +758,34 @@ function UsageMeters({
         {QUOTA_KEYS.map((key) => {
           const quota = state.quotas[key]
           const unlimited = isUnlimited(quota.limit)
+          const labelId = `${usageId}-${key}-label`
+          const valueId = `${usageId}-${key}-value`
+          const hintId = `${usageId}-${key}-hint`
+          const valueText = t('settings.billing.quota.value', {
+            used: formatQuotaUsage(key, quota.used),
+            limit: unlimited
+              ? t('settings.billing.quota.unlimited')
+              : formatQuota(key, quota.limit),
+          })
           return (
-            <div key={key} className="min-w-0">
+            <div
+              key={key}
+              className="min-w-0"
+              role="group"
+              aria-labelledby={labelId}
+              aria-describedby={`${valueId} ${hintId}`}
+            >
               <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <p className="text-label font-medium text-ink">
+                <p id={labelId} className="text-label font-medium text-ink">
                   {t(QUOTA_LABEL_KEYS[key])}
                 </p>
-                <p className="flex items-baseline gap-1.5 text-caption tabular-nums text-ink-3">
+                <p id={valueId} className="sr-only">
+                  {valueText}
+                </p>
+                <p
+                  aria-hidden="true"
+                  className="flex items-baseline gap-1.5 text-caption tabular-nums text-ink-3"
+                >
                   <span className="font-semibold text-ink">
                     {formatQuotaUsage(key, quota.used)}
                   </span>
@@ -793,10 +815,13 @@ function UsageMeters({
                   aria-label={t('settings.billing.quota.used', {
                     quota: t(QUOTA_LABEL_KEYS[key]),
                   })}
+                  aria-valuetext={valueText}
+                  aria-describedby={hintId}
                 />
               )}
 
               <p
+                id={hintId}
                 className={cn(
                   'mt-1.5 text-caption',
                   quota.exceeded ? 'text-danger' : 'text-ink-4',
@@ -830,7 +855,15 @@ function PlacesUsageMeter({
   limit: number | null
 }) {
   const t = useTranslate()
+  const usageId = useId()
+  const labelId = `${usageId}-label`
+  const valueId = `${usageId}-value`
+  const hintId = `${usageId}-hint`
   const unlimited = limit === null
+  const valueText = t('settings.billing.quota.value', {
+    used: String(used),
+    limit: unlimited ? t('settings.billing.quota.unlimited') : String(limit),
+  })
   const exhausted = limit !== null && used >= limit
   const ratio = limit === null ? 0 : used / Math.max(1, limit)
   let hint = t('settings.billing.quota.noLimit')
@@ -844,12 +877,24 @@ function PlacesUsageMeter({
       hint = t('settings.billing.quota.left', { value: String(limit - used) })
   }
   return (
-    <div className="min-w-0" data-places-meter>
+    <div
+      className="min-w-0"
+      data-places-meter
+      role="group"
+      aria-labelledby={labelId}
+      aria-describedby={`${valueId} ${hintId}`}
+    >
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <p className="text-label font-medium text-ink">
+        <p id={labelId} className="text-label font-medium text-ink">
           {t('settings.billing.quota.places')}
         </p>
-        <p className="flex items-baseline gap-1.5 text-caption tabular-nums text-ink-3">
+        <p id={valueId} className="sr-only">
+          {valueText}
+        </p>
+        <p
+          aria-hidden="true"
+          className="flex items-baseline gap-1.5 text-caption tabular-nums text-ink-3"
+        >
           <span className="font-semibold text-ink">{used}</span>
           <span aria-hidden>/</span>
           {unlimited ? (
@@ -874,9 +919,12 @@ function PlacesUsageMeter({
           aria-label={t('settings.billing.quota.used', {
             quota: t('settings.billing.quota.places'),
           })}
+          aria-valuetext={valueText}
+          aria-describedby={hintId}
         />
       )}
       <p
+        id={hintId}
         className={cn(
           'mt-1.5 text-caption',
           exhausted ? 'text-danger' : 'text-ink-4',
