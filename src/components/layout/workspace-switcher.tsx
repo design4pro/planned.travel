@@ -74,6 +74,33 @@ export function useWorkspaceResync() {
   }
 }
 
+/** Longer than this and the switch goes ahead; a stalled read then meets its own timeout. */
+const ROUTE_LOAD_WAIT_MS = 10_000
+
+/**
+ * Lets a route load that is already running finish before a switch takes the tab.
+ *
+ * A switch cancels every unrelated server call made after it begins, and waits only for those
+ * already sent. A load still in its shell read has not sent its loader's call yet: that call would
+ * be cancelled, and the screen being left would render and log the cancellation as its error.
+ */
+export function useRouteLoadSettled() {
+  const router = useRouter()
+
+  return async (): Promise<void> => {
+    if (!router.state.isLoading) return
+    await new Promise<void>((resolve) => {
+      const finish = () => {
+        clearTimeout(timeout)
+        unsubscribe()
+        resolve()
+      }
+      const unsubscribe = router.subscribe('onResolved', finish)
+      const timeout = setTimeout(finish, ROUTE_LOAD_WAIT_MS)
+    })
+  }
+}
+
 /**
  * The switch itself, owned by a component that outlives the menu.
  *
@@ -102,6 +129,7 @@ export function useWorkspaceSwitch({
 }): { pendingId: string | null; switchTo: (organizationId: string) => void } {
   const t = useTranslate()
   const resync = useWorkspaceResync()
+  const routeLoadSettled = useRouteLoadSettled()
   const switching = useRef(false)
   const [pendingId, setPendingId] = useState<string | null>(null)
 
@@ -123,6 +151,13 @@ export function useWorkspaceSwitch({
     const chosenName = chosen.name
     switching.current = true
     setPendingId(organizationId)
+    await routeLoadSettled()
+    // Another owner (creating a workspace) may have taken the tab during that wait.
+    if (workspaceClaimState().switching) {
+      switching.current = false
+      setPendingId(null)
+      return
+    }
     const transition = beginWorkspaceSwitch()
     let failedBeforeActivation = false
     try {
