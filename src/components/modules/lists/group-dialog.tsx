@@ -50,12 +50,12 @@ export function GroupDialog({
     (taken) => foldGroupName(taken) === foldGroupName(trimmed),
   )
   // An untouched or half-typed field is not an error yet; a name too long or taken already is.
-  const error =
-    invalid && (submitted || trimmed.length > GROUP_NAME_MAX)
-      ? t('modules.lists.group.error.name')
-      : duplicate
-        ? t('modules.lists.group.error.duplicate')
-        : undefined
+  let error: string | undefined
+  if (invalid && (submitted || trimmed.length > GROUP_NAME_MAX)) {
+    error = t('modules.lists.group.error.name')
+  } else if (duplicate) {
+    error = t('modules.lists.group.error.duplicate')
+  }
 
   async function submit(): Promise<void> {
     setSubmitted(true)

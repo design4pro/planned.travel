@@ -349,7 +349,6 @@ export interface ListItemRow {
 export interface ListCategoryRow {
   readonly id: string
   readonly name: string
-  readonly sortOrder: number
 }
 
 export interface ListCard {
@@ -407,7 +406,7 @@ export const loadTripLists = createServerFn({ method: 'GET' })
       weightGrams: list.weightGrams,
       categories: categories
         .filter((group) => group.listId === list.id)
-        .map(({ id, name, sortOrder }) => ({ id, name, sortOrder })),
+        .map(({ id, name }) => ({ id, name })),
       items: (items[index] ?? []).map((item) => ({
         id: item.id,
         name: item.name,

@@ -9,6 +9,7 @@
  * screen resolves them. That keeps this file pure and free of English.
  */
 
+import { headingName } from '#/lib/lists/limits'
 import { formatWeight } from '#/lib/format'
 import type { Locale, MessageKey } from '#/lib/i18n'
 
@@ -110,11 +111,7 @@ export interface ItemGroup<T> {
 
 /** The old string heading of a row that is on no record, or `null`. */
 export function legacyHeadingOf(item: Headed): string | null {
-  if (item.categoryId !== null) {
-    return null
-  }
-  const heading = item.category?.trim() ?? ''
-  return heading.length === 0 ? null : heading
+  return item.categoryId === null ? headingName(item.category) : null
 }
 
 /** The distinct legacy headings of a list, in the order their first rows are in. */
@@ -148,8 +145,8 @@ export function groupItems<T extends Headed>(
       bucket.push(item)
       continue
     }
-    const heading = item.category?.trim() ?? ''
-    if (heading.length === 0) {
+    const heading = headingName(item.category)
+    if (heading === null) {
       loose.push(item)
       continue
     }

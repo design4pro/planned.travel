@@ -202,7 +202,6 @@ export const createListCategoryFn = createServerFn({ method: 'POST' })
   .handler(async ({ data }): Promise<{ readonly categoryId: string }> => {
     const scope = await appScope()
     await writableListsTrip(scope, data.tripId)
-    await requireTripList(scope, data.tripId, data.listId)
 
     const group = await createListCategory(
       scope,
@@ -229,7 +228,6 @@ export const createListItemFn = createServerFn({ method: 'POST' })
   .handler(async ({ data }): Promise<{ readonly itemId: string }> => {
     const scope = await appScope()
     await writableListsTrip(scope, data.tripId)
-    await requireTripList(scope, data.tripId, data.listId)
 
     const categoryId = groupChoice(data.categoryId)
     const item = await createListItem(scope, data.tripId, {

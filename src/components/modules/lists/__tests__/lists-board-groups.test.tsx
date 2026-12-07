@@ -296,3 +296,17 @@ describe('the group field of an item', () => {
     ).not.toBeNull()
   })
 })
+
+describe('a filter on a list with an empty group', () => {
+  it.each([
+    ['Done', false, 'Nothing ticked off yet'],
+    ['Still to do', true, 'Everything here is done'],
+  ])('says why the rows are gone under "%s"', (chip, isDone, message) => {
+    mount(packing({ items: [row({ id: '1', isDone })] }))
+
+    fireEvent.click(screen.getByRole('button', { name: chip }))
+
+    expect(screen.getByText(message)).not.toBeNull()
+    expect(screen.getByText('Nothing in this group yet')).not.toBeNull()
+  })
+})

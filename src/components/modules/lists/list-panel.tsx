@@ -162,6 +162,8 @@ export function ListPanel(props: ListPanelProps) {
   }
 
   const visible = rendered.filter((item) => matchesFilter(item.isDone, filter))
+  // Said even when empty groups are still drawn, or the filtered rows vanish without a reason.
+  const nothingMatches = rendered.length > 0 && visible.length === 0
   const allState = selectAllState(rendered)
   // A group with no rows at all is drawn under every filter: it has nothing for one to hide.
   const sections = showGroups
@@ -335,55 +337,61 @@ export function ListPanel(props: ListPanelProps) {
             }
           />
         </div>
-      ) : (showGroups ? sections.length : visible.length) === 0 ? (
-        <div className="px-5 py-8">
-          <EmptyState
-            size="sm"
-            icon={<Icon />}
-            title={
-              filter === 'done'
-                ? t('modules.lists.items.doneEmpty.title')
-                : t('modules.lists.items.todoEmpty.title')
-            }
-            description={
-              filter === 'done'
-                ? doneEmptyBody
-                : t('modules.lists.items.todoEmpty.body', {
-                    label: t('modules.filter.all'),
-                  })
-            }
-          />
-        </div>
-      ) : showGroups ? (
-        <div className="flex flex-col">
-          {sections.map(({ group, rows }) => (
-            <CategorySection
-              key={group.key}
-              group={group}
-              rows={rows}
+      ) : (
+        <>
+          {nothingMatches ? (
+            <div className="px-5 py-8">
+              <EmptyState
+                size="sm"
+                icon={<Icon />}
+                title={
+                  filter === 'done'
+                    ? t('modules.lists.items.doneEmpty.title')
+                    : t('modules.lists.items.todoEmpty.title')
+                }
+                description={
+                  filter === 'done'
+                    ? doneEmptyBody
+                    : t('modules.lists.items.todoEmpty.body', {
+                        label: t('modules.filter.all'),
+                      })
+                }
+              />
+            </div>
+          ) : null}
+          {showGroups ? (
+            <div className="flex flex-col">
+              {sections.map(({ group, rows }) => (
+                <CategorySection
+                  key={group.key}
+                  group={group}
+                  rows={rows}
+                  people={people}
+                  canWrite={canWrite}
+                  onAddItem={props.onAddItem}
+                  onTick={props.onTick}
+                  onEditItem={props.onEditItem}
+                  onDeleteItem={props.onDeleteItem}
+                  onAssign={props.onAssign}
+                />
+              ))}
+            </div>
+          ) : null}
+          {!showGroups && visible.length > 0 ? (
+            <SortableItems
+              listId={list.id}
+              items={visible}
+              allIds={rendered.map((item) => item.id)}
               people={people}
               canWrite={canWrite}
-              onAddItem={props.onAddItem}
               onTick={props.onTick}
+              onReorder={props.onReorder}
               onEditItem={props.onEditItem}
               onDeleteItem={props.onDeleteItem}
               onAssign={props.onAssign}
             />
-          ))}
-        </div>
-      ) : (
-        <SortableItems
-          listId={list.id}
-          items={visible}
-          allIds={rendered.map((item) => item.id)}
-          people={people}
-          canWrite={canWrite}
-          onTick={props.onTick}
-          onReorder={props.onReorder}
-          onEditItem={props.onEditItem}
-          onDeleteItem={props.onDeleteItem}
-          onAssign={props.onAssign}
-        />
+          ) : null}
+        </>
       )}
       {addingGroup && canWrite ? (
         <GroupDialog

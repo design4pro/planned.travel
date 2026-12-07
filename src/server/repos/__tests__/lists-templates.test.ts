@@ -230,6 +230,23 @@ describe('applying a template, and saving a list back', () => {
     expect(tableCount(harness, 'packing_lists')).toBe(0)
   })
 
+  it('creates no list when the template has too many items', async () => {
+    const template = await templateOf(['Clothes'], 500)
+    // `createTemplate` stops at 500, so the extra row is copied in underneath it.
+    harness.sqlite.exec(`
+      create temp table extra as select * from packing_template_items limit 1;
+      update extra set id = 'one-too-many';
+      insert into packing_template_items select * from extra;
+    `)
+
+    const error = await captureError(() =>
+      applyTemplateToTrip(tenant.scope, { templateId: template.id, tripId }),
+    )
+
+    expect(error).toMatchObject({ code: 'LIST_LIMIT' })
+    expect(tableCount(harness, 'packing_lists')).toBe(0)
+  })
+
   it('applies 500 items without a statement per item', async () => {
     const template = await templateOf(['Clothes'], 500)
     const before = harness.statements.length

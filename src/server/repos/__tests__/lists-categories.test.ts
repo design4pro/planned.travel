@@ -17,6 +17,8 @@ import {
   deleteListCategory,
   listItems,
   listPackingCategories,
+  listTripCategories,
+  listTripListsWithProgress,
   packingCategoriesRepository,
   renameListCategory,
 } from '../lists'
@@ -90,6 +92,8 @@ describe('reading packing groups', () => {
 
     expect(await listPackingCategories(tenant.scope, list.id)).toEqual([])
     await listItems(tenant.scope, list.id)
+    expect(await listTripCategories(tenant.scope, trip.id)).toEqual([])
+    await listTripListsWithProgress(tenant.scope, trip.id)
 
     expect({
       categories: tableCount(harness, 'packing_categories'),
@@ -388,10 +392,15 @@ describe('adding groups and items', () => {
     return { trip, list }
   }
 
-  function legacy(tripId: string, listId: string, heading: string): void {
+  function legacy(
+    tripId: string,
+    listId: string,
+    heading: string,
+    position = 0,
+  ): void {
     harness.sqlite.exec(
       `insert into packing_items (id, organization_id, trip_id, list_id, name, category, sort_order, is_done, created_at, updated_at)
-       values ('legacy-1', '${tenant.scope.ctx.organizationId}', '${tripId}', '${listId}', 'Socks', '${heading}', 0, 0, 0, 0)`,
+       values ('legacy-${position}', '${tenant.scope.ctx.organizationId}', '${tripId}', '${listId}', 'Socks', '${heading}', ${position}, 0, 0, 0)`,
     )
   }
 
@@ -428,9 +437,34 @@ describe('adding groups and items', () => {
     legacy(trip.id, list.id, 'Clothes')
     await adoptListCategories(tenant.scope, trip.id, list.id)
     const adopted = await listItems(tenant.scope, list.id)
+    // An old stamp, so a rewrite inside the same clock tick still shows.
+    harness.sqlite.exec('update packing_categories set updated_at = 0')
+    const groups = await listPackingCategories(tenant.scope, list.id)
 
     expect(await adoptListCategories(tenant.scope, trip.id, list.id)).toBe(0)
     expect(await listItems(tenant.scope, list.id)).toEqual(adopted)
+    expect(await listPackingCategories(tenant.scope, list.id)).toEqual(groups)
+  })
+
+  it('adopts in first-row order, after the groups the list already has', async () => {
+    const { trip, list } = await seedList()
+    await packingCategoriesRepository.insert(tenant.scope, {
+      listId: list.id,
+      tripId: trip.id,
+      name: 'Documents',
+      sortOrder: 5,
+    })
+    legacy(trip.id, list.id, 'Toiletries')
+    legacy(trip.id, list.id, 'Clothes', 1)
+
+    await adoptListCategories(tenant.scope, trip.id, list.id)
+
+    const groups = await listPackingCategories(tenant.scope, list.id)
+    expect(groups.map((group) => group.name)).toEqual([
+      'Documents',
+      'Toiletries',
+      'Clothes',
+    ])
   })
 
   it('leaves one group per name after two overlapping adoptions', async () => {

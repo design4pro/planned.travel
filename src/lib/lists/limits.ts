@@ -27,6 +27,12 @@ export function canAddGroup(
   return recordGroups + legacyHeadings + 1 <= MAX_CATEGORIES_PER_LIST
 }
 
+/** A stored heading string as a heading: trimmed, or `null` when there is nothing in it. */
+export function headingName(value: string | null | undefined): string | null {
+  const heading = value?.trim() ?? ''
+  return heading.length === 0 ? null : heading
+}
+
 /** Folds a name as SQLite's `lower()` does (ASCII only), so both sides call the same names equal. */
 export function foldGroupName(name: string): string {
   return name.trim().replace(/[A-Z]/g, (letter) => letter.toLowerCase())
