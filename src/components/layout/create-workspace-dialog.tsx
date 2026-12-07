@@ -30,7 +30,7 @@ import {
 } from '#/lib/workspace-claim-store'
 import { hasVisibleCharacter } from '#/lib/workspace-name'
 import { createWorkspaceFn } from '#/server/fns/workspace'
-import { useWorkspaceResync } from './workspace-switcher'
+import { useRouteLoadSettled, useWorkspaceResync } from './workspace-switcher'
 
 import type { CreateWorkspaceRefusal } from '#/server/fns/workspace-writes'
 
@@ -84,6 +84,7 @@ export function CreateWorkspaceDialog({
   const { t, locale } = useI18n()
   const formId = useId()
   const resync = useWorkspaceResync()
+  const routeLoadSettled = useRouteLoadSettled()
   const [name, setName] = useState('')
   const [pending, setPending] = useState(false)
   const [notice, setNotice] = useState<Notice | null>(null)
@@ -113,9 +114,14 @@ export function CreateWorkspaceDialog({
       workspaceClaimState().switching
     )
       return
-    const transition = beginWorkspaceSwitch()
     setPending(true)
     setNotice(null)
+    await routeLoadSettled()
+    if (workspaceClaimState().switching) {
+      setPending(false)
+      return
+    }
+    const transition = beginWorkspaceSwitch()
     let submitted = false
     try {
       await waitForWorkspaceCalls(transition)
