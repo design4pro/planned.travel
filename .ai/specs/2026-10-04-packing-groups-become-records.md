@@ -5,7 +5,7 @@
 | **Status**         | ready                                      |
 | **Issue**          | none                                       |
 | **Spec PR**        | #846                                       |
-| **Implementation** | #2003                                      |
+| **Implementation** | #2003, #2016                               |
 | **Plan**           | 05-S1 (docs/plans/05-packing-and-todos.md) |
 
 ## 📝 TLDR
@@ -1048,7 +1048,7 @@ nothing, and nothing added here constructs an `Intl` formatter.
 
 ## Amendment
 
-**Phase 2 shipped as two tickets** (#2003 and the pull request that closes #851, then #852).
+**Phase 2 shipped as two tickets** (#2003 and #2016 for #851, then #852).
 
 - #851: the records, adding a group, the item dialog's group select, adoption on add, the empty group,
   the ceilings, and every writer of the heading string moved onto the record. It exposes one new server
