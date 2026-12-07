@@ -1942,7 +1942,10 @@ describe('removing a passkey', () => {
       const recovery = await screen.findByRole('button', { name: action })
       expect(rowCount()).toBe(0)
       expect(screen.getByRole('status').textContent).toBe('')
-      if (status === 401) expect(document.activeElement).toBe(recovery)
+      // Focus moves in a passive effect, which can run after the button appears.
+      if (status === 401) {
+        await waitFor(() => expect(document.activeElement).toBe(recovery))
+      }
     },
   )
 
