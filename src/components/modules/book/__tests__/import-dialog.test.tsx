@@ -259,6 +259,35 @@ describe('the import dialog at its boundary', () => {
     expect(stubs.start).not.toHaveBeenCalled()
   })
 
+  it('refreshes the page on a refusal and forgets it once closed', async () => {
+    const message = 'This trip is archived.'
+    stubs.upload.mockResolvedValue({
+      ok: false,
+      code: 'TRIP_ARCHIVED',
+      message,
+    })
+    const dialog = (isOpen: boolean) => (
+      <I18nProvider locale="en" messages={EN}>
+        <ImportBookingsDialog
+          tripId="trip-1"
+          userId={USER}
+          open={isOpen}
+          onOpenChange={() => {}}
+        />
+      </I18nProvider>
+    )
+    const result = render(dialog(true))
+
+    drop(new File(['x'], 'first.ics', { type: 'text/calendar' }))
+    await screen.findByText(message)
+    // The refusal means the loader's idea of write access is stale.
+    expect(stubs.router.invalidate).toHaveBeenCalledTimes(1)
+
+    result.rerender(dialog(false))
+    result.rerender(dialog(true))
+    expect(screen.queryByText(message)).toBeNull()
+  })
+
   it.each([
     [
       'an unrelated failure code',

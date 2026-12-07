@@ -166,6 +166,14 @@ export function ImportBookingsDialog({
     // `shape` stands in for `files`, which is rebuilt on every poll answer.
   }, [shape])
 
+  // The dialog stays mounted while closed, and a refusal has no retry button to clear it.
+  useEffect(() => {
+    if (open) return
+    setStage((current) =>
+      current.kind === 'uploadRefused' ? { kind: 'idle' } : current,
+    )
+  }, [open])
+
   const selected = importSelectionCount(selection)
 
   /**
@@ -242,6 +250,11 @@ export function ImportBookingsDialog({
     })
     if (outcome.kind === 'uploadRefused') {
       setStage(outcome)
+      try {
+        await router.invalidate()
+      } catch (cause) {
+        reportFailure(cause)
+      }
       return
     }
     if (outcome.kind === 'startFailed') {
