@@ -206,9 +206,8 @@ async function ensureCredential(
       id: demoAuthId('account', userId),
       issuer: CREDENTIAL_ISSUER,
       // `account_id`, and it must be the `user.id` itself rather than a derived value.
-      // `better-auth@1.7.1` looks the credential up with
-      // `accounts.find(a => a.providerId === 'credential' && a.issuer === issuer && a.accountId === user.id)`
-      // (`dist/api/routes/sign-in.mjs`), so a row whose `account_id` is anything else is invisible to
+      // Better Auth looks the credential up by user id, provider id `credential` and this same
+      // account id (`findCredentialAccount`), so a row whose `account_id` is anything else is invisible to
       // the login form and the account is refused with "Invalid email or password" — a row that
       // exists, carries the right hash, and cannot be signed in with. `signUpEmail` writes the user
       // id here, and this path has to write what that path writes.

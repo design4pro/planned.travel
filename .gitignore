@@ -46,8 +46,10 @@ e2e/.auth
 # Local MCP server config. Developer-specific, never shared.
 .mcp.json
 # Retired agent installations and their machine-local state.
-.claude/
+.claude/*
+!.claude/agents/
 .github/skills/
+CLAUDE.local.md
 
 # Scratch a browser agent drops in the working directory. The blind pairs belong
 # outside the repository entirely (the session scratchpad, or .sandcastle-shots/

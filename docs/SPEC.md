@@ -136,6 +136,12 @@ The application renders PDF pages and selectable text itself; its client-only re
 fonts, CMaps and decoding assets load locally on demand, never from a CDN. No other package
 addition or upgrade is authorized by this exception; the dependency freeze otherwise holds.
 
+**Named security upgrade exception (2026-12-07).** The owner authorized
+upgrading `better-auth` 1.7.1 → 1.7.7, `@tanstack/react-start` 1.168.49 →
+1.168.60 and `@tanstack/react-router` 1.170.32 → 1.170.41, with their transitive
+dependencies, to close published advisories. No other upgrade is authorized by
+this exception; the dependency freeze otherwise holds.
+
 **Named E2E maintenance exception (2026-11-16).** The owner requested migration to
 `e2e-inc/e2e`. This maintenance PR commits the existing development-only scaffold:
 `e2e@0.23.1`, `@e2e-dev/web@0.16.0`, `ai`, `@ai-sdk/openai` and

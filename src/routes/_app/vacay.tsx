@@ -1,4 +1,5 @@
 import { Link, createFileRoute, useRouter } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useState } from 'react'
 import { z } from 'zod'
@@ -47,7 +48,7 @@ export const Route = createFileRoute('/_app/vacay')({
   component: VacayPage,
 })
 
-function VacayError({ error }: { error: Error }) {
+function VacayError({ error }: ErrorComponentProps) {
   const t = useTranslate()
   return (
     <AppFrame>

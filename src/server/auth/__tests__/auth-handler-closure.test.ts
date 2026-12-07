@@ -57,6 +57,7 @@ import {
   workspaceParticipants,
   workspaceDeletions,
 } from '#/server/db/schema'
+import { accountIssuerField, stampAccountIssuer } from '../account-issuer'
 import { DISABLED_ADMIN_PATHS } from '../admin-options'
 import type * as CatalogAudit from '#/server/catalog/audit'
 import type { AuthDb } from '../db'
@@ -538,6 +539,8 @@ function referenceAuthWithCookieCache() {
       usePlural: false,
     }),
     session: { cookieCache: { enabled: true, maxAge: 300 } },
+    account: { additionalFields: accountIssuerField },
+    databaseHooks: { account: { create: { before: stampAccountIssuer } } },
     emailAndPassword: { enabled: true, autoSignIn: true },
     advanced: { cookiePrefix: 'cachecheck' },
   })

@@ -416,6 +416,7 @@ const messages = {
   'billing.quota.over.places': '장소 한도를 {value}개 초과했습니다',
   'billing.quota.noLimit': '이 플랜에는 한도가 없어요',
   'billing.quota.used': '{quota} 사용',
+  'billing.quota.value': '한도 {limit} 중 {used} 사용',
   'billing.quota.over.seats': { other: '이 플랜의 한도를 {value}석 넘겼어요' },
   'billing.quota.over.trips': {
     other: '이 플랜의 한도를 여행 {value}개만큼 넘겼어요',

@@ -517,6 +517,7 @@ const messages = {
   'billing.quota.noLimit': 'No limit on this plan',
   /** A usage meter's accessible name, including the places meter. */
   'billing.quota.used': '{quota} used',
+  'billing.quota.value': '{used} of {limit}',
   /**
    * Being *over* a limit and being exactly *at* one are different situations. A
    * workspace that inherited members from a richer plan is genuinely over, and

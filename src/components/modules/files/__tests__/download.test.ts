@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { LocalizedActionError } from '#/lib/errors'
 import { createTranslator, loadCatalogue } from '#/lib/i18n'
 import { downloadTripFileFn } from '#/server/fns/files'
 import { downloadTripFile, fetchTripFileBytes } from '../download'
@@ -66,13 +67,17 @@ describe('downloadTripFile', () => {
     [502, '<html>internal details</html>', 'downloadFailed'],
   ] as const)('localizes HTTP %s with body %s', async (status, body, key) => {
     const t = createTranslator('pl', await loadCatalogue('pl'))
-    vi.mocked(downloadTripFileFn).mockResolvedValue(
-      new Response(body, { status }),
+    vi.mocked(downloadTripFileFn).mockImplementation(
+      async () => new Response(body, { status }),
     )
     await expect(downloadTripFile(INPUT, t)).rejects.toMatchObject({
       status,
       message: t(`modules.files.error.${key}`, { status }),
     })
+    // Marked as authored copy, so `useAction` shows it instead of its fallback.
+    await expect(downloadTripFile(INPUT, t)).rejects.toBeInstanceOf(
+      LocalizedActionError,
+    )
     expect(blobs).toEqual([])
   })
 
@@ -81,6 +86,9 @@ describe('downloadTripFile', () => {
     vi.mocked(downloadTripFileFn).mockResolvedValue({} as Response)
     await expect(downloadTripFile(INPUT, t)).rejects.toThrow(
       t('modules.files.error.downloadShape'),
+    )
+    await expect(downloadTripFile(INPUT, t)).rejects.toBeInstanceOf(
+      LocalizedActionError,
     )
   })
 

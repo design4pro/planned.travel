@@ -2,8 +2,6 @@
 
 Multi-tenant SaaS travel planner on Cloudflare Workers (TanStack Start + React 19, D1/Drizzle, KV, R2, Durable Objects, Queues). Package manager: pnpm. Stack is pinned - see docs/SPEC.md §3 before adding or changing any dependency.
 
-Talk to the developer in Polish; use "-", never a long dash in Polish prose. Code, comments, file contents, commits and GitHub artifacts stay in English.
-
 ## Project map
 
 - `src/server/repos/` - all SQL, via the tenant-scoped base repository (SPEC §5/§6)
