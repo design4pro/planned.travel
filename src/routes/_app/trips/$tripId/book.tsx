@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createFileRoute, useRouteContext } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 import { CalendarClock, Ticket } from 'lucide-react'
 import { z } from 'zod'
 
@@ -50,7 +51,7 @@ export const Route = createFileRoute('/_app/trips/$tripId/book')({
   component: BookPage,
 })
 
-function BookError({ error }: { error: Error }) {
+function BookError({ error }: ErrorComponentProps) {
   const t = useTranslate()
 
   return (

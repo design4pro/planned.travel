@@ -12,6 +12,7 @@
  * decisions a reader may well want to undo.
  */
 import { createFileRoute } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 import { useCallback } from 'react'
 import { z } from 'zod'
 
@@ -56,7 +57,7 @@ export const Route = createFileRoute('/_app/trips/$tripId/costs')({
   component: CostsPage,
 })
 
-function CostsError({ error }: { error: Error }) {
+function CostsError({ error }: ErrorComponentProps) {
   const t = useTranslate()
 
   return (

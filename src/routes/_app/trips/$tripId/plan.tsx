@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 
 import { AppFrame } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
@@ -45,7 +46,7 @@ export const Route = createFileRoute('/_app/trips/$tripId/plan')({
   component: PlanPage,
 })
 
-function PlanError({ error }: { error: Error }) {
+function PlanError({ error }: ErrorComponentProps) {
   const t = useTranslate()
 
   return (
