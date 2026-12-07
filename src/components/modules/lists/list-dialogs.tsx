@@ -325,11 +325,9 @@ export function ItemDialog({
       return
     }
     setName(item?.name ?? '')
-    setGroup(
-      item !== undefined && legacyHeadingOf(item) !== null
-        ? ''
-        : toSelectValue(item === undefined ? initialGroupId : item.categoryId),
-    )
+    const groupId = item === undefined ? initialGroupId : item.categoryId
+    const onOldHeading = item !== undefined && legacyHeadingOf(item) !== null
+    setGroup(onOldHeading ? '' : toSelectValue(groupId))
     setQuantity(String(item?.quantity ?? 1))
     setWeight(
       item?.weightGrams === null || item?.weightGrams === undefined

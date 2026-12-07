@@ -32,6 +32,7 @@ import {
   canAddGroup,
   canAdoptHeadings,
   foldGroupName,
+  headingName,
 } from '#/lib/lists/limits'
 import {
   ITEM_PRIORITIES,
@@ -879,10 +880,8 @@ export async function applyTemplateToTrip(
   await requireTrip(scope, tripId)
   const templateItems = await listTemplateItems(scope, templateId)
 
-  const headingOf = (item: PackingTemplateItem) => {
-    const heading = item.category?.trim() ?? ''
-    return heading.length === 0 ? null : heading.slice(0, HEADING_NAME_MAX)
-  }
+  const headingOf = (item: PackingTemplateItem) =>
+    headingName(item.category)?.slice(0, HEADING_NAME_MAX) ?? null
   const headings = [
     ...new Set(templateItems.map(headingOf).filter((name) => name !== null)),
   ]
