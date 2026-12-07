@@ -16,7 +16,9 @@ import {
   createListItem,
   createTemplate,
   createTrip,
+  createListCategory,
   listItems,
+  listPackingCategories,
   listTripLists,
 } from '#/server/repos'
 import { NotFoundError } from '#/server/repos/context'
@@ -72,7 +74,7 @@ const listFields = {
 }
 const itemFields = {
   name: 'Renamed',
-  category: '',
+  categoryId: '',
   quantity: 1,
   weightGrams: 0,
   assignedTo: '',
@@ -97,6 +99,11 @@ const payloads: Record<string, (target: Target) => object> = {
     ...itemFields,
   }),
   deleteListItemFn: ({ tripId, itemId }) => ({ tripId, itemId }),
+  createListCategoryFn: ({ tripId, listId }) => ({
+    tripId,
+    listId,
+    name: 'Toiletries',
+  }),
   setListItemsDoneFn: ({ tripId, itemId }) => ({
     tripId,
     itemIds: [itemId],
@@ -126,11 +133,14 @@ async function seedTrip(title: string): Promise<Target> {
     currency: 'EUR',
   })
   const list = await createList(owner, { tripId: trip.id, name: title })
-  const item = await createListItem(owner, { listId: list.id, name: title })
+  const item = await createListItem(owner, trip.id, {
+    listId: list.id,
+    name: title,
+  })
   return { tripId: trip.id, listId: list.id, itemId: item.id }
 }
 
-/** Every stored list and item of both trips. */
+/** Every stored list, group and item of both trips. */
 async function stored() {
   return Promise.all(
     [mine, other].map(async ({ tripId }) => {
@@ -138,6 +148,9 @@ async function stored() {
       return {
         lists,
         items: await Promise.all(lists.map(({ id }) => listItems(owner, id))),
+        groups: await Promise.all(
+          lists.map(({ id }) => listPackingCategories(owner, id)),
+        ),
       }
     }),
   )
@@ -258,7 +271,7 @@ describe('list writers', () => {
       tripId: mine.tripId,
       name: 'Second',
     })
-    const item = await createListItem(owner, {
+    const item = await createListItem(owner, mine.tripId, {
       listId: second.id,
       name: 'Elsewhere',
     })
@@ -268,5 +281,50 @@ describe('list writers', () => {
       { tripId: mine.tripId, listId: mine.listId, itemIds: [item.id] },
       NotFoundError,
     )
+  })
+
+  it.each(['createListItemFn', 'updateListItemFn'])(
+    '%s refuses a group of another trip',
+    async (name) => {
+      const group = await createListCategory(
+        owner,
+        other.tripId,
+        other.listId,
+        'Elsewhere',
+      )
+      await expectRefused(
+        editor,
+        name,
+        { ...payloads[name](mine), categoryId: group.id },
+        NotFoundError,
+      )
+    },
+  )
+
+  it('files an item under a group, and an empty choice takes it out', async () => {
+    const group = await createListCategory(
+      owner,
+      mine.tripId,
+      mine.listId,
+      'Clothing',
+    )
+    stubs.scope = editor
+    const edit = async (extra: object) => {
+      const { categoryId: _untouched, ...rest } = payloads.updateListItemFn(
+        mine,
+      ) as { categoryId: string }
+      await fns.updateListItemFn({ data: { ...rest, ...extra } })
+      const [item] = await listItems(owner, mine.listId)
+      return { categoryId: item.categoryId, category: item.category }
+    }
+    const filed = { categoryId: group.id, category: 'Clothing' }
+
+    expect(await edit({ categoryId: group.id })).toEqual(filed)
+    // No choice sent, and the heading string an old client still posts, change nothing.
+    expect(await edit({ category: 'Stale' })).toEqual(filed)
+    expect(await edit({ categoryId: '' })).toEqual({
+      categoryId: null,
+      category: null,
+    })
   })
 })

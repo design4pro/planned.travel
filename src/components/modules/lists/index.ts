@@ -8,11 +8,10 @@ export {
   ITEM_PRIORITIES,
   LIST_KINDS,
   LIST_KIND_LABELS,
-  groupByCategory,
+  groupItems,
   isItemPriority,
   isListKind,
   isUngrouped,
-  knownCategories,
   listKindLabel,
   matchesFilter,
   matchesOwner,
@@ -28,4 +27,9 @@ export type {
   OwnerFilter,
 } from './list-utils'
 
-export type { ListData, ListItemData, PersonOption } from './types'
+export type {
+  ListCategoryData,
+  ListData,
+  ListItemData,
+  PersonOption,
+} from './types'

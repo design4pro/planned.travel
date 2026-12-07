@@ -22,6 +22,7 @@ import {
   createCollabNote,
   createExpense,
   createList,
+  createListCategory,
   createListItem,
   createDayNote,
   createPlace,
@@ -484,11 +485,22 @@ export async function applyTrip(
     })
     lists += 1
 
+    // One group per distinct heading of the fixture, in the order the headings first appear.
+    const groupIds = new Map<string, string>()
+    for (const heading of new Set(list.items.map((item) => item.category))) {
+      if (heading === undefined || heading === null) continue
+      const group = await createListCategory(owner, tripId, listRow.id, heading)
+      groupIds.set(heading, group.id)
+    }
+
     for (const [itemIndex, item] of list.items.entries()) {
-      const itemRow = await createListItem(owner, {
+      const itemRow = await createListItem(owner, tripId, {
         listId: listRow.id,
         name: item.name,
-        category: item.category,
+        categoryId:
+          item.category === undefined || item.category === null
+            ? null
+            : groupIds.get(item.category),
         description: item.description ?? null,
         ...(item.quantity === undefined ? {} : { quantity: item.quantity }),
         weightGrams: item.weightGrams ?? null,

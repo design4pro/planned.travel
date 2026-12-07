@@ -9,15 +9,18 @@ import { hasVisibleCharacter } from '#/lib/workspace-name'
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 
+import { GROUP_NAME_MAX } from '#/lib/lists/limits'
 import { ITEM_PRIORITIES, LIST_KINDS } from '#/server/db/schema'
 import {
   applyTemplateToTrip,
   createList,
+  createListCategory,
   createListItem,
   deleteList,
   deleteListItem,
   listTemplateItems,
   listTemplates,
+  reorderListItems,
   TRIP_WRITE_ROLES,
   assertTripRole,
   requireTrip,
@@ -69,7 +72,11 @@ const listFields = {
 
 const itemFields = {
   name,
-  category: z.string().trim().max(60),
+  /**
+   * Absent leaves the group alone and `''` clears it. Optional because a tab loaded before this
+   * field existed still saves; its old `category` string is stripped by the schema and ignored.
+   */
+  categoryId: z.string().trim().max(64).optional(),
   quantity: z.number().int().min(1).max(999),
   weightGrams: z.number().int().min(0).max(200_000),
   assignedTo: z.string().trim().max(64),
@@ -81,6 +88,11 @@ export const updateListInputSchema = z.object({
   tripId,
   listId: rowId,
   ...listFields,
+})
+export const createListCategoryInputSchema = z.strictObject({
+  tripId,
+  listId: rowId,
+  name: name.pipe(z.string().max(GROUP_NAME_MAX)),
 })
 export const createListItemInputSchema = z.object({
   tripId,
@@ -183,7 +195,34 @@ export const resetListFn = createServerFn({ method: 'POST' })
     return { cleared }
   })
 
+/* ------------------------------------------------------------------- groups */
+
+export const createListCategoryFn = createServerFn({ method: 'POST' })
+  .validator(createListCategoryInputSchema)
+  .handler(async ({ data }): Promise<{ readonly categoryId: string }> => {
+    const scope = await appScope()
+    await writableListsTrip(scope, data.tripId)
+    await requireTripList(scope, data.tripId, data.listId)
+
+    const group = await createListCategory(
+      scope,
+      data.tripId,
+      data.listId,
+      data.name,
+    )
+
+    await mirrorToRoom(scope, data.tripId, [
+      patch('trip', data.tripId, { listsChangedAt: Date.now() }),
+    ])
+    return { categoryId: group.id }
+  })
+
 /* -------------------------------------------------------------------- items */
+
+/** `''` clears the group, absent leaves it. */
+function groupChoice(value: string | undefined): string | null | undefined {
+  return value === undefined ? undefined : orNull(value)
+}
 
 export const createListItemFn = createServerFn({ method: 'POST' })
   .validator(createListItemInputSchema)
@@ -192,10 +231,11 @@ export const createListItemFn = createServerFn({ method: 'POST' })
     await writableListsTrip(scope, data.tripId)
     await requireTripList(scope, data.tripId, data.listId)
 
-    const item = await createListItem(scope, {
+    const categoryId = groupChoice(data.categoryId)
+    const item = await createListItem(scope, data.tripId, {
       listId: data.listId,
       name: data.name,
-      category: orNull(data.category),
+      categoryId,
       quantity: data.quantity,
       weightGrams: data.weightGrams === 0 ? null : data.weightGrams,
       assignedTo: orNull(data.assignedTo),
@@ -207,6 +247,7 @@ export const createListItemFn = createServerFn({ method: 'POST' })
         listId: data.listId,
         name: data.name,
         isDone: false,
+        categoryId: categoryId ?? null,
       }),
     ])
     return { itemId: item.id }
@@ -219,9 +260,10 @@ export const updateListItemFn = createServerFn({ method: 'POST' })
     await writableListsTrip(scope, data.tripId)
     await requireTripItems(scope, data.tripId, [data.itemId])
 
-    await updateListItem(scope, data.itemId, {
+    const categoryId = groupChoice(data.categoryId)
+    await updateListItem(scope, data.tripId, data.itemId, {
       name: data.name,
-      category: orNull(data.category),
+      categoryId,
       quantity: data.quantity,
       weightGrams: data.weightGrams === 0 ? null : data.weightGrams,
       assignedTo: orNull(data.assignedTo),
@@ -229,7 +271,10 @@ export const updateListItemFn = createServerFn({ method: 'POST' })
     })
 
     await mirrorToRoom(scope, data.tripId, [
-      patch('packing-item', data.itemId, { name: data.name }),
+      patch('packing-item', data.itemId, {
+        name: data.name,
+        ...(categoryId === undefined ? {} : { categoryId }),
+      }),
     ])
     return { itemId: data.itemId }
   })
@@ -292,14 +337,7 @@ export const reorderListItemsFn = createServerFn({ method: 'POST' })
   .handler(async ({ data }): Promise<{ readonly ordered: number }> => {
     const scope = await appScope()
     await writableListsTrip(scope, data.tripId)
-    await requireTripList(scope, data.tripId, data.listId)
-    await requireTripItems(scope, data.tripId, data.itemIds, data.listId)
-
-    await Promise.all(
-      data.itemIds.map((itemId, index) =>
-        updateListItem(scope, itemId, { sortOrder: index }),
-      ),
-    )
+    await reorderListItems(scope, data.tripId, data.listId, data.itemIds)
 
     await mirrorToRoom(scope, data.tripId, [
       patch('trip', data.tripId, { listsChangedAt: Date.now() }),

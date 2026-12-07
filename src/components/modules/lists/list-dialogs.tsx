@@ -30,6 +30,7 @@ import {
 } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { useTranslate } from '#/lib/i18n'
+import { MAX_ITEMS_PER_LIST } from '#/lib/lists/limits'
 import {
   applyListTemplateFn,
   createListFn,
@@ -52,10 +53,16 @@ import {
   LIST_KIND_LABELS,
   isItemPriority,
   isListKind,
+  legacyHeadingOf,
 } from './list-utils'
 
 import type { ListTemplateOption } from '#/server/fns/lists'
-import type { ListData, ListItemData, PersonOption } from './types'
+import type {
+  ListCategoryData,
+  ListData,
+  ListItemData,
+  PersonOption,
+} from './types'
 
 /* --------------------------------------------------------------- list dialog */
 
@@ -279,7 +286,9 @@ export function ItemDialog({
   listId,
   item,
   people,
-  categories,
+  groups,
+  initialGroupId,
+  full,
   open,
   onOpenChange,
 }: {
@@ -288,18 +297,24 @@ export function ItemDialog({
   /** Absent for a new item. */
   item?: ListItemData
   people: ReadonlyArray<PersonOption>
-  /** Categories already used on this trip, offered as a datalist. */
-  categories: ReadonlyArray<string>
+  /** The groups of the item's own list. */
+  groups: ReadonlyArray<ListCategoryData>
+  /** Preselected for a new item opened from a group. */
+  initialGroupId?: string
+  /** The list holds as many items as it may, so a new one is refused with the reason. */
+  full: boolean
   open: boolean
   onOpenChange: (open: boolean) => void
 }) {
   const t = useTranslate()
   const editing = item !== undefined
   const formId = useId()
-  const listName = useId()
+  const legacyHeading = item === undefined ? null : legacyHeadingOf(item)
+  const atCeiling = full && !editing
 
   const [name, setName] = useState('')
-  const [category, setCategory] = useState('')
+  /** `''` is "not picked", which only a row under a legacy heading starts as. */
+  const [group, setGroup] = useState(NOT_SET)
   const [quantity, setQuantity] = useState('1')
   const [weight, setWeight] = useState('')
   const [assignedTo, setAssignedTo] = useState(NOT_SET)
@@ -310,7 +325,11 @@ export function ItemDialog({
       return
     }
     setName(item?.name ?? '')
-    setCategory(item?.category ?? '')
+    setGroup(
+      item !== undefined && legacyHeadingOf(item) !== null
+        ? ''
+        : toSelectValue(item === undefined ? initialGroupId : item.categoryId),
+    )
     setQuantity(String(item?.quantity ?? 1))
     setWeight(
       item?.weightGrams === null || item?.weightGrams === undefined
@@ -319,7 +338,7 @@ export function ItemDialog({
     )
     setAssignedTo(toSelectValue(item?.assignedTo))
     setPriority(item?.priority ?? 'normal')
-  }, [open, item])
+  }, [open, item, initialGroupId])
 
   const create = useAction(createListItemFn, {
     success: t('modules.lists.item.toast.added'),
@@ -345,13 +364,15 @@ export function ItemDialog({
     hasVisibleCharacter(trimmed) &&
     quantityError === undefined &&
     weightError === undefined &&
+    !atCeiling &&
     !action.pending
 
   async function submit(): Promise<void> {
     const payload = {
       tripId,
       name: trimmed,
-      category,
+      // Left out, so saving without picking leaves a legacy row where it is.
+      ...(group === '' ? {} : { categoryId: fromSelectValue(group) }),
       quantity: Number.parseInt(quantity, 10),
       weightGrams: weight === '' ? 0 : Number.parseInt(weight, 10),
       assignedTo: fromSelectValue(assignedTo),
@@ -396,6 +417,14 @@ export function ItemDialog({
               </Alert>
             )}
 
+            {atCeiling ? (
+              <Alert tone="warning" size="sm">
+                {t('modules.lists.item.error.ceiling', {
+                  max: MAX_ITEMS_PER_LIST,
+                })}
+              </Alert>
+            ) : null}
+
             <Field
               label={t('modules.lists.item.field.label')}
               required
@@ -417,26 +446,30 @@ export function ItemDialog({
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Field
-                label={t('modules.field.category')}
-                hint={t('modules.lists.item.field.categoryHint')}
+                label={t('modules.lists.item.field.group')}
+                hint={
+                  legacyHeading === null
+                    ? t('modules.lists.item.field.groupHint')
+                    : t('modules.lists.item.field.groupLegacy', {
+                        heading: legacyHeading,
+                      })
+                }
               >
-                <Input
-                  value={category}
-                  onChange={(event) => setCategory(event.target.value)}
-                  placeholder={t(
-                    'modules.lists.item.field.categoryPlaceholder',
-                  )}
-                  maxLength={60}
-                  list={categories.length === 0 ? undefined : listName}
-                  autoComplete="off"
+                <SimpleSelect
+                  options={[
+                    {
+                      value: NOT_SET,
+                      label: t('modules.lists.item.field.groupNone'),
+                    },
+                    ...groups.map((value) => ({
+                      value: value.id,
+                      label: value.name,
+                    })),
+                  ]}
+                  value={group}
+                  onValueChange={setGroup}
+                  ariaLabel={t('modules.lists.item.field.group')}
                 />
-                {categories.length === 0 ? null : (
-                  <datalist id={listName}>
-                    {categories.map((value) => (
-                      <option key={value} value={value} />
-                    ))}
-                  </datalist>
-                )}
               </Field>
               <Field label={t('modules.lists.item.field.priority')}>
                 <SimpleSelect

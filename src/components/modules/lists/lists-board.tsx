@@ -14,10 +14,11 @@
  *   focusable button registered as dnd-kit's activator.
  */
 
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Backpack, Plus, UserRound, Users } from 'lucide-react'
 import { Alert, Button, Chip, EmptyState } from '#/components/ui'
 import { useTranslate } from '#/lib/i18n'
+import { MAX_ITEMS_PER_LIST } from '#/lib/lists/limits'
 import {
   deleteListFn,
   deleteListItemFn,
@@ -28,7 +29,7 @@ import {
 } from '#/server/fns/lists'
 import { ConfirmDialog, FilterRow, useAction, useOptimistic } from '../shared'
 import { ItemDialog, ListDialog, TemplateDialog } from './list-dialogs'
-import { isItemPriority, knownCategories, matchesOwner } from './list-utils'
+import { isItemPriority, matchesOwner } from './list-utils'
 import { ListPanel } from './list-panel'
 
 import type { LucideIcon } from 'lucide-react'
@@ -79,6 +80,8 @@ export function ListsBoard({
   const [itemDialog, setItemDialog] = useState<{
     readonly listId: string
     readonly item?: ListItemData
+    /** Preselected when the dialog is opened from a group. */
+    readonly categoryId?: string
   } | null>(null)
   const [templateOpen, setTemplateOpen] = useState(false)
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null)
@@ -86,10 +89,7 @@ export function ListsBoard({
   const ticks = useOptimistic<boolean>()
   const orders = useOptimistic<ReadonlyArray<string>>()
 
-  const categories = useMemo(
-    () => knownCategories(lists.flatMap((list) => list.items)),
-    [lists],
-  )
+  const dialogList = lists.find((list) => list.id === itemDialog?.listId)
 
   const visibleLists = lists.filter((list) =>
     matchesOwner(list.ownerUserId, viewerUserId, owner),
@@ -151,7 +151,6 @@ export function ListsBoard({
         tripId,
         itemId: item.id,
         name: item.name,
-        category: item.category ?? '',
         quantity: item.quantity,
         weightGrams: item.weightGrams ?? 0,
         assignedTo: userId,
@@ -270,7 +269,9 @@ export function ListsBoard({
                 onReorder={persistOrder}
                 onEditList={() => setEditingList(list)}
                 onEditItem={(item) => setItemDialog({ listId: list.id, item })}
-                onAddItem={() => setItemDialog({ listId: list.id })}
+                onAddItem={(categoryId) =>
+                  setItemDialog({ listId: list.id, categoryId })
+                }
                 onAssign={reassign}
                 onResetList={() => {
                   void reset.run({ data: { tripId, listId: list.id } })
@@ -320,13 +321,15 @@ export function ListsBoard({
         />
       ) : null}
 
-      {itemDialog === null || !canWrite ? null : (
+      {itemDialog === null || dialogList === undefined || !canWrite ? null : (
         <ItemDialog
           tripId={tripId}
           listId={itemDialog.listId}
           item={itemDialog.item}
           people={people}
-          categories={categories}
+          groups={dialogList.categories}
+          initialGroupId={itemDialog.categoryId}
+          full={dialogList.items.length >= MAX_ITEMS_PER_LIST}
           open
           onOpenChange={(next) => {
             if (!next) {

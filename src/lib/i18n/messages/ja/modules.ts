@@ -368,8 +368,6 @@ const messages = {
   'lists.item.field.label': '項目',
   'lists.item.field.placeholder': 'パスポート',
   'field.category': 'カテゴリ',
-  'lists.item.field.categoryHint': '見出しでリストをまとめます。任意。',
-  'lists.item.field.categoryPlaceholder': '書類',
   'lists.item.field.priority': '優先度',
   'lists.priorityChoice.high': '高 — 忘れない',
   'lists.priorityChoice.low': '低 — 余裕があれば',
@@ -429,9 +427,9 @@ const messages = {
   'lists.menu.untickAll': 'すべてのチェックを外す',
   'lists.menu.reset': '次の旅行に向けてリセット',
   'lists.menu.dragOrderLong': 'ドラッグできる並び順に切り替える',
-  'lists.menu.groupAgain': 'もう一度カテゴリでまとめる',
+  'lists.menu.groupAgain': 'グループ表示に戻す',
   'lists.menu.dragOrder': 'ドラッグ可能な並び順に切り替える',
-  'lists.menu.groupByCategory': 'カテゴリでまとめる',
+  'lists.menu.groupByCategory': 'グループ表示にする',
   'lists.weight.packed': '{weight} 分を荷造り済み',
   'lists.weight.packedOver': '{weight} 分を荷造り済み — 上限超え',
   'lists.weight.packedOf': '{weight} 分を荷造り済み（上限 {limit}）',
@@ -447,6 +445,28 @@ const messages = {
   'lists.items.todoEmpty.body':
     'このリストの項目はすべてチェック済みです。「{label}」に切り替えると表示されます。',
   'lists.category.other': 'その他すべて',
+  'lists.group.add': 'グループを追加',
+  'lists.group.addAria': '{list}にグループを追加',
+  'lists.group.dialog.addTitle': 'グループを追加',
+  'lists.group.field.name': 'グループ名',
+  'lists.group.field.namePlaceholder': '衣類',
+  'lists.group.error.name': 'グループ名は1〜60文字です。',
+  'lists.group.error.duplicate':
+    'このリストには同じ名前のグループがすでにあります。',
+  'lists.group.error.ceiling': '1つのリストに作れるグループは{max}個までです。',
+  'lists.item.error.ceiling': '1つのリストに入る項目は{max}件までです。',
+  'lists.group.toast.added': 'グループを追加しました',
+  'lists.group.toast.addFailed': 'グループを追加できませんでした。',
+  'lists.group.toast.addFailedBody': '少し待ってからもう一度お試しください。',
+  'lists.group.empty': 'このグループにはまだ何もありません',
+  'lists.group.addItem': '{name}に項目を追加',
+  'lists.item.field.group': 'グループ',
+  'lists.item.field.groupHint':
+    '任意です。グループのない項目は「そのほか」に入ります。',
+  'lists.item.field.groupNone': 'グループなし',
+  'lists.item.field.groupLegacy':
+    '今は「{heading}」の下にありますが、まだグループではありません。',
+  'lists.items.empty.viewerBody': 'このリストにはまだ何も追加されていません。',
   'lists.dnd.fallbackName': 'この項目',
   'lists.dnd.picked': '{name} をつかみました。',
   'lists.dnd.dropped': '{name} を置きました。新しい並び順を保存しています。',
@@ -454,7 +474,7 @@ const messages = {
   'lists.menu.editItem': '項目を編集…',
   'lists.quickAdd.placeholder': '項目を入力して Enter',
   'lists.quickAdd.aria': 'このリストに項目を追加',
-  'lists.quickAdd.detailsHint': '重さ・カテゴリ・担当を付けて追加',
+  'lists.quickAdd.detailsHint': '重さ・グループ・担当者を指定して追加',
   'lists.quickAdd.detailsAria': 'すべての詳細を付けて項目を追加',
   'lists.show': '表示',
   'lists.priority.high': '高',
@@ -473,7 +493,7 @@ const messages = {
   },
 
   'lists.item.dialog.body':
-    '名前以外はすべて任意です — 重さを入れると荷物の合計が実際の数字になり、カテゴリでリストがまとまります。',
+    '名前以外は任意です。重さを入れると荷物の合計が正確になり、グループを選ぶと見出しの下にまとまります。',
   'lists.template.dialogBody':
     'テンプレートは以前に保存したリストです。適用するとこの旅行の新しいリストとして複製され、元のリストはそのまま残ります。',
 

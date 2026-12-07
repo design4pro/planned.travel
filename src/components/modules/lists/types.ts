@@ -16,12 +16,19 @@ export interface PersonOption {
 export interface ListItemData {
   readonly id: string
   readonly name: string
+  /** The heading as a string: the mirror of the group's name, or a legacy heading. */
   readonly category: string | null
+  readonly categoryId: string | null
   readonly quantity: number
   readonly weightGrams: number | null
   readonly isDone: boolean
   readonly assignedTo: string | null
   readonly priority: string
+}
+
+export interface ListCategoryData {
+  readonly id: string
+  readonly name: string
 }
 
 export interface ListData {
@@ -31,6 +38,8 @@ export interface ListData {
   readonly colour: string | null
   readonly ownerUserId: string | null
   readonly weightLimitGrams: number | null
+  /** The list's groups in display order. */
+  readonly categories: ReadonlyArray<ListCategoryData>
   readonly items: ReadonlyArray<ListItemData>
 }
 

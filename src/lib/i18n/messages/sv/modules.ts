@@ -380,9 +380,6 @@ const messages = {
   'lists.item.field.label': 'Post',
   'lists.item.field.placeholder': 'Pass',
   'field.category': 'Kategori',
-  'lists.item.field.categoryHint':
-    'Grupperar listan under en rubrik. Valfritt.',
-  'lists.item.field.categoryPlaceholder': 'Dokument',
   'lists.item.field.priority': 'Prioritet',
   'lists.priorityChoice.high': 'Hög — får inte glömmas',
   'lists.priorityChoice.low': 'Låg — om det finns plats',
@@ -442,9 +439,9 @@ const messages = {
   'lists.menu.untickAll': 'Ta bort alla bockar',
   'lists.menu.reset': 'Nollställ för nästa resa',
   'lists.menu.dragOrderLong': 'Byt till en ordning du kan dra i',
-  'lists.menu.groupAgain': 'Gruppera efter kategori igen',
+  'lists.menu.groupAgain': 'Visa i grupper igen',
   'lists.menu.dragOrder': 'Byt till en dragbar ordning',
-  'lists.menu.groupByCategory': 'Gruppera efter kategori',
+  'lists.menu.groupByCategory': 'Visa i grupper',
   'lists.weight.packed': '{weight} packat',
   'lists.weight.packedOver': '{weight} packat — över gränsen',
   'lists.weight.packedOf': '{weight} packat av {limit} tillåtet',
@@ -460,6 +457,28 @@ const messages = {
   'lists.items.todoEmpty.body':
     'Varje post på den här listan är avbockad. Byt till ”{label}” för att se dem.',
   'lists.category.other': 'Allt övrigt',
+  'lists.group.add': 'Lägg till en grupp',
+  'lists.group.addAria': 'Lägg till en grupp i {list}',
+  'lists.group.dialog.addTitle': 'Lägg till en grupp',
+  'lists.group.field.name': 'Gruppens namn',
+  'lists.group.field.namePlaceholder': 'Kläder',
+  'lists.group.error.name': 'Ett gruppnamn är 1 till 60 tecken.',
+  'lists.group.error.duplicate':
+    'Den här listan har redan en grupp med det namnet.',
+  'lists.group.error.ceiling': 'En lista rymmer upp till {max} grupper.',
+  'lists.item.error.ceiling': 'En lista rymmer upp till {max} saker.',
+  'lists.group.toast.added': 'Gruppen har lagts till',
+  'lists.group.toast.addFailed': 'Gruppen lades inte till.',
+  'lists.group.toast.addFailedBody': 'Försök igen om en stund.',
+  'lists.group.empty': 'Inget i den här gruppen än',
+  'lists.group.addItem': 'Lägg till en sak i {name}',
+  'lists.item.field.group': 'Grupp',
+  'lists.item.field.groupHint':
+    'Valfritt. Saker utan grupp hamnar under ”Allt övrigt”.',
+  'lists.item.field.groupNone': 'Ingen grupp',
+  'lists.item.field.groupLegacy':
+    'Ligger nu under ”{heading}”, som inte är en grupp än.',
+  'lists.items.empty.viewerBody': 'Inget har lagts till i den här listan än.',
   'lists.dnd.fallbackName': 'den här posten',
   'lists.dnd.picked': '{name} upplyft.',
   'lists.dnd.dropped': '{name} släppt. Den nya ordningen sparas.',
@@ -467,7 +486,7 @@ const messages = {
   'lists.menu.editItem': 'Redigera posten…',
   'lists.quickAdd.placeholder': 'Skriv en post och tryck på Enter',
   'lists.quickAdd.aria': 'Lägg till en post i den här listan',
-  'lists.quickAdd.detailsHint': 'Lägg till med vikt, kategori eller person',
+  'lists.quickAdd.detailsHint': 'Lägg till med vikt, grupp eller ansvarig',
   'lists.quickAdd.detailsAria': 'Lägg till en post med alla uppgifter',
   'lists.show': 'Visa',
   'lists.priority.high': 'Hög',
@@ -489,7 +508,7 @@ const messages = {
   },
 
   'lists.item.dialog.body':
-    'Allt utom namnet är valfritt — en vikt gör packvikten verklig, och en kategori grupperar listan.',
+    'Allt utom namnet är valfritt — en vikt gör packningens summa verklig och en grupp lägger saken under en rubrik.',
   'lists.template.dialogBody':
     'En mall är en lista du har sparat tidigare. Att tillämpa en kopierar den som en ny lista på den här resan — originalet lämnas i fred.',
 

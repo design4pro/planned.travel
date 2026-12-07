@@ -364,8 +364,6 @@ const messages = {
   'lists.item.field.label': '항목',
   'lists.item.field.placeholder': '여권',
   'field.category': '분류',
-  'lists.item.field.categoryHint': '목록을 제목 아래로 묶습니다. 선택 사항.',
-  'lists.item.field.categoryPlaceholder': '서류',
   'lists.item.field.priority': '우선순위',
   'lists.priorityChoice.high': '높음 — 잊지 말 것',
   'lists.priorityChoice.low': '낮음 — 자리가 남으면',
@@ -425,9 +423,9 @@ const messages = {
   'lists.menu.untickAll': '체크 전부 해제',
   'lists.menu.reset': '다음 여행용으로 초기화',
   'lists.menu.dragOrderLong': '끌어서 옮길 수 있는 순서로 바꾸기',
-  'lists.menu.groupAgain': '다시 분류별로 묶기',
+  'lists.menu.groupAgain': '다시 그룹으로 보기',
   'lists.menu.dragOrder': '끌 수 있는 순서로 바꾸기',
-  'lists.menu.groupByCategory': '분류별로 묶기',
+  'lists.menu.groupByCategory': '그룹으로 보기',
   'lists.weight.packed': '{weight} 챙김',
   'lists.weight.packedOver': '{weight} 챙김 — 한도 초과',
   'lists.weight.packedOf': '{weight} 챙김, 한도 {limit}',
@@ -442,6 +440,30 @@ const messages = {
   'lists.items.todoEmpty.body':
     '이 목록의 항목이 모두 체크되었습니다. ‘{label}’로 바꾸면 보입니다.',
   'lists.category.other': '나머지 전부',
+  'lists.group.add': '그룹 추가',
+  'lists.group.addAria': '{list}에 그룹 추가',
+  'lists.group.dialog.addTitle': '그룹 추가',
+  'lists.group.field.name': '그룹 이름',
+  'lists.group.field.namePlaceholder': '의류',
+  'lists.group.error.name': '그룹 이름은 1~60자입니다.',
+  'lists.group.error.duplicate':
+    '이 목록에는 같은 이름의 그룹이 이미 있습니다.',
+  'lists.group.error.ceiling':
+    '목록 하나에는 그룹을 {max}개까지 둘 수 있습니다.',
+  'lists.item.error.ceiling':
+    '목록 하나에는 항목을 {max}개까지 담을 수 있습니다.',
+  'lists.group.toast.added': '그룹을 추가했습니다',
+  'lists.group.toast.addFailed': '그룹을 추가하지 못했습니다.',
+  'lists.group.toast.addFailedBody': '잠시 후 다시 시도해 주세요.',
+  'lists.group.empty': '이 그룹에는 아직 아무것도 없습니다',
+  'lists.group.addItem': '{name}에 항목 추가',
+  'lists.item.field.group': '그룹',
+  'lists.item.field.groupHint':
+    '선택 사항입니다. 그룹이 없는 항목은 ‘그 밖의 것’에 놓입니다.',
+  'lists.item.field.groupNone': '그룹 없음',
+  'lists.item.field.groupLegacy':
+    '지금은 아직 그룹이 아닌 ‘{heading}’ 아래에 있습니다.',
+  'lists.items.empty.viewerBody': '이 목록에는 아직 추가된 것이 없습니다.',
   'lists.dnd.fallbackName': '이 항목',
   'lists.dnd.picked': '{name}을(를) 집었습니다.',
   'lists.dnd.dropped': '{name}을(를) 놓았습니다. 새 순서를 저장하고 있습니다.',
@@ -449,7 +471,7 @@ const messages = {
   'lists.menu.editItem': '항목 편집…',
   'lists.quickAdd.placeholder': '항목을 쓰고 Enter를 누르세요',
   'lists.quickAdd.aria': '이 목록에 항목 추가',
-  'lists.quickAdd.detailsHint': '무게, 분류, 담당을 넣어 추가',
+  'lists.quickAdd.detailsHint': '무게, 그룹, 담당자를 넣어 추가',
   'lists.quickAdd.detailsAria': '모든 항목 정보를 넣어 추가',
   'lists.show': '보기',
   'lists.priority.high': '높음',
@@ -468,7 +490,7 @@ const messages = {
   },
 
   'lists.item.dialog.body':
-    '이름 말고는 모두 선택 사항입니다 — 무게를 넣으면 짐 총량이 실제 숫자가 되고, 분류를 넣으면 목록이 묶입니다.',
+    '이름 말고는 모두 선택 사항입니다. 무게를 넣으면 짐 총무게가 정확해지고, 그룹을 고르면 제목 아래에 모입니다.',
   'lists.template.dialogBody':
     '템플릿은 전에 저장해 둔 목록입니다. 적용하면 이 여행의 새 목록으로 복사되고, 원본은 그대로 남습니다.',
 

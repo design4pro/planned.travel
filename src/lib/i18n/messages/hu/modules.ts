@@ -384,9 +384,6 @@ const messages = {
   'lists.item.field.label': 'Elem',
   'lists.item.field.placeholder': 'Útlevél',
   'field.category': 'Kategória',
-  'lists.item.field.categoryHint':
-    'Egy cím alá csoportosítja a listát. Nem kötelező.',
-  'lists.item.field.categoryPlaceholder': 'Iratok',
   'lists.item.field.priority': 'Fontosság',
   'lists.priorityChoice.high': 'Magas — el ne felejtsd',
   'lists.priorityChoice.low': 'Alacsony — ha van még hely',
@@ -446,9 +443,9 @@ const messages = {
   'lists.menu.untickAll': 'Minden pipa levétele',
   'lists.menu.reset': 'Visszaállítás a következő útra',
   'lists.menu.dragOrderLong': 'Átváltás olyan sorrendre, amit húzhatsz',
-  'lists.menu.groupAgain': 'Csoportosítás kategória szerint újra',
+  'lists.menu.groupAgain': 'Újra csoportokban',
   'lists.menu.dragOrder': 'Átváltás húzható sorrendre',
-  'lists.menu.groupByCategory': 'Csoportosítás kategória szerint',
+  'lists.menu.groupByCategory': 'Megjelenítés csoportokban',
   'lists.weight.packed': '{weight} bepakolva',
   'lists.weight.packedOver': '{weight} bepakolva — a határ felett',
   'lists.weight.packedOf': '{weight} bepakolva a megengedett {limit}-ból',
@@ -464,6 +461,28 @@ const messages = {
   'lists.items.todoEmpty.body':
     'Ezen a listán minden elem ki van pipálva. Váltsd át erre: „{label}”, és látod őket.',
   'lists.category.other': 'Minden egyéb',
+  'lists.group.add': 'Csoport hozzáadása',
+  'lists.group.addAria': 'Csoport hozzáadása ehhez: {list}',
+  'lists.group.dialog.addTitle': 'Csoport hozzáadása',
+  'lists.group.field.name': 'Csoport neve',
+  'lists.group.field.namePlaceholder': 'Ruházat',
+  'lists.group.error.name': 'A csoportnév 1–60 karakter hosszú.',
+  'lists.group.error.duplicate': 'Ezen a listán már van ilyen nevű csoport.',
+  'lists.group.error.ceiling': 'Egy listán legfeljebb {max} csoport lehet.',
+  'lists.item.error.ceiling': 'Egy listán legfeljebb {max} tétel lehet.',
+  'lists.group.toast.added': 'Csoport hozzáadva',
+  'lists.group.toast.addFailed': 'A csoportot nem sikerült hozzáadni.',
+  'lists.group.toast.addFailedBody': 'Próbáld újra egy pillanat múlva.',
+  'lists.group.empty': 'Ebben a csoportban még nincs semmi',
+  'lists.group.addItem': 'Tétel hozzáadása ehhez: {name}',
+  'lists.item.field.group': 'Csoport',
+  'lists.item.field.groupHint':
+    'Nem kötelező. A csoport nélküli tételek a „Minden más” alá kerülnek.',
+  'lists.item.field.groupNone': 'Nincs csoport',
+  'lists.item.field.groupLegacy':
+    'Most a(z) „{heading}” alatt van, amely még nem csoport.',
+  'lists.items.empty.viewerBody':
+    'Ehhez a listához még nem adtak hozzá semmit.',
   'lists.dnd.fallbackName': 'ezt az elemet',
   'lists.dnd.picked': '{name} felvéve.',
   'lists.dnd.dropped': '{name} letéve. Az új sorrend mentése folyamatban.',
@@ -471,8 +490,7 @@ const messages = {
   'lists.menu.editItem': 'Elem szerkesztése…',
   'lists.quickAdd.placeholder': 'Írj be egy elemet, és nyomj Entert',
   'lists.quickAdd.aria': 'Elem hozzáadása ehhez a listához',
-  'lists.quickAdd.detailsHint':
-    'Hozzáadás súllyal, kategóriával vagy személlyel',
+  'lists.quickAdd.detailsHint': 'Hozzáadás súllyal, csoporttal vagy felelőssel',
   'lists.quickAdd.detailsAria': 'Elem hozzáadása minden részletével',
   'lists.show': 'Megjelenítés',
   'lists.priority.high': 'Magas',
@@ -494,7 +512,7 @@ const messages = {
   },
 
   'lists.item.dialog.body':
-    'A nevén kívül minden opcionális — a súllyal a csomag összege valóságos lesz, a kategóriával pedig csoportokba rendeződik a lista.',
+    'A néven kívül minden elhagyható — a súlytól lesz valós a csomag összsúlya, a csoport pedig címsor alá teszi a tételt.',
   'lists.template.dialogBody':
     'A sablon egy korábban elmentett listád. Ha alkalmazod, új listaként másolódik erre az útra — az eredeti érintetlen marad.',
 

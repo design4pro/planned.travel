@@ -27,21 +27,25 @@ import {
   SquareCheck,
   Trash2,
 } from 'lucide-react'
-import { Badge, EmptyState, IconButton, Tooltip } from '#/components/ui'
+import { Badge, Button, EmptyState, IconButton, Tooltip } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { paintFor } from '#/lib/swatches'
 import { useTranslate } from '#/lib/i18n'
+import { MAX_ITEMS_PER_LIST, canAddGroup } from '#/lib/lists/limits'
 import { useKeyboardCodeFallback } from '#/lib/dnd-keyboard'
 import { ModulePanel, RowMenu, moveItem } from '../shared'
 import {
-  groupByCategory,
+  groupItems,
   isUngrouped,
+  legacyHeadings,
   listKindLabel,
   matchesFilter,
   progressOf,
   selectAllState,
 } from './list-utils'
-import { ItemRow } from './item-row'
+import { GroupDialog } from './group-dialog'
+import { CategorySection } from './category-section'
+import { ItemRow, ROW_DIVIDER } from './item-row'
 import { ListToolbar } from './list-toolbar'
 import { InlineItemComposer } from './item-composer'
 
@@ -82,8 +86,6 @@ function nameFor(
   )
 }
 
-const ROW_DIVIDER = 'not-last:border-b not-last:border-edge-faint'
-
 /* -------------------------------------------------------------------- panel */
 
 interface ListPanelProps {
@@ -104,7 +106,8 @@ interface ListPanelProps {
   ) => Promise<void>
   readonly onEditList: () => void
   readonly onEditItem: (item: ListItemData) => void
-  readonly onAddItem: () => void
+  /** Opens the item dialog, with a group preselected when one is named. */
+  readonly onAddItem: (categoryId?: string) => void
   readonly onAssign: (item: ListItemData, userId: string) => void
   readonly onResetList: () => void
   readonly onDeleteList: () => void
@@ -116,6 +119,7 @@ export function ListPanel(props: ListPanelProps) {
   const Icon = iconFor(list.kind)
 
   const [mode, setMode] = useState<'grouped' | 'order'>('grouped')
+  const [addingGroup, setAddingGroup] = useState(false)
 
   /** Every item with its rendered tick and the order actually being shown. */
   const rendered = useMemo<Array<RenderedItem>>(() => {
@@ -133,17 +137,43 @@ export function ListPanel(props: ListPanelProps) {
   }, [list.items, props.orderOverride, tickOverride])
 
   const progress = progressOf(rendered)
-  const groups = useMemo(() => groupByCategory(rendered), [rendered])
+  const groups = useMemo(
+    () => groupItems(list.categories, rendered),
+    [list.categories, rendered],
+  )
   const t = useTranslate()
   const hasCategories = !isUngrouped(groups)
   // The body asks for a tick, which a reader who may not write cannot give.
   const doneEmptyBody = canWrite
     ? t('modules.lists.items.doneEmpty.body')
     : undefined
-  const showGroups = hasCategories && mode === 'grouped'
+  // With no rows there is nothing to drag, and the groups are all there is to draw.
+  const showGroups =
+    hasCategories && (mode === 'grouped' || rendered.length === 0)
+  const listEmpty = rendered.length === 0 && list.categories.length === 0
+  const groupsFull = !canAddGroup(
+    list.categories.length,
+    legacyHeadings(rendered).length,
+  )
+  /** A new group is only visible in grouped mode. */
+  function openAddGroup(): void {
+    setMode('grouped')
+    setAddingGroup(true)
+  }
 
   const visible = rendered.filter((item) => matchesFilter(item.isDone, filter))
   const allState = selectAllState(rendered)
+  // A group with no rows at all is drawn under every filter: it has nothing for one to hide.
+  const sections = showGroups
+    ? groups.flatMap((group) => {
+        const rows = group.items.filter((item) =>
+          matchesFilter(item.isDone, filter),
+        )
+        return rows.length > 0 || group.items.length === 0
+          ? [{ group, rows }]
+          : []
+      })
+    : []
   const menuItems: ReadonlyArray<RowMenuItem> = [
     {
       label: t('modules.lists.menu.editList'),
@@ -221,7 +251,7 @@ export function ListPanel(props: ListPanelProps) {
               {nameFor(people, list.ownerUserId, t).split(' ')[0]}
             </Badge>
           )}
-          {hasCategories && canWrite ? (
+          {hasCategories && canWrite && rendered.length > 0 ? (
             <Tooltip
               content={
                 showGroups
@@ -256,31 +286,56 @@ export function ListPanel(props: ListPanelProps) {
           ) : null}
         </>
       }
-      toolbar={<ListToolbar list={list} progress={progress} />}
+      toolbar={
+        <ListToolbar
+          list={list}
+          progress={progress}
+          onAddGroup={canWrite && !listEmpty ? openAddGroup : undefined}
+          groupsFull={groupsFull}
+        />
+      }
       flush
       footer={
         canWrite ? (
           <InlineItemComposer
             tripId={props.tripId}
             listId={list.id}
-            onOpenFullForm={props.onAddItem}
+            full={rendered.length >= MAX_ITEMS_PER_LIST}
+            onOpenFullForm={() => props.onAddItem()}
           />
         ) : undefined
       }
     >
-      {rendered.length === 0 ? (
-        <div className="px-5 py-8">
+      {listEmpty ? (
+        <div className="m-3 rounded-md bg-surface-2 px-5 py-8">
           <EmptyState
             size="sm"
             icon={<Icon />}
             title={t('modules.lists.items.empty.title')}
-            // The body points at the composer below, which a reader who may not write is not given.
+            // The writer's body points at the composer below, which a reader is not given.
             description={
-              canWrite ? t('modules.lists.items.empty.body') : undefined
+              canWrite
+                ? t('modules.lists.items.empty.body')
+                : t('modules.lists.items.empty.viewerBody')
+            }
+            action={
+              canWrite ? (
+                <Button
+                  variant="subtle"
+                  size="sm"
+                  shape="pill"
+                  aria-label={t('modules.lists.group.addAria', {
+                    list: list.name,
+                  })}
+                  onClick={openAddGroup}
+                >
+                  {t('modules.lists.group.add')}
+                </Button>
+              ) : undefined
             }
           />
         </div>
-      ) : visible.length === 0 ? (
+      ) : (showGroups ? sections.length : visible.length) === 0 ? (
         <div className="px-5 py-8">
           <EmptyState
             size="sm"
@@ -301,42 +356,20 @@ export function ListPanel(props: ListPanelProps) {
         </div>
       ) : showGroups ? (
         <div className="flex flex-col">
-          {groups.map((group) => {
-            const rows = group.items.filter((item) =>
-              matchesFilter(item.isDone, filter),
-            )
-            if (rows.length === 0) {
-              return null
-            }
-            return (
-              <section key={group.category ?? '__loose'} className="min-w-0">
-                <h3 className="flex items-baseline gap-2 border-b border-edge-faint bg-surface-2/50 px-5 py-1.5 text-micro font-semibold tracking-label text-ink-3 uppercase">
-                  <span className="truncate">
-                    {group.category ?? t('modules.lists.category.other')}
-                  </span>
-                  <span className="shrink-0 tabular-nums text-ink-4">
-                    {group.items.filter((item) => item.isDone).length}/
-                    {group.items.length}
-                  </span>
-                </h3>
-                <ul>
-                  {rows.map((item) => (
-                    <li key={item.id} className={ROW_DIVIDER}>
-                      <ItemRow
-                        item={item}
-                        people={people}
-                        canWrite={canWrite}
-                        onTick={(next) => void props.onTick([item.id], next)}
-                        onEdit={() => props.onEditItem(item)}
-                        onDelete={() => props.onDeleteItem(item)}
-                        onAssign={(userId) => props.onAssign(item, userId)}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )
-          })}
+          {sections.map(({ group, rows }) => (
+            <CategorySection
+              key={group.key}
+              group={group}
+              rows={rows}
+              people={people}
+              canWrite={canWrite}
+              onAddItem={props.onAddItem}
+              onTick={props.onTick}
+              onEditItem={props.onEditItem}
+              onDeleteItem={props.onDeleteItem}
+              onAssign={props.onAssign}
+            />
+          ))}
         </div>
       ) : (
         <SortableItems
@@ -352,6 +385,17 @@ export function ListPanel(props: ListPanelProps) {
           onAssign={props.onAssign}
         />
       )}
+      {addingGroup && canWrite ? (
+        <GroupDialog
+          tripId={props.tripId}
+          listId={list.id}
+          takenNames={[
+            ...list.categories.map((category) => category.name),
+            ...legacyHeadings(rendered),
+          ]}
+          onOpenChange={setAddingGroup}
+        />
+      ) : null}
     </ModulePanel>
   )
 }
