@@ -1402,6 +1402,30 @@ const messages = {
   'collections.status.planned': 'Gepland',
   'collections.status.visited': 'Bezocht',
   'collections.status.rejected': 'Afgewezen',
+  'collections.sharing.everyone': 'Iedereen in deze werkruimte',
+  'collections.sharing.onlyYou': 'Alleen jij',
+  'collections.sharing.button': 'Wijzig wie deze verzameling kan zien',
+  'collections.sharing.title': 'Wie deze verzameling kan zien',
+  'collections.sharing.everyone.body':
+    'Leden kunnen de verzameling bekijken en plaatsen toevoegen, bewerken en labelen. De eigenaar of een beheerder kan ze verwijderen.',
+  'collections.sharing.onlyYou.body':
+    'Niemand anders in deze werkruimte kan deze verzameling of de plaatsen erin zien.',
+  'collections.sharing.removers':
+    'Alleen de eigenaar of een beheerder kan plaatsen verwijderen of de verzameling wissen.',
+  'collections.sharing.warning': {
+    one: '{count} plaats die door iemand anders is bewaard, is voor die persoon niet meer zichtbaar. Als je weer deelt, verschijnt die opnieuw.',
+    other:
+      '{count} plaatsen die door anderen zijn bewaard, zijn voor hen niet meer zichtbaar. Als je weer deelt, verschijnen ze opnieuw.',
+  },
+  'collections.sharing.save': 'Opslaan',
+  'collections.sharing.saved': 'Delen bijgewerkt.',
+  'collections.sharing.failed':
+    'We konden niet wijzigen wie deze verzameling kan zien. Er is niets veranderd.',
+  'collections.sharing.unconfirmed':
+    'We konden niet bevestigen dat dit is opgeslagen. Controleer de verzameling voordat je het opnieuw probeert.',
+  'collections.sharing.loadFailed': 'We konden de deelinstellingen niet laden.',
+  'collections.page.owner': 'Eigenaar: {name}',
+  'collections.page.ownerLeft': 'Eigenaar: een voormalig lid',
   'collections.empty.title': 'Hier zijn nog geen plaatsen opgeslagen',
   'collections.empty.body':
     'Sla een plaats op vanaf de kaart, uit een andere reis of uit een aanbeveling om die aan deze verzameling toe te voegen.',

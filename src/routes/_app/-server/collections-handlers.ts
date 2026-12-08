@@ -1,8 +1,11 @@
 import { z } from 'zod'
 import { foldLabelName } from '#/lib/collections/labels'
+import { AUDIT_ACTIONS, trail } from '#/server/audit/trail'
 import { isUniqueConstraintViolation } from '#/server/repos/context'
 import {
   CollectionLabelLimitError,
+  collectionSharingSummary,
+  setCollectionSharing,
   createLabel,
   deleteLabel,
   listLabels,
@@ -19,6 +22,7 @@ import {
   collectionIdSchema,
   deleteCollectionSchema,
   setPlaceStatusSchema,
+  setSharingSchema,
   createLabelSchema,
   updateLabelSchema,
   deleteLabelSchema,
@@ -60,7 +64,35 @@ export async function deleteCollectionResult(
     }).parse(confirmName)
   }
   await deleteCollectionConfirmed(scope, collectionId, confirmName)
+  await trail(scope, {
+    action: AUDIT_ACTIONS.COLLECTION_DELETED,
+    entityType: 'collection',
+    entityId: collectionId,
+    metadata: { places: summary.places },
+  })
   return { ok: true }
+}
+export async function loadSharingResult(
+  input: z.infer<typeof collectionIdSchema>,
+) {
+  const { collectionId } = collectionIdSchema.parse(input)
+  return collectionSharingSummary(await appScope(), collectionId)
+}
+export async function setSharingResult(
+  input: z.infer<typeof setSharingSchema>,
+) {
+  const values = setSharingSchema.parse(input)
+  const scope = await appScope()
+  const { from, to } = await setCollectionSharing(scope, values)
+  if (from !== to) {
+    await trail(scope, {
+      action: AUDIT_ACTIONS.COLLECTION_SHARING_CHANGED,
+      entityType: 'collection',
+      entityId: values.collectionId,
+      metadata: { from, to },
+    })
+  }
+  return { visibility: to }
 }
 export async function setPlaceStatusResult(
   input: z.infer<typeof setPlaceStatusSchema>,

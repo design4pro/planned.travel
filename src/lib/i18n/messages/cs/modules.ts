@@ -1465,6 +1465,32 @@ const messages = {
   'collections.status.planned': 'Naplánováno',
   'collections.status.visited': 'Navštíveno',
   'collections.status.rejected': 'Zamítnuto',
+  'collections.sharing.everyone': 'Všichni v tomto pracovním prostoru',
+  'collections.sharing.onlyYou': 'Jen vy',
+  'collections.sharing.button': 'Změnit, kdo tuto sbírku vidí',
+  'collections.sharing.title': 'Kdo tuto sbírku vidí',
+  'collections.sharing.everyone.body':
+    'Členové mohou sbírku zobrazit a přidávat, upravovat a štítkovat místa. Odebrat je může vlastník nebo správce.',
+  'collections.sharing.onlyYou.body':
+    'Nikdo jiný v tomto pracovním prostoru tuto sbírku ani její místa neuvidí.',
+  'collections.sharing.removers':
+    'Pouze vlastník nebo správce může odebírat místa nebo sbírku smazat.',
+  'collections.sharing.warning': {
+    one: '{count} místo uložené někým jiným pro něj přestane být viditelné. Po opětovném sdílení se znovu zobrazí.',
+    few: '{count} místa uložená jinými lidmi pro ně přestanou být viditelná. Po opětovném sdílení se znovu zobrazí.',
+    many: '{count} místa uloženého jinými lidmi pro ně přestane být viditelné. Po opětovném sdílení se znovu zobrazí.',
+    other:
+      '{count} míst uložených jinými lidmi pro ně přestane být viditelných. Po opětovném sdílení se znovu zobrazí.',
+  },
+  'collections.sharing.save': 'Uložit',
+  'collections.sharing.saved': 'Sdílení bylo aktualizováno.',
+  'collections.sharing.failed':
+    'Nepodařilo se změnit, kdo tuto sbírku vidí. Nic se nezměnilo.',
+  'collections.sharing.unconfirmed':
+    'Uložení se nepodařilo potvrdit. Před dalším pokusem sbírku zkontrolujte.',
+  'collections.sharing.loadFailed': 'Nastavení sdílení se nepodařilo načíst.',
+  'collections.page.owner': 'Vlastník: {name}',
+  'collections.page.ownerLeft': 'Vlastník: bývalý člen',
   'collections.empty.title': 'Zatím tu nejsou uložená místa',
   'collections.empty.body':
     'Uložte místo z mapy, jiné cesty nebo doporučení a přidá se do této sbírky.',

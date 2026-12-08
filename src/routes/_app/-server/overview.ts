@@ -14,13 +14,13 @@ import {
   assignableRoles,
   countAuditActions,
   countFavourites,
+  countCollectionsAgainstPlan,
   countQuotaJourneys,
   countUnread,
   getAtlasSummary,
   getDashboardSummary,
   getOrganization,
   listAuditLog,
-  listCollectionsWithCounts,
   listMemberProfiles,
   listNotifications,
   listPendingInvitationProfiles,
@@ -652,7 +652,7 @@ export const loadAdmin = createServerFn({ method: 'GET' }).handler(
       listPendingInvitationProfiles(scope),
       listAuditLog(scope, { limit: 25 }),
       countAuditActions(scope, { limit: 8 }),
-      listCollectionsWithCounts(scope),
+      countCollectionsAgainstPlan(scope),
       countQuotaJourneys(scope),
       placesMeter(scope),
     ])
@@ -690,7 +690,7 @@ export const loadAdmin = createServerFn({ method: 'GET' }).handler(
         },
         {
           metric: 'collections',
-          used: collections.length,
+          used: collections,
           limit: overTheWire(quotas.limits.collections),
         },
         {

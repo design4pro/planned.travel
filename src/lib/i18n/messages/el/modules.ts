@@ -1418,6 +1418,31 @@ const messages = {
   'collections.status.planned': 'Προγραμματισμένο',
   'collections.status.visited': 'Επισκεφθήκατε',
   'collections.status.rejected': 'Απορρίφθηκε',
+  'collections.sharing.everyone': 'Όλοι σε αυτόν τον χώρο εργασίας',
+  'collections.sharing.onlyYou': 'Μόνο εσείς',
+  'collections.sharing.button': 'Αλλαγή του ποιος βλέπει αυτήν τη συλλογή',
+  'collections.sharing.title': 'Ποιος βλέπει αυτήν τη συλλογή',
+  'collections.sharing.everyone.body':
+    'Τα μέλη μπορούν να δουν τη συλλογή και να προσθέσουν, να επεξεργαστούν και να επισημάνουν μέρη. Ο κάτοχος ή ένας διαχειριστής μπορεί να τα αφαιρέσει.',
+  'collections.sharing.onlyYou.body':
+    'Κανείς άλλος σε αυτόν τον χώρο εργασίας δεν μπορεί να δει αυτήν τη συλλογή ή τα μέρη της.',
+  'collections.sharing.removers':
+    'Μόνο ο κάτοχος ή ένας διαχειριστής μπορεί να αφαιρέσει μέρη ή να διαγράψει τη συλλογή.',
+  'collections.sharing.warning': {
+    one: '{count} μέρος που αποθήκευσε κάποιος άλλος δεν θα του είναι πλέον ορατό. Αν επαναφέρετε την κοινή χρήση, θα εμφανιστεί ξανά.',
+    other:
+      '{count} μέρη που αποθήκευσαν άλλοι δεν θα τους είναι πλέον ορατά. Αν επαναφέρετε την κοινή χρήση, θα εμφανιστούν ξανά.',
+  },
+  'collections.sharing.save': 'Αποθήκευση',
+  'collections.sharing.saved': 'Η κοινή χρήση ενημερώθηκε.',
+  'collections.sharing.failed':
+    'Δεν ήταν δυνατή η αλλαγή του ποιος βλέπει τη συλλογή. Δεν άλλαξε τίποτα.',
+  'collections.sharing.unconfirmed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αποθήκευσης. Ελέγξτε τη συλλογή πριν δοκιμάσετε ξανά.',
+  'collections.sharing.loadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων κοινής χρήσης.',
+  'collections.page.owner': 'Κάτοχος: {name}',
+  'collections.page.ownerLeft': 'Κάτοχος: πρώην μέλος',
   'collections.empty.title': 'Δεν υπάρχουν αποθηκευμένα μέρη ακόμη',
   'collections.empty.body':
     'Αποθηκεύστε ένα μέρος από τον χάρτη, άλλο ταξίδι ή μια πρόταση για να προστεθεί στη συλλογή.',

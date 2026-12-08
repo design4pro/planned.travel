@@ -5,6 +5,11 @@
  * A collection place is a **copy**, not a reference: it keeps `sourceTripId` / `sourcePlaceId` for
  * provenance but survives the deletion of the trip it came from, which is the whole point of saving
  * something for later.
+ *
+ * Who may read: every member for a workspace collection, the owner alone for any other
+ * ({@link readableCollectionFilter}). Every read, and every write that names a collection, a place or
+ * a label, goes through that rule, and a collection the caller cannot read raises the same
+ * `NotFoundError` as a foreign id, workspace admins included. A new reader or writer joins the rule.
  */
 
 import {
@@ -13,11 +18,14 @@ import {
   count,
   desc,
   eq,
+  exists,
   inArray,
   like,
   ne,
+  not,
   notExists,
   or,
+  sql,
 } from 'drizzle-orm'
 import { z } from 'zod'
 import {
@@ -25,8 +33,12 @@ import {
   MAX_LABELS_PER_PLACE,
 } from '#/lib/collections/labels'
 import {
+  SHARING_CHOICES,
+  WORKSPACE_AUDIENCES,
+  sharingOf,
+} from '#/lib/collections/sharing'
+import {
   COLLECTION_PLACE_STATUSES,
-  COLLECTION_VISIBILITIES,
   PLACE_SOURCES,
   collectionLabels,
   collectionPlaceLabels,
@@ -35,6 +47,7 @@ import {
 } from '#/server/db/schema'
 import {
   allOf,
+  anyOf,
   assertQuota,
   createTenantRepository,
   createTenantTableAccess,
@@ -42,6 +55,7 @@ import {
 } from './base'
 import { runBatch } from './batch'
 import { categoriesRepository } from './categories'
+import { stillInWorkspace } from './members'
 import {
   ForbiddenError,
   NotFoundError,
@@ -66,6 +80,9 @@ import {
   latitudeSchema,
   longitudeSchema,
 } from './validation'
+import type { SQL } from 'drizzle-orm'
+import type { SQLiteColumn } from 'drizzle-orm/sqlite-core'
+import type { CollectionSharing } from '#/lib/collections/sharing'
 import type {
   Collection,
   CollectionLabel,
@@ -103,7 +120,8 @@ export const createCollectionInput = z.object({
   colour: colourSchema.optional(),
   icon: shortTextSchema.min(1).optional(),
   coverImageUrl: urlSchema.nullish(),
-  visibility: z.enum(COLLECTION_VISIBILITIES).optional(),
+  // A collection starts shared; `setCollectionSharing` is the only writer of any other audience.
+  visibility: z.literal('organization').optional(),
   sortOrder: sortOrderSchema.optional(),
 })
 export type CreateCollectionInput = z.infer<typeof createCollectionInput>
@@ -115,7 +133,6 @@ export const updateCollectionInput = z.object({
   colour: colourSchema.optional(),
   icon: shortTextSchema.min(1).optional(),
   coverImageUrl: urlSchema.nullish(),
-  visibility: z.enum(COLLECTION_VISIBILITIES).optional(),
   sortOrder: sortOrderSchema.optional(),
 })
 export type UpdateCollectionInput = z.infer<typeof updateCollectionInput>
@@ -181,6 +198,89 @@ export class CollectionLabelLimitError extends RepositoryError {
   }
 }
 
+export const setCollectionSharingInput = z.object({
+  collectionId: idSchema,
+  visibility: z.enum(SHARING_CHOICES),
+})
+export type SetCollectionSharingInput = z.infer<
+  typeof setCollectionSharingInput
+>
+
+/* -------------------------------------------------------------------------------------------------
+ * Who may read
+ * ---------------------------------------------------------------------------------------------- */
+
+function sharedWithWorkspace(): SQL {
+  return inArray(collections.visibility, [...WORKSPACE_AUDIENCES])
+}
+
+/** The collections the caller may read. Fails closed: see {@link WORKSPACE_AUDIENCES}. */
+function readableCollectionFilter(scope: TenantScope): SQL {
+  return anyOf(
+    sharedWithWorkspace(),
+    eq(collections.ownerUserId, scope.ctx.userId),
+  )
+}
+
+/** {@link readableCollectionFilter} for a row that names its collection by id: a place, a label. */
+function inReadableCollection(
+  scope: TenantScope,
+  collectionId: SQLiteColumn,
+): SQL {
+  return exists(
+    scope.db
+      .select({ present: sql`1` })
+      .from(collections)
+      .where(
+        tenantFilter(
+          scope,
+          collections,
+          eq(collections.id, collectionId),
+          readableCollectionFilter(scope),
+        ),
+      ),
+  )
+}
+
+function readableCollection(scope: TenantScope, collectionId: string): SQL {
+  return allOf(
+    eq(collections.id, collectionId),
+    readableCollectionFilter(scope),
+  )
+}
+
+function readablePlace(scope: TenantScope, collectionPlaceId: string): SQL {
+  return allOf(
+    eq(collectionPlaces.id, collectionPlaceId),
+    inReadableCollection(scope, collectionPlaces.collectionId),
+  )
+}
+
+/** A label is addressed by id **and** collection, so a sibling collection's id is not found. */
+function readableLabel(
+  scope: TenantScope,
+  collectionId: string,
+  labelId: string,
+): SQL {
+  return allOf(
+    eq(collectionLabels.id, labelId),
+    eq(collectionLabels.collectionId, collectionId),
+    inReadableCollection(scope, collectionLabels.collectionId),
+  )
+}
+
+/** A collection the caller may read, or the `NotFoundError` a foreign tenant's id raises. */
+export async function requireReadableCollection(
+  scope: TenantScope,
+  collectionId: string,
+): Promise<Collection> {
+  const collection = await getCollection(scope, collectionId)
+  if (collection === null) {
+    throw new NotFoundError('collection', collectionId)
+  }
+  return collection
+}
+
 /* -------------------------------------------------------------------------------------------------
  * Slugs
  * ---------------------------------------------------------------------------------------------- */
@@ -215,6 +315,7 @@ export async function listCollections(
   scope: TenantScope,
 ): Promise<Array<Collection>> {
   return collectionsRepository.findMany(scope, {
+    where: readableCollectionFilter(scope),
     orderBy: [asc(collections.sortOrder), desc(collections.updatedAt)],
   })
 }
@@ -223,14 +324,20 @@ export async function getCollection(
   scope: TenantScope,
   collectionId: string,
 ): Promise<Collection | null> {
-  return collectionsRepository.findById(scope, collectionId)
+  return collectionsRepository.findOne(
+    scope,
+    readableCollection(scope, collectionId),
+  )
 }
 
 export async function getCollectionBySlug(
   scope: TenantScope,
   slug: string,
 ): Promise<Collection | null> {
-  return collectionsRepository.findOne(scope, eq(collections.slug, slug))
+  return collectionsRepository.findOne(
+    scope,
+    allOf(eq(collections.slug, slug), readableCollectionFilter(scope)),
+  )
 }
 
 export interface CollectionSummary extends Collection {
@@ -247,7 +354,13 @@ export async function listCollectionsWithCounts(
     scope.db
       .select({ collectionId: collectionPlaces.collectionId, value: count() })
       .from(collectionPlaces)
-      .where(tenantFilter(scope, collectionPlaces))
+      .where(
+        tenantFilter(
+          scope,
+          collectionPlaces,
+          inReadableCollection(scope, collectionPlaces.collectionId),
+        ),
+      )
       .groupBy(collectionPlaces.collectionId),
     scope.db
       .select({ collectionId: collectionPlaces.collectionId, value: count() })
@@ -257,6 +370,7 @@ export async function listCollectionsWithCounts(
           scope,
           collectionPlaces,
           eq(collectionPlaces.status, 'visited'),
+          inReadableCollection(scope, collectionPlaces.collectionId),
         ),
       )
       .groupBy(collectionPlaces.collectionId),
@@ -305,6 +419,7 @@ export async function listCollectionPlaces(
   return collectionPlacesRepository.findMany(scope, {
     where: and(
       eq(collectionPlaces.collectionId, options.collectionId),
+      inReadableCollection(scope, collectionPlaces.collectionId),
       options.status ? eq(collectionPlaces.status, options.status) : undefined,
       options.countryCode
         ? eq(collectionPlaces.countryCode, options.countryCode)
@@ -327,7 +442,10 @@ export async function listLabels(
   collectionId: string,
 ): Promise<Array<CollectionLabel>> {
   return collectionLabelsRepository.findMany(scope, {
-    where: eq(collectionLabels.collectionId, collectionId),
+    where: allOf(
+      eq(collectionLabels.collectionId, collectionId),
+      inReadableCollection(scope, collectionLabels.collectionId),
+    ),
     orderBy: [asc(collectionLabels.sortOrder), asc(collectionLabels.name)],
   })
 }
@@ -367,6 +485,31 @@ export async function listCollectionPlacesWithLabels(
  * Writes
  * ---------------------------------------------------------------------------------------------- */
 
+/**
+ * A collection nobody can read or delete: not shared with the workspace, and its owner holds no
+ * `member` row. The first half is the exact negation of the read rule's workspace half, so the quota
+ * exemption cannot drift from it.
+ */
+function strandedCollectionFilter(scope: TenantScope): SQL {
+  return allOf(
+    not(sharedWithWorkspace()),
+    not(stillInWorkspace(scope, collections.ownerUserId)),
+  )
+}
+
+/**
+ * The number the collections quota is enforced against, and the one the admin meter reports. It
+ * counts what the workspace holds, not what the caller can read, less the stranded collections.
+ */
+export function countCollectionsAgainstPlan(
+  scope: TenantScope,
+): Promise<number> {
+  return collectionsRepository.count(
+    scope,
+    not(strandedCollectionFilter(scope)),
+  )
+}
+
 export async function createCollection(
   scope: TenantScope,
   input: CreateCollectionInput,
@@ -375,7 +518,7 @@ export async function createCollection(
   await assertQuota(
     scope,
     'collections',
-    await collectionsRepository.count(scope),
+    await countCollectionsAgainstPlan(scope),
   )
   const slug = await reserveSlug(scope, values.slug ?? values.name)
   return collectionsRepository.insert(scope, {
@@ -399,10 +542,7 @@ export async function requireOwnedCollection(
   scope: TenantScope,
   collectionId: string,
 ): Promise<Collection> {
-  const collection = await collectionsRepository.requireById(
-    scope,
-    collectionId,
-  )
+  const collection = await requireReadableCollection(scope, collectionId)
   if (!canManageCollection(scope, collection)) {
     throw new ForbiddenError('manage this collection', ['owner', 'admin'])
   }
@@ -438,10 +578,67 @@ export async function updateCollection(
     values.slug === undefined || values.slug === existing.slug
       ? undefined
       : await reserveSlug(scope, values.slug, collectionId)
-  return collectionsRepository.requireUpdate(scope, collectionId, {
-    ...values,
-    ...(slug === undefined ? {} : { slug }),
-  })
+  const [updated] = await collectionsRepository.updateWhere(
+    scope,
+    readableCollection(scope, collectionId),
+    { ...values, ...(slug === undefined ? {} : { slug }) },
+  )
+  if (!updated) {
+    throw new NotFoundError('collection', collectionId)
+  }
+  return updated
+}
+
+export interface CollectionSharingSummary {
+  readonly visibility: CollectionSharing
+  readonly isOwner: boolean
+  /** Places in the collection saved by somebody other than its owner. */
+  readonly othersPlaces: number
+}
+
+export async function collectionSharingSummary(
+  scope: TenantScope,
+  collectionId: string,
+): Promise<CollectionSharingSummary> {
+  const collection = await requireReadableCollection(scope, collectionId)
+  const othersPlaces = await collectionPlacesRepository.count(
+    scope,
+    allOf(
+      eq(collectionPlaces.collectionId, collectionId),
+      ne(collectionPlaces.savedBy, collection.ownerUserId),
+      inReadableCollection(scope, collectionPlaces.collectionId),
+    ),
+  )
+  return {
+    visibility: sharingOf(collection.visibility),
+    isOwner: collection.ownerUserId === scope.ctx.userId,
+    othersPlaces,
+  }
+}
+
+/**
+ * The only writer of a collection's audience, and the owner's alone: an admin who could make a
+ * departed owner's collection private would make it unreadable by everyone. Nothing is deleted.
+ * `from` is the stored value before the write, for the audit trail.
+ */
+export async function setCollectionSharing(
+  scope: TenantScope,
+  input: SetCollectionSharingInput,
+): Promise<{ readonly from: string; readonly to: CollectionSharing }> {
+  const { collectionId, visibility } = setCollectionSharingInput.parse(input)
+  const collection = await requireReadableCollection(scope, collectionId)
+  if (collection.ownerUserId !== scope.ctx.userId) {
+    throw new ForbiddenError('change who can see this collection', ['owner'])
+  }
+  await collectionsRepository.updateWhere(
+    scope,
+    allOf(
+      eq(collections.id, collectionId),
+      eq(collections.ownerUserId, scope.ctx.userId),
+    ),
+    { visibility },
+  )
+  return { from: collection.visibility, to: visibility }
 }
 
 export async function deleteCollection(
@@ -449,7 +646,13 @@ export async function deleteCollection(
   collectionId: string,
 ): Promise<void> {
   await requireOwnedCollection(scope, collectionId)
-  await collectionsRepository.requireRemove(scope, collectionId)
+  const removed = await collectionsRepository.removeWhere(
+    scope,
+    readableCollection(scope, collectionId),
+  )
+  if (!removed) {
+    throw new NotFoundError('collection', collectionId)
+  }
 }
 
 export async function deleteCollectionConfirmed(
@@ -472,7 +675,7 @@ export async function deleteCollectionConfirmed(
   const removed = await collectionsRepository.removeWhere(
     scope,
     allOf(
-      eq(collections.id, collectionId),
+      readableCollection(scope, collectionId),
       or(
         confirmName === undefined
           ? undefined
@@ -489,7 +692,7 @@ export async function addCollectionPlace(
   input: AddCollectionPlaceInput,
 ): Promise<CollectionPlace> {
   const values = addCollectionPlaceInput.parse(input)
-  await collectionsRepository.requireById(scope, values.collectionId)
+  await requireReadableCollection(scope, values.collectionId)
   if (values.categoryId) {
     await categoriesRepository.requireById(scope, values.categoryId)
   }
@@ -508,7 +711,10 @@ async function nextCollectionPlaceSortOrder(
   collectionId: string,
 ): Promise<number> {
   const rows = await collectionPlacesRepository.findMany(scope, {
-    where: eq(collectionPlaces.collectionId, collectionId),
+    where: allOf(
+      eq(collectionPlaces.collectionId, collectionId),
+      inReadableCollection(scope, collectionPlaces.collectionId),
+    ),
     orderBy: [desc(collectionPlaces.sortOrder)],
     limit: 1,
   })
@@ -523,7 +729,7 @@ export async function saveTripPlaceToCollection(
   scope: TenantScope,
   input: { readonly collectionId: string; readonly placeId: string },
 ): Promise<CollectionPlace> {
-  const collection = await collectionsRepository.requireById(
+  const collection = await requireReadableCollection(
     scope,
     idSchema.parse(input.collectionId),
   )
@@ -566,11 +772,23 @@ export async function updateCollectionPlace(
   if (values.categoryId) {
     await categoriesRepository.requireById(scope, values.categoryId)
   }
-  return collectionPlacesRepository.requireUpdate(
+  return updateReadablePlace(scope, collectionPlaceId, values)
+}
+
+async function updateReadablePlace(
+  scope: TenantScope,
+  collectionPlaceId: string,
+  patch: Parameters<typeof collectionPlacesRepository.updateWhere>[2],
+): Promise<CollectionPlace> {
+  const [updated] = await collectionPlacesRepository.updateWhere(
     scope,
-    collectionPlaceId,
-    values,
+    readablePlace(scope, collectionPlaceId),
+    patch,
   )
+  if (!updated) {
+    throw new NotFoundError('collection place', collectionPlaceId)
+  }
+  return updated
 }
 
 export async function setCollectionPlaceStatus(
@@ -578,7 +796,7 @@ export async function setCollectionPlaceStatus(
   collectionPlaceId: string,
   status: (typeof COLLECTION_PLACE_STATUSES)[number],
 ): Promise<CollectionPlace> {
-  return collectionPlacesRepository.requireUpdate(scope, collectionPlaceId, {
+  return updateReadablePlace(scope, collectionPlaceId, {
     status: statusSchema.parse(status),
   })
 }
@@ -587,7 +805,13 @@ export async function deleteCollectionPlace(
   scope: TenantScope,
   collectionPlaceId: string,
 ): Promise<void> {
-  await collectionPlacesRepository.requireRemove(scope, collectionPlaceId)
+  const removed = await collectionPlacesRepository.removeWhere(
+    scope,
+    readablePlace(scope, collectionPlaceId),
+  )
+  if (!removed) {
+    throw new NotFoundError('collection place', collectionPlaceId)
+  }
 }
 
 export async function createLabel(
@@ -595,7 +819,7 @@ export async function createLabel(
   input: CreateLabelInput,
 ): Promise<CollectionLabel> {
   const values = createLabelInput.parse(input)
-  await collectionsRepository.requireById(scope, values.collectionId)
+  await requireReadableCollection(scope, values.collectionId)
   // Count then insert: a guard, not an invariant. Concurrent creates can overshoot.
   const held = await collectionLabelsRepository.count(
     scope,
@@ -607,35 +831,20 @@ export async function createLabel(
   return collectionLabelsRepository.insert(scope, values)
 }
 
-/** A label is addressed by id **and** collection, so a sibling collection's id is not found. */
-async function requireLabel(
-  scope: TenantScope,
-  collectionId: string,
-  labelId: string,
-): Promise<void> {
-  const label = await collectionLabelsRepository.findOne(
-    scope,
-    allOf(
-      eq(collectionLabels.id, labelId),
-      eq(collectionLabels.collectionId, collectionId),
-    ),
-  )
-  if (label === null) {
-    throw new NotFoundError('label', labelId)
-  }
-}
-
 export async function updateLabel(
   scope: TenantScope,
   input: UpdateLabelInput,
 ): Promise<CollectionLabel> {
   const { collectionId, labelId, ...patch } = updateLabelInput.parse(input)
-  await requireLabel(scope, collectionId, labelId)
-  return collectionLabelsRepository.requireUpdate(
+  const [updated] = await collectionLabelsRepository.updateWhere(
     scope,
-    labelId,
+    readableLabel(scope, collectionId, labelId),
     definedOnly(patch),
   )
+  if (!updated) {
+    throw new NotFoundError('label', labelId)
+  }
+  return updated
 }
 
 /** Removes the label and, by cascade, every assignment of it. */
@@ -644,8 +853,13 @@ export async function deleteLabel(
   collectionId: string,
   labelId: string,
 ): Promise<void> {
-  await requireLabel(scope, collectionId, labelId)
-  await collectionLabelsRepository.requireRemove(scope, labelId)
+  const removed = await collectionLabelsRepository.removeWhere(
+    scope,
+    readableLabel(scope, collectionId, labelId),
+  )
+  if (!removed) {
+    throw new NotFoundError('label', labelId)
+  }
 }
 
 /**
@@ -657,10 +871,13 @@ export async function setCollectionPlaceLabels(
   collectionPlaceId: string,
   labelIds: ReadonlyArray<string>,
 ): Promise<Array<string>> {
-  const place = await collectionPlacesRepository.requireById(
+  const place = await collectionPlacesRepository.findOne(
     scope,
-    collectionPlaceId,
+    readablePlace(scope, collectionPlaceId),
   )
+  if (place === null) {
+    throw new NotFoundError('collection place', collectionPlaceId)
+  }
   const parsed = z
     .array(idSchema)
     .max(MAX_LABELS_PER_PLACE)
@@ -704,14 +921,20 @@ export async function setCollectionPlaceLabels(
   return kept
 }
 
-/** Saved-place counts per country across the tenant — the collections map. */
+/** Saved-place counts per country across the readable collections — the collections map. */
 export async function countCollectionPlacesByCountry(
   scope: TenantScope,
 ): Promise<Array<{ readonly countryCode: string; readonly value: number }>> {
   const rows = await scope.db
     .select({ countryCode: collectionPlaces.countryCode, value: count() })
     .from(collectionPlaces)
-    .where(tenantFilter(scope, collectionPlaces))
+    .where(
+      tenantFilter(
+        scope,
+        collectionPlaces,
+        inReadableCollection(scope, collectionPlaces.collectionId),
+      ),
+    )
     .groupBy(collectionPlaces.countryCode)
     .orderBy(desc(count()))
   return rows.flatMap((row) =>

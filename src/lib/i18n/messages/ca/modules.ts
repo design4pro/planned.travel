@@ -1452,6 +1452,31 @@ const messages = {
   'collections.status.planned': 'Planificat',
   'collections.status.visited': 'Visitat',
   'collections.status.rejected': 'Descartat',
+  'collections.sharing.everyone': 'Tothom en aquest espai de treball',
+  'collections.sharing.onlyYou': 'Només tu',
+  'collections.sharing.button': 'Canvia qui pot veure aquesta col·lecció',
+  'collections.sharing.title': 'Qui pot veure aquesta col·lecció',
+  'collections.sharing.everyone.body':
+    'Els membres poden veure la col·lecció i afegir, editar i etiquetar llocs. El propietari o un administrador els pot treure.',
+  'collections.sharing.onlyYou.body':
+    'Ningú més en aquest espai de treball pot veure aquesta col·lecció ni els seus llocs.',
+  'collections.sharing.removers':
+    'Només el propietari o un administrador pot treure llocs o suprimir la col·lecció.',
+  'collections.sharing.warning': {
+    one: '{count} lloc desat per una altra persona deixarà de ser-li visible. Si tornes a compartir, tornarà a aparèixer.',
+    other:
+      '{count} llocs desats per altres persones deixaran de ser-los visibles. Si tornes a compartir, tornaran a aparèixer.',
+  },
+  'collections.sharing.save': 'Desa',
+  'collections.sharing.saved': 'S’ha actualitzat la compartició.',
+  'collections.sharing.failed':
+    'No s’ha pogut canviar qui veu aquesta col·lecció. No s’ha modificat res.',
+  'collections.sharing.unconfirmed':
+    'No s’ha pogut confirmar que s’hagi desat. Revisa la col·lecció abans de tornar-ho a provar.',
+  'collections.sharing.loadFailed':
+    'No s’han pogut carregar les opcions de compartició.',
+  'collections.page.owner': 'Propietari: {name}',
+  'collections.page.ownerLeft': 'Propietari: un antic membre',
   'collections.empty.title': 'Encara no hi ha llocs desats',
   'collections.empty.body':
     'Desa un lloc del mapa, d’un altre viatge o d’una recomanació per afegir-lo a aquesta col·lecció.',

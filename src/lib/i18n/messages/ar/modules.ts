@@ -1504,6 +1504,34 @@ const messages = {
   'collections.status.planned': 'مخطط له',
   'collections.status.visited': 'تمت الزيارة',
   'collections.status.rejected': 'مستبعد',
+  'collections.sharing.everyone': 'كل من في مساحة العمل هذه',
+  'collections.sharing.onlyYou': 'أنت فقط',
+  'collections.sharing.button': 'تغيير من يمكنه رؤية هذه المجموعة',
+  'collections.sharing.title': 'من يمكنه رؤية هذه المجموعة',
+  'collections.sharing.everyone.body':
+    'يمكن للأعضاء عرض المجموعة وإضافة الأماكن وتعديلها ووسمها. ويمكن للمالك أو المشرف إزالتها.',
+  'collections.sharing.onlyYou.body':
+    'لا يمكن لأي شخص آخر في مساحة العمل هذه رؤية هذه المجموعة أو أماكنها.',
+  'collections.sharing.removers':
+    'لا يمكن إلا للمالك أو المشرف إزالة الأماكن أو حذف المجموعة.',
+  'collections.sharing.warning': {
+    zero: 'لن يختفي أي مكان حفظه الآخرون ({count}).',
+    one: 'لن يعود مكان واحد ({count}) حفظه شخص آخر مرئيًا له. ويظهر من جديد عند إعادة المشاركة.',
+    two: 'لن يعود مكانان ({count}) حفظهما آخرون مرئيين لهم. ويظهران من جديد عند إعادة المشاركة.',
+    few: 'لن تعود {count} أماكن حفظها آخرون مرئية لهم. وتظهر من جديد عند إعادة المشاركة.',
+    many: 'لن يعود {count} مكانًا حفظه آخرون مرئيًا لهم. وتظهر من جديد عند إعادة المشاركة.',
+    other:
+      'لن يعود {count} مكان حفظه آخرون مرئيًا لهم. وتظهر من جديد عند إعادة المشاركة.',
+  },
+  'collections.sharing.save': 'حفظ',
+  'collections.sharing.saved': 'تم تحديث المشاركة.',
+  'collections.sharing.failed':
+    'تعذر تغيير من يمكنه رؤية هذه المجموعة. لم يتغير شيء.',
+  'collections.sharing.unconfirmed':
+    'تعذر تأكيد الحفظ. تحقق من المجموعة قبل المحاولة مرة أخرى.',
+  'collections.sharing.loadFailed': 'تعذر تحميل إعدادات المشاركة.',
+  'collections.page.owner': 'المالك: {name}',
+  'collections.page.ownerLeft': 'المالك: عضو سابق',
   'collections.empty.title': 'لا توجد أماكن محفوظة هنا بعد',
   'collections.empty.body':
     'احفظ مكانًا من الخريطة أو رحلة أخرى أو توصية لإضافته إلى هذه المجموعة.',

@@ -1354,6 +1354,30 @@ const messages = {
   'collections.status.planned': 'Direncanakan',
   'collections.status.visited': 'Dikunjungi',
   'collections.status.rejected': 'Ditolak',
+  'collections.sharing.everyone': 'Semua orang di ruang kerja ini',
+  'collections.sharing.onlyYou': 'Hanya Anda',
+  'collections.sharing.button': 'Ubah siapa yang dapat melihat koleksi ini',
+  'collections.sharing.title': 'Siapa yang dapat melihat koleksi ini',
+  'collections.sharing.everyone.body':
+    'Anggota dapat melihat koleksi serta menambah, mengedit, dan melabeli tempat. Pemilik atau admin dapat menghapusnya.',
+  'collections.sharing.onlyYou.body':
+    'Tidak ada orang lain di ruang kerja ini yang dapat melihat koleksi ini atau tempat di dalamnya.',
+  'collections.sharing.removers':
+    'Hanya pemilik atau admin yang dapat menghapus tempat atau menghapus koleksi.',
+  'collections.sharing.warning': {
+    other:
+      '{count} tempat yang disimpan orang lain tidak akan terlihat lagi oleh mereka. Jika dibagikan kembali, tempat itu muncul lagi.',
+  },
+  'collections.sharing.save': 'Simpan',
+  'collections.sharing.saved': 'Pembagian diperbarui.',
+  'collections.sharing.failed':
+    'Kami tidak dapat mengubah siapa yang dapat melihat koleksi ini. Tidak ada yang diubah.',
+  'collections.sharing.unconfirmed':
+    'Kami tidak dapat memastikan ini tersimpan. Periksa koleksi sebelum mencoba lagi.',
+  'collections.sharing.loadFailed':
+    'Kami tidak dapat memuat setelan pembagian.',
+  'collections.page.owner': 'Pemilik: {name}',
+  'collections.page.ownerLeft': 'Pemilik: mantan anggota',
   'collections.empty.title': 'Belum ada tempat tersimpan',
   'collections.empty.body':
     'Simpan tempat dari peta, perjalanan lain, atau rekomendasi untuk menambahkannya ke koleksi ini.',
