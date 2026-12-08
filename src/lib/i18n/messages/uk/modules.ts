@@ -1466,6 +1466,36 @@ const messages = {
     other: 'Збережені місця: {count}',
   },
   'collections.page.loadErrorTitle': 'Не вдалося завантажити колекцію',
+  'collections.index.eyebrow': 'Збережені місця',
+  'collections.index.title': 'Колекції',
+  'collections.index.intro':
+    'Зберігайте знайдені місця, ще не знаючи, до якої поїздки вони належать',
+  'collections.index.collectionCount': {
+    one: '{count} колекція',
+    few: '{count} колекції',
+    many: '{count} колекцій',
+    other: '{count} колекції',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} збережене місце',
+    few: '{count} збережені місця',
+    many: '{count} збережених місць',
+    other: '{count} збереженого місця',
+  },
+  'collections.index.placeCount': {
+    one: '{count} місце',
+    few: '{count} місця',
+    many: '{count} місць',
+    other: '{count} місця',
+  },
+  'collections.index.emptyTitle': 'Колекцій ще немає',
+  'collections.index.emptyBody':
+    'Ресторан, який порадив друг, готель із журналу, похід, на який колись таки виберетеся. Колекції зберігають усе це, доки воно не знадобиться в поїздці.',
+  'collections.index.countriesTitle': 'Де вони розташовані',
+  'collections.index.noCountriesTitle': 'Країн ще немає',
+  'collections.index.noCountriesBody':
+    'Тут з’являться збережені місця з указаною країною, спочатку країни, де місць найбільше.',
+  'collections.index.loadErrorTitle': 'Не вдалося завантажити ваші колекції',
   'collections.status.idea': 'Задум',
   'collections.status.shortlisted': 'У короткому списку',
   'collections.status.planned': 'Заплановано',

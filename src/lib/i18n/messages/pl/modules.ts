@@ -1477,6 +1477,36 @@ const messages = {
     other: 'Zapisane miejsca: {count}',
   },
   'collections.page.loadErrorTitle': 'Nie udało się wczytać kolekcji',
+  'collections.index.eyebrow': 'Zapisane miejsca',
+  'collections.index.title': 'Kolekcje',
+  'collections.index.intro':
+    'Zachowuj znalezione miejsca, zanim wiesz, do której podróży należą',
+  'collections.index.collectionCount': {
+    one: '{count} kolekcja',
+    few: '{count} kolekcje',
+    many: '{count} kolekcji',
+    other: '{count} kolekcji',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} zapisane miejsce',
+    few: '{count} zapisane miejsca',
+    many: '{count} zapisanych miejsc',
+    other: '{count} zapisanego miejsca',
+  },
+  'collections.index.placeCount': {
+    one: '{count} miejsce',
+    few: '{count} miejsca',
+    many: '{count} miejsc',
+    other: '{count} miejsca',
+  },
+  'collections.index.emptyTitle': 'Nie masz jeszcze kolekcji',
+  'collections.index.emptyBody':
+    'Restauracja polecona przez znajomych, hotel z magazynu, szlak, na który w końcu się wybierzesz. Kolekcje przechowają to wszystko, aż przyda się w podróży.',
+  'collections.index.countriesTitle': 'Gdzie się znajdują',
+  'collections.index.noCountriesTitle': 'Nie ma jeszcze krajów',
+  'collections.index.noCountriesBody':
+    'Tutaj pojawią się zapisane miejsca z przypisanym krajem, od kraju z największą liczbą.',
+  'collections.index.loadErrorTitle': 'Nie udało się wczytać Twoich kolekcji',
   'collections.status.idea': 'Pomysł',
   'collections.status.shortlisted': 'Na krótkiej liście',
   'collections.status.planned': 'Zaplanowane',

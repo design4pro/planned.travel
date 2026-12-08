@@ -1445,6 +1445,33 @@ const messages = {
     other: 'Lugares guardados: {count}',
   },
   'collections.page.loadErrorTitle': 'No se pudo cargar esta colección',
+  'collections.index.eyebrow': 'Lugares guardados',
+  'collections.index.title': 'Colecciones',
+  'collections.index.intro':
+    'Guarda los lugares que encuentras antes de saber a qué viaje pertenecen',
+  'collections.index.collectionCount': {
+    one: '{count} colección',
+    many: '{count} colecciones',
+    other: '{count} colecciones',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} lugar guardado',
+    many: '{count} lugares guardados',
+    other: '{count} lugares guardados',
+  },
+  'collections.index.placeCount': {
+    one: '{count} lugar',
+    many: '{count} lugares',
+    other: '{count} lugares',
+  },
+  'collections.index.emptyTitle': 'Todavía no hay colecciones',
+  'collections.index.emptyBody':
+    'Un restaurante que te recomendó un amigo, un hotel que viste en una revista, una ruta que harás algún día. Las colecciones lo guardan todo hasta que un viaje lo necesite.',
+  'collections.index.countriesTitle': 'Dónde están',
+  'collections.index.noCountriesTitle': 'Todavía no hay países',
+  'collections.index.noCountriesBody':
+    'Aquí aparecen los lugares guardados que tienen país, primero los países con más lugares.',
+  'collections.index.loadErrorTitle': 'No se pudieron cargar tus colecciones',
   'collections.status.idea': 'Una idea',
   'collections.status.shortlisted': 'Preseleccionado',
   'collections.status.planned': 'Planificado',

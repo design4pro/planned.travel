@@ -1232,6 +1232,26 @@ const messages = {
   'collections.page.back': '所有收藏集',
   'collections.page.savedPlaces': { other: '已保存地点：{count}' },
   'collections.page.loadErrorTitle': '无法加载此收藏集',
+  'collections.index.eyebrow': '已保存地点',
+  'collections.index.title': '收藏集',
+  'collections.index.intro': '还不知道属于哪段行程时，先把发现的地点存下来',
+  'collections.index.collectionCount': {
+    other: '{count} 个收藏集',
+  },
+  'collections.index.savedPlaceCount': {
+    other: '{count} 个已保存地点',
+  },
+  'collections.index.placeCount': {
+    other: '{count} 个地点',
+  },
+  'collections.index.emptyTitle': '还没有收藏集',
+  'collections.index.emptyBody':
+    '朋友推荐的餐厅、杂志上看到的酒店、总有一天要去走的徒步路线。收藏集会替你保存这一切，直到某次旅行需要它们。',
+  'collections.index.countriesTitle': '地点分布',
+  'collections.index.noCountriesTitle': '还没有国家/地区',
+  'collections.index.noCountriesBody':
+    '设有国家/地区的已保存地点会显示在这里，地点最多的排在前面。',
+  'collections.index.loadErrorTitle': '无法加载你的收藏集',
   'collections.status.idea': '设想',
   'collections.status.shortlisted': '候选',
   'collections.status.planned': '已计划',
