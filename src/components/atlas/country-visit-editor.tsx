@@ -7,6 +7,10 @@ import { cn } from '#/lib/cn'
 import { countryVisitEditForToday } from '#/lib/atlas/visit-edit'
 import { loadCountryVisitFn, updateCountryVisitFn } from '#/server/fns/atlas'
 
+/** Where focus belongs once React has committed the state that asked for it. */
+type FocusRequest =
+  { to: 'opened'; from: Element | null } | { to: 'trigger' } | { to: 'invalid' }
+
 /** Keyed by country in both hosts, so a late reply cannot cross country boundaries. */
 export function CountryVisitEditor({
   countryCode,
@@ -34,6 +38,23 @@ export function CountryVisitEditor({
   const [error, setError] = React.useState('')
   const [errors, setErrors] = React.useState<Record<string, string>>({})
   const [refreshFailed, setRefreshFailed] = React.useState(false)
+  const [focusRequest, setFocusRequest] = React.useState<FocusRequest | null>(
+    null,
+  )
+  // A layout effect, not an animation frame: a frame can arrive before React has
+  // committed, when the control that should receive focus does not exist yet.
+  React.useLayoutEffect(() => {
+    if (!focusRequest) return
+    if (focusRequest.to === 'trigger') trigger.current?.focus()
+    else if (focusRequest.to === 'invalid')
+      form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+    else if (
+      document.activeElement === focusRequest.from ||
+      (!focusRequest.from?.isConnected &&
+        document.activeElement === document.body)
+    )
+      (first.current ?? trigger.current)?.focus()
+  }, [focusRequest])
   React.useEffect(() => {
     alive.current = true
     return () => {
@@ -62,11 +83,7 @@ export function CountryVisitEditor({
       else next[issue.field] = t('atlas.visitEdit.dateInvalid')
     }
     setErrors(next)
-    requestAnimationFrame(() =>
-      form.current
-        ?.querySelector<HTMLElement>('[aria-invalid="true"]')
-        ?.focus(),
-    )
+    setFocusRequest({ to: 'invalid' })
   }
   async function open() {
     if (opening.current || disabled || pending) return
@@ -96,13 +113,7 @@ export function CountryVisitEditor({
       opening.current = false
       if (alive.current) {
         setLoading(false)
-        requestAnimationFrame(() => {
-          if (
-            document.activeElement === focused ||
-            (!focused?.isConnected && document.activeElement === document.body)
-          )
-            (first.current ?? trigger.current)?.focus()
-        })
+        setFocusRequest({ to: 'opened', from: focused })
       }
     }
   }
@@ -110,7 +121,7 @@ export function CountryVisitEditor({
     setDraft(null)
     setErrors({})
     save.reset()
-    requestAnimationFrame(() => trigger.current?.focus())
+    setFocusRequest({ to: 'trigger' })
   }
   async function submit(event: React.FormEvent) {
     event.preventDefault()
