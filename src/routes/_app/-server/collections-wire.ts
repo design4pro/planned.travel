@@ -27,7 +27,7 @@ export const setPlaceStatusSchema = z.strictObject({
   status: z.enum(COLLECTION_PLACE_STATUSES),
 })
 
-const labelNameSchema = z.string().trim().min(1).max(MAX_LABEL_NAME_LENGTH)
+const labelNameSchema = titleSchema.max(MAX_LABEL_NAME_LENGTH)
 
 export const createLabelSchema = z.strictObject({
   collectionId: idSchema,

@@ -1569,7 +1569,7 @@ const messages = {
     'Save a place from the map, from another trip, or straight from a recommendation, and it lands in this collection.',
   'collections.filtered.title': 'Nothing matches that filter',
   'collections.filtered.body':
-    'Try another status, or clear the label you are filtering by.',
+    'Try another status, or clear the labels you are filtering by.',
   'collections.filtered.reset': 'Reset filters',
   'collections.filtered.showing': {
     one: 'Showing {count} saved place',
@@ -1578,6 +1578,68 @@ const messages = {
   'collections.filters.statusGroup': 'Filter by status',
   'collections.labels.filterGroup': 'Filter by label',
   'collections.labels.panel': 'Labels in this collection',
+  'collections.filtered.hidden': {
+    one: '{count} saved place is hidden by the filter',
+    other: '{count} saved places are hidden by the filter',
+  },
+  'collections.labels.manage': 'Manage labels',
+  'collections.labels.count': {
+    one: '{count} label',
+    other: '{count} labels',
+  },
+  'collections.manager.title': 'Labels',
+  'collections.manager.description': {
+    one: 'Group the places in this collection. Each place can carry up to {count} label.',
+    other:
+      'Group the places in this collection. Each place can carry up to {count} labels.',
+  },
+  'collections.manager.empty.title': 'No labels yet',
+  'collections.manager.empty.body':
+    'A label is a word of your own, like "brunch" or "rainy day", that you can put on any place.',
+  'collections.manager.name': 'Label name',
+  'collections.manager.colour': 'Colour',
+  'collections.manager.add': 'Add label',
+  'collections.manager.rename': 'Rename {name}',
+  'collections.manager.save': 'Save',
+  'collections.manager.cancel': 'Cancel',
+  'collections.manager.colourOf': 'Colour of {name}',
+  'collections.manager.duplicate':
+    'A label with that name already exists in this collection.',
+  'collections.manager.limit': {
+    one: 'This collection already has {count} label, the most it can hold.',
+    other: 'This collection already has {count} labels, the most it can hold.',
+  },
+  'collections.manager.deleteLabel': 'Delete {name}',
+  'collections.manager.deleteBody': {
+    one: '{name} is on {count} saved place. Deleting it removes it from that place; the place stays.',
+    other:
+      '{name} is on {count} saved places. Deleting it removes it from them; the places stay.',
+  },
+  'collections.manager.deleteConfirm': 'Delete label',
+  'collections.manager.deleteCancel': 'Keep label',
+  'collections.manager.saved': 'Label saved',
+  'collections.manager.deleted': 'Label deleted',
+  'collections.manager.error':
+    'Could not confirm the change to the label. Check the labels before trying again.',
+  'collections.manager.retry': 'Try again',
+  'collections.manager.nameRequired': 'Give the label a name.',
+  'collections.manager.nameTooLong': {
+    one: 'A label name can have at most {count} character.',
+    other: 'A label name can have at most {count} characters.',
+  },
+  'collections.placeLabels.button': 'Labels',
+  'collections.placeLabels.trigger': 'Labels for {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} no longer matches the label filter and is hidden',
+  'collections.placeLabels.none': 'No labels yet. Create one in Manage labels.',
+  'collections.placeLabels.full': {
+    one: 'A place can carry up to {count} label.',
+    other: 'A place can carry up to {count} labels.',
+  },
+  'collections.placeLabels.saved': 'Labels of {place} updated',
+  'collections.placeLabels.error':
+    'Could not confirm the labels of {place}. Check them before trying again.',
+  'collections.placeLabels.retry': 'Try again',
   'collections.card.noLocation': 'Location not recorded',
   'collections.card.noPrice': 'No price noted',
   'collections.card.website': 'Website',

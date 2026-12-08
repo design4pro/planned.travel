@@ -1450,7 +1450,7 @@ const messages = {
     'Salva un luogo dalla mappa, da un altro viaggio o da un consiglio per aggiungerlo a questa raccolta.',
   'collections.filtered.title': 'Niente corrisponde a questo filtro',
   'collections.filtered.body':
-    'Prova un altro stato o rimuovi il filtro etichetta.',
+    'Prova un altro stato o rimuovi le etichette con cui stai filtrando.',
   'collections.filtered.reset': 'Reimposta i filtri',
   'collections.filtered.showing': {
     one: 'Luoghi salvati visualizzati: {count}',
@@ -1460,6 +1460,77 @@ const messages = {
   'collections.filters.statusGroup': 'Filtra per stato',
   'collections.labels.filterGroup': 'Filtra per etichetta',
   'collections.labels.panel': 'Etichette di questa raccolta',
+  'collections.filtered.hidden': {
+    one: 'Luoghi salvati nascosti dal filtro: {count}',
+    many: 'Luoghi salvati nascosti dal filtro: {count}',
+    other: 'Luoghi salvati nascosti dal filtro: {count}',
+  },
+  'collections.labels.manage': 'Gestisci etichette',
+  'collections.labels.count': {
+    one: '{count} etichetta',
+    many: '{count} di etichette',
+    other: '{count} etichette',
+  },
+  'collections.manager.title': 'Etichette',
+  'collections.manager.description': {
+    one: 'Raggruppa i luoghi di questa raccolta. Numero massimo di etichette per luogo: {count}.',
+    many: 'Raggruppa i luoghi di questa raccolta. Numero massimo di etichette per luogo: {count}.',
+    other:
+      'Raggruppa i luoghi di questa raccolta. Numero massimo di etichette per luogo: {count}.',
+  },
+  'collections.manager.empty.title': 'Nessuna etichetta per ora',
+  'collections.manager.empty.body':
+    'Un’etichetta è una parola tua, come «brunch» o «giorno di pioggia», che puoi assegnare a qualsiasi luogo.',
+  'collections.manager.name': 'Nome dell’etichetta',
+  'collections.manager.colour': 'Colore',
+  'collections.manager.add': 'Aggiungi etichetta',
+  'collections.manager.rename': 'Rinomina {name}',
+  'collections.manager.save': 'Salva',
+  'collections.manager.cancel': 'Annulla',
+  'collections.manager.colourOf': 'Colore di {name}',
+  'collections.manager.duplicate':
+    'In questa raccolta esiste già un’etichetta con questo nome.',
+  'collections.manager.limit': {
+    one: 'Questa raccolta ha già raggiunto il numero massimo di etichette: {count}.',
+    many: 'Questa raccolta ha già raggiunto il numero massimo di etichette: {count}.',
+    other:
+      'Questa raccolta ha già raggiunto il numero massimo di etichette: {count}.',
+  },
+  'collections.manager.deleteLabel': 'Elimina {name}',
+  'collections.manager.deleteBody': {
+    one: '{name}: luoghi salvati con questa etichetta: {count}. Eliminandola verrà rimossa da questi luoghi; i luoghi restano.',
+    many: '{name}: luoghi salvati con questa etichetta: {count}. Eliminandola verrà rimossa da questi luoghi; i luoghi restano.',
+    other:
+      '{name}: luoghi salvati con questa etichetta: {count}. Eliminandola verrà rimossa da questi luoghi; i luoghi restano.',
+  },
+  'collections.manager.deleteConfirm': 'Elimina etichetta',
+  'collections.manager.deleteCancel': 'Mantieni etichetta',
+  'collections.manager.saved': 'Etichetta salvata',
+  'collections.manager.deleted': 'Etichetta eliminata',
+  'collections.manager.error':
+    'Impossibile confermare la modifica dell’etichetta. Controlla le etichette prima di riprovare.',
+  'collections.manager.retry': 'Riprova',
+  'collections.manager.nameRequired': 'Dai un nome all’etichetta.',
+  'collections.manager.nameTooLong': {
+    one: 'Lunghezza massima del nome dell’etichetta in caratteri: {count}',
+    many: 'Lunghezza massima del nome dell’etichetta in caratteri: {count}',
+    other: 'Lunghezza massima del nome dell’etichetta in caratteri: {count}',
+  },
+  'collections.placeLabels.button': 'Etichette',
+  'collections.placeLabels.trigger': 'Etichette di {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} non corrisponde più al filtro etichette ed è nascosto',
+  'collections.placeLabels.none':
+    'Nessuna etichetta per ora. Creane una in «Gestisci etichette».',
+  'collections.placeLabels.full': {
+    one: 'Numero massimo di etichette per luogo: {count}.',
+    many: 'Numero massimo di etichette per luogo: {count}.',
+    other: 'Numero massimo di etichette per luogo: {count}.',
+  },
+  'collections.placeLabels.saved': 'Etichette di {place} aggiornate',
+  'collections.placeLabels.error':
+    'Impossibile confermare le etichette di {place}. Controllale prima di riprovare.',
+  'collections.placeLabels.retry': 'Riprova',
   'collections.card.noLocation': 'Posizione non registrata',
   'collections.card.noPrice': 'Prezzo non indicato',
   'collections.card.website': 'Sito web',

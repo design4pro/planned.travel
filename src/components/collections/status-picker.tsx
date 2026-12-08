@@ -89,6 +89,7 @@ export function StatusPicker({
           <button
             ref={trigger}
             type="button"
+            data-part="place-status"
             aria-busy={busy}
             aria-disabled={busy}
             aria-label={t('modules.collections.statusPicker.trigger', {

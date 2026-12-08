@@ -3,6 +3,12 @@ import type { ErrorComponentProps } from '@tanstack/react-router'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { CollectionActions } from '#/components/collections/collection-actions'
+import {
+  matchesFilter,
+  selectedLabelIds,
+} from '#/components/collections/filters'
+import { LabelManager } from '#/components/collections/label-manager'
+import { PlaceLabelsPicker } from '#/components/collections/place-labels-picker'
 import { StatusPicker } from '#/components/collections/status-picker'
 import {
   COLLECTION_PLACE_STATUSES,
@@ -14,11 +20,16 @@ import {
   deleteCollectionFn,
   setPlaceStatusFn,
   updateCollectionFn,
+  createLabelFn,
+  updateLabelFn,
+  deleteLabelFn,
+  setPlaceLabelsFn,
 } from '../-server/collections'
 import { Bookmark, ChevronLeft, ExternalLink, MapPin, Tag } from 'lucide-react'
 import { z } from 'zod'
 
 import { requireFound } from '#/lib/absence'
+import { MAX_LABELS_PER_COLLECTION } from '#/lib/collections/labels'
 import { useLocale, useTranslate } from '#/lib/i18n'
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
@@ -43,7 +54,12 @@ import {
 export const Route = createFileRoute('/_app/collections/$collectionId')({
   validateSearch: z.object({
     status: z.enum(COLLECTION_PLACE_STATUSES).optional(),
-    label: z.string().trim().min(1).max(64).optional(),
+    // A list longer than a collection can hold is not a selection: show everything.
+    labels: z
+      .array(z.string().min(1).max(64))
+      .max(MAX_LABELS_PER_COLLECTION)
+      .optional()
+      .catch(undefined),
   }),
   loader: async ({ params }) =>
     requireFound(
@@ -66,13 +82,18 @@ function CollectionPage() {
   const t = useTranslate()
   const router = useRouter()
   const [announcement, setAnnouncement] = useState('')
-  const [savedStatus, setSavedStatus] = useState<{
-    id: string
-    name: string
-    status: PlaceStatus
-    index: number
-    filter: string
-  } | null>(null)
+  // A write that may take its card out of the filter, held until the screen's data shows it.
+  const [saved, setSaved] = useState<
+    | ({ id: string; name: string; index: number; filter: string } & (
+        | { kind: 'status'; status: PlaceStatus }
+        | { kind: 'labels'; labelIds: ReadonlyArray<string> }
+      ))
+    | null
+  >(null)
+  const [managing, setManaging] = useState(false)
+  const manageButton = useRef<HTMLButtonElement>(null)
+  const returnTo = useRef<HTMLElement | null>(null)
+  const filters = useRef<HTMLDivElement>(null)
   const announcedFilter = useRef<string | null>(null)
   const cards = useRef<HTMLUListElement>(null)
   const empty = useRef<HTMLDivElement>(null)
@@ -82,21 +103,23 @@ function CollectionPage() {
   const search = Route.useSearch()
   const { collectionId } = Route.useParams()
 
-  const visible = data.places.filter((place) => {
-    if (search.status !== undefined && place.status !== search.status) {
-      return false
-    }
-    if (search.label !== undefined && !place.labelIds.includes(search.label)) {
-      return false
-    }
-    return true
-  })
+  const knownLabelIds = data.labels.map((label) => label.id)
+  const selected = selectedLabelIds(search.labels, knownLabelIds)
+  const matches = (place: (typeof data.places)[number]) =>
+    matchesFilter(
+      place,
+      { status: search.status, labelIds: selected },
+      knownLabelIds,
+    )
+  const visible = data.places.filter(matches)
+  const placeCounts = new Map(
+    knownLabelIds.map((id) => [
+      id,
+      data.places.filter((place) => place.labelIds.includes(id)).length,
+    ]),
+  )
 
-  const filter = JSON.stringify([
-    search.status ?? null,
-    search.label ?? null,
-    locale,
-  ])
+  const filter = JSON.stringify([search.status ?? null, selected, locale])
   useEffect(() => {
     if (announcedFilter.current === filter) return
     announcedFilter.current = filter
@@ -105,24 +128,52 @@ function CollectionPage() {
     )
   }, [filter, visible.length, t])
 
+  // At 360 px the bar scrolls sideways: keep a pressed pill in sight.
+  useEffect(() => {
+    filters.current
+      ?.querySelector('[aria-pressed="true"]')
+      ?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+  }, [filter])
+
   useLayoutEffect(() => {
-    if (!savedStatus) return
-    const persisted = data.places.find((place) => place.id === savedStatus.id)
-    if (persisted?.status !== savedStatus.status) return
-    const hidden =
-      search.status !== undefined && savedStatus.status !== search.status
-    setAnnouncement(
-      t(
-        hidden
-          ? 'modules.collections.statusPicker.hiddenNow'
-          : 'modules.collections.statusPicker.saved',
-        { place: savedStatus.name, status: t(STATUS_KEYS[savedStatus.status]) },
-      ),
-    )
-    if (hidden && savedStatus.filter === filter) {
+    if (!saved) return
+    const persisted = data.places.find((place) => place.id === saved.id)
+    if (!persisted) return
+    const landed =
+      saved.kind === 'status'
+        ? persisted.status === saved.status
+        : persisted.labelIds.length === saved.labelIds.length &&
+          saved.labelIds.every((id) => persisted.labelIds.includes(id))
+    if (!landed) return
+    const hidden = !matches(persisted)
+    if (saved.kind === 'status') {
+      setAnnouncement(
+        t(
+          hidden
+            ? 'modules.collections.statusPicker.hiddenNow'
+            : 'modules.collections.statusPicker.saved',
+          { place: saved.name, status: t(STATUS_KEYS[saved.status]) },
+        ),
+      )
+    } else {
+      setAnnouncement(
+        t(
+          hidden
+            ? 'modules.collections.placeLabels.hiddenNow'
+            : 'modules.collections.placeLabels.saved',
+          { place: saved.name },
+        ),
+      )
+    }
+    if (hidden && saved.filter === filter) {
+      // The same control on the card that moved into this slot.
       const next = cards.current?.children
-        .item(savedStatus.index)
-        ?.querySelector('button')
+        .item(saved.index)
+        ?.querySelector(
+          saved.kind === 'status'
+            ? '[data-part="place-status"]'
+            : '[data-part="place-labels"]',
+        )
       if (next instanceof HTMLElement) next.focus()
       else {
         const emptyHeading = empty.current?.querySelector('h2')
@@ -132,8 +183,22 @@ function CollectionPage() {
         } else heading.current?.focus()
       }
     }
-    setSavedStatus(null)
-  }, [data.places, savedStatus, search.status, filter, t])
+    setSaved(null)
+  }, [data.places, saved, filter, t])
+
+  function narrow(next: { status?: PlaceStatus; labels?: Array<string> }) {
+    void router.navigate({
+      to: '/collections/$collectionId',
+      params: { collectionId },
+      search: next,
+      replace: true,
+    })
+  }
+
+  function manageLabels(opener: HTMLElement | null) {
+    returnTo.current = opener
+    setManaging(true)
+  }
 
   const countFor = (status: string): number =>
     data.byStatus.find((row) => row.status === status)?.value ?? 0
@@ -191,62 +256,81 @@ function CollectionPage() {
             </>
           }
         >
-          <FilterBar aria-label={t('modules.collections.filters.statusGroup')}>
-            <Link
-              to="/collections/$collectionId"
-              params={{ collectionId }}
-              search={{ label: search.label }}
-              className={filterLinkClass(search.status === undefined)}
-            >
-              {t('modules.collections.page.all')}
-              <FilterCount>
-                {formatNumber(data.places.length, locale)}
-              </FilterCount>
-            </Link>
-            {COLLECTION_PLACE_STATUSES.map((status) => (
-              <Link
-                key={status}
-                to="/collections/$collectionId"
-                params={{ collectionId }}
-                search={{ status, label: search.label }}
-                className={filterLinkClass(search.status === status)}
+          <div ref={filters}>
+            <FilterBar>
+              <div
+                role="group"
+                aria-label={t('modules.collections.filters.statusGroup')}
+                className="flex items-center gap-2"
               >
-                {t(STATUS_KEYS[status])}
-                <FilterCount>
-                  {formatNumber(countFor(status), locale)}
-                </FilterCount>
-              </Link>
-            ))}
-            {data.labels.length === 0 ? null : (
-              <>
-                <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-edge" />
-                {data.labels.map((label) => (
-                  <Link
-                    key={label.id}
-                    to="/collections/$collectionId"
-                    params={{ collectionId }}
-                    aria-label={
-                      t('modules.collections.labels.filterGroup') +
-                      ': ' +
-                      label.name
-                    }
-                    search={{
-                      status: search.status,
-                      label: search.label === label.id ? undefined : label.id,
-                    }}
-                    className={filterLinkClass(search.label === label.id)}
+                {[undefined, ...COLLECTION_PLACE_STATUSES].map((status) => (
+                  <button
+                    key={status ?? 'all'}
+                    type="button"
+                    aria-pressed={search.status === status}
+                    className={filterLinkClass(search.status === status)}
+                    onClick={() => narrow({ status, labels: search.labels })}
                   >
-                    <span
-                      aria-hidden
-                      className="size-2 rounded-full"
-                      style={{ backgroundColor: label.colour }}
-                    />
-                    {label.name}
-                  </Link>
+                    {status === undefined
+                      ? t('modules.collections.page.all')
+                      : t(STATUS_KEYS[status])}
+                    <FilterCount>
+                      {formatNumber(
+                        status === undefined
+                          ? data.places.length
+                          : countFor(status),
+                        locale,
+                      )}
+                    </FilterCount>
+                  </button>
                 ))}
-              </>
-            )}
-          </FilterBar>
+              </div>
+              {data.labels.length === 0 ? null : (
+                <>
+                  <span
+                    aria-hidden
+                    className="mx-1 h-5 w-px shrink-0 bg-edge"
+                  />
+                  <div
+                    role="group"
+                    aria-label={t('modules.collections.labels.filterGroup')}
+                    className="flex items-center gap-2"
+                  >
+                    {data.labels.map((label) => {
+                      const on = selected.includes(label.id)
+                      return (
+                        <button
+                          key={label.id}
+                          type="button"
+                          aria-pressed={on}
+                          title={label.name}
+                          className={filterLinkClass(on)}
+                          onClick={() => {
+                            const next = on
+                              ? selected.filter((id) => id !== label.id)
+                              : [...selected, label.id]
+                            narrow({
+                              status: search.status,
+                              labels: next.length === 0 ? undefined : next,
+                            })
+                          }}
+                        >
+                          <span
+                            aria-hidden
+                            className="size-2 shrink-0 rounded-full"
+                            style={{ backgroundColor: label.colour }}
+                          />
+                          <span className="max-w-48 truncate">
+                            {label.name}
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                </>
+              )}
+            </FilterBar>
+          </div>
         </PageHeader>
 
         <div role="status" aria-live="polite" className="sr-only">
@@ -281,9 +365,18 @@ function CollectionPage() {
                   : t('modules.collections.filtered.title')
               }
               description={
-                data.places.length === 0
-                  ? t('modules.collections.empty.body')
-                  : t('modules.collections.filtered.body')
+                data.places.length === 0 ? (
+                  t('modules.collections.empty.body')
+                ) : (
+                  <>
+                    <span className="block tabular-nums">
+                      {t('modules.collections.filtered.hidden', {
+                        count: data.places.length,
+                      })}
+                    </span>
+                    {t('modules.collections.filtered.body')}
+                  </>
+                )
               }
               action={
                 data.places.length === 0 ? undefined : (
@@ -292,6 +385,7 @@ function CollectionPage() {
                       to="/collections/$collectionId"
                       params={{ collectionId }}
                       search={{}}
+                      replace
                     >
                       {t('modules.collections.filtered.reset')}
                     </Link>
@@ -330,15 +424,16 @@ function CollectionPage() {
                               data: { collectionId },
                             }),
                           )
-                          const saved = current.places.find(
+                          const stored = current.places.find(
                             (row) => row.id === place.id,
                           )
-                          if (!saved) throw new Error()
-                          return saved.status
+                          if (!stored) throw new Error()
+                          return stored.status
                         }}
                         setStatus={(input) => setPlaceStatusFn({ data: input })}
                         onSaved={async (status) => {
-                          setSavedStatus({
+                          setSaved({
+                            kind: 'status',
                             id: place.id,
                             name: place.name,
                             status,
@@ -405,7 +500,35 @@ function CollectionPage() {
                       </ul>
                     )}
 
-                    <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+                    <div className="mt-auto pt-2">
+                      <PlaceLabelsPicker
+                        place={place}
+                        labels={data.labels}
+                        setLabels={(input) => setPlaceLabelsFn({ data: input })}
+                        onSaved={async (labelIds) => {
+                          setSaved({
+                            kind: 'labels',
+                            id: place.id,
+                            name: place.name,
+                            labelIds,
+                            index: visible.findIndex(
+                              (row) => row.id === place.id,
+                            ),
+                            filter,
+                          })
+                          await router.invalidate()
+                        }}
+                        onFailed={() =>
+                          setAnnouncement(
+                            t('modules.collections.placeLabels.error', {
+                              place: place.name,
+                            }),
+                          )
+                        }
+                        onManage={manageLabels}
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
                       {place.priceMinor === null ? (
                         <span className="text-caption text-ink-4">
                           {t('modules.collections.card.noPrice')}
@@ -439,37 +562,64 @@ function CollectionPage() {
           </ul>
         )}
 
-        {data.labels.length === 0 ? null : (
-          <Card>
-            <p className="mb-3 inline-flex items-center gap-2 text-micro font-semibold tracking-label uppercase text-ink-3">
+        <Card>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="inline-flex items-center gap-2 text-micro font-semibold tracking-label uppercase text-ink-3">
               <Tag aria-hidden className="size-3.5" />
               {t('modules.collections.labels.panel')}
             </p>
-            <ul className="flex flex-wrap gap-2">
+            <div className="flex items-center gap-3">
+              <span className="text-caption tabular-nums text-ink-3">
+                {t('modules.collections.labels.count', {
+                  count: data.labels.length,
+                })}
+              </span>
+              <Button
+                ref={manageButton}
+                size="sm"
+                shape="pill"
+                data-part="label-manager"
+                onClick={() => manageLabels(manageButton.current)}
+              >
+                {t('modules.collections.labels.manage')}
+              </Button>
+            </div>
+          </div>
+          {data.labels.length === 0 ? null : (
+            <ul className="mt-3 flex flex-wrap gap-2">
               {data.labels.map((label) => (
                 <li
                   key={label.id}
-                  className="inline-flex items-center gap-2 rounded-full bg-surface-2 px-3 py-1 text-caption text-ink-2"
+                  className="inline-flex min-w-0 items-center gap-2 rounded-full bg-surface-2 px-3 py-1 text-caption text-ink-2"
                 >
                   <span
                     aria-hidden
-                    className="size-2.5 rounded-full"
+                    className="size-2.5 shrink-0 rounded-full"
                     style={{ backgroundColor: label.colour }}
                   />
-                  {label.name}
+                  <span className="min-w-0 wrap-anywhere">{label.name}</span>
                   <span className="tabular-nums text-ink-4">
-                    {formatNumber(
-                      data.places.filter((place) =>
-                        place.labelIds.includes(label.id),
-                      ).length,
-                      locale,
-                    )}
+                    {formatNumber(placeCounts.get(label.id) ?? 0, locale)}
                   </span>
                 </li>
               ))}
             </ul>
-          </Card>
-        )}
+          )}
+        </Card>
+        {managing ? (
+          <LabelManager
+            key={collectionId}
+            collectionId={collectionId}
+            labels={data.labels}
+            placeCounts={placeCounts}
+            create={(input) => createLabelFn({ data: input })}
+            update={(input) => updateLabelFn({ data: input })}
+            remove={(input) => deleteLabelFn({ data: input })}
+            onChanged={() => router.invalidate()}
+            onClose={() => setManaging(false)}
+            returnFocus={() => returnTo.current?.focus()}
+          />
+        ) : null}
       </AppSections>
     </AppFrame>
   )

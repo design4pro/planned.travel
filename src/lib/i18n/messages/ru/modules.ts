@@ -1468,7 +1468,7 @@ const messages = {
     'Сохраните место с карты, из другой поездки или из рекомендации, чтобы добавить его в коллекцию.',
   'collections.filtered.title': 'Под этот фильтр ничего не подходит',
   'collections.filtered.body':
-    'Выберите другой статус или уберите фильтр метки.',
+    'Выберите другой статус или уберите метки, по которым фильтруете.',
   'collections.filtered.reset': 'Сбросить фильтры',
   'collections.filtered.showing': {
     one: 'Показано сохранённых мест: {count}',
@@ -1479,6 +1479,83 @@ const messages = {
   'collections.filters.statusGroup': 'Фильтр по статусу',
   'collections.labels.filterGroup': 'Фильтр по метке',
   'collections.labels.panel': 'Метки в этой коллекции',
+  'collections.filtered.hidden': {
+    one: 'Сохранённые места, скрытые фильтром: {count}',
+    few: 'Сохранённые места, скрытые фильтром: {count}',
+    many: 'Сохранённые места, скрытые фильтром: {count}',
+    other: 'Сохранённые места, скрытые фильтром: {count}',
+  },
+  'collections.labels.manage': 'Управление метками',
+  'collections.labels.count': {
+    one: '{count} метка',
+    few: '{count} метки',
+    many: '{count} меток',
+    other: '{count} метки',
+  },
+  'collections.manager.title': 'Метки',
+  'collections.manager.description': {
+    one: 'Группируйте места в этой коллекции. Максимум меток на одно место: {count}.',
+    few: 'Группируйте места в этой коллекции. Максимум меток на одно место: {count}.',
+    many: 'Группируйте места в этой коллекции. Максимум меток на одно место: {count}.',
+    other:
+      'Группируйте места в этой коллекции. Максимум меток на одно место: {count}.',
+  },
+  'collections.manager.empty.title': 'Меток пока нет',
+  'collections.manager.empty.body':
+    'Метка — это ваше собственное слово, например «бранч» или «дождливый день», которое можно добавить к любому месту.',
+  'collections.manager.name': 'Название метки',
+  'collections.manager.colour': 'Цвет',
+  'collections.manager.add': 'Добавить метку',
+  'collections.manager.rename': 'Переименовать {name}',
+  'collections.manager.save': 'Сохранить',
+  'collections.manager.cancel': 'Отмена',
+  'collections.manager.colourOf': 'Цвет метки {name}',
+  'collections.manager.duplicate':
+    'Метка с таким названием уже есть в этой коллекции.',
+  'collections.manager.limit': {
+    one: 'В этой коллекции уже максимальное число меток: {count}.',
+    few: 'В этой коллекции уже максимальное число меток: {count}.',
+    many: 'В этой коллекции уже максимальное число меток: {count}.',
+    other: 'В этой коллекции уже максимальное число меток: {count}.',
+  },
+  'collections.manager.deleteLabel': 'Удалить {name}',
+  'collections.manager.deleteBody': {
+    one: '{name}: сохранённых мест с этой меткой: {count}. При удалении метка будет снята с них; сами места останутся.',
+    few: '{name}: сохранённых мест с этой меткой: {count}. При удалении метка будет снята с них; сами места останутся.',
+    many: '{name}: сохранённых мест с этой меткой: {count}. При удалении метка будет снята с них; сами места останутся.',
+    other:
+      '{name}: сохранённых мест с этой меткой: {count}. При удалении метка будет снята с них; сами места останутся.',
+  },
+  'collections.manager.deleteConfirm': 'Удалить метку',
+  'collections.manager.deleteCancel': 'Оставить метку',
+  'collections.manager.saved': 'Метка сохранена',
+  'collections.manager.deleted': 'Метка удалена',
+  'collections.manager.error':
+    'Не удалось подтвердить изменение метки. Проверьте метки перед повторной попыткой.',
+  'collections.manager.retry': 'Попробовать ещё раз',
+  'collections.manager.nameRequired': 'Дайте метке название.',
+  'collections.manager.nameTooLong': {
+    one: 'Максимальная длина названия метки в символах: {count}',
+    few: 'Максимальная длина названия метки в символах: {count}',
+    many: 'Максимальная длина названия метки в символах: {count}',
+    other: 'Максимальная длина названия метки в символах: {count}',
+  },
+  'collections.placeLabels.button': 'Метки',
+  'collections.placeLabels.trigger': 'Метки места {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} больше не соответствует фильтру по меткам и скрыто',
+  'collections.placeLabels.none':
+    'Меток пока нет. Создайте метку в разделе «Управление метками».',
+  'collections.placeLabels.full': {
+    one: 'Максимум меток на одно место: {count}.',
+    few: 'Максимум меток на одно место: {count}.',
+    many: 'Максимум меток на одно место: {count}.',
+    other: 'Максимум меток на одно место: {count}.',
+  },
+  'collections.placeLabels.saved': 'Метки места {place} обновлены',
+  'collections.placeLabels.error':
+    'Не удалось подтвердить метки места {place}. Проверьте их перед повторной попыткой.',
+  'collections.placeLabels.retry': 'Попробовать ещё раз',
   'collections.card.noLocation': 'Местоположение не указано',
   'collections.card.noPrice': 'Цена не указана',
   'collections.card.website': 'Веб-сайт',

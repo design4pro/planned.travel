@@ -1,0 +1,491 @@
+import { Pencil, Trash2 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+
+import { SwatchPicker } from '#/components/modules/shared/swatch-picker'
+import {
+  Alert,
+  Button,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  Field,
+  IconButton,
+  Input,
+} from '#/components/ui'
+import {
+  MAX_LABELS_PER_COLLECTION,
+  MAX_LABELS_PER_PLACE,
+  MAX_LABEL_NAME_LENGTH,
+} from '#/lib/collections/labels'
+import { useTranslate } from '#/lib/i18n'
+import { REQUIRED_DEFAULT, REQUIRED_SWATCHES } from '#/lib/swatches'
+import { hasVisibleCharacter } from '#/lib/workspace-name'
+import type { CollectionLabelView, LabelResult } from './label-types'
+
+export interface LabelManagerProps {
+  collectionId: string
+  labels: ReadonlyArray<CollectionLabelView>
+  /** How many saved places carry each label, from the payload the screen already has. */
+  placeCounts: ReadonlyMap<string, number>
+  create: (input: {
+    collectionId: string
+    name: string
+    colour: string
+  }) => Promise<LabelResult>
+  update: (input: {
+    collectionId: string
+    labelId: string
+    name?: string
+    colour?: string
+  }) => Promise<LabelResult>
+  remove: (input: { collectionId: string; labelId: string }) => Promise<unknown>
+  onChanged: () => Promise<void>
+  onClose: () => void
+  returnFocus: () => void
+}
+
+type Pending =
+  | { readonly kind: 'create' }
+  | { readonly kind: 'rename'; readonly id: string }
+  | { readonly kind: 'recolour'; readonly id: string; readonly colour: string }
+  | { readonly kind: 'delete'; readonly id: string }
+
+export function LabelManager({
+  collectionId,
+  labels,
+  placeCounts,
+  create,
+  update,
+  remove,
+  onChanged,
+  onClose,
+  returnFocus,
+}: LabelManagerProps) {
+  const t = useTranslate()
+  const [name, setName] = useState('')
+  const [colour, setColour] = useState(REQUIRED_DEFAULT)
+  const [nameError, setNameError] = useState<string>()
+  const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(
+    null,
+  )
+  const [renameError, setRenameError] = useState<string>()
+  const [confirming, setConfirming] = useState<string | null>(null)
+  const [failed, setFailed] = useState<Pending | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [full, setFull] = useState(false)
+  const [announcement, setAnnouncement] = useState('')
+  const lock = useRef(false)
+  const addInput = useRef<HTMLInputElement>(null)
+  const renameInput = useRef<HTMLInputElement>(null)
+  const controls = useRef(new Map<string, HTMLElement>())
+  // Applied once the render that holds the target has happened.
+  const [focusNext, setFocusNext] = useState<{
+    readonly key: string
+    readonly gone?: string
+  } | null>(null)
+
+  const atLimit = full || labels.length >= MAX_LABELS_PER_COLLECTION
+
+  function control(key: string) {
+    return (node: HTMLElement | null) => {
+      if (node) controls.current.set(key, node)
+      else controls.current.delete(key)
+    }
+  }
+
+  useEffect(() => {
+    if (!focusNext) return
+    if (focusNext.gone && labels.some((label) => label.id === focusNext.gone))
+      return
+    const target = controls.current.get(focusNext.key) ?? addInput.current
+    target?.focus()
+    setFocusNext(null)
+  }, [focusNext, labels, confirming, renaming])
+
+  function validate(value: string): string | undefined {
+    if (!hasVisibleCharacter(value))
+      return t('modules.collections.manager.nameRequired')
+    if (value.length > MAX_LABEL_NAME_LENGTH)
+      return t('modules.collections.manager.nameTooLong', {
+        count: MAX_LABEL_NAME_LENGTH,
+      })
+    return undefined
+  }
+
+  /** One write at a time. A failure keeps what was typed and offers the same write again. */
+  async function run(pending: Pending, write: () => Promise<void>) {
+    if (lock.current) return
+    lock.current = true
+    setBusy(true)
+    setFailed(null)
+    setAnnouncement('')
+    try {
+      await write()
+    } catch {
+      setFailed(pending)
+      // The write may have landed, or the label may be gone: show what is stored.
+      await onChanged().catch(() => undefined)
+    } finally {
+      lock.current = false
+      setBusy(false)
+    }
+  }
+
+  async function saved() {
+    await onChanged()
+    setAnnouncement(t('modules.collections.manager.saved'))
+  }
+
+  function add() {
+    const trimmed = name.trim()
+    const invalid = validate(trimmed)
+    setNameError(invalid)
+    if (invalid) {
+      addInput.current?.focus()
+      return
+    }
+    void run({ kind: 'create' }, async () => {
+      const result = await create({ collectionId, name: trimmed, colour })
+      if (!result.ok) {
+        if (result.reason === 'duplicate') {
+          setNameError(t('modules.collections.manager.duplicate'))
+          addInput.current?.focus()
+        } else {
+          setFull(true)
+          await onChanged()
+        }
+        return
+      }
+      setName('')
+      await saved()
+      addInput.current?.focus()
+    })
+  }
+
+  function stopRenaming(id: string) {
+    setRenaming(null)
+    setRenameError(undefined)
+    setFocusNext({ key: `rename:${id}` })
+  }
+
+  function rename() {
+    if (!renaming) return
+    const { id } = renaming
+    const trimmed = renaming.name.trim()
+    if (labels.some((label) => label.id === id && label.name === trimmed)) {
+      stopRenaming(id)
+      return
+    }
+    const invalid = validate(trimmed)
+    setRenameError(invalid)
+    if (invalid) {
+      renameInput.current?.focus()
+      return
+    }
+    void run({ kind: 'rename', id }, async () => {
+      const result = await update({ collectionId, labelId: id, name: trimmed })
+      if (!result.ok) {
+        setRenameError(t('modules.collections.manager.duplicate'))
+        renameInput.current?.focus()
+        return
+      }
+      await saved()
+      stopRenaming(id)
+    })
+  }
+
+  function recolour(id: string, next: string) {
+    if (labels.some((label) => label.id === id && label.colour === next)) return
+    void run({ kind: 'recolour', id, colour: next }, async () => {
+      await update({ collectionId, labelId: id, colour: next })
+      await saved()
+    })
+  }
+
+  function destroy(id: string) {
+    const index = labels.findIndex((label) => label.id === id)
+    // A retry for a label that is already gone has nothing left to do.
+    if (index === -1) {
+      setFailed(null)
+      setConfirming(null)
+      return
+    }
+    const next = labels[index + 1]
+    void run({ kind: 'delete', id }, async () => {
+      await remove({ collectionId, labelId: id })
+      setFull(false)
+      await onChanged()
+      setConfirming(null)
+      setAnnouncement(t('modules.collections.manager.deleted'))
+      setFocusNext({ key: next ? `delete:${next.id}` : 'add', gone: id })
+    })
+  }
+
+  function askToDelete(id: string) {
+    if (lock.current) return
+    if ((placeCounts.get(id) ?? 0) === 0) {
+      destroy(id)
+      return
+    }
+    setConfirming(id)
+    setFocusNext({ key: `confirm:${id}` })
+  }
+
+  function retry() {
+    if (!failed) return
+    if (failed.kind === 'create') add()
+    else if (failed.kind === 'rename') rename()
+    else if (failed.kind === 'recolour') recolour(failed.id, failed.colour)
+    else destroy(failed.id)
+  }
+
+  function keep(id: string) {
+    if (lock.current) return
+    setConfirming(null)
+    setFocusNext({ key: `delete:${id}` })
+  }
+
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open && !lock.current) onClose()
+      }}
+    >
+      <DialogContent
+        onOpenAutoFocus={(event) => {
+          if (labels.length > 0) return
+          event.preventDefault()
+          addInput.current?.focus()
+        }}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault()
+          returnFocus()
+        }}
+        // Escape leaves an inline rename or confirmation first, and the dialog only after that.
+        onEscapeKeyDown={(event) => {
+          const target = event.target
+          if (!(target instanceof Element)) return
+          const row = target.closest<HTMLElement>('[data-label-edit]')
+          const id = row?.dataset.labelEdit
+          if (!id) return
+          event.preventDefault()
+          if (lock.current) return
+          if (confirming === id) keep(id)
+          else stopRenaming(id)
+        }}
+      >
+        <DialogHeader>
+          <DialogTitle>{t('modules.collections.manager.title')}</DialogTitle>
+          <DialogDescription>
+            {t('modules.collections.manager.description', {
+              count: MAX_LABELS_PER_PLACE,
+            })}
+          </DialogDescription>
+        </DialogHeader>
+        <DialogBody className="space-y-4" aria-busy={busy}>
+          <div role="status" aria-live="polite" className="sr-only">
+            {announcement}
+          </div>
+          {failed ? (
+            <Alert
+              tone="danger"
+              actions={
+                <Button size="sm" aria-disabled={busy} onClick={retry}>
+                  {t('modules.collections.manager.retry')}
+                </Button>
+              }
+            >
+              {t('modules.collections.manager.error')}
+            </Alert>
+          ) : null}
+
+          {labels.length === 0 ? (
+            <div className="rounded-lg bg-surface-2 p-4 text-center">
+              <p className="text-label font-semibold text-ink">
+                {t('modules.collections.manager.empty.title')}
+              </p>
+              <p className="mt-1 text-caption text-ink-3">
+                {t('modules.collections.manager.empty.body')}
+              </p>
+            </div>
+          ) : (
+            <ul className="divide-y divide-edge-faint">
+              {labels.map((label) => (
+                <li key={label.id} className="space-y-3 py-3">
+                  {renaming?.id === label.id ? (
+                    <form
+                      data-label-edit={label.id}
+                      noValidate
+                      className="space-y-2"
+                      onSubmit={(event) => {
+                        event.preventDefault()
+                        rename()
+                      }}
+                    >
+                      <Field
+                        label={t('modules.collections.manager.name')}
+                        error={renameError}
+                      >
+                        <Input
+                          ref={renameInput}
+                          autoFocus
+                          value={renaming.name}
+                          onChange={(event) => {
+                            setRenaming({
+                              id: label.id,
+                              name: event.target.value,
+                            })
+                            setRenameError(undefined)
+                          }}
+                        />
+                      </Field>
+                      <div className="flex justify-end gap-2">
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          aria-disabled={busy}
+                          onClick={() => {
+                            if (!lock.current) stopRenaming(label.id)
+                          }}
+                        >
+                          {t('modules.collections.manager.cancel')}
+                        </Button>
+                        <Button type="submit" size="sm" aria-disabled={busy}>
+                          {t('modules.collections.manager.save')}
+                        </Button>
+                      </div>
+                    </form>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <span
+                        aria-hidden
+                        className="size-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: label.colour }}
+                      />
+                      <span className="min-w-0 flex-1 text-label font-medium wrap-anywhere text-ink">
+                        {label.name}
+                      </span>
+                      <IconButton
+                        ref={control(`rename:${label.id}`)}
+                        size="sm"
+                        variant="ghost"
+                        icon={<Pencil />}
+                        label={t('modules.collections.manager.rename', {
+                          name: label.name,
+                        })}
+                        aria-disabled={busy}
+                        onClick={() => {
+                          if (lock.current) return
+                          setConfirming(null)
+                          setRenameError(undefined)
+                          setRenaming({ id: label.id, name: label.name })
+                        }}
+                      />
+                      <IconButton
+                        ref={control(`delete:${label.id}`)}
+                        size="sm"
+                        variant="ghost"
+                        icon={<Trash2 />}
+                        label={t('modules.collections.manager.deleteLabel', {
+                          name: label.name,
+                        })}
+                        aria-disabled={busy}
+                        onClick={() => askToDelete(label.id)}
+                      />
+                    </div>
+                  )}
+                  <SwatchPicker
+                    value={label.colour}
+                    onChange={(next) => recolour(label.id, next)}
+                    legend={t('modules.collections.manager.colourOf', {
+                      name: label.name,
+                    })}
+                    swatches={REQUIRED_SWATCHES}
+                  />
+                  {confirming === label.id ? (
+                    <div data-label-edit={label.id}>
+                      <Alert
+                        tone="danger"
+                        actions={
+                          <>
+                            <Button
+                              ref={control(`confirm:${label.id}`)}
+                              size="sm"
+                              variant="danger"
+                              aria-disabled={busy}
+                              onClick={() => destroy(label.id)}
+                            >
+                              {t('modules.collections.manager.deleteConfirm')}
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              aria-disabled={busy}
+                              onClick={() => keep(label.id)}
+                            >
+                              {t('modules.collections.manager.deleteCancel')}
+                            </Button>
+                          </>
+                        }
+                      >
+                        {t('modules.collections.manager.deleteBody', {
+                          name: label.name,
+                          count: placeCounts.get(label.id) ?? 0,
+                        })}
+                      </Alert>
+                    </div>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {atLimit ? (
+            <p className="text-caption text-ink-3">
+              {t('modules.collections.manager.limit', {
+                count: MAX_LABELS_PER_COLLECTION,
+              })}
+            </p>
+          ) : (
+            <form
+              noValidate
+              className="space-y-3"
+              onSubmit={(event) => {
+                event.preventDefault()
+                add()
+              }}
+            >
+              <Field
+                label={t('modules.collections.manager.name')}
+                error={nameError}
+              >
+                <Input
+                  ref={addInput}
+                  value={name}
+                  onChange={(event) => {
+                    setName(event.target.value)
+                    setNameError(undefined)
+                  }}
+                />
+              </Field>
+              <SwatchPicker
+                value={colour}
+                onChange={setColour}
+                legend={t('modules.collections.manager.colour')}
+                swatches={REQUIRED_SWATCHES}
+              />
+              <Button type="submit" aria-disabled={busy}>
+                {t('modules.collections.manager.add')}
+              </Button>
+            </form>
+          )}
+        </DialogBody>
+      </DialogContent>
+    </Dialog>
+  )
+}

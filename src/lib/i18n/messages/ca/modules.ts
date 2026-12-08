@@ -1445,7 +1445,7 @@ const messages = {
     'Desa un lloc del mapa, d’un altre viatge o d’una recomanació per afegir-lo a aquesta col·lecció.',
   'collections.filtered.title': 'Res no coincideix amb aquest filtre',
   'collections.filtered.body':
-    'Prova un altre estat o treu el filtre d’etiqueta.',
+    'Prova un altre estat o treu les etiquetes per les quals filtres.',
   'collections.filtered.reset': 'Reinicia els filtres',
   'collections.filtered.showing': {
     one: 'Llocs desats visibles: {count}',
@@ -1455,6 +1455,76 @@ const messages = {
   'collections.filters.statusGroup': 'Filtra per estat',
   'collections.labels.filterGroup': 'Filtra per etiqueta',
   'collections.labels.panel': 'Etiquetes d’aquesta col·lecció',
+  'collections.filtered.hidden': {
+    one: 'Llocs desats amagats pel filtre: {count}',
+    many: 'Llocs desats amagats pel filtre: {count}',
+    other: 'Llocs desats amagats pel filtre: {count}',
+  },
+  'collections.labels.manage': 'Gestiona les etiquetes',
+  'collections.labels.count': {
+    one: '{count} etiqueta',
+    many: '{count} d’etiquetes',
+    other: '{count} etiquetes',
+  },
+  'collections.manager.title': 'Etiquetes',
+  'collections.manager.description': {
+    one: 'Agrupa els llocs d’aquesta col·lecció. Màxim d’etiquetes per lloc: {count}.',
+    many: 'Agrupa els llocs d’aquesta col·lecció. Màxim d’etiquetes per lloc: {count}.',
+    other:
+      'Agrupa els llocs d’aquesta col·lecció. Màxim d’etiquetes per lloc: {count}.',
+  },
+  'collections.manager.empty.title': 'Encara no hi ha etiquetes',
+  'collections.manager.empty.body':
+    'Una etiqueta és una paraula teva, com ara «brunch» o «dia de pluja», que pots posar a qualsevol lloc.',
+  'collections.manager.name': 'Nom de l’etiqueta',
+  'collections.manager.colour': 'Color',
+  'collections.manager.add': 'Afegeix una etiqueta',
+  'collections.manager.rename': 'Canvia el nom de {name}',
+  'collections.manager.save': 'Desa',
+  'collections.manager.cancel': 'Cancel·la',
+  'collections.manager.colourOf': 'Color de {name}',
+  'collections.manager.duplicate':
+    'Ja hi ha una etiqueta amb aquest nom en aquesta col·lecció.',
+  'collections.manager.limit': {
+    one: 'Aquesta col·lecció ja ha arribat al màxim d’etiquetes: {count}.',
+    many: 'Aquesta col·lecció ja ha arribat al màxim d’etiquetes: {count}.',
+    other: 'Aquesta col·lecció ja ha arribat al màxim d’etiquetes: {count}.',
+  },
+  'collections.manager.deleteLabel': 'Suprimeix {name}',
+  'collections.manager.deleteBody': {
+    one: '{name}: llocs desats amb aquesta etiqueta: {count}. Si la suprimeixes, es traurà d’aquests llocs; els llocs es mantindran.',
+    many: '{name}: llocs desats amb aquesta etiqueta: {count}. Si la suprimeixes, es traurà d’aquests llocs; els llocs es mantindran.',
+    other:
+      '{name}: llocs desats amb aquesta etiqueta: {count}. Si la suprimeixes, es traurà d’aquests llocs; els llocs es mantindran.',
+  },
+  'collections.manager.deleteConfirm': 'Suprimeix l’etiqueta',
+  'collections.manager.deleteCancel': 'Conserva l’etiqueta',
+  'collections.manager.saved': 'Etiqueta desada',
+  'collections.manager.deleted': 'Etiqueta suprimida',
+  'collections.manager.error':
+    'No s’ha pogut confirmar el canvi de l’etiqueta. Revisa les etiquetes abans de tornar-ho a provar.',
+  'collections.manager.retry': 'Torna-ho a provar',
+  'collections.manager.nameRequired': 'Dona un nom a l’etiqueta.',
+  'collections.manager.nameTooLong': {
+    one: 'Longitud màxima del nom de l’etiqueta en caràcters: {count}',
+    many: 'Longitud màxima del nom de l’etiqueta en caràcters: {count}',
+    other: 'Longitud màxima del nom de l’etiqueta en caràcters: {count}',
+  },
+  'collections.placeLabels.button': 'Etiquetes',
+  'collections.placeLabels.trigger': 'Etiquetes de {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} ja no coincideix amb el filtre d’etiquetes i s’ha amagat',
+  'collections.placeLabels.none':
+    'Encara no hi ha etiquetes. Crea’n una a «Gestiona les etiquetes».',
+  'collections.placeLabels.full': {
+    one: 'Màxim d’etiquetes per lloc: {count}.',
+    many: 'Màxim d’etiquetes per lloc: {count}.',
+    other: 'Màxim d’etiquetes per lloc: {count}.',
+  },
+  'collections.placeLabels.saved': 'S’han actualitzat les etiquetes de {place}',
+  'collections.placeLabels.error':
+    'No s’han pogut confirmar les etiquetes de {place}. Comprova-les abans de tornar-ho a provar.',
+  'collections.placeLabels.retry': 'Torna-ho a provar',
   'collections.card.noLocation': 'Ubicació no registrada',
   'collections.card.noPrice': 'Sense preu indicat',
   'collections.card.website': 'Lloc web',

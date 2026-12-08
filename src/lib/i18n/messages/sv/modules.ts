@@ -1375,7 +1375,7 @@ const messages = {
     'Spara en plats från kartan, en annan resa eller en rekommendation för att lägga till den i samlingen.',
   'collections.filtered.title': 'Inget matchar det filtret',
   'collections.filtered.body':
-    'Välj en annan status eller ta bort etikettfiltret.',
+    'Välj en annan status eller ta bort etiketterna du filtrerar på.',
   'collections.filtered.reset': 'Återställ filter',
   'collections.filtered.showing': {
     one: 'Visade sparade platser: {count}',
@@ -1384,6 +1384,70 @@ const messages = {
   'collections.filters.statusGroup': 'Filtrera efter status',
   'collections.labels.filterGroup': 'Filtrera efter etikett',
   'collections.labels.panel': 'Etiketter i samlingen',
+  'collections.filtered.hidden': {
+    one: '{count} sparad plats döljs av filtret',
+    other: '{count} sparade platser döljs av filtret',
+  },
+  'collections.labels.manage': 'Hantera etiketter',
+  'collections.labels.count': {
+    one: '{count} etikett',
+    other: '{count} etiketter',
+  },
+  'collections.manager.title': 'Etiketter',
+  'collections.manager.description': {
+    one: 'Gruppera platserna i samlingen. Varje plats kan ha upp till {count} etikett.',
+    other:
+      'Gruppera platserna i samlingen. Varje plats kan ha upp till {count} etiketter.',
+  },
+  'collections.manager.empty.title': 'Inga etiketter ännu',
+  'collections.manager.empty.body':
+    'En etikett är ett eget ord, till exempel ”brunch” eller ”regnig dag”, som du kan sätta på vilken plats som helst.',
+  'collections.manager.name': 'Etikettens namn',
+  'collections.manager.colour': 'Färg',
+  'collections.manager.add': 'Lägg till etikett',
+  'collections.manager.rename': 'Byt namn på {name}',
+  'collections.manager.save': 'Spara',
+  'collections.manager.cancel': 'Avbryt',
+  'collections.manager.colourOf': 'Färg för {name}',
+  'collections.manager.duplicate':
+    'Det finns redan en etikett med det namnet i samlingen.',
+  'collections.manager.limit': {
+    one: 'Samlingen har redan {count} etikett, vilket är det högsta antalet.',
+    other:
+      'Samlingen har redan {count} etiketter, vilket är det högsta antalet.',
+  },
+  'collections.manager.deleteLabel': 'Ta bort {name}',
+  'collections.manager.deleteBody': {
+    one: '{name} finns på {count} sparad plats. Om du tar bort etiketten försvinner den från platsen; platsen finns kvar.',
+    other:
+      '{name} finns på {count} sparade platser. Om du tar bort etiketten försvinner den från dem; platserna finns kvar.',
+  },
+  'collections.manager.deleteConfirm': 'Ta bort etikett',
+  'collections.manager.deleteCancel': 'Behåll etikett',
+  'collections.manager.saved': 'Etiketten har sparats',
+  'collections.manager.deleted': 'Etiketten har tagits bort',
+  'collections.manager.error':
+    'Det gick inte att bekräfta ändringen av etiketten. Kontrollera etiketterna innan du försöker igen.',
+  'collections.manager.retry': 'Försök igen',
+  'collections.manager.nameRequired': 'Ge etiketten ett namn.',
+  'collections.manager.nameTooLong': {
+    one: 'Högsta längd på ett etikettnamn i tecken: {count}',
+    other: 'Högsta längd på ett etikettnamn i tecken: {count}',
+  },
+  'collections.placeLabels.button': 'Etiketter',
+  'collections.placeLabels.trigger': 'Etiketter för {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} matchar inte längre etikettfiltret och döljs',
+  'collections.placeLabels.none':
+    'Inga etiketter ännu. Skapa en under ”Hantera etiketter”.',
+  'collections.placeLabels.full': {
+    one: 'En plats kan ha upp till {count} etikett.',
+    other: 'En plats kan ha upp till {count} etiketter.',
+  },
+  'collections.placeLabels.saved': 'Etiketterna för {place} har uppdaterats',
+  'collections.placeLabels.error':
+    'Det gick inte att bekräfta etiketterna för {place}. Kontrollera dem innan du försöker igen.',
+  'collections.placeLabels.retry': 'Försök igen',
   'collections.card.noLocation': 'Plats saknas',
   'collections.card.noPrice': 'Inget pris angivet',
   'collections.card.website': 'Webbsida',
