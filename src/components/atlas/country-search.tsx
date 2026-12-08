@@ -18,6 +18,7 @@ import {
   countrySearchEntries,
   searchCountries,
 } from '#/lib/atlas/country-search'
+import { useCountryNames } from '#/lib/atlas/country-names-context'
 import { cn } from '#/lib/cn'
 import { countryFlag, formatNumber } from '#/routes/_app/-lib/format'
 import { continentLabelOrUnknown } from './continent'
@@ -350,7 +351,11 @@ export const CountrySearch = React.forwardRef<
     const [unframed, setUnframed] = React.useState<string | null>(null)
     const [chosen, setChosen] = React.useState<string | null>(null)
 
-    const entries = React.useMemo(() => countrySearchEntries(record), [record])
+    const names = useCountryNames()
+    const entries = React.useMemo(
+      () => countrySearchEntries(record, names),
+      [record, names],
+    )
     const byCode = React.useMemo(() => {
       const table = new Map<string, CountrySearchEntry>()
       for (const entry of entries) table.set(entry.code, entry)

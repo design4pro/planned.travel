@@ -4,7 +4,7 @@ import { CalendarOff, MapPinOff, PenLine } from 'lucide-react'
 import { Badge, SectionLabel, Skeleton, cardVariants } from '#/components/ui'
 import { useAtlasI18n } from '#/components/map'
 import { cn } from '#/lib/cn'
-import { countryName } from '#/lib/atlas/country-names'
+import { useCountryNames } from '#/lib/atlas/country-names-context'
 import { visitSpan } from '#/lib/atlas/visit-span'
 import { countryFlag, formatNumber, trimmedOrNull } from '#/lib/format'
 import { continentLabel } from './continent'
@@ -152,10 +152,11 @@ export const CountryRecord = React.forwardRef<HTMLElement, CountryRecordProps>(
     ref,
   ) => {
     const { locale, t } = useAtlasI18n()
+    const names = useCountryNames()
     const headingId = React.useId()
     const Heading = HEADINGS[headingLevel]
     const code = countryCode.trim().toUpperCase()
-    const name = countryName(code)
+    const name = names.name(code)
     const span = visitSpan(firstVisitedOn, lastVisitedOn)
     const cells = visitCells(span, t, locale)
     /** Trimmed, so padding a note cannot indent it or leave a blank line. */

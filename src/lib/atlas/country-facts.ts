@@ -31,7 +31,8 @@
  * aggregate query, and an aggregate that has gone wrong should print `0`, not
  * `-1`, `NaN` or `3.0000000004`.
  */
-import { countryName } from '#/lib/atlas/country-names'
+import { SOURCE_COUNTRY_NAMES } from '#/lib/atlas/localised-country-names'
+import type { CountryNames } from '#/lib/atlas/localised-country-names'
 import {
   formatMonthYear,
   formatNumber,
@@ -263,9 +264,12 @@ function figure(count: number): CountryFactFigure {
  * the same geometry; and the dashes are kept for the one case that has earned
  * them — a country nothing has ever been written about.
  */
-export function countryFacts(input: CountryFactsInput): CountryFacts {
+export function countryFacts(
+  input: CountryFactsInput,
+  names: CountryNames = SOURCE_COUNTRY_NAMES,
+): CountryFacts {
   const code = input.countryCode.trim().toUpperCase()
-  const name = countryName(code)
+  const name = names.name(code)
   const places = figure(input.placeCount)
 
   const tripCount = countryFactCount(input.tripCount)

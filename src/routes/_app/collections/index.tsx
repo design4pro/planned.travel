@@ -4,13 +4,14 @@ import { Bookmark, Globe, Lock, MapPin } from 'lucide-react'
 
 import { sharingOf } from '#/lib/collections/sharing'
 import { useLocale, useTranslate } from '#/lib/i18n'
+import { useCountryNames } from '#/lib/atlas/country-names-context'
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
 import { PageHeader } from '#/components/layout/page-header'
 import { Badge, Card, EmptyState } from '#/components/ui'
 import { paintFor } from '#/lib/swatches'
 import { loadCollections } from '../-server/library'
-import { countryFlag, countryName, formatNumber } from '../-lib/format'
+import { countryFlag, formatNumber } from '../-lib/format'
 import { NewCollectionDialog } from '../-ui/create-dialogs'
 import { CardsSkeleton, HeaderSkeleton, Panel } from '../-ui/scaffold'
 
@@ -24,6 +25,7 @@ export const Route = createFileRoute('/_app/collections/')({
 function CollectionsPage() {
   const locale = useLocale()
   const t = useTranslate()
+  const names = useCountryNames()
   const data = Route.useLoaderData()
   const saved = data.collections.reduce(
     (total, row) => total + row.placeCount,
@@ -157,7 +159,7 @@ function CollectionsPage() {
                           {countryFlag(row.countryCode)}
                         </span>
                         <span className="min-w-0 flex-1 truncate text-caption text-ink">
-                          {countryName(row.countryCode)}
+                          {names.name(row.countryCode)}
                         </span>
                         <span className="shrink-0 text-caption tabular-nums text-ink-4">
                           {formatNumber(row.value, locale)}
