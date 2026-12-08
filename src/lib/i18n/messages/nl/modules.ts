@@ -1407,7 +1407,7 @@ const messages = {
     'Sla een plaats op vanaf de kaart, uit een andere reis of uit een aanbeveling om die aan deze verzameling toe te voegen.',
   'collections.filtered.title': 'Niets past bij dit filter',
   'collections.filtered.body':
-    'Kies een andere status of verwijder het labelfilter.',
+    'Kies een andere status of verwijder de labels waarop je filtert.',
   'collections.filtered.reset': 'Filters wissen',
   'collections.filtered.showing': {
     one: 'Zichtbare opgeslagen plaatsen: {count}',
@@ -1416,6 +1416,69 @@ const messages = {
   'collections.filters.statusGroup': 'Filteren op status',
   'collections.labels.filterGroup': 'Filteren op label',
   'collections.labels.panel': 'Labels in deze verzameling',
+  'collections.filtered.hidden': {
+    one: '{count} opgeslagen plaats is door het filter verborgen',
+    other: '{count} opgeslagen plaatsen zijn door het filter verborgen',
+  },
+  'collections.labels.manage': 'Labels beheren',
+  'collections.labels.count': {
+    one: '{count} label',
+    other: '{count} labels',
+  },
+  'collections.manager.title': 'Labels',
+  'collections.manager.description': {
+    one: 'Groepeer de plaatsen in deze verzameling. Elke plaats kan maximaal {count} label hebben.',
+    other:
+      'Groepeer de plaatsen in deze verzameling. Elke plaats kan maximaal {count} labels hebben.',
+  },
+  'collections.manager.empty.title': 'Nog geen labels',
+  'collections.manager.empty.body':
+    'Een label is een eigen woord, zoals ‘brunch’ of ‘regendag’, dat je aan elke plaats kunt geven.',
+  'collections.manager.name': 'Naam van het label',
+  'collections.manager.colour': 'Kleur',
+  'collections.manager.add': 'Label toevoegen',
+  'collections.manager.rename': 'Naam van {name} wijzigen',
+  'collections.manager.save': 'Opslaan',
+  'collections.manager.cancel': 'Annuleren',
+  'collections.manager.colourOf': 'Kleur van {name}',
+  'collections.manager.duplicate':
+    'Er bestaat al een label met die naam in deze verzameling.',
+  'collections.manager.limit': {
+    one: 'Deze verzameling heeft al {count} label, het maximum.',
+    other: 'Deze verzameling heeft al {count} labels, het maximum.',
+  },
+  'collections.manager.deleteLabel': '{name} verwijderen',
+  'collections.manager.deleteBody': {
+    one: '{name} staat op {count} opgeslagen plaats. Als je het label verwijdert, verdwijnt het van die plaats; de plaats blijft.',
+    other:
+      '{name} staat op {count} opgeslagen plaatsen. Als je het label verwijdert, verdwijnt het daarvan; de plaatsen blijven.',
+  },
+  'collections.manager.deleteConfirm': 'Label verwijderen',
+  'collections.manager.deleteCancel': 'Label behouden',
+  'collections.manager.saved': 'Label opgeslagen',
+  'collections.manager.deleted': 'Label verwijderd',
+  'collections.manager.error':
+    'De wijziging van het label kon niet worden bevestigd. Controleer de labels voordat je het opnieuw probeert.',
+  'collections.manager.retry': 'Opnieuw proberen',
+  'collections.manager.nameRequired': 'Geef het label een naam.',
+  'collections.manager.nameTooLong': {
+    one: 'Maximale lengte van een labelnaam in tekens: {count}',
+    other: 'Maximale lengte van een labelnaam in tekens: {count}',
+  },
+  'collections.placeLabels.button': 'Labels',
+  'collections.placeLabels.trigger': 'Labels voor {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} past niet meer bij het labelfilter en is verborgen',
+  'collections.placeLabels.none':
+    'Nog geen labels. Maak er een via ‘Labels beheren’.',
+  'collections.placeLabels.full': {
+    one: 'Een plaats kan maximaal {count} label hebben.',
+    other: 'Een plaats kan maximaal {count} labels hebben.',
+  },
+  'collections.placeLabels.saved': 'Labels van {place} bijgewerkt',
+  'collections.placeLabels.error':
+    'De labels van {place} konden niet worden bevestigd. Controleer ze voordat je het opnieuw probeert.',
+  'collections.placeLabels.retry': 'Opnieuw proberen',
   'collections.card.noLocation': 'Locatie niet vastgelegd',
   'collections.card.noPrice': 'Geen prijs vermeld',
   'collections.card.website': 'Webpagina',

@@ -1,4 +1,8 @@
 import { z } from 'zod'
+import {
+  MAX_LABELS_PER_PLACE,
+  MAX_LABEL_NAME_LENGTH,
+} from '#/lib/collections/labels'
 import { COLLECTION_PLACE_STATUSES } from '#/server/db/schema'
 import {
   colourSchema,
@@ -21,4 +25,30 @@ export const deleteCollectionSchema = z.strictObject({
 export const setPlaceStatusSchema = z.strictObject({
   collectionPlaceId: idSchema,
   status: z.enum(COLLECTION_PLACE_STATUSES),
+})
+
+const labelNameSchema = titleSchema.max(MAX_LABEL_NAME_LENGTH)
+
+export const createLabelSchema = z.strictObject({
+  collectionId: idSchema,
+  name: labelNameSchema,
+  colour: colourSchema,
+})
+export const updateLabelSchema = z
+  .strictObject({
+    collectionId: idSchema,
+    labelId: idSchema,
+    name: labelNameSchema.optional(),
+    colour: colourSchema.optional(),
+  })
+  .refine((value) => value.name !== undefined || value.colour !== undefined, {
+    error: 'Give a name or a colour.',
+  })
+export const deleteLabelSchema = z.strictObject({
+  collectionId: idSchema,
+  labelId: idSchema,
+})
+export const setPlaceLabelsSchema = z.strictObject({
+  collectionPlaceId: idSchema,
+  labelIds: z.array(idSchema).max(MAX_LABELS_PER_PLACE),
 })

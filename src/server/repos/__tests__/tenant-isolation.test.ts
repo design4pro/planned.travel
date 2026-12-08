@@ -90,9 +90,13 @@ import {
   createCollection,
   createLabel,
   listCollectionsWithCounts,
+  getCollection,
   listCollectionPlaces,
   saveTripPlaceToCollection,
   setCollectionPlaceLabels,
+  deleteLabel,
+  listLabels,
+  updateLabel,
 } from '../collections'
 import { getDashboardSummary } from '../dashboard'
 import {
@@ -1318,7 +1322,7 @@ describe('tenant isolation', () => {
     )
   })
 
-  describe('08-S4a collection management', () => {
+  describe('08-S4a/b collection management and labels', () => {
     it('refuses foreign ids before roles or counts and leaves both tenant worlds intact', async () => {
       const snapshot = () => ({
         collections: harness.sqlite
@@ -1359,6 +1363,10 @@ describe('tenant isolation', () => {
         expect(
           await collectionsRepository.findById(scope, target.collectionId),
         ).toBeNull()
+        expect(await getCollection(scope, target.collectionId)).toBeNull()
+        await expect(
+          collectionsRepository.requireById(scope, target.collectionId),
+        ).rejects.toMatchObject({ code: 'NOT_FOUND' })
         expect(
           await listCollectionPlaces(scope, {
             collectionId: target.collectionId,
@@ -1366,6 +1374,70 @@ describe('tenant isolation', () => {
         ).toEqual([])
       }
       expect(snapshot()).toEqual(before)
+    })
+
+    it('refuses label writes against foreign ids and drops a foreign label from an assignment', async () => {
+      const foreignRows = () =>
+        [
+          'collections',
+          'collection_places',
+          'collection_labels',
+          'collection_place_labels',
+        ].map((table) =>
+          harness.sqlite
+            .prepare(`SELECT * FROM ${table} WHERE organization_id = ?`)
+            .all(beta.tenant.organizationId),
+        )
+      const before = foreignRows()
+      const scope = alpha.tenant.scope
+      for (const call of [
+        () =>
+          createLabel(scope, {
+            collectionId: beta.collectionId,
+            name: 'Forged',
+          }),
+        () =>
+          updateLabel(scope, {
+            collectionId: beta.collectionId,
+            labelId: beta.labelId,
+            name: 'Forged',
+          }),
+        () => deleteLabel(scope, beta.collectionId, beta.labelId),
+        () =>
+          setCollectionPlaceLabels(scope, beta.collectionPlaceId, [
+            alpha.labelId,
+          ]),
+      ])
+        await expect(call()).rejects.toMatchObject({ code: 'NOT_FOUND' })
+
+      expect(
+        await setCollectionPlaceLabels(scope, alpha.collectionPlaceId, [
+          beta.labelId,
+        ]),
+      ).toEqual([])
+      expect(
+        await setCollectionPlaceLabels(scope, alpha.collectionPlaceId, [
+          alpha.labelId,
+          beta.labelId,
+        ]),
+      ).toEqual([alpha.labelId])
+      expect(await listLabels(scope, beta.collectionId)).toEqual([])
+      expect(foreignRows()).toEqual(before)
+    })
+
+    it('refuses a label of another collection in the same workspace', async () => {
+      const scope = alpha.tenant.scope
+      const sibling = await createCollection(scope, { name: 'Sibling' })
+      await expect(
+        updateLabel(scope, {
+          collectionId: sibling.id,
+          labelId: alpha.labelId,
+          name: 'Forged',
+        }),
+      ).rejects.toMatchObject({ code: 'NOT_FOUND' })
+      await expect(
+        deleteLabel(scope, sibling.id, alpha.labelId),
+      ).rejects.toMatchObject({ code: 'NOT_FOUND' })
     })
   })
 

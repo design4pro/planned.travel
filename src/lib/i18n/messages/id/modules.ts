@@ -1358,7 +1358,8 @@ const messages = {
   'collections.empty.body':
     'Simpan tempat dari peta, perjalanan lain, atau rekomendasi untuk menambahkannya ke koleksi ini.',
   'collections.filtered.title': 'Tidak ada yang cocok dengan filter itu',
-  'collections.filtered.body': 'Coba status lain atau hapus filter label.',
+  'collections.filtered.body':
+    'Coba status lain atau hapus label yang Anda gunakan untuk memfilter.',
   'collections.filtered.reset': 'Setel ulang filter',
   'collections.filtered.showing': {
     other: 'Tempat tersimpan yang ditampilkan: {count}',
@@ -1366,6 +1367,62 @@ const messages = {
   'collections.filters.statusGroup': 'Filter menurut status',
   'collections.labels.filterGroup': 'Filter menurut label',
   'collections.labels.panel': 'Label dalam koleksi ini',
+  'collections.filtered.hidden': {
+    other: 'Tempat tersimpan yang disembunyikan filter: {count}',
+  },
+  'collections.labels.manage': 'Kelola label',
+  'collections.labels.count': {
+    other: '{count} label',
+  },
+  'collections.manager.title': 'Label',
+  'collections.manager.description': {
+    other:
+      'Kelompokkan tempat dalam koleksi ini. Setiap tempat dapat memiliki hingga {count} label.',
+  },
+  'collections.manager.empty.title': 'Belum ada label',
+  'collections.manager.empty.body':
+    'Label adalah kata buatan Anda sendiri, seperti “brunch” atau “hari hujan”, yang dapat dipasang pada tempat mana pun.',
+  'collections.manager.name': 'Nama label',
+  'collections.manager.colour': 'Warna',
+  'collections.manager.add': 'Tambah label',
+  'collections.manager.rename': 'Ganti nama {name}',
+  'collections.manager.save': 'Simpan',
+  'collections.manager.cancel': 'Batal',
+  'collections.manager.colourOf': 'Warna {name}',
+  'collections.manager.duplicate':
+    'Label dengan nama itu sudah ada dalam koleksi ini.',
+  'collections.manager.limit': {
+    other:
+      'Koleksi ini sudah memiliki {count} label, jumlah maksimum yang dapat ditampung.',
+  },
+  'collections.manager.deleteLabel': 'Hapus {name}',
+  'collections.manager.deleteBody': {
+    other:
+      '{name} terpasang pada {count} tempat tersimpan. Menghapusnya akan melepas label dari tempat tersebut; tempatnya tetap ada.',
+  },
+  'collections.manager.deleteConfirm': 'Hapus label',
+  'collections.manager.deleteCancel': 'Pertahankan label',
+  'collections.manager.saved': 'Label disimpan',
+  'collections.manager.deleted': 'Label dihapus',
+  'collections.manager.error':
+    'Perubahan label tidak dapat dikonfirmasi. Periksa label sebelum mencoba lagi.',
+  'collections.manager.retry': 'Coba lagi',
+  'collections.manager.nameRequired': 'Beri nama label.',
+  'collections.manager.nameTooLong': {
+    other: 'Panjang nama label maksimum dalam karakter: {count}',
+  },
+  'collections.placeLabels.button': 'Label',
+  'collections.placeLabels.trigger': 'Label untuk {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} tidak lagi cocok dengan filter label dan disembunyikan',
+  'collections.placeLabels.none': 'Belum ada label. Buat di Kelola label.',
+  'collections.placeLabels.full': {
+    other: 'Satu tempat dapat memiliki hingga {count} label.',
+  },
+  'collections.placeLabels.saved': 'Label {place} diperbarui',
+  'collections.placeLabels.error':
+    'Label {place} tidak dapat dikonfirmasi. Periksa label sebelum mencoba lagi.',
+  'collections.placeLabels.retry': 'Coba lagi',
   'collections.card.noLocation': 'Lokasi belum dicatat',
   'collections.card.noPrice': 'Harga belum dicatat',
   'collections.card.website': 'Situs web',
