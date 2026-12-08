@@ -3,15 +3,17 @@
  * converted yet (drawn read-only, `data-part="category-legacy"`), or the rows under neither.
  */
 import { useId } from 'react'
-import { Pencil, Trash2 } from 'lucide-react'
-import { Button } from '#/components/ui'
+import { Pencil, Plus, Trash2 } from 'lucide-react'
+import { Button, IconButton } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { useTranslate } from '#/lib/i18n'
 import { MAX_CATEGORIES_PER_LIST } from '#/lib/lists/limits'
 import { RowMenu } from '../shared'
 import { ItemRow, ROW_DIVIDER } from './item-row'
+import { GroupItemComposer } from './item-composer'
 
 import type { ItemGroup } from './list-utils'
+import type { GroupComposer } from './use-group-composer'
 import type { ListItemData, PersonOption, RenderedItem } from './types'
 
 export function CategorySection({
@@ -19,9 +21,13 @@ export function CategorySection({
   rows,
   people,
   canWrite,
-  onAddItem,
+  tripId,
+  listId,
+  full,
+  composer,
   onTick,
   onEditItem,
+  onMoveItem,
   onDeleteItem,
   onAssign,
   onRename,
@@ -32,7 +38,12 @@ export function CategorySection({
   rows: ReadonlyArray<RenderedItem>
   people: ReadonlyArray<PersonOption>
   canWrite: boolean
-  onAddItem: (categoryId?: string) => void
+  tripId: string
+  listId: string
+  /** The list holds as many items as it may. */
+  full: boolean
+  composer: GroupComposer
+  onMoveItem: (item: ListItemData) => void
   onTick: (itemIds: ReadonlyArray<string>, isDone: boolean) => Promise<void>
   onEditItem: (item: ListItemData) => void
   onDeleteItem: (item: ListItemData) => void
@@ -42,7 +53,10 @@ export function CategorySection({
   onDelete: (categoryId: string, count: number) => void
 }) {
   const t = useTranslate()
+  /** The stored group's id, for a reader who may write to it. */
   const menuId = canWrite && group.kind === 'record' ? group.id : null
+  const composerId = useId()
+  const adding = menuId !== null && composer.openId === menuId
 
   return (
     <section className="min-w-0">
@@ -68,6 +82,20 @@ export function CategorySection({
           </span>
         </h3>
         {menuId === null ? null : (
+          <IconButton
+            data-group-add={menuId}
+            variant="ghost"
+            size="sm"
+            shape="pill"
+            label={t('modules.lists.group.addItem', { name: group.name ?? '' })}
+            icon={<Plus aria-hidden />}
+            aria-expanded={adding}
+            aria-controls={adding ? composerId : undefined}
+            className="shrink-0"
+            onClick={() => composer.open(menuId)}
+          />
+        )}
+        {menuId === null ? null : (
           <span data-group-menu={menuId} className="shrink-0">
             <RowMenu
               label={t('modules.actionsFor', { name: group.name ?? '' })}
@@ -89,23 +117,9 @@ export function CategorySection({
         )}
       </div>
       {group.items.length === 0 ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-2">
-          <p className="text-caption text-ink-3">
-            {t('modules.lists.group.empty')}
-          </p>
-          {canWrite ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              shape="pill"
-              // A group name is up to 200 characters, so the label wraps.
-              className="h-auto min-h-8 min-w-0 text-start whitespace-normal wrap-anywhere"
-              onClick={() => onAddItem(group.id ?? undefined)}
-            >
-              {t('modules.lists.group.addItem', { name: group.name ?? '' })}
-            </Button>
-          ) : null}
-        </div>
+        <p className="px-5 py-3 text-caption text-ink-3">
+          {t('modules.lists.group.empty')}
+        </p>
       ) : (
         <ul>
           {rows.map((item) => (
@@ -116,6 +130,7 @@ export function CategorySection({
                 canWrite={canWrite}
                 onTick={(next) => void onTick([item.id], next)}
                 onEdit={() => onEditItem(item)}
+                onMove={() => onMoveItem(item)}
                 onDelete={() => onDeleteItem(item)}
                 onAssign={(userId) => onAssign(item, userId)}
               />
@@ -123,6 +138,18 @@ export function CategorySection({
           ))}
         </ul>
       )}
+      {adding ? (
+        <GroupItemComposer
+          id={composerId}
+          tripId={tripId}
+          listId={listId}
+          categoryId={menuId}
+          groupName={group.name ?? ''}
+          full={full}
+          leaves={rows.length === 0 && group.items.length > 0}
+          composer={composer}
+        />
+      ) : null}
     </section>
   )
 }

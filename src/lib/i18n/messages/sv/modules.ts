@@ -501,6 +501,14 @@ const messages = {
     'Rubrikerna omvandlades inte. Inget har ändrats.',
   'lists.group.legacy.failedBody': 'Försök igen om en stund.',
   'lists.group.empty': 'Inget i den här gruppen än',
+  'lists.group.toast.itemAdded': '{name} lades till',
+  'lists.item.menu.moveTo': 'Flytta till…',
+  'lists.item.moveTo.title': 'Flytta ”{name}” till',
+  'lists.item.toast.moved': '”{item}” flyttades till {group}',
+  'lists.item.toast.movedOut': '”{item}” flyttades till ”Allt övrigt”',
+  'lists.item.toast.moveFailed':
+    'Flytten sparades inte. Saken ligger där den låg.',
+  'lists.item.toast.moveFailedBody': 'Försök igen om en stund.',
   'lists.group.addItem': 'Lägg till en sak i {name}',
   'lists.item.field.group': 'Grupp',
   'lists.item.field.groupHint':

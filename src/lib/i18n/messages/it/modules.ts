@@ -519,6 +519,14 @@ const messages = {
     'Le intestazioni non sono state trasformate. Non è cambiato nulla.',
   'lists.group.legacy.failedBody': 'Riprova tra un momento.',
   'lists.group.empty': 'Ancora niente in questo gruppo',
+  'lists.group.toast.itemAdded': '{name} aggiunto',
+  'lists.item.menu.moveTo': 'Sposta in…',
+  'lists.item.moveTo.title': 'Sposta «{name}» in',
+  'lists.item.toast.moved': '«{item}» spostato in {group}',
+  'lists.item.toast.movedOut': '«{item}» spostato in «Tutto il resto»',
+  'lists.item.toast.moveFailed':
+    'Lo spostamento non è stato salvato. L’elemento è tornato dov’era.',
+  'lists.item.toast.moveFailedBody': 'Riprova tra un momento.',
   'lists.group.addItem': 'Aggiungi un elemento a {name}',
   'lists.item.field.group': 'Gruppo',
   'lists.item.field.groupHint':

@@ -498,6 +498,13 @@ const messages = {
     'Başlıklar dönüştürülemedi. Hiçbir şey değişmedi.',
   'lists.group.legacy.failedBody': 'Biraz sonra yeniden deneyin.',
   'lists.group.empty': 'Bu grupta henüz bir şey yok',
+  'lists.group.toast.itemAdded': '{name} eklendi',
+  'lists.item.menu.moveTo': 'Taşı…',
+  'lists.item.moveTo.title': '“{name}” şuraya taşınsın',
+  'lists.item.toast.moved': '“{item}”, {group} grubuna taşındı',
+  'lists.item.toast.movedOut': '“{item}”, “Geri kalan her şey” altına taşındı',
+  'lists.item.toast.moveFailed': 'Taşıma kaydedilmedi. Öğe eski yerinde.',
+  'lists.item.toast.moveFailedBody': 'Biraz sonra yeniden deneyin.',
   'lists.group.addItem': '{name} grubuna öğe ekle',
   'lists.item.field.group': 'Grup',
   'lists.item.field.groupHint':

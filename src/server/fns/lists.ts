@@ -14,6 +14,7 @@ import { ITEM_PRIORITIES, LIST_KINDS } from '#/server/db/schema'
 import {
   adoptListCategories,
   applyTemplateToTrip,
+  assignItemToCategory,
   createList,
   createListCategory,
   createListItem,
@@ -337,6 +338,34 @@ export const updateListItemFn = createServerFn({ method: 'POST' })
     ])
     return { itemId: data.itemId }
   })
+
+/** "Move to…": `''` takes the item out of its group. */
+export const moveItemToCategoryFn = createServerFn({ method: 'POST' })
+  .validator(
+    z.strictObject({
+      tripId,
+      itemId: rowId,
+      categoryId: z.string().trim().max(64),
+    }),
+  )
+  .handler(
+    async ({
+      data,
+    }): Promise<{
+      readonly itemId: string
+      readonly categoryId: string | null
+    }> => {
+      const scope = await appScope()
+      await writableListsTrip(scope, data.tripId)
+      const categoryId = orNull(data.categoryId)
+      await assignItemToCategory(scope, data.tripId, data.itemId, categoryId)
+
+      await mirrorToRoom(scope, data.tripId, [
+        patch('packing-item', data.itemId, { categoryId }),
+      ])
+      return { itemId: data.itemId, categoryId }
+    },
+  )
 
 export const deleteListItemFn = createServerFn({ method: 'POST' })
   .validator(z.object({ tripId, itemId: rowId }))

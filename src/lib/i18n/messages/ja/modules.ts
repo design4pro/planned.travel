@@ -490,6 +490,14 @@ const messages = {
     '見出しを変換できませんでした。何も変わっていません。',
   'lists.group.legacy.failedBody': '少し待ってからもう一度お試しください。',
   'lists.group.empty': 'このグループにはまだ何もありません',
+  'lists.group.toast.itemAdded': '{name}を追加しました',
+  'lists.item.menu.moveTo': '移動…',
+  'lists.item.moveTo.title': '「{name}」の移動先',
+  'lists.item.toast.moved': '「{item}」を{group}に移動しました',
+  'lists.item.toast.movedOut': '「{item}」を「その他すべて」に移動しました',
+  'lists.item.toast.moveFailed':
+    '移動を保存できませんでした。項目は元の場所に戻りました。',
+  'lists.item.toast.moveFailedBody': '少し待ってからもう一度お試しください。',
   'lists.group.addItem': '{name}に項目を追加',
   'lists.item.field.group': 'グループ',
   'lists.item.field.groupHint':

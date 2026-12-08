@@ -36,7 +36,7 @@ const stubs = vi.hoisted(() => ({
 vi.mock('../context', () => ({
   appScope: async () => stubs.scope,
   mirrorToRoom: stubs.mirror,
-  patch: () => ({}),
+  patch: (entity: string, id: string, data: object) => ({ entity, id, data }),
   tombstone: () => ({}),
   orNull: (value: string) => (value.trim() === '' ? null : value.trim()),
 }))
@@ -101,6 +101,11 @@ const payloads: Record<string, (target: Target) => object> = {
     ...itemFields,
   }),
   deleteListItemFn: ({ tripId, itemId }) => ({ tripId, itemId }),
+  moveItemToCategoryFn: ({ tripId, itemId, categoryId }) => ({
+    tripId,
+    itemId,
+    categoryId,
+  }),
   createListCategoryFn: ({ tripId, listId }) => ({
     tripId,
     listId,
@@ -345,5 +350,54 @@ describe('list writers', () => {
       categoryId: null,
       category: null,
     })
+  })
+
+  it('moves an item into a group and out of it, and tells the room which', async () => {
+    const group = await createListCategory(
+      owner,
+      mine.tripId,
+      mine.listId,
+      'Clothing',
+    )
+    stubs.scope = editor
+    const move = async (categoryId: string) => {
+      stubs.mirror.mockClear()
+      await fns.moveItemToCategoryFn({
+        data: { tripId: mine.tripId, itemId: mine.itemId, categoryId },
+      })
+      const [item] = await listItems(owner, mine.listId)
+      return { categoryId: item.categoryId, category: item.category }
+    }
+    const told = (categoryId: string | null) => [
+      editor,
+      mine.tripId,
+      [{ entity: 'packing-item', id: mine.itemId, data: { categoryId } }],
+    ]
+
+    expect(await move(group.id)).toEqual({
+      categoryId: group.id,
+      category: 'Clothing',
+    })
+    expect(stubs.mirror.mock.lastCall).toEqual(told(group.id))
+    expect(await move('')).toEqual({ categoryId: null, category: null })
+    expect(stubs.mirror.mock.lastCall).toEqual(told(null))
+  })
+
+  it('refuses to move an item into a group of another list or another trip', async () => {
+    const second = await createList(owner, {
+      tripId: mine.tripId,
+      name: 'Second',
+    })
+    for (const categoryId of [
+      (await createListCategory(owner, mine.tripId, second.id, 'Elsewhere')).id,
+      other.categoryId,
+    ]) {
+      await expectRefused(
+        editor,
+        'moveItemToCategoryFn',
+        { tripId: mine.tripId, itemId: mine.itemId, categoryId },
+        NotFoundError,
+      )
+    }
   })
 })

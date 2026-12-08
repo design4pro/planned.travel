@@ -287,7 +287,6 @@ export function ItemDialog({
   item,
   people,
   groups,
-  initialGroupId,
   full,
   open,
   onOpenChange,
@@ -299,8 +298,6 @@ export function ItemDialog({
   people: ReadonlyArray<PersonOption>
   /** The groups of the item's own list. */
   groups: ReadonlyArray<ListCategoryData>
-  /** Preselected for a new item opened from a group. */
-  initialGroupId?: string
   /** The list holds as many items as it may, so a new one is refused with the reason. */
   full: boolean
   open: boolean
@@ -325,9 +322,8 @@ export function ItemDialog({
       return
     }
     setName(item?.name ?? '')
-    const groupId = item === undefined ? initialGroupId : item.categoryId
     const onOldHeading = item !== undefined && legacyHeadingOf(item) !== null
-    setGroup(onOldHeading ? '' : toSelectValue(groupId))
+    setGroup(onOldHeading ? '' : toSelectValue(item?.categoryId))
     setQuantity(String(item?.quantity ?? 1))
     setWeight(
       item?.weightGrams === null || item?.weightGrams === undefined
@@ -336,7 +332,7 @@ export function ItemDialog({
     )
     setAssignedTo(toSelectValue(item?.assignedTo))
     setPriority(item?.priority ?? 'normal')
-  }, [open, item, initialGroupId])
+  }, [open, item])
 
   const create = useAction(createListItemFn, {
     success: t('modules.lists.item.toast.added'),

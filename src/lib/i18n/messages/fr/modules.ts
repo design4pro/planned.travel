@@ -520,6 +520,14 @@ const messages = {
     'Les intertitres n’ont pas été transformés. Rien n’a changé.',
   'lists.group.legacy.failedBody': 'Réessayez dans un instant.',
   'lists.group.empty': 'Rien dans ce groupe pour l’instant',
+  'lists.group.toast.itemAdded': '{name} ajouté',
+  'lists.item.menu.moveTo': 'Déplacer vers…',
+  'lists.item.moveTo.title': 'Déplacer « {name} » vers',
+  'lists.item.toast.moved': '« {item} » déplacé vers {group}',
+  'lists.item.toast.movedOut': '« {item} » déplacé vers « Tout le reste »',
+  'lists.item.toast.moveFailed':
+    'Le déplacement n’a pas été enregistré. L’élément est revenu à sa place.',
+  'lists.item.toast.moveFailedBody': 'Réessayez dans un instant.',
   'lists.group.addItem': 'Ajouter un élément à {name}',
   'lists.item.field.group': 'Groupe',
   'lists.item.field.groupHint':

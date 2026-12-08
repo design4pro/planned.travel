@@ -505,6 +505,14 @@ const messages = {
     'A címsorokat nem sikerült átalakítani. Semmi sem változott.',
   'lists.group.legacy.failedBody': 'Próbáld újra egy pillanat múlva.',
   'lists.group.empty': 'Ebben a csoportban még nincs semmi',
+  'lists.group.toast.itemAdded': 'Hozzáadva: {name}',
+  'lists.item.menu.moveTo': 'Áthelyezés…',
+  'lists.item.moveTo.title': '„{name}” áthelyezése ide',
+  'lists.item.toast.moved': '„{item}” átkerült ide: {group}',
+  'lists.item.toast.movedOut': '„{item}” átkerült ide: „Minden egyéb”',
+  'lists.item.toast.moveFailed':
+    'Az áthelyezést nem sikerült menteni. A tétel visszakerült a helyére.',
+  'lists.item.toast.moveFailedBody': 'Próbáld újra egy pillanat múlva.',
   'lists.group.addItem': 'Tétel hozzáadása ehhez: {name}',
   'lists.item.field.group': 'Csoport',
   'lists.item.field.groupHint':

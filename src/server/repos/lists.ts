@@ -727,6 +727,27 @@ export async function updateListItem(
   })
 }
 
+/**
+ * Files an item under an existing group of its own list, or under none. It converts no heading and
+ * counts nothing, so a plain move cannot be refused by the group ceiling.
+ */
+export async function assignItemToCategory(
+  scope: TenantScope,
+  tripId: string,
+  itemId: string,
+  categoryId: string | null,
+): Promise<void> {
+  const item = await packingItemsRepository.requireById(scope, itemId)
+  if (item.tripId !== tripId) {
+    throw new NotFoundError('list item', itemId)
+  }
+  await packingItemsRepository.requireUpdate(
+    scope,
+    itemId,
+    await headingColumns(scope, item.listId, categoryId),
+  )
+}
+
 /** The array order becomes the sort order of one list's items, in one batch. */
 export async function reorderListItems(
   scope: TenantScope,

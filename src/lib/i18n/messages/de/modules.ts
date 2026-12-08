@@ -515,6 +515,14 @@ const messages = {
     'Die Überschriften wurden nicht umgewandelt. Nichts hat sich geändert.',
   'lists.group.legacy.failedBody': 'Versuch es gleich noch einmal.',
   'lists.group.empty': 'In dieser Gruppe ist noch nichts',
+  'lists.group.toast.itemAdded': '{name} hinzugefügt',
+  'lists.item.menu.moveTo': 'Verschieben nach…',
+  'lists.item.moveTo.title': '„{name}“ verschieben nach',
+  'lists.item.toast.moved': '„{item}“ nach {group} verschoben',
+  'lists.item.toast.movedOut': '„{item}“ nach „Alles Übrige“ verschoben',
+  'lists.item.toast.moveFailed':
+    'Das Verschieben wurde nicht gespeichert. Der Eintrag ist wieder an seinem Platz.',
+  'lists.item.toast.moveFailedBody': 'Versuch es gleich noch einmal.',
   'lists.group.addItem': 'Eintrag zu {name} hinzufügen',
   'lists.item.field.group': 'Gruppe',
   'lists.item.field.groupHint':

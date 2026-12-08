@@ -44,6 +44,7 @@ vi.mock('#/server/fns/lists', () => ({
   reorderListItemsFn: vi.fn(),
   setListItemsDoneFn: vi.fn(),
   updateListItemFn: vi.fn(),
+  moveItemToCategoryFn: vi.fn(),
   createListFn: vi.fn(),
   updateListFn: vi.fn(),
   loadListTemplatesFn: vi.fn(),
@@ -222,29 +223,23 @@ describe('packing groups on the board', () => {
 })
 
 describe('focus after a dialog is dismissed', () => {
-  it.each([['Add a group to Beach bag'], ['Add an item to Toiletries']])(
-    'returns to “%s”',
-    async (name) => {
-      mount(packing({ items: [row({ id: '1' })] }))
-      const opener = screen.getByRole('button', { name })
-      opener.focus()
-      fireEvent.click(opener)
+  it.each([['Add a group to Beach bag']])('returns to “%s”', async (name) => {
+    mount(packing({ items: [row({ id: '1' })] }))
+    const opener = screen.getByRole('button', { name })
+    opener.focus()
+    fireEvent.click(opener)
 
-      fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
 
-      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
-      await waitFor(() => expect(document.activeElement).toBe(opener))
-    },
-  )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await waitFor(() => expect(document.activeElement).toBe(opener))
+  })
 })
 
 describe('the group field of an item', () => {
   const groups = [{ id: 'group-1', name: 'Toiletries' }]
 
-  function dialog(props: {
-    item?: ListItemData
-    initialGroupId?: string
-  }): void {
+  function dialog(props: { item?: ListItemData }): void {
     wrap(
       <ItemDialog
         tripId="trip-1"
@@ -284,12 +279,6 @@ describe('the group field of an item', () => {
 
   it('sends an empty choice for an item under no heading', async () => {
     expect(await saved(row({ id: '1' }))).toHaveProperty('categoryId', '')
-  })
-
-  it('starts on the group the item was asked for from', () => {
-    dialog({ initialGroupId: 'group-1' })
-
-    expect(field().textContent).toContain('Toiletries')
   })
 
   it('names the old heading of an item that is on no group yet', () => {
