@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute, useHydrated } from '@tanstack/react-router'
 import { useForm } from '@tanstack/react-form'
 import { ArrowLeft, MailCheck, Send } from 'lucide-react'
 
@@ -33,6 +33,7 @@ const DEFAULTS: ForgotPasswordValues = { email: '' }
 function ForgotPasswordPage() {
   const t = useTranslate()
   const schemas = useAuthSchemas()
+  const hydrated = useHydrated()
   const [failure, setFailure] = React.useState<AuthMessage | null>(null)
   const [sentTo, setSentTo] = React.useState<string | null>(null)
   const [resending, setResending] = React.useState(false)
@@ -151,6 +152,7 @@ function ForgotPasswordPage() {
       <AuthPanel>
         <FormAlert message={failure} onDismiss={() => setFailure(null)} />
         <form
+          method="post"
           noValidate
           onSubmit={(event) => {
             event.preventDefault()
@@ -200,7 +202,7 @@ function ForgotPasswordPage() {
                   icon={<Send data-mirror-rtl />}
                   loading={isSubmitting}
                   loadingLabel={t('auth.forgot.submitting')}
-                  disabled={!canSubmit}
+                  disabled={!hydrated || !canSubmit}
                 >
                   {t('auth.forgot.submit')}
                 </Button>
