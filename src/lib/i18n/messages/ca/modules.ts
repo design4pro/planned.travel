@@ -1447,6 +1447,34 @@ const messages = {
   },
   'collections.page.loadErrorTitle':
     'No s’ha pogut carregar aquesta col·lecció',
+  'collections.index.eyebrow': 'Llocs desats',
+  'collections.index.title': 'Col·leccions',
+  'collections.index.intro':
+    'Guarda els llocs que trobes abans de saber a quin viatge pertanyen',
+  'collections.index.collectionCount': {
+    one: '{count} col·lecció',
+    many: '{count} col·leccions',
+    other: '{count} col·leccions',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} lloc desat',
+    many: '{count} llocs desats',
+    other: '{count} llocs desats',
+  },
+  'collections.index.placeCount': {
+    one: '{count} lloc',
+    many: '{count} llocs',
+    other: '{count} llocs',
+  },
+  'collections.index.emptyTitle': 'Encara no hi ha col·leccions',
+  'collections.index.emptyBody':
+    'Un restaurant que t’ha recomanat un amic, un hotel que has vist en una revista, una excursió que ja faràs algun dia. Les col·leccions ho guarden tot fins que un viatge ho necessiti.',
+  'collections.index.countriesTitle': 'On són',
+  'collections.index.noCountriesTitle': 'Encara no hi ha països',
+  'collections.index.noCountriesBody':
+    'Aquí apareixen els llocs desats que tenen país, primer els països amb més llocs.',
+  'collections.index.loadErrorTitle':
+    'No s’han pogut carregar les teves col·leccions',
   'collections.status.idea': 'Una idea',
   'collections.status.shortlisted': 'Preseleccionat',
   'collections.status.planned': 'Planificat',

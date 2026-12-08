@@ -1322,6 +1322,27 @@ const messages = {
   'collections.page.back': 'Tất cả bộ sưu tập',
   'collections.page.savedPlaces': { other: 'Địa điểm đã lưu: {count}' },
   'collections.page.loadErrorTitle': 'Không thể tải bộ sưu tập này',
+  'collections.index.eyebrow': 'Địa điểm đã lưu',
+  'collections.index.title': 'Bộ sưu tập',
+  'collections.index.intro':
+    'Lưu lại những địa điểm bạn tìm thấy trước khi biết chúng thuộc chuyến đi nào',
+  'collections.index.collectionCount': {
+    other: '{count} bộ sưu tập',
+  },
+  'collections.index.savedPlaceCount': {
+    other: '{count} địa điểm đã lưu',
+  },
+  'collections.index.placeCount': {
+    other: '{count} địa điểm',
+  },
+  'collections.index.emptyTitle': 'Chưa có bộ sưu tập nào',
+  'collections.index.emptyBody':
+    'Một nhà hàng bạn bè giới thiệu, một khách sạn bạn thấy trên tạp chí, một cung đường đi bộ rồi sẽ có ngày bạn đến. Bộ sưu tập giữ tất cả cho đến khi một chuyến đi cần đến.',
+  'collections.index.countriesTitle': 'Chúng ở đâu',
+  'collections.index.noCountriesTitle': 'Chưa có quốc gia nào',
+  'collections.index.noCountriesBody':
+    'Các địa điểm đã lưu có quốc gia sẽ hiện ở đây, quốc gia nhiều địa điểm nhất xếp trước.',
+  'collections.index.loadErrorTitle': 'Không thể tải các bộ sưu tập của bạn',
   'collections.status.idea': 'Ý tưởng',
   'collections.status.shortlisted': 'Trong danh sách rút gọn',
   'collections.status.planned': 'Đã lên kế hoạch',

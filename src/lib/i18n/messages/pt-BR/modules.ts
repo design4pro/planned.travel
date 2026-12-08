@@ -1441,6 +1441,33 @@ const messages = {
     other: 'Locais guardados: {count}',
   },
   'collections.page.loadErrorTitle': 'Não foi possível carregar esta coleção',
+  'collections.index.eyebrow': 'Locais salvos',
+  'collections.index.title': 'Coleções',
+  'collections.index.intro':
+    'Guarde os lugares que você encontra antes de saber a que viagem pertencem',
+  'collections.index.collectionCount': {
+    one: '{count} coleção',
+    many: '{count} coleções',
+    other: '{count} coleções',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} local salvo',
+    many: '{count} locais salvos',
+    other: '{count} locais salvos',
+  },
+  'collections.index.placeCount': {
+    one: '{count} local',
+    many: '{count} locais',
+    other: '{count} locais',
+  },
+  'collections.index.emptyTitle': 'Ainda não há coleções',
+  'collections.index.emptyBody':
+    'Um restaurante indicado por um amigo, um hotel que você viu numa revista, uma trilha que um dia você vai fazer. As coleções guardam tudo isso até uma viagem precisar.',
+  'collections.index.countriesTitle': 'Onde ficam',
+  'collections.index.noCountriesTitle': 'Ainda não há países',
+  'collections.index.noCountriesBody':
+    'Os locais salvos com país aparecem aqui, começando pelos países com mais locais.',
+  'collections.index.loadErrorTitle': 'Não foi possível carregar suas coleções',
   'collections.status.idea': 'Ideia',
   'collections.status.shortlisted': 'Pré-selecionado',
   'collections.status.planned': 'Planeado',

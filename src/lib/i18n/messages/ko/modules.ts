@@ -1304,6 +1304,27 @@ const messages = {
   'collections.page.back': '모든 컬렉션',
   'collections.page.savedPlaces': { other: '저장한 장소: {count}개' },
   'collections.page.loadErrorTitle': '이 컬렉션을 불러오지 못했습니다',
+  'collections.index.eyebrow': '저장한 장소',
+  'collections.index.title': '컬렉션',
+  'collections.index.intro':
+    '어느 여행에 넣을지 정하기 전에 발견한 장소를 담아 두세요',
+  'collections.index.collectionCount': {
+    other: '컬렉션 {count}개',
+  },
+  'collections.index.savedPlaceCount': {
+    other: '저장한 장소 {count}개',
+  },
+  'collections.index.placeCount': {
+    other: '장소 {count}곳',
+  },
+  'collections.index.emptyTitle': '아직 컬렉션이 없습니다',
+  'collections.index.emptyBody':
+    '친구가 추천한 식당, 잡지에서 본 호텔, 언젠가 걸어 볼 등산로. 여행에 필요해질 때까지 컬렉션에 모두 담아 둘 수 있습니다.',
+  'collections.index.countriesTitle': '장소가 있는 곳',
+  'collections.index.noCountriesTitle': '아직 국가가 없습니다',
+  'collections.index.noCountriesBody':
+    '국가가 지정된 저장 장소가 많은 순서대로 여기에 표시됩니다.',
+  'collections.index.loadErrorTitle': '컬렉션을 불러오지 못했습니다',
   'collections.status.idea': '검토 중',
   'collections.status.shortlisted': '후보 목록',
   'collections.status.planned': '계획됨',

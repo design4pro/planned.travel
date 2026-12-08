@@ -1470,6 +1470,36 @@ const messages = {
     other: 'Сохранённые места: {count}',
   },
   'collections.page.loadErrorTitle': 'Не удалось загрузить коллекцию',
+  'collections.index.eyebrow': 'Сохранённые места',
+  'collections.index.title': 'Коллекции',
+  'collections.index.intro':
+    'Сохраняйте найденные места, пока ещё не решили, к какой поездке они относятся',
+  'collections.index.collectionCount': {
+    one: '{count} коллекция',
+    few: '{count} коллекции',
+    many: '{count} коллекций',
+    other: '{count} коллекции',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} сохранённое место',
+    few: '{count} сохранённых места',
+    many: '{count} сохранённых мест',
+    other: '{count} сохранённого места',
+  },
+  'collections.index.placeCount': {
+    one: '{count} место',
+    few: '{count} места',
+    many: '{count} мест',
+    other: '{count} места',
+  },
+  'collections.index.emptyTitle': 'Коллекций пока нет',
+  'collections.index.emptyBody':
+    'Ресторан по совету друга, отель из журнала, поход, до которого однажды дойдут руки. Коллекции хранят всё это, пока оно не понадобится в поездке.',
+  'collections.index.countriesTitle': 'Где они находятся',
+  'collections.index.noCountriesTitle': 'Стран пока нет',
+  'collections.index.noCountriesBody':
+    'Здесь появятся сохранённые места с указанной страной, сначала страны, где мест больше всего.',
+  'collections.index.loadErrorTitle': 'Не удалось загрузить ваши коллекции',
   'collections.status.idea': 'Замысел',
   'collections.status.shortlisted': 'В избранном',
   'collections.status.planned': 'Запланировано',

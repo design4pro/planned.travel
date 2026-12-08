@@ -1376,6 +1376,31 @@ const messages = {
     other: 'Sparade platser: {count}',
   },
   'collections.page.loadErrorTitle': 'Det gick inte att läsa in samlingen',
+  'collections.index.eyebrow': 'Sparade platser',
+  'collections.index.title': 'Samlingar',
+  'collections.index.intro':
+    'Spara platserna du hittar innan du vet vilken resa de hör till',
+  'collections.index.collectionCount': {
+    one: '{count} samling',
+    other: '{count} samlingar',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} sparad plats',
+    other: '{count} sparade platser',
+  },
+  'collections.index.placeCount': {
+    one: '{count} plats',
+    other: '{count} platser',
+  },
+  'collections.index.emptyTitle': 'Inga samlingar ännu',
+  'collections.index.emptyBody':
+    'En restaurang som en vän tipsat om, ett hotell du sett i en tidning, en vandring som blir av någon gång. Samlingarna håller reda på allt tills en resa behöver det.',
+  'collections.index.countriesTitle': 'Var de finns',
+  'collections.index.noCountriesTitle': 'Inga länder ännu',
+  'collections.index.noCountriesBody':
+    'Sparade platser med ett land visas här, de vanligaste länderna först.',
+  'collections.index.loadErrorTitle':
+    'Det gick inte att läsa in dina samlingar',
   'collections.status.idea': 'Idé',
   'collections.status.shortlisted': 'På kortlistan',
   'collections.status.planned': 'Planerad',

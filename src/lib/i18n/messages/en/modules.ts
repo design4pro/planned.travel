@@ -1570,6 +1570,30 @@ const messages = {
     other: '{count} saved places',
   },
   'collections.page.loadErrorTitle': 'This collection did not load',
+  'collections.index.eyebrow': 'Saved places',
+  'collections.index.title': 'Collections',
+  'collections.index.intro':
+    'Keep the places you find before you know which trip they belong to',
+  'collections.index.collectionCount': {
+    one: '{count} collection',
+    other: '{count} collections',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} saved place',
+    other: '{count} saved places',
+  },
+  'collections.index.placeCount': {
+    one: '{count} place',
+    other: '{count} places',
+  },
+  'collections.index.emptyTitle': 'No collections yet',
+  'collections.index.emptyBody':
+    'A restaurant a friend recommended, a hotel you saw in a magazine, a hike you will get to eventually. Collections hold all of it until a trip needs it.',
+  'collections.index.countriesTitle': 'Where they are',
+  'collections.index.noCountriesTitle': 'No countries yet',
+  'collections.index.noCountriesBody':
+    'Saved places with a country show up here, busiest first.',
+  'collections.index.loadErrorTitle': 'Your collections did not load',
   'collections.status.idea': 'Idea',
   'collections.status.shortlisted': 'Shortlisted',
   'collections.status.planned': 'Planned',

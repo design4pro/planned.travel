@@ -1462,6 +1462,33 @@ const messages = {
     other: 'Lieux enregistrés : {count}',
   },
   'collections.page.loadErrorTitle': 'Impossible de charger cette collection',
+  'collections.index.eyebrow': 'Lieux enregistrés',
+  'collections.index.title': 'Collections',
+  'collections.index.intro':
+    'Gardez les lieux que vous trouvez avant de savoir à quel voyage ils appartiennent',
+  'collections.index.collectionCount': {
+    one: '{count} collection',
+    many: '{count} collections',
+    other: '{count} collections',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} lieu enregistré',
+    many: '{count} lieux enregistrés',
+    other: '{count} lieux enregistrés',
+  },
+  'collections.index.placeCount': {
+    one: '{count} lieu',
+    many: '{count} lieux',
+    other: '{count} lieux',
+  },
+  'collections.index.emptyTitle': 'Aucune collection pour le moment',
+  'collections.index.emptyBody':
+    'Un restaurant conseillé par un ami, un hôtel vu dans un magazine, une randonnée que vous ferez un jour. Les collections gardent tout cela jusqu’à ce qu’un voyage en ait besoin.',
+  'collections.index.countriesTitle': 'Où ils se trouvent',
+  'collections.index.noCountriesTitle': 'Aucun pays pour le moment',
+  'collections.index.noCountriesBody':
+    'Les lieux enregistrés qui ont un pays apparaissent ici, les pays les plus représentés en premier.',
+  'collections.index.loadErrorTitle': 'Impossible de charger vos collections',
   'collections.status.idea': 'Idée',
   'collections.status.shortlisted': 'Présélectionné',
   'collections.status.planned': 'Prévu',
