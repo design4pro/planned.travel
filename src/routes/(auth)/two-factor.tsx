@@ -1,5 +1,10 @@
 import * as React from 'react'
-import { Link, createFileRoute, redirect } from '@tanstack/react-router'
+import {
+  Link,
+  createFileRoute,
+  redirect,
+  useHydrated,
+} from '@tanstack/react-router'
 import { useForm } from '@tanstack/react-form'
 import { KeyRound, ShieldCheck, Smartphone } from 'lucide-react'
 import { z } from 'zod'
@@ -61,6 +66,7 @@ function TwoFactorPage() {
   const schemas = useAuthSchemas()
 
   const [method, setMethod] = React.useState<Method>('totp')
+  const hydrated = useHydrated()
   const [failure, setFailure] = React.useState<AuthMessage | null>(null)
   const [handingOff, setHandingOff] = React.useState(false)
 
@@ -151,6 +157,7 @@ function TwoFactorPage() {
 
           <TabsContent value="totp">
             <form
+              method="post"
               noValidate
               onSubmit={(event) => {
                 event.preventDefault()
@@ -214,7 +221,7 @@ function TwoFactorPage() {
                       icon={<ShieldCheck />}
                       loading={isSubmitting || handingOff}
                       loadingLabel={t('auth.twoFactor.submitting')}
-                      disabled={!canSubmit || handingOff}
+                      disabled={!hydrated || !canSubmit || handingOff}
                     >
                       {t('auth.twoFactor.totp.submit')}
                     </Button>
@@ -226,6 +233,7 @@ function TwoFactorPage() {
 
           <TabsContent value="backup">
             <form
+              method="post"
               noValidate
               onSubmit={(event) => {
                 event.preventDefault()
@@ -290,7 +298,7 @@ function TwoFactorPage() {
                       icon={<ShieldCheck />}
                       loading={isSubmitting || handingOff}
                       loadingLabel={t('auth.twoFactor.submitting')}
-                      disabled={!canSubmit || handingOff}
+                      disabled={!hydrated || !canSubmit || handingOff}
                     >
                       {t('auth.twoFactor.backup.submit')}
                     </Button>

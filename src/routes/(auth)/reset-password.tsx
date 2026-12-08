@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute, useHydrated } from '@tanstack/react-router'
 import { useForm } from '@tanstack/react-form'
 import { KeyRound, ShieldCheck } from 'lucide-react'
 import { z } from 'zod'
@@ -49,6 +49,7 @@ function ResetPasswordPage() {
   const { token, error } = Route.useSearch()
   const { t, locale } = useI18n()
   const schemas = useAuthSchemas()
+  const hydrated = useHydrated()
   const [failure, setFailure] = React.useState<AuthMessage | null>(null)
   const [done, setDone] = React.useState(false)
 
@@ -153,6 +154,7 @@ function ResetPasswordPage() {
       <AuthPanel>
         <FormAlert message={failure} onDismiss={() => setFailure(null)} />
         <form
+          method="post"
           noValidate
           onSubmit={(event) => {
             event.preventDefault()
@@ -222,7 +224,7 @@ function ResetPasswordPage() {
                   icon={<KeyRound />}
                   loading={isSubmitting}
                   loadingLabel={t('auth.reset.submitting')}
-                  disabled={!canSubmit}
+                  disabled={!hydrated || !canSubmit}
                 >
                   {t('auth.reset.submit')}
                 </Button>

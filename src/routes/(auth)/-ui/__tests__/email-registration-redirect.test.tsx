@@ -42,6 +42,7 @@ vi.mock('#/components/layout/visitor-language-switcher', () => ({
   VisitorLanguageSwitcher: () => null,
 }))
 vi.mock('@tanstack/react-router', () => ({
+  useHydrated: () => true,
   createFileRoute: () => (options: object) => ({
     options,
     useSearch: () => page.search,
