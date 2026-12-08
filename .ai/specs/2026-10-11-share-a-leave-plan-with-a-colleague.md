@@ -683,7 +683,7 @@ translator can inflect; the words "fuse", "merge" and "dissolve" and a bare "lea
 
 ## Verification
 
-- The gate in `validation.commands` (`.ai/agentic.config.json`) on every phase's last commit.
+- The checks (`pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`) on every phase's last commit.
 - Unit: `src/lib/vacay/__tests__/swatches.test.ts`; `src/routes/_app/-server/__tests__/vacay.test.ts`; `src/components/vacay/__tests__/`
   for `plan-members` (owner sees remove, a member does not; own row offers go-back; the confirmation names the destination; status is text),
   `invite-dialog` (people already on the plan are absent; a rejected invite keeps the selection; focus returns), `invitation-alert`,

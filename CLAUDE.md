@@ -61,7 +61,7 @@ Multi-tenant SaaS travel planner on Cloudflare Workers (TanStack Start + React 1
 </important>
 
 <important if="you are reading or touching credentials or env files">
-- Never read `.env*`, `.dev.vars*`, `.ai/qa/test-env.env` or `.e2e-tiles/` (committed example templates excepted).
+- Never read `.env*`, `.dev.vars*`, `.ai/qa/*.env` or `.e2e-tiles/` (committed example templates excepted).
 </important>
 
 ## Agent skills

@@ -385,7 +385,7 @@ Write each failing seam test before its production change; no live paid request 
 | Browser with provider fakes           | Drag road line, verify places unchanged, Save, reopen and explicit recompute; driving/walking; keyboard-equivalent edit; view-only cannot save; dark/light style swaps retain layer/credits; desktop/mobile/RTL; role/workspace transition cannot leak geometry                                                                                                                                                                         |
 
 Browser evidence uses the provisioned app and configured browser provider, with fake external
-providers at the runtime boundary. Restart the dev server in a Cezar worktree after edits and
+providers at the runtime boundary. Restart the dev server after edits and
 verify a new source token before trusting results. Capture the repository's required light/dark,
 desktop/mobile blind A/B evidence during implementation; no fake screenshots claim this spec is built.
 

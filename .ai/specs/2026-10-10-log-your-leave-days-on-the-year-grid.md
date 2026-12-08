@@ -784,7 +784,7 @@ part one logs one day with its kind (guarded `setEntry`, `setVacayEntryFn`, the 
 
 ## Verification
 
-- The gate in `validation.commands` (`.ai/agentic.config.json`) on every phase's last commit.
+- The checks (`pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`) on every phase's last commit.
 - Unit: `src/lib/vacay/__tests__/{entry-kinds,day-rules,week,range-select}.test.ts` (the `ui` project: no server imports);
   `src/routes/_app/-server/__tests__/vacay.test.ts`; `src/components/vacay/__tests__/` - `month-grid` (one tab stop; arrows,
   `PageUp`/`PageDown`, `Home`/`End`; no wrap at the year edges; RTL; `aria-disabled` keeps the stop), `day-cell` (names, cues),
@@ -799,7 +799,7 @@ part one logs one day with its kind (guarded `setEntry`, `setVacayEntryFn`, the 
   `mobile-safari`). The describes that write are `test.describe.configure({ mode: 'serial' })`, run in `chromium` only, restore what
   they change, and are named among the fixture writers in `playwright.config.ts`'s `workers` comment. Run
   `PLAYWRIGHT_BASE_URL=http://localhost:$PORT pnpm exec playwright test --project=setup`, then `... pnpm exec playwright test
-e2e/product-modules.spec.ts`, with the port from `bash .ai/scripts/e2e.sh`.
+e2e/product-modules.spec.ts`, with the port per `docs/testing/e2e.md`.
 - Frames, the blind A/B pair a person reads at review: `PT_SERVER_TODAY=2026-08-20 node scripts/visual/capture.mjs --url
 "http://localhost:$PORT/vacay?year=2026" --out "<scratchpad>/shots/08-S5" --label B --viewports 360x800,1280x900,2560x1440 --themes
 light,dark --auth`, with the two click-reachable states named under Visual change expected. Each selector is verified to resolve by the spec run passing.

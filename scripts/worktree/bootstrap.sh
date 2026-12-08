@@ -10,8 +10,8 @@
 # looking at - planner, atlas, costs, journal, both consoles - sits behind a
 # redirect nobody can satisfy. This script is the one command that fixes that.
 #
-# It owns local provisioning for every profile. Cezar and Codex invoke it
-# explicitly; no installed session hook provisions the project. Repeated setup
+# It owns local provisioning for every profile. Run it explicitly; no installed
+# session hook provisions the project. Repeated setup
 # can use --if-needed to reuse fixtures already present.
 #
 #   worktree  a person or an agent working locally. Port 3001-3009, secrets
@@ -20,10 +20,6 @@
 #   cloud     an ephemeral remote VM. Port 3000, throwaway secrets for a
 #             database that lives and dies with the VM, basemap pulled from R2.
 #             Does not seed; docs/CLOUD.md §2 describes this profile.
-#
-# `.ai/scripts/test-env-up.sh` is the third profile and deliberately stays its own
-# script: it starts the app for the validation gate's e2e step and takes this
-# script's work as a precondition. See scripts/worktree/README.md.
 
 set -euo pipefail
 
@@ -235,20 +231,7 @@ fi
 
 if [ "$FORCE" = 1 ] || ! have_deps; then
   say "installing dependencies"
-  # Inside a cezar run, HUSKY=0 skips `prepare: husky`, which would rewrite core.hooksPath in the
-  # host clone's config that every worktree shares; the run is gated by validation.commands, and
-  # .husky/pre-commit exits on this same CEZ_TASK_ID signal.
-  #
-  # Outside a run it must stay unset. This script is the documented first command in a fresh
-  # checkout (CLAUDE.md, `pnpm worktree:bootstrap`), so on that first run node_modules is absent,
-  # this branch is always taken, and skipping `prepare` unconditionally would leave a human
-  # developer with core.hooksPath never set - no lint-staged, no typecheck, no tests on any of
-  # their commits, silently and permanently.
-  if [ -n "${CEZ_TASK_ID-}" ]; then
-    HUSKY=0 pnpm install --frozen-lockfile
-  else
-    pnpm install --frozen-lockfile
-  fi
+  pnpm install --frozen-lockfile
 else
   say "dependencies present"
 fi

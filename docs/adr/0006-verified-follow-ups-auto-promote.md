@@ -1,6 +1,6 @@
 # 0006. Verified triage findings are promoted without a human
 
-Status: accepted
+Status: superseded by ADR 0053
 Date: 2026-08-28
 
 ## Context

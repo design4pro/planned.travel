@@ -437,8 +437,7 @@ user can see, because no row can be written until the second.
 
 ## Verification
 
-Per ticket: `pnpm typecheck && pnpm lint && pnpm test` (per vitest project), the gate in `.ai/agentic.config.json`,
-`bash .ai/scripts/check-generated.sh`. Ticket 1 also runs the schema/migration suite and the erasure drift test.
+Per ticket: `pnpm typecheck && pnpm lint && pnpm test` (per vitest project), `pnpm build`. Ticket 1 also runs the schema/migration suite and the erasure drift test.
 
 ## Human decides
 

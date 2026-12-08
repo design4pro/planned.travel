@@ -325,7 +325,7 @@ dev`, so it cannot prove how production serves the same files; that half is `pnp
 
 Both tickets:
 
-13. The gate in `validation.commands` passes on the last commit and `package.json`, `pnpm-lock.yaml`, `wrangler.jsonc` and
+13. The checks (`pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`) pass on the last commit and `package.json`, `pnpm-lock.yaml`, `wrangler.jsonc` and
     `vite.config.ts` have no diff; for 09-S4a, `/dashboard` and `/` are visually unchanged (the capture pair).
 
 ## 📝 Risks & Impact Review
@@ -405,13 +405,13 @@ dev` and a file's content is a lower-layer fact, so ADR 0016's bar is not met.
 
 ## Verification
 
-- The gate in `validation.commands` (`.ai/agentic.config.json`) on each ticket's last commit, including `pnpm build`, after which
+- The checks (`pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`) on each ticket's last commit, including `pnpm build`, after which
   the implementer lists `dist/client` and records that `manifest.webmanifest`, `icons/` and (09-S4b) `_headers` are there.
 - **Unit** (`ui` project): `manifest.test.ts`. **Tooling**: `render-app-icons.test.mjs`, `static-headers.test.mjs`.
 - **E2E**: one declaration in `e2e/installable.spec.ts` (09-S4a), per ADR 0016's bar; run with the full command (no script exists
   for one file, and none may be added):
-  `PLAYWRIGHT_BASE_URL=http://localhost:$PORT pnpm exec playwright test e2e/installable.spec.ts --project=chromium`, the port from
-  `.ai/scripts/test-env-up.sh`, `--project=setup` first when a cached session redirects to `/login`. No `toHaveScreenshot`, no new
+  `PLAYWRIGHT_BASE_URL=http://localhost:$PORT pnpm exec playwright test e2e/installable.spec.ts --project=chromium`, the port per
+  `docs/testing/e2e.md`, `--project=setup` first when a cached session redirects to `/login`. No `toHaveScreenshot`, no new
   baseline.
 - **Review evidence**: for 09-S4a the capture pair for `/dashboard` and `/` before and after (`PT_SERVER_TODAY=2026-08-20 node
 scripts/visual/capture.mjs --url "http://localhost:$PORT/dashboard" --out <dir> --label B --viewports 360x800,1280x900,2560x1440

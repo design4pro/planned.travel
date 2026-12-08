@@ -1,6 +1,6 @@
 # 0031. No merge gate
 
-Status: accepted
+Status: accepted; who merges is superseded by ADR 0053
 Date: 2026-09-25
 Amends: ADR 0018 (`pr-autopilot` runs with `--allow-merge`), ADR 0021 (the rulesets require three
 checks, not four: `merge-gate` is gone), ADR 0027 (the `gate` runner slot is folded into `ci`).

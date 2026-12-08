@@ -94,22 +94,12 @@ server produces failures that look like product defects. When the port is in dou
 pass it explicitly rather than probing by hand:
 
 ```sh
-bash .ai/scripts/e2e.sh                       # takes a free port from the 3030-3040 pool
+E2E=1 pnpm worktree:bootstrap --port 3030     # any free port in 3030-3040
+PLAYWRIGHT_BASE_URL=http://localhost:3030 pnpm e2e
 ```
 
-That is the validation gate's own e2e step: it brings the environment up (or reuses a healthy
-one) through `.ai/scripts/test-env-up.sh`, reads `baseUrl` out of `.ai/qa/test-env.json` and
-passes it to the suite as `PLAYWRIGHT_BASE_URL`. Extra arguments go through to `pnpm e2e`.
-Tear down with `sh .ai/scripts/test-env-down.sh`.
-
-The pool has eleven ports and more worktrees than that are routinely checked out, so a full pool
-is an ordinary state rather than a fault. When every port is taken, `test-env-up.sh` re-scans every
-5 s for up to 300 s (`TEST_ENV_PORT_POLL_SECONDS`, `TEST_ENV_PORT_WAIT_SECONDS`) before giving up. A
-slot frees when a sibling run removes its worktree: the dev server it left behind stops itself
-within 30 s (issue #327), and nothing here stops another checkout's process. If no slot frees in
-time, the script prints `TEST_ENV_STATUS=unavailable` and exits **75**, and `e2e.sh` passes that
-status through. Exit 75 means the suite was not executed for an environment reason: report it as
-"not executed, environment", never as a failed e2e run. Every other non-zero exit is a real failure.
+The pool has eleven ports. A server started with `E2E=1` stops itself within 30 s of its worktree
+being removed (issue #327); never stop another checkout's process to free one.
 
 `PLAYWRIGHT_BASE_URL` is read by `e2e.browser.config.ts` and suppresses the `webServer` block
 entirely. Without it the config waits on 3000 until the global timeout. Outside CI the config also

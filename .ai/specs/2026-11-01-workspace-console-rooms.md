@@ -4,7 +4,7 @@
 | ------------------ | --------------------------------------- |
 | **Status**         | ready                                   |
 | **Issue**          | none                                    |
-| **Spec PR**        | #1696                                    |
+| **Spec PR**        | #1696                                   |
 | **Implementation** | none                                    |
 | **Plan**           | 10-S3 (docs/plans/10-administration.md) |
 
@@ -101,7 +101,7 @@ Change `shell.admin.stat.audit` to **Recent audit entries** and `shell.admin.sta
 - One focused browser journey verifies deep links/reload, normal clicks, Back/Forward, keyboard focus after a successful room change and unchanged focus on invalidation. Use available owner/member fixture roles; if a role is not available locally, prove the denial at the server/component layers and explicitly report the browser gap rather than silently skipping assertions. Attach `watchConsole` before navigation and assert no fatal output/hydration errors using the current helpers. Reuse existing browser coverage for administration mutations; verify at least one role or invitation refresh on the moved Members screen and preserve departure recovery tests.
 - For a workspace switch while in Members or Audit, await shell/parent revalidation and assert only the destination workspace's records. Failed parent reads render the aggregate error; a child render failure retains the common header/navigation. No artificial child network loader is added merely to test pending states.
 - Check layout stability after settle around room navigation using the current verification protocol, with no recent-input shifts counted; report unsupported engine measurement rather than inventing a pass. Visual evidence covers widths/themes and states above; ADR 0016 forbids screenshot comparisons/baseline updates.
-- Implementation runs the configured gate in order: `pnpm typecheck`, `pnpm lint`, the complete test projects (server/tooling/ui, bounded/sharded as AGENTS.md requires), `bash .ai/scripts/check-generated.sh`, `pnpm build`. Stage generated route output before the generated check. Apply SPEC §7 and current e2e/QA requirements to the implementation PR; this PR is design-only.
+- Implementation runs the configured gate in order: `pnpm typecheck`, `pnpm lint`, the complete test projects (server/tooling/ui, bounded/sharded as AGENTS.md requires), `pnpm build`. Apply SPEC §7 and current e2e/QA requirements to the implementation PR; this PR is design-only.
 
 No stored data changes, so rollback restores the original single-page composition. Retain `/admin`; new room URLs must continue to answer or redirect to `/admin` for at least one release if rolling back after deployment. Keep `loadAdmin` and its response fields unchanged for existing clients.
 

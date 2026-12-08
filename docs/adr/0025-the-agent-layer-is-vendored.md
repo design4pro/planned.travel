@@ -1,6 +1,6 @@
 # 0025. The agent layer is vendored; agent-kit is retired
 
-Status: accepted
+Status: superseded by ADR 0053
 Date: 2026-09-20
 Supersedes: ADR 0024 (the kit distributes the agent layer, and a kit-owned fix is an issue in the kit).
 Amends: ADR 0021 (decision 1: the gate loses its first command), ADR 0018 (`guard-generated.sh`

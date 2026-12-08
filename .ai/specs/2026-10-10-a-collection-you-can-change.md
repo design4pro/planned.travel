@@ -593,7 +593,7 @@ Two tickets, in order. Neither is a horizontal layer: each ships a repository ch
 
 ## Verification
 
-- The gate in `validation.commands` (`.ai/agentic.config.json`) on every phase's last commit.
+- The checks (`pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`) on every phase's last commit.
 - Unit:
   - `src/lib/collections/__tests__/labels.test.ts` (the `ui` project: it imports no server code) - the fold treats case and Unicode
     form as the same; the two numbers are what the spec says. The parameter-budget assertion lives in the collections suite of
@@ -652,7 +652,7 @@ Two tickets, in order. Neither is a horizontal layer: each ships a repository ch
   `chromium` only (`test.skip` on `mobile-safari`), and are named among the fixture writers in `playwright.config.ts`'s `workers`
   comment. The detail page is reached by clicking the first card. Run
   `PLAYWRIGHT_BASE_URL=http://localhost:$PORT pnpm exec playwright test --project=setup` then
-  `... pnpm exec playwright test e2e/product-modules.spec.ts`, with the port from `bash .ai/scripts/e2e.sh`. The shared route tables in
+  `... pnpm exec playwright test e2e/product-modules.spec.ts`, with the port per `docs/testing/e2e.md`. The shared route tables in
   `e2e/helpers/routes.ts` are not edited.
 - Frames, the blind A/B pair a person reads at review, from `scripts/visual/capture.mjs` (the plan's `scripts/ultrabuild` path does not
   exist): `PT_SERVER_TODAY=2026-08-20 node scripts/visual/capture.mjs --url "http://localhost:$PORT/collections" --out "<scratchpad>/shots/08-S4" --label B --viewports 360x800,1280x900,2560x1440 --themes light,dark --auth`
