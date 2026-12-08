@@ -5,7 +5,13 @@
  * modules promise (contiguous day runs, splits that add up, allowances that subtract).
  */
 
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import {
+  MAX_LABELS_PER_COLLECTION,
+  MAX_LABELS_PER_PLACE,
+} from '#/lib/collections/labels'
+import { collectionPlaceLabels } from '#/server/db/schema'
+import { boundParametersPerRow } from '../batch'
 import { PLANS } from '#/lib/plans'
 import {
   createBucketListItem,
@@ -39,7 +45,10 @@ import {
   createLabel,
   listCollectionPlaces,
   listCollectionPlacesWithLabels,
+  listLabels,
   setCollectionPlaceLabels,
+  deleteLabel,
+  updateLabel,
 } from '../collections'
 import { RepositoryError } from '../context'
 import { createDayNote, listTripDays, syncTripDays } from '../days'
@@ -790,6 +799,140 @@ describe('repositories', () => {
       expect(withLabels.find((row) => row.id === bakery.id)?.labelIds).toEqual([
         food.id,
       ])
+    })
+  })
+
+  describe('collection labels', () => {
+    let collectionId: string
+    let placeId: string
+
+    beforeEach(async () => {
+      collectionId = (await createCollection(tenant.scope, { name: 'Lisbon' }))
+        .id
+      placeId = (
+        await addCollectionPlace(tenant.scope, { collectionId, name: 'Bakery' })
+      ).id
+    })
+
+    const label = (name: string) =>
+      createLabel(tenant.scope, { collectionId, name })
+    const stored = async () =>
+      (await listCollectionPlacesWithLabels(tenant.scope, collectionId))
+        .flatMap((row) => row.labelIds)
+        .sort()
+
+    it('keeps one full assignment within the bound-parameter limit', () => {
+      expect(
+        MAX_LABELS_PER_PLACE * boundParametersPerRow(collectionPlaceLabels),
+      ).toBeLessThanOrEqual(MAX_BOUND_PARAMETERS)
+    })
+
+    it('replaces the set in one batch holding the delete and the insert', async () => {
+      const ids = []
+      for (let index = 0; index < MAX_LABELS_PER_PLACE; index += 1)
+        ids.push((await label(`label ${index}`)).id)
+      const batch = vi.spyOn(
+        tenant.scope.db as unknown as {
+          batch: (statements: ReadonlyArray<unknown>) => Promise<unknown>
+        },
+        'batch',
+      )
+
+      const kept = await setCollectionPlaceLabels(tenant.scope, placeId, ids)
+
+      expect(kept.sort()).toEqual([...ids].sort())
+      expect(batch).toHaveBeenCalledOnce()
+      // One delete and one insert carrying all sixteen rows.
+      expect(batch.mock.calls[0]?.[0]).toHaveLength(2)
+      expect(await stored()).toEqual([...ids].sort())
+
+      batch.mockClear()
+      expect(await setCollectionPlaceLabels(tenant.scope, placeId, [])).toEqual(
+        [],
+      )
+      expect(batch.mock.calls[0]?.[0]).toHaveLength(1)
+      expect(await stored()).toEqual([])
+    })
+
+    it('stores a repeated id once and drops another collection’s label', async () => {
+      const food = await label('Food')
+      const sibling = await createCollection(tenant.scope, { name: 'Porto' })
+      const elsewhere = await createLabel(tenant.scope, {
+        collectionId: sibling.id,
+        name: 'Elsewhere',
+      })
+
+      expect(
+        await setCollectionPlaceLabels(tenant.scope, placeId, [
+          food.id,
+          food.id,
+          elsewhere.id,
+        ]),
+      ).toEqual([food.id])
+      expect(await stored()).toEqual([food.id])
+    })
+
+    it('leaves the previous assignment when the insert fails', async () => {
+      const food = await label('Food')
+      const rain = await label('Rain')
+      await setCollectionPlaceLabels(tenant.scope, placeId, [food.id])
+      harness.sqlite.exec(
+        "CREATE TRIGGER refuse_label BEFORE INSERT ON collection_place_labels BEGIN SELECT RAISE(ABORT, 'refused'); END",
+      )
+
+      await expect(
+        setCollectionPlaceLabels(tenant.scope, placeId, [rain.id]),
+      ).rejects.toThrow()
+
+      expect(await stored()).toEqual([food.id])
+    })
+
+    it('refuses a seventeenth id and a thirty-first label', async () => {
+      await expect(
+        setCollectionPlaceLabels(
+          tenant.scope,
+          placeId,
+          Array.from({ length: MAX_LABELS_PER_PLACE + 1 }, (_, i) => `l${i}`),
+        ),
+      ).rejects.toMatchObject({ name: 'ZodError' })
+
+      for (let index = 0; index < MAX_LABELS_PER_COLLECTION; index += 1)
+        await label(`label ${index}`)
+      await expect(label('one too many')).rejects.toMatchObject({
+        code: 'LIMIT',
+      })
+      expect(await listLabels(tenant.scope, collectionId)).toHaveLength(
+        MAX_LABELS_PER_COLLECTION,
+      )
+    })
+
+    it('updates and deletes by id and collection together', async () => {
+      const food = await label('Food')
+      const sibling = await createCollection(tenant.scope, { name: 'Porto' })
+
+      await expect(
+        updateLabel(tenant.scope, {
+          collectionId: sibling.id,
+          labelId: food.id,
+          name: 'Moved',
+        }),
+      ).rejects.toMatchObject({ code: 'NOT_FOUND' })
+      await expect(
+        deleteLabel(tenant.scope, sibling.id, food.id),
+      ).rejects.toMatchObject({ code: 'NOT_FOUND' })
+
+      expect(
+        await updateLabel(tenant.scope, {
+          collectionId,
+          labelId: food.id,
+          name: 'Eat',
+        }),
+      ).toMatchObject({ name: 'Eat' })
+
+      await setCollectionPlaceLabels(tenant.scope, placeId, [food.id])
+      await deleteLabel(tenant.scope, collectionId, food.id)
+      expect(await listLabels(tenant.scope, collectionId)).toEqual([])
+      expect(await stored()).toEqual([])
     })
   })
 

@@ -4,12 +4,20 @@ import {
   collectionIdSchema,
   deleteCollectionSchema,
   setPlaceStatusSchema,
+  createLabelSchema,
+  updateLabelSchema,
+  deleteLabelSchema,
+  setPlaceLabelsSchema,
 } from './collections-wire'
 import {
   updateCollectionResult,
   collectionDeleteSummaryResult,
   deleteCollectionResult,
   setPlaceStatusResult,
+  createLabelResult,
+  updateLabelResult,
+  deleteLabelResult,
+  setPlaceLabelsResult,
 } from './collections-handlers'
 
 export const updateCollectionFn = createServerFn({ method: 'POST' })
@@ -24,3 +32,15 @@ export const deleteCollectionFn = createServerFn({ method: 'POST' })
 export const setPlaceStatusFn = createServerFn({ method: 'POST' })
   .validator(setPlaceStatusSchema)
   .handler(({ data }) => setPlaceStatusResult(data))
+export const createLabelFn = createServerFn({ method: 'POST' })
+  .validator(createLabelSchema)
+  .handler(({ data }) => createLabelResult(data))
+export const updateLabelFn = createServerFn({ method: 'POST' })
+  .validator(updateLabelSchema)
+  .handler(({ data }) => updateLabelResult(data))
+export const deleteLabelFn = createServerFn({ method: 'POST' })
+  .validator(deleteLabelSchema)
+  .handler(({ data }) => deleteLabelResult(data))
+export const setPlaceLabelsFn = createServerFn({ method: 'POST' })
+  .validator(setPlaceLabelsSchema)
+  .handler(({ data }) => setPlaceLabelsResult(data))

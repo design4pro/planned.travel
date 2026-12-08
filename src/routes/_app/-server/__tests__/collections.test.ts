@@ -7,6 +7,9 @@ import {
   collectionsRepository,
   updateCollection,
   getCollection,
+  collectionLabelsRepository,
+  createLabel,
+  listLabels,
 } from '#/server/repos/collections'
 import type { TenantScope } from '#/server/repos/base'
 import type { Harness, SeededTenant } from '#/server/repos/__tests__/harness'
@@ -234,6 +237,165 @@ describe('collections boundary', () => {
         collectionPlaceId: place.id,
         status: 'visited',
         collectionId: collection.id,
+      }).success,
+    ).toBe(false)
+  })
+})
+
+describe('collection label boundary', () => {
+  async function setup() {
+    const collection = await createCollection(tenant.scope, { name: 'Someday' })
+    const place = await addCollectionPlace(tenant.scope, {
+      collectionId: collection.id,
+      name: 'Cafe',
+    })
+    return { collectionId: collection.id, placeId: place.id }
+  }
+  const colour = '#123456'
+
+  it('answers duplicate for a case or form variant, and lets a rename keep its name', async () => {
+    const { collectionId } = await setup()
+    const first = await boundary.createLabelResult({
+      collectionId,
+      name: 'Café',
+      colour,
+    })
+    if (!first.ok) throw new Error('expected a label')
+    const labelId = first.label.id
+    expect(
+      await boundary.createLabelResult({
+        collectionId,
+        name: ' CAFE\u0301 ',
+        colour,
+      }),
+    ).toEqual({ ok: false, reason: 'duplicate' })
+    expect(
+      await boundary.updateLabelResult({
+        collectionId,
+        labelId,
+        name: 'CAFÉ',
+      }),
+    ).toMatchObject({ ok: true, label: { name: 'CAFÉ' } })
+    const second = await boundary.createLabelResult({
+      collectionId,
+      name: 'Rain',
+      colour,
+    })
+    if (!second.ok) throw new Error('expected a label')
+    expect(
+      await boundary.updateLabelResult({
+        collectionId,
+        labelId: second.label.id,
+        name: 'café',
+      }),
+    ).toEqual({ ok: false, reason: 'duplicate' })
+  })
+
+  it('answers duplicate when the unique index catches a concurrent write', async () => {
+    const { collectionId } = await setup()
+    // The other tab's write lands between the pre-check and the insert.
+    const count = collectionLabelsRepository.count
+    vi.spyOn(collectionLabelsRepository, 'count').mockImplementationOnce(
+      async (scope, where) => {
+        await collectionLabelsRepository.insert(scope, {
+          collectionId,
+          name: 'Brunch',
+        })
+        return count(scope, where)
+      },
+    )
+    expect(
+      await boundary.createLabelResult({
+        collectionId,
+        name: 'Brunch',
+        colour,
+      }),
+    ).toEqual({ ok: false, reason: 'duplicate' })
+  })
+
+  it('answers limit for the thirty-first label', async () => {
+    const { collectionId } = await setup()
+    for (let index = 0; index < 30; index += 1)
+      await createLabel(tenant.scope, { collectionId, name: `label ${index}` })
+    expect(
+      await boundary.createLabelResult({
+        collectionId,
+        name: 'one more',
+        colour,
+      }),
+    ).toEqual({ ok: false, reason: 'limit' })
+  })
+
+  it('lets a plain member manage labels and put them on a place', async () => {
+    const { collectionId, placeId } = await setup()
+    stubs.scope = tenant.scopeFor(await tenant.addUser('Member'))
+    const created = await boundary.createLabelResult({
+      collectionId,
+      name: 'Food',
+      colour,
+    })
+    if (!created.ok) throw new Error('expected a label')
+    const labelId = created.label.id
+    await boundary.updateLabelResult({ collectionId, labelId, colour })
+    expect(
+      await boundary.setPlaceLabelsResult({
+        collectionPlaceId: placeId,
+        labelIds: [labelId],
+      }),
+    ).toEqual({ labelIds: [labelId] })
+    await boundary.deleteLabelResult({ collectionId, labelId })
+    expect(await listLabels(tenant.scope, collectionId)).toEqual([])
+  })
+
+  it('refuses foreign ids, extra fields, long names and a seventeenth label', async () => {
+    const other = await harness.seedTenant('other')
+    const foreign = await createCollection(other.scope, { name: 'Other' })
+    const theirs = await createLabel(other.scope, {
+      collectionId: foreign.id,
+      name: 'Theirs',
+    })
+    for (const call of [
+      () =>
+        boundary.createLabelResult({
+          collectionId: foreign.id,
+          name: 'Theirs',
+          colour,
+        }),
+      () =>
+        boundary.updateLabelResult({
+          collectionId: foreign.id,
+          labelId: theirs.id,
+          name: 'Theirs',
+        }),
+      () =>
+        boundary.deleteLabelResult({
+          collectionId: foreign.id,
+          labelId: theirs.id,
+        }),
+    ])
+      await expect(call()).rejects.toMatchObject({ code: 'NOT_FOUND' })
+
+    const base = { collectionId: 'collection', name: 'Food', colour }
+    expect(
+      boundary.createLabelSchema.safeParse({
+        ...base,
+        organizationId: 'forged',
+      }).success,
+    ).toBe(false)
+    expect(
+      boundary.createLabelSchema.safeParse({ ...base, name: 'x'.repeat(41) })
+        .success,
+    ).toBe(false)
+    expect(
+      boundary.updateLabelSchema.safeParse({
+        collectionId: 'collection',
+        labelId: 'label',
+      }).success,
+    ).toBe(false)
+    expect(
+      boundary.setPlaceLabelsSchema.safeParse({
+        collectionPlaceId: 'place',
+        labelIds: Array.from({ length: 17 }, (_, i) => `l${i}`),
       }).success,
     ).toBe(false)
   })
