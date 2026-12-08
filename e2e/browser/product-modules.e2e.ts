@@ -1211,6 +1211,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
             const confirm = dialog.getByRole('button', { name: 'Delete label' })
             if ((await confirm.count()) > 0) await confirm.click()
             await expect(remove).toHaveCount(0)
+            await expect(dialog.getByRole('status')).toHaveText('Label deleted')
           }
           await page.keyboard.press('Escape')
           await expect(dialog).toHaveCount(0)
@@ -1234,6 +1235,8 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
               }),
             ).toBeVisible()
             await expect(field).toHaveValue('')
+            // The dialog refuses to close until the write has settled.
+            await expect(dialog.getByRole('status')).toHaveText('Label saved')
           }
           await page.keyboard.press('Escape')
           await expect(manage).toBeFocused()

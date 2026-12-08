@@ -128,11 +128,16 @@ function CollectionPage() {
     )
   }, [filter, visible.length, t])
 
-  // At 360 px the bar scrolls sideways: keep a pressed pill in sight.
+  // At 360 px the bar scrolls sideways: bring the selection of an arriving URL into sight. A pill
+  // the traveller just toggled has focus and must not move under their thumb.
   useEffect(() => {
-    filters.current
-      ?.querySelector('[aria-pressed="true"]')
-      ?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+    const bar = filters.current
+    if (!bar || bar.contains(document.activeElement)) return
+    const pressed = bar.querySelectorAll('[aria-pressed="true"]')
+    pressed[pressed.length - 1]?.scrollIntoView?.({
+      block: 'nearest',
+      inline: 'nearest',
+    })
   }, [filter])
 
   useLayoutEffect(() => {
