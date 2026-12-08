@@ -1,8 +1,12 @@
 /**
  * The board's one in-group composer. Only one is open at a time, and a composer holding typed text
- * is never closed by another group's "+": focus goes to its field and the text stays.
+ * is never closed by another group's "+": focus goes to its field and the text stays. The group
+ * that takes the focus is unfolded first.
  */
 import { useCallback, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+
+import { foldedGroups } from './use-group-fold'
 
 import type { RefObject } from 'react'
 
@@ -44,11 +48,18 @@ export function useGroupComposer(): GroupComposer {
     input,
     open: (categoryId) => {
       const field = input.current
-      if (field !== null && (openId === categoryId || field.value.trim())) {
+      if (
+        field !== null &&
+        openId !== null &&
+        (openId === categoryId || field.value.trim())
+      ) {
+        // A folded group's field cannot take focus until it is drawn open.
+        flushSync(() => foldedGroups.write(openId, false))
         field.focus()
         return
       }
       focusing.current = categoryId
+      flushSync(() => foldedGroups.write(categoryId, false))
       setOpenId(categoryId)
     },
     close: (categoryId) => {

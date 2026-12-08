@@ -41,6 +41,7 @@ vi.mock('#/server/fns/lists', () => ({
   deleteListItemFn: vi.fn(),
   resetListFn: vi.fn(),
   reorderListItemsFn: vi.fn(),
+  reorderListCategoriesFn: vi.fn(),
   setListItemsDoneFn: vi.fn(),
   updateListItemFn: vi.fn(),
   moveItemToCategoryFn: vi.fn(),

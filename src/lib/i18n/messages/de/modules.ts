@@ -428,6 +428,8 @@ const messages = {
   'lists.toast.resetFailed': 'Die Liste wurde nicht zurückgesetzt',
   'lists.toast.tickFailed': 'Das Häkchen wurde nicht gespeichert',
   'lists.toast.tickFailedBody': 'Der Eintrag steht wieder so da wie vorher.',
+  'lists.toast.tickPartlyFailedBody':
+    'Nur ein Teil der Einträge wurde gespeichert. Die übrigen stehen da wie vorher.',
   'lists.toast.assignFailed': 'Die Zuweisung wurde nicht gespeichert',
   'lists.toast.orderFailed': 'Die neue Reihenfolge wurde nicht gespeichert',
   'lists.toast.orderFailedBody': 'Die Liste steht wieder so da wie vorher.',
@@ -487,6 +489,16 @@ const messages = {
   'lists.group.dialog.save': 'Name speichern',
   'lists.group.menu.rename': 'Gruppe umbenennen…',
   'lists.group.menu.delete': 'Gruppe löschen',
+  'lists.group.menu.up': 'Nach oben',
+  'lists.group.menu.down': 'Nach unten',
+  'lists.group.menu.tickAll': 'Alles in dieser Gruppe abhaken',
+  'lists.group.menu.untickAll': 'Alle Häkchen in dieser Gruppe entfernen',
+  'lists.group.toast.moved':
+    '{name} steht jetzt an Position {position} von {total}',
+  'lists.group.toast.reorderFailed':
+    'Die Reihenfolge wurde nicht gespeichert. Die Gruppen sind wie vorher.',
+  'lists.group.toast.reorderFailedBody': 'Versuch es gleich noch einmal.',
+  'lists.group.toggle': 'Einträge in {name}',
   'lists.group.remove.title': '„{name}“ löschen?',
   'lists.group.remove.confirm': 'Gruppe löschen',
   'lists.group.remove.body': {
@@ -508,7 +520,7 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Überschriften in {list} in Gruppen umwandeln',
   'lists.group.legacy.done':
-    'Jetzt kannst du sie umbenennen, löschen und Einträge zwischen ihnen verschieben.',
+    'Jetzt kannst du sie umbenennen, löschen, einklappen und Einträge zwischen ihnen verschieben.',
   'lists.group.legacy.ceiling':
     'Zusammen mit den vorhandenen Gruppen würden diese die Grenze von {max} Gruppen überschreiten.',
   'lists.group.legacy.failed':

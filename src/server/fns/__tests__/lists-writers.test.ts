@@ -118,6 +118,11 @@ const payloads: Record<string, (target: Target) => object> = {
   }),
   deleteListCategoryFn: ({ tripId, categoryId }) => ({ tripId, categoryId }),
   adoptListCategoriesFn: ({ tripId, listId }) => ({ tripId, listId }),
+  reorderListCategoriesFn: ({ tripId, listId, categoryId }) => ({
+    tripId,
+    listId,
+    categoryIds: [categoryId],
+  }),
   setListItemsDoneFn: ({ tripId, itemId }) => ({
     tripId,
     itemIds: [itemId],

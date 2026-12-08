@@ -410,6 +410,8 @@ const messages = {
   'lists.toast.resetFailed': 'Chưa đặt lại được danh sách',
   'lists.toast.tickFailed': 'Dấu tích chưa được lưu',
   'lists.toast.tickFailedBody': 'Mục đã trở lại như trước.',
+  'lists.toast.tickPartlyFailedBody':
+    'Chỉ một số mục được lưu. Các mục còn lại vẫn như trước.',
   'lists.toast.assignFailed': 'Việc giao cho ai chưa được lưu',
   'lists.toast.orderFailed': 'Thứ tự mới chưa được lưu',
   'lists.toast.orderFailedBody': 'Danh sách đã trở lại như trước.',
@@ -467,6 +469,15 @@ const messages = {
   'lists.group.dialog.save': 'Lưu tên',
   'lists.group.menu.rename': 'Đổi tên nhóm…',
   'lists.group.menu.delete': 'Xoá nhóm',
+  'lists.group.menu.up': 'Chuyển lên',
+  'lists.group.menu.down': 'Chuyển xuống',
+  'lists.group.menu.tickAll': 'Tích hết trong nhóm này',
+  'lists.group.menu.untickAll': 'Bỏ tích hết trong nhóm này',
+  'lists.group.toast.moved': '{name} giờ ở vị trí {position} trên {total}',
+  'lists.group.toast.reorderFailed':
+    'Chưa lưu được thứ tự. Các nhóm vẫn như cũ.',
+  'lists.group.toast.reorderFailedBody': 'Hãy thử lại sau giây lát.',
+  'lists.group.toggle': 'Mục trong {name}',
   'lists.group.remove.title': 'Xoá “{name}”?',
   'lists.group.remove.confirm': 'Xoá nhóm',
   'lists.group.remove.body': {
@@ -485,7 +496,7 @@ const messages = {
   'lists.group.legacy.action': 'Chuyển thành nhóm',
   'lists.group.legacy.actionAria': 'Chuyển các tiêu đề trong {list} thành nhóm',
   'lists.group.legacy.done':
-    'Giờ bạn có thể đổi tên, xoá và chuyển mục giữa các nhóm.',
+    'Giờ bạn có thể đổi tên, xoá, thu gọn và chuyển mục giữa các nhóm.',
   'lists.group.legacy.ceiling':
     'Cộng với các nhóm đã có, số này sẽ vượt giới hạn {max} nhóm.',
   'lists.group.legacy.failed':

@@ -421,6 +421,8 @@ const messages = {
   'lists.toast.resetFailed': 'De lijst is niet opnieuw ingesteld',
   'lists.toast.tickFailed': 'Het vinkje is niet opgeslagen',
   'lists.toast.tickFailedBody': 'Het item staat er weer zoals het was.',
+  'lists.toast.tickPartlyFailedBody':
+    'Slechts een deel van de items is opgeslagen. De rest staat er zoals het was.',
   'lists.toast.assignFailed': 'De toewijzing is niet opgeslagen',
   'lists.toast.orderFailed': 'De nieuwe volgorde is niet opgeslagen',
   'lists.toast.orderFailedBody': 'De lijst staat er weer zoals hij was.',
@@ -479,6 +481,15 @@ const messages = {
   'lists.group.dialog.save': 'Naam opslaan',
   'lists.group.menu.rename': 'Groep hernoemen…',
   'lists.group.menu.delete': 'Groep verwijderen',
+  'lists.group.menu.up': 'Omhoog',
+  'lists.group.menu.down': 'Omlaag',
+  'lists.group.menu.tickAll': 'Alles in deze groep afvinken',
+  'lists.group.menu.untickAll': 'Alle vinkjes in deze groep weghalen',
+  'lists.group.toast.moved': '{name} staat nu op plaats {position} van {total}',
+  'lists.group.toast.reorderFailed':
+    'Die volgorde is niet opgeslagen. De groepen staan zoals ze stonden.',
+  'lists.group.toast.reorderFailedBody': 'Probeer het zo nog eens.',
+  'lists.group.toggle': 'Items in {name}',
   'lists.group.remove.title': '‘{name}’ verwijderen?',
   'lists.group.remove.confirm': 'Groep verwijderen',
   'lists.group.remove.body': {
@@ -499,7 +510,7 @@ const messages = {
   'lists.group.legacy.action': 'Maak er groepen van',
   'lists.group.legacy.actionAria': 'Maak groepen van de kopjes in {list}',
   'lists.group.legacy.done':
-    'Nu kun je ze hernoemen, verwijderen en items ertussen verplaatsen.',
+    'Nu kun je ze hernoemen, verwijderen, inklappen en items ertussen verplaatsen.',
   'lists.group.legacy.ceiling':
     'Samen met de groepen die er al zijn, zouden deze de limiet van {max} groepen overschrijden.',
   'lists.group.legacy.failed':

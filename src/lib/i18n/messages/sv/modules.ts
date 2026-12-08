@@ -417,6 +417,8 @@ const messages = {
   'lists.toast.resetFailed': 'Listan nollställdes inte',
   'lists.toast.tickFailed': 'Bockningen sparades inte',
   'lists.toast.tickFailedBody': 'Posten står som förut igen.',
+  'lists.toast.tickPartlyFailedBody':
+    'Bara en del av posterna sparades. Resten står som förut.',
   'lists.toast.assignFailed': 'Tilldelningen sparades inte',
   'lists.toast.orderFailed': 'Den nya ordningen sparades inte',
   'lists.toast.orderFailedBody': 'Listan står som förut igen.',
@@ -474,6 +476,15 @@ const messages = {
   'lists.group.dialog.save': 'Spara namnet',
   'lists.group.menu.rename': 'Byt namn på grupp…',
   'lists.group.menu.delete': 'Ta bort grupp',
+  'lists.group.menu.up': 'Flytta upp',
+  'lists.group.menu.down': 'Flytta ned',
+  'lists.group.menu.tickAll': 'Bocka av allt i den här gruppen',
+  'lists.group.menu.untickAll': 'Ta bort alla bockar i den här gruppen',
+  'lists.group.toast.moved': '{name} är nu nummer {position} av {total}',
+  'lists.group.toast.reorderFailed':
+    'Ordningen sparades inte. Grupperna är som förut.',
+  'lists.group.toast.reorderFailedBody': 'Försök igen om en stund.',
+  'lists.group.toggle': 'Saker i {name}',
   'lists.group.remove.title': 'Ta bort ”{name}”?',
   'lists.group.remove.confirm': 'Ta bort grupp',
   'lists.group.remove.body': {
@@ -494,7 +505,7 @@ const messages = {
   'lists.group.legacy.action': 'Gör dem till grupper',
   'lists.group.legacy.actionAria': 'Gör rubrikerna i {list} till grupper',
   'lists.group.legacy.done':
-    'Nu kan du döpa om dem, ta bort dem och flytta saker mellan dem.',
+    'Nu kan du döpa om dem, ta bort dem, fälla ihop dem och flytta saker mellan dem.',
   'lists.group.legacy.ceiling':
     'Tillsammans med de grupper som redan finns skulle de överskrida gränsen på {max} grupper.',
   'lists.group.legacy.failed':

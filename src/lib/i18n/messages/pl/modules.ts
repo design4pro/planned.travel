@@ -434,6 +434,8 @@ const messages = {
   'lists.toast.resetFailed': 'Lista nie została wyczyszczona',
   'lists.toast.tickFailed': 'Odhaczenie nie zapisało się',
   'lists.toast.tickFailedBody': 'Pozycja wróciła do poprzedniego stanu.',
+  'lists.toast.tickPartlyFailedBody':
+    'Zapisała się tylko część pozycji. Reszta jest taka jak przedtem.',
   'lists.toast.assignFailed': 'Przypisanie nie zapisało się',
   'lists.toast.orderFailed': 'Nowa kolejność nie zapisała się',
   'lists.toast.orderFailedBody': 'Lista wróciła do poprzedniego stanu.',
@@ -490,6 +492,16 @@ const messages = {
   'lists.group.dialog.save': 'Zapisz nazwę',
   'lists.group.menu.rename': 'Zmień nazwę grupy…',
   'lists.group.menu.delete': 'Usuń grupę',
+  'lists.group.menu.up': 'Przenieś w górę',
+  'lists.group.menu.down': 'Przenieś w dół',
+  'lists.group.menu.tickAll': 'Odhacz wszystko w tej grupie',
+  'lists.group.menu.untickAll': 'Odznacz wszystko w tej grupie',
+  'lists.group.toast.moved':
+    'Grupa {name} jest teraz na pozycji {position} z {total}',
+  'lists.group.toast.reorderFailed':
+    'Ta kolejność się nie zapisała. Grupy są tak, jak były.',
+  'lists.group.toast.reorderFailedBody': 'Spróbuj ponownie za chwilę.',
+  'lists.group.toggle': 'Pozycje w grupie {name}',
   'lists.group.remove.title': 'Usunąć „{name}”?',
   'lists.group.remove.confirm': 'Usuń grupę',
   'lists.group.remove.body': {
@@ -512,7 +524,7 @@ const messages = {
   'lists.group.legacy.action': 'Zamień je w grupy',
   'lists.group.legacy.actionAria': 'Zamień nagłówki na liście {list} w grupy',
   'lists.group.legacy.done':
-    'Teraz możesz zmieniać ich nazwy, usuwać je i przenosić między nimi pozycje.',
+    'Teraz możesz zmieniać ich nazwy, usuwać je, zwijać i przenosić między nimi pozycje.',
   'lists.group.legacy.ceiling':
     'Razem z istniejącymi grupami przekroczyłyby limit {max} grup.',
   'lists.group.legacy.failed':

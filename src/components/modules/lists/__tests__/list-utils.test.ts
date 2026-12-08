@@ -11,6 +11,7 @@ import {
   matchesOwner,
   progressOf,
   selectAllState,
+  tickSlices,
   weightSummary,
 } from '../list-utils'
 import { formatWeight } from '#/lib/format'
@@ -274,5 +275,20 @@ describe('selectAllState', () => {
     expect(weightSummary(4000, 4000, 'en')?.key).toBe(
       'modules.lists.weight.packedOf',
     )
+  })
+})
+
+describe('tickSlices', () => {
+  it('cuts the ids into requests of at most 200, keeping every one in order', () => {
+    const ids = Array.from({ length: 401 }, (_, index) => `item-${index}`)
+
+    const slices = tickSlices(ids)
+
+    expect(slices.map((slice) => slice.length)).toEqual([200, 200, 1])
+    expect(slices.flat()).toEqual(ids)
+  })
+
+  it('sends nothing for no ids', () => {
+    expect(tickSlices([])).toEqual([])
   })
 })

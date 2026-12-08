@@ -9,7 +9,7 @@
  * screen resolves them. That keeps this file pure and free of English.
  */
 
-import { headingName } from '#/lib/lists/limits'
+import { MAX_TICK_IDS, headingName } from '#/lib/lists/limits'
 import { formatWeight } from '#/lib/format'
 import type { Locale, MessageKey } from '#/lib/i18n'
 
@@ -248,6 +248,17 @@ export function selectAllState(
     return false
   }
   return done === items.length ? true : 'indeterminate'
+}
+
+/** The ids as the requests a bulk tick is sent in, none over the server's ceiling. */
+export function tickSlices(
+  itemIds: ReadonlyArray<string>,
+): Array<Array<string>> {
+  const slices: Array<Array<string>> = []
+  for (let start = 0; start < itemIds.length; start += MAX_TICK_IDS) {
+    slices.push(itemIds.slice(start, start + MAX_TICK_IDS))
+  }
+  return slices
 }
 
 /**

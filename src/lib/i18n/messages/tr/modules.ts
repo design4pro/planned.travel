@@ -415,6 +415,8 @@ const messages = {
   'lists.toast.resetFailed': 'Liste sıfırlanmadı',
   'lists.toast.tickFailed': 'İşaret kaydedilmedi',
   'lists.toast.tickFailedBody': 'Madde eskisi gibi geri döndü.',
+  'lists.toast.tickPartlyFailedBody':
+    'Maddelerin yalnızca bir kısmı kaydedildi. Kalanlar eskisi gibi.',
   'lists.toast.assignFailed': 'Atama kaydedilmedi',
   'lists.toast.orderFailed': 'Yeni sıra kaydedilmedi',
   'lists.toast.orderFailedBody': 'Liste eskisi gibi geri döndü.',
@@ -471,6 +473,16 @@ const messages = {
   'lists.group.dialog.save': 'Adı kaydet',
   'lists.group.menu.rename': 'Grubu yeniden adlandır…',
   'lists.group.menu.delete': 'Grubu sil',
+  'lists.group.menu.up': 'Yukarı taşı',
+  'lists.group.menu.down': 'Aşağı taşı',
+  'lists.group.menu.tickAll': 'Bu gruptaki hepsini işaretle',
+  'lists.group.menu.untickAll': 'Bu gruptaki bütün işaretleri kaldır',
+  'lists.group.toast.moved':
+    '{name} artık {total} grup içinde {position}. sırada',
+  'lists.group.toast.reorderFailed':
+    'Bu sıra kaydedilemedi. Gruplar eskisi gibi.',
+  'lists.group.toast.reorderFailedBody': 'Biraz sonra yeniden deneyin.',
+  'lists.group.toggle': '{name} grubundaki öğeler',
   'lists.group.remove.title': '“{name}” silinsin mi?',
   'lists.group.remove.confirm': 'Grubu sil',
   'lists.group.remove.body': {
@@ -491,7 +503,7 @@ const messages = {
   'lists.group.legacy.actionAria':
     '{list} listesindeki başlıkları gruba dönüştür',
   'lists.group.legacy.done':
-    'Artık onları yeniden adlandırabilir, silebilir ve aralarında öğe taşıyabilirsiniz.',
+    'Artık onları yeniden adlandırabilir, silebilir, daraltabilir ve aralarında öğe taşıyabilirsiniz.',
   'lists.group.legacy.ceiling':
     'Mevcut gruplarla birlikte {max} grupluk sınırı aşarlar.',
   'lists.group.legacy.failed':

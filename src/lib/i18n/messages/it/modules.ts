@@ -433,6 +433,8 @@ const messages = {
   'lists.toast.resetFailed': 'La lista non è stata azzerata',
   'lists.toast.tickFailed': 'La spunta non è stata salvata',
   'lists.toast.tickFailedBody': 'La voce è tornata com’era.',
+  'lists.toast.tickPartlyFailedBody':
+    'Solo alcune voci sono state salvate. Le altre sono com’erano.',
   'lists.toast.assignFailed': 'L’assegnazione non è stata salvata',
   'lists.toast.orderFailed': 'Il nuovo ordine non è stato salvato',
   'lists.toast.orderFailedBody': 'La lista è tornata com’era.',
@@ -490,6 +492,15 @@ const messages = {
   'lists.group.dialog.save': 'Salva nome',
   'lists.group.menu.rename': 'Rinomina gruppo…',
   'lists.group.menu.delete': 'Elimina gruppo',
+  'lists.group.menu.up': 'Sposta su',
+  'lists.group.menu.down': 'Sposta giù',
+  'lists.group.menu.tickAll': 'Spunta tutto in questo gruppo',
+  'lists.group.menu.untickAll': 'Dispunta tutto in questo gruppo',
+  'lists.group.toast.moved': '{name} è ora in posizione {position} di {total}',
+  'lists.group.toast.reorderFailed':
+    'L’ordine non è stato salvato. I gruppi sono come prima.',
+  'lists.group.toast.reorderFailedBody': 'Riprova tra un momento.',
+  'lists.group.toggle': 'Elementi di {name}',
   'lists.group.remove.title': 'Eliminare «{name}»?',
   'lists.group.remove.confirm': 'Elimina gruppo',
   'lists.group.remove.body': {
@@ -512,7 +523,7 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Trasforma in gruppi le intestazioni di {list}',
   'lists.group.legacy.done':
-    'Ora puoi rinominarli, eliminarli e spostare elementi dall’uno all’altro.',
+    'Ora puoi rinominarli, eliminarli, comprimerli e spostare elementi dall’uno all’altro.',
   'lists.group.legacy.ceiling':
     'Insieme ai gruppi già presenti supererebbero il limite di {max} gruppi.',
   'lists.group.legacy.failed':

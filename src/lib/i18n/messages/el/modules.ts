@@ -424,6 +424,8 @@ const messages = {
   'lists.toast.resetFailed': 'Η λίστα δεν μηδενίστηκε',
   'lists.toast.tickFailed': 'Το τσεκ δεν αποθηκεύτηκε',
   'lists.toast.tickFailedBody': 'Το στοιχείο επέστρεψε όπως ήταν.',
+  'lists.toast.tickPartlyFailedBody':
+    'Αποθηκεύτηκαν μόνο μερικά στοιχεία. Τα υπόλοιπα είναι όπως ήταν.',
   'lists.toast.assignFailed': 'Η ανάθεση δεν αποθηκεύτηκε',
   'lists.toast.orderFailed': 'Η νέα σειρά δεν αποθηκεύτηκε',
   'lists.toast.orderFailedBody': 'Η λίστα επέστρεψε όπως ήταν.',
@@ -481,6 +483,16 @@ const messages = {
   'lists.group.dialog.save': 'Αποθήκευση ονόματος',
   'lists.group.menu.rename': 'Μετονομασία ομάδας…',
   'lists.group.menu.delete': 'Διαγραφή ομάδας',
+  'lists.group.menu.up': 'Μετακίνηση πάνω',
+  'lists.group.menu.down': 'Μετακίνηση κάτω',
+  'lists.group.menu.tickAll': 'Τσέκαρε όλα σε αυτή την ομάδα',
+  'lists.group.menu.untickAll': 'Ξετσέκαρε όλα σε αυτή την ομάδα',
+  'lists.group.toast.moved':
+    'Η ομάδα {name} είναι τώρα στη θέση {position} από {total}',
+  'lists.group.toast.reorderFailed':
+    'Η σειρά δεν αποθηκεύτηκε. Οι ομάδες είναι όπως πριν.',
+  'lists.group.toast.reorderFailedBody': 'Δοκιμάστε ξανά σε λίγο.',
+  'lists.group.toggle': 'Είδη στην ομάδα {name}',
   'lists.group.remove.title': 'Διαγραφή της «{name}»;',
   'lists.group.remove.confirm': 'Διαγραφή ομάδας',
   'lists.group.remove.body': {
@@ -502,7 +514,7 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Μετατροπή των επικεφαλίδων της λίστας {list} σε ομάδες',
   'lists.group.legacy.done':
-    'Τώρα μπορείς να τις μετονομάζεις, να τις διαγράφεις και να μετακινείς είδη ανάμεσά τους.',
+    'Τώρα μπορείς να τις μετονομάζεις, να τις διαγράφεις, να τις συμπτύσσεις και να μετακινείς είδη ανάμεσά τους.',
   'lists.group.legacy.ceiling':
     'Μαζί με τις υπάρχουσες ομάδες θα ξεπερνούσαν το όριο των {max} ομάδων.',
   'lists.group.legacy.failed':

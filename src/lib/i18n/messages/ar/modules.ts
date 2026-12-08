@@ -432,6 +432,7 @@ const messages = {
   'lists.toast.resetFailed': 'لم يُعَد ضبط القائمة',
   'lists.toast.tickFailed': 'لم تُحفظ التأشيرة',
   'lists.toast.tickFailedBody': 'عاد العنصر كما كان.',
+  'lists.toast.tickPartlyFailedBody': 'حُفظ بعض العناصر فقط. الباقي كما كان.',
   'lists.toast.assignFailed': 'لم يُحفظ الإسناد',
   'lists.toast.orderFailed': 'لم يُحفظ الترتيب الجديد',
   'lists.toast.orderFailedBody': 'عادت القائمة كما كانت.',
@@ -487,6 +488,14 @@ const messages = {
   'lists.group.dialog.save': 'حفظ الاسم',
   'lists.group.menu.rename': 'إعادة تسمية المجموعة…',
   'lists.group.menu.delete': 'حذف المجموعة',
+  'lists.group.menu.up': 'نقل لأعلى',
+  'lists.group.menu.down': 'نقل لأسفل',
+  'lists.group.menu.tickAll': 'تأشير كل ما في هذه المجموعة',
+  'lists.group.menu.untickAll': 'إزالة كل التأشيرات في هذه المجموعة',
+  'lists.group.toast.moved': 'صار ترتيب {name} هو {position} من {total}',
+  'lists.group.toast.reorderFailed': 'لم يُحفَظ هذا الترتيب. المجموعات كما كانت.',
+  'lists.group.toast.reorderFailedBody': 'حاوِل مرة أخرى بعد قليل.',
+  'lists.group.toggle': 'العناصر في {name}',
   'lists.group.remove.title': 'حذف «{name}»؟',
   'lists.group.remove.confirm': 'حذف المجموعة',
   'lists.group.remove.body': {
@@ -509,7 +518,7 @@ const messages = {
   'lists.group.legacy.action': 'حوّلها إلى مجموعات',
   'lists.group.legacy.actionAria': 'تحويل العناوين في {list} إلى مجموعات',
   'lists.group.legacy.done':
-    'يمكنك الآن إعادة تسميتها وحذفها ونقل العناصر بينها.',
+    'يمكنك الآن إعادة تسميتها وحذفها وطيّها ونقل العناصر بينها.',
   'lists.group.legacy.ceiling':
     'مع المجموعات الموجودة هنا ستتجاوز هذه العناوين حدّ {max} مجموعة.',
   'lists.group.legacy.failed': 'لم تُحوَّل العناوين. لم يتغيّر شيء.',

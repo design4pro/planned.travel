@@ -430,6 +430,8 @@ const messages = {
   'lists.toast.resetFailed': 'Список не сброшен',
   'lists.toast.tickFailed': 'Отметка не сохранилась',
   'lists.toast.tickFailedBody': 'Пункт вернулся к прежнему виду.',
+  'lists.toast.tickPartlyFailedBody':
+    'Сохранилась только часть пунктов. Остальные остались как были.',
   'lists.toast.assignFailed': 'Назначение не сохранилось',
   'lists.toast.orderFailed': 'Новый порядок не сохранился',
   'lists.toast.orderFailedBody': 'Список вернулся к прежнему виду.',
@@ -488,6 +490,16 @@ const messages = {
   'lists.group.dialog.save': 'Сохранить название',
   'lists.group.menu.rename': 'Переименовать группу…',
   'lists.group.menu.delete': 'Удалить группу',
+  'lists.group.menu.up': 'Переместить вверх',
+  'lists.group.menu.down': 'Переместить вниз',
+  'lists.group.menu.tickAll': 'Отметить всё в этой группе',
+  'lists.group.menu.untickAll': 'Снять все отметки в этой группе',
+  'lists.group.toast.moved':
+    'Группа {name} теперь на позиции {position} из {total}',
+  'lists.group.toast.reorderFailed':
+    'Порядок не сохранился. Группы остались как были.',
+  'lists.group.toast.reorderFailedBody': 'Повторите попытку чуть позже.',
+  'lists.group.toggle': 'Позиции в группе {name}',
   'lists.group.remove.title': 'Удалить «{name}»?',
   'lists.group.remove.confirm': 'Удалить группу',
   'lists.group.remove.body': {
@@ -510,7 +522,7 @@ const messages = {
   'lists.group.legacy.action': 'Сделать группами',
   'lists.group.legacy.actionAria': 'Сделать группами заголовки списка {list}',
   'lists.group.legacy.done':
-    'Теперь их можно переименовывать, удалять и переносить между ними позиции.',
+    'Теперь их можно переименовывать, удалять, сворачивать и переносить между ними позиции.',
   'lists.group.legacy.ceiling':
     'Вместе с уже существующими группами они превысят предел в {max} групп.',
   'lists.group.legacy.failed':

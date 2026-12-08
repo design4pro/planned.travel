@@ -405,6 +405,8 @@ const messages = {
   'lists.toast.resetFailed': 'リストをリセットできませんでした',
   'lists.toast.tickFailed': 'チェックを保存できませんでした',
   'lists.toast.tickFailedBody': '項目は元の状態に戻りました。',
+  'lists.toast.tickPartlyFailedBody':
+    '一部の項目だけが保存されました。残りは元のままです。',
   'lists.toast.assignFailed': '担当の割り当てを保存できませんでした',
   'lists.toast.orderFailed': '新しい並び順を保存できませんでした',
   'lists.toast.orderFailedBody': 'リストは元の状態に戻りました。',
@@ -462,6 +464,16 @@ const messages = {
   'lists.group.dialog.save': '名前を保存',
   'lists.group.menu.rename': 'グループ名を変更…',
   'lists.group.menu.delete': 'グループを削除',
+  'lists.group.menu.up': '上へ移動',
+  'lists.group.menu.down': '下へ移動',
+  'lists.group.menu.tickAll': 'このグループをすべてチェック',
+  'lists.group.menu.untickAll': 'このグループのチェックをすべて外す',
+  'lists.group.toast.moved': '{name}は{total}件中{position}番目になりました',
+  'lists.group.toast.reorderFailed':
+    '並び順を保存できませんでした。グループは元のままです。',
+  'lists.group.toast.reorderFailedBody':
+    '少し待ってからもう一度お試しください。',
+  'lists.group.toggle': '{name}の項目',
   'lists.group.remove.title': '「{name}」を削除しますか？',
   'lists.group.remove.confirm': 'グループを削除',
   'lists.group.remove.body': {
@@ -483,7 +495,7 @@ const messages = {
   'lists.group.legacy.action': 'グループにする',
   'lists.group.legacy.actionAria': '{list}の見出しをグループにする',
   'lists.group.legacy.done':
-    '名前の変更や削除、グループ間の項目の移動ができるようになりました。',
+    '名前の変更や削除、折りたたみ、グループ間の項目の移動ができるようになりました。',
   'lists.group.legacy.ceiling':
     'すでにあるグループと合わせると、上限の{max}個を超えます。',
   'lists.group.legacy.failed':
