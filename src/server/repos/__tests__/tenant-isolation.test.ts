@@ -189,6 +189,7 @@ import {
 } from '../journey'
 import {
   applyTemplateToTrip,
+  assignItemToCategory,
   createList,
   createListCategory,
   createListItem,
@@ -1977,6 +1978,21 @@ describe('tenant isolation', () => {
         () => deleteListCategory(scope, alpha.tripId, group.id),
         () => deleteListCategory(scope, second.id, alpha.listCategoryId),
         () => deleteListCategory(scope, alpha.tripId, beta.listCategoryId),
+        // A move: the item and the group, each from another trip or another workspace.
+        () => assignItemToCategory(scope, alpha.tripId, item.id, group.id),
+        () => assignItemToCategory(scope, alpha.tripId, item.id, null),
+        () =>
+          assignItemToCategory(scope, alpha.tripId, alpha.listItemId, group.id),
+        () =>
+          assignItemToCategory(scope, second.id, item.id, alpha.listCategoryId),
+        () =>
+          assignItemToCategory(
+            scope,
+            alpha.tripId,
+            alpha.listItemId,
+            beta.listCategoryId,
+          ),
+        () => assignItemToCategory(scope, alpha.tripId, beta.listItemId, null),
         // Create and edit, with and without the group field.
         () =>
           createListItem(scope, alpha.tripId, { listId: list.id, name: 'No' }),

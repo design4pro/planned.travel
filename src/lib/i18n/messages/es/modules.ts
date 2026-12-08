@@ -517,6 +517,14 @@ const messages = {
     'No se han convertido los encabezados. No ha cambiado nada.',
   'lists.group.legacy.failedBody': 'Vuelve a intentarlo en un momento.',
   'lists.group.empty': 'Todavía no hay nada en este grupo',
+  'lists.group.toast.itemAdded': 'Se ha añadido {name}',
+  'lists.item.menu.moveTo': 'Mover a…',
+  'lists.item.moveTo.title': 'Mover «{name}» a',
+  'lists.item.toast.moved': '«{item}» se ha movido a {group}',
+  'lists.item.toast.movedOut': '«{item}» se ha movido a «Todo lo demás»',
+  'lists.item.toast.moveFailed':
+    'El cambio no se ha guardado. El elemento vuelve a estar donde estaba.',
+  'lists.item.toast.moveFailedBody': 'Vuelve a intentarlo en un momento.',
   'lists.group.addItem': 'Añadir un elemento a {name}',
   'lists.item.field.group': 'Grupo',
   'lists.item.field.groupHint':

@@ -516,6 +516,14 @@ const messages = {
     'Els encapçalaments no s’han convertit. No ha canviat res.',
   'lists.group.legacy.failedBody': 'Torna-ho a provar d’aquí a un moment.',
   'lists.group.empty': 'Encara no hi ha res en aquest grup',
+  'lists.group.toast.itemAdded': 'S’ha afegit {name}',
+  'lists.item.menu.moveTo': 'Mou a…',
+  'lists.item.moveTo.title': 'Mou «{name}» a',
+  'lists.item.toast.moved': '«{item}» s’ha mogut a {group}',
+  'lists.item.toast.movedOut': '«{item}» s’ha mogut a «Tota la resta»',
+  'lists.item.toast.moveFailed':
+    'El moviment no s’ha desat. L’element torna a ser on era.',
+  'lists.item.toast.moveFailedBody': 'Torna-ho a provar d’aquí a un moment.',
   'lists.group.addItem': 'Afegeix un element a {name}',
   'lists.item.field.group': 'Grup',
   'lists.item.field.groupHint':

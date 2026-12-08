@@ -638,6 +638,14 @@ const messages = {
     'The headings were not converted. Nothing changed.',
   'lists.group.legacy.failedBody': 'Try again in a moment.',
   'lists.group.empty': 'Nothing in this group yet',
+  'lists.group.toast.itemAdded': 'Added {name}',
+  'lists.item.menu.moveTo': 'Move to…',
+  'lists.item.moveTo.title': 'Move “{name}” to',
+  'lists.item.toast.moved': 'Moved “{item}” to {group}',
+  'lists.item.toast.movedOut': 'Moved “{item}” to “Everything else”',
+  'lists.item.toast.moveFailed':
+    'That move did not save. The item is back where it was.',
+  'lists.item.toast.moveFailedBody': 'Try again in a moment.',
   'lists.group.addItem': 'Add an item to {name}',
   'lists.item.field.group': 'Group',
   'lists.item.field.groupHint':

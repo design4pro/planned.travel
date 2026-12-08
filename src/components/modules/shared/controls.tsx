@@ -13,6 +13,11 @@ import { Check, Eye, MoreHorizontal } from 'lucide-react'
 import {
   Badge,
   Button,
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -89,6 +94,40 @@ export function RowMenu({
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
+  )
+}
+
+/**
+ * The same actions on right-click and long-press. A duplicate of {@link RowMenu}, never its
+ * replacement: neither a keyboard nor a screen reader can long-press.
+ */
+export function RowContextMenu({
+  items,
+  children,
+}: {
+  items: ReadonlyArray<RowMenuItem>
+  /** One element, which takes the trigger's handlers. */
+  children: React.ReactElement
+}) {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
+      <ContextMenuContent>
+        {items.map((item, index) => (
+          <React.Fragment key={item.label}>
+            {item.separated && index > 0 ? <ContextMenuSeparator /> : null}
+            <ContextMenuItem
+              icon={item.icon}
+              disabled={item.disabled}
+              destructive={item.tone === 'danger'}
+              onSelect={item.onSelect}
+            >
+              {item.label}
+            </ContextMenuItem>
+          </React.Fragment>
+        ))}
+      </ContextMenuContent>
+    </ContextMenu>
   )
 }
 

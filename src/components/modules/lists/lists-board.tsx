@@ -32,6 +32,7 @@ import { ItemDialog, ListDialog, TemplateDialog } from './list-dialogs'
 import { isItemPriority, matchesOwner } from './list-utils'
 import { ListPanel } from './list-panel'
 import { ListFilterRow } from './list-toolbar'
+import { useGroupComposer } from './use-group-composer'
 
 import type { ConfirmRequest } from '../shared'
 import type { ListFilter, OwnerFilter } from './list-utils'
@@ -79,14 +80,13 @@ export function ListsBoard({
   const [itemDialog, setItemDialog] = useState<{
     readonly listId: string
     readonly item?: ListItemData
-    /** Preselected when the dialog is opened from a group. */
-    readonly categoryId?: string
   } | null>(null)
   const [templateOpen, setTemplateOpen] = useState(false)
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null)
 
   const ticks = useOptimistic<boolean>()
   const orders = useOptimistic<ReadonlyArray<string>>()
+  const composer = useGroupComposer()
 
   const dialogList = lists.find((list) => list.id === itemDialog?.listId)
 
@@ -226,9 +226,8 @@ export function ListsBoard({
                 onReorder={persistOrder}
                 onEditList={() => setEditingList(list)}
                 onEditItem={(item) => setItemDialog({ listId: list.id, item })}
-                onAddItem={(categoryId) =>
-                  setItemDialog({ listId: list.id, categoryId })
-                }
+                onAddItem={() => setItemDialog({ listId: list.id })}
+                composer={composer}
                 onAssign={reassign}
                 onResetList={() => {
                   void reset.run({ data: { tripId, listId: list.id } })
@@ -285,7 +284,6 @@ export function ListsBoard({
           item={itemDialog.item}
           people={people}
           groups={dialogList.categories}
-          initialGroupId={itemDialog.categoryId}
           full={dialogList.items.length >= MAX_ITEMS_PER_LIST}
           open
           onOpenChange={(next) => {

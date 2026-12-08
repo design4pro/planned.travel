@@ -485,6 +485,14 @@ const messages = {
     '제목을 변환하지 못했습니다. 바뀐 것은 없습니다.',
   'lists.group.legacy.failedBody': '잠시 후 다시 시도해 주세요.',
   'lists.group.empty': '이 그룹에는 아직 아무것도 없습니다',
+  'lists.group.toast.itemAdded': '{name} 추가됨',
+  'lists.item.menu.moveTo': '이동…',
+  'lists.item.moveTo.title': '‘{name}’ 이동할 곳',
+  'lists.item.toast.moved': '‘{item}’ 항목을 {group}(으)로 옮겼습니다',
+  'lists.item.toast.movedOut': '‘{item}’ 항목을 ‘나머지 전부’(으)로 옮겼습니다',
+  'lists.item.toast.moveFailed':
+    '이동을 저장하지 못했습니다. 항목은 원래 자리로 돌아갔습니다.',
+  'lists.item.toast.moveFailedBody': '잠시 후 다시 시도해 주세요.',
   'lists.group.addItem': '{name}에 항목 추가',
   'lists.item.field.group': '그룹',
   'lists.item.field.groupHint':

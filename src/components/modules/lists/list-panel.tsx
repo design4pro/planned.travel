@@ -50,6 +50,7 @@ import {
 import { AddGroupDialog } from './group-dialog'
 import { CategorySection, LegacyBlock } from './category-section'
 import { useGroupManagement } from './use-group-management'
+import { useItemMoves } from './use-item-moves'
 import { ItemRow, ROW_DIVIDER } from './item-row'
 import { ListToolbar } from './list-toolbar'
 import { InlineItemComposer } from './item-composer'
@@ -59,6 +60,7 @@ import type { LucideIcon } from 'lucide-react'
 import type { Translate } from '#/lib/i18n'
 import type { RowMenuItem } from '../shared'
 import type { ListFilter } from './list-utils'
+import type { GroupComposer } from './use-group-composer'
 import type {
   ListData,
   ListItemData,
@@ -111,8 +113,10 @@ interface ListPanelProps {
   ) => Promise<void>
   readonly onEditList: () => void
   readonly onEditItem: (item: ListItemData) => void
-  /** Opens the item dialog, with a group preselected when one is named. */
-  readonly onAddItem: (categoryId?: string) => void
+  /** Opens the item dialog for a new item. */
+  readonly onAddItem: () => void
+  /** The board's one in-group composer. */
+  readonly composer: GroupComposer
   readonly onAssign: (item: ListItemData, userId: string) => void
   readonly onResetList: () => void
   readonly onDeleteList: () => void
@@ -126,7 +130,11 @@ export function ListPanel(props: ListPanelProps) {
   const [mode, setMode] = useState<'grouped' | 'order'>('grouped')
   const [addingGroup, setAddingGroup] = useState(false)
 
-  /** Every item with its rendered tick and the order actually being shown. */
+  const root = useRef<HTMLDivElement>(null)
+  const moves = useItemMoves({ tripId: props.tripId, list, root })
+  const moved = moves.moved
+
+  /** Every item with its rendered tick and group, in the order actually being shown. */
   const rendered = useMemo<Array<RenderedItem>>(() => {
     const byId = new Map(list.items.map((item) => [item.id, item]))
     const ids =
@@ -137,13 +145,12 @@ export function ListPanel(props: ListPanelProps) {
       const item = byId.get(id)
       return item === undefined
         ? []
-        : [{ ...item, isDone: tickOverride(id) ?? item.isDone }]
+        : [{ ...moved(item), isDone: tickOverride(id) ?? item.isDone }]
     })
-  }, [list.items, props.orderOverride, tickOverride])
+  }, [list.items, props.orderOverride, tickOverride, moved])
 
   const progress = progressOf(rendered)
   const headings = legacyHeadings(rendered)
-  const root = useRef<HTMLDivElement>(null)
   const management = useGroupManagement({
     tripId: props.tripId,
     list,
@@ -185,7 +192,10 @@ export function ListPanel(props: ListPanelProps) {
         const rows = group.items.filter((item) =>
           matchesFilter(item.isDone, filter),
         )
-        return rows.length > 0 || group.items.length === 0
+        // An open composer keeps its group drawn, or a filter would take its field away.
+        return rows.length > 0 ||
+          group.items.length === 0 ||
+          (group.id !== null && group.id === props.composer.openId)
           ? [{ group, rows }]
           : []
       })
@@ -198,7 +208,11 @@ export function ListPanel(props: ListPanelProps) {
         rows={rows}
         people={people}
         canWrite={canWrite}
-        onAddItem={props.onAddItem}
+        tripId={props.tripId}
+        listId={list.id}
+        full={rendered.length >= MAX_ITEMS_PER_LIST}
+        composer={props.composer}
+        onMoveItem={moves.open}
         onTick={props.onTick}
         onEditItem={props.onEditItem}
         onDeleteItem={props.onDeleteItem}
@@ -422,6 +436,7 @@ export function ListPanel(props: ListPanelProps) {
                 onTick={props.onTick}
                 onReorder={props.onReorder}
                 onEditItem={props.onEditItem}
+                onMoveItem={moves.open}
                 onDeleteItem={props.onDeleteItem}
                 onAssign={props.onAssign}
               />
@@ -440,6 +455,7 @@ export function ListPanel(props: ListPanelProps) {
           />
         ) : null}
         {canWrite ? management.dialogs : null}
+        {canWrite ? moves.dialog : null}
       </ModulePanel>
     </div>
   )
@@ -456,6 +472,7 @@ function SortableItems({
   onTick,
   onReorder,
   onEditItem,
+  onMoveItem,
   onDeleteItem,
   onAssign,
 }: {
@@ -468,6 +485,7 @@ function SortableItems({
   onTick: (itemIds: ReadonlyArray<string>, isDone: boolean) => Promise<void>
   onReorder: (listId: string, itemIds: ReadonlyArray<string>) => Promise<void>
   onEditItem: (item: ListItemData) => void
+  onMoveItem: (item: ListItemData) => void
   onDeleteItem: (item: ListItemData) => void
   onAssign: (item: ListItemData, userId: string) => void
 }) {
@@ -536,6 +554,7 @@ function SortableItems({
               draggable={canWrite && !filtering}
               onTick={(next) => void onTick([item.id], next)}
               onEdit={() => onEditItem(item)}
+              onMove={() => onMoveItem(item)}
               onDelete={() => onDeleteItem(item)}
               onAssign={(userId) => onAssign(item, userId)}
             />
@@ -553,6 +572,7 @@ function SortableItemRow({
   draggable,
   onTick,
   onEdit,
+  onMove,
   onDelete,
   onAssign,
 }: {
@@ -562,6 +582,7 @@ function SortableItemRow({
   draggable: boolean
   onTick: (next: boolean) => void
   onEdit: () => void
+  onMove: () => void
   onDelete: () => void
   onAssign: (userId: string) => void
 }) {
@@ -614,6 +635,7 @@ function SortableItemRow({
         }
         onTick={onTick}
         onEdit={onEdit}
+        onMove={onMove}
         onDelete={onDelete}
         onAssign={onAssign}
       />

@@ -6,7 +6,13 @@
 export { FactList, FactNote } from './facts'
 export type { FactItem, FactListProps } from './facts'
 
-export { ConfirmDialog, CopyValue, RowMenu, StatusMenu } from './controls'
+export {
+  ConfirmDialog,
+  CopyValue,
+  RowContextMenu,
+  RowMenu,
+  StatusMenu,
+} from './controls'
 export type { ConfirmRequest, RowMenuItem, StatusOption } from './controls'
 
 export { MASK_CHARACTER, MaskedCode, maskCode } from './masked-code'
