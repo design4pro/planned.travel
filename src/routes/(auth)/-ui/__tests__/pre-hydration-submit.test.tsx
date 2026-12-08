@@ -1,7 +1,7 @@
 /**
  * What the server-rendered auth forms do before React has hydrated them. `onSubmit` is not attached
- * yet, so the browser submits them itself: without `method="post"` that is a GET with the password
- * or the one-time code in the query string. The markup under test is therefore the server's.
+ * yet, so the browser submits them itself: without `method="post"` that is a GET with the password,
+ * the one-time code or the email address in the query string. The markup under test is therefore the server's.
  */
 import '#/components/ui/__tests__/test-env'
 
@@ -14,10 +14,12 @@ import { I18nProvider } from '#/lib/i18n'
 import Auth from '#/lib/i18n/messages/en/auth'
 import Ui from '#/lib/i18n/messages/en/ui'
 import { namespaceCatalogue } from '#/lib/i18n/__tests__/namespace-translate'
+import { Route as ForgotPasswordRoute } from '../../forgot-password'
 import { Route as LoginRoute } from '../../login'
 import { Route as RegisterRoute } from '../../register'
 import { Route as ResetPasswordRoute } from '../../reset-password'
 import { Route as TwoFactorRoute } from '../../two-factor'
+import { Route as VerifyEmailRoute } from '../../verify-email'
 
 import type { Catalogue } from '#/lib/i18n'
 import type { ComponentType, ReactNode } from 'react'
@@ -36,6 +38,7 @@ vi.mock('@tanstack/react-router', async (importOriginal) => ({
   createFileRoute: () => (options: object) => ({
     options,
     useSearch: () => ({ token: 'reset-token' }),
+    useLoaderData: () => ({ signedIn: false, verified: false, email: null }),
     useRouteContext: () => ({
       config: { socialProviders: [], signedIn: false, email: null },
     }),
@@ -56,7 +59,10 @@ vi.mock('@tanstack/react-router', async (importOriginal) => ({
     </a>
   ),
 }))
-vi.mock('../../-server/config', () => ({ loadAuthConfig: vi.fn() }))
+vi.mock('../../-server/config', () => ({
+  loadAuthConfig: vi.fn(),
+  loadVerificationState: vi.fn(),
+}))
 
 afterEach(cleanup)
 
@@ -83,6 +89,8 @@ describe.each([
   ['register', RegisterRoute],
   ['reset-password', ResetPasswordRoute],
   ['two-factor', TwoFactorRoute],
+  ['forgot-password', ForgotPasswordRoute],
+  ['verify-email', VerifyEmailRoute],
 ])('%s before and after hydration', (_name, route) => {
   it('is server-rendered as a POST that cannot be submitted yet', () => {
     const server = document.createElement('div')

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute, useHydrated } from '@tanstack/react-router'
 import { useForm } from '@tanstack/react-form'
 import { ArrowRight, BadgeCheck, MailCheck, Send } from 'lucide-react'
 import { z } from 'zod'
@@ -81,6 +81,7 @@ function VerifyEmailPage() {
   const t = useTranslate()
   const schemas = useAuthSchemas()
 
+  const hydrated = useHydrated()
   const [failure, setFailure] = React.useState<AuthMessage | null>(() =>
     error ? describeCallbackError(error) : null,
   )
@@ -262,6 +263,7 @@ function VerifyEmailPage() {
           </>
         ) : (
           <form
+            method="post"
             noValidate
             onSubmit={(event) => {
               event.preventDefault()
@@ -313,7 +315,7 @@ function VerifyEmailPage() {
                     icon={<Send data-mirror-rtl />}
                     loading={isSubmitting || resending}
                     loadingLabel={t('auth.verify.request.submitting')}
-                    disabled={!canSubmit}
+                    disabled={!hydrated || !canSubmit}
                   >
                     {t('auth.verify.request.submit')}
                   </Button>
