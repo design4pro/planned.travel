@@ -1318,8 +1318,12 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           expect(await shifts()).toBe(0)
 
           const filter = page.getByRole('group', { name: 'Filter by label' })
-          for (const name of names)
-            await filter.getByRole('button', { name }).click()
+          for (const name of names) {
+            const toggle = filter.getByRole('button', { name })
+            await toggle.click()
+            // The next press builds on the URL, so wait until this one is in it.
+            await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+          }
           await expect(triggers).toHaveCount(2)
           expect(new URL(page.url()).search).toContain('labels=')
 
