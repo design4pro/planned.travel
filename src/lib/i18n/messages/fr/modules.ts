@@ -490,6 +490,16 @@ const messages = {
   'lists.group.dialog.save': 'Enregistrer le nom',
   'lists.group.menu.rename': 'Renommer le groupe…',
   'lists.group.menu.delete': 'Supprimer le groupe',
+  'lists.group.menu.up': 'Monter',
+  'lists.group.menu.down': 'Descendre',
+  'lists.group.menu.tickAll': 'Tout cocher dans ce groupe',
+  'lists.group.menu.untickAll': 'Tout décocher dans ce groupe',
+  'lists.group.toast.moved':
+    '{name} est maintenant en position {position} sur {total}',
+  'lists.group.toast.reorderFailed':
+    'Cet ordre n’a pas été enregistré. Les groupes restent comme avant.',
+  'lists.group.toast.reorderFailedBody': 'Réessayez dans un instant.',
+  'lists.group.toggle': 'Éléments de {name}',
   'lists.group.remove.title': 'Supprimer « {name} » ?',
   'lists.group.remove.confirm': 'Supprimer le groupe',
   'lists.group.remove.body': {
@@ -513,7 +523,7 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Transformer en groupes les intertitres de {list}',
   'lists.group.legacy.done':
-    'Vous pouvez maintenant les renommer, les supprimer et déplacer des éléments de l’un à l’autre.',
+    'Vous pouvez maintenant les renommer, les supprimer, les replier et déplacer des éléments de l’un à l’autre.',
   'lists.group.legacy.ceiling':
     'Avec les groupes déjà présents, ils dépasseraient la limite de {max} groupes.',
   'lists.group.legacy.failed':

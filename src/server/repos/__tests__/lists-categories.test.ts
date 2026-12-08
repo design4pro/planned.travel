@@ -23,6 +23,7 @@ import {
   packingCategoriesRepository,
   packingItemsRepository,
   renameListCategory,
+  reorderListCategories,
 } from '../lists'
 import { createTrip, deleteTrip } from '../trips'
 import { captureError, createHarness } from './harness'
@@ -563,5 +564,94 @@ describe('adding groups and items', () => {
     await assignItemToCategory(tenant.scope, trip.id, legacy.id, null)
     const [, cleared] = await listItems(tenant.scope, list.id)
     expect([cleared.categoryId, cleared.category]).toEqual([null, null])
+  })
+})
+
+describe('ordering packing groups', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+  let tripId: string
+  let listId: string
+  let ids: Array<string>
+
+  const names = async () =>
+    (await listPackingCategories(tenant.scope, listId)).map(
+      (group) => group.name,
+    )
+
+  beforeEach(async () => {
+    harness = await createHarness({ ddl: 'migrations' })
+    tenant = await harness.seedTenant('ordering')
+    tripId = (await createTrip(tenant.scope, { title: 'Trip' })).id
+    listId = (await createList(tenant.scope, { tripId, name: 'Packing' })).id
+    ids = []
+    for (const name of ['A', 'B', 'C']) {
+      ids.push(
+        (await createListCategory(tenant.scope, tripId, listId, name)).id,
+      )
+    }
+  })
+
+  it('takes the array order as the order of the groups', async () => {
+    await reorderListCategories(tenant.scope, tripId, listId, [
+      ids[2],
+      ids[0],
+      ids[1],
+    ])
+
+    expect(await names()).toEqual(['C', 'A', 'B'])
+  })
+
+  it.each([
+    ['a missing id', () => ids.slice(1)],
+    ['a repeated id', () => [ids[0], ids[0], ids[1]]],
+    ['an extra id', () => [...ids, 'unknown']],
+    ['a foreign id', () => [ids[0], ids[1], 'unknown']],
+  ])('refuses %s and changes nothing', async (_, forged) => {
+    const error = await captureError(() =>
+      reorderListCategories(tenant.scope, tripId, listId, forged()),
+    )
+
+    expect(error).toMatchObject({ name: 'NotFoundError' })
+    expect(await names()).toEqual(['A', 'B', 'C'])
+  })
+
+  it('refuses a list of another trip', async () => {
+    const other = await createTrip(tenant.scope, { title: 'Other' })
+
+    const error = await captureError(() =>
+      reorderListCategories(tenant.scope, other.id, listId, ids),
+    )
+
+    expect(error).toMatchObject({ name: 'NotFoundError' })
+  })
+
+  it('refuses another workspace', async () => {
+    const stranger = await harness.seedTenant('stranger')
+
+    const error = await captureError(() =>
+      reorderListCategories(stranger.scope, tripId, listId, ids),
+    )
+
+    expect(error).toMatchObject({ name: 'NotFoundError' })
+    expect(await names()).toEqual(['A', 'B', 'C'])
+  })
+
+  it('writes the order in one batch: a failure halfway leaves it as it was', async () => {
+    harness.sqlite.exec(
+      `create trigger stop_halfway before update on packing_categories
+       when old.name = 'A' begin select raise(abort, 'halfway'); end`,
+    )
+
+    // 'C' is written first, so a loop of single writes would leave it moved.
+    await captureError(() =>
+      reorderListCategories(tenant.scope, tripId, listId, [
+        ids[2],
+        ids[0],
+        ids[1],
+      ]),
+    )
+
+    expect(await names()).toEqual(['A', 'B', 'C'])
   })
 })

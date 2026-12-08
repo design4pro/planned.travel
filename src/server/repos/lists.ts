@@ -652,6 +652,42 @@ export async function deleteListCategory(
   return released.length
 }
 
+/**
+ * The array order becomes the sort order of one list's groups, in one batch. The ids must be exactly
+ * the list's groups: a partial or stale set would leave two groups sharing a place.
+ */
+export async function reorderListCategories(
+  scope: TenantScope,
+  tripId: string,
+  listId: string,
+  categoryIds: ReadonlyArray<string>,
+): Promise<void> {
+  await requireTripList(scope, tripId, listId)
+  const held = await listPackingCategories(scope, listId)
+  const named = new Set(categoryIds)
+  if (
+    categoryIds.length !== held.length ||
+    !held.every((group) => named.has(group.id))
+  ) {
+    throw new NotFoundError('list category', listId)
+  }
+  await runBatch(
+    scope,
+    categoryIds.map((categoryId, index) =>
+      scope.db
+        .update(packingCategories)
+        .set({ sortOrder: index })
+        .where(
+          tenantFilter(
+            scope,
+            packingCategories,
+            eq(packingCategories.id, categoryId),
+          ),
+        ),
+    ),
+  )
+}
+
 /** The two heading columns for a group id, refusing a group that is not on the item's list. */
 async function headingColumns(
   scope: TenantScope,

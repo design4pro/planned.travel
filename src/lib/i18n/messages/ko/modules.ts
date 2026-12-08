@@ -459,6 +459,16 @@ const messages = {
   'lists.group.dialog.save': '이름 저장',
   'lists.group.menu.rename': '그룹 이름 바꾸기…',
   'lists.group.menu.delete': '그룹 삭제',
+  'lists.group.menu.up': '위로 이동',
+  'lists.group.menu.down': '아래로 이동',
+  'lists.group.menu.tickAll': '이 그룹 전부 체크',
+  'lists.group.menu.untickAll': '이 그룹 체크 전부 해제',
+  'lists.group.toast.moved':
+    '{name} 그룹은 이제 {total}개 중 {position}번째입니다',
+  'lists.group.toast.reorderFailed':
+    '순서를 저장하지 못했습니다. 그룹은 그대로입니다.',
+  'lists.group.toast.reorderFailedBody': '잠시 후 다시 시도해 주세요.',
+  'lists.group.toggle': '{name}의 항목',
   'lists.group.remove.title': '‘{name}’을(를) 삭제할까요?',
   'lists.group.remove.confirm': '그룹 삭제',
   'lists.group.remove.body': {
@@ -478,7 +488,7 @@ const messages = {
   'lists.group.legacy.action': '그룹으로 만들기',
   'lists.group.legacy.actionAria': '{list}의 제목을 그룹으로 만들기',
   'lists.group.legacy.done':
-    '이제 이름을 바꾸고, 삭제하고, 그룹 사이에서 항목을 옮길 수 있습니다.',
+    '이제 이름을 바꾸고, 삭제하고, 접고, 그룹 사이에서 항목을 옮길 수 있습니다.',
   'lists.group.legacy.ceiling':
     '이미 있는 그룹과 합치면 그룹 한도 {max}개를 넘습니다.',
   'lists.group.legacy.failed':

@@ -487,6 +487,16 @@ const messages = {
   'lists.group.dialog.save': 'Guardar nombre',
   'lists.group.menu.rename': 'Cambiar nombre del grupo…',
   'lists.group.menu.delete': 'Eliminar grupo',
+  'lists.group.menu.up': 'Subir',
+  'lists.group.menu.down': 'Bajar',
+  'lists.group.menu.tickAll': 'Marcar todo en este grupo',
+  'lists.group.menu.untickAll': 'Desmarcar todo en este grupo',
+  'lists.group.toast.moved':
+    '{name} está ahora en la posición {position} de {total}',
+  'lists.group.toast.reorderFailed':
+    'No se ha guardado el orden. Los grupos siguen como estaban.',
+  'lists.group.toast.reorderFailedBody': 'Vuelve a intentarlo en un momento.',
+  'lists.group.toggle': 'Elementos de {name}',
   'lists.group.remove.title': '¿Eliminar «{name}»?',
   'lists.group.remove.confirm': 'Eliminar grupo',
   'lists.group.remove.body': {
@@ -510,7 +520,7 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Convertir en grupos los encabezados de {list}',
   'lists.group.legacy.done':
-    'Ahora puedes renombrarlos, eliminarlos y mover elementos entre ellos.',
+    'Ahora puedes renombrarlos, eliminarlos, plegarlos y mover elementos entre ellos.',
   'lists.group.legacy.ceiling':
     'Junto con los grupos que ya hay, superarían el límite de {max} grupos.',
   'lists.group.legacy.failed':

@@ -213,6 +213,8 @@
     both;
   --animate-tooltip-out: pt-fade-out 90ms var(--ease-in-quint) both;
   --animate-rise: pt-rise var(--duration) var(--ease-out-quint) both;
+  --animate-fold-in: pt-fold-in var(--duration) var(--ease-out-quint) both;
+  --animate-fold-out: pt-fold-out var(--duration) var(--ease-out-quint) both;
 
   /* ------------------------------------------------------------------ layout */
   --blur-glass: var(--blur-glass);
@@ -1059,6 +1061,28 @@
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes pt-fold-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pt-fold-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-0.25rem);
   }
 }
 

@@ -477,6 +477,16 @@ const messages = {
   'lists.group.dialog.save': 'Név mentése',
   'lists.group.menu.rename': 'Csoport átnevezése…',
   'lists.group.menu.delete': 'Csoport törlése',
+  'lists.group.menu.up': 'Mozgatás fel',
+  'lists.group.menu.down': 'Mozgatás le',
+  'lists.group.menu.tickAll': 'Mindet kipipálom ebben a csoportban',
+  'lists.group.menu.untickAll': 'Minden pipa levétele ebben a csoportban',
+  'lists.group.toast.moved':
+    'A(z) {name} csoport helye most: {position}/{total}',
+  'lists.group.toast.reorderFailed':
+    'A sorrendet nem sikerült menteni. A csoportok a korábbi helyükön maradtak.',
+  'lists.group.toast.reorderFailedBody': 'Próbáld újra egy pillanat múlva.',
+  'lists.group.toggle': 'Tételek itt: {name}',
   'lists.group.remove.title': 'Törli ezt: „{name}”?',
   'lists.group.remove.confirm': 'Csoport törlése',
   'lists.group.remove.body': {
@@ -498,7 +508,7 @@ const messages = {
   'lists.group.legacy.actionAria':
     'A(z) {list} címsorainak csoporttá alakítása',
   'lists.group.legacy.done':
-    'Mostantól átnevezheti és törölheti őket, és tételeket mozgathat közöttük.',
+    'Mostantól átnevezheti, törölheti és összecsukhatja őket, és tételeket mozgathat közöttük.',
   'lists.group.legacy.ceiling':
     'A már meglévő csoportokkal együtt ezek átlépnék a(z) {max} csoportos korlátot.',
   'lists.group.legacy.failed':

@@ -441,6 +441,15 @@ const messages = {
   'lists.group.dialog.save': '儲存名稱',
   'lists.group.menu.rename': '重新命名群組…',
   'lists.group.menu.delete': '刪除群組',
+  'lists.group.menu.up': '上移',
+  'lists.group.menu.down': '下移',
+  'lists.group.menu.tickAll': '勾上本群組全部項目',
+  'lists.group.menu.untickAll': '取消本群組全部勾選',
+  'lists.group.toast.moved':
+    '{name} 現在排在第 {position} 位，共 {total} 個群組',
+  'lists.group.toast.reorderFailed': '順序沒有儲存成功。群組維持原樣。',
+  'lists.group.toast.reorderFailedBody': '請稍後再試。',
+  'lists.group.toggle': '{name} 中的項目',
   'lists.group.remove.title': '刪除「{name}」？',
   'lists.group.remove.confirm': '刪除群組',
   'lists.group.remove.body': {
@@ -457,7 +466,7 @@ const messages = {
   'lists.group.legacy.action': '轉成群組',
   'lists.group.legacy.actionAria': '將 {list} 中的標題轉成群組',
   'lists.group.legacy.done':
-    '現在可以重新命名、刪除它們，並在它們之間移動項目。',
+    '現在可以重新命名、刪除、收合它們，並在它們之間移動項目。',
   'lists.group.legacy.ceiling': '加上已有的群組，會超過 {max} 個群組的上限。',
   'lists.group.legacy.failed': '標題沒有轉換成功。沒有任何變更。',
   'lists.group.legacy.failedBody': '請稍後再試。',

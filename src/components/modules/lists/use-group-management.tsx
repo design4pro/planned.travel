@@ -1,19 +1,21 @@
 /**
- * What a list does to its groups: rename (painted at once), delete, and turning old string headings
+ * What a list does to its groups: rename and move (both painted at once), delete, and turning old string headings
  * into groups. It owns where focus lands after each, since the control that started the action is
  * often gone by the time it settles.
  */
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from '@tanstack/react-router'
 
+import { toast } from '#/components/ui'
 import { useTranslate } from '#/lib/i18n'
 import { HEADING_NAME_MAX } from '#/lib/lists/limits'
 import {
   adoptListCategoriesFn,
   deleteListCategoryFn,
   renameListCategoryFn,
+  reorderListCategoriesFn,
 } from '#/server/fns/lists'
-import { ConfirmDialog, useAction, useOptimistic } from '../shared'
+import { ConfirmDialog, moveItem, useAction, useOptimistic } from '../shared'
 import { GroupNameDialog } from './group-dialog'
 
 import type { ReactNode, RefObject } from 'react'
@@ -34,16 +36,37 @@ type Awaited =
   /** A refused rename: the reload may show that the group was deleted elsewhere. */
   | { readonly kind: 'refused'; readonly target: Target }
   | { readonly kind: 'adopted'; readonly name: string }
+  /** A settled move. `order` is what the reload has to show; a refused one names none. */
+  | {
+      readonly kind: 'moved'
+      readonly target: Target
+      readonly order: ReadonlyArray<string> | null
+    }
 
 export interface GroupManagement {
-  /** The list's groups, with a rename that is still in flight already applied. */
+  /** The list's groups, with a rename or a move that is still in flight already applied. */
   readonly categories: ReadonlyArray<ListCategoryData>
   readonly rename: (categoryId: string) => void
+  /** One place up (-1) or down (1). */
+  readonly move: (categoryId: string, step: -1 | 1) => void
   readonly remove: (categoryId: string, count: number) => void
   /** Converts every old heading; `first` is the one whose group takes the focus. */
   readonly adopt: (first: string) => void
   readonly adopting: boolean
   readonly dialogs: ReactNode
+}
+
+/** The groups in a claimed order; one the claim does not name keeps its place at the end. */
+function inOrder(
+  categories: ReadonlyArray<ListCategoryData>,
+  order: ReadonlyArray<string> | undefined,
+): ReadonlyArray<ListCategoryData> {
+  if (order === undefined) {
+    return categories
+  }
+  const rank = new Map(order.map((id, index) => [id, index]))
+  const at = (id: string) => rank.get(id) ?? order.length
+  return [...categories].sort((a, b) => at(a.id) - at(b.id))
 }
 
 export function useGroupManagement({
@@ -62,10 +85,13 @@ export function useGroupManagement({
   const t = useTranslate()
   const router = useRouter()
   const renames = useOptimistic<string>()
-  const categories = list.categories.map((category) => ({
-    ...category,
-    name: renames.get(category.id) ?? category.name,
-  }))
+  const orders = useOptimistic<ReadonlyArray<string>>()
+  const categories = inOrder(list.categories, orders.get(list.id)).map(
+    (category) => ({
+      ...category,
+      name: renames.get(category.id) ?? category.name,
+    }),
+  )
 
   const [renaming, setRenaming] = useState<Target | null>(null)
   const [deleting, setDeleting] = useState<Target | null>(null)
@@ -86,6 +112,11 @@ export function useGroupManagement({
     success: t('modules.lists.group.toast.removed'),
     failure: t('modules.lists.group.toast.removeFailed'),
     fallback: t('modules.lists.group.toast.removeFailedBody'),
+    onError: revalidate,
+  })
+  const reorderAction = useAction(reorderListCategoriesFn, {
+    failure: t('modules.lists.group.toast.reorderFailed'),
+    fallback: t('modules.lists.group.toast.reorderFailedBody'),
     onError: revalidate,
   })
   const adoptAction = useAction(adoptListCategoriesFn, {
@@ -122,6 +153,23 @@ export function useGroupManagement({
 
   useEffect(() => {
     if (awaited === null || handled.current === awaited) {
+      return
+    }
+    if (awaited.kind === 'moved') {
+      const { order, target } = awaited
+      if (
+        orders.get(list.id) !== undefined ||
+        (order !== null &&
+          list.categories.map((category) => category.id).join() !==
+            order.join())
+      ) {
+        return
+      }
+      handled.current = awaited
+      // Only focus the redraw dropped: the reader may already be elsewhere.
+      if (document.activeElement === document.body) {
+        focusMenu(target)
+      }
       return
     }
     if (awaited.kind !== 'adopted') {
@@ -253,6 +301,35 @@ export function useGroupManagement({
 
   return {
     categories,
+    move: (categoryId, step) => {
+      const target = targetOf(categoryId, 0)
+      const ids = categories.map((category) => category.id)
+      const from = ids.indexOf(categoryId)
+      const to = from + step
+      if (target === null || to < 0 || to >= ids.length) {
+        return
+      }
+      const order = moveItem(ids, from, to)
+      void orders.claim([[list.id, order]], async () => {
+        const result = await reorderAction.run({
+          data: { tripId, listId: list.id, categoryIds: order },
+        })
+        if (result !== null) {
+          toast.success(
+            t('modules.lists.group.toast.moved', {
+              name: target.name,
+              position: to + 1,
+              total: order.length,
+            }),
+          )
+        }
+        setAwaited({
+          kind: 'moved',
+          target,
+          order: result === null ? null : order,
+        })
+      })
+    },
     rename: (categoryId) => {
       const target = targetOf(categoryId, 0)
       if (target !== null) {

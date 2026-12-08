@@ -484,6 +484,16 @@ const messages = {
   'lists.group.dialog.save': 'Uložit název',
   'lists.group.menu.rename': 'Přejmenovat skupinu…',
   'lists.group.menu.delete': 'Smazat skupinu',
+  'lists.group.menu.up': 'Posunout nahoru',
+  'lists.group.menu.down': 'Posunout dolů',
+  'lists.group.menu.tickAll': 'Odškrtnout vše v této skupině',
+  'lists.group.menu.untickAll': 'Zrušit všechna odškrtnutí v této skupině',
+  'lists.group.toast.moved':
+    'Skupina {name} je teď na pozici {position} z {total}',
+  'lists.group.toast.reorderFailed':
+    'Pořadí se neuložilo. Skupiny zůstávají, jak byly.',
+  'lists.group.toast.reorderFailedBody': 'Zkuste to za chvíli znovu.',
+  'lists.group.toggle': 'Položky ve skupině {name}',
   'lists.group.remove.title': 'Smazat „{name}“?',
   'lists.group.remove.confirm': 'Smazat skupinu',
   'lists.group.remove.body': {
@@ -505,7 +515,7 @@ const messages = {
   'lists.group.legacy.action': 'Udělat z nich skupiny',
   'lists.group.legacy.actionAria': 'Udělat skupiny z nadpisů v seznamu {list}',
   'lists.group.legacy.done':
-    'Teď je můžete přejmenovat, mazat a přesouvat mezi nimi položky.',
+    'Teď je můžete přejmenovat, mazat, sbalovat a přesouvat mezi nimi položky.',
   'lists.group.legacy.ceiling':
     'Spolu se skupinami, které tu už jsou, by překročily limit {max} skupin.',
   'lists.group.legacy.failed': 'Nadpisy se nepřevedly. Nic se nezměnilo.',

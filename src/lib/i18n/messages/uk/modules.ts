@@ -486,6 +486,16 @@ const messages = {
   'lists.group.dialog.save': 'Зберегти назву',
   'lists.group.menu.rename': 'Перейменувати групу…',
   'lists.group.menu.delete': 'Видалити групу',
+  'lists.group.menu.up': 'Перемістити вгору',
+  'lists.group.menu.down': 'Перемістити вниз',
+  'lists.group.menu.tickAll': 'Позначити все в цій групі',
+  'lists.group.menu.untickAll': 'Зняти всі позначки в цій групі',
+  'lists.group.toast.moved':
+    'Група {name} тепер на позиції {position} з {total}',
+  'lists.group.toast.reorderFailed':
+    'Порядок не зберігся. Групи залишилися як були.',
+  'lists.group.toast.reorderFailedBody': 'Спробуйте ще раз трохи згодом.',
+  'lists.group.toggle': 'Позиції в групі {name}',
   'lists.group.remove.title': 'Видалити «{name}»?',
   'lists.group.remove.confirm': 'Видалити групу',
   'lists.group.remove.body': {
@@ -508,7 +518,7 @@ const messages = {
   'lists.group.legacy.action': 'Зробити їх групами',
   'lists.group.legacy.actionAria': 'Зробити групами заголовки списку {list}',
   'lists.group.legacy.done':
-    'Тепер їх можна перейменовувати, видаляти й переміщати між ними позиції.',
+    'Тепер їх можна перейменовувати, видаляти, згортати й переміщати між ними позиції.',
   'lists.group.legacy.ceiling':
     'Разом із наявними групами вони перевищили б ліміт у {max} груп.',
   'lists.group.legacy.failed':

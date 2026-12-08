@@ -612,6 +612,15 @@ const messages = {
   'lists.group.dialog.save': 'Save name',
   'lists.group.menu.rename': 'Rename group…',
   'lists.group.menu.delete': 'Delete group',
+  'lists.group.menu.up': 'Move up',
+  'lists.group.menu.down': 'Move down',
+  'lists.group.menu.tickAll': 'Tick everything in this group',
+  'lists.group.menu.untickAll': 'Untick everything in this group',
+  'lists.group.toast.moved': '{name} is now {position} of {total}',
+  'lists.group.toast.reorderFailed':
+    'That order did not save. The groups are as they were.',
+  'lists.group.toast.reorderFailedBody': 'Try again in a moment.',
+  'lists.group.toggle': 'Items in {name}',
   'lists.group.remove.title': 'Delete “{name}”?',
   'lists.group.remove.confirm': 'Delete group',
   'lists.group.remove.body': {
@@ -631,7 +640,7 @@ const messages = {
   'lists.group.legacy.action': 'Make them groups',
   'lists.group.legacy.actionAria': 'Make the headings in {list} groups',
   'lists.group.legacy.done':
-    'Now you can rename them, delete them and move items between them.',
+    'Now you can rename them, delete them, fold them and move items between them.',
   'lists.group.legacy.ceiling':
     'Together with the groups already here these would pass the limit of {max} groups.',
   'lists.group.legacy.failed':

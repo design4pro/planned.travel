@@ -219,6 +219,13 @@ export function ListPanel(props: ListPanelProps) {
         onAssign={props.onAssign}
         onRename={management.rename}
         onDelete={management.remove}
+        place={{
+          index: management.categories.findIndex(
+            (category) => category.id === group.id,
+          ),
+          total: management.categories.length,
+        }}
+        onReorder={management.move}
       />
     )
   }

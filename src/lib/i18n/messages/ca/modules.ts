@@ -487,6 +487,16 @@ const messages = {
   'lists.group.dialog.save': 'Desa el nom',
   'lists.group.menu.rename': 'Canvia el nom del grup…',
   'lists.group.menu.delete': 'Suprimeix el grup',
+  'lists.group.menu.up': 'Mou amunt',
+  'lists.group.menu.down': 'Mou avall',
+  'lists.group.menu.tickAll': 'Marca-ho tot en aquest grup',
+  'lists.group.menu.untickAll': 'Desmarca-ho tot en aquest grup',
+  'lists.group.toast.moved': '{name} ara és a la posició {position} de {total}',
+  'lists.group.toast.reorderFailed':
+    'L’ordre no s’ha desat. Els grups són com abans.',
+  'lists.group.toast.reorderFailedBody':
+    'Torna-ho a provar d’aquí a un moment.',
+  'lists.group.toggle': 'Elements de {name}',
   'lists.group.remove.title': 'Voleu suprimir «{name}»?',
   'lists.group.remove.confirm': 'Suprimeix el grup',
   'lists.group.remove.body': {
@@ -509,7 +519,7 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Converteix en grups els encapçalaments de {list}',
   'lists.group.legacy.done':
-    'Ara en podeu canviar el nom, suprimir-los i moure elements entre ells.',
+    'Ara en podeu canviar el nom, suprimir-los, plegar-los i moure elements entre ells.',
   'lists.group.legacy.ceiling':
     'Amb els grups que ja hi ha, aquests superarien el límit de {max} grups.',
   'lists.group.legacy.failed':

@@ -473,6 +473,16 @@ const messages = {
   'lists.group.dialog.save': 'Simpan nama',
   'lists.group.menu.rename': 'Ganti nama grup…',
   'lists.group.menu.delete': 'Hapus grup',
+  'lists.group.menu.up': 'Pindahkan ke atas',
+  'lists.group.menu.down': 'Pindahkan ke bawah',
+  'lists.group.menu.tickAll': 'Centang semua di grup ini',
+  'lists.group.menu.untickAll': 'Lepas semua centang di grup ini',
+  'lists.group.toast.moved':
+    '{name} sekarang di urutan {position} dari {total}',
+  'lists.group.toast.reorderFailed':
+    'Urutan itu tidak tersimpan. Grup tetap seperti semula.',
+  'lists.group.toast.reorderFailedBody': 'Coba lagi sebentar lagi.',
+  'lists.group.toggle': 'Barang di {name}',
   'lists.group.remove.title': 'Hapus “{name}”?',
   'lists.group.remove.confirm': 'Hapus grup',
   'lists.group.remove.body': {
@@ -492,7 +502,7 @@ const messages = {
   'lists.group.legacy.action': 'Jadikan grup',
   'lists.group.legacy.actionAria': 'Jadikan grup judul-judul di {list}',
   'lists.group.legacy.done':
-    'Sekarang Anda bisa mengganti nama, menghapus, dan memindahkan barang di antaranya.',
+    'Sekarang Anda bisa mengganti nama, menghapus, melipat, dan memindahkan barang di antaranya.',
   'lists.group.legacy.ceiling':
     'Bersama grup yang sudah ada, ini akan melewati batas {max} grup.',
   'lists.group.legacy.failed':

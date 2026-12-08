@@ -441,6 +441,15 @@ const messages = {
   'lists.group.dialog.save': '保存名称',
   'lists.group.menu.rename': '重命名分组…',
   'lists.group.menu.delete': '删除分组',
+  'lists.group.menu.up': '上移',
+  'lists.group.menu.down': '下移',
+  'lists.group.menu.tickAll': '勾上本组全部条目',
+  'lists.group.menu.untickAll': '取消本组全部勾选',
+  'lists.group.toast.moved':
+    '{name} 现在排在第 {position} 位，共 {total} 个分组',
+  'lists.group.toast.reorderFailed': '顺序没有保存成功。分组保持原样。',
+  'lists.group.toast.reorderFailedBody': '请稍后再试。',
+  'lists.group.toggle': '{name} 中的条目',
   'lists.group.remove.title': '删除“{name}”？',
   'lists.group.remove.confirm': '删除分组',
   'lists.group.remove.body': {
@@ -456,7 +465,8 @@ const messages = {
   'lists.group.legacy.body': '这些标题还不能重命名或删除。',
   'lists.group.legacy.action': '转为分组',
   'lists.group.legacy.actionAria': '将 {list} 中的标题转为分组',
-  'lists.group.legacy.done': '现在可以重命名、删除它们，并在它们之间移动条目。',
+  'lists.group.legacy.done':
+    '现在可以重命名、删除、折叠它们，并在它们之间移动条目。',
   'lists.group.legacy.ceiling': '加上已有的分组，会超过 {max} 个分组的上限。',
   'lists.group.legacy.failed': '标题没有转换成功。没有任何改动。',
   'lists.group.legacy.failedBody': '请稍后再试。',

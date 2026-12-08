@@ -485,6 +485,16 @@ const messages = {
   'lists.group.dialog.save': 'Salvar nome',
   'lists.group.menu.rename': 'Renomear grupo…',
   'lists.group.menu.delete': 'Excluir grupo',
+  'lists.group.menu.up': 'Mover para cima',
+  'lists.group.menu.down': 'Mover para baixo',
+  'lists.group.menu.tickAll': 'Marcar tudo neste grupo',
+  'lists.group.menu.untickAll': 'Desmarcar tudo neste grupo',
+  'lists.group.toast.moved':
+    '{name} agora está na posição {position} de {total}',
+  'lists.group.toast.reorderFailed':
+    'Essa ordem não foi salva. Os grupos continuam como estavam.',
+  'lists.group.toast.reorderFailedBody': 'Tente de novo daqui a pouco.',
+  'lists.group.toggle': 'Itens de {name}',
   'lists.group.remove.title': 'Excluir “{name}”?',
   'lists.group.remove.confirm': 'Excluir grupo',
   'lists.group.remove.body': {
@@ -506,7 +516,7 @@ const messages = {
   'lists.group.legacy.action': 'Transformar em grupos',
   'lists.group.legacy.actionAria': 'Transformar em grupos os títulos de {list}',
   'lists.group.legacy.done':
-    'Agora você pode renomeá-los, excluí-los e mover itens entre eles.',
+    'Agora você pode renomeá-los, excluí-los, recolhê-los e mover itens entre eles.',
   'lists.group.legacy.ceiling':
     'Junto com os grupos já existentes, eles passariam do limite de {max} grupos.',
   'lists.group.legacy.failed': 'Os títulos não foram convertidos. Nada mudou.',
