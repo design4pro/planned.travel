@@ -1321,6 +1321,29 @@ const messages = {
   'collections.status.planned': '計画済み',
   'collections.status.visited': '訪問済み',
   'collections.status.rejected': '見送り',
+  'collections.sharing.everyone': 'このワークスペースの全員',
+  'collections.sharing.onlyYou': '自分のみ',
+  'collections.sharing.button': 'このコレクションを閲覧できる人を変更',
+  'collections.sharing.title': 'このコレクションを閲覧できる人',
+  'collections.sharing.everyone.body':
+    'メンバーはコレクションの閲覧と、スポットの追加・編集・ラベル付けができます。削除できるのは所有者または管理者です。',
+  'collections.sharing.onlyYou.body':
+    'このワークスペースの他の人には、このコレクションもその中のスポットも表示されません。',
+  'collections.sharing.removers':
+    'スポットの削除やコレクションの削除ができるのは所有者または管理者のみです。',
+  'collections.sharing.warning': {
+    other:
+      '他のメンバーが保存した{count}件のスポットは、そのメンバーに表示されなくなります。共有に戻すと再び表示されます。',
+  },
+  'collections.sharing.save': '保存',
+  'collections.sharing.saved': '共有設定を更新しました。',
+  'collections.sharing.failed':
+    '閲覧できる人を変更できませんでした。何も変更されていません。',
+  'collections.sharing.unconfirmed':
+    '保存されたか確認できませんでした。再試行する前にコレクションを確認してください。',
+  'collections.sharing.loadFailed': '共有設定を読み込めませんでした。',
+  'collections.page.owner': '所有者：{name}',
+  'collections.page.ownerLeft': '所有者：元メンバー',
   'collections.empty.title': 'まだ場所が保存されていません',
   'collections.empty.body':
     '地図、別の旅行、おすすめから場所を保存すると、このコレクションに追加されます。',

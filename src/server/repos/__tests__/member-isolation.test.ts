@@ -166,6 +166,36 @@ import {
   subscribeTenant,
 } from './harness'
 import type { Harness, SeededTenant } from './harness'
+import {
+  addCollectionPlace,
+  collectionDeleteSummary,
+  collectionSharingSummary,
+  countCollectionPlacesByCountry,
+  countCollectionsAgainstPlan,
+  createCollection,
+  createCollectionInput,
+  createLabel,
+  deleteCollection,
+  deleteCollectionConfirmed,
+  deleteCollectionPlace,
+  deleteLabel,
+  getCollection,
+  getCollectionBySlug,
+  listCollectionPlaces,
+  listCollectionPlacesWithLabels,
+  listCollections,
+  listCollectionsWithCounts,
+  listLabels,
+  requireOwnedCollection,
+  requireReadableCollection,
+  saveTripPlaceToCollection,
+  setCollectionPlaceLabels,
+  setCollectionPlaceStatus,
+  setCollectionSharing,
+  updateCollection,
+  updateCollectionPlace,
+  updateLabel,
+} from '../collections'
 import type { TenantScope } from '../base'
 
 /** What the owner built and the non-member is measured against. */
@@ -3415,5 +3445,278 @@ describe('member isolation', () => {
       }
       expect(await collabRows(alpha.scope)).toEqual(before)
     })
+  })
+})
+
+describe('collection audiences (#1132)', () => {
+  let h: Harness
+  let tenant: SeededTenant
+  let other: TenantScope
+  let admin: TenantScope
+
+  beforeEach(async () => {
+    h = await createHarness()
+    tenant = await h.seedTenant('collections')
+    other = tenant.scopeFor(await tenant.addUser('Member'), 'member')
+    admin = tenant.scopeFor(await tenant.addUser('Admin', 'admin'), 'admin')
+  })
+
+  /** A collection of the owner's with one place and one label, stored as `visibility`. */
+  async function seedCollection(visibility: string) {
+    const collection = await createCollection(tenant.scope, { name: 'Someday' })
+    const place = await addCollectionPlace(tenant.scope, {
+      collectionId: collection.id,
+      name: 'Cafe',
+      countryCode: 'JP',
+    })
+    const label = await createLabel(tenant.scope, {
+      collectionId: collection.id,
+      name: 'Food',
+    })
+    await setCollectionPlaceLabels(tenant.scope, place.id, [label.id])
+    storeVisibility(collection.id, visibility)
+    return { collection, place, label }
+  }
+
+  /** Around the writer on purpose: `public` and unknown values only exist as stored rows. */
+  function storeVisibility(collectionId: string, visibility: string) {
+    h.sqlite.exec('PRAGMA ignore_check_constraints = ON')
+    h.sqlite
+      .prepare('UPDATE collections SET visibility = ? WHERE id = ?')
+      .run(visibility, collectionId)
+    h.sqlite.exec('PRAGMA ignore_check_constraints = OFF')
+  }
+
+  const snapshot = () =>
+    [
+      'collections',
+      'collection_places',
+      'collection_labels',
+      'collection_place_labels',
+    ].map((table) => h.sqlite.prepare(`SELECT * FROM ${table}`).all())
+
+  async function expectNothingReadable(
+    scope: TenantScope,
+    rows: Awaited<ReturnType<typeof seedCollection>>,
+  ) {
+    const { collection } = rows
+    expect(await listCollections(scope)).toEqual([])
+    expect(await getCollection(scope, collection.id)).toBeNull()
+    expect(await getCollectionBySlug(scope, collection.slug)).toBeNull()
+    expect(await listCollectionsWithCounts(scope)).toEqual([])
+    expect(
+      await listCollectionPlaces(scope, { collectionId: collection.id }),
+    ).toEqual([])
+    expect(
+      await listCollectionPlaces(scope, {
+        collectionId: collection.id,
+        labelIds: [rows.label.id],
+      }),
+    ).toEqual([])
+    expect(await listCollectionPlacesWithLabels(scope, collection.id)).toEqual(
+      [],
+    )
+    expect(await listLabels(scope, collection.id)).toEqual([])
+    expect(await countCollectionPlacesByCountry(scope)).toEqual([])
+  }
+
+  /** Every verb that names the collection, a place of it or a label of it. */
+  function idKeyedCalls(
+    scope: TenantScope,
+    { collection, place, label }: Awaited<ReturnType<typeof seedCollection>>,
+    placeId: string,
+  ): Array<[string, () => Promise<unknown>]> {
+    const id = collection.id
+    return [
+      ['requireReadableCollection', () => requireReadableCollection(scope, id)],
+      ['requireOwnedCollection', () => requireOwnedCollection(scope, id)],
+      ['collectionDeleteSummary', () => collectionDeleteSummary(scope, id)],
+      ['collectionSharingSummary', () => collectionSharingSummary(scope, id)],
+      [
+        'setCollectionSharing',
+        () =>
+          setCollectionSharing(scope, {
+            collectionId: id,
+            visibility: 'organization',
+          }),
+      ],
+      ['updateCollection', () => updateCollection(scope, id, { name: 'X' })],
+      ['deleteCollection', () => deleteCollection(scope, id)],
+      [
+        'deleteCollectionConfirmed',
+        () => deleteCollectionConfirmed(scope, id, 'Someday'),
+      ],
+      [
+        'addCollectionPlace',
+        () => addCollectionPlace(scope, { collectionId: id, name: 'Forged' }),
+      ],
+      [
+        'saveTripPlaceToCollection',
+        () => saveTripPlaceToCollection(scope, { collectionId: id, placeId }),
+      ],
+      [
+        'updateCollectionPlace',
+        () => updateCollectionPlace(scope, place.id, { name: 'Forged' }),
+      ],
+      [
+        'setCollectionPlaceStatus',
+        () => setCollectionPlaceStatus(scope, place.id, 'visited'),
+      ],
+      ['deleteCollectionPlace', () => deleteCollectionPlace(scope, place.id)],
+      [
+        'setCollectionPlaceLabels',
+        () => setCollectionPlaceLabels(scope, place.id, []),
+      ],
+      [
+        'createLabel',
+        () => createLabel(scope, { collectionId: id, name: 'Forged' }),
+      ],
+      [
+        'updateLabel',
+        () =>
+          updateLabel(scope, {
+            collectionId: id,
+            labelId: label.id,
+            name: 'Forged',
+          }),
+      ],
+      ['deleteLabel', () => deleteLabel(scope, id, label.id)],
+    ]
+  }
+
+  async function seedTripPlaceId() {
+    const trip = await createTrip(tenant.scope, { title: 'Trip' })
+    const place = await createPlace(tenant.scope, {
+      tripId: trip.id,
+      name: 'Source',
+    })
+    return place.id
+  }
+
+  it.each(['private', 'a-later-audience'])(
+    'hides a %s collection from a member and an admin on every read and write',
+    async (visibility) => {
+      const rows = await seedCollection(visibility)
+      const placeId = await seedTripPlaceId()
+      const before = snapshot()
+      for (const scope of [other, admin]) {
+        await expectNothingReadable(scope, rows)
+        for (const [label, call] of idKeyedCalls(scope, rows, placeId)) {
+          expect(await captureError(call), label).toBeInstanceOf(NotFoundError)
+        }
+      }
+      expect(snapshot()).toEqual(before)
+      expect(await listCollections(tenant.scope)).toHaveLength(1)
+      expect(
+        await listCollectionPlacesWithLabels(tenant.scope, rows.collection.id),
+      ).toMatchObject([{ labelIds: [rows.label.id] }])
+      expect(await countCollectionPlacesByCountry(tenant.scope)).toEqual([
+        { countryCode: 'JP', value: 1 },
+      ])
+    },
+  )
+
+  it.each(['organization', 'public'])(
+    'lets a member read and write a stored %s collection',
+    async (visibility) => {
+      const { collection, place } = await seedCollection(visibility)
+      expect(await listCollections(other)).toHaveLength(1)
+      expect(await listCollectionsWithCounts(other)).toMatchObject([
+        { placeCount: 1 },
+      ])
+      expect(await listLabels(other, collection.id)).toHaveLength(1)
+      await setCollectionPlaceStatus(other, place.id, 'visited')
+      await addCollectionPlace(other, {
+        collectionId: collection.id,
+        name: 'Bar',
+      })
+      expect(await collectionSharingSummary(other, collection.id)).toEqual({
+        visibility: 'organization',
+        isOwner: false,
+        othersPlaces: 1,
+      })
+    },
+  )
+
+  it('lets only the owner change who can see a collection', async () => {
+    const { collection } = await seedCollection('public')
+    await addCollectionPlace(other, {
+      collectionId: collection.id,
+      name: 'Bar',
+    })
+    for (const scope of [other, admin]) {
+      expect(
+        await captureError(() =>
+          setCollectionSharing(scope, {
+            collectionId: collection.id,
+            visibility: 'private',
+          }),
+        ),
+      ).toMatchObject({ code: 'FORBIDDEN' })
+    }
+    expect(
+      await setCollectionSharing(tenant.scope, {
+        collectionId: collection.id,
+        visibility: 'private',
+      }),
+    ).toEqual({ from: 'public', to: 'private' })
+    expect(await getCollection(other, collection.id)).toBeNull()
+    expect(await collectionSharingSummary(tenant.scope, collection.id)).toEqual(
+      { visibility: 'private', isOwner: true, othersPlaces: 1 },
+    )
+    // Nothing was deleted: switching back shows it all again.
+    await setCollectionSharing(tenant.scope, {
+      collectionId: collection.id,
+      visibility: 'organization',
+    })
+    expect(
+      await listCollectionPlaces(other, { collectionId: collection.id }),
+    ).toHaveLength(2)
+  })
+
+  it('does not let the owner store an audience that cannot be enforced', async () => {
+    const { collection } = await seedCollection('organization')
+    await expect(
+      setCollectionSharing(tenant.scope, {
+        collectionId: collection.id,
+        visibility: 'public' as 'private',
+      }),
+    ).rejects.toBeInstanceOf(ZodError)
+    expect(createCollectionInput.safeParse({ name: 'x' }).success).toBe(true)
+    for (const visibility of ['private', 'public']) {
+      expect(
+        createCollectionInput.safeParse({ name: 'x', visibility }).success,
+      ).toBe(false)
+    }
+    await updateCollection(tenant.scope, collection.id, {
+      visibility: 'private',
+    } as never)
+    expect((await getCollection(tenant.scope, collection.id))?.visibility).toBe(
+      'organization',
+    )
+  })
+
+  it('stops counting a private collection whose owner has left, until they return', async () => {
+    const { collection } = await seedCollection('private')
+    expect(await countCollectionsAgainstPlan(other)).toBe(1)
+
+    const leave = () =>
+      h.sqlite
+        .prepare('DELETE FROM member WHERE organization_id = ? AND user_id = ?')
+        .run(tenant.organizationId, tenant.ownerUserId)
+    leave()
+    expect(await countCollectionsAgainstPlan(other)).toBe(0)
+    expect(await getCollection(admin, collection.id)).toBeNull()
+
+    storeVisibility(collection.id, 'a-later-audience')
+    expect(await countCollectionsAgainstPlan(other)).toBe(0)
+    for (const shared of ['organization', 'public']) {
+      storeVisibility(collection.id, shared)
+      expect(await countCollectionsAgainstPlan(other)).toBe(1)
+    }
+
+    storeVisibility(collection.id, 'private')
+    await tenant.addMembership(tenant.ownerUserId)
+    expect(await countCollectionsAgainstPlan(other)).toBe(1)
   })
 })

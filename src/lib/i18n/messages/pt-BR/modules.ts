@@ -1446,6 +1446,32 @@ const messages = {
   'collections.status.planned': 'Planeado',
   'collections.status.visited': 'Visitado',
   'collections.status.rejected': 'Rejeitado',
+  'collections.sharing.everyone': 'Todos neste espaço de trabalho',
+  'collections.sharing.onlyYou': 'Somente você',
+  'collections.sharing.button': 'Alterar quem pode ver esta coleção',
+  'collections.sharing.title': 'Quem pode ver esta coleção',
+  'collections.sharing.everyone.body':
+    'Os membros podem ver a coleção e adicionar, editar e etiquetar lugares. O proprietário ou um administrador pode removê-los.',
+  'collections.sharing.onlyYou.body':
+    'Ninguém mais neste espaço de trabalho pode ver esta coleção ou os lugares dela.',
+  'collections.sharing.removers':
+    'Apenas o proprietário ou um administrador pode remover lugares ou excluir a coleção.',
+  'collections.sharing.warning': {
+    one: '{count} lugar salvo por outra pessoa deixará de ser visível para ela. Ao voltar a compartilhar, ele reaparece.',
+    many: '{count} de lugares salvos por outras pessoas deixarão de ser visíveis para elas. Ao voltar a compartilhar, eles reaparecem.',
+    other:
+      '{count} lugares salvos por outras pessoas deixarão de ser visíveis para elas. Ao voltar a compartilhar, eles reaparecem.',
+  },
+  'collections.sharing.save': 'Salvar',
+  'collections.sharing.saved': 'Compartilhamento atualizado.',
+  'collections.sharing.failed':
+    'Não foi possível alterar quem vê esta coleção. Nada foi modificado.',
+  'collections.sharing.unconfirmed':
+    'Não foi possível confirmar que foi salvo. Confira a coleção antes de tentar de novo.',
+  'collections.sharing.loadFailed':
+    'Não foi possível carregar as configurações de compartilhamento.',
+  'collections.page.owner': 'Proprietário: {name}',
+  'collections.page.ownerLeft': 'Proprietário: um ex-membro',
   'collections.empty.title': 'Ainda não há locais guardados',
   'collections.empty.body':
     'Guarda um local do mapa, de outra viagem ou de uma recomendação para o adicionar a esta coleção.',

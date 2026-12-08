@@ -1475,6 +1475,32 @@ const messages = {
   'collections.status.planned': 'Запланировано',
   'collections.status.visited': 'Посещено',
   'collections.status.rejected': 'Отклонено',
+  'collections.sharing.everyone': 'Все в этом рабочем пространстве',
+  'collections.sharing.onlyYou': 'Только вы',
+  'collections.sharing.button': 'Изменить, кто видит эту коллекцию',
+  'collections.sharing.title': 'Кто видит эту коллекцию',
+  'collections.sharing.everyone.body':
+    'Участники могут просматривать коллекцию, добавлять, редактировать и помечать места. Удалить их может владелец или администратор.',
+  'collections.sharing.onlyYou.body':
+    'Никто другой в этом рабочем пространстве не видит эту коллекцию и её места.',
+  'collections.sharing.removers':
+    'Только владелец или администратор может удалять места и саму коллекцию.',
+  'collections.sharing.warning': {
+    one: '{count} место, сохранённое другими, перестанет быть им видно. Если снова открыть доступ, оно появится.',
+    few: '{count} места, сохранённые другими, перестанут быть им видны. Если снова открыть доступ, они появятся.',
+    many: '{count} мест, сохранённых другими, перестанут быть им видны. Если снова открыть доступ, они появятся.',
+    other:
+      '{count} места, сохранённого другими, перестанет быть им видно. Если снова открыть доступ, оно появится.',
+  },
+  'collections.sharing.save': 'Сохранить',
+  'collections.sharing.saved': 'Доступ обновлён.',
+  'collections.sharing.failed':
+    'Не удалось изменить, кто видит эту коллекцию. Ничего не изменено.',
+  'collections.sharing.unconfirmed':
+    'Не удалось подтвердить сохранение. Проверьте коллекцию, прежде чем повторить.',
+  'collections.sharing.loadFailed': 'Не удалось загрузить настройки доступа.',
+  'collections.page.owner': 'Владелец: {name}',
+  'collections.page.ownerLeft': 'Владелец: бывший участник',
   'collections.empty.title': 'Здесь пока нет сохранённых мест',
   'collections.empty.body':
     'Сохраните место с карты, из другой поездки или из рекомендации, чтобы добавить его в коллекцию.',

@@ -36,6 +36,8 @@ vi.mock('@tanstack/react-router', () => ({
     useLoaderData: () => ({
       collection: state.collection,
       canManage: true,
+      isOwner: true,
+      ownerName: 'Ada',
       places: [],
       labels: [],
       byStatus: [],
@@ -56,6 +58,8 @@ vi.mock('#/routes/_app/-server/collections', () => ({
   collectionDeleteSummaryFn: vi.fn(),
   deleteCollectionFn: vi.fn(),
   setPlaceStatusFn: vi.fn(),
+  loadSharingFn: vi.fn(),
+  setCollectionSharingFn: vi.fn(),
 }))
 vi.mock('#/routes/_app/-server/library', () => ({
   loadCollectionDetail: async () => ({ collection: state.collection }),

@@ -1375,6 +1375,31 @@ const messages = {
   'collections.status.planned': 'Planlandı',
   'collections.status.visited': 'Gezildi',
   'collections.status.rejected': 'Reddedildi',
+  'collections.sharing.everyone': 'Bu çalışma alanındaki herkes',
+  'collections.sharing.onlyYou': 'Yalnızca siz',
+  'collections.sharing.button':
+    'Bu koleksiyonu kimlerin görebileceğini değiştir',
+  'collections.sharing.title': 'Bu koleksiyonu kimler görebilir',
+  'collections.sharing.everyone.body':
+    'Üyeler koleksiyonu görüntüleyebilir, yer ekleyebilir, düzenleyebilir ve etiketleyebilir. Yerleri sahibi veya bir yönetici kaldırabilir.',
+  'collections.sharing.onlyYou.body':
+    'Bu çalışma alanındaki başka hiç kimse bu koleksiyonu veya içindeki yerleri göremez.',
+  'collections.sharing.removers':
+    'Yerleri yalnızca sahibi veya bir yönetici kaldırabilir ya da koleksiyonu silebilir.',
+  'collections.sharing.warning': {
+    one: 'Başkasının kaydettiği {count} yer artık o kişiye görünmeyecek. Yeniden paylaşırsanız tekrar görünür.',
+    other:
+      'Başkalarının kaydettiği {count} yer artık onlara görünmeyecek. Yeniden paylaşırsanız tekrar görünür.',
+  },
+  'collections.sharing.save': 'Kaydet',
+  'collections.sharing.saved': 'Paylaşım güncellendi.',
+  'collections.sharing.failed':
+    'Bu koleksiyonu kimlerin görebileceği değiştirilemedi. Hiçbir şey değiştirilmedi.',
+  'collections.sharing.unconfirmed':
+    'Kaydedildiği doğrulanamadı. Tekrar denemeden önce koleksiyonu kontrol edin.',
+  'collections.sharing.loadFailed': 'Paylaşım ayarları yüklenemedi.',
+  'collections.page.owner': 'Sahibi: {name}',
+  'collections.page.ownerLeft': 'Sahibi: eski bir üye',
   'collections.empty.title': 'Henüz kaydedilmiş yer yok',
   'collections.empty.body':
     'Haritadan, başka bir geziden veya bir öneriden bir yer kaydederek bu koleksiyona ekleyin.',

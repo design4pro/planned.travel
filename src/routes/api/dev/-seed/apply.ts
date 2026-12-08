@@ -68,6 +68,7 @@ import {
   recomputeTravelStats,
   resolveTags,
   setCollectionPlaceLabels,
+  setCollectionSharing,
   setEntitlement,
   setEntryRange,
   setPlanMemberStatus,
@@ -509,9 +510,15 @@ async function writeSeed(
       description: collection.description,
       colour: collection.colour,
       icon: collection.icon,
-      visibility: collection.visibility,
       sortOrder: index,
     })
+    // `setCollectionSharing` is the only writer of an audience; a `public` fixture seeds as shared.
+    if (collection.visibility === 'private') {
+      await setCollectionSharing(owner, {
+        collectionId: created.id,
+        visibility: 'private',
+      })
+    }
 
     const labelIds = new Map<string, string>()
     for (const [labelIndex, label] of collection.labels.entries()) {

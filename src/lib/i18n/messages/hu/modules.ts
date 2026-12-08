@@ -1394,6 +1394,31 @@ const messages = {
   'collections.status.planned': 'Tervezett',
   'collections.status.visited': 'Meglátogatva',
   'collections.status.rejected': 'Elvetett',
+  'collections.sharing.everyone': 'A munkaterület minden tagja',
+  'collections.sharing.onlyYou': 'Csak te',
+  'collections.sharing.button': 'A gyűjtemény láthatóságának módosítása',
+  'collections.sharing.title': 'Ki láthatja ezt a gyűjteményt',
+  'collections.sharing.everyone.body':
+    'A tagok megtekinthetik a gyűjteményt, és helyeket adhatnak hozzá, szerkeszthetik és címkézhetik azokat. Eltávolítani a tulajdonos vagy egy adminisztrátor tudja őket.',
+  'collections.sharing.onlyYou.body':
+    'A munkaterületen senki más nem láthatja ezt a gyűjteményt és a helyeit.',
+  'collections.sharing.removers':
+    'Helyeket eltávolítani és a gyűjteményt törölni csak a tulajdonos vagy egy adminisztrátor tudja.',
+  'collections.sharing.warning': {
+    one: '{count}, más által mentett hely nem lesz többé látható a számára. Ha újra megosztod, ismét megjelenik.',
+    other:
+      '{count}, mások által mentett hely nem lesz többé látható a számukra. Ha újra megosztod, ismét megjelennek.',
+  },
+  'collections.sharing.save': 'Mentés',
+  'collections.sharing.saved': 'A megosztás frissült.',
+  'collections.sharing.failed':
+    'Nem sikerült módosítani, ki láthatja a gyűjteményt. Semmi sem változott.',
+  'collections.sharing.unconfirmed':
+    'Nem sikerült megerősíteni a mentést. Ellenőrizd a gyűjteményt, mielőtt újra próbálod.',
+  'collections.sharing.loadFailed':
+    'Nem sikerült betölteni a megosztási beállításokat.',
+  'collections.page.owner': 'Tulajdonos: {name}',
+  'collections.page.ownerLeft': 'Tulajdonos: egy korábbi tag',
   'collections.empty.title': 'Még nincsenek mentett helyek',
   'collections.empty.body':
     'Ments el egy helyet a térképről, egy másik utazásból vagy egy ajánlásból a gyűjteményhez.',

@@ -1482,6 +1482,33 @@ const messages = {
   'collections.status.planned': 'Zaplanowane',
   'collections.status.visited': 'Odwiedzone',
   'collections.status.rejected': 'Odrzucone',
+  'collections.sharing.everyone': 'Wszyscy w tym obszarze roboczym',
+  'collections.sharing.onlyYou': 'Tylko Ty',
+  'collections.sharing.button': 'Zmień, kto widzi tę kolekcję',
+  'collections.sharing.title': 'Kto widzi tę kolekcję',
+  'collections.sharing.everyone.body':
+    'Członkowie mogą przeglądać kolekcję oraz dodawać, edytować i etykietować miejsca. Usunąć je może właściciel lub administrator.',
+  'collections.sharing.onlyYou.body':
+    'Nikt inny w tym obszarze roboczym nie widzi tej kolekcji ani jej miejsc.',
+  'collections.sharing.removers':
+    'Tylko właściciel lub administrator może usuwać miejsca i usunąć kolekcję.',
+  'collections.sharing.warning': {
+    one: '{count} miejsce zapisane przez inną osobę przestanie być dla niej widoczne. Po przywróceniu udostępniania pojawi się znowu.',
+    few: '{count} miejsca zapisane przez inne osoby przestaną być dla nich widoczne. Po przywróceniu udostępniania pojawią się znowu.',
+    many: '{count} miejsc zapisanych przez inne osoby przestanie być dla nich widocznych. Po przywróceniu udostępniania pojawią się znowu.',
+    other:
+      '{count} miejsca zapisanego przez inne osoby przestanie być dla nich widoczne. Po przywróceniu udostępniania pojawi się znowu.',
+  },
+  'collections.sharing.save': 'Zapisz',
+  'collections.sharing.saved': 'Zaktualizowano udostępnianie.',
+  'collections.sharing.failed':
+    'Nie udało się zmienić, kto widzi tę kolekcję. Nic nie zostało zmienione.',
+  'collections.sharing.unconfirmed':
+    'Nie można potwierdzić zapisu. Sprawdź kolekcję przed ponowieniem.',
+  'collections.sharing.loadFailed':
+    'Nie udało się wczytać ustawień udostępniania.',
+  'collections.page.owner': 'Właściciel: {name}',
+  'collections.page.ownerLeft': 'Właściciel: były członek',
   'collections.empty.title': 'Nie ma tu jeszcze zapisanych miejsc',
   'collections.empty.body':
     'Zapisz miejsce z mapy, innej podróży lub polecenia, aby dodać je do tej kolekcji.',

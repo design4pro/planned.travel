@@ -1575,6 +1575,30 @@ const messages = {
   'collections.status.planned': 'Planned',
   'collections.status.visited': 'Visited',
   'collections.status.rejected': 'Rejected',
+  'collections.sharing.everyone': 'Everyone in this workspace',
+  'collections.sharing.onlyYou': 'Only you',
+  'collections.sharing.button': 'Change who can see this collection',
+  'collections.sharing.title': 'Who can see this collection',
+  'collections.sharing.everyone.body':
+    'Members can view the collection and add, edit and label places. The owner or an admin can remove them.',
+  'collections.sharing.onlyYou.body':
+    'Nobody else in this workspace can see this collection or its places.',
+  'collections.sharing.removers':
+    'Only the owner or an admin can remove places or delete the collection.',
+  'collections.sharing.warning': {
+    one: '{count} place saved by someone else will stop being visible to them. Switching back shows it again.',
+    other:
+      '{count} places saved by other people will stop being visible to them. Switching back shows them again.',
+  },
+  'collections.sharing.save': 'Save',
+  'collections.sharing.saved': 'Sharing updated.',
+  'collections.sharing.failed':
+    'We could not change who can see this collection. Nothing was changed.',
+  'collections.sharing.unconfirmed':
+    'We could not confirm this was saved. Check the collection before trying again.',
+  'collections.sharing.loadFailed': 'We could not load the sharing settings.',
+  'collections.page.owner': 'Owner: {name}',
+  'collections.page.ownerLeft': 'Owner: a former member',
   'collections.empty.title': 'Nothing saved here yet',
   'collections.empty.body':
     'Save a place from the map, from another trip, or straight from a recommendation, and it lands in this collection.',

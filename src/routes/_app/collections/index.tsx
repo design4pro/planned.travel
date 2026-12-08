@@ -1,11 +1,12 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { Bookmark, Globe, MapPin } from 'lucide-react'
+import { Bookmark, Globe, Lock, MapPin } from 'lucide-react'
 
-import { useLocale } from '#/lib/i18n'
+import { sharingOf } from '#/lib/collections/sharing'
+import { useLocale, useTranslate } from '#/lib/i18n'
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
 import { PageHeader } from '#/components/layout/page-header'
-import { Card, EmptyState } from '#/components/ui'
+import { Badge, Card, EmptyState } from '#/components/ui'
 import { paintFor } from '#/lib/swatches'
 import { loadCollections } from '../-server/library'
 import {
@@ -30,6 +31,7 @@ export const Route = createFileRoute('/_app/collections/')({
 
 function CollectionsPage() {
   const locale = useLocale()
+  const t = useTranslate()
   const data = Route.useLoaderData()
   const saved = data.collections.reduce(
     (total, row) => total + row.placeCount,
@@ -96,12 +98,22 @@ function CollectionsPage() {
                             {collection.description}
                           </p>
                         )}
-                        <p className="mt-auto inline-flex items-center gap-1.5 pt-2 text-caption text-ink-3">
-                          <MapPin aria-hidden className="size-3.5 text-ink-4" />
-                          <span className="tabular-nums">
-                            {pluralise(collection.placeCount, 'place')}
-                          </span>
-                        </p>
+                        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
+                          <p className="inline-flex items-center gap-1.5 text-caption text-ink-3">
+                            <MapPin
+                              aria-hidden
+                              className="size-3.5 text-ink-4"
+                            />
+                            <span className="tabular-nums">
+                              {pluralise(collection.placeCount, 'place')}
+                            </span>
+                          </p>
+                          {sharingOf(collection.visibility) === 'private' ? (
+                            <Badge tone="outline" icon={<Lock aria-hidden />}>
+                              {t('modules.collections.sharing.onlyYou')}
+                            </Badge>
+                          ) : null}
+                        </div>
                       </div>
                     </Link>
                   </Card>

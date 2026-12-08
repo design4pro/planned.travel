@@ -7,6 +7,7 @@ import {
   createCollection,
   createJourney,
   createTrip,
+  setCollectionSharing,
 } from '#/server/repos'
 import { createHarness } from '#/server/repos/__tests__/harness'
 import { AuthRequirementError } from '#/server/auth/tenant'
@@ -220,6 +221,38 @@ describe('absence of the thing a loader reads', () => {
       found: true,
       collection: { id: collection.id },
     })
+  })
+
+  it('answers a private collection with not-found for anyone but its owner', async () => {
+    const collection = await createCollection(tenant.scope, { name: 'Mine' })
+    await setCollectionSharing(tenant.scope, {
+      collectionId: collection.id,
+      visibility: 'private',
+    })
+    const load = () =>
+      loadCollectionDetail({ data: { collectionId: collection.id } })
+
+    await expect(load()).resolves.toMatchObject({
+      found: true,
+      isOwner: true,
+      ownerName: 'Owner absent-reader',
+      collection: { visibility: 'private' },
+    })
+    stubs.scope = tenant.scopeFor(await tenant.addUser('Admin'), 'admin')
+    await expect(load()).resolves.toStrictEqual({ found: false })
+  })
+
+  it('names no owner once the owner has left the workspace', async () => {
+    const collection = await createCollection(tenant.scope, { name: 'Left' })
+    const member = tenant.scopeFor(await tenant.addUser('Member'), 'member')
+    harness.sqlite
+      .prepare('DELETE FROM member WHERE organization_id = ? AND user_id = ?')
+      .run(tenant.organizationId, tenant.ownerUserId)
+    stubs.scope = member
+
+    await expect(
+      loadCollectionDetail({ data: { collectionId: collection.id } }),
+    ).resolves.toMatchObject({ found: true, isOwner: false, ownerName: null })
   })
 
   it('does not report a session not-found as an absent journey or collection', async () => {

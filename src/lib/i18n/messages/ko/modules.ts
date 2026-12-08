@@ -1309,6 +1309,29 @@ const messages = {
   'collections.status.planned': '계획됨',
   'collections.status.visited': '방문함',
   'collections.status.rejected': '제외됨',
+  'collections.sharing.everyone': '이 작업 공간의 모든 사람',
+  'collections.sharing.onlyYou': '나만',
+  'collections.sharing.button': '이 컬렉션을 볼 수 있는 사람 변경',
+  'collections.sharing.title': '이 컬렉션을 볼 수 있는 사람',
+  'collections.sharing.everyone.body':
+    '멤버는 컬렉션을 보고 장소를 추가, 수정, 라벨 지정할 수 있습니다. 삭제는 소유자나 관리자가 할 수 있습니다.',
+  'collections.sharing.onlyYou.body':
+    '이 작업 공간의 다른 누구도 이 컬렉션과 장소를 볼 수 없습니다.',
+  'collections.sharing.removers':
+    '장소를 삭제하거나 컬렉션을 삭제할 수 있는 사람은 소유자 또는 관리자뿐입니다.',
+  'collections.sharing.warning': {
+    other:
+      '다른 사람이 저장한 장소 {count}개가 그들에게 더 이상 보이지 않습니다. 다시 공유하면 다시 표시됩니다.',
+  },
+  'collections.sharing.save': '저장',
+  'collections.sharing.saved': '공유 설정을 업데이트했습니다.',
+  'collections.sharing.failed':
+    '컬렉션을 볼 수 있는 사람을 변경하지 못했습니다. 아무것도 바뀌지 않았습니다.',
+  'collections.sharing.unconfirmed':
+    '저장되었는지 확인하지 못했습니다. 다시 시도하기 전에 컬렉션을 확인하세요.',
+  'collections.sharing.loadFailed': '공유 설정을 불러오지 못했습니다.',
+  'collections.page.owner': '소유자: {name}',
+  'collections.page.ownerLeft': '소유자: 이전 멤버',
   'collections.empty.title': '아직 저장한 장소가 없습니다',
   'collections.empty.body':
     '지도, 다른 여행 또는 추천에서 장소를 저장하면 이 컬렉션에 추가됩니다.',

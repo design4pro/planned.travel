@@ -1327,6 +1327,29 @@ const messages = {
   'collections.status.planned': 'Đã lên kế hoạch',
   'collections.status.visited': 'Đã tới',
   'collections.status.rejected': 'Đã loại',
+  'collections.sharing.everyone': 'Mọi người trong không gian làm việc này',
+  'collections.sharing.onlyYou': 'Chỉ bạn',
+  'collections.sharing.button': 'Thay đổi người có thể xem bộ sưu tập này',
+  'collections.sharing.title': 'Ai có thể xem bộ sưu tập này',
+  'collections.sharing.everyone.body':
+    'Thành viên có thể xem bộ sưu tập cũng như thêm, sửa và gắn nhãn địa điểm. Chủ sở hữu hoặc quản trị viên có thể gỡ chúng.',
+  'collections.sharing.onlyYou.body':
+    'Không ai khác trong không gian làm việc này có thể xem bộ sưu tập này hoặc các địa điểm trong đó.',
+  'collections.sharing.removers':
+    'Chỉ chủ sở hữu hoặc quản trị viên mới có thể gỡ địa điểm hoặc xóa bộ sưu tập.',
+  'collections.sharing.warning': {
+    other:
+      '{count} địa điểm do người khác lưu sẽ không còn hiển thị với họ. Chia sẻ lại thì chúng sẽ hiện trở lại.',
+  },
+  'collections.sharing.save': 'Lưu',
+  'collections.sharing.saved': 'Đã cập nhật chia sẻ.',
+  'collections.sharing.failed':
+    'Không thể thay đổi người xem bộ sưu tập này. Chưa có gì được thay đổi.',
+  'collections.sharing.unconfirmed':
+    'Không thể xác nhận đã lưu. Hãy kiểm tra bộ sưu tập trước khi thử lại.',
+  'collections.sharing.loadFailed': 'Không thể tải cài đặt chia sẻ.',
+  'collections.page.owner': 'Chủ sở hữu: {name}',
+  'collections.page.ownerLeft': 'Chủ sở hữu: một thành viên cũ',
   'collections.empty.title': 'Chưa có địa điểm nào được lưu',
   'collections.empty.body':
     'Lưu địa điểm từ bản đồ, chuyến đi khác hoặc đề xuất để thêm vào bộ sưu tập này.',
