@@ -51,6 +51,10 @@ Multi-tenant SaaS travel planner on Cloudflare Workers (TanStack Start + React 1
 - No jest-dom matchers: assert with `getAttribute`, `textContent`, `document.activeElement`.
 </important>
 
+<important if="you are asked to implement a spec issue or one of its tickets">
+- Follow `docs/agents/spec-implementation.md`: run it to an open PR without asking before launching subagents or sessions, and tick the issue's checkboxes as each item lands.
+</important>
+
 <important if="you are changing PRs or issues, labels, or running gh commands">
 - `gh` here is below 2.82.1: use `gh api` REST for labels, titles, bodies and assignees, not `gh pr edit` / `gh issue edit`. See `docs/agents/issue-tracker.md`; labels in `docs/agents/triage-labels.md`.
 - Commits: Conventional Commits, in English. Merge only into `develop`.
