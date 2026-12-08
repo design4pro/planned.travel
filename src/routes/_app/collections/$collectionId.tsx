@@ -523,13 +523,16 @@ function CollectionPage() {
                           })
                           await router.invalidate()
                         }}
-                        onFailed={() =>
+                        onFailed={() => {
                           setAnnouncement(
                             t('modules.collections.placeLabels.error', {
                               place: place.name,
                             }),
                           )
-                        }
+                          // The write may have landed: the next one sends the full set, so
+                          // the boxes have to show what is stored.
+                          void router.invalidate().catch(() => undefined)
+                        }}
                         onManage={manageLabels}
                       />
                     </div>

@@ -85,6 +85,7 @@ export function LabelManager({
   const [focusNext, setFocusNext] = useState<{
     readonly key: string
     readonly gone?: string
+    readonly present?: string
   } | null>(null)
 
   const atLimit = full || labels.length >= MAX_LABELS_PER_COLLECTION
@@ -100,6 +101,8 @@ export function LabelManager({
     if (!focusNext) return
     if (focusNext.gone && labels.some((label) => label.id === focusNext.gone))
       return
+    const { present } = focusNext
+    if (present && !labels.some((label) => label.id === present)) return
     const target = controls.current.get(focusNext.key) ?? addInput.current
     target?.focus()
     setFocusNext(null)
@@ -154,18 +157,31 @@ export function LabelManager({
           setNameError(t('modules.collections.manager.duplicate'))
           addInput.current?.focus()
         } else {
+          // The add form is about to go: leave focus on something that stays.
           setFull(true)
           await onChanged()
+          setFocusNext({ key: `rename:${labels[0]?.id}` })
         }
         return
       }
       setName('')
       await saved()
-      addInput.current?.focus()
+      if (labels.length + 1 < MAX_LABELS_PER_COLLECTION)
+        addInput.current?.focus()
+      else {
+        const { id } = result.label
+        setFocusNext({ key: `rename:${id}`, present: id })
+      }
     })
   }
 
+  /** A failed rename belongs to its open field: it goes when the field does. */
+  function dropRenameFailure() {
+    setFailed((pending) => (pending?.kind === 'rename' ? null : pending))
+  }
+
   function stopRenaming(id: string) {
+    dropRenameFailure()
     setRenaming(null)
     setRenameError(undefined)
     setFocusNext({ key: `rename:${id}` })
@@ -211,6 +227,8 @@ export function LabelManager({
     if (index === -1) {
       setFailed(null)
       setConfirming(null)
+      setAnnouncement(t('modules.collections.manager.deleted'))
+      setFocusNext({ key: 'add' })
       return
     }
     const next = labels[index + 1]
@@ -237,13 +255,18 @@ export function LabelManager({
   function retry() {
     if (!failed) return
     if (failed.kind === 'create') add()
-    else if (failed.kind === 'rename') rename()
-    else if (failed.kind === 'recolour') recolour(failed.id, failed.colour)
+    else if (failed.kind === 'rename') {
+      // Deleted elsewhere: there is nothing left to rename.
+      if (labels.some((label) => label.id === failed.id)) rename()
+      else stopRenaming(failed.id)
+    } else if (failed.kind === 'recolour') recolour(failed.id, failed.colour)
     else destroy(failed.id)
   }
 
   function keep(id: string) {
     if (lock.current) return
+    // Keeping the label also withdraws the retry of a delete that failed.
+    setFailed((pending) => (pending?.kind === 'delete' ? null : pending))
     setConfirming(null)
     setFocusNext({ key: `delete:${id}` })
   }
@@ -333,6 +356,7 @@ export function LabelManager({
                         <Input
                           ref={renameInput}
                           autoFocus
+                          readOnly={busy}
                           value={renaming.name}
                           onChange={(event) => {
                             setRenaming({
@@ -383,6 +407,7 @@ export function LabelManager({
                           if (lock.current) return
                           setConfirming(null)
                           setRenameError(undefined)
+                          dropRenameFailure()
                           setRenaming({ id: label.id, name: label.name })
                         }}
                       />
@@ -466,6 +491,7 @@ export function LabelManager({
               >
                 <Input
                   ref={addInput}
+                  readOnly={busy}
                   value={name}
                   onChange={(event) => {
                     setName(event.target.value)

@@ -84,7 +84,8 @@ async function labelResult(
   } catch (cause) {
     if (cause instanceof CollectionLabelLimitError)
       return { ok: false, reason: 'limit' }
-    // The index is case-sensitive: this is the concurrent write the pre-check could not see.
+    // A concurrent write of the same spelling that the pre-check could not see. The index is
+    // case-sensitive, so two concurrent names differing only in case both land.
     if (isUniqueConstraintViolation(cause))
       return { ok: false, reason: 'duplicate' }
     throw cause

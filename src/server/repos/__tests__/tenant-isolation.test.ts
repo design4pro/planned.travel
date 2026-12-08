@@ -90,6 +90,7 @@ import {
   createCollection,
   createLabel,
   listCollectionsWithCounts,
+  getCollection,
   listCollectionPlaces,
   saveTripPlaceToCollection,
   setCollectionPlaceLabels,
@@ -1362,6 +1363,10 @@ describe('tenant isolation', () => {
         expect(
           await collectionsRepository.findById(scope, target.collectionId),
         ).toBeNull()
+        expect(await getCollection(scope, target.collectionId)).toBeNull()
+        await expect(
+          collectionsRepository.requireById(scope, target.collectionId),
+        ).rejects.toMatchObject({ code: 'NOT_FOUND' })
         expect(
           await listCollectionPlaces(scope, {
             collectionId: target.collectionId,

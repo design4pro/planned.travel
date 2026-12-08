@@ -1238,6 +1238,22 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
             // The dialog refuses to close until the write has settled.
             await expect(dialog.getByRole('status')).toHaveText('Label saved')
           }
+          // Rename and rename back, so the cleanup below still finds it.
+          for (const [from, to] of [
+            [names[0]!, `${names[0]} renamed`],
+            [`${names[0]} renamed`, names[0]!],
+          ]) {
+            await dialog
+              .getByRole('button', { name: `Rename ${from}`, exact: true })
+              .click()
+            const editor = dialog.locator('[data-label-edit] input')
+            await editor.fill(to!)
+            await editor.press('Enter')
+            await expect(editor).toHaveCount(0)
+            await expect(
+              dialog.getByRole('button', { name: `Rename ${to}`, exact: true }),
+            ).toBeFocused()
+          }
           await page.keyboard.press('Escape')
           await expect(manage).toBeFocused()
 

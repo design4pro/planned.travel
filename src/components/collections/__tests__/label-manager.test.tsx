@@ -202,4 +202,52 @@ describe('LabelManager', () => {
     await waitFor(() => expect(screen.getByText('Label saved')).toBeTruthy())
     expect(create).toHaveBeenCalledTimes(2)
   })
+
+  it('drops a failed rename with its field, so Try again never submits another', async () => {
+    const update = vi.fn().mockRejectedValue(new Error('offline'))
+    const user = manager({ update })
+    await user.click(button('Rename Food'))
+    await user.type(fields()[0]!, 's{Enter}')
+    await waitFor(() => expect(button('Try again')).toBeTruthy())
+    await user.click(button('Cancel'))
+    expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
+  })
+
+  it('moves focus to the new row when the thirtieth label takes the form away', async () => {
+    const start = Array.from({ length: 29 }, (_, index) =>
+      label(`label ${index}`),
+    )
+    const added = label('last', 'Last')
+    function Growing() {
+      const [labels, setLabels] = useState(start)
+      return (
+        <LabelManager
+          collectionId="collection"
+          labels={labels}
+          placeCounts={new Map()}
+          create={async () => ({ ok: true, label: added })}
+          update={vi.fn()}
+          remove={vi.fn()}
+          onChanged={async () => setLabels([...start, added])}
+          onClose={vi.fn()}
+          returnFocus={vi.fn()}
+        />
+      )
+    }
+    render(wrap(<Growing />))
+    const user = userEvent.setup()
+    await user.type(field(), 'Last{Enter}')
+    await waitFor(() => expect(focused()).toBe(button('Rename Last')))
+  })
+
+  it('withdraws the retry of a failed delete once the label is kept', async () => {
+    const remove = vi.fn().mockRejectedValue(new Error('offline'))
+    const user = manager({ remove })
+    await user.click(button('Delete Food'))
+    await user.click(button('Delete label'))
+    await waitFor(() => expect(button('Try again')).toBeTruthy())
+    await user.click(button('Keep label'))
+    expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
+    expect(remove).toHaveBeenCalledOnce()
+  })
 })
