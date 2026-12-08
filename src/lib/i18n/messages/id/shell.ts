@@ -624,7 +624,7 @@ const messages = {
   'copyTrip.datesTogether': 'Isi kedua tanggal, atau kosongkan keduanya.',
   'copyTrip.clearDates': 'Salin tanpa tanggal',
   'copyTrip.carries':
-    'Hari, tempat, dan catatan ikut tersalin. Reservasi, uang, berkas, dan orang tidak.',
+    'Hari, tempat, catatan, dan daftar (selain daftar tugas) ikut tersalin. Reservasi, uang, berkas, dan orang tidak.',
   'copyTrip.shorter':
     'Ini lebih pendek dari aslinya. Tempat pada hari yang berlebih pindah ke ide, dan catatannya dibuang.',
   'copyTrip.submit': 'Salin perjalanan',

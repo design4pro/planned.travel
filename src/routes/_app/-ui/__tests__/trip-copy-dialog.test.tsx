@@ -148,7 +148,7 @@ describe('TripCopyDialog', () => {
     // The boundary, on the other hand, is standing text: it is told before the reader commits.
     expect(
       screen.queryByText(
-        'Days, places and notes come across. Bookings, money, files and people do not.',
+        'Days, places, notes and lists (other than to-dos) come across. Bookings, money, files and people do not.',
       ),
     ).not.toBeNull()
   })

@@ -661,7 +661,7 @@ const messages = {
   'copyTrip.datesTogether': 'Ange båda datumen, eller töm båda.',
   'copyTrip.clearDates': 'Kopiera utan datum',
   'copyTrip.carries':
-    'Dagar, platser och anteckningar följer med. Bokningar, pengar, filer och personer gör det inte.',
+    'Dagar, platser, anteckningar och listor (utom att göra-listor) följer med. Bokningar, pengar, filer och personer gör det inte.',
   'copyTrip.shorter':
     'Det är kortare än originalet. Platserna från de överblivna dagarna hamnar bland idéerna och deras anteckningar faller bort.',
   'copyTrip.submit': 'Kopiera resan',

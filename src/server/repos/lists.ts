@@ -48,7 +48,7 @@ import {
 import { allOf, createTenantRepository, tenantFilter } from './base'
 import { boundParametersPerRow, chunkFor, runBatch } from './batch'
 import { NotFoundError, RepositoryError } from './context'
-import { requireTrip } from './trips'
+import { registerTripCopier, requireTrip } from './trips'
 import {
   colourSchema,
   dateSchema,
@@ -69,6 +69,7 @@ import type {
 } from '#/server/db/types'
 import type { TenantScope } from './base'
 import type { BatchStatement } from './batch'
+import type { CopierReport } from './trips'
 
 export const packingListsRepository = createTenantRepository(
   packingLists,
@@ -974,3 +975,147 @@ export async function createTemplateFromList(
     })),
   })
 }
+
+/* -------------------------------------------------------------------------------------------------
+ * Trip copy
+ * ---------------------------------------------------------------------------------------------- */
+
+/** Ids that sort in the order handed out: lists and rows that share a `sort_order` fall back to it. */
+function orderedIds(length: number): Array<string> {
+  return Array.from({ length }, () => newId()).sort()
+}
+
+function byList<TRow extends { listId: string }>(
+  rows: ReadonlyArray<TRow>,
+): Map<string, Array<TRow>> {
+  const grouped = new Map<string, Array<TRow>>()
+  for (const row of rows) {
+    const bucket = grouped.get(row.listId)
+    if (bucket === undefined) {
+      grouped.set(row.listId, [row])
+    } else {
+      bucket.push(row)
+    }
+  }
+  return grouped
+}
+
+/**
+ * Carries every list but the to-do ones to a copied trip, with its groups and items, one batch per
+ * list. A copy is a plan for a journey nobody has packed for, so nothing is ticked and no person
+ * comes across: no item assignee, no group people, no list owner (who may not be on the target).
+ *
+ * The target's own lists of those kinds are cleared first, because the queue may deliver twice. Its
+ * items and groups go with them by cascade.
+ */
+async function copyTripLists(
+  scope: TenantScope,
+  sourceTripId: string,
+  targetTripId: string,
+): Promise<CopierReport> {
+  await packingListsRepository.removeWhere(
+    scope,
+    allOf(eq(packingLists.tripId, targetTripId), ne(packingLists.kind, 'todo')),
+  )
+
+  const [lists, groups, items] = await Promise.all([
+    packingListsRepository.findMany(scope, {
+      where: allOf(
+        eq(packingLists.tripId, sourceTripId),
+        ne(packingLists.kind, 'todo'),
+      ),
+      orderBy: [asc(packingLists.sortOrder), asc(packingLists.id)],
+    }),
+    listTripCategories(scope, sourceTripId),
+    packingItemsRepository.findMany(scope, {
+      where: eq(packingItems.tripId, sourceTripId),
+      orderBy: [asc(packingItems.sortOrder), asc(packingItems.id)],
+    }),
+  ])
+  const groupsByList = byList(groups)
+  const itemsByList = byList(items)
+
+  const organizationId = scope.ctx.organizationId
+  const listIds = orderedIds(lists.length)
+  let written = 0
+
+  for (const [index, list] of lists.entries()) {
+    const listId = listIds[index]!
+    const sourceGroups = groupsByList.get(list.id) ?? []
+    const sourceItems = itemsByList.get(list.id) ?? []
+
+    const groupIds = orderedIds(sourceGroups.length)
+    const groupIdFor = new Map(
+      sourceGroups.map((group, rank) => [group.id, groupIds[rank]!]),
+    )
+    const groupRows = sourceGroups.map((group, rank) => ({
+      id: groupIds[rank]!,
+      organizationId,
+      tripId: targetTripId,
+      listId,
+      name: group.name,
+      sortOrder: group.sortOrder,
+    }))
+
+    const itemIds = orderedIds(sourceItems.length)
+    const itemRows = sourceItems.map((item, rank) => {
+      const categoryId =
+        item.categoryId === null
+          ? null
+          : (groupIdFor.get(item.categoryId) ?? null)
+      // An id with no group on this list leaves the item loose; a legacy string stays as it is.
+      const isDangling = item.categoryId !== null && categoryId === null
+      return {
+        id: itemIds[rank]!,
+        organizationId,
+        tripId: targetTripId,
+        listId,
+        name: item.name,
+        category: isDangling ? null : item.category,
+        categoryId,
+        description: item.description,
+        quantity: item.quantity,
+        weightGrams: item.weightGrams,
+        dueDate: item.dueDate,
+        priority: item.priority,
+        sortOrder: item.sortOrder,
+      }
+    })
+
+    const statements: Array<BatchStatement> = [
+      scope.db.insert(packingLists).values({
+        id: listId,
+        organizationId,
+        tripId: targetTripId,
+        name: list.name,
+        kind: list.kind,
+        colour: list.colour,
+        icon: list.icon,
+        weightLimitGrams: list.weightLimitGrams,
+        sortOrder: list.sortOrder,
+      }),
+    ]
+    const groupSize = chunkFor(boundParametersPerRow(packingCategories))
+    for (let start = 0; start < groupRows.length; start += groupSize) {
+      statements.push(
+        scope.db
+          .insert(packingCategories)
+          .values(groupRows.slice(start, start + groupSize)),
+      )
+    }
+    const itemSize = chunkFor(boundParametersPerRow(packingItems))
+    for (let start = 0; start < itemRows.length; start += itemSize) {
+      statements.push(
+        scope.db
+          .insert(packingItems)
+          .values(itemRows.slice(start, start + itemSize)),
+      )
+    }
+    await runBatch(scope, statements)
+    written += 1 + groupRows.length + itemRows.length
+  }
+
+  return { name: 'packing', rows: written }
+}
+
+registerTripCopier('packing', copyTripLists)

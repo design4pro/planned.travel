@@ -1718,10 +1718,11 @@ describe('trip lifecycle', () => {
       })
       const result = await copyTripContents(tenant.scope, source.id, targetId)
 
-      expect(ran).toEqual(['budget', 'packing'])
+      // `packing` keeps the place the real copier took when its repository was imported.
+      expect(ran).toEqual(['packing', 'budget'])
       expect(result.extras).toEqual([
-        { name: 'budget', rows: 3 },
         { name: 'packing', rows: 9 },
+        { name: 'budget', rows: 3 },
       ])
     })
   })

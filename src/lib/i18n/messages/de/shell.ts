@@ -693,7 +693,7 @@ const messages = {
   'copyTrip.datesTogether': 'Setze beide Daten oder lösche beide.',
   'copyTrip.clearDates': 'Ohne Daten kopieren',
   'copyTrip.carries':
-    'Tage, Orte und Notizen kommen mit. Buchungen, Geld, Dateien und Personen nicht.',
+    'Tage, Orte, Notizen und Listen (außer Aufgabenlisten) kommen mit. Buchungen, Geld, Dateien und Personen nicht.',
   'copyTrip.shorter':
     'Das ist kürzer als das Original. Die Orte der überzähligen Tage wandern zu den Ideen, ihre Notizen entfallen.',
   'copyTrip.submit': 'Reise kopieren',

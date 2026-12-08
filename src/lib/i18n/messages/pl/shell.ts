@@ -737,7 +737,7 @@ const messages = {
   'copyTrip.datesTogether': 'Ustaw obie daty albo wyczyść obie.',
   'copyTrip.clearDates': 'Kopiuj bez dat',
   'copyTrip.carries':
-    'Dni, miejsca i notatki przechodzą do kopii. Rezerwacje, pieniądze, pliki i osoby już nie.',
+    'Dni, miejsca, notatki i listy (oprócz list zadań) przechodzą do kopii. Rezerwacje, pieniądze, pliki i osoby już nie.',
   'copyTrip.shorter':
     'To krócej niż w oryginale. Miejsca z nadmiarowych dni trafią do pomysłów, a ich notatki przepadną.',
   'copyTrip.submit': 'Kopiuj wyjazd',
