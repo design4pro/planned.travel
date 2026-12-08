@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import { blockedReason, daysToWrite } from '../day-rules'
 import { ENTRY_KINDS, ENTRY_KIND_COST, KIND_COST_LINE } from '../entry-kinds'

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { expect, it } from 'vitest'
 import { COLLAB_SECTIONS } from '#/lib/collab-sections'
 import Trips from '#/lib/i18n/messages/en/trips'

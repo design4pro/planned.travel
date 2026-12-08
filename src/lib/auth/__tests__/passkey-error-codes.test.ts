@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { expect, it } from 'vitest'
 import { PASSKEY_ERROR_CODES } from '../passkey-error-codes'
 

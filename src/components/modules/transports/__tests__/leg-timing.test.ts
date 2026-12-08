@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest'
 
 import { transportDurationMinutes, legElapsedMinutes } from '../leg-timing'

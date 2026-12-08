@@ -1,3 +1,4 @@
+// @vitest-environment node
 /**
  * The one reading of a response's caching headers.
  *

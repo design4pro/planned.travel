@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest'
 
 import { TRANSPORT_MODES } from '#/components/modules/transports/vocabulary'

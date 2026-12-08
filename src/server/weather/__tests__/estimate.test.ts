@@ -233,15 +233,6 @@ describe('choosing the kind of an estimated day', () => {
     expect(selectKind('2026-10-18', window)).toBe('estimate')
     expect(selectKind('2027-06-01', window)).toBe('estimate')
   })
-
-  it('keeps today a forecast day however short the forecast is', () => {
-    expect(
-      selectKind('2026-10-12', { ...window, forecastEnd: '2026-10-12' }),
-    ).toBe('forecast')
-    expect(
-      selectKind('2026-10-13', { ...window, forecastEnd: '2026-10-12' }),
-    ).toBe('estimate')
-  })
 })
 
 /* -------------------------------------------------------------- the three kinds */

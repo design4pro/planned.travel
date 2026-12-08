@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest'
 
 import { consoleTranslate as t } from '#/lib/i18n/__tests__/console-translate'
