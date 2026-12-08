@@ -15,8 +15,8 @@
  */
 
 import { useState } from 'react'
-import { Backpack, Plus, UserRound, Users } from 'lucide-react'
-import { Alert, Button, Chip, EmptyState } from '#/components/ui'
+import { Backpack, Plus } from 'lucide-react'
+import { Alert, Button, EmptyState } from '#/components/ui'
 import { useTranslate } from '#/lib/i18n'
 import { MAX_ITEMS_PER_LIST } from '#/lib/lists/limits'
 import {
@@ -27,13 +27,12 @@ import {
   setListItemsDoneFn,
   updateListItemFn,
 } from '#/server/fns/lists'
-import { ConfirmDialog, FilterRow, useAction, useOptimistic } from '../shared'
+import { ConfirmDialog, useAction, useOptimistic } from '../shared'
 import { ItemDialog, ListDialog, TemplateDialog } from './list-dialogs'
 import { isItemPriority, matchesOwner } from './list-utils'
 import { ListPanel } from './list-panel'
+import { ListFilterRow } from './list-toolbar'
 
-import type { LucideIcon } from 'lucide-react'
-import type { MessageKey } from '#/lib/i18n'
 import type { ConfirmRequest } from '../shared'
 import type { ListFilter, OwnerFilter } from './list-utils'
 import type { ListData, ListItemData, PersonOption } from './types'
@@ -171,55 +170,13 @@ export function ListsBoard({
         </Alert>
       )}
 
-      <FilterRow>
-        <span className="me-1 shrink-0 text-micro font-semibold tracking-label text-ink-4 uppercase">
-          {t('modules.lists.show')}
-        </span>
-        {(
-          [
-            ['all', 'modules.filter.all'],
-            ['open', 'modules.lists.filter.todo'],
-            ['done', 'modules.lists.filter.done'],
-          ] as ReadonlyArray<readonly [ListFilter, MessageKey]>
-        ).map(([value, label]) => (
-          <Chip
-            key={value}
-            selected={filter === value}
-            onClick={() => setFilter(value)}
-          >
-            {t(label)}
-          </Chip>
-        ))}
-        <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-edge" />
-        {(
-          [
-            ['everyone', 'modules.lists.scope.all', Users],
-            ['shared', 'modules.lists.scope.shared', Users],
-            ['mine', 'modules.lists.scope.mine', UserRound],
-          ] as ReadonlyArray<readonly [OwnerFilter, MessageKey, LucideIcon]>
-        ).map(([value, label, Icon]) => (
-          <Chip
-            key={value}
-            selected={owner === value}
-            icon={<Icon aria-hidden />}
-            onClick={() => setOwner(value)}
-          >
-            {t(label)}
-          </Chip>
-        ))}
-        {canWrite ? (
-          <Button
-            variant="secondary"
-            size="sm"
-            shape="pill"
-            className="ms-auto"
-            onClick={() => setTemplateOpen(true)}
-          >
-            <Plus aria-hidden />
-            {t('modules.lists.template.from')}
-          </Button>
-        ) : null}
-      </FilterRow>
+      <ListFilterRow
+        filter={filter}
+        onFilterChange={setFilter}
+        owner={owner}
+        onOwnerChange={setOwner}
+        onFromTemplate={canWrite ? () => setTemplateOpen(true) : undefined}
+      />
 
       {visibleLists.length === 0 ? (
         <EmptyState
