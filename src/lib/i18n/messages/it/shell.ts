@@ -707,7 +707,7 @@ const messages = {
     'Imposta entrambe le date oppure cancellale tutte e due.',
   'copyTrip.clearDates': 'Copia senza date',
   'copyTrip.carries':
-    'Giorni, luoghi e note passano nella copia. Prenotazioni, spese, file e persone no.',
+    'Giorni, luoghi, note ed elenchi (tranne quelli delle cose da fare) passano nella copia. Prenotazioni, spese, file e persone no.',
   'copyTrip.shorter':
     'È più corto dell’originale. I luoghi dei giorni in eccesso finiscono tra le idee e le loro note vengono scartate.',
   'copyTrip.submit': 'Copia il viaggio',

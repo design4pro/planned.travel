@@ -753,7 +753,7 @@ const messages = {
   'copyTrip.datesTogether': 'Set both dates, or clear them both.',
   'copyTrip.clearDates': 'Copy without dates',
   'copyTrip.carries':
-    'Days, places and notes come across. Bookings, money, files and people do not.',
+    'Days, places, notes and lists (other than to-dos) come across. Bookings, money, files and people do not.',
   'copyTrip.shorter':
     'That is shorter than the original. The extra days’ places move to ideas, and their notes are dropped.',
   'copyTrip.submit': 'Copy trip',

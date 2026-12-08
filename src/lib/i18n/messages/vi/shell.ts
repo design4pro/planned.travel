@@ -622,7 +622,7 @@ const messages = {
   'copyTrip.datesTogether': 'Hãy nhập cả hai ngày, hoặc xóa cả hai.',
   'copyTrip.clearDates': 'Sao chép không kèm ngày',
   'copyTrip.carries':
-    'Các ngày, địa điểm và ghi chú được sao sang. Đặt chỗ, tiền bạc, tệp và người thì không.',
+    'Các ngày, địa điểm, ghi chú và danh sách (trừ danh sách việc cần làm) được sao sang. Đặt chỗ, tiền bạc, tệp và người thì không.',
   'copyTrip.shorter':
     'Khoảng này ngắn hơn bản gốc. Địa điểm của những ngày dôi ra sẽ chuyển vào ý tưởng, còn ghi chú của chúng bị bỏ.',
   'copyTrip.submit': 'Sao chép chuyến đi',

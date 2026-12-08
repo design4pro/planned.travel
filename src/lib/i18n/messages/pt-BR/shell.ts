@@ -700,7 +700,7 @@ const messages = {
   'copyTrip.datesTogether': 'Defina as duas datas ou limpe as duas.',
   'copyTrip.clearDates': 'Copiar sem datas',
   'copyTrip.carries':
-    'Dias, lugares e notas vão junto. Reservas, dinheiro, arquivos e pessoas não.',
+    'Dias, lugares, notas e listas (exceto as de tarefas) vão junto. Reservas, dinheiro, arquivos e pessoas não.',
   'copyTrip.shorter':
     'Isso é mais curto que o original. Os lugares dos dias que sobram vão para as ideias e as notas deles são descartadas.',
   'copyTrip.submit': 'Copiar viagem',

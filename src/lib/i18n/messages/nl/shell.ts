@@ -681,7 +681,7 @@ const messages = {
   'copyTrip.datesTogether': 'Vul beide datums in of wis ze allebei.',
   'copyTrip.clearDates': 'Kopiëren zonder datums',
   'copyTrip.carries':
-    'Dagen, plekken en notities gaan mee. Boekingen, geld, bestanden en mensen niet.',
+    'Dagen, plekken, notities en lijsten (behalve takenlijsten) gaan mee. Boekingen, geld, bestanden en mensen niet.',
   'copyTrip.shorter':
     'Dat is korter dan het origineel. De plekken van de extra dagen gaan naar de ideeën en hun notities vervallen.',
   'copyTrip.submit': 'Reis kopiëren',

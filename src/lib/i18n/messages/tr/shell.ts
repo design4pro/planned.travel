@@ -658,7 +658,7 @@ const messages = {
   'copyTrip.datesTogether': 'İki tarihi de gir ya da ikisini de temizle.',
   'copyTrip.clearDates': 'Tarihsiz kopyala',
   'copyTrip.carries':
-    'Günler, yerler ve notlar geliyor. Rezervasyonlar, para, dosyalar ve kişiler gelmiyor.',
+    'Günler, yerler, notlar ve listeler (yapılacaklar dışında) geliyor. Rezervasyonlar, para, dosyalar ve kişiler gelmiyor.',
   'copyTrip.shorter':
     'Bu, aslından kısa. Fazla günlerin yerleri fikirlere taşınır, notları ise düşer.',
   'copyTrip.submit': 'Geziyi kopyala',

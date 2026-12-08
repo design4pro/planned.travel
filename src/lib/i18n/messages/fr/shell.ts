@@ -706,7 +706,7 @@ const messages = {
     'Renseignez les deux dates, ou effacez-les toutes les deux.',
   'copyTrip.clearDates': 'Copier sans dates',
   'copyTrip.carries':
-    'Les jours, les lieux et les notes suivent. Les réservations, l’argent, les fichiers et les personnes non.',
+    'Les jours, les lieux, les notes et les listes (hors listes de tâches) suivent. Les réservations, l’argent, les fichiers et les personnes non.',
   'copyTrip.shorter':
     'C’est plus court que l’original. Les lieux des jours en trop passent dans les idées et leurs notes sont abandonnées.',
   'copyTrip.submit': 'Copier le voyage',

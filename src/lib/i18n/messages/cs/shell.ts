@@ -718,7 +718,7 @@ const messages = {
   'copyTrip.datesTogether': 'Nastavte oba termíny, nebo je oba vymažte.',
   'copyTrip.clearDates': 'Kopírovat bez termínu',
   'copyTrip.carries':
-    'Dny, místa a poznámky se zkopírují. Rezervace, peníze, soubory a lidé ne.',
+    'Dny, místa, poznámky a seznamy (kromě seznamů úkolů) se zkopírují. Rezervace, peníze, soubory a lidé ne.',
   'copyTrip.shorter':
     'To je kratší než originál. Místa z přebývajících dní se přesunou mezi nápady a jejich poznámky zmizí.',
   'copyTrip.submit': 'Kopírovat cestu',

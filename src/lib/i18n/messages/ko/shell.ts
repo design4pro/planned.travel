@@ -570,7 +570,7 @@ const messages = {
   'copyTrip.datesTogether': '두 날짜를 모두 정하거나 둘 다 비워 주세요.',
   'copyTrip.clearDates': '날짜 없이 복사',
   'copyTrip.carries':
-    '날짜, 장소, 메모는 함께 넘어갑니다. 예약, 비용, 파일, 사람은 넘어가지 않습니다.',
+    '날짜, 장소, 메모, 목록(할 일 제외)은 함께 넘어갑니다. 예약, 비용, 파일, 사람은 넘어가지 않습니다.',
   'copyTrip.shorter':
     '원본보다 짧습니다. 남는 날의 장소는 아이디어로 옮겨지고 그 메모는 사라집니다.',
   'copyTrip.submit': '여행 복사',

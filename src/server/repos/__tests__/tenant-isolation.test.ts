@@ -22,6 +22,7 @@ import {
   places,
   reservations,
   transports,
+  packingLists,
 } from '#/server/db/schema'
 import { NotFoundError, QuotaExceededError, RepositoryError } from '../context'
 import {
@@ -5105,6 +5106,35 @@ describe('tenant isolation', () => {
             eq(places.tripId, beta.tripId),
           ),
         ).toBe(1)
+      })
+
+      it('copies none of B’s lists into A’s target', async () => {
+        const targetId = await startTripCopy(alpha.tenant.scope, alpha.tripId, {
+          title: 'A copy of A’s own trip',
+        })
+        const before = await packingListsRepository.findMany(beta.tenant.scope)
+
+        for (const scope of bothScopes()) {
+          expect(
+            await captureError(() =>
+              copyTripContents(scope, beta.tripId, targetId),
+            ),
+          ).toBeInstanceOf(NotFoundError)
+          expect(
+            await captureError(() =>
+              copyTripContents(scope, alpha.tripId, beta.tripId),
+            ),
+          ).toBeInstanceOf(NotFoundError)
+        }
+
+        expect(
+          await packingListsRepository.findMany(alpha.tenant.scope, {
+            where: eq(packingLists.tripId, targetId),
+          }),
+        ).toEqual([])
+        expect(
+          await packingListsRepository.findMany(beta.tenant.scope),
+        ).toEqual(before)
       })
 
       it('refuses B’s trip as the target and leaves B’s inventory alone', async () => {
