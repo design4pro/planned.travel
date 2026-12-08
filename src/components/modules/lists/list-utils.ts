@@ -9,6 +9,7 @@
  * screen resolves them. That keeps this file pure and free of English.
  */
 
+import { headingName } from '#/lib/lists/limits'
 import { formatWeight } from '#/lib/format'
 import type { Locale, MessageKey } from '#/lib/i18n'
 
@@ -16,6 +17,7 @@ export interface ListItemLike {
   readonly id: string
   readonly name: string
   readonly category: string | null
+  readonly categoryId: string | null
   readonly quantity: number
   readonly weightGrams: number | null
   readonly isDone: boolean
@@ -87,72 +89,106 @@ export function matchesOwner(
 
 /* ----------------------------------------------------------------- grouping */
 
-export interface ItemGroup<T> {
-  /** `null` is the un-categorised group, which always sorts last. */
+/** What an item needs for the board to know which heading it sits under. */
+export interface Headed {
   readonly category: string | null
+  readonly categoryId: string | null
+}
+
+export interface ItemGroup<T> {
+  /**
+   * `record` is a stored group; `legacy` is a string heading no writer has converted yet, drawn
+   * read-only; `loose` collects the rows under neither.
+   */
+  readonly kind: 'record' | 'legacy' | 'loose'
+  /** Unique within a list, for React keys. */
+  readonly key: string
+  readonly id: string | null
+  /** `null` only for the loose group. */
+  readonly name: string | null
   readonly items: ReadonlyArray<T>
 }
 
+/** The old string heading of a row that is on no record, or `null`. */
+export function legacyHeadingOf(item: Headed): string | null {
+  return item.categoryId === null ? headingName(item.category) : null
+}
+
+/** The distinct legacy headings of a list, in the order their first rows are in. */
+export function legacyHeadings(items: ReadonlyArray<Headed>): Array<string> {
+  return [
+    ...new Set(
+      items.map(legacyHeadingOf).filter((heading) => heading !== null),
+    ),
+  ]
+}
+
 /**
- * Groups items by their category, keeping each group in the order the items
- * themselves are in — which is the traveller's own drag-and-drop order.
- *
- * Categories appear in the order they are first used, so reordering an item to
- * the top of a list also moves its category to the top. Un-categorised items are
- * collected into one trailing group; a list where *nothing* is categorised comes
- * back as a single `null` group, which lets the renderer skip the headings
- * entirely rather than drawing one heading over everything.
+ * A list's rows under their headings: every record group in its own order, empty ones included,
+ * then the legacy headings in the order of their first rows, then the loose rows. Rows keep the
+ * traveller's drag-and-drop order inside each.
  */
-export function groupByCategory<T extends { readonly category: string | null }>(
+export function groupItems<T extends Headed>(
+  categories: ReadonlyArray<{ readonly id: string; readonly name: string }>,
   items: ReadonlyArray<T>,
 ): Array<ItemGroup<T>> {
-  const order: Array<string> = []
-  const buckets = new Map<string, Array<T>>()
+  const records = new Map<string, Array<T>>(
+    categories.map((category) => [category.id, []]),
+  )
+  const legacy = new Map<string, Array<T>>()
   const loose: Array<T> = []
 
   for (const item of items) {
-    const key = item.category?.trim() ?? ''
-    if (key.length === 0) {
+    const bucket =
+      item.categoryId === null ? undefined : records.get(item.categoryId)
+    if (bucket !== undefined) {
+      bucket.push(item)
+      continue
+    }
+    const heading = headingName(item.category)
+    if (heading === null) {
       loose.push(item)
       continue
     }
-    const bucket = buckets.get(key)
-    if (bucket === undefined) {
-      order.push(key)
-      buckets.set(key, [item])
+    const known = legacy.get(heading)
+    if (known === undefined) {
+      legacy.set(heading, [item])
     } else {
-      bucket.push(item)
+      known.push(item)
     }
   }
 
-  const groups: Array<ItemGroup<T>> = order.map((category) => ({
-    category,
-    items: buckets.get(category) ?? [],
+  const groups: Array<ItemGroup<T>> = categories.map((category) => ({
+    kind: 'record',
+    key: category.id,
+    id: category.id,
+    name: category.name,
+    items: records.get(category.id) ?? [],
   }))
-
+  for (const [heading, rows] of legacy) {
+    groups.push({
+      kind: 'legacy',
+      key: `legacy:${heading}`,
+      id: null,
+      name: heading,
+      items: rows,
+    })
+  }
   if (loose.length > 0) {
-    groups.push({ category: null, items: loose })
+    groups.push({
+      kind: 'loose',
+      key: 'loose',
+      id: null,
+      name: null,
+      items: loose,
+    })
   }
   return groups
 }
 
-/** True when the grouping is not worth drawing — one group, and it is the loose one. */
+/** True when there is no heading to draw: nothing, or only loose rows. */
 export function isUngrouped<T>(groups: ReadonlyArray<ItemGroup<T>>): boolean {
-  return groups.length <= 1 && (groups[0]?.category ?? null) === null
-}
-
-/** Categories already used across a trip, for the item dialog's suggestions. */
-export function knownCategories(
-  items: ReadonlyArray<{ readonly category: string | null }>,
-): Array<string> {
-  const seen = new Set<string>()
-  for (const item of items) {
-    const value = item.category?.trim() ?? ''
-    if (value.length > 0) {
-      seen.add(value)
-    }
-  }
-  return [...seen].sort((left, right) => left.localeCompare(right, 'en-GB'))
+  return groups.every((group) => group.kind === 'loose')
 }
 
 /* ----------------------------------------------------------------- progress */

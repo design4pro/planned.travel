@@ -373,9 +373,6 @@ const messages = {
   'lists.item.field.label': 'Mục',
   'lists.item.field.placeholder': 'Hộ chiếu',
   'field.category': 'Phân loại',
-  'lists.item.field.categoryHint':
-    'Gom danh sách dưới một tiêu đề. Không bắt buộc.',
-  'lists.item.field.categoryPlaceholder': 'Giấy tờ',
   'lists.item.field.priority': 'Ưu tiên',
   'lists.priorityChoice.high': 'Cao — đừng quên',
   'lists.priorityChoice.low': 'Thấp — nếu còn chỗ',
@@ -436,9 +433,9 @@ const messages = {
   'lists.menu.untickAll': 'Bỏ tích hết',
   'lists.menu.reset': 'Đặt lại cho chuyến sau',
   'lists.menu.dragOrderLong': 'Chuyển sang thứ tự bạn có thể kéo',
-  'lists.menu.groupAgain': 'Gom theo phân loại lần nữa',
+  'lists.menu.groupAgain': 'Hiển thị theo nhóm trở lại',
   'lists.menu.dragOrder': 'Chuyển sang thứ tự kéo được',
-  'lists.menu.groupByCategory': 'Gom theo phân loại',
+  'lists.menu.groupByCategory': 'Hiển thị theo nhóm',
   'lists.weight.packed': 'Đã xếp {weight}',
   'lists.weight.packedOver': 'Đã xếp {weight} — vượt giới hạn',
   'lists.weight.packedOf': 'Đã xếp {weight} trên {limit} được phép',
@@ -454,6 +451,27 @@ const messages = {
   'lists.items.todoEmpty.body':
     'Mọi mục trong danh sách này đều đã tích. Chuyển sang “{label}” để xem.',
   'lists.category.other': 'Tất cả phần còn lại',
+  'lists.group.add': 'Thêm nhóm',
+  'lists.group.addAria': 'Thêm nhóm vào {list}',
+  'lists.group.dialog.addTitle': 'Thêm nhóm',
+  'lists.group.field.name': 'Tên nhóm',
+  'lists.group.field.namePlaceholder': 'Quần áo',
+  'lists.group.error.name': 'Tên nhóm dài từ 1 đến 60 ký tự.',
+  'lists.group.error.duplicate': 'Danh sách này đã có nhóm trùng tên.',
+  'lists.group.error.ceiling': 'Mỗi danh sách chứa tối đa {max} nhóm.',
+  'lists.item.error.ceiling': 'Mỗi danh sách chứa tối đa {max} mục.',
+  'lists.group.toast.added': 'Đã thêm nhóm',
+  'lists.group.toast.addFailed': 'Chưa thêm được nhóm.',
+  'lists.group.toast.addFailedBody': 'Hãy thử lại sau giây lát.',
+  'lists.group.empty': 'Nhóm này chưa có gì',
+  'lists.group.addItem': 'Thêm mục vào {name}',
+  'lists.item.field.group': 'Nhóm',
+  'lists.item.field.groupHint':
+    'Không bắt buộc. Mục không có nhóm nằm dưới “Mọi thứ còn lại”.',
+  'lists.item.field.groupNone': 'Không có nhóm',
+  'lists.item.field.groupLegacy':
+    'Hiện nằm dưới “{heading}”, chưa phải là một nhóm.',
+  'lists.items.empty.viewerBody': 'Chưa có gì được thêm vào danh sách này.',
   'lists.dnd.fallbackName': 'mục này',
   'lists.dnd.picked': 'Đã nhấc {name}.',
   'lists.dnd.dropped': 'Đã đặt {name}. Thứ tự mới đang được lưu.',
@@ -461,8 +479,7 @@ const messages = {
   'lists.menu.editItem': 'Sửa mục…',
   'lists.quickAdd.placeholder': 'Nhập một mục rồi nhấn Enter',
   'lists.quickAdd.aria': 'Thêm một mục vào danh sách này',
-  'lists.quickAdd.detailsHint':
-    'Thêm kèm khối lượng, phân loại hoặc người phụ trách',
+  'lists.quickAdd.detailsHint': 'Thêm kèm cân nặng, nhóm hoặc người phụ trách',
   'lists.quickAdd.detailsAria': 'Thêm một mục với đầy đủ chi tiết',
   'lists.show': 'Hiện',
   'lists.priority.high': 'Cao',
@@ -481,7 +498,7 @@ const messages = {
   },
 
   'lists.item.dialog.body':
-    'Ngoài tên thì mọi thứ đều không bắt buộc — có khối lượng thì tổng hành lý mới thật, có phân loại thì danh sách mới gom được.',
+    'Ngoài tên ra, mọi thứ đều không bắt buộc — cân nặng giúp tổng hành lý chính xác, còn nhóm đưa mục vào dưới một tiêu đề.',
   'lists.template.dialogBody':
     'Mẫu là một danh sách bạn đã lưu trước đó. Áp dụng một mẫu sẽ chép nó thành danh sách mới trong chuyến này — bản gốc vẫn nguyên.',
 

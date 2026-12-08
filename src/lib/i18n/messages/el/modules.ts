@@ -386,9 +386,6 @@ const messages = {
   'lists.item.field.label': 'Στοιχείο',
   'lists.item.field.placeholder': 'Διαβατήριο',
   'field.category': 'Κατηγορία',
-  'lists.item.field.categoryHint':
-    'Ομαδοποιεί τη λίστα κάτω από έναν τίτλο. Προαιρετικό.',
-  'lists.item.field.categoryPlaceholder': 'Έγγραφα',
   'lists.item.field.priority': 'Προτεραιότητα',
   'lists.priorityChoice.high': 'Υψηλή — μην το ξεχάσεις',
   'lists.priorityChoice.low': 'Χαμηλή — αν υπάρχει χώρος',
@@ -449,9 +446,9 @@ const messages = {
   'lists.menu.untickAll': 'Ξετσέκαρε όλα',
   'lists.menu.reset': 'Μηδενισμός για το επόμενο ταξίδι',
   'lists.menu.dragOrderLong': 'Αλλαγή σε σειρά που μπορείς να σύρεις',
-  'lists.menu.groupAgain': 'Ομαδοποίηση κατά κατηγορία ξανά',
+  'lists.menu.groupAgain': 'Εμφάνιση ξανά σε ομάδες',
   'lists.menu.dragOrder': 'Αλλαγή σε συρόμενη σειρά',
-  'lists.menu.groupByCategory': 'Ομαδοποίηση κατά κατηγορία',
+  'lists.menu.groupByCategory': 'Εμφάνιση σε ομάδες',
   'lists.weight.packed': 'Πακεταρίστηκαν {weight}',
   'lists.weight.packedOver': 'Πακεταρίστηκαν {weight} — πάνω από το όριο',
   'lists.weight.packedOf': 'Πακεταρίστηκαν {weight} από {limit} επιτρεπόμενα',
@@ -467,6 +464,29 @@ const messages = {
   'lists.items.todoEmpty.body':
     'Κάθε στοιχείο σε αυτή τη λίστα είναι τσεκαρισμένο. Άλλαξε σε «{label}» για να τα δεις.',
   'lists.category.other': 'Όλα τα υπόλοιπα',
+  'lists.group.add': 'Προσθήκη ομάδας',
+  'lists.group.addAria': 'Προσθήκη ομάδας στη λίστα {list}',
+  'lists.group.dialog.addTitle': 'Προσθήκη ομάδας',
+  'lists.group.field.name': 'Όνομα ομάδας',
+  'lists.group.field.namePlaceholder': 'Ρούχα',
+  'lists.group.error.name':
+    'Το όνομα μιας ομάδας έχει από 1 έως 60 χαρακτήρες.',
+  'lists.group.error.duplicate': 'Η λίστα έχει ήδη ομάδα με αυτό το όνομα.',
+  'lists.group.error.ceiling': 'Μια λίστα χωράει έως {max} ομάδες.',
+  'lists.item.error.ceiling': 'Μια λίστα χωράει έως {max} είδη.',
+  'lists.group.toast.added': 'Η ομάδα προστέθηκε',
+  'lists.group.toast.addFailed': 'Η ομάδα δεν προστέθηκε.',
+  'lists.group.toast.addFailedBody': 'Δοκιμάστε ξανά σε λίγο.',
+  'lists.group.empty': 'Δεν υπάρχει ακόμη τίποτα σε αυτή την ομάδα',
+  'lists.group.addItem': 'Προσθήκη είδους στην ομάδα {name}',
+  'lists.item.field.group': 'Ομάδα',
+  'lists.item.field.groupHint':
+    'Προαιρετικό. Όσα δεν έχουν ομάδα μπαίνουν στα «Όλα τα υπόλοιπα».',
+  'lists.item.field.groupNone': 'Χωρίς ομάδα',
+  'lists.item.field.groupLegacy':
+    'Τώρα είναι κάτω από το «{heading}», που δεν είναι ακόμη ομάδα.',
+  'lists.items.empty.viewerBody':
+    'Δεν έχει προστεθεί ακόμη τίποτα σε αυτή τη λίστα.',
   'lists.dnd.fallbackName': 'αυτό το στοιχείο',
   'lists.dnd.picked': 'Σηκώθηκε το {name}.',
   'lists.dnd.dropped': 'Αφέθηκε το {name}. Η νέα σειρά αποθηκεύεται.',
@@ -474,7 +494,7 @@ const messages = {
   'lists.menu.editItem': 'Επεξεργασία στοιχείου…',
   'lists.quickAdd.placeholder': 'Γράψε ένα στοιχείο και πάτα Enter',
   'lists.quickAdd.aria': 'Πρόσθεσε ένα στοιχείο σε αυτή τη λίστα',
-  'lists.quickAdd.detailsHint': 'Πρόσθεσε με βάρος, κατηγορία ή άτομο',
+  'lists.quickAdd.detailsHint': 'Προσθήκη με βάρος, ομάδα ή υπεύθυνο',
   'lists.quickAdd.detailsAria':
     'Πρόσθεσε ένα στοιχείο με όλες τις λεπτομέρειες',
   'lists.show': 'Εμφάνιση',
@@ -497,7 +517,7 @@ const messages = {
   },
 
   'lists.item.dialog.body':
-    'Όλα εκτός από το όνομα είναι προαιρετικά — ένα βάρος κάνει το σύνολο της βαλίτσας αληθινό, και μια κατηγορία ομαδοποιεί τη λίστα.',
+    'Όλα εκτός από το όνομα είναι προαιρετικά — το βάρος κάνει το σύνολο των αποσκευών αληθινό και η ομάδα βάζει το είδος κάτω από επικεφαλίδα.',
   'lists.template.dialogBody':
     'Ένα πρότυπο είναι μια λίστα που έχεις αποθηκεύσει παλιότερα. Η εφαρμογή του την αντιγράφει ως νέα λίστα σε αυτό το ταξίδι — το αρχικό μένει ως έχει.',
 

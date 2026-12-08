@@ -189,8 +189,14 @@ import {
 import {
   applyTemplateToTrip,
   createList,
+  createListCategory,
   createListItem,
+  packingCategoriesRepository,
+  packingCategoryMembersRepository,
+  adoptListCategories,
+  reorderListItems,
   requireTripItems,
+  updateListItem,
   requireTripList,
   createTemplate,
   listTemplateItems,
@@ -466,6 +472,8 @@ interface World {
   readonly settlementId: string
   readonly listId: string
   readonly listItemId: string
+  readonly listCategoryId: string
+  readonly listCategoryMemberId: string
   readonly templateId: string
   readonly templateItemId: string
   readonly fileId: string
@@ -653,10 +661,15 @@ async function seedWorld(tenant: SeededTenant): Promise<World> {
     name: 'Carry-on',
     kind: 'packing',
   })
-  const listItem = await createListItem(scope, {
+  const listCategory = await createListCategory(scope, trip.id, list.id, 'Tech')
+  const listItem = await createListItem(scope, trip.id, {
     listId: list.id,
     name: 'Adapter',
   })
+  const listCategoryMember = await packingCategoryMembersRepository.insert(
+    scope,
+    { categoryId: listCategory.id, userId: tenant.ownerUserId },
+  )
   const template = await createTemplate(scope, {
     name: 'City break',
     items: [{ name: 'Passport' }, { name: 'Charger' }],
@@ -874,6 +887,8 @@ async function seedWorld(tenant: SeededTenant): Promise<World> {
     settlementId: settlement.id,
     listId: list.id,
     listItemId: listItem.id,
+    listCategoryId: listCategory.id,
+    listCategoryMemberId: listCategoryMember.id,
     templateId: template.id,
     templateItemId: templateItem.id,
     fileId: file.id,
@@ -1030,6 +1045,18 @@ const cases: ReadonlyArray<IsolationCase> = [
   isolationCase('lists', packingListsRepository, (w) => w.listId, {
     name: 'hijacked',
   }),
+  isolationCase(
+    'list groups',
+    packingCategoriesRepository,
+    (w) => w.listCategoryId,
+    { name: 'Stolen group' },
+  ),
+  isolationCase(
+    'list group members',
+    packingCategoryMembersRepository,
+    (w) => w.listCategoryMemberId,
+    { userId: 'hijacked' },
+  ),
   isolationCase('list items', packingItemsRepository, (w) => w.listItemId, {
     name: 'hijacked',
   }),
@@ -1749,7 +1776,10 @@ describe('tenant isolation', () => {
 
       expect(
         await captureError(() =>
-          createListItem(scope, { listId: beta.listId, name: 'Stolen item' }),
+          createListItem(scope, beta.tripId, {
+            listId: beta.listId,
+            name: 'Stolen item',
+          }),
         ),
       ).toBeInstanceOf(NotFoundError)
 
@@ -1878,7 +1908,7 @@ describe('tenant isolation', () => {
         tripId: second.id,
         name: 'Other trip’s list',
       })
-      const item = await createListItem(scope, {
+      const item = await createListItem(scope, second.id, {
         listId: list.id,
         name: 'Other trip’s item',
       })
@@ -1895,6 +1925,84 @@ describe('tenant isolation', () => {
       for (const attempt of attempts) {
         expect(await captureError(attempt)).toBeInstanceOf(NotFoundError)
       }
+    })
+
+    it('is refused by every list writer before anything is stored', async () => {
+      const scope = alpha.tenant.scope
+      const second = await createTrip(scope, { title: 'Second trip' })
+      const list = await createList(scope, {
+        tripId: second.id,
+        name: 'Other trip’s list',
+      })
+      const group = await createListCategory(
+        scope,
+        second.id,
+        list.id,
+        'Theirs',
+      )
+      const item = await createListItem(scope, second.id, {
+        listId: list.id,
+        name: 'Other trip’s item',
+      })
+      // A legacy heading, so a refused adoption has something it could have converted.
+      await packingItemsRepository.requireUpdate(scope, item.id, {
+        category: 'Old heading',
+      })
+      const stored = async () => ({
+        lists: await packingListsRepository.findMany(scope),
+        groups: await packingCategoriesRepository.findMany(scope),
+        items: await packingItemsRepository.findMany(scope),
+      })
+      const before = await stored()
+
+      const attempts: ReadonlyArray<() => Promise<unknown>> = [
+        () => createListCategory(scope, alpha.tripId, list.id, 'Mine'),
+        () => createListCategory(scope, second.id, alpha.listId, 'Mine'),
+        () => adoptListCategories(scope, alpha.tripId, list.id),
+        () => adoptListCategories(scope, second.id, alpha.listId),
+        // Create and edit, with and without the group field.
+        () =>
+          createListItem(scope, alpha.tripId, { listId: list.id, name: 'No' }),
+        () =>
+          createListItem(scope, alpha.tripId, {
+            listId: list.id,
+            name: 'No',
+            categoryId: group.id,
+          }),
+        () =>
+          createListItem(scope, alpha.tripId, {
+            listId: alpha.listId,
+            name: 'No',
+            categoryId: group.id,
+          }),
+        () => updateListItem(scope, alpha.tripId, item.id, { name: 'No' }),
+        () =>
+          updateListItem(scope, alpha.tripId, item.id, { categoryId: null }),
+        () =>
+          updateListItem(scope, alpha.tripId, alpha.listItemId, {
+            categoryId: group.id,
+          }),
+        () =>
+          updateListItem(scope, second.id, item.id, {
+            categoryId: alpha.listCategoryId,
+          }),
+        () => reorderListItems(scope, alpha.tripId, list.id, [item.id]),
+        () => reorderListItems(scope, alpha.tripId, alpha.listId, [item.id]),
+        () =>
+          applyTemplateToTrip(scope, {
+            templateId: beta.templateId,
+            tripId: alpha.tripId,
+          }),
+        () =>
+          applyTemplateToTrip(scope, {
+            templateId: alpha.templateId,
+            tripId: beta.tripId,
+          }),
+      ]
+      for (const attempt of attempts) {
+        expect(await captureError(attempt)).toBeInstanceOf(NotFoundError)
+      }
+      expect(await stored()).toEqual(before)
     })
   })
 

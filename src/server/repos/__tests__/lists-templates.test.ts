@@ -13,10 +13,13 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import {
+  applyTemplateToTrip,
+  createListCategory,
   createTemplate,
   createTemplateFromList,
   createList,
   createListItem,
+  listPackingCategories,
   listTemplateItems,
   listTemplates,
 } from '../lists'
@@ -113,7 +116,10 @@ describe('writing a template', () => {
       name: 'Weekend bag',
     })
     for (const item of itemsNamed(12)) {
-      await createListItem(tenant.scope, { listId: list.id, name: item.name })
+      await createListItem(tenant.scope, trip.id, {
+        listId: list.id,
+        name: item.name,
+      })
     }
 
     const template = await createTemplateFromList(tenant.scope, list.id)
@@ -166,5 +172,117 @@ describe('writing a template', () => {
       expect(await listTemplateItems(tenant.scope, retried.id)).toHaveLength(12)
       expect(tableCount(harness, 'packing_templates')).toBe(1)
     })
+  })
+})
+
+describe('applying a template, and saving a list back', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+  let tripId: string
+
+  beforeEach(async () => {
+    harness = await createHarness()
+    tenant = await harness.seedTenant('apply')
+    tripId = (await createTrip(tenant.scope, { title: 'Porto' })).id
+  })
+
+  const templateOf = async (headings: ReadonlyArray<string>, count: number) =>
+    createTemplate(tenant.scope, {
+      name: 'Headed',
+      items: itemsNamed(count).map((item, index) => ({
+        ...item,
+        category: headings[index % headings.length],
+      })),
+    })
+
+  it('makes one group per heading and files each item under it', async () => {
+    const template = await templateOf(['Clothes', 'Tech', 'Papers'], 6)
+
+    const { list, items } = await applyTemplateToTrip(tenant.scope, {
+      templateId: template.id,
+      tripId,
+    })
+
+    const groups = await listPackingCategories(tenant.scope, list.id)
+    expect(groups.map((group) => group.name)).toEqual([
+      'Clothes',
+      'Tech',
+      'Papers',
+    ])
+    for (const item of items) {
+      expect(item.categoryId).toBe(
+        groups.find((group) => group.name === item.category)?.id,
+      )
+    }
+  })
+
+  it('creates no list when the template has too many headings', async () => {
+    const template = await templateOf(
+      Array.from({ length: 41 }, (_, index) => `Heading ${index}`),
+      41,
+    )
+
+    const error = await captureError(() =>
+      applyTemplateToTrip(tenant.scope, { templateId: template.id, tripId }),
+    )
+
+    expect(error).toMatchObject({ code: 'LIST_LIMIT' })
+    expect(tableCount(harness, 'packing_lists')).toBe(0)
+  })
+
+  it('creates no list when the template has too many items', async () => {
+    const template = await templateOf(['Clothes'], 500)
+    // `createTemplate` stops at 500, so the extra row is copied in underneath it.
+    harness.sqlite.exec(`
+      create temp table extra as select * from packing_template_items limit 1;
+      update extra set id = 'one-too-many';
+      insert into packing_template_items select * from extra;
+    `)
+
+    const error = await captureError(() =>
+      applyTemplateToTrip(tenant.scope, { templateId: template.id, tripId }),
+    )
+
+    expect(error).toMatchObject({ code: 'LIST_LIMIT' })
+    expect(tableCount(harness, 'packing_lists')).toBe(0)
+  })
+
+  it('applies 500 items without a statement per item', async () => {
+    const template = await templateOf(['Clothes'], 500)
+    const before = harness.statements.length
+
+    await applyTemplateToTrip(tenant.scope, {
+      templateId: template.id,
+      tripId,
+    })
+
+    expect(harness.statements.length - before).toBeLessThanOrEqual(120)
+  })
+
+  it('saves the heading of a grouped item and of one not converted yet', async () => {
+    const list = await createList(tenant.scope, { tripId, name: 'Bag' })
+    const group = await createListCategory(
+      tenant.scope,
+      tripId,
+      list.id,
+      'Clothes',
+    )
+    await createListItem(tenant.scope, tripId, {
+      listId: list.id,
+      name: 'Socks',
+      categoryId: group.id,
+    })
+    harness.sqlite.exec(
+      `insert into packing_items (id, organization_id, trip_id, list_id, name, category, sort_order, is_done, created_at, updated_at)
+       values ('legacy-1', '${tenant.organizationId}', '${tripId}', '${list.id}', 'Charger', 'Tech', 1, 0, 0, 0)`,
+    )
+
+    const template = await createTemplateFromList(tenant.scope, list.id)
+
+    const saved = await listTemplateItems(tenant.scope, template.id)
+    expect(saved.map((item) => [item.name, item.category])).toEqual([
+      ['Socks', 'Clothes'],
+      ['Charger', 'Tech'],
+    ])
   })
 })

@@ -27,7 +27,7 @@
  * | `expenses`      | `budget_items`, `expenses`, `expense_shares`, `settlements` |
  * | `rates`         | — reads `expenses` and `settlements` for the newest frozen rate of a currency pair |
  * | `trip-currency` | — previews and commits re-basing a trip's budget currency; reads and, in one atomic batch, rewrites `expenses`, `expense_shares`, `settlements`, `budget_items`, `trips` and pins the priced rows of `places`, `reservations`, `transports`, `day_accommodations` |
- * | `lists`         | `packing_lists`, `packing_items`, `packing_templates`, `packing_template_items` |
+ * | `lists`         | `packing_lists`, `packing_items`, `packing_categories`, `packing_category_members`, `packing_templates`, `packing_template_items` |
  * | `files`         | `trip_files` |
  * | `storage-admission` | `storage_objects`; shared byte/object reservations, retained usage and cleanup |
  * | `collab`        | `collab_messages`, `collab_message_reactions`, `collab_notes`, `collab_polls`, `collab_poll_votes`, `check_ins` |

@@ -378,9 +378,6 @@ const messages = {
   'lists.item.field.label': 'Butir',
   'lists.item.field.placeholder': 'Paspor',
   'field.category': 'Kategori',
-  'lists.item.field.categoryHint':
-    'Mengelompokkan daftar di bawah satu judul. Opsional.',
-  'lists.item.field.categoryPlaceholder': 'Dokumen',
   'lists.item.field.priority': 'Prioritas',
   'lists.priorityChoice.high': 'Tinggi — jangan lupa',
   'lists.priorityChoice.low': 'Rendah — kalau masih ada ruang',
@@ -442,9 +439,9 @@ const messages = {
   'lists.menu.untickAll': 'Lepas semua centang',
   'lists.menu.reset': 'Setel ulang untuk perjalanan berikutnya',
   'lists.menu.dragOrderLong': 'Beralih ke satu urutan yang bisa kamu geser',
-  'lists.menu.groupAgain': 'Kelompokkan menurut kategori lagi',
+  'lists.menu.groupAgain': 'Tampilkan per grup lagi',
   'lists.menu.dragOrder': 'Beralih ke urutan yang bisa digeser',
-  'lists.menu.groupByCategory': 'Kelompokkan menurut kategori',
+  'lists.menu.groupByCategory': 'Tampilkan per grup',
   'lists.weight.packed': 'Sudah dikemas {weight}',
   'lists.weight.packedOver': 'Sudah dikemas {weight} — melewati batas',
   'lists.weight.packedOf': 'Sudah dikemas {weight} dari {limit} yang boleh',
@@ -460,6 +457,27 @@ const messages = {
   'lists.items.todoEmpty.body':
     'Setiap butir di daftar ini sudah dicentang. Beralih ke “{label}” untuk melihatnya.',
   'lists.category.other': 'Semua sisanya',
+  'lists.group.add': 'Tambah grup',
+  'lists.group.addAria': 'Tambah grup ke {list}',
+  'lists.group.dialog.addTitle': 'Tambah grup',
+  'lists.group.field.name': 'Nama grup',
+  'lists.group.field.namePlaceholder': 'Pakaian',
+  'lists.group.error.name': 'Nama grup terdiri dari 1 sampai 60 karakter.',
+  'lists.group.error.duplicate': 'Daftar ini sudah punya grup bernama itu.',
+  'lists.group.error.ceiling': 'Satu daftar memuat hingga {max} grup.',
+  'lists.item.error.ceiling': 'Satu daftar memuat hingga {max} barang.',
+  'lists.group.toast.added': 'Grup ditambahkan',
+  'lists.group.toast.addFailed': 'Grup tidak ditambahkan.',
+  'lists.group.toast.addFailedBody': 'Coba lagi sebentar lagi.',
+  'lists.group.empty': 'Belum ada apa pun di grup ini',
+  'lists.group.addItem': 'Tambah barang ke {name}',
+  'lists.item.field.group': 'Grup',
+  'lists.item.field.groupHint':
+    'Opsional. Barang tanpa grup ada di bawah “Lainnya”.',
+  'lists.item.field.groupNone': 'Tanpa grup',
+  'lists.item.field.groupLegacy':
+    'Sekarang di bawah “{heading}”, yang belum menjadi grup.',
+  'lists.items.empty.viewerBody': 'Belum ada yang ditambahkan ke daftar ini.',
   'lists.dnd.fallbackName': 'butir ini',
   'lists.dnd.picked': '{name} diangkat.',
   'lists.dnd.dropped': '{name} diletakkan. Urutan baru sedang disimpan.',
@@ -467,7 +485,8 @@ const messages = {
   'lists.menu.editItem': 'Ubah butir…',
   'lists.quickAdd.placeholder': 'Tulis satu butir lalu tekan Enter',
   'lists.quickAdd.aria': 'Tambahkan satu butir ke daftar ini',
-  'lists.quickAdd.detailsHint': 'Tambahkan dengan berat, kategori, atau orang',
+  'lists.quickAdd.detailsHint':
+    'Tambah dengan berat, grup, atau penanggung jawab',
   'lists.quickAdd.detailsAria': 'Tambahkan satu butir dengan semua rinciannya',
   'lists.show': 'Tampilkan',
   'lists.priority.high': 'Tinggi',
@@ -486,7 +505,7 @@ const messages = {
   },
 
   'lists.item.dialog.body':
-    'Selain namanya semuanya opsional — berat membuat total kemasan jadi nyata, dan kategori mengelompokkan daftarnya.',
+    'Semua selain nama bersifat opsional — berat membuat total bawaan jadi nyata, dan grup menaruh barang di bawah judul.',
   'lists.template.dialogBody':
     'Templat adalah daftar yang pernah kamu simpan. Menerapkannya menyalin daftar itu jadi daftar baru di perjalanan ini — aslinya dibiarkan.',
 

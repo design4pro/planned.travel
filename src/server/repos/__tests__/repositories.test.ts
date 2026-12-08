@@ -656,12 +656,12 @@ describe('repositories', () => {
         tripId: trip.id,
         name: 'Bag',
       })
-      const boots = await createListItem(tenant.scope, {
+      const boots = await createListItem(tenant.scope, trip.id, {
         listId: list.id,
         name: 'Boots',
         weightGrams: 900,
       })
-      await createListItem(tenant.scope, {
+      await createListItem(tenant.scope, trip.id, {
         listId: list.id,
         name: 'Socks',
         weightGrams: 100,

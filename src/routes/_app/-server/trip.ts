@@ -24,6 +24,7 @@ import {
   listTripDays,
   listTripExpenses,
   listTripFiles,
+  listTripCategories,
   listTripListsWithProgress,
   listTripMembers,
   tripRoleFor,
@@ -336,12 +337,18 @@ export interface ListItemRow {
   readonly id: string
   readonly name: string
   readonly category: string | null
+  readonly categoryId: string | null
   readonly quantity: number
   readonly weightGrams: number | null
   readonly isDone: boolean
   readonly assignedTo: string | null
   readonly dueDate: string | null
   readonly priority: string
+}
+
+export interface ListCategoryRow {
+  readonly id: string
+  readonly name: string
 }
 
 export interface ListCard {
@@ -354,6 +361,7 @@ export interface ListCard {
   readonly itemCount: number
   readonly doneCount: number
   readonly weightGrams: number
+  readonly categories: ReadonlyArray<ListCategoryRow>
   readonly items: ReadonlyArray<ListItemRow>
 }
 
@@ -375,8 +383,9 @@ export const loadTripLists = createServerFn({ method: 'GET' })
     const trip = await nullWhenMissing(() => requireTrip(scope, data.tripId))
     if (trip === null) return ABSENT
 
-    const [progress, people, role] = await Promise.all([
+    const [progress, categories, people, role] = await Promise.all([
       listTripListsWithProgress(scope, trip.id),
+      listTripCategories(scope, trip.id),
       loadPeople(trip.id, scope),
       tripRoleFor(scope, trip.id, scope.ctx.userId),
     ])
@@ -395,10 +404,14 @@ export const loadTripLists = createServerFn({ method: 'GET' })
       itemCount: list.itemCount,
       doneCount: list.doneCount,
       weightGrams: list.weightGrams,
+      categories: categories
+        .filter((group) => group.listId === list.id)
+        .map(({ id, name }) => ({ id, name })),
       items: (items[index] ?? []).map((item) => ({
         id: item.id,
         name: item.name,
         category: item.category,
+        categoryId: item.categoryId,
         quantity: item.quantity,
         weightGrams: item.weightGrams,
         isDone: item.isDone,

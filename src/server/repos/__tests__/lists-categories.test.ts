@@ -12,13 +12,17 @@ import {
   adoptListCategories,
   createList,
   createListCategory,
+  createListItem,
+  deleteList,
   deleteListCategory,
   listItems,
   listPackingCategories,
+  listTripCategories,
+  listTripListsWithProgress,
   packingCategoriesRepository,
   renameListCategory,
 } from '../lists'
-import { createTrip } from '../trips'
+import { createTrip, deleteTrip } from '../trips'
 import { captureError, createHarness } from './harness'
 import type { Harness, SeededTenant } from './harness'
 
@@ -88,6 +92,8 @@ describe('reading packing groups', () => {
 
     expect(await listPackingCategories(tenant.scope, list.id)).toEqual([])
     await listItems(tenant.scope, list.id)
+    expect(await listTripCategories(tenant.scope, trip.id)).toEqual([])
+    await listTripListsWithProgress(tenant.scope, trip.id)
 
     expect({
       categories: tableCount(harness, 'packing_categories'),
@@ -195,7 +201,12 @@ describe('adopting legacy string headings', () => {
       { id: 'b1', category: 'Toiletries' },
     ])
 
-    const created = await createListCategory(tenant.scope, list.id, 'Documents')
+    const created = await createListCategory(
+      tenant.scope,
+      trip.id,
+      list.id,
+      'Documents',
+    )
 
     const groups = await listPackingCategories(tenant.scope, list.id)
     expect(groups.map((group) => group.name)).toEqual([
@@ -213,11 +224,11 @@ describe('adopting legacy string headings', () => {
       name: 'Packing',
     })
     for (let index = 0; index < 40; index += 1) {
-      await createListCategory(tenant.scope, list.id, `Group ${index}`)
+      await createListCategory(tenant.scope, trip.id, list.id, `Group ${index}`)
     }
 
     const error = await captureError(() =>
-      createListCategory(tenant.scope, list.id, 'Group 40'),
+      createListCategory(tenant.scope, trip.id, list.id, 'Group 40'),
     )
     expect(error).toMatchObject({ code: 'LIST_LIMIT' })
     expect(await listPackingCategories(tenant.scope, list.id)).toHaveLength(40)
@@ -239,7 +250,7 @@ describe('adopting legacy string headings', () => {
     )
 
     const error = await captureError(() =>
-      createListCategory(tenant.scope, list.id, 'One more'),
+      createListCategory(tenant.scope, trip.id, list.id, 'One more'),
     )
     expect(error).toMatchObject({ code: 'LIST_LIMIT' })
     expect(await listPackingCategories(tenant.scope, list.id)).toEqual([])
@@ -279,7 +290,7 @@ describe('renaming and deleting packing groups', () => {
       tripId: trip.id,
       name: 'Bag',
     })
-    const group = await createListCategory(tenant.scope, list.id, name)
+    const group = await createListCategory(tenant.scope, trip.id, list.id, name)
     return { trip, list, group }
   }
 
@@ -307,7 +318,7 @@ describe('renaming and deleting packing groups', () => {
 
   it('refuses a duplicate name case-insensitively', async () => {
     const { trip, list, group } = await seedGroup('Clothes')
-    await createListCategory(tenant.scope, list.id, 'Toiletries')
+    await createListCategory(tenant.scope, trip.id, list.id, 'Toiletries')
 
     const error = await captureError(() =>
       renameListCategory(tenant.scope, trip.id, group.id, 'TOILETRIES'),
@@ -357,4 +368,160 @@ describe('renaming and deleting packing groups', () => {
     expect(error).toMatchObject({ code: 'NOT_FOUND' })
     expect(await listPackingCategories(tenant.scope, list.id)).toHaveLength(1)
   })
+})
+
+describe('adding groups and items', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+
+  beforeEach(async () => {
+    harness = await createHarness({ ddl: 'migrations' })
+    tenant = await harness.seedTenant('adding')
+  })
+
+  afterEach(() => {
+    harness.close()
+  })
+
+  async function seedList() {
+    const trip = await createTrip(tenant.scope, { title: 'Trip' })
+    const list = await createList(tenant.scope, {
+      tripId: trip.id,
+      name: 'Bag',
+    })
+    return { trip, list }
+  }
+
+  function legacy(
+    tripId: string,
+    listId: string,
+    heading: string,
+    position = 0,
+  ): void {
+    harness.sqlite.exec(
+      `insert into packing_items (id, organization_id, trip_id, list_id, name, category, sort_order, is_done, created_at, updated_at)
+       values ('legacy-${position}', '${tenant.scope.ctx.organizationId}', '${tripId}', '${listId}', 'Socks', '${heading}', ${position}, 0, 0, 0)`,
+    )
+  }
+
+  it.each([
+    ['an empty name', '   '],
+    ['a name over 60 characters', 'x'.repeat(61)],
+    ['a name an old heading already has', ' CLOTHES '],
+  ])('writes nothing for %s', async (_label, name) => {
+    const { trip, list } = await seedList()
+    legacy(trip.id, list.id, 'Clothes')
+    const before = await listItems(tenant.scope, list.id)
+
+    await expect(
+      createListCategory(tenant.scope, trip.id, list.id, name),
+    ).rejects.toThrow()
+
+    expect(await listPackingCategories(tenant.scope, list.id)).toEqual([])
+    expect(await listItems(tenant.scope, list.id)).toEqual(before)
+  })
+
+  it('adopts a heading longer than a typed name may be, unchanged', async () => {
+    const { trip, list } = await seedList()
+    const heading = 'h'.repeat(120)
+    legacy(trip.id, list.id, heading)
+
+    await adoptListCategories(tenant.scope, trip.id, list.id)
+
+    const [group] = await listPackingCategories(tenant.scope, list.id)
+    expect(group?.name).toBe(heading)
+  })
+
+  it('leaves the rows alone on a second adoption', async () => {
+    const { trip, list } = await seedList()
+    legacy(trip.id, list.id, 'Clothes')
+    await adoptListCategories(tenant.scope, trip.id, list.id)
+    const adopted = await listItems(tenant.scope, list.id)
+    // An old stamp, so a rewrite inside the same clock tick still shows.
+    harness.sqlite.exec('update packing_categories set updated_at = 0')
+    const groups = await listPackingCategories(tenant.scope, list.id)
+
+    expect(await adoptListCategories(tenant.scope, trip.id, list.id)).toBe(0)
+    expect(await listItems(tenant.scope, list.id)).toEqual(adopted)
+    expect(await listPackingCategories(tenant.scope, list.id)).toEqual(groups)
+  })
+
+  it('adopts in first-row order, after the groups the list already has', async () => {
+    const { trip, list } = await seedList()
+    await packingCategoriesRepository.insert(tenant.scope, {
+      listId: list.id,
+      tripId: trip.id,
+      name: 'Documents',
+      sortOrder: 5,
+    })
+    legacy(trip.id, list.id, 'Toiletries')
+    legacy(trip.id, list.id, 'Clothes', 1)
+
+    await adoptListCategories(tenant.scope, trip.id, list.id)
+
+    const groups = await listPackingCategories(tenant.scope, list.id)
+    expect(groups.map((group) => group.name)).toEqual([
+      'Documents',
+      'Toiletries',
+      'Clothes',
+    ])
+  })
+
+  it('leaves one group per name after two overlapping adoptions', async () => {
+    const { trip, list } = await seedList()
+    legacy(trip.id, list.id, 'Clothes')
+
+    await Promise.all([
+      adoptListCategories(tenant.scope, trip.id, list.id),
+      adoptListCategories(tenant.scope, trip.id, list.id),
+    ])
+
+    const groups = await listPackingCategories(tenant.scope, list.id)
+    expect(groups.map((group) => group.name)).toEqual(['Clothes'])
+    const [item] = await listItems(tenant.scope, list.id)
+    expect(item.categoryId).toBe(groups[0]?.id)
+  })
+
+  it('accepts the 500th item and refuses the 501st', async () => {
+    const { trip, list } = await seedList()
+    for (let index = 0; index < 500; index += 1) {
+      await createListItem(tenant.scope, trip.id, {
+        listId: list.id,
+        name: `Item ${index}`,
+      })
+    }
+
+    const error = await captureError(() =>
+      createListItem(tenant.scope, trip.id, { listId: list.id, name: 'Extra' }),
+    )
+    expect(error).toMatchObject({ code: 'LIST_LIMIT' })
+    expect(await listItems(tenant.scope, list.id)).toHaveLength(500)
+  })
+
+  it.each(['list', 'trip'])(
+    'takes the groups with a deleted %s, on the migrated database',
+    async (what) => {
+      const { trip, list } = await seedList()
+      const group = await createListCategory(
+        tenant.scope,
+        trip.id,
+        list.id,
+        'Clothes',
+      )
+      await createListItem(tenant.scope, trip.id, {
+        listId: list.id,
+        name: 'Socks',
+        categoryId: group.id,
+      })
+
+      if (what === 'list') {
+        await deleteList(tenant.scope, list.id)
+      } else {
+        await deleteTrip(tenant.scope, trip.id)
+      }
+
+      expect(tableCount(harness, 'packing_categories')).toBe(0)
+      expect(tableCount(harness, 'packing_items')).toBe(0)
+    },
+  )
 })

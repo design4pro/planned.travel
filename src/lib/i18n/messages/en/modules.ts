@@ -506,8 +506,6 @@ const messages = {
   'lists.item.field.label': 'Item',
   'lists.item.field.placeholder': 'Passport',
   'field.category': 'Category',
-  'lists.item.field.categoryHint': 'Groups the list under a heading. Optional.',
-  'lists.item.field.categoryPlaceholder': 'Documents',
   'lists.item.field.priority': 'Priority',
   /**
    * The picker spells a priority out; the badge on a ticked-off row only has
@@ -572,9 +570,9 @@ const messages = {
   'lists.menu.untickAll': 'Untick everything',
   'lists.menu.reset': 'Reset for the next trip',
   'lists.menu.dragOrderLong': 'Switch to one order you can drag',
-  'lists.menu.groupAgain': 'Group by category again',
+  'lists.menu.groupAgain': 'Show in groups again',
   'lists.menu.dragOrder': 'Switch to one draggable order',
-  'lists.menu.groupByCategory': 'Group by category',
+  'lists.menu.groupByCategory': 'Show in groups',
   /**
    * Four whole sentences instead of one built from fragments. The board used to
    * concatenate `"{weight} packed"`, `" of a {limit} allowance"` and
@@ -597,6 +595,28 @@ const messages = {
   'lists.items.todoEmpty.body':
     'Every item on this list is ticked. Switch to “{label}” to see them.',
   'lists.category.other': 'Everything else',
+  'lists.group.add': 'Add a group',
+  'lists.group.addAria': 'Add a group to {list}',
+  'lists.group.dialog.addTitle': 'Add a group',
+  'lists.group.field.name': 'Group name',
+  'lists.group.field.namePlaceholder': 'Clothing',
+  'lists.group.error.name': 'A group name is 1 to 60 characters.',
+  'lists.group.error.duplicate':
+    'This list already has a group with that name.',
+  'lists.group.error.ceiling': 'A list holds up to {max} groups.',
+  'lists.item.error.ceiling': 'A list holds up to {max} items.',
+  'lists.group.toast.added': 'Group added',
+  'lists.group.toast.addFailed': 'The group was not added.',
+  'lists.group.toast.addFailedBody': 'Try again in a moment.',
+  'lists.group.empty': 'Nothing in this group yet',
+  'lists.group.addItem': 'Add an item to {name}',
+  'lists.item.field.group': 'Group',
+  'lists.item.field.groupHint':
+    'Optional. Items without one sit under “Everything else”.',
+  'lists.item.field.groupNone': 'No group',
+  'lists.item.field.groupLegacy':
+    'Now under “{heading}”, which is not a group yet.',
+  'lists.items.empty.viewerBody': 'Nothing has been added to this list yet.',
   'lists.dnd.fallbackName': 'the item',
   /**
    * The drag-and-drop screen reader announcements. `{name}` is the item, or
@@ -608,7 +628,7 @@ const messages = {
   'lists.menu.editItem': 'Edit item…',
   'lists.quickAdd.placeholder': 'Add an item and press Enter',
   'lists.quickAdd.aria': 'Add an item to this list',
-  'lists.quickAdd.detailsHint': 'Add with a weight, a category or an owner',
+  'lists.quickAdd.detailsHint': 'Add with a weight, a group or an owner',
   'lists.quickAdd.detailsAria': 'Add an item with all its details',
   'lists.show': 'Show',
   'lists.priority.high': 'High',
@@ -634,7 +654,7 @@ const messages = {
   },
 
   'lists.item.dialog.body':
-    'Everything except the name is optional — a weight makes the pack total real, and a category groups the list.',
+    'Everything except the name is optional — a weight makes the pack total real, and a group puts it under a heading.',
   'lists.template.dialogBody':
     'A template is a list you have saved before. Applying one copies it in as a new list on this trip — the original is left alone.',
 

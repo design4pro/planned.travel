@@ -393,9 +393,6 @@ const messages = {
   'lists.item.field.label': 'Element',
   'lists.item.field.placeholder': 'Passaport',
   'field.category': 'Categoria',
-  'lists.item.field.categoryHint':
-    'Agrupa la llista sota un encapçalament. Opcional.',
-  'lists.item.field.categoryPlaceholder': 'Documentació',
   'lists.item.field.priority': 'Prioritat',
   'lists.priorityChoice.high': 'Alta: no ho oblidis',
   'lists.priorityChoice.low': 'Baixa: si hi queda lloc',
@@ -456,9 +453,9 @@ const messages = {
   'lists.menu.untickAll': 'Desmarca-ho tot',
   'lists.menu.reset': 'Reinicia per al viatge següent',
   'lists.menu.dragOrderLong': 'Canvia a un ordre que puguis arrossegar',
-  'lists.menu.groupAgain': 'Torna a agrupar per categoria',
+  'lists.menu.groupAgain': 'Torna a mostrar per grups',
   'lists.menu.dragOrder': 'Canvia a un ordre arrossegable',
-  'lists.menu.groupByCategory': 'Agrupa per categoria',
+  'lists.menu.groupByCategory': 'Mostra per grups',
   'lists.weight.packed': '{weight} a la maleta',
   'lists.weight.packedOver': '{weight} a la maleta: per damunt del límit',
   'lists.weight.packedOf': '{weight} a la maleta de {limit} permesos',
@@ -474,6 +471,27 @@ const messages = {
   'lists.items.todoEmpty.body':
     'Tots els elements d’aquesta llista estan marcats. Canvia a «{label}» per veure’ls.',
   'lists.category.other': 'Tota la resta',
+  'lists.group.add': 'Afegeix un grup',
+  'lists.group.addAria': 'Afegeix un grup a {list}',
+  'lists.group.dialog.addTitle': 'Afegeix un grup',
+  'lists.group.field.name': 'Nom del grup',
+  'lists.group.field.namePlaceholder': 'Roba',
+  'lists.group.error.name': 'El nom d’un grup té entre 1 i 60 caràcters.',
+  'lists.group.error.duplicate': 'Aquesta llista ja té un grup amb aquest nom.',
+  'lists.group.error.ceiling': 'Una llista admet fins a {max} grups.',
+  'lists.item.error.ceiling': 'Una llista admet fins a {max} elements.',
+  'lists.group.toast.added': 'Grup afegit',
+  'lists.group.toast.addFailed': 'El grup no s’ha afegit.',
+  'lists.group.toast.addFailedBody': 'Torna-ho a provar d’aquí a un moment.',
+  'lists.group.empty': 'Encara no hi ha res en aquest grup',
+  'lists.group.addItem': 'Afegeix un element a {name}',
+  'lists.item.field.group': 'Grup',
+  'lists.item.field.groupHint':
+    'Opcional. Els elements sense grup queden a «Tota la resta».',
+  'lists.item.field.groupNone': 'Sense grup',
+  'lists.item.field.groupLegacy':
+    'Ara és a «{heading}», que encara no és un grup.',
+  'lists.items.empty.viewerBody': 'Encara no s’ha afegit res a aquesta llista.',
   'lists.dnd.fallbackName': 'aquest element',
   'lists.dnd.picked': '{name} agafat.',
   'lists.dnd.dropped': '{name} deixat. S’està desant el nou ordre.',
@@ -481,8 +499,7 @@ const messages = {
   'lists.menu.editItem': 'Edita l’element…',
   'lists.quickAdd.placeholder': 'Escriu un element i prem Retorn',
   'lists.quickAdd.aria': 'Afegeix un element a aquesta llista',
-  'lists.quickAdd.detailsHint':
-    'Afegeix amb un pes, una categoria o una persona',
+  'lists.quickAdd.detailsHint': 'Afegeix amb pes, grup o responsable',
   'lists.quickAdd.detailsAria': 'Afegeix un element amb tots els detalls',
   'lists.show': 'Mostra',
   'lists.priority.high': 'Alta',
@@ -507,7 +524,7 @@ const messages = {
   },
 
   'lists.item.dialog.body':
-    'Tot excepte el nom és opcional: un pes fa real el total de la maleta, i una categoria agrupa la llista.',
+    'Tot és opcional menys el nom: el pes fa que el total de la maleta sigui real i el grup posa l’element sota un encapçalament.',
   'lists.template.dialogBody':
     'Una plantilla és una llista que ja has desat. Aplicar-ne una la copia com a llista nova en aquest viatge: l’original es queda igual.',
 
