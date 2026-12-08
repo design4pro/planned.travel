@@ -469,6 +469,35 @@ const messages = {
   'lists.group.toast.added': 'Grup ditambahkan',
   'lists.group.toast.addFailed': 'Grup tidak ditambahkan.',
   'lists.group.toast.addFailedBody': 'Coba lagi sebentar lagi.',
+  'lists.group.dialog.renameTitle': 'Ganti nama grup ini',
+  'lists.group.dialog.save': 'Simpan nama',
+  'lists.group.menu.rename': 'Ganti nama grup…',
+  'lists.group.menu.delete': 'Hapus grup',
+  'lists.group.remove.title': 'Hapus “{name}”?',
+  'lists.group.remove.confirm': 'Hapus grup',
+  'lists.group.remove.body': {
+    other: '{count} barang di dalamnya tetap ada di daftar, tanpa grup.',
+  },
+  'lists.group.remove.bodyEmpty': 'Tidak ada isinya.',
+  'lists.group.toast.renamed': 'Nama grup diganti',
+  'lists.group.toast.removed': 'Grup dihapus',
+  'lists.group.toast.renameFailed':
+    'Nama baru tidak tersimpan. Grup tetap memakai nama lama.',
+  'lists.group.toast.renameFailedBody': 'Coba lagi sebentar lagi.',
+  'lists.group.toast.removeFailed':
+    'Grup tidak dihapus. Barangnya tetap di tempat semula.',
+  'lists.group.toast.removeFailedBody': 'Coba lagi sebentar lagi.',
+  'lists.group.legacy.body':
+    'Judul-judul ini belum bisa diganti nama atau dihapus.',
+  'lists.group.legacy.action': 'Jadikan grup',
+  'lists.group.legacy.actionAria': 'Jadikan grup judul-judul di {list}',
+  'lists.group.legacy.done':
+    'Sekarang Anda bisa mengganti nama, menghapus, dan memindahkan barang di antaranya.',
+  'lists.group.legacy.ceiling':
+    'Bersama grup yang sudah ada, ini akan melewati batas {max} grup.',
+  'lists.group.legacy.failed':
+    'Judul-judul tidak diubah. Tidak ada yang berubah.',
+  'lists.group.legacy.failedBody': 'Coba lagi sebentar lagi.',
   'lists.group.empty': 'Belum ada apa pun di grup ini',
   'lists.group.addItem': 'Tambah barang ke {name}',
   'lists.item.field.group': 'Grup',

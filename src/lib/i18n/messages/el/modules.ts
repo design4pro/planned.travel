@@ -477,6 +477,37 @@ const messages = {
   'lists.group.toast.added': 'Η ομάδα προστέθηκε',
   'lists.group.toast.addFailed': 'Η ομάδα δεν προστέθηκε.',
   'lists.group.toast.addFailedBody': 'Δοκιμάστε ξανά σε λίγο.',
+  'lists.group.dialog.renameTitle': 'Μετονομασία αυτής της ομάδας',
+  'lists.group.dialog.save': 'Αποθήκευση ονόματος',
+  'lists.group.menu.rename': 'Μετονομασία ομάδας…',
+  'lists.group.menu.delete': 'Διαγραφή ομάδας',
+  'lists.group.remove.title': 'Διαγραφή της «{name}»;',
+  'lists.group.remove.confirm': 'Διαγραφή ομάδας',
+  'lists.group.remove.body': {
+    one: 'Το {count} είδος της μένει στη λίστα, χωρίς ομάδα.',
+    other: 'Τα {count} είδη της μένουν στη λίστα, χωρίς ομάδα.',
+  },
+  'lists.group.remove.bodyEmpty': 'Δεν έχει τίποτα μέσα.',
+  'lists.group.toast.renamed': 'Η ομάδα μετονομάστηκε',
+  'lists.group.toast.removed': 'Η ομάδα διαγράφηκε',
+  'lists.group.toast.renameFailed':
+    'Το νέο όνομα δεν αποθηκεύτηκε. Η ομάδα κρατά το παλιό της όνομα.',
+  'lists.group.toast.renameFailedBody': 'Δοκιμάστε ξανά σε λίγο.',
+  'lists.group.toast.removeFailed':
+    'Η ομάδα δεν διαγράφηκε. Τα είδη της είναι εκεί που ήταν.',
+  'lists.group.toast.removeFailedBody': 'Δοκιμάστε ξανά σε λίγο.',
+  'lists.group.legacy.body':
+    'Αυτές οι επικεφαλίδες δεν μπορούν ακόμη να μετονομαστούν ή να διαγραφούν.',
+  'lists.group.legacy.action': 'Κάνε τες ομάδες',
+  'lists.group.legacy.actionAria':
+    'Μετατροπή των επικεφαλίδων της λίστας {list} σε ομάδες',
+  'lists.group.legacy.done':
+    'Τώρα μπορείς να τις μετονομάζεις, να τις διαγράφεις και να μετακινείς είδη ανάμεσά τους.',
+  'lists.group.legacy.ceiling':
+    'Μαζί με τις υπάρχουσες ομάδες θα ξεπερνούσαν το όριο των {max} ομάδων.',
+  'lists.group.legacy.failed':
+    'Οι επικεφαλίδες δεν μετατράπηκαν. Δεν άλλαξε τίποτα.',
+  'lists.group.legacy.failedBody': 'Δοκιμάστε ξανά σε λίγο.',
   'lists.group.empty': 'Δεν υπάρχει ακόμη τίποτα σε αυτή την ομάδα',
   'lists.group.addItem': 'Προσθήκη είδους στην ομάδα {name}',
   'lists.item.field.group': 'Ομάδα',

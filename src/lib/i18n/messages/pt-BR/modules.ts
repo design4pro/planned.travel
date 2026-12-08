@@ -481,6 +481,36 @@ const messages = {
   'lists.group.toast.added': 'Grupo adicionado',
   'lists.group.toast.addFailed': 'O grupo não foi adicionado.',
   'lists.group.toast.addFailedBody': 'Tente de novo daqui a pouco.',
+  'lists.group.dialog.renameTitle': 'Renomear este grupo',
+  'lists.group.dialog.save': 'Salvar nome',
+  'lists.group.menu.rename': 'Renomear grupo…',
+  'lists.group.menu.delete': 'Excluir grupo',
+  'lists.group.remove.title': 'Excluir “{name}”?',
+  'lists.group.remove.confirm': 'Excluir grupo',
+  'lists.group.remove.body': {
+    one: 'O {count} item dele continua na lista, sem grupo.',
+    many: 'Os {count} itens dele continuam na lista, sem grupo.',
+    other: 'Os {count} itens dele continuam na lista, sem grupo.',
+  },
+  'lists.group.remove.bodyEmpty': 'Não há nada nele.',
+  'lists.group.toast.renamed': 'Grupo renomeado',
+  'lists.group.toast.removed': 'Grupo excluído',
+  'lists.group.toast.renameFailed':
+    'O novo nome não foi salvo. O grupo mantém o nome antigo.',
+  'lists.group.toast.renameFailedBody': 'Tente de novo daqui a pouco.',
+  'lists.group.toast.removeFailed':
+    'O grupo não foi excluído. Os itens estão onde estavam.',
+  'lists.group.toast.removeFailedBody': 'Tente de novo daqui a pouco.',
+  'lists.group.legacy.body':
+    'Estes títulos ainda não podem ser renomeados nem excluídos.',
+  'lists.group.legacy.action': 'Transformar em grupos',
+  'lists.group.legacy.actionAria': 'Transformar em grupos os títulos de {list}',
+  'lists.group.legacy.done':
+    'Agora você pode renomeá-los, excluí-los e mover itens entre eles.',
+  'lists.group.legacy.ceiling':
+    'Junto com os grupos já existentes, eles passariam do limite de {max} grupos.',
+  'lists.group.legacy.failed': 'Os títulos não foram convertidos. Nada mudou.',
+  'lists.group.legacy.failedBody': 'Tente de novo daqui a pouco.',
   'lists.group.empty': 'Ainda não há nada neste grupo',
   'lists.group.addItem': 'Adicionar um item a {name}',
   'lists.item.field.group': 'Grupo',

@@ -483,6 +483,37 @@ const messages = {
   'lists.group.toast.added': 'Gruppe hinzugefügt',
   'lists.group.toast.addFailed': 'Die Gruppe wurde nicht hinzugefügt.',
   'lists.group.toast.addFailedBody': 'Versuch es gleich noch einmal.',
+  'lists.group.dialog.renameTitle': 'Diese Gruppe umbenennen',
+  'lists.group.dialog.save': 'Name speichern',
+  'lists.group.menu.rename': 'Gruppe umbenennen…',
+  'lists.group.menu.delete': 'Gruppe löschen',
+  'lists.group.remove.title': '„{name}“ löschen?',
+  'lists.group.remove.confirm': 'Gruppe löschen',
+  'lists.group.remove.body': {
+    one: 'Der {count} Eintrag darin bleibt ohne Gruppe auf der Liste.',
+    other: 'Die {count} Einträge darin bleiben ohne Gruppe auf der Liste.',
+  },
+  'lists.group.remove.bodyEmpty': 'Sie ist leer.',
+  'lists.group.toast.renamed': 'Gruppe umbenannt',
+  'lists.group.toast.removed': 'Gruppe gelöscht',
+  'lists.group.toast.renameFailed':
+    'Der neue Name wurde nicht gespeichert. Die Gruppe behält ihren alten Namen.',
+  'lists.group.toast.renameFailedBody': 'Versuch es gleich noch einmal.',
+  'lists.group.toast.removeFailed':
+    'Die Gruppe wurde nicht gelöscht. Ihre Einträge sind, wo sie waren.',
+  'lists.group.toast.removeFailedBody': 'Versuch es gleich noch einmal.',
+  'lists.group.legacy.body':
+    'Diese Überschriften lassen sich noch nicht umbenennen oder löschen.',
+  'lists.group.legacy.action': 'In Gruppen umwandeln',
+  'lists.group.legacy.actionAria':
+    'Überschriften in {list} in Gruppen umwandeln',
+  'lists.group.legacy.done':
+    'Jetzt kannst du sie umbenennen, löschen und Einträge zwischen ihnen verschieben.',
+  'lists.group.legacy.ceiling':
+    'Zusammen mit den vorhandenen Gruppen würden diese die Grenze von {max} Gruppen überschreiten.',
+  'lists.group.legacy.failed':
+    'Die Überschriften wurden nicht umgewandelt. Nichts hat sich geändert.',
+  'lists.group.legacy.failedBody': 'Versuch es gleich noch einmal.',
   'lists.group.empty': 'In dieser Gruppe ist noch nichts',
   'lists.group.addItem': 'Eintrag zu {name} hinzufügen',
   'lists.item.field.group': 'Gruppe',

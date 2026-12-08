@@ -37,6 +37,9 @@ const EN: Catalogue = {
 }
 
 vi.mock('#/server/fns/lists', () => ({
+  adoptListCategoriesFn: vi.fn(),
+  deleteListCategoryFn: vi.fn(),
+  renameListCategoryFn: vi.fn(),
   createListItemFn: vi.fn(),
   createListCategoryFn: vi.fn(),
   deleteListFn: vi.fn(),

@@ -33,6 +33,9 @@ const EN: Catalogue = {
 }
 
 vi.mock('#/server/fns/lists', () => ({
+  adoptListCategoriesFn: vi.fn(),
+  deleteListCategoryFn: vi.fn(),
+  renameListCategoryFn: vi.fn(),
   createListCategoryFn: vi.fn(),
   createListItemFn: vi.fn(),
   deleteListFn: vi.fn(),
@@ -141,8 +144,9 @@ describe('packing groups on the board', () => {
   it('marks an old heading, and only that one, as not a group yet', () => {
     mount(packing({ items: [row({ id: '1', category: 'Snacks' })] }))
 
-    expect(heading(/Snacks/u).getAttribute('data-part')).toBe('category-legacy')
-    expect(heading(/Toiletries/u).getAttribute('data-part')).toBeNull()
+    const legacy = '[data-part="category-legacy"]'
+    expect(heading(/Snacks/u).closest(legacy)).not.toBeNull()
+    expect(heading(/Toiletries/u).closest(legacy)).toBeNull()
   })
 
   it('refuses a name already taken by a group or an old heading', () => {

@@ -484,6 +484,38 @@ const messages = {
   'lists.group.toast.added': 'Группа добавлена',
   'lists.group.toast.addFailed': 'Не удалось добавить группу.',
   'lists.group.toast.addFailedBody': 'Повторите попытку чуть позже.',
+  'lists.group.dialog.renameTitle': 'Переименовать эту группу',
+  'lists.group.dialog.save': 'Сохранить название',
+  'lists.group.menu.rename': 'Переименовать группу…',
+  'lists.group.menu.delete': 'Удалить группу',
+  'lists.group.remove.title': 'Удалить «{name}»?',
+  'lists.group.remove.confirm': 'Удалить группу',
+  'lists.group.remove.body': {
+    one: '{count} позиция из неё останется в списке без группы.',
+    few: '{count} позиции из неё останутся в списке без группы.',
+    many: '{count} позиций из неё останутся в списке без группы.',
+    other: '{count} позиции из неё останутся в списке без группы.',
+  },
+  'lists.group.remove.bodyEmpty': 'В ней ничего нет.',
+  'lists.group.toast.renamed': 'Группа переименована',
+  'lists.group.toast.removed': 'Группа удалена',
+  'lists.group.toast.renameFailed':
+    'Новое название не сохранилось. У группы осталось старое.',
+  'lists.group.toast.renameFailedBody': 'Повторите попытку чуть позже.',
+  'lists.group.toast.removeFailed':
+    'Не удалось удалить группу. Её позиции остались на месте.',
+  'lists.group.toast.removeFailedBody': 'Повторите попытку чуть позже.',
+  'lists.group.legacy.body':
+    'Эти заголовки пока нельзя переименовать или удалить.',
+  'lists.group.legacy.action': 'Сделать группами',
+  'lists.group.legacy.actionAria': 'Сделать группами заголовки списка {list}',
+  'lists.group.legacy.done':
+    'Теперь их можно переименовывать, удалять и переносить между ними позиции.',
+  'lists.group.legacy.ceiling':
+    'Вместе с уже существующими группами они превысят предел в {max} групп.',
+  'lists.group.legacy.failed':
+    'Не удалось преобразовать заголовки. Ничего не изменилось.',
+  'lists.group.legacy.failedBody': 'Повторите попытку чуть позже.',
   'lists.group.empty': 'В этой группе пока ничего нет',
   'lists.group.addItem': 'Добавить позицию в группу {name}',
   'lists.item.field.group': 'Группа',

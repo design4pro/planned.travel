@@ -486,6 +486,38 @@ const messages = {
   'lists.group.toast.added': 'Dodano grupę',
   'lists.group.toast.addFailed': 'Nie udało się dodać grupy.',
   'lists.group.toast.addFailedBody': 'Spróbuj ponownie za chwilę.',
+  'lists.group.dialog.renameTitle': 'Zmień nazwę tej grupy',
+  'lists.group.dialog.save': 'Zapisz nazwę',
+  'lists.group.menu.rename': 'Zmień nazwę grupy…',
+  'lists.group.menu.delete': 'Usuń grupę',
+  'lists.group.remove.title': 'Usunąć „{name}”?',
+  'lists.group.remove.confirm': 'Usuń grupę',
+  'lists.group.remove.body': {
+    one: '{count} pozycja z tej grupy zostanie na liście, bez grupy.',
+    few: '{count} pozycje z tej grupy zostaną na liście, bez grupy.',
+    many: '{count} pozycji z tej grupy zostanie na liście, bez grupy.',
+    other: '{count} pozycji z tej grupy zostanie na liście, bez grupy.',
+  },
+  'lists.group.remove.bodyEmpty': 'Nic w niej nie ma.',
+  'lists.group.toast.renamed': 'Zmieniono nazwę grupy',
+  'lists.group.toast.removed': 'Usunięto grupę',
+  'lists.group.toast.renameFailed':
+    'Nowa nazwa się nie zapisała. Grupa zachowuje starą nazwę.',
+  'lists.group.toast.renameFailedBody': 'Spróbuj ponownie za chwilę.',
+  'lists.group.toast.removeFailed':
+    'Nie udało się usunąć grupy. Jej pozycje są tam, gdzie były.',
+  'lists.group.toast.removeFailedBody': 'Spróbuj ponownie za chwilę.',
+  'lists.group.legacy.body':
+    'Tych nagłówków nie można jeszcze zmienić ani usunąć.',
+  'lists.group.legacy.action': 'Zamień je w grupy',
+  'lists.group.legacy.actionAria': 'Zamień nagłówki na liście {list} w grupy',
+  'lists.group.legacy.done':
+    'Teraz możesz zmieniać ich nazwy, usuwać je i przenosić między nimi pozycje.',
+  'lists.group.legacy.ceiling':
+    'Razem z istniejącymi grupami przekroczyłyby limit {max} grup.',
+  'lists.group.legacy.failed':
+    'Nie udało się zamienić nagłówków. Nic się nie zmieniło.',
+  'lists.group.legacy.failedBody': 'Spróbuj ponownie za chwilę.',
   'lists.group.empty': 'W tej grupie nic jeszcze nie ma',
   'lists.group.addItem': 'Dodaj pozycję do grupy {name}',
   'lists.item.field.group': 'Grupa',

@@ -475,6 +475,36 @@ const messages = {
   'lists.group.toast.added': 'Groep toegevoegd',
   'lists.group.toast.addFailed': 'De groep is niet toegevoegd.',
   'lists.group.toast.addFailedBody': 'Probeer het zo nog eens.',
+  'lists.group.dialog.renameTitle': 'Deze groep hernoemen',
+  'lists.group.dialog.save': 'Naam opslaan',
+  'lists.group.menu.rename': 'Groep hernoemen…',
+  'lists.group.menu.delete': 'Groep verwijderen',
+  'lists.group.remove.title': '‘{name}’ verwijderen?',
+  'lists.group.remove.confirm': 'Groep verwijderen',
+  'lists.group.remove.body': {
+    one: 'Het {count} item erin blijft op de lijst staan, zonder groep.',
+    other: 'De {count} items erin blijven op de lijst staan, zonder groep.',
+  },
+  'lists.group.remove.bodyEmpty': 'Er zit niets in.',
+  'lists.group.toast.renamed': 'Groep hernoemd',
+  'lists.group.toast.removed': 'Groep verwijderd',
+  'lists.group.toast.renameFailed':
+    'De nieuwe naam is niet opgeslagen. De groep houdt de oude naam.',
+  'lists.group.toast.renameFailedBody': 'Probeer het zo nog eens.',
+  'lists.group.toast.removeFailed':
+    'De groep is niet verwijderd. De items staan waar ze stonden.',
+  'lists.group.toast.removeFailedBody': 'Probeer het zo nog eens.',
+  'lists.group.legacy.body':
+    'Deze kopjes kunnen nog niet worden hernoemd of verwijderd.',
+  'lists.group.legacy.action': 'Maak er groepen van',
+  'lists.group.legacy.actionAria': 'Maak groepen van de kopjes in {list}',
+  'lists.group.legacy.done':
+    'Nu kun je ze hernoemen, verwijderen en items ertussen verplaatsen.',
+  'lists.group.legacy.ceiling':
+    'Samen met de groepen die er al zijn, zouden deze de limiet van {max} groepen overschrijden.',
+  'lists.group.legacy.failed':
+    'De kopjes zijn niet omgezet. Er is niets veranderd.',
+  'lists.group.legacy.failedBody': 'Probeer het zo nog eens.',
   'lists.group.empty': 'Nog niets in deze groep',
   'lists.group.addItem': 'Item toevoegen aan {name}',
   'lists.item.field.group': 'Groep',

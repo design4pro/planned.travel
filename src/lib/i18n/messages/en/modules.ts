@@ -608,6 +608,35 @@ const messages = {
   'lists.group.toast.added': 'Group added',
   'lists.group.toast.addFailed': 'The group was not added.',
   'lists.group.toast.addFailedBody': 'Try again in a moment.',
+  'lists.group.dialog.renameTitle': 'Rename this group',
+  'lists.group.dialog.save': 'Save name',
+  'lists.group.menu.rename': 'Rename group…',
+  'lists.group.menu.delete': 'Delete group',
+  'lists.group.remove.title': 'Delete “{name}”?',
+  'lists.group.remove.confirm': 'Delete group',
+  'lists.group.remove.body': {
+    one: 'The {count} item in it stays on the list, without a group.',
+    other: 'The {count} items in it stay on the list, without a group.',
+  },
+  'lists.group.remove.bodyEmpty': 'It has nothing in it.',
+  'lists.group.toast.renamed': 'Group renamed',
+  'lists.group.toast.removed': 'Group deleted',
+  'lists.group.toast.renameFailed':
+    'The new name did not save. The group keeps its old name.',
+  'lists.group.toast.renameFailedBody': 'Try again in a moment.',
+  'lists.group.toast.removeFailed':
+    'The group was not deleted. Its items are where they were.',
+  'lists.group.toast.removeFailedBody': 'Try again in a moment.',
+  'lists.group.legacy.body': "These headings can't be renamed or deleted yet.",
+  'lists.group.legacy.action': 'Make them groups',
+  'lists.group.legacy.actionAria': 'Make the headings in {list} groups',
+  'lists.group.legacy.done':
+    'Now you can rename them, delete them and move items between them.',
+  'lists.group.legacy.ceiling':
+    'Together with the groups already here these would pass the limit of {max} groups.',
+  'lists.group.legacy.failed':
+    'The headings were not converted. Nothing changed.',
+  'lists.group.legacy.failedBody': 'Try again in a moment.',
   'lists.group.empty': 'Nothing in this group yet',
   'lists.group.addItem': 'Add an item to {name}',
   'lists.item.field.group': 'Group',

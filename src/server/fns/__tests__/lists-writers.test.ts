@@ -13,6 +13,7 @@ import {
   addTripMember,
   archiveTrip,
   createList,
+  packingItemsRepository,
   createListItem,
   createTemplate,
   createTrip,
@@ -63,6 +64,7 @@ interface Target {
   readonly tripId: string
   readonly listId: string
   readonly itemId: string
+  readonly categoryId: string
 }
 
 const listFields = {
@@ -104,6 +106,13 @@ const payloads: Record<string, (target: Target) => object> = {
     listId,
     name: 'Toiletries',
   }),
+  renameListCategoryFn: ({ tripId, categoryId }) => ({
+    tripId,
+    categoryId,
+    name: 'Renamed',
+  }),
+  deleteListCategoryFn: ({ tripId, categoryId }) => ({ tripId, categoryId }),
+  adoptListCategoriesFn: ({ tripId, listId }) => ({ tripId, listId }),
   setListItemsDoneFn: ({ tripId, itemId }) => ({
     tripId,
     itemIds: [itemId],
@@ -137,7 +146,17 @@ async function seedTrip(title: string): Promise<Target> {
     listId: list.id,
     name: title,
   })
-  return { tripId: trip.id, listId: list.id, itemId: item.id }
+  const group = await createListCategory(owner, trip.id, list.id, 'Seeded')
+  // An old heading, so a refused conversion has something it could have written.
+  await packingItemsRepository.requireUpdate(owner, item.id, {
+    category: 'Old heading',
+  })
+  return {
+    tripId: trip.id,
+    listId: list.id,
+    itemId: item.id,
+    categoryId: group.id,
+  }
 }
 
 /** Every stored list, group and item of both trips. */

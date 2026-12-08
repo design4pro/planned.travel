@@ -194,6 +194,8 @@ import {
   packingCategoriesRepository,
   packingCategoryMembersRepository,
   adoptListCategories,
+  deleteListCategory,
+  renameListCategory,
   reorderListItems,
   requireTripItems,
   updateListItem,
@@ -1960,6 +1962,15 @@ describe('tenant isolation', () => {
         () => createListCategory(scope, second.id, alpha.listId, 'Mine'),
         () => adoptListCategories(scope, alpha.tripId, list.id),
         () => adoptListCategories(scope, second.id, alpha.listId),
+        () => adoptListCategories(scope, alpha.tripId, beta.listId),
+        () => renameListCategory(scope, alpha.tripId, group.id, 'Mine'),
+        () =>
+          renameListCategory(scope, second.id, alpha.listCategoryId, 'Mine'),
+        () =>
+          renameListCategory(scope, alpha.tripId, beta.listCategoryId, 'Mine'),
+        () => deleteListCategory(scope, alpha.tripId, group.id),
+        () => deleteListCategory(scope, second.id, alpha.listCategoryId),
+        () => deleteListCategory(scope, alpha.tripId, beta.listCategoryId),
         // Create and edit, with and without the group field.
         () =>
           createListItem(scope, alpha.tripId, { listId: list.id, name: 'No' }),

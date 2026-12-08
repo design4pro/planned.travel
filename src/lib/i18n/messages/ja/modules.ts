@@ -458,6 +458,37 @@ const messages = {
   'lists.group.toast.added': 'グループを追加しました',
   'lists.group.toast.addFailed': 'グループを追加できませんでした。',
   'lists.group.toast.addFailedBody': '少し待ってからもう一度お試しください。',
+  'lists.group.dialog.renameTitle': 'このグループの名前を変更',
+  'lists.group.dialog.save': '名前を保存',
+  'lists.group.menu.rename': 'グループ名を変更…',
+  'lists.group.menu.delete': 'グループを削除',
+  'lists.group.remove.title': '「{name}」を削除しますか？',
+  'lists.group.remove.confirm': 'グループを削除',
+  'lists.group.remove.body': {
+    other: '中の項目{count}件は、グループなしでリストに残ります。',
+  },
+  'lists.group.remove.bodyEmpty': '中には何もありません。',
+  'lists.group.toast.renamed': 'グループ名を変更しました',
+  'lists.group.toast.removed': 'グループを削除しました',
+  'lists.group.toast.renameFailed':
+    '新しい名前を保存できませんでした。グループは元の名前のままです。',
+  'lists.group.toast.renameFailedBody':
+    '少し待ってからもう一度お試しください。',
+  'lists.group.toast.removeFailed':
+    'グループを削除できませんでした。項目は元のままです。',
+  'lists.group.toast.removeFailedBody':
+    '少し待ってからもう一度お試しください。',
+  'lists.group.legacy.body':
+    'これらの見出しはまだ名前の変更も削除もできません。',
+  'lists.group.legacy.action': 'グループにする',
+  'lists.group.legacy.actionAria': '{list}の見出しをグループにする',
+  'lists.group.legacy.done':
+    '名前の変更や削除、グループ間の項目の移動ができるようになりました。',
+  'lists.group.legacy.ceiling':
+    'すでにあるグループと合わせると、上限の{max}個を超えます。',
+  'lists.group.legacy.failed':
+    '見出しを変換できませんでした。何も変わっていません。',
+  'lists.group.legacy.failedBody': '少し待ってからもう一度お試しください。',
   'lists.group.empty': 'このグループにはまだ何もありません',
   'lists.group.addItem': '{name}に項目を追加',
   'lists.item.field.group': 'グループ',
