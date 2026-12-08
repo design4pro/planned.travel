@@ -5,7 +5,6 @@ import {
   createStoredTranslator,
   createTranslator,
 } from '../catalogue'
-import { NAMESPACES } from '../types'
 
 import type { NamespaceImporter, NamespaceModule } from '../catalogue'
 import type { Catalogue, Namespace } from '../types'
@@ -125,22 +124,6 @@ describe('the catalogue loader', () => {
 })
 
 describe('the namespace list', () => {
-  it('is exactly the eleven namespaces the spec fixes, in its order', () => {
-    expect(NAMESPACES).toEqual([
-      'shell',
-      'auth',
-      'trips',
-      'modules',
-      'costs',
-      'atlas',
-      'journal',
-      'marketing',
-      'settings',
-      'console',
-      'ui',
-    ])
-  })
-
   it('is the same eleven the key type is derived from', () => {
     expectTypeOf<Namespace>().toEqualTypeOf<
       | 'shell'

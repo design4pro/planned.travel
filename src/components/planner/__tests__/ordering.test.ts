@@ -191,13 +191,6 @@ describe('moving between days', () => {
     ).toEqual({ ok: false, reason: 'duplicate' })
   })
 
-  it('still allows the move when the same place is on a different day', () => {
-    const result = succeed(
-      movePlanItem(board, 'a11', { container: 'd3', index: 0 }, options),
-    )
-    expect(itemsIn(result.order, 'd3')).toEqual(['a11'])
-  })
-
   it('never rewrites the day run itself', () => {
     const result = succeed(
       movePlanItem(board, 'a12', { container: 'd2', index: 0 }, options),

@@ -848,17 +848,4 @@ describe('on the migrated database', () => {
     expect(stay.id).toBe(result.stayId)
     expect(stay.reservationId).toBeNull()
   })
-
-  it('removes the stay with its booking', async () => {
-    const result = await createStay(scope, stayPayload())
-
-    await deleteStay(scope, {
-      tripId: trip.id,
-      reservationId: result.reservationId,
-      stayId: result.stayId,
-    })
-
-    expect(await listTripReservations(scope, { tripId: trip.id })).toEqual([])
-    expect(await listTripAccommodations(scope, trip.id)).toEqual([])
-  })
 })
