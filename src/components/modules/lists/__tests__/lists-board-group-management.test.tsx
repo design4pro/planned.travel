@@ -184,6 +184,24 @@ describe('renaming a group', () => {
     )
   })
 
+  it('moves focus on when the refused group turns out to be deleted', async () => {
+    vi.mocked(renameListCategoryFn).mockRejectedValue(new Error('gone'))
+    const view = mount(packing())
+    await choose('Toiletries', 'Rename group…')
+
+    type('Wash bag')
+    await closed()
+    await waitFor(() =>
+      expect(document.activeElement).toBe(menuOf('Toiletries')),
+    )
+    await waitFor(() => expect(invalidate).toHaveBeenCalled())
+    view.reload(packing({ categories: [CLOTHES], items: [row({ id: '1' })] }))
+
+    await waitFor(() =>
+      expect(document.activeElement).toBe(heading(/Clothes/u)),
+    )
+  })
+
   it('refuses a taken name in the field, a group’s or an old heading’s', async () => {
     mount(packing({ items: [row({ id: '1', category: 'Snacks' })] }))
     await choose('Toiletries', 'Rename group…')

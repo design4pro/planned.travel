@@ -31,6 +31,8 @@ interface Target {
 /** Focus that has to wait for the list to reload. */
 type Awaited =
   | { readonly kind: 'removed'; readonly target: Target }
+  /** A refused rename: the reload may show that the group was deleted elsewhere. */
+  | { readonly kind: 'refused'; readonly target: Target }
   | { readonly kind: 'adopted'; readonly name: string }
 
 export interface GroupManagement {
@@ -122,13 +124,19 @@ export function useGroupManagement({
     if (awaited === null || handled.current === awaited) {
       return
     }
-    if (awaited.kind === 'removed') {
+    if (awaited.kind !== 'adopted') {
       const { categoryId, neighbours } = awaited.target
       if (list.categories.some((category) => category.id === categoryId)) {
         return
       }
       handled.current = awaited
-      focusHeading(neighbours)
+      // After a refusal the reader may already be elsewhere; only lost focus is placed.
+      if (
+        awaited.kind === 'removed' ||
+        document.activeElement === document.body
+      ) {
+        focusHeading(neighbours)
+      }
       return
     }
     const group = list.categories.find(
@@ -199,11 +207,18 @@ export function useGroupManagement({
           }}
           onCloseAutoFocus={closeDialog}
           onSubmit={(name) => {
-            const { categoryId } = renaming
+            const target = renaming
+            const { categoryId } = target
             setRenaming(null)
-            void renames.claim([[categoryId, name]], () =>
-              renameAction.run({ data: { tripId, categoryId, name } }),
-            )
+            void renames.claim([[categoryId, name]], async () => {
+              const result = await renameAction.run({
+                data: { tripId, categoryId, name },
+              })
+              if (result === null) {
+                setAwaited({ kind: 'refused', target })
+              }
+              return result
+            })
           }}
         />
       )}
