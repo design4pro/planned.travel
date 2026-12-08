@@ -446,7 +446,7 @@ each row whose feature has merged or file its follow-up issue; file the review-r
 
 ## Verification
 
-- The gate in `validation.commands` (`.ai/agentic.config.json`) on each ticket's last commit.
+- The checks (`pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`) on each ticket's last commit.
 - **Unit.** Each test sits with the module that owns the behaviour (`src/routes/**/*.test.ts` runs in the `server` project, `*.test.tsx` in `ui`).
   `-ui/__tests__/article-body.test.tsx` - each block kind renders its role and accessible name; a `callout` is `role="note"` with
   `aria-live="off"`; a `shortcut` renders one `Kbd` per key with its text name ("Shift", "Enter" in the accessible text, no glyphs); the
@@ -468,7 +468,7 @@ each row whose feature has merged or file its follow-up issue; file the review-r
   with its way back.
   `watchConsole` attached before navigation; no addition to the tolerated console warnings; no `toHaveScreenshot`. Run:
   `PLAYWRIGHT_BASE_URL=http://localhost:$PORT pnpm exec playwright test --project=setup` then the same with `e2e/journeys.spec.ts -g help`
-  (port from `bash .ai/scripts/e2e.sh` / `test-env-up.sh`; exit 75 is "not executed, environment").
+  (port per `docs/testing/e2e.md`).
 - **Review evidence:** the blind A/B pair from `scripts/visual/capture.mjs` (`PT_SERVER_TODAY=2026-08-20`, `--auth`) for `/help` and one
   article at 360x800, 1280x900 and 2560x1440, light and dark (twelve frames), plus `--click` of the Contents button at 360px, a filter with no
   match, an anchor hovered, and `ar`. `capture.mjs` pins `en-GB` and has no locale flag, so the `ar` frames are made by setting the demo account's

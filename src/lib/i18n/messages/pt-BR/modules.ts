@@ -429,6 +429,8 @@ const messages = {
   'lists.toast.resetFailed': 'A lista não foi zerada',
   'lists.toast.tickFailed': 'A marcação não foi salva',
   'lists.toast.tickFailedBody': 'O item voltou ao que era.',
+  'lists.toast.tickPartlyFailedBody':
+    'Só alguns itens foram salvos. Os demais continuam como estavam.',
   'lists.toast.assignFailed': 'A atribuição não foi salva',
   'lists.toast.orderFailed': 'A nova ordem não foi salva',
   'lists.toast.orderFailedBody': 'A lista voltou ao que era.',
@@ -485,6 +487,16 @@ const messages = {
   'lists.group.dialog.save': 'Salvar nome',
   'lists.group.menu.rename': 'Renomear grupo…',
   'lists.group.menu.delete': 'Excluir grupo',
+  'lists.group.menu.up': 'Mover para cima',
+  'lists.group.menu.down': 'Mover para baixo',
+  'lists.group.menu.tickAll': 'Marcar tudo neste grupo',
+  'lists.group.menu.untickAll': 'Desmarcar tudo neste grupo',
+  'lists.group.toast.moved':
+    '{name} agora está na posição {position} de {total}',
+  'lists.group.toast.reorderFailed':
+    'Essa ordem não foi salva. Os grupos continuam como estavam.',
+  'lists.group.toast.reorderFailedBody': 'Tente de novo daqui a pouco.',
+  'lists.group.toggle': 'Itens de {name}',
   'lists.group.remove.title': 'Excluir “{name}”?',
   'lists.group.remove.confirm': 'Excluir grupo',
   'lists.group.remove.body': {
@@ -506,7 +518,7 @@ const messages = {
   'lists.group.legacy.action': 'Transformar em grupos',
   'lists.group.legacy.actionAria': 'Transformar em grupos os títulos de {list}',
   'lists.group.legacy.done':
-    'Agora você pode renomeá-los, excluí-los e mover itens entre eles.',
+    'Agora você pode renomeá-los, excluí-los, recolhê-los e mover itens entre eles.',
   'lists.group.legacy.ceiling':
     'Junto com os grupos já existentes, eles passariam do limite de {max} grupos.',
   'lists.group.legacy.failed': 'Os títulos não foram convertidos. Nada mudou.',
@@ -1439,7 +1451,7 @@ const messages = {
     'Guarda um local do mapa, de outra viagem ou de uma recomendação para o adicionar a esta coleção.',
   'collections.filtered.title': 'Nada corresponde a esse filtro',
   'collections.filtered.body':
-    'Experimenta outro estado ou remove o filtro de etiqueta.',
+    'Experimenta outro estado ou remove as etiquetas pelas quais estás a filtrar.',
   'collections.filtered.reset': 'Redefinir filtros',
   'collections.filtered.showing': {
     one: 'Locais guardados visíveis: {count}',
@@ -1449,6 +1461,76 @@ const messages = {
   'collections.filters.statusGroup': 'Filtrar por estado',
   'collections.labels.filterGroup': 'Filtrar por etiqueta',
   'collections.labels.panel': 'Etiquetas desta coleção',
+  'collections.filtered.hidden': {
+    one: 'Locais guardados ocultos pelo filtro: {count}',
+    many: 'Locais guardados ocultos pelo filtro: {count}',
+    other: 'Locais guardados ocultos pelo filtro: {count}',
+  },
+  'collections.labels.manage': 'Gerir etiquetas',
+  'collections.labels.count': {
+    one: '{count} etiqueta',
+    many: '{count} de etiquetas',
+    other: '{count} etiquetas',
+  },
+  'collections.manager.title': 'Etiquetas',
+  'collections.manager.description': {
+    one: 'Agrupa os locais desta coleção. Máximo de etiquetas por local: {count}.',
+    many: 'Agrupa os locais desta coleção. Máximo de etiquetas por local: {count}.',
+    other:
+      'Agrupa os locais desta coleção. Máximo de etiquetas por local: {count}.',
+  },
+  'collections.manager.empty.title': 'Ainda não há etiquetas',
+  'collections.manager.empty.body':
+    'Uma etiqueta é uma palavra tua, como «brunch» ou «dia de chuva», que podes pôr em qualquer local.',
+  'collections.manager.name': 'Nome da etiqueta',
+  'collections.manager.colour': 'Cor',
+  'collections.manager.add': 'Adicionar etiqueta',
+  'collections.manager.rename': 'Mudar o nome de {name}',
+  'collections.manager.save': 'Salvar',
+  'collections.manager.cancel': 'Cancelar',
+  'collections.manager.colourOf': 'Cor de {name}',
+  'collections.manager.duplicate':
+    'Já existe uma etiqueta com esse nome nesta coleção.',
+  'collections.manager.limit': {
+    one: 'Esta coleção já tem o máximo de etiquetas: {count}.',
+    many: 'Esta coleção já tem o máximo de etiquetas: {count}.',
+    other: 'Esta coleção já tem o máximo de etiquetas: {count}.',
+  },
+  'collections.manager.deleteLabel': 'Eliminar {name}',
+  'collections.manager.deleteBody': {
+    one: '{name}: locais guardados com esta etiqueta: {count}. Ao eliminá-la, é removida desses locais; os locais mantêm-se.',
+    many: '{name}: locais guardados com esta etiqueta: {count}. Ao eliminá-la, é removida desses locais; os locais mantêm-se.',
+    other:
+      '{name}: locais guardados com esta etiqueta: {count}. Ao eliminá-la, é removida desses locais; os locais mantêm-se.',
+  },
+  'collections.manager.deleteConfirm': 'Eliminar etiqueta',
+  'collections.manager.deleteCancel': 'Manter etiqueta',
+  'collections.manager.saved': 'Etiqueta guardada',
+  'collections.manager.deleted': 'Etiqueta eliminada',
+  'collections.manager.error':
+    'Não foi possível confirmar a alteração da etiqueta. Verifica as etiquetas antes de tentar novamente.',
+  'collections.manager.retry': 'Tentar de novo',
+  'collections.manager.nameRequired': 'Dá um nome à etiqueta.',
+  'collections.manager.nameTooLong': {
+    one: 'Comprimento máximo do nome da etiqueta em caracteres: {count}',
+    many: 'Comprimento máximo do nome da etiqueta em caracteres: {count}',
+    other: 'Comprimento máximo do nome da etiqueta em caracteres: {count}',
+  },
+  'collections.placeLabels.button': 'Etiquetas',
+  'collections.placeLabels.trigger': 'Etiquetas de {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} já não corresponde ao filtro de etiquetas e está oculto',
+  'collections.placeLabels.none':
+    'Ainda não há etiquetas. Cria uma em «Gerir etiquetas».',
+  'collections.placeLabels.full': {
+    one: 'Máximo de etiquetas por local: {count}.',
+    many: 'Máximo de etiquetas por local: {count}.',
+    other: 'Máximo de etiquetas por local: {count}.',
+  },
+  'collections.placeLabels.saved': 'Etiquetas de {place} atualizadas',
+  'collections.placeLabels.error':
+    'Não foi possível confirmar as etiquetas de {place}. Verifica-as antes de tentar novamente.',
+  'collections.placeLabels.retry': 'Tentar de novo',
   'collections.card.noLocation': 'Localização não registada',
   'collections.card.noPrice': 'Preço não indicado',
   'collections.card.website': 'Sítio web',

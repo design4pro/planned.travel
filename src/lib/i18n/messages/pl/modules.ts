@@ -434,6 +434,8 @@ const messages = {
   'lists.toast.resetFailed': 'Lista nie została wyczyszczona',
   'lists.toast.tickFailed': 'Odhaczenie nie zapisało się',
   'lists.toast.tickFailedBody': 'Pozycja wróciła do poprzedniego stanu.',
+  'lists.toast.tickPartlyFailedBody':
+    'Zapisała się tylko część pozycji. Reszta jest taka jak przedtem.',
   'lists.toast.assignFailed': 'Przypisanie nie zapisało się',
   'lists.toast.orderFailed': 'Nowa kolejność nie zapisała się',
   'lists.toast.orderFailedBody': 'Lista wróciła do poprzedniego stanu.',
@@ -490,6 +492,16 @@ const messages = {
   'lists.group.dialog.save': 'Zapisz nazwę',
   'lists.group.menu.rename': 'Zmień nazwę grupy…',
   'lists.group.menu.delete': 'Usuń grupę',
+  'lists.group.menu.up': 'Przenieś w górę',
+  'lists.group.menu.down': 'Przenieś w dół',
+  'lists.group.menu.tickAll': 'Odhacz wszystko w tej grupie',
+  'lists.group.menu.untickAll': 'Odznacz wszystko w tej grupie',
+  'lists.group.toast.moved':
+    'Grupa {name} jest teraz na pozycji {position} z {total}',
+  'lists.group.toast.reorderFailed':
+    'Ta kolejność się nie zapisała. Grupy są tak, jak były.',
+  'lists.group.toast.reorderFailedBody': 'Spróbuj ponownie za chwilę.',
+  'lists.group.toggle': 'Pozycje w grupie {name}',
   'lists.group.remove.title': 'Usunąć „{name}”?',
   'lists.group.remove.confirm': 'Usuń grupę',
   'lists.group.remove.body': {
@@ -512,7 +524,7 @@ const messages = {
   'lists.group.legacy.action': 'Zamień je w grupy',
   'lists.group.legacy.actionAria': 'Zamień nagłówki na liście {list} w grupy',
   'lists.group.legacy.done':
-    'Teraz możesz zmieniać ich nazwy, usuwać je i przenosić między nimi pozycje.',
+    'Teraz możesz zmieniać ich nazwy, usuwać je, zwijać i przenosić między nimi pozycje.',
   'lists.group.legacy.ceiling':
     'Razem z istniejącymi grupami przekroczyłyby limit {max} grup.',
   'lists.group.legacy.failed':
@@ -1474,7 +1486,8 @@ const messages = {
   'collections.empty.body':
     'Zapisz miejsce z mapy, innej podróży lub polecenia, aby dodać je do tej kolekcji.',
   'collections.filtered.title': 'Nic nie pasuje do tego filtra',
-  'collections.filtered.body': 'Wybierz inny status lub usuń filtr etykiety.',
+  'collections.filtered.body':
+    'Wybierz inny status lub usuń etykiety, według których filtrujesz.',
   'collections.filtered.reset': 'Wyczyść filtry',
   'collections.filtered.showing': {
     one: 'Wyświetlane zapisane miejsca: {count}',
@@ -1485,6 +1498,83 @@ const messages = {
   'collections.filters.statusGroup': 'Filtruj według statusu',
   'collections.labels.filterGroup': 'Filtruj według etykiety',
   'collections.labels.panel': 'Etykiety w tej kolekcji',
+  'collections.filtered.hidden': {
+    one: 'Zapisane miejsca ukryte przez filtr: {count}',
+    few: 'Zapisane miejsca ukryte przez filtr: {count}',
+    many: 'Zapisane miejsca ukryte przez filtr: {count}',
+    other: 'Zapisane miejsca ukryte przez filtr: {count}',
+  },
+  'collections.labels.manage': 'Zarządzaj etykietami',
+  'collections.labels.count': {
+    one: '{count} etykieta',
+    few: '{count} etykiety',
+    many: '{count} etykiet',
+    other: '{count} etykiety',
+  },
+  'collections.manager.title': 'Etykiety',
+  'collections.manager.description': {
+    one: 'Grupuj miejsca w tej kolekcji. Maksymalna liczba etykiet na miejsce: {count}.',
+    few: 'Grupuj miejsca w tej kolekcji. Maksymalna liczba etykiet na miejsce: {count}.',
+    many: 'Grupuj miejsca w tej kolekcji. Maksymalna liczba etykiet na miejsce: {count}.',
+    other:
+      'Grupuj miejsca w tej kolekcji. Maksymalna liczba etykiet na miejsce: {count}.',
+  },
+  'collections.manager.empty.title': 'Nie ma jeszcze etykiet',
+  'collections.manager.empty.body':
+    'Etykieta to Twoje własne słowo, np. „brunch” albo „deszczowy dzień”, które możesz przypisać do dowolnego miejsca.',
+  'collections.manager.name': 'Nazwa etykiety',
+  'collections.manager.colour': 'Kolor',
+  'collections.manager.add': 'Dodaj etykietę',
+  'collections.manager.rename': 'Zmień nazwę {name}',
+  'collections.manager.save': 'Zapisz',
+  'collections.manager.cancel': 'Anuluj',
+  'collections.manager.colourOf': 'Kolor etykiety {name}',
+  'collections.manager.duplicate':
+    'W tej kolekcji jest już etykieta o tej nazwie.',
+  'collections.manager.limit': {
+    one: 'Ta kolekcja ma już maksymalną liczbę etykiet: {count}.',
+    few: 'Ta kolekcja ma już maksymalną liczbę etykiet: {count}.',
+    many: 'Ta kolekcja ma już maksymalną liczbę etykiet: {count}.',
+    other: 'Ta kolekcja ma już maksymalną liczbę etykiet: {count}.',
+  },
+  'collections.manager.deleteLabel': 'Usuń {name}',
+  'collections.manager.deleteBody': {
+    one: '{name}: zapisane miejsca z tą etykietą: {count}. Usunięcie zdejmie ją z tych miejsc; same miejsca zostaną.',
+    few: '{name}: zapisane miejsca z tą etykietą: {count}. Usunięcie zdejmie ją z tych miejsc; same miejsca zostaną.',
+    many: '{name}: zapisane miejsca z tą etykietą: {count}. Usunięcie zdejmie ją z tych miejsc; same miejsca zostaną.',
+    other:
+      '{name}: zapisane miejsca z tą etykietą: {count}. Usunięcie zdejmie ją z tych miejsc; same miejsca zostaną.',
+  },
+  'collections.manager.deleteConfirm': 'Usuń etykietę',
+  'collections.manager.deleteCancel': 'Zachowaj etykietę',
+  'collections.manager.saved': 'Etykieta zapisana',
+  'collections.manager.deleted': 'Etykieta usunięta',
+  'collections.manager.error':
+    'Nie można potwierdzić zmiany etykiety. Sprawdź etykiety przed ponowieniem.',
+  'collections.manager.retry': 'Spróbuj ponownie',
+  'collections.manager.nameRequired': 'Nadaj etykiecie nazwę.',
+  'collections.manager.nameTooLong': {
+    one: 'Maksymalna długość nazwy etykiety w znakach: {count}',
+    few: 'Maksymalna długość nazwy etykiety w znakach: {count}',
+    many: 'Maksymalna długość nazwy etykiety w znakach: {count}',
+    other: 'Maksymalna długość nazwy etykiety w znakach: {count}',
+  },
+  'collections.placeLabels.button': 'Etykiety',
+  'collections.placeLabels.trigger': 'Etykiety miejsca {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} nie pasuje już do filtra etykiet i jest ukryte',
+  'collections.placeLabels.none':
+    'Nie ma jeszcze etykiet. Utwórz ją w sekcji „Zarządzaj etykietami”.',
+  'collections.placeLabels.full': {
+    one: 'Maksymalna liczba etykiet na miejsce: {count}.',
+    few: 'Maksymalna liczba etykiet na miejsce: {count}.',
+    many: 'Maksymalna liczba etykiet na miejsce: {count}.',
+    other: 'Maksymalna liczba etykiet na miejsce: {count}.',
+  },
+  'collections.placeLabels.saved': 'Zaktualizowano etykiety miejsca {place}',
+  'collections.placeLabels.error':
+    'Nie można potwierdzić etykiet miejsca {place}. Sprawdź je przed ponowieniem.',
+  'collections.placeLabels.retry': 'Spróbuj ponownie',
   'collections.card.noLocation': 'Brak lokalizacji',
   'collections.card.noPrice': 'Brak ceny',
   'collections.card.website': 'Strona internetowa',

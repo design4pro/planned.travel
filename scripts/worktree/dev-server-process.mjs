@@ -137,12 +137,9 @@ function recorded(root) {
   const files = paths(root)
   if (existsSync(files.identity))
     return [JSON.parse(readFileSync(files.identity, 'utf8'))]
-  let pid = existsSync(files.pid)
+  const pid = existsSync(files.pid)
     ? Number(readFileSync(files.pid, 'utf8').trim())
     : null
-  const descriptor = join(root, '.ai/qa/test-env.json')
-  if (!pid && existsSync(descriptor))
-    pid = JSON.parse(readFileSync(descriptor, 'utf8')).app?.pid
   if (!pid || !live(pid)) return []
   const info = processInfo(pid)
   throw new Error(

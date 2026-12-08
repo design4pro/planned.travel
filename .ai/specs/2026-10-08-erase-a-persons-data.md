@@ -648,9 +648,7 @@ The operator page in `docs/`, the `09-S3` amendment.
 
 ## Verification
 
-The gate is `validation.commands` in `.ai/agentic.config.json`, run on the last commit of every ticket's PR. This spec's
-own PR changes documents only: `bash .ai/scripts/check-generated.sh` and `pnpm exec vitest run --project=tooling scripts/specs`
-prove the index and the registry guard. The docs-grep rule (`CODE_REVIEW.md` "Docs and CI") was run for the terms below.
+The checks are `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`, run on the last commit of every ticket's PR. This spec's own PR changes documents only. A grep of the documentation was run for the terms below.
 
 ## Owner confirms
 

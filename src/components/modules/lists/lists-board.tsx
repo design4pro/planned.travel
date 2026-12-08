@@ -29,7 +29,7 @@ import {
 } from '#/server/fns/lists'
 import { ConfirmDialog, useAction, useOptimistic } from '../shared'
 import { ItemDialog, ListDialog, TemplateDialog } from './list-dialogs'
-import { isItemPriority, matchesOwner } from './list-utils'
+import { isItemPriority, matchesOwner, tickSlices } from './list-utils'
 import { ListPanel } from './list-panel'
 import { ListFilterRow } from './list-toolbar'
 import { useGroupComposer } from './use-group-composer'
@@ -113,6 +113,11 @@ export function ListsBoard({
     failure: t('modules.lists.toast.tickFailed'),
     fallback: t('modules.lists.toast.tickFailedBody'),
   })
+  // A later slice that fails leaves the earlier ones saved, so it cannot say all went back.
+  const setDoneRest = useAction(setListItemsDoneFn, {
+    failure: t('modules.lists.toast.tickFailed'),
+    fallback: t('modules.lists.toast.tickPartlyFailedBody'),
+  })
   const assign = useAction(updateListItemFn, {
     failure: t('modules.lists.toast.assignFailed'),
   })
@@ -131,7 +136,18 @@ export function ListsBoard({
     }
     await ticks.claim(
       itemIds.map((id) => [id, isDone] as const),
-      () => setDone.run({ data: { tripId, itemIds: [...itemIds], isDone } }),
+      async () => {
+        // One request after another, and none after a refusal.
+        for (const [index, slice] of tickSlices(itemIds).entries()) {
+          const action = index === 0 ? setDone : setDoneRest
+          const result = await action.run({
+            data: { tripId, itemIds: slice, isDone },
+          })
+          if (result === null) {
+            return
+          }
+        }
+      },
     )
   }
 

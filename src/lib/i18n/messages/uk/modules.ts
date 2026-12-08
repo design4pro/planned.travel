@@ -429,6 +429,8 @@ const messages = {
   'lists.toast.resetFailed': 'Список не скинуто',
   'lists.toast.tickFailed': 'Позначка не збереглася',
   'lists.toast.tickFailedBody': 'Пункт повернувся до попереднього вигляду.',
+  'lists.toast.tickPartlyFailedBody':
+    'Збереглася лише частина пунктів. Решта лишилася як була.',
   'lists.toast.assignFailed': 'Призначення не збереглося',
   'lists.toast.orderFailed': 'Новий порядок не зберігся',
   'lists.toast.orderFailedBody': 'Список повернувся до попереднього вигляду.',
@@ -486,6 +488,16 @@ const messages = {
   'lists.group.dialog.save': 'Зберегти назву',
   'lists.group.menu.rename': 'Перейменувати групу…',
   'lists.group.menu.delete': 'Видалити групу',
+  'lists.group.menu.up': 'Перемістити вгору',
+  'lists.group.menu.down': 'Перемістити вниз',
+  'lists.group.menu.tickAll': 'Позначити все в цій групі',
+  'lists.group.menu.untickAll': 'Зняти всі позначки в цій групі',
+  'lists.group.toast.moved':
+    'Група {name} тепер на позиції {position} з {total}',
+  'lists.group.toast.reorderFailed':
+    'Порядок не зберігся. Групи залишилися як були.',
+  'lists.group.toast.reorderFailedBody': 'Спробуйте ще раз трохи згодом.',
+  'lists.group.toggle': 'Позиції в групі {name}',
   'lists.group.remove.title': 'Видалити «{name}»?',
   'lists.group.remove.confirm': 'Видалити групу',
   'lists.group.remove.body': {
@@ -508,7 +520,7 @@ const messages = {
   'lists.group.legacy.action': 'Зробити їх групами',
   'lists.group.legacy.actionAria': 'Зробити групами заголовки списку {list}',
   'lists.group.legacy.done':
-    'Тепер їх можна перейменовувати, видаляти й переміщати між ними позиції.',
+    'Тепер їх можна перейменовувати, видаляти, згортати й переміщати між ними позиції.',
   'lists.group.legacy.ceiling':
     'Разом із наявними групами вони перевищили б ліміт у {max} груп.',
   'lists.group.legacy.failed':
@@ -1464,7 +1476,7 @@ const messages = {
     'Збережіть місце з мапи, іншої подорожі або рекомендації, щоб додати його до колекції.',
   'collections.filtered.title': 'Під цей фільтр нічого не підходить',
   'collections.filtered.body':
-    'Виберіть інший статус або приберіть фільтр мітки.',
+    'Виберіть інший статус або приберіть мітки, за якими фільтруєте.',
   'collections.filtered.reset': 'Скинути фільтри',
   'collections.filtered.showing': {
     one: 'Показано збережених місць: {count}',
@@ -1475,6 +1487,82 @@ const messages = {
   'collections.filters.statusGroup': 'Фільтр за статусом',
   'collections.labels.filterGroup': 'Фільтр за міткою',
   'collections.labels.panel': 'Мітки в цій колекції',
+  'collections.filtered.hidden': {
+    one: 'Збережені місця, приховані фільтром: {count}',
+    few: 'Збережені місця, приховані фільтром: {count}',
+    many: 'Збережені місця, приховані фільтром: {count}',
+    other: 'Збережені місця, приховані фільтром: {count}',
+  },
+  'collections.labels.manage': 'Керувати мітками',
+  'collections.labels.count': {
+    one: '{count} мітка',
+    few: '{count} мітки',
+    many: '{count} міток',
+    other: '{count} мітки',
+  },
+  'collections.manager.title': 'Мітки',
+  'collections.manager.description': {
+    one: 'Групуйте місця в цій колекції. Максимум міток на одне місце: {count}.',
+    few: 'Групуйте місця в цій колекції. Максимум міток на одне місце: {count}.',
+    many: 'Групуйте місця в цій колекції. Максимум міток на одне місце: {count}.',
+    other:
+      'Групуйте місця в цій колекції. Максимум міток на одне місце: {count}.',
+  },
+  'collections.manager.empty.title': 'Міток ще немає',
+  'collections.manager.empty.body':
+    'Мітка — це ваше власне слово, наприклад «бранч» чи «дощовий день», яке можна додати до будь-якого місця.',
+  'collections.manager.name': 'Назва мітки',
+  'collections.manager.colour': 'Колір',
+  'collections.manager.add': 'Додати мітку',
+  'collections.manager.rename': 'Перейменувати {name}',
+  'collections.manager.save': 'Зберегти',
+  'collections.manager.cancel': 'Скасувати',
+  'collections.manager.colourOf': 'Колір мітки {name}',
+  'collections.manager.duplicate': 'Мітка з такою назвою вже є в цій колекції.',
+  'collections.manager.limit': {
+    one: 'У цій колекції вже максимальна кількість міток: {count}.',
+    few: 'У цій колекції вже максимальна кількість міток: {count}.',
+    many: 'У цій колекції вже максимальна кількість міток: {count}.',
+    other: 'У цій колекції вже максимальна кількість міток: {count}.',
+  },
+  'collections.manager.deleteLabel': 'Видалити {name}',
+  'collections.manager.deleteBody': {
+    one: '{name}: збережених місць із цією міткою: {count}. Видалення зніме мітку з них; самі місця залишаться.',
+    few: '{name}: збережених місць із цією міткою: {count}. Видалення зніме мітку з них; самі місця залишаться.',
+    many: '{name}: збережених місць із цією міткою: {count}. Видалення зніме мітку з них; самі місця залишаться.',
+    other:
+      '{name}: збережених місць із цією міткою: {count}. Видалення зніме мітку з них; самі місця залишаться.',
+  },
+  'collections.manager.deleteConfirm': 'Видалити мітку',
+  'collections.manager.deleteCancel': 'Залишити мітку',
+  'collections.manager.saved': 'Мітку збережено',
+  'collections.manager.deleted': 'Мітку видалено',
+  'collections.manager.error':
+    'Не вдалося підтвердити зміну мітки. Перевірте мітки перед повторною спробою.',
+  'collections.manager.retry': 'Спробувати ще раз',
+  'collections.manager.nameRequired': 'Дайте мітці назву.',
+  'collections.manager.nameTooLong': {
+    one: 'Максимальна довжина назви мітки в символах: {count}',
+    few: 'Максимальна довжина назви мітки в символах: {count}',
+    many: 'Максимальна довжина назви мітки в символах: {count}',
+    other: 'Максимальна довжина назви мітки в символах: {count}',
+  },
+  'collections.placeLabels.button': 'Мітки',
+  'collections.placeLabels.trigger': 'Мітки місця {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} більше не відповідає фільтру міток і приховане',
+  'collections.placeLabels.none':
+    'Міток ще немає. Створіть мітку в розділі «Керувати мітками».',
+  'collections.placeLabels.full': {
+    one: 'Максимум міток на одне місце: {count}.',
+    few: 'Максимум міток на одне місце: {count}.',
+    many: 'Максимум міток на одне місце: {count}.',
+    other: 'Максимум міток на одне місце: {count}.',
+  },
+  'collections.placeLabels.saved': 'Мітки місця {place} оновлено',
+  'collections.placeLabels.error':
+    'Не вдалося підтвердити мітки місця {place}. Перевірте їх перед повторною спробою.',
+  'collections.placeLabels.retry': 'Спробувати ще раз',
   'collections.card.noLocation': 'Розташування не вказано',
   'collections.card.noPrice': 'Ціну не вказано',
   'collections.card.website': 'Вебсайт',

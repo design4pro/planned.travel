@@ -7,8 +7,23 @@
  * something for later.
  */
 
-import { and, asc, count, desc, eq, inArray, like, ne, notExists, or } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  inArray,
+  like,
+  ne,
+  notExists,
+  or,
+} from 'drizzle-orm'
 import { z } from 'zod'
+import {
+  MAX_LABELS_PER_COLLECTION,
+  MAX_LABELS_PER_PLACE,
+} from '#/lib/collections/labels'
 import {
   COLLECTION_PLACE_STATUSES,
   COLLECTION_VISIBILITIES,
@@ -18,9 +33,21 @@ import {
   collectionPlaces,
   collections,
 } from '#/server/db/schema'
-import { allOf, assertQuota, createTenantRepository, createTenantTableAccess, tenantFilter } from './base'
+import {
+  allOf,
+  assertQuota,
+  createTenantRepository,
+  createTenantTableAccess,
+  tenantFilter,
+} from './base'
+import { runBatch } from './batch'
 import { categoriesRepository } from './categories'
-import { ForbiddenError, hasAtLeastRole } from './context'
+import {
+  ForbiddenError,
+  NotFoundError,
+  RepositoryError,
+  hasAtLeastRole,
+} from './context'
 import { placesRepository } from './places'
 import {
   colourSchema,
@@ -39,15 +66,25 @@ import {
   latitudeSchema,
   longitudeSchema,
 } from './validation'
-import type { Collection, CollectionLabel, CollectionPlace } from '#/server/db/types'
+import type {
+  Collection,
+  CollectionLabel,
+  CollectionPlace,
+} from '#/server/db/types'
 import type { TenantScope } from './base'
 
-export const collectionsRepository = createTenantRepository(collections, 'collection')
+export const collectionsRepository = createTenantRepository(
+  collections,
+  'collection',
+)
 export const collectionPlacesRepository = createTenantRepository(
   collectionPlaces,
   'collection place',
 )
-export const collectionLabelsRepository = createTenantRepository(collectionLabels, 'label')
+export const collectionLabelsRepository = createTenantRepository(
+  collectionLabels,
+  'label',
+)
 export const collectionPlaceLabelsAccess = createTenantTableAccess(
   collectionPlaceLabels,
   'place label',
@@ -114,7 +151,9 @@ export const updateCollectionPlaceInput = z.object({
   ...collectionPlaceFields,
   name: titleSchema.optional(),
 })
-export type UpdateCollectionPlaceInput = z.infer<typeof updateCollectionPlaceInput>
+export type UpdateCollectionPlaceInput = z.infer<
+  typeof updateCollectionPlaceInput
+>
 
 export const createLabelInput = z.object({
   collectionId: idSchema,
@@ -123,6 +162,24 @@ export const createLabelInput = z.object({
   sortOrder: sortOrderSchema.optional(),
 })
 export type CreateLabelInput = z.infer<typeof createLabelInput>
+
+export const updateLabelInput = z.object({
+  collectionId: idSchema,
+  labelId: idSchema,
+  name: titleSchema.optional(),
+  colour: colourSchema.optional(),
+})
+export type UpdateLabelInput = z.infer<typeof updateLabelInput>
+
+/** A collection already holds as many labels as it may. */
+export class CollectionLabelLimitError extends RepositoryError {
+  constructor() {
+    super(
+      `A collection holds at most ${MAX_LABELS_PER_COLLECTION} labels.`,
+      'LIMIT',
+    )
+  }
+}
 
 /* -------------------------------------------------------------------------------------------------
  * Slugs
@@ -138,7 +195,10 @@ async function reserveSlug(
     const candidate = attempt === 1 ? base : `${base.slice(0, 74)}-${attempt}`
     const clashes = await collectionsRepository.count(
       scope,
-      and(eq(collections.slug, candidate), excludeId ? ne(collections.id, excludeId) : undefined),
+      and(
+        eq(collections.slug, candidate),
+        excludeId ? ne(collections.id, excludeId) : undefined,
+      ),
     )
     if (clashes === 0) {
       return candidate
@@ -151,7 +211,9 @@ async function reserveSlug(
  * Reads
  * ---------------------------------------------------------------------------------------------- */
 
-export async function listCollections(scope: TenantScope): Promise<Array<Collection>> {
+export async function listCollections(
+  scope: TenantScope,
+): Promise<Array<Collection>> {
   return collectionsRepository.findMany(scope, {
     orderBy: [asc(collections.sortOrder), desc(collections.updatedAt)],
   })
@@ -190,7 +252,13 @@ export async function listCollectionsWithCounts(
     scope.db
       .select({ collectionId: collectionPlaces.collectionId, value: count() })
       .from(collectionPlaces)
-      .where(tenantFilter(scope, collectionPlaces, eq(collectionPlaces.status, 'visited')))
+      .where(
+        tenantFilter(
+          scope,
+          collectionPlaces,
+          eq(collectionPlaces.status, 'visited'),
+        ),
+      )
       .groupBy(collectionPlaces.collectionId),
   ])
 
@@ -210,7 +278,9 @@ export const listCollectionPlacesInput = z.object({
   countryCode: countryCodeSchema.optional(),
   search: shortTextSchema.min(1).optional(),
 })
-export type ListCollectionPlacesInput = z.infer<typeof listCollectionPlacesInput>
+export type ListCollectionPlacesInput = z.infer<
+  typeof listCollectionPlacesInput
+>
 
 export async function listCollectionPlaces(
   scope: TenantScope,
@@ -229,12 +299,16 @@ export async function listCollectionPlaces(
     }
   }
 
-  const needle = options.search ? `%${options.search.toLowerCase()}%` : undefined
+  const needle = options.search
+    ? `%${options.search.toLowerCase()}%`
+    : undefined
   return collectionPlacesRepository.findMany(scope, {
     where: and(
       eq(collectionPlaces.collectionId, options.collectionId),
       options.status ? eq(collectionPlaces.status, options.status) : undefined,
-      options.countryCode ? eq(collectionPlaces.countryCode, options.countryCode) : undefined,
+      options.countryCode
+        ? eq(collectionPlaces.countryCode, options.countryCode)
+        : undefined,
       needle
         ? or(
             like(collectionPlaces.name, needle),
@@ -298,7 +372,11 @@ export async function createCollection(
   input: CreateCollectionInput,
 ): Promise<Collection> {
   const values = createCollectionInput.parse(input)
-  await assertQuota(scope, 'collections', await collectionsRepository.count(scope))
+  await assertQuota(
+    scope,
+    'collections',
+    await collectionsRepository.count(scope),
+  )
   const slug = await reserveSlug(scope, values.slug ?? values.name)
   return collectionsRepository.insert(scope, {
     ...values,
@@ -366,7 +444,10 @@ export async function updateCollection(
   })
 }
 
-export async function deleteCollection(scope: TenantScope, collectionId: string): Promise<void> {
+export async function deleteCollection(
+  scope: TenantScope,
+  collectionId: string,
+): Promise<void> {
   await requireOwnedCollection(scope, collectionId)
   await collectionsRepository.requireRemove(scope, collectionId)
 }
@@ -415,7 +496,9 @@ export async function addCollectionPlace(
   return collectionPlacesRepository.insert(scope, {
     ...values,
     savedBy: scope.ctx.userId,
-    sortOrder: values.sortOrder ?? (await nextCollectionPlaceSortOrder(scope, values.collectionId)),
+    sortOrder:
+      values.sortOrder ??
+      (await nextCollectionPlaceSortOrder(scope, values.collectionId)),
   })
 }
 
@@ -444,7 +527,10 @@ export async function saveTripPlaceToCollection(
     scope,
     idSchema.parse(input.collectionId),
   )
-  const place = await placesRepository.requireById(scope, idSchema.parse(input.placeId))
+  const place = await placesRepository.requireById(
+    scope,
+    idSchema.parse(input.placeId),
+  )
 
   return collectionPlacesRepository.insert(scope, {
     collectionId: collection.id,
@@ -480,7 +566,11 @@ export async function updateCollectionPlace(
   if (values.categoryId) {
     await categoriesRepository.requireById(scope, values.categoryId)
   }
-  return collectionPlacesRepository.requireUpdate(scope, collectionPlaceId, values)
+  return collectionPlacesRepository.requireUpdate(
+    scope,
+    collectionPlaceId,
+    values,
+  )
 }
 
 export async function setCollectionPlaceStatus(
@@ -506,23 +596,78 @@ export async function createLabel(
 ): Promise<CollectionLabel> {
   const values = createLabelInput.parse(input)
   await collectionsRepository.requireById(scope, values.collectionId)
+  // Count then insert: a guard, not an invariant. Concurrent creates can overshoot.
+  const held = await collectionLabelsRepository.count(
+    scope,
+    eq(collectionLabels.collectionId, values.collectionId),
+  )
+  if (held >= MAX_LABELS_PER_COLLECTION) {
+    throw new CollectionLabelLimitError()
+  }
   return collectionLabelsRepository.insert(scope, values)
 }
 
-export async function deleteLabel(scope: TenantScope, labelId: string): Promise<void> {
+/** A label is addressed by id **and** collection, so a sibling collection's id is not found. */
+async function requireLabel(
+  scope: TenantScope,
+  collectionId: string,
+  labelId: string,
+): Promise<void> {
+  const label = await collectionLabelsRepository.findOne(
+    scope,
+    allOf(
+      eq(collectionLabels.id, labelId),
+      eq(collectionLabels.collectionId, collectionId),
+    ),
+  )
+  if (label === null) {
+    throw new NotFoundError('label', labelId)
+  }
+}
+
+export async function updateLabel(
+  scope: TenantScope,
+  input: UpdateLabelInput,
+): Promise<CollectionLabel> {
+  const { collectionId, labelId, ...patch } = updateLabelInput.parse(input)
+  await requireLabel(scope, collectionId, labelId)
+  return collectionLabelsRepository.requireUpdate(
+    scope,
+    labelId,
+    definedOnly(patch),
+  )
+}
+
+/** Removes the label and, by cascade, every assignment of it. */
+export async function deleteLabel(
+  scope: TenantScope,
+  collectionId: string,
+  labelId: string,
+): Promise<void> {
+  await requireLabel(scope, collectionId, labelId)
   await collectionLabelsRepository.requireRemove(scope, labelId)
 }
 
-/** Replaces a saved place's labels, dropping any label id that is not in the same collection. */
+/**
+ * Replaces a saved place's labels, dropping any label id that is not in the same collection. The
+ * delete and the insert are one batch, so a failure leaves the previous assignment in place.
+ */
 export async function setCollectionPlaceLabels(
   scope: TenantScope,
   collectionPlaceId: string,
   labelIds: ReadonlyArray<string>,
 ): Promise<Array<string>> {
-  const place = await collectionPlacesRepository.requireById(scope, collectionPlaceId)
-  const parsed = z.array(idSchema).max(50).parse([...labelIds])
+  const place = await collectionPlacesRepository.requireById(
+    scope,
+    collectionPlaceId,
+  )
+  const parsed = z
+    .array(idSchema)
+    .max(MAX_LABELS_PER_PLACE)
+    .parse([...labelIds])
 
-  const valid =
+  // Rows come from what the query returned, never from the input: a repeated id is stored once.
+  const kept =
     parsed.length === 0
       ? []
       : (
@@ -534,17 +679,29 @@ export async function setCollectionPlaceLabels(
           })
         ).map((row) => row.id)
 
-  await collectionPlaceLabelsAccess.removeWhere(
-    scope,
-    eq(collectionPlaceLabels.collectionPlaceId, collectionPlaceId),
-  )
-  if (valid.length > 0) {
-    await collectionPlaceLabelsAccess.insertMany(
-      scope,
-      valid.map((labelId) => ({ collectionPlaceId, labelId })),
+  const remove = scope.db
+    .delete(collectionPlaceLabels)
+    .where(
+      tenantFilter(
+        scope,
+        collectionPlaceLabels,
+        eq(collectionPlaceLabels.collectionPlaceId, place.id),
+      ),
     )
-  }
-  return valid
+  const insert =
+    kept.length === 0
+      ? []
+      : [
+          scope.db.insert(collectionPlaceLabels).values(
+            kept.map((labelId) => ({
+              organizationId: scope.ctx.organizationId,
+              collectionPlaceId: place.id,
+              labelId,
+            })),
+          ),
+        ]
+  await runBatch(scope, [remove, ...insert])
+  return kept
 }
 
 /** Saved-place counts per country across the tenant — the collections map. */
@@ -558,6 +715,8 @@ export async function countCollectionPlacesByCountry(
     .groupBy(collectionPlaces.countryCode)
     .orderBy(desc(count()))
   return rows.flatMap((row) =>
-    row.countryCode === null ? [] : [{ countryCode: row.countryCode, value: row.value }],
+    row.countryCode === null
+      ? []
+      : [{ countryCode: row.countryCode, value: row.value }],
   )
 }

@@ -32,12 +32,11 @@ surfaces below. This file only routes you there and says which surface answers w
 ## Rules of engagement
 
 - **Reference study belongs to the planning phase** — a human writing or grooming the issue.
-  Agent runs (cezar) never browse the reference;
-  everything they need must already be in the ticket. This keeps the clean-room boundary out of
-  the hands of agents optimising for "make the test pass". One carve-out: the loop's neutral
-  pixel-capture step photographs the public demo (surface 1) so the blind `pixel-critic` can
-  judge an A/B pair — it takes pixels only, writes no notes, and neither it nor the critic ever
-  opens the reference source.
+  Implementing agents never browse the reference; everything they need must already be in the
+  ticket. This keeps the clean-room boundary out of the hands of agents optimising for "make the
+  test pass". One carve-out: a neutral pixel-capture step may photograph the public demo
+  (surface 1) so the blind `pixel-critic` can judge an A/B pair — it takes pixels only, writes no
+  notes, and neither it nor the critic ever opens the reference source.
 - **Citations**: in specs, tickets and plans, cite reference behavior as `` `wiki: <Page-Name>` ``
   with no URL, and describe it in planned.travel's own vocabulary (GLOSSARY.md).
 - **Captures land outside this repository** — an untracked screenshot in the repo root already

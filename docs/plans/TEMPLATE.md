@@ -20,10 +20,7 @@ code.)
 
 One line is allowed beneath a stage's `## Stage` heading, and only one: `Delivered: <YYYY-MM-DD> -
 <one-line evidence>`. It says the code already does what the stage asks, so no spec will be written
-for it; `.ai/scripts/backlog-status.mjs --plan` reads a line starting `Delivered:` in a stage's own
-section (the heading to the next `## ` heading) as "covered", and the `plan-to-spec` workflow adds it
-on a docs-only PR (`.ai/skills/afk-plan-to-spec/SKILL.md` § 2a). A stage delivered only in part gets
-no such line.
+for it. A stage delivered only in part gets no such line.
 
 ## Rules that bind every stage
 

@@ -1137,8 +1137,7 @@ its copy, the member-isolation cases for the workspace feed; tests.
 
 ## Verification
 
-**Command gate, in order:** `pnpm typecheck`, `pnpm lint`, `pnpm test`, `bash .ai/scripts/check-generated.sh`,
-`pnpm build` (`validation.commands`). Plus `pnpm db:generate` and `pnpm generate-routes` (Phase 2) before the
+**Checks:** `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`. Plus `pnpm db:generate` and `pnpm generate-routes` (Phase 2) before the
 gate; their output travels in the diff and is never hand-edited.
 
 **Unit tests, by file and invariant.**

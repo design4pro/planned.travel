@@ -9,7 +9,11 @@ import { hasVisibleCharacter } from '#/lib/workspace-name'
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 
-import { GROUP_NAME_MAX } from '#/lib/lists/limits'
+import {
+  GROUP_NAME_MAX,
+  MAX_CATEGORIES_PER_LIST,
+  MAX_TICK_IDS,
+} from '#/lib/lists/limits'
 import { ITEM_PRIORITIES, LIST_KINDS } from '#/server/db/schema'
 import {
   adoptListCategories,
@@ -24,6 +28,7 @@ import {
   listTemplateItems,
   listTemplates,
   renameListCategory,
+  reorderListCategories,
   reorderListItems,
   TRIP_WRITE_ROLES,
   assertTripRole,
@@ -278,6 +283,30 @@ export const adoptListCategoriesFn = createServerFn({ method: 'POST' })
     return { created }
   })
 
+export const reorderListCategoriesFn = createServerFn({ method: 'POST' })
+  .validator(
+    z.strictObject({
+      tripId,
+      listId: rowId,
+      categoryIds: z.array(rowId).min(1).max(MAX_CATEGORIES_PER_LIST),
+    }),
+  )
+  .handler(async ({ data }): Promise<{ readonly listId: string }> => {
+    const scope = await appScope()
+    await writableListsTrip(scope, data.tripId)
+    await reorderListCategories(
+      scope,
+      data.tripId,
+      data.listId,
+      data.categoryIds,
+    )
+
+    await mirrorToRoom(scope, data.tripId, [
+      patch('trip', data.tripId, { listsChangedAt: Date.now() }),
+    ])
+    return { listId: data.listId }
+  })
+
 /* -------------------------------------------------------------------- items */
 
 /** `''` clears the group, absent leaves it. */
@@ -390,7 +419,7 @@ export const setListItemsDoneFn = createServerFn({ method: 'POST' })
   .validator(
     z.object({
       tripId,
-      itemIds: z.array(rowId).min(1).max(200),
+      itemIds: z.array(rowId).min(1).max(MAX_TICK_IDS),
       isDone: z.boolean(),
     }),
   )

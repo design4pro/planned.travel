@@ -1,3 +1,4 @@
+// @vitest-environment node
 /**
  * The claim only protects anything while `src/start.ts` registers it.
  *

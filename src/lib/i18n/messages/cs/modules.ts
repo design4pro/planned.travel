@@ -428,6 +428,8 @@ const messages = {
   'lists.toast.resetFailed': 'Seznam nebyl vyčištěn',
   'lists.toast.tickFailed': 'Odškrtnutí se neuložilo',
   'lists.toast.tickFailedBody': 'Položka je zpátky tak, jak byla.',
+  'lists.toast.tickPartlyFailedBody':
+    'Uložila se jen část položek. Ostatní jsou tak, jak byly.',
   'lists.toast.assignFailed': 'Přiřazení se neuložilo',
   'lists.toast.orderFailed': 'Nové pořadí se neuložilo',
   'lists.toast.orderFailedBody': 'Seznam je zpátky tak, jak byl.',
@@ -484,6 +486,16 @@ const messages = {
   'lists.group.dialog.save': 'Uložit název',
   'lists.group.menu.rename': 'Přejmenovat skupinu…',
   'lists.group.menu.delete': 'Smazat skupinu',
+  'lists.group.menu.up': 'Posunout nahoru',
+  'lists.group.menu.down': 'Posunout dolů',
+  'lists.group.menu.tickAll': 'Odškrtnout vše v této skupině',
+  'lists.group.menu.untickAll': 'Zrušit všechna odškrtnutí v této skupině',
+  'lists.group.toast.moved':
+    'Skupina {name} je teď na pozici {position} z {total}',
+  'lists.group.toast.reorderFailed':
+    'Pořadí se neuložilo. Skupiny zůstávají, jak byly.',
+  'lists.group.toast.reorderFailedBody': 'Zkuste to za chvíli znovu.',
+  'lists.group.toggle': 'Položky ve skupině {name}',
   'lists.group.remove.title': 'Smazat „{name}“?',
   'lists.group.remove.confirm': 'Smazat skupinu',
   'lists.group.remove.body': {
@@ -505,7 +517,7 @@ const messages = {
   'lists.group.legacy.action': 'Udělat z nich skupiny',
   'lists.group.legacy.actionAria': 'Udělat skupiny z nadpisů v seznamu {list}',
   'lists.group.legacy.done':
-    'Teď je můžete přejmenovat, mazat a přesouvat mezi nimi položky.',
+    'Teď je můžete přejmenovat, mazat, sbalovat a přesouvat mezi nimi položky.',
   'lists.group.legacy.ceiling':
     'Spolu se skupinami, které tu už jsou, by překročily limit {max} skupin.',
   'lists.group.legacy.failed': 'Nadpisy se nepřevedly. Nic se nezměnilo.',
@@ -1457,7 +1469,8 @@ const messages = {
   'collections.empty.body':
     'Uložte místo z mapy, jiné cesty nebo doporučení a přidá se do této sbírky.',
   'collections.filtered.title': 'Tomuto filtru nic neodpovídá',
-  'collections.filtered.body': 'Zkuste jiný stav nebo zrušte filtr štítku.',
+  'collections.filtered.body':
+    'Zkuste jiný stav nebo zrušte štítky, podle kterých filtrujete.',
   'collections.filtered.reset': 'Zrušit filtry',
   'collections.filtered.showing': {
     one: 'Zobrazená uložená místa: {count}',
@@ -1468,6 +1481,83 @@ const messages = {
   'collections.filters.statusGroup': 'Filtrovat podle stavu',
   'collections.labels.filterGroup': 'Filtrovat podle štítku',
   'collections.labels.panel': 'Štítky v této sbírce',
+  'collections.filtered.hidden': {
+    one: 'Uložená místa skrytá filtrem: {count}',
+    few: 'Uložená místa skrytá filtrem: {count}',
+    many: 'Uložená místa skrytá filtrem: {count}',
+    other: 'Uložená místa skrytá filtrem: {count}',
+  },
+  'collections.labels.manage': 'Spravovat štítky',
+  'collections.labels.count': {
+    one: '{count} štítek',
+    few: '{count} štítky',
+    many: '{count} štítku',
+    other: '{count} štítků',
+  },
+  'collections.manager.title': 'Štítky',
+  'collections.manager.description': {
+    one: 'Seskupte místa v této sbírce. Maximální počet štítků na jedno místo: {count}.',
+    few: 'Seskupte místa v této sbírce. Maximální počet štítků na jedno místo: {count}.',
+    many: 'Seskupte místa v této sbírce. Maximální počet štítků na jedno místo: {count}.',
+    other:
+      'Seskupte místa v této sbírce. Maximální počet štítků na jedno místo: {count}.',
+  },
+  'collections.manager.empty.title': 'Zatím žádné štítky',
+  'collections.manager.empty.body':
+    'Štítek je vaše vlastní slovo, třeba „brunch“ nebo „deštivý den“, které můžete přidat k libovolnému místu.',
+  'collections.manager.name': 'Název štítku',
+  'collections.manager.colour': 'Barva',
+  'collections.manager.add': 'Přidat štítek',
+  'collections.manager.rename': 'Přejmenovat {name}',
+  'collections.manager.save': 'Uložit',
+  'collections.manager.cancel': 'Zrušit',
+  'collections.manager.colourOf': 'Barva štítku {name}',
+  'collections.manager.duplicate':
+    'Štítek s tímto názvem už v této sbírce existuje.',
+  'collections.manager.limit': {
+    one: 'Tato sbírka už má nejvyšší možný počet štítků: {count}.',
+    few: 'Tato sbírka už má nejvyšší možný počet štítků: {count}.',
+    many: 'Tato sbírka už má nejvyšší možný počet štítků: {count}.',
+    other: 'Tato sbírka už má nejvyšší možný počet štítků: {count}.',
+  },
+  'collections.manager.deleteLabel': 'Smazat {name}',
+  'collections.manager.deleteBody': {
+    one: '{name}: uložená místa s tímto štítkem: {count}. Smazáním se štítek z těchto míst odebere; místa zůstanou.',
+    few: '{name}: uložená místa s tímto štítkem: {count}. Smazáním se štítek z těchto míst odebere; místa zůstanou.',
+    many: '{name}: uložená místa s tímto štítkem: {count}. Smazáním se štítek z těchto míst odebere; místa zůstanou.',
+    other:
+      '{name}: uložená místa s tímto štítkem: {count}. Smazáním se štítek z těchto míst odebere; místa zůstanou.',
+  },
+  'collections.manager.deleteConfirm': 'Smazat štítek',
+  'collections.manager.deleteCancel': 'Ponechat štítek',
+  'collections.manager.saved': 'Štítek uložen',
+  'collections.manager.deleted': 'Štítek smazán',
+  'collections.manager.error':
+    'Změnu štítku nelze potvrdit. Před dalším pokusem zkontrolujte štítky.',
+  'collections.manager.retry': 'Zkusit znovu',
+  'collections.manager.nameRequired': 'Pojmenujte štítek.',
+  'collections.manager.nameTooLong': {
+    one: 'Maximální délka názvu štítku ve znacích: {count}',
+    few: 'Maximální délka názvu štítku ve znacích: {count}',
+    many: 'Maximální délka názvu štítku ve znacích: {count}',
+    other: 'Maximální délka názvu štítku ve znacích: {count}',
+  },
+  'collections.placeLabels.button': 'Štítky',
+  'collections.placeLabels.trigger': 'Štítky místa {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} už neodpovídá filtru štítků a je skryto',
+  'collections.placeLabels.none':
+    'Zatím žádné štítky. Vytvořte si je přes „Spravovat štítky“.',
+  'collections.placeLabels.full': {
+    one: 'Maximální počet štítků na jedno místo: {count}.',
+    few: 'Maximální počet štítků na jedno místo: {count}.',
+    many: 'Maximální počet štítků na jedno místo: {count}.',
+    other: 'Maximální počet štítků na jedno místo: {count}.',
+  },
+  'collections.placeLabels.saved': 'Štítky místa {place} aktualizovány',
+  'collections.placeLabels.error':
+    'Štítky místa {place} nelze potvrdit. Před dalším pokusem je zkontrolujte.',
+  'collections.placeLabels.retry': 'Zkusit znovu',
   'collections.card.noLocation': 'Poloha není zaznamenána',
   'collections.card.noPrice': 'Cena není uvedena',
   'collections.card.website': 'Webová stránka',

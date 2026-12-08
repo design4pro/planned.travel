@@ -200,5 +200,4 @@ splitting them would leave either a duplicated reader or a rule with no tested r
 3. Delete `src/server/ai/__tests__/binding.test.ts`; repoint the comment in
    `src/server/ai/cloudflare-env.d.ts`. → `pnpm typecheck`, `pnpm lint`, `pnpm test`.
 4. Move this spec to `.ai/specs/implemented/` with `Status: implemented` and the PR under
-   `Implementation`, run `pnpm generate-spec-index`. → the full gate in
-   `.ai/agentic.config.json` `validation.commands`.
+   `Implementation`. → `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build` pass.

@@ -1016,7 +1016,7 @@ Five tickets, in order. None is a horizontal layer: each ships a repository chan
 
 ## Verification
 
-- The gate in `validation.commands` (`.ai/agentic.config.json`) on every phase's last commit.
+- The checks (`pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`) on every phase's last commit.
 - Tenant isolation, `src/server/repos/__tests__/tenant-isolation.test.ts` (one `describe`): in A's scope against B's ids,
   `addCollectionPlace` parented on B's collection, `updateCollectionPlace`, `deleteCollectionPlace`, `setCollectionPlaceLabels`,
   `listCollectionPlacesFiltered` and `listCollectionPins` on B's collection, `setPlacesStatus`, `deletePlaces`, and `addLabelToPlaces`

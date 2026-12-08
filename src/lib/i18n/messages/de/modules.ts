@@ -428,6 +428,8 @@ const messages = {
   'lists.toast.resetFailed': 'Die Liste wurde nicht zurückgesetzt',
   'lists.toast.tickFailed': 'Das Häkchen wurde nicht gespeichert',
   'lists.toast.tickFailedBody': 'Der Eintrag steht wieder so da wie vorher.',
+  'lists.toast.tickPartlyFailedBody':
+    'Nur ein Teil der Einträge wurde gespeichert. Die übrigen stehen da wie vorher.',
   'lists.toast.assignFailed': 'Die Zuweisung wurde nicht gespeichert',
   'lists.toast.orderFailed': 'Die neue Reihenfolge wurde nicht gespeichert',
   'lists.toast.orderFailedBody': 'Die Liste steht wieder so da wie vorher.',
@@ -487,6 +489,16 @@ const messages = {
   'lists.group.dialog.save': 'Name speichern',
   'lists.group.menu.rename': 'Gruppe umbenennen…',
   'lists.group.menu.delete': 'Gruppe löschen',
+  'lists.group.menu.up': 'Nach oben',
+  'lists.group.menu.down': 'Nach unten',
+  'lists.group.menu.tickAll': 'Alles in dieser Gruppe abhaken',
+  'lists.group.menu.untickAll': 'Alle Häkchen in dieser Gruppe entfernen',
+  'lists.group.toast.moved':
+    '{name} steht jetzt an Position {position} von {total}',
+  'lists.group.toast.reorderFailed':
+    'Die Reihenfolge wurde nicht gespeichert. Die Gruppen sind wie vorher.',
+  'lists.group.toast.reorderFailedBody': 'Versuch es gleich noch einmal.',
+  'lists.group.toggle': 'Einträge in {name}',
   'lists.group.remove.title': '„{name}“ löschen?',
   'lists.group.remove.confirm': 'Gruppe löschen',
   'lists.group.remove.body': {
@@ -508,7 +520,7 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Überschriften in {list} in Gruppen umwandeln',
   'lists.group.legacy.done':
-    'Jetzt kannst du sie umbenennen, löschen und Einträge zwischen ihnen verschieben.',
+    'Jetzt kannst du sie umbenennen, löschen, einklappen und Einträge zwischen ihnen verschieben.',
   'lists.group.legacy.ceiling':
     'Zusammen mit den vorhandenen Gruppen würden diese die Grenze von {max} Gruppen überschreiten.',
   'lists.group.legacy.failed':
@@ -1412,7 +1424,7 @@ const messages = {
     'Speichere einen Ort von der Karte, aus einer anderen Reise oder aus einer Empfehlung in dieser Sammlung.',
   'collections.filtered.title': 'Zu diesem Filter passt nichts',
   'collections.filtered.body':
-    'Wähle einen anderen Status oder entferne den Etikettenfilter.',
+    'Wähle einen anderen Status oder entferne die Etiketten, nach denen du filterst.',
   'collections.filtered.reset': 'Filter zurücksetzen',
   'collections.filtered.showing': {
     one: 'Angezeigte gespeicherte Orte: {count}',
@@ -1421,6 +1433,70 @@ const messages = {
   'collections.filters.statusGroup': 'Nach Status filtern',
   'collections.labels.filterGroup': 'Nach Etikett filtern',
   'collections.labels.panel': 'Etiketten in dieser Sammlung',
+  'collections.filtered.hidden': {
+    one: '{count} gespeicherter Ort wird durch den Filter ausgeblendet',
+    other: '{count} gespeicherte Orte werden durch den Filter ausgeblendet',
+  },
+  'collections.labels.manage': 'Etiketten verwalten',
+  'collections.labels.count': {
+    one: '{count} Etikett',
+    other: '{count} Etiketten',
+  },
+  'collections.manager.title': 'Etiketten',
+  'collections.manager.description': {
+    one: 'Gruppiere die Orte in dieser Sammlung. Jeder Ort kann bis zu {count} Etikett tragen.',
+    other:
+      'Gruppiere die Orte in dieser Sammlung. Jeder Ort kann bis zu {count} Etiketten tragen.',
+  },
+  'collections.manager.empty.title': 'Noch keine Etiketten',
+  'collections.manager.empty.body':
+    'Ein Etikett ist ein eigenes Wort, etwa „Brunch“ oder „Regentag“, das du jedem Ort geben kannst.',
+  'collections.manager.name': 'Name des Etiketts',
+  'collections.manager.colour': 'Farbe',
+  'collections.manager.add': 'Etikett hinzufügen',
+  'collections.manager.rename': '{name} umbenennen',
+  'collections.manager.save': 'Speichern',
+  'collections.manager.cancel': 'Abbrechen',
+  'collections.manager.colourOf': 'Farbe von {name}',
+  'collections.manager.duplicate':
+    'In dieser Sammlung gibt es bereits ein Etikett mit diesem Namen.',
+  'collections.manager.limit': {
+    one: 'Diese Sammlung hat bereits {count} Etikett, mehr sind nicht möglich.',
+    other:
+      'Diese Sammlung hat bereits {count} Etiketten, mehr sind nicht möglich.',
+  },
+  'collections.manager.deleteLabel': '{name} löschen',
+  'collections.manager.deleteBody': {
+    one: '{name} ist an {count} gespeicherten Ort vergeben. Beim Löschen wird das Etikett von diesem Ort entfernt; der Ort bleibt erhalten.',
+    other:
+      '{name} ist an {count} gespeicherte Orte vergeben. Beim Löschen wird das Etikett von ihnen entfernt; die Orte bleiben erhalten.',
+  },
+  'collections.manager.deleteConfirm': 'Etikett löschen',
+  'collections.manager.deleteCancel': 'Etikett behalten',
+  'collections.manager.saved': 'Etikett gespeichert',
+  'collections.manager.deleted': 'Etikett gelöscht',
+  'collections.manager.error':
+    'Die Änderung am Etikett konnte nicht bestätigt werden. Prüfe die Etiketten vor einem erneuten Versuch.',
+  'collections.manager.retry': 'Noch einmal versuchen',
+  'collections.manager.nameRequired': 'Gib dem Etikett einen Namen.',
+  'collections.manager.nameTooLong': {
+    one: 'Maximale Länge des Etikettennamens in Zeichen: {count}',
+    other: 'Maximale Länge des Etikettennamens in Zeichen: {count}',
+  },
+  'collections.placeLabels.button': 'Etiketten',
+  'collections.placeLabels.trigger': 'Etiketten für {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} passt nicht mehr zum Etikettenfilter und wird ausgeblendet',
+  'collections.placeLabels.none':
+    'Noch keine Etiketten. Erstelle eines unter „Etiketten verwalten“.',
+  'collections.placeLabels.full': {
+    one: 'Ein Ort kann bis zu {count} Etikett tragen.',
+    other: 'Ein Ort kann bis zu {count} Etiketten tragen.',
+  },
+  'collections.placeLabels.saved': 'Etiketten von {place} aktualisiert',
+  'collections.placeLabels.error':
+    'Die Etiketten von {place} konnten nicht bestätigt werden. Prüfe sie vor einem erneuten Versuch.',
+  'collections.placeLabels.retry': 'Noch einmal versuchen',
   'collections.card.noLocation': 'Standort nicht erfasst',
   'collections.card.noPrice': 'Kein Preis angegeben',
   'collections.card.website': 'Webseite',

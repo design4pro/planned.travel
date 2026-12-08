@@ -424,6 +424,8 @@ const messages = {
   'lists.toast.resetFailed': 'Η λίστα δεν μηδενίστηκε',
   'lists.toast.tickFailed': 'Το τσεκ δεν αποθηκεύτηκε',
   'lists.toast.tickFailedBody': 'Το στοιχείο επέστρεψε όπως ήταν.',
+  'lists.toast.tickPartlyFailedBody':
+    'Αποθηκεύτηκαν μόνο μερικά στοιχεία. Τα υπόλοιπα είναι όπως ήταν.',
   'lists.toast.assignFailed': 'Η ανάθεση δεν αποθηκεύτηκε',
   'lists.toast.orderFailed': 'Η νέα σειρά δεν αποθηκεύτηκε',
   'lists.toast.orderFailedBody': 'Η λίστα επέστρεψε όπως ήταν.',
@@ -481,6 +483,16 @@ const messages = {
   'lists.group.dialog.save': 'Αποθήκευση ονόματος',
   'lists.group.menu.rename': 'Μετονομασία ομάδας…',
   'lists.group.menu.delete': 'Διαγραφή ομάδας',
+  'lists.group.menu.up': 'Μετακίνηση πάνω',
+  'lists.group.menu.down': 'Μετακίνηση κάτω',
+  'lists.group.menu.tickAll': 'Τσέκαρε όλα σε αυτή την ομάδα',
+  'lists.group.menu.untickAll': 'Ξετσέκαρε όλα σε αυτή την ομάδα',
+  'lists.group.toast.moved':
+    'Η ομάδα {name} είναι τώρα στη θέση {position} από {total}',
+  'lists.group.toast.reorderFailed':
+    'Η σειρά δεν αποθηκεύτηκε. Οι ομάδες είναι όπως πριν.',
+  'lists.group.toast.reorderFailedBody': 'Δοκιμάστε ξανά σε λίγο.',
+  'lists.group.toggle': 'Είδη στην ομάδα {name}',
   'lists.group.remove.title': 'Διαγραφή της «{name}»;',
   'lists.group.remove.confirm': 'Διαγραφή ομάδας',
   'lists.group.remove.body': {
@@ -502,7 +514,7 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Μετατροπή των επικεφαλίδων της λίστας {list} σε ομάδες',
   'lists.group.legacy.done':
-    'Τώρα μπορείς να τις μετονομάζεις, να τις διαγράφεις και να μετακινείς είδη ανάμεσά τους.',
+    'Τώρα μπορείς να τις μετονομάζεις, να τις διαγράφεις, να τις συμπτύσσεις και να μετακινείς είδη ανάμεσά τους.',
   'lists.group.legacy.ceiling':
     'Μαζί με τις υπάρχουσες ομάδες θα ξεπερνούσαν το όριο των {max} ομάδων.',
   'lists.group.legacy.failed':
@@ -1411,7 +1423,7 @@ const messages = {
     'Αποθηκεύστε ένα μέρος από τον χάρτη, άλλο ταξίδι ή μια πρόταση για να προστεθεί στη συλλογή.',
   'collections.filtered.title': 'Τίποτα δεν ταιριάζει σε αυτό το φίλτρο',
   'collections.filtered.body':
-    'Επιλέξτε άλλη κατάσταση ή καταργήστε το φίλτρο ετικέτας.',
+    'Επιλέξτε άλλη κατάσταση ή καταργήστε τις ετικέτες με τις οποίες φιλτράρετε.',
   'collections.filtered.reset': 'Επαναφορά φίλτρων',
   'collections.filtered.showing': {
     one: 'Εμφανιζόμενα αποθηκευμένα μέρη: {count}',
@@ -1420,6 +1432,69 @@ const messages = {
   'collections.filters.statusGroup': 'Φιλτράρισμα κατά κατάσταση',
   'collections.labels.filterGroup': 'Φιλτράρισμα κατά ετικέτα',
   'collections.labels.panel': 'Ετικέτες αυτής της συλλογής',
+  'collections.filtered.hidden': {
+    one: 'Αποθηκευμένα μέρη που κρύβονται από το φίλτρο: {count}',
+    other: 'Αποθηκευμένα μέρη που κρύβονται από το φίλτρο: {count}',
+  },
+  'collections.labels.manage': 'Διαχείριση ετικετών',
+  'collections.labels.count': {
+    one: '{count} ετικέτα',
+    other: '{count} ετικέτες',
+  },
+  'collections.manager.title': 'Ετικέτες',
+  'collections.manager.description': {
+    one: 'Ομαδοποιήστε τα μέρη αυτής της συλλογής. Κάθε μέρος μπορεί να έχει έως {count} ετικέτα.',
+    other:
+      'Ομαδοποιήστε τα μέρη αυτής της συλλογής. Κάθε μέρος μπορεί να έχει έως {count} ετικέτες.',
+  },
+  'collections.manager.empty.title': 'Δεν υπάρχουν ετικέτες ακόμη',
+  'collections.manager.empty.body':
+    'Η ετικέτα είναι μια δική σας λέξη, όπως «brunch» ή «βροχερή μέρα», που μπορείτε να βάλετε σε οποιοδήποτε μέρος.',
+  'collections.manager.name': 'Όνομα ετικέτας',
+  'collections.manager.colour': 'Χρώμα',
+  'collections.manager.add': 'Προσθήκη ετικέτας',
+  'collections.manager.rename': 'Μετονομασία: {name}',
+  'collections.manager.save': 'Αποθήκευση',
+  'collections.manager.cancel': 'Άκυρο',
+  'collections.manager.colourOf': 'Χρώμα ετικέτας: {name}',
+  'collections.manager.duplicate':
+    'Υπάρχει ήδη ετικέτα με αυτό το όνομα σε αυτή τη συλλογή.',
+  'collections.manager.limit': {
+    one: 'Αυτή η συλλογή έχει ήδη {count} ετικέτα, το μέγιστο δυνατό.',
+    other: 'Αυτή η συλλογή έχει ήδη {count} ετικέτες, το μέγιστο δυνατό.',
+  },
+  'collections.manager.deleteLabel': 'Διαγραφή: {name}',
+  'collections.manager.deleteBody': {
+    one: 'Η ετικέτα {name} υπάρχει σε {count} αποθηκευμένο μέρος. Με τη διαγραφή θα αφαιρεθεί από αυτό· το μέρος παραμένει.',
+    other:
+      'Η ετικέτα {name} υπάρχει σε {count} αποθηκευμένα μέρη. Με τη διαγραφή θα αφαιρεθεί από αυτά· τα μέρη παραμένουν.',
+  },
+  'collections.manager.deleteConfirm': 'Διαγραφή ετικέτας',
+  'collections.manager.deleteCancel': 'Διατήρηση ετικέτας',
+  'collections.manager.saved': 'Η ετικέτα αποθηκεύτηκε',
+  'collections.manager.deleted': 'Η ετικέτα διαγράφηκε',
+  'collections.manager.error':
+    'Η αλλαγή στην ετικέτα δεν επιβεβαιώθηκε. Ελέγξτε τις ετικέτες πριν δοκιμάσετε ξανά.',
+  'collections.manager.retry': 'Δοκιμάστε ξανά',
+  'collections.manager.nameRequired': 'Δώστε ένα όνομα στην ετικέτα.',
+  'collections.manager.nameTooLong': {
+    one: 'Μέγιστο μήκος ονόματος ετικέτας σε χαρακτήρες: {count}',
+    other: 'Μέγιστο μήκος ονόματος ετικέτας σε χαρακτήρες: {count}',
+  },
+  'collections.placeLabels.button': 'Ετικέτες',
+  'collections.placeLabels.trigger': 'Ετικέτες για {place}',
+  'collections.placeLabels.hiddenNow':
+    'Το {place} δεν ταιριάζει πλέον στο φίλτρο ετικετών και κρύβεται',
+  'collections.placeLabels.none':
+    'Δεν υπάρχουν ετικέτες ακόμη. Δημιουργήστε μία από τη «Διαχείριση ετικετών».',
+  'collections.placeLabels.full': {
+    one: 'Ένα μέρος μπορεί να έχει έως {count} ετικέτα.',
+    other: 'Ένα μέρος μπορεί να έχει έως {count} ετικέτες.',
+  },
+  'collections.placeLabels.saved': 'Οι ετικέτες του {place} ενημερώθηκαν',
+  'collections.placeLabels.error':
+    'Οι ετικέτες του {place} δεν επιβεβαιώθηκαν. Ελέγξτε τις πριν δοκιμάσετε ξανά.',
+  'collections.placeLabels.retry': 'Δοκιμάστε ξανά',
   'collections.card.noLocation': 'Δεν καταγράφηκε τοποθεσία',
   'collections.card.noPrice': 'Δεν αναφέρεται τιμή',
   'collections.card.website': 'Ιστότοπος',

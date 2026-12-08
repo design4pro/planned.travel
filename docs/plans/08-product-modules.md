@@ -1196,6 +1196,8 @@ writing a second one.
 
 ## Stage 08-S4 — A collection you can change: what it is called, what each place is worth, and the labels that sort them
 
+> Built from [`.ai/specs/2026-10-10-a-collection-you-can-change.md`](../../.ai/specs/2026-10-10-a-collection-you-can-change.md), which departs from this block; where the two differ, the spec wins.
+
 ### Stage id
 
 `08-S4` · Wave 1 · effort **M**. The write half of a collection's own identity, its per-place status,

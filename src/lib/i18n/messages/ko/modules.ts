@@ -401,6 +401,8 @@ const messages = {
   'lists.toast.resetFailed': '목록을 초기화하지 못했습니다',
   'lists.toast.tickFailed': '체크를 저장하지 못했습니다',
   'lists.toast.tickFailedBody': '항목이 원래대로 돌아갔습니다.',
+  'lists.toast.tickPartlyFailedBody':
+    '일부 항목만 저장되었습니다. 나머지는 원래대로입니다.',
   'lists.toast.assignFailed': '담당 지정을 저장하지 못했습니다',
   'lists.toast.orderFailed': '새 순서를 저장하지 못했습니다',
   'lists.toast.orderFailedBody': '목록이 원래대로 돌아갔습니다.',
@@ -459,6 +461,16 @@ const messages = {
   'lists.group.dialog.save': '이름 저장',
   'lists.group.menu.rename': '그룹 이름 바꾸기…',
   'lists.group.menu.delete': '그룹 삭제',
+  'lists.group.menu.up': '위로 이동',
+  'lists.group.menu.down': '아래로 이동',
+  'lists.group.menu.tickAll': '이 그룹 전부 체크',
+  'lists.group.menu.untickAll': '이 그룹 체크 전부 해제',
+  'lists.group.toast.moved':
+    '{name} 그룹은 이제 {total}개 중 {position}번째입니다',
+  'lists.group.toast.reorderFailed':
+    '순서를 저장하지 못했습니다. 그룹은 그대로입니다.',
+  'lists.group.toast.reorderFailedBody': '잠시 후 다시 시도해 주세요.',
+  'lists.group.toggle': '{name}의 항목',
   'lists.group.remove.title': '‘{name}’을(를) 삭제할까요?',
   'lists.group.remove.confirm': '그룹 삭제',
   'lists.group.remove.body': {
@@ -478,7 +490,7 @@ const messages = {
   'lists.group.legacy.action': '그룹으로 만들기',
   'lists.group.legacy.actionAria': '{list}의 제목을 그룹으로 만들기',
   'lists.group.legacy.done':
-    '이제 이름을 바꾸고, 삭제하고, 그룹 사이에서 항목을 옮길 수 있습니다.',
+    '이제 이름을 바꾸고, 삭제하고, 접고, 그룹 사이에서 항목을 옮길 수 있습니다.',
   'lists.group.legacy.ceiling':
     '이미 있는 그룹과 합치면 그룹 한도 {max}개를 넘습니다.',
   'lists.group.legacy.failed':
@@ -1301,12 +1313,69 @@ const messages = {
   'collections.empty.body':
     '지도, 다른 여행 또는 추천에서 장소를 저장하면 이 컬렉션에 추가됩니다.',
   'collections.filtered.title': '이 필터에 맞는 것이 없습니다',
-  'collections.filtered.body': '다른 상태를 선택하거나 라벨 필터를 해제하세요.',
+  'collections.filtered.body':
+    '다른 상태를 선택하거나 필터링 중인 라벨을 해제하세요.',
   'collections.filtered.reset': '필터 초기화',
   'collections.filtered.showing': { other: '표시된 저장 장소: {count}개' },
   'collections.filters.statusGroup': '상태로 필터링',
   'collections.labels.filterGroup': '라벨로 필터링',
   'collections.labels.panel': '이 컬렉션의 라벨',
+  'collections.filtered.hidden': {
+    other: '필터에 의해 숨겨진 저장 장소: {count}개',
+  },
+  'collections.labels.manage': '라벨 관리',
+  'collections.labels.count': {
+    other: '라벨 {count}개',
+  },
+  'collections.manager.title': '라벨',
+  'collections.manager.description': {
+    other:
+      '이 컬렉션의 장소를 묶어 보세요. 장소마다 라벨을 최대 {count}개까지 붙일 수 있습니다.',
+  },
+  'collections.manager.empty.title': '아직 라벨이 없습니다',
+  'collections.manager.empty.body':
+    '라벨은 ‘브런치’나 ‘비 오는 날’처럼 직접 정하는 단어로, 어떤 장소에든 붙일 수 있습니다.',
+  'collections.manager.name': '라벨 이름',
+  'collections.manager.colour': '색',
+  'collections.manager.add': '라벨 추가',
+  'collections.manager.rename': '{name} 이름 바꾸기',
+  'collections.manager.save': '저장',
+  'collections.manager.cancel': '취소',
+  'collections.manager.colourOf': '{name} 색',
+  'collections.manager.duplicate':
+    '이 컬렉션에 같은 이름의 라벨이 이미 있습니다.',
+  'collections.manager.limit': {
+    other: '이 컬렉션의 라벨이 이미 최대 개수인 {count}개입니다.',
+  },
+  'collections.manager.deleteLabel': '{name} 삭제',
+  'collections.manager.deleteBody': {
+    other:
+      '{name} 라벨이 붙은 저장 장소: {count}개. 삭제하면 해당 장소에서 라벨이 제거되며 장소는 그대로 남습니다.',
+  },
+  'collections.manager.deleteConfirm': '라벨 삭제',
+  'collections.manager.deleteCancel': '라벨 유지',
+  'collections.manager.saved': '라벨을 저장했습니다',
+  'collections.manager.deleted': '라벨을 삭제했습니다',
+  'collections.manager.error':
+    '라벨 변경을 확인할 수 없습니다. 다시 시도하기 전에 라벨을 확인하세요.',
+  'collections.manager.retry': '다시 시도',
+  'collections.manager.nameRequired': '라벨 이름을 입력하세요.',
+  'collections.manager.nameTooLong': {
+    other: '라벨 이름의 최대 글자 수: {count}',
+  },
+  'collections.placeLabels.button': '라벨',
+  'collections.placeLabels.trigger': '{place}의 라벨',
+  'collections.placeLabels.hiddenNow':
+    '{place}이(가) 더 이상 라벨 필터에 맞지 않아 숨겨졌습니다',
+  'collections.placeLabels.none':
+    '아직 라벨이 없습니다. ‘라벨 관리’에서 만드세요.',
+  'collections.placeLabels.full': {
+    other: '장소 하나에 라벨을 최대 {count}개까지 붙일 수 있습니다.',
+  },
+  'collections.placeLabels.saved': '{place}의 라벨이 업데이트되었습니다',
+  'collections.placeLabels.error':
+    '{place}의 라벨을 확인할 수 없습니다. 다시 시도하기 전에 확인하세요.',
+  'collections.placeLabels.retry': '다시 시도',
   'collections.card.noLocation': '위치 기록 없음',
   'collections.card.noPrice': '가격 기록 없음',
   'collections.card.website': '웹사이트',

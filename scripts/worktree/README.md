@@ -55,7 +55,7 @@ against anything outside 3030-3040, a guard added after a round photographed a d
 worktree's application. That leaves 3001-3009, which is what this script allocates from, and it
 starts Vite directly with `node node_modules/vite/bin/vite.js dev --port N --strictPort`,
 so the recorded PID belongs to the server and a taken port is an error rather than a silent drift.
-Bootstrap and the test environment share `.ai/qa/dev-server-process.json`; a fresh boot stops
+Bootstrap records its server in `.ai/qa/dev-server-process.json`; a fresh boot stops
 only the verified predecessor from this checkout. PID reuse, another cwd or an unverifiable
 identity blocks replacement. Busy ports report their holders and cwd, including orphan markers;
 foreign processes are never terminated automatically.

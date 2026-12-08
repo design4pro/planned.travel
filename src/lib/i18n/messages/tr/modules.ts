@@ -415,6 +415,8 @@ const messages = {
   'lists.toast.resetFailed': 'Liste sıfırlanmadı',
   'lists.toast.tickFailed': 'İşaret kaydedilmedi',
   'lists.toast.tickFailedBody': 'Madde eskisi gibi geri döndü.',
+  'lists.toast.tickPartlyFailedBody':
+    'Maddelerin yalnızca bir kısmı kaydedildi. Kalanlar eskisi gibi.',
   'lists.toast.assignFailed': 'Atama kaydedilmedi',
   'lists.toast.orderFailed': 'Yeni sıra kaydedilmedi',
   'lists.toast.orderFailedBody': 'Liste eskisi gibi geri döndü.',
@@ -471,6 +473,16 @@ const messages = {
   'lists.group.dialog.save': 'Adı kaydet',
   'lists.group.menu.rename': 'Grubu yeniden adlandır…',
   'lists.group.menu.delete': 'Grubu sil',
+  'lists.group.menu.up': 'Yukarı taşı',
+  'lists.group.menu.down': 'Aşağı taşı',
+  'lists.group.menu.tickAll': 'Bu gruptaki hepsini işaretle',
+  'lists.group.menu.untickAll': 'Bu gruptaki bütün işaretleri kaldır',
+  'lists.group.toast.moved':
+    '{name} artık {total} grup içinde {position}. sırada',
+  'lists.group.toast.reorderFailed':
+    'Bu sıra kaydedilemedi. Gruplar eskisi gibi.',
+  'lists.group.toast.reorderFailedBody': 'Biraz sonra yeniden deneyin.',
+  'lists.group.toggle': '{name} grubundaki öğeler',
   'lists.group.remove.title': '“{name}” silinsin mi?',
   'lists.group.remove.confirm': 'Grubu sil',
   'lists.group.remove.body': {
@@ -491,7 +503,7 @@ const messages = {
   'lists.group.legacy.actionAria':
     '{list} listesindeki başlıkları gruba dönüştür',
   'lists.group.legacy.done':
-    'Artık onları yeniden adlandırabilir, silebilir ve aralarında öğe taşıyabilirsiniz.',
+    'Artık onları yeniden adlandırabilir, silebilir, daraltabilir ve aralarında öğe taşıyabilirsiniz.',
   'lists.group.legacy.ceiling':
     'Mevcut gruplarla birlikte {max} grupluk sınırı aşarlar.',
   'lists.group.legacy.failed':
@@ -1368,7 +1380,7 @@ const messages = {
     'Haritadan, başka bir geziden veya bir öneriden bir yer kaydederek bu koleksiyona ekleyin.',
   'collections.filtered.title': 'Bu filtreye uyan bir şey yok',
   'collections.filtered.body':
-    'Başka bir durum seçin veya etiket filtresini kaldırın.',
+    'Başka bir durum seçin veya filtrelediğiniz etiketleri kaldırın.',
   'collections.filtered.reset': 'Filtreleri sıfırla',
   'collections.filtered.showing': {
     one: 'Gösterilen kayıtlı yerler: {count}',
@@ -1377,6 +1389,69 @@ const messages = {
   'collections.filters.statusGroup': 'Duruma göre filtrele',
   'collections.labels.filterGroup': 'Etikete göre filtrele',
   'collections.labels.panel': 'Bu koleksiyondaki etiketler',
+  'collections.filtered.hidden': {
+    one: 'Filtrenin gizlediği kayıtlı yer sayısı: {count}',
+    other: 'Filtrenin gizlediği kayıtlı yer sayısı: {count}',
+  },
+  'collections.labels.manage': 'Etiketleri yönet',
+  'collections.labels.count': {
+    one: '{count} etiket',
+    other: '{count} etiket',
+  },
+  'collections.manager.title': 'Etiketler',
+  'collections.manager.description': {
+    one: 'Bu koleksiyondaki yerleri gruplayın. Her yer en fazla {count} etiket taşıyabilir.',
+    other:
+      'Bu koleksiyondaki yerleri gruplayın. Her yer en fazla {count} etiket taşıyabilir.',
+  },
+  'collections.manager.empty.title': 'Henüz etiket yok',
+  'collections.manager.empty.body':
+    'Etiket, “brunch” veya “yağmurlu gün” gibi kendi seçtiğiniz ve istediğiniz yere ekleyebileceğiniz bir sözcüktür.',
+  'collections.manager.name': 'Etiket adı',
+  'collections.manager.colour': 'Renk',
+  'collections.manager.add': 'Etiket ekle',
+  'collections.manager.rename': '{name} adını değiştir',
+  'collections.manager.save': 'Kaydet',
+  'collections.manager.cancel': 'Vazgeç',
+  'collections.manager.colourOf': '{name} rengi',
+  'collections.manager.duplicate':
+    'Bu koleksiyonda bu adda bir etiket zaten var.',
+  'collections.manager.limit': {
+    one: 'Bu koleksiyonda zaten {count} etiket var; daha fazlası eklenemez.',
+    other: 'Bu koleksiyonda zaten {count} etiket var; daha fazlası eklenemez.',
+  },
+  'collections.manager.deleteLabel': '{name} etiketini sil',
+  'collections.manager.deleteBody': {
+    one: '{name} etiketi {count} kayıtlı yerde kullanılıyor. Silerseniz o yerden kaldırılır; yer kalır.',
+    other:
+      '{name} etiketi {count} kayıtlı yerde kullanılıyor. Silerseniz bu yerlerden kaldırılır; yerler kalır.',
+  },
+  'collections.manager.deleteConfirm': 'Etiketi sil',
+  'collections.manager.deleteCancel': 'Etiketi koru',
+  'collections.manager.saved': 'Etiket kaydedildi',
+  'collections.manager.deleted': 'Etiket silindi',
+  'collections.manager.error':
+    'Etiketteki değişiklik doğrulanamadı. Yeniden denemeden önce etiketleri kontrol edin.',
+  'collections.manager.retry': 'Yeniden dene',
+  'collections.manager.nameRequired': 'Etikete bir ad verin.',
+  'collections.manager.nameTooLong': {
+    one: 'Etiket adının en fazla karakter sayısı: {count}',
+    other: 'Etiket adının en fazla karakter sayısı: {count}',
+  },
+  'collections.placeLabels.button': 'Etiketler',
+  'collections.placeLabels.trigger': 'Etiketler: {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} artık etiket filtresiyle eşleşmiyor ve gizlendi',
+  'collections.placeLabels.none':
+    'Henüz etiket yok. “Etiketleri yönet” bölümünden bir tane oluşturun.',
+  'collections.placeLabels.full': {
+    one: 'Bir yer en fazla {count} etiket taşıyabilir.',
+    other: 'Bir yer en fazla {count} etiket taşıyabilir.',
+  },
+  'collections.placeLabels.saved': '{place} etiketleri güncellendi',
+  'collections.placeLabels.error':
+    '{place} etiketleri doğrulanamadı. Yeniden denemeden önce kontrol edin.',
+  'collections.placeLabels.retry': 'Yeniden dene',
   'collections.card.noLocation': 'Konum kaydedilmedi',
   'collections.card.noPrice': 'Fiyat belirtilmedi',
   'collections.card.website': 'Web sitesi',

@@ -405,6 +405,8 @@ const messages = {
   'lists.toast.resetFailed': 'リストをリセットできませんでした',
   'lists.toast.tickFailed': 'チェックを保存できませんでした',
   'lists.toast.tickFailedBody': '項目は元の状態に戻りました。',
+  'lists.toast.tickPartlyFailedBody':
+    '一部の項目だけが保存されました。残りは元のままです。',
   'lists.toast.assignFailed': '担当の割り当てを保存できませんでした',
   'lists.toast.orderFailed': '新しい並び順を保存できませんでした',
   'lists.toast.orderFailedBody': 'リストは元の状態に戻りました。',
@@ -462,6 +464,16 @@ const messages = {
   'lists.group.dialog.save': '名前を保存',
   'lists.group.menu.rename': 'グループ名を変更…',
   'lists.group.menu.delete': 'グループを削除',
+  'lists.group.menu.up': '上へ移動',
+  'lists.group.menu.down': '下へ移動',
+  'lists.group.menu.tickAll': 'このグループをすべてチェック',
+  'lists.group.menu.untickAll': 'このグループのチェックをすべて外す',
+  'lists.group.toast.moved': '{name}は{total}件中{position}番目になりました',
+  'lists.group.toast.reorderFailed':
+    '並び順を保存できませんでした。グループは元のままです。',
+  'lists.group.toast.reorderFailedBody':
+    '少し待ってからもう一度お試しください。',
+  'lists.group.toggle': '{name}の項目',
   'lists.group.remove.title': '「{name}」を削除しますか？',
   'lists.group.remove.confirm': 'グループを削除',
   'lists.group.remove.body': {
@@ -483,7 +495,7 @@ const messages = {
   'lists.group.legacy.action': 'グループにする',
   'lists.group.legacy.actionAria': '{list}の見出しをグループにする',
   'lists.group.legacy.done':
-    '名前の変更や削除、グループ間の項目の移動ができるようになりました。',
+    '名前の変更や削除、折りたたみ、グループ間の項目の移動ができるようになりました。',
   'lists.group.legacy.ceiling':
     'すでにあるグループと合わせると、上限の{max}個を超えます。',
   'lists.group.legacy.failed':
@@ -1314,12 +1326,68 @@ const messages = {
     '地図、別の旅行、おすすめから場所を保存すると、このコレクションに追加されます。',
   'collections.filtered.title': 'このフィルターに合うものはありません',
   'collections.filtered.body':
-    '別のステータスを選ぶか、ラベルの絞り込みを解除してください。',
+    '別のステータスを選ぶか、絞り込みに使っているラベルを解除してください。',
   'collections.filtered.reset': 'フィルターをリセット',
   'collections.filtered.showing': { other: '表示中の保存した場所：{count}件' },
   'collections.filters.statusGroup': 'ステータスで絞り込む',
   'collections.labels.filterGroup': 'ラベルで絞り込む',
   'collections.labels.panel': 'このコレクションのラベル',
+  'collections.filtered.hidden': {
+    other: '絞り込みで非表示の保存した場所：{count}件',
+  },
+  'collections.labels.manage': 'ラベルを管理',
+  'collections.labels.count': {
+    other: 'ラベル{count}件',
+  },
+  'collections.manager.title': 'ラベル',
+  'collections.manager.description': {
+    other:
+      'このコレクションの場所をグループ分けできます。1つの場所に付けられるラベルは{count}個までです。',
+  },
+  'collections.manager.empty.title': 'ラベルはまだありません',
+  'collections.manager.empty.body':
+    'ラベルは「ブランチ」や「雨の日」のように自分で決める言葉で、どの場所にも付けられます。',
+  'collections.manager.name': 'ラベル名',
+  'collections.manager.colour': '色',
+  'collections.manager.add': 'ラベルを追加',
+  'collections.manager.rename': '{name}の名前を変更',
+  'collections.manager.save': '保存',
+  'collections.manager.cancel': 'キャンセル',
+  'collections.manager.colourOf': '{name}の色',
+  'collections.manager.duplicate':
+    'このコレクションには同じ名前のラベルがすでにあります。',
+  'collections.manager.limit': {
+    other: 'このコレクションのラベルは上限の{count}個に達しています。',
+  },
+  'collections.manager.deleteLabel': '{name}を削除',
+  'collections.manager.deleteBody': {
+    other:
+      '{name}は保存した場所{count}件に付いています。削除するとそれらの場所から外れますが、場所は残ります。',
+  },
+  'collections.manager.deleteConfirm': 'ラベルを削除',
+  'collections.manager.deleteCancel': 'ラベルを残す',
+  'collections.manager.saved': 'ラベルを保存しました',
+  'collections.manager.deleted': 'ラベルを削除しました',
+  'collections.manager.error':
+    'ラベルの変更を確認できませんでした。再試行する前にラベルを確認してください。',
+  'collections.manager.retry': 'もう一度試す',
+  'collections.manager.nameRequired': 'ラベルに名前を付けてください。',
+  'collections.manager.nameTooLong': {
+    other: 'ラベル名の最大文字数：{count}',
+  },
+  'collections.placeLabels.button': 'ラベル',
+  'collections.placeLabels.trigger': '{place}のラベル',
+  'collections.placeLabels.hiddenNow':
+    '{place}はラベルの絞り込みに一致しなくなったため、非表示になりました',
+  'collections.placeLabels.none':
+    'ラベルはまだありません。「ラベルを管理」で作成してください。',
+  'collections.placeLabels.full': {
+    other: '1つの場所に付けられるラベルは{count}個までです。',
+  },
+  'collections.placeLabels.saved': '{place}のラベルを更新しました',
+  'collections.placeLabels.error':
+    '{place}のラベルを確認できませんでした。再試行する前に確認してください。',
+  'collections.placeLabels.retry': 'もう一度試す',
   'collections.card.noLocation': '場所の情報なし',
   'collections.card.noPrice': '価格の記録なし',
   'collections.card.website': 'ウェブサイト',

@@ -1,6 +1,6 @@
 # 0032. Open Mercato labels only
 
-Status: accepted
+Status: superseded by ADR 0053
 Date: 2026-10-01
 Amends: ADR 0018 (the `groom` / `autofix` / `spec` command labels are gone), ADR 0031 (the
 promotion carries `do-not-merge`). Retires the intake labels, which arrived with the agent kit and

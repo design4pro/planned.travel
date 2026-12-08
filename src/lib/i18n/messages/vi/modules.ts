@@ -410,6 +410,8 @@ const messages = {
   'lists.toast.resetFailed': 'Chưa đặt lại được danh sách',
   'lists.toast.tickFailed': 'Dấu tích chưa được lưu',
   'lists.toast.tickFailedBody': 'Mục đã trở lại như trước.',
+  'lists.toast.tickPartlyFailedBody':
+    'Chỉ một số mục được lưu. Các mục còn lại vẫn như trước.',
   'lists.toast.assignFailed': 'Việc giao cho ai chưa được lưu',
   'lists.toast.orderFailed': 'Thứ tự mới chưa được lưu',
   'lists.toast.orderFailedBody': 'Danh sách đã trở lại như trước.',
@@ -467,6 +469,15 @@ const messages = {
   'lists.group.dialog.save': 'Lưu tên',
   'lists.group.menu.rename': 'Đổi tên nhóm…',
   'lists.group.menu.delete': 'Xoá nhóm',
+  'lists.group.menu.up': 'Chuyển lên',
+  'lists.group.menu.down': 'Chuyển xuống',
+  'lists.group.menu.tickAll': 'Tích hết trong nhóm này',
+  'lists.group.menu.untickAll': 'Bỏ tích hết trong nhóm này',
+  'lists.group.toast.moved': '{name} giờ ở vị trí {position} trên {total}',
+  'lists.group.toast.reorderFailed':
+    'Chưa lưu được thứ tự. Các nhóm vẫn như cũ.',
+  'lists.group.toast.reorderFailedBody': 'Hãy thử lại sau giây lát.',
+  'lists.group.toggle': 'Mục trong {name}',
   'lists.group.remove.title': 'Xoá “{name}”?',
   'lists.group.remove.confirm': 'Xoá nhóm',
   'lists.group.remove.body': {
@@ -485,7 +496,7 @@ const messages = {
   'lists.group.legacy.action': 'Chuyển thành nhóm',
   'lists.group.legacy.actionAria': 'Chuyển các tiêu đề trong {list} thành nhóm',
   'lists.group.legacy.done':
-    'Giờ bạn có thể đổi tên, xoá và chuyển mục giữa các nhóm.',
+    'Giờ bạn có thể đổi tên, xoá, thu gọn và chuyển mục giữa các nhóm.',
   'lists.group.legacy.ceiling':
     'Cộng với các nhóm đã có, số này sẽ vượt giới hạn {max} nhóm.',
   'lists.group.legacy.failed':
@@ -1320,7 +1331,8 @@ const messages = {
   'collections.empty.body':
     'Lưu địa điểm từ bản đồ, chuyến đi khác hoặc đề xuất để thêm vào bộ sưu tập này.',
   'collections.filtered.title': 'Không có gì khớp với bộ lọc đó',
-  'collections.filtered.body': 'Thử trạng thái khác hoặc bỏ bộ lọc nhãn.',
+  'collections.filtered.body':
+    'Thử trạng thái khác hoặc bỏ các nhãn bạn đang dùng để lọc.',
   'collections.filtered.reset': 'Đặt lại bộ lọc',
   'collections.filtered.showing': {
     other: 'Địa điểm đã lưu đang hiển thị: {count}',
@@ -1328,6 +1340,61 @@ const messages = {
   'collections.filters.statusGroup': 'Lọc theo trạng thái',
   'collections.labels.filterGroup': 'Lọc theo nhãn',
   'collections.labels.panel': 'Nhãn trong bộ sưu tập này',
+  'collections.filtered.hidden': {
+    other: 'Địa điểm đã lưu bị bộ lọc ẩn: {count}',
+  },
+  'collections.labels.manage': 'Quản lý nhãn',
+  'collections.labels.count': {
+    other: '{count} nhãn',
+  },
+  'collections.manager.title': 'Nhãn',
+  'collections.manager.description': {
+    other:
+      'Nhóm các địa điểm trong bộ sưu tập này. Mỗi địa điểm có thể có tối đa {count} nhãn.',
+  },
+  'collections.manager.empty.title': 'Chưa có nhãn nào',
+  'collections.manager.empty.body':
+    'Nhãn là từ do bạn tự đặt, như “brunch” hay “ngày mưa”, có thể gắn cho bất kỳ địa điểm nào.',
+  'collections.manager.name': 'Tên nhãn',
+  'collections.manager.colour': 'Màu',
+  'collections.manager.add': 'Thêm nhãn',
+  'collections.manager.rename': 'Đổi tên {name}',
+  'collections.manager.save': 'Lưu',
+  'collections.manager.cancel': 'Huỷ',
+  'collections.manager.colourOf': 'Màu của {name}',
+  'collections.manager.duplicate': 'Bộ sưu tập này đã có nhãn trùng tên.',
+  'collections.manager.limit': {
+    other: 'Bộ sưu tập này đã có {count} nhãn, mức tối đa cho phép.',
+  },
+  'collections.manager.deleteLabel': 'Xóa {name}',
+  'collections.manager.deleteBody': {
+    other:
+      '{name} đang được gắn cho {count} địa điểm đã lưu. Xóa nhãn sẽ gỡ nhãn khỏi các địa điểm đó; địa điểm vẫn được giữ.',
+  },
+  'collections.manager.deleteConfirm': 'Xóa nhãn',
+  'collections.manager.deleteCancel': 'Giữ nhãn',
+  'collections.manager.saved': 'Đã lưu nhãn',
+  'collections.manager.deleted': 'Đã xóa nhãn',
+  'collections.manager.error':
+    'Không thể xác nhận thay đổi đối với nhãn. Kiểm tra các nhãn trước khi thử lại.',
+  'collections.manager.retry': 'Thử lại',
+  'collections.manager.nameRequired': 'Đặt tên cho nhãn.',
+  'collections.manager.nameTooLong': {
+    other: 'Độ dài tên nhãn tối đa tính bằng ký tự: {count}',
+  },
+  'collections.placeLabels.button': 'Nhãn',
+  'collections.placeLabels.trigger': 'Nhãn của {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} không còn khớp với bộ lọc nhãn và đã bị ẩn',
+  'collections.placeLabels.none':
+    'Chưa có nhãn nào. Hãy tạo nhãn trong Quản lý nhãn.',
+  'collections.placeLabels.full': {
+    other: 'Một địa điểm có thể có tối đa {count} nhãn.',
+  },
+  'collections.placeLabels.saved': 'Đã cập nhật nhãn của {place}',
+  'collections.placeLabels.error':
+    'Không thể xác nhận nhãn của {place}. Kiểm tra lại trước khi thử lại.',
+  'collections.placeLabels.retry': 'Thử lại',
   'collections.card.noLocation': 'Chưa ghi vị trí',
   'collections.card.noPrice': 'Chưa ghi giá',
   'collections.card.website': 'Trang web',

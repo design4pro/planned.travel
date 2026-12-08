@@ -1,6 +1,6 @@
 # 0015. Labels are the state machine, commands are not states
 
-Status: accepted
+Status: superseded by ADR 0053
 Date: 2026-09-02
 Amends: ADR 0006. Supersedes the label names in ADR 0014.
 

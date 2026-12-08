@@ -1,6 +1,6 @@
 # 0018. The om-* skills run the pipeline; the repository stops orchestrating itself
 
-Status: accepted
+Status: superseded by ADR 0053
 Date: 2026-09-06
 Supersedes: ADR 0015 (the label protocol), ADR 0006 (auto-promotion), ADR 0017 (the plan-area workflow).
 Amends: ADR 0014 (cezar stays, its workflows change), ADR 0008 (the labels a Sentry finding carries), ADR 0016 (who reads the blind pair).

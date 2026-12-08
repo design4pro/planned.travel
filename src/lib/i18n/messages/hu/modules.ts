@@ -421,6 +421,8 @@ const messages = {
   'lists.toast.resetFailed': 'A lista nem lett visszaállítva',
   'lists.toast.tickFailed': 'A pipa nem lett elmentve',
   'lists.toast.tickFailedBody': 'Az elem visszaállt úgy, ahogy volt.',
+  'lists.toast.tickPartlyFailedBody':
+    'Csak néhány elem lett elmentve. A többi olyan, amilyen volt.',
   'lists.toast.assignFailed': 'A hozzárendelés nem lett elmentve',
   'lists.toast.orderFailed': 'Az új sorrend nem lett elmentve',
   'lists.toast.orderFailedBody': 'A lista visszaállt úgy, ahogy volt.',
@@ -477,6 +479,16 @@ const messages = {
   'lists.group.dialog.save': 'Név mentése',
   'lists.group.menu.rename': 'Csoport átnevezése…',
   'lists.group.menu.delete': 'Csoport törlése',
+  'lists.group.menu.up': 'Mozgatás fel',
+  'lists.group.menu.down': 'Mozgatás le',
+  'lists.group.menu.tickAll': 'Mindet kipipálom ebben a csoportban',
+  'lists.group.menu.untickAll': 'Minden pipa levétele ebben a csoportban',
+  'lists.group.toast.moved':
+    'A(z) {name} csoport helye most: {position}/{total}',
+  'lists.group.toast.reorderFailed':
+    'A sorrendet nem sikerült menteni. A csoportok a korábbi helyükön maradtak.',
+  'lists.group.toast.reorderFailedBody': 'Próbáld újra egy pillanat múlva.',
+  'lists.group.toggle': 'Tételek itt: {name}',
   'lists.group.remove.title': 'Törli ezt: „{name}”?',
   'lists.group.remove.confirm': 'Csoport törlése',
   'lists.group.remove.body': {
@@ -498,7 +510,7 @@ const messages = {
   'lists.group.legacy.actionAria':
     'A(z) {list} címsorainak csoporttá alakítása',
   'lists.group.legacy.done':
-    'Mostantól átnevezheti és törölheti őket, és tételeket mozgathat közöttük.',
+    'Mostantól átnevezheti, törölheti és összecsukhatja őket, és tételeket mozgathat közöttük.',
   'lists.group.legacy.ceiling':
     'A már meglévő csoportokkal együtt ezek átlépnék a(z) {max} csoportos korlátot.',
   'lists.group.legacy.failed':
@@ -1387,7 +1399,7 @@ const messages = {
     'Ments el egy helyet a térképről, egy másik utazásból vagy egy ajánlásból a gyűjteményhez.',
   'collections.filtered.title': 'Erre a szűrőre semmi nem illik',
   'collections.filtered.body':
-    'Válassz másik állapotot, vagy töröld a címkeszűrőt.',
+    'Válassz másik állapotot, vagy töröld azokat a címkéket, amelyekre szűrsz.',
   'collections.filtered.reset': 'Szűrők törlése',
   'collections.filtered.showing': {
     one: 'Megjelenített mentett helyek: {count}',
@@ -1396,6 +1408,69 @@ const messages = {
   'collections.filters.statusGroup': 'Szűrés állapot szerint',
   'collections.labels.filterGroup': 'Szűrés címke szerint',
   'collections.labels.panel': 'A gyűjtemény címkéi',
+  'collections.filtered.hidden': {
+    one: 'A szűrő által elrejtett mentett helyek: {count}',
+    other: 'A szűrő által elrejtett mentett helyek: {count}',
+  },
+  'collections.labels.manage': 'Címkék kezelése',
+  'collections.labels.count': {
+    one: '{count} címke',
+    other: '{count} címke',
+  },
+  'collections.manager.title': 'Címkék',
+  'collections.manager.description': {
+    one: 'Csoportosítsd a gyűjtemény helyeit. Egy helyre legfeljebb {count} címke tehető.',
+    other:
+      'Csoportosítsd a gyűjtemény helyeit. Egy helyre legfeljebb {count} címke tehető.',
+  },
+  'collections.manager.empty.title': 'Még nincsenek címkék',
+  'collections.manager.empty.body':
+    'A címke egy saját szavad, például „brunch” vagy „esős nap”, amelyet bármelyik helyre rátehetsz.',
+  'collections.manager.name': 'Címke neve',
+  'collections.manager.colour': 'Szín',
+  'collections.manager.add': 'Címke hozzáadása',
+  'collections.manager.rename': '{name} átnevezése',
+  'collections.manager.save': 'Mentés',
+  'collections.manager.cancel': 'Mégse',
+  'collections.manager.colourOf': '{name} színe',
+  'collections.manager.duplicate':
+    'Ebben a gyűjteményben már van ilyen nevű címke.',
+  'collections.manager.limit': {
+    one: 'Ebben a gyűjteményben már {count} címke van, ennél több nem lehet.',
+    other: 'Ebben a gyűjteményben már {count} címke van, ennél több nem lehet.',
+  },
+  'collections.manager.deleteLabel': '{name} törlése',
+  'collections.manager.deleteBody': {
+    one: '{name}: ennyi mentett helyen szerepel: {count}. Törléskor lekerül róla; a hely megmarad.',
+    other:
+      '{name}: ennyi mentett helyen szerepel: {count}. Törléskor lekerül róluk; a helyek megmaradnak.',
+  },
+  'collections.manager.deleteConfirm': 'Címke törlése',
+  'collections.manager.deleteCancel': 'Címke megtartása',
+  'collections.manager.saved': 'Címke mentve',
+  'collections.manager.deleted': 'Címke törölve',
+  'collections.manager.error':
+    'A címke módosítása nem erősíthető meg. Újrapróbálkozás előtt ellenőrizd a címkéket.',
+  'collections.manager.retry': 'Újrapróbálkozás',
+  'collections.manager.nameRequired': 'Adj nevet a címkének.',
+  'collections.manager.nameTooLong': {
+    one: 'A címke nevének maximális hossza karakterben: {count}',
+    other: 'A címke nevének maximális hossza karakterben: {count}',
+  },
+  'collections.placeLabels.button': 'Címkék',
+  'collections.placeLabels.trigger': 'Címkék: {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} már nem felel meg a címkeszűrőnek, ezért rejtve van',
+  'collections.placeLabels.none':
+    'Még nincsenek címkék. Hozz létre egyet a „Címkék kezelése” alatt.',
+  'collections.placeLabels.full': {
+    one: 'Egy helyre legfeljebb {count} címke tehető.',
+    other: 'Egy helyre legfeljebb {count} címke tehető.',
+  },
+  'collections.placeLabels.saved': '{place} címkéi frissítve',
+  'collections.placeLabels.error':
+    '{place} címkéi nem erősíthetők meg. Újrapróbálkozás előtt ellenőrizd őket.',
+  'collections.placeLabels.retry': 'Újrapróbálkozás',
   'collections.card.noLocation': 'Nincs megadott hely',
   'collections.card.noPrice': 'Nincs megadott ár',
   'collections.card.website': 'Weboldal',

@@ -1,6 +1,6 @@
 # 0045. An agent attestation stands in for `verify` and `unit tests` on a pull request
 
-Status: accepted
+Status: superseded by ADR 0053
 Date: 2026-10-22
 Amends: ADR 0021 (decision 2: `lint · typecheck · build` and `unit tests` no longer always run on a pull request; they run when no valid attestation covers the head). The merge authority, the required-check names and the deploy gate are unchanged.
 

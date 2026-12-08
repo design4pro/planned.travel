@@ -5,6 +5,8 @@
 
 export const MAX_CATEGORIES_PER_LIST = 40
 export const MAX_ITEMS_PER_LIST = 500
+/** The most items one tick request may name. */
+export const MAX_TICK_IDS = 200
 
 /** The longest name a traveller may give a group. */
 export const GROUP_NAME_MAX = 60

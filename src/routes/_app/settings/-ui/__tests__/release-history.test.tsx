@@ -61,8 +61,12 @@ it('retries without showing raw errors and focuses the section heading', async (
   retry.focus()
   fireEvent.click(retry)
   await screen.findByText('No release notes yet')
-  expect(document.activeElement).toBe(
-    screen.getByRole('heading', { name: 'Release history' }),
+  // The component focuses from a passive effect, which can run after the
+  // commit that the query above already sees.
+  await waitFor(() =>
+    expect(document.activeElement).toBe(
+      screen.getByRole('heading', { name: 'Release history' }),
+    ),
   )
 })
 it('preserves entries on pagination errors, renders inert whole-entry prose and focuses the final append', async () => {
@@ -92,8 +96,12 @@ it('preserves entries on pagination errors, renders inert whole-entry prose and 
   retry.focus()
   fireEvent.click(retry)
   await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(2))
-  expect(document.activeElement).toBe(
-    screen.getByRole('heading', { name: 'Version 0.9.0' }),
+  // The component focuses from a passive effect, which can run after the
+  // commit that the query above already sees.
+  await waitFor(() =>
+    expect(document.activeElement).toBe(
+      screen.getByRole('heading', { name: 'Version 0.9.0' }),
+    ),
   )
   expect(screen.getByRole('status').textContent).toContain(
     '1 older release loaded',

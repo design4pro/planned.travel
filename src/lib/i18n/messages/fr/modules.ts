@@ -434,6 +434,8 @@ const messages = {
   'lists.toast.resetFailed': 'La liste n’a pas été réinitialisée',
   'lists.toast.tickFailed': 'La coche n’a pas été enregistrée',
   'lists.toast.tickFailedBody': 'L’élément est revenu tel qu’il était.',
+  'lists.toast.tickPartlyFailedBody':
+    'Seuls certains éléments ont été enregistrés. Les autres sont tels qu’ils étaient.',
   'lists.toast.assignFailed': 'L’attribution n’a pas été enregistrée',
   'lists.toast.orderFailed': 'Le nouvel ordre n’a pas été enregistré',
   'lists.toast.orderFailedBody': 'La liste est revenue telle qu’elle était.',
@@ -490,6 +492,16 @@ const messages = {
   'lists.group.dialog.save': 'Enregistrer le nom',
   'lists.group.menu.rename': 'Renommer le groupe…',
   'lists.group.menu.delete': 'Supprimer le groupe',
+  'lists.group.menu.up': 'Monter',
+  'lists.group.menu.down': 'Descendre',
+  'lists.group.menu.tickAll': 'Tout cocher dans ce groupe',
+  'lists.group.menu.untickAll': 'Tout décocher dans ce groupe',
+  'lists.group.toast.moved':
+    '{name} est maintenant en position {position} sur {total}',
+  'lists.group.toast.reorderFailed':
+    'Cet ordre n’a pas été enregistré. Les groupes restent comme avant.',
+  'lists.group.toast.reorderFailedBody': 'Réessayez dans un instant.',
+  'lists.group.toggle': 'Éléments de {name}',
   'lists.group.remove.title': 'Supprimer « {name} » ?',
   'lists.group.remove.confirm': 'Supprimer le groupe',
   'lists.group.remove.body': {
@@ -513,7 +525,7 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Transformer en groupes les intertitres de {list}',
   'lists.group.legacy.done':
-    'Vous pouvez maintenant les renommer, les supprimer et déplacer des éléments de l’un à l’autre.',
+    'Vous pouvez maintenant les renommer, les supprimer, les replier et déplacer des éléments de l’un à l’autre.',
   'lists.group.legacy.ceiling':
     'Avec les groupes déjà présents, ils dépasseraient la limite de {max} groupes.',
   'lists.group.legacy.failed':
@@ -1460,7 +1472,7 @@ const messages = {
     'Enregistrez un lieu depuis la carte, un autre voyage ou une recommandation pour l’ajouter à cette collection.',
   'collections.filtered.title': 'Rien ne correspond à ce filtre',
   'collections.filtered.body':
-    'Essayez un autre statut ou retirez le filtre d’étiquette.',
+    'Essayez un autre statut ou retirez les étiquettes utilisées pour filtrer.',
   'collections.filtered.reset': 'Réinitialiser les filtres',
   'collections.filtered.showing': {
     one: 'Lieux enregistrés affichés : {count}',
@@ -1470,6 +1482,77 @@ const messages = {
   'collections.filters.statusGroup': 'Filtrer par statut',
   'collections.labels.filterGroup': 'Filtrer par étiquette',
   'collections.labels.panel': 'Étiquettes de cette collection',
+  'collections.filtered.hidden': {
+    one: 'Lieux enregistrés masqués par le filtre : {count}',
+    many: 'Lieux enregistrés masqués par le filtre : {count}',
+    other: 'Lieux enregistrés masqués par le filtre : {count}',
+  },
+  'collections.labels.manage': 'Gérer les étiquettes',
+  'collections.labels.count': {
+    one: '{count} étiquette',
+    many: '{count} d’étiquettes',
+    other: '{count} étiquettes',
+  },
+  'collections.manager.title': 'Étiquettes',
+  'collections.manager.description': {
+    one: 'Regroupez les lieux de cette collection. Nombre maximal d’étiquettes par lieu : {count}.',
+    many: 'Regroupez les lieux de cette collection. Nombre maximal d’étiquettes par lieu : {count}.',
+    other:
+      'Regroupez les lieux de cette collection. Nombre maximal d’étiquettes par lieu : {count}.',
+  },
+  'collections.manager.empty.title': 'Aucune étiquette pour le moment',
+  'collections.manager.empty.body':
+    'Une étiquette est un mot de votre choix, comme « brunch » ou « jour de pluie », que vous pouvez ajouter à n’importe quel lieu.',
+  'collections.manager.name': 'Nom de l’étiquette',
+  'collections.manager.colour': 'Couleur',
+  'collections.manager.add': 'Ajouter une étiquette',
+  'collections.manager.rename': 'Renommer {name}',
+  'collections.manager.save': 'Enregistrer',
+  'collections.manager.cancel': 'Annuler',
+  'collections.manager.colourOf': 'Couleur de {name}',
+  'collections.manager.duplicate':
+    'Une étiquette portant ce nom existe déjà dans cette collection.',
+  'collections.manager.limit': {
+    one: 'Cette collection a déjà atteint le nombre maximal d’étiquettes : {count}.',
+    many: 'Cette collection a déjà atteint le nombre maximal d’étiquettes : {count}.',
+    other:
+      'Cette collection a déjà atteint le nombre maximal d’étiquettes : {count}.',
+  },
+  'collections.manager.deleteLabel': 'Supprimer {name}',
+  'collections.manager.deleteBody': {
+    one: '{name} : lieux enregistrés portant cette étiquette : {count}. La supprimer la retirera de ces lieux ; les lieux sont conservés.',
+    many: '{name} : lieux enregistrés portant cette étiquette : {count}. La supprimer la retirera de ces lieux ; les lieux sont conservés.',
+    other:
+      '{name} : lieux enregistrés portant cette étiquette : {count}. La supprimer la retirera de ces lieux ; les lieux sont conservés.',
+  },
+  'collections.manager.deleteConfirm': 'Supprimer l’étiquette',
+  'collections.manager.deleteCancel': 'Conserver l’étiquette',
+  'collections.manager.saved': 'Étiquette enregistrée',
+  'collections.manager.deleted': 'Étiquette supprimée',
+  'collections.manager.error':
+    'Impossible de confirmer la modification de l’étiquette. Vérifiez les étiquettes avant de réessayer.',
+  'collections.manager.retry': 'Réessayer',
+  'collections.manager.nameRequired': 'Donnez un nom à l’étiquette.',
+  'collections.manager.nameTooLong': {
+    one: 'Longueur maximale du nom d’étiquette en caractères : {count}',
+    many: 'Longueur maximale du nom d’étiquette en caractères : {count}',
+    other: 'Longueur maximale du nom d’étiquette en caractères : {count}',
+  },
+  'collections.placeLabels.button': 'Étiquettes',
+  'collections.placeLabels.trigger': 'Étiquettes de {place}',
+  'collections.placeLabels.hiddenNow':
+    '{place} ne correspond plus au filtre d’étiquettes et est masqué',
+  'collections.placeLabels.none':
+    'Aucune étiquette pour le moment. Créez-en une dans « Gérer les étiquettes ».',
+  'collections.placeLabels.full': {
+    one: 'Nombre maximal d’étiquettes par lieu : {count}.',
+    many: 'Nombre maximal d’étiquettes par lieu : {count}.',
+    other: 'Nombre maximal d’étiquettes par lieu : {count}.',
+  },
+  'collections.placeLabels.saved': 'Étiquettes de {place} mises à jour',
+  'collections.placeLabels.error':
+    'Impossible de confirmer les étiquettes de {place}. Vérifiez-les avant de réessayer.',
+  'collections.placeLabels.retry': 'Réessayer',
   'collections.card.noLocation': 'Emplacement non renseigné',
   'collections.card.noPrice': 'Prix non renseigné',
   'collections.card.website': 'Site web',
