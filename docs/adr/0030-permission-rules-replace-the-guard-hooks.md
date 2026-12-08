@@ -1,6 +1,9 @@
 # 0030. Permission rules replace the guard hooks
 
-Status: accepted
+Status: superseded (2026-12-08: `.claude/settings.json` was removed in `f77571ad`, so none of the
+`deny` or `ask` rules below is in force. The repository ships no permission rules and the guard hooks
+stay deleted. What remains are the developer's own permission mode and the GitHub rulesets on `main`
+and `develop`.)
 Date: 2026-09-24
 Amends: ADR 0018 (the hooks are no longer the gate for a step with no `bashAllowlist`), ADR 0025
 (`guard-generated.sh`, `git-guardrails.sh` and `guard-read.sh` do not stay; they go).
