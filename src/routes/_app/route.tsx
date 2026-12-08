@@ -4,6 +4,8 @@ import { Outlet, createFileRoute, redirect } from '@tanstack/react-router'
 
 import { readWorkspaceShell, roomRefreshToken } from '#/lib/room-refresh'
 import { publishBasemap } from '#/lib/map/basemap'
+import { CountryNamesProvider } from '#/lib/atlas/country-names-context'
+import { loadCountryNames } from '#/lib/atlas/localised-country-names'
 import {
   setWorkspaceClaim,
   workspaceResyncToken,
@@ -55,6 +57,17 @@ export const Route = createFileRoute('/_app')({
       workspaceTransition: workspaceResyncToken(abortController),
     }
   },
+  /*
+   * A loader, so the table is dehydrated with the document and the first client
+   * render prints the same names the server did. `router.invalidate()` after a
+   * language change runs it again, after the root loader has the new locale.
+   */
+  loader: async ({ parentMatchPromise }) => ({
+    countryNames: await loadCountryNames(
+      (await parentMatchPromise).loaderData?.locale,
+    ),
+  }),
+  staleTime: Number.POSITIVE_INFINITY,
   onLeave: () => setWorkspaceClaim(null),
   errorComponent: RootErrorBoundary,
   notFoundComponent: () => (
@@ -105,6 +118,7 @@ export const Route = createFileRoute('/_app')({
 function AppShell() {
   useWideLayout()
   const { shell } = Route.useRouteContext()
+  const { countryNames } = Route.useLoaderData()
   const impersonated = shell.session.impersonatedBy !== null
 
   /*
@@ -143,7 +157,9 @@ function AppShell() {
         unreadCount={shell.unreadCount}
         belowImpersonationBar={impersonated}
       />
-      <Outlet />
+      <CountryNamesProvider table={countryNames}>
+        <Outlet />
+      </CountryNamesProvider>
       <MobileNav />
       <WorkspaceChangedNotice
         organizationName={shell.session.organization?.name ?? null}

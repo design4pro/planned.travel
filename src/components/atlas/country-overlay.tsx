@@ -16,7 +16,7 @@ import {
   countryFeatures,
   subscribeCountryDetail,
 } from '#/lib/map'
-import { countryFacts } from '#/lib/atlas/country-facts'
+import { useCountryNames } from '#/lib/atlas/country-names-context'
 import { cn } from '#/lib/cn'
 import { CountryActions } from './country-actions'
 import { CountryCard, CountryCardSkeleton } from './country-card'
@@ -1987,7 +1987,7 @@ function CountryPanel({
   onFocusOutside,
 }: CountryPanelProps) {
   const t = useAtlasCopy()
-  const name = countryFacts(factColumns(countryCode, country)).name
+  const name = useCountryNames().name(countryCode)
   const panelRef = React.useRef<HTMLDivElement | null>(null)
 
   return (

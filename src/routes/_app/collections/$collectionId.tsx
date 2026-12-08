@@ -35,18 +35,14 @@ import { requireFound } from '#/lib/absence'
 import { sharingOf } from '#/lib/collections/sharing'
 import { MAX_LABELS_PER_COLLECTION } from '#/lib/collections/labels'
 import { useLocale, useTranslate } from '#/lib/i18n'
+import { useCountryNames } from '#/lib/atlas/country-names-context'
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
 import { NotFoundPanel } from '#/components/layout/not-found'
 import { PageHeader } from '#/components/layout/page-header'
 import { Button, Card, EmptyState } from '#/components/ui'
 import { loadCollectionDetail, loadCollections } from '../-server/library'
-import {
-  countryFlag,
-  countryName,
-  formatMoneyMinor,
-  formatNumber,
-} from '../-lib/format'
+import { countryFlag, formatMoneyMinor, formatNumber } from '../-lib/format'
 import {
   CardsSkeleton,
   FilterBar,
@@ -82,6 +78,7 @@ export const Route = createFileRoute('/_app/collections/$collectionId')({
 })
 
 function CollectionPage() {
+  const names = useCountryNames()
   const locale = useLocale()
   const t = useTranslate()
   const router = useRouter()
@@ -493,7 +490,7 @@ function CollectionPage() {
                         place.city,
                         place.countryCode === null
                           ? null
-                          : countryName(place.countryCode),
+                          : names.name(place.countryCode),
                       ]
                         .filter((part) => part !== null && part !== '')
                         .join(', ') || t('modules.collections.card.noLocation')}

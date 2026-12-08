@@ -10,7 +10,7 @@ import {
 import { useAtlasCopy, useAtlasI18n } from '#/components/map'
 import { cn } from '#/lib/cn'
 import { ABSENT_FACT_MARK, countryFacts } from '#/lib/atlas/country-facts'
-import { countryName } from '#/lib/atlas/country-names'
+import { useCountryNames } from '#/lib/atlas/country-names-context'
 import { countryFlag, formatMonthYear, formatNumber } from '#/lib/format'
 
 import type { Locale, Translate } from '#/lib/i18n'
@@ -522,6 +522,7 @@ export type CountryCardProps = CountryCardFactsProps | CountryCardCompactProps
 export const CountryCard = React.forwardRef<HTMLElement, CountryCardProps>(
   (props, ref) => {
     const headingId = React.useId()
+    const names = useCountryNames()
 
     if (props.variant === 'compact') {
       const {
@@ -551,7 +552,7 @@ export const CountryCard = React.forwardRef<HTMLElement, CountryCardProps>(
           )}
           {...rest}
         >
-          <p className={layout.compactName}>{countryName(code)}</p>
+          <p className={layout.compactName}>{names.name(code)}</p>
           <Pointer side={pointer} />
         </div>
       )
@@ -575,16 +576,19 @@ export const CountryCard = React.forwardRef<HTMLElement, CountryCardProps>(
     } = props
     const Heading = HEADINGS[headingLevel]
     const { locale, t } = useAtlasI18n()
-    const facts = countryFacts({
-      countryCode,
-      tripCount,
-      placeCount,
-      firstTripOn,
-      lastTripOn,
-      visitCount,
-      firstVisitedOn,
-      lastVisitedOn,
-    })
+    const facts = countryFacts(
+      {
+        countryCode,
+        tripCount,
+        placeCount,
+        firstTripOn,
+        lastTripOn,
+        visitCount,
+        firstVisitedOn,
+        lastVisitedOn,
+      },
+      names,
+    )
     // Per card, not per cell. A nought inside a card that carries a record is
     // a measured fact — a country visited three times with no place saved in
     // it has *no* places saved in it, and dimming that one figure made the
@@ -725,6 +729,7 @@ export const CountryCardSkeleton = React.forwardRef<
   CountryCardSkeletonProps
 >(({ pointer = 'none', countryCode, className, ...props }, ref) => {
   const t = useAtlasCopy()
+  const names = useCountryNames()
   const code = countryCode?.trim().toUpperCase()
   return (
     <div
@@ -738,7 +743,7 @@ export const CountryCardSkeleton = React.forwardRef<
       <span className="sr-only">
         {code === undefined
           ? t('atlas.card.loading')
-          : t('atlas.card.loadingNamed', { name: countryName(code) })}
+          : t('atlas.card.loadingNamed', { name: names.name(code) })}
       </span>
 
       <div aria-hidden="true">

@@ -18,7 +18,7 @@ import {
 import { useAtlasI18n } from '#/components/map'
 import { cn } from '#/lib/cn'
 import { LocalizedActionError } from '#/lib/errors'
-import { countryName } from '#/lib/atlas/country-names'
+import { useCountryNames } from '#/lib/atlas/country-names-context'
 import { visitSpan } from '#/lib/atlas/visit-span'
 import { formatNumber } from '#/lib/format'
 import { RegionRecord } from './region-record'
@@ -738,10 +738,11 @@ export const CountryActions = React.forwardRef<
     ref,
   ) => {
     const { locale, t } = useAtlasI18n()
+    const names = useCountryNames()
     const writes = useWrites(t)
     const rowId = React.useId()
     const code = countryCode.trim().toUpperCase()
-    const name = countryName(code)
+    const name = names.name(code)
     const [regionCountry, setRegionCountry] =
       React.useState<AtlasCountryState | null>(null)
     const onRegionCountry = React.useCallback(

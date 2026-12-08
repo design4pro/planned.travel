@@ -24,6 +24,10 @@
  * deliberately absent: a traveller cannot visit `EU`, and `SU` has not existed
  * since 1991. Spellings follow CLDR's `en-GB` region names, which is the voice
  * the rest of the product's formatters are already pinned to.
+ *
+ * This file is English only, and is also the list of codes. A screen reads
+ * `useCountryNames()` for the reader's language; `countryName()` is for what is
+ * stored or thrown on the server.
  */
 
 /**
