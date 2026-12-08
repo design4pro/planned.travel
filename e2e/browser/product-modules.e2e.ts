@@ -843,12 +843,14 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         .getByRole('textbox', { name: 'Name', exact: true })
         .fill(original + ' draft')
       await page.keyboard.press('Escape')
-      const filter = page.locator('main a[href*="status="]').first()
-      await filter.click()
+      // A filter replaces the history entry and preserves the mounted draft, so one Back leaves.
+      await page
+        .getByRole('group', { name: 'Filter by status' })
+        .getByRole('button')
+        .nth(1)
+        .click()
+      await expect(page).toHaveURL(/status=/)
       await expect(page.getByRole('dialog')).toHaveCount(0)
-      await page.evaluate(() => history.back())
-      // Back across a filter preserves the mounted draft; the next Back leaves the collection.
-      await expect(page).toHaveURL(new RegExp(detail + '$'))
       await page.evaluate(() => history.back())
       const warning = page.getByRole('dialog', {
         name: 'Leave without saving?',
@@ -866,7 +868,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       })
       await page.keyboard.press('Escape')
       await expect(warning).toHaveCount(0)
-      await expect(page).toHaveURL(new RegExp(detail + '$'))
+      await expect(page).toHaveURL(new RegExp(detail + '\\?status=\\w+$'))
       page.once('dialog', (dialog) => {
         expect(dialog.type()).toBe('beforeunload')
         void dialog.dismiss()
@@ -1081,7 +1083,8 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         await rename(originalName)
         await status(originalStatus)
         await page
-          .getByRole('link', { name: new RegExp('^' + originalStatus) })
+          .getByRole('group', { name: 'Filter by status' })
+          .getByRole('button', { name: new RegExp('^' + originalStatus) })
           .click()
         const filteredTriggers = page.getByRole('button', {
           name: /: status .*Change status/,
@@ -1142,6 +1145,138 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       expect(watched().fatal).toEqual([])
     },
   )
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(
+      `08-S4b - creates, assigns, filters by two and removes labels (${theme})`,
+      { timeout: 90_000 },
+      async ({ page }) => {
+        const routeCase: RouteCase = {
+          name: 'collection-labels',
+          path: '/collections',
+          ready: 'main',
+        }
+        const watched = watchConsole(page, routeCase)
+        await visit(page, routeCase, theme)
+        await page.locator('main a[href^="/collections/"]').first().click()
+        await expect(
+          page.getByRole('button', { name: /^Actions for / }),
+        ).toBeVisible()
+        const detailPath = new URL(page.url()).pathname
+        const names = [`e2e ${theme} one`, `e2e ${theme} two`]
+        const manage = page.locator('[data-part="label-manager"]')
+        const triggers = page.locator('[data-part="place-labels"]')
+        const dialog = page.getByRole('dialog')
+        await expect.poll(() => triggers.count()).toBeGreaterThan(1)
+        const places = [
+          (await triggers.nth(0).getAttribute('aria-label'))!,
+          (await triggers.nth(1).getAttribute('aria-label'))!,
+        ]
+        const total = await triggers.count()
+
+        /** Shifts nobody asked for, counted from the moment this is called. */
+        const watchShifts = () =>
+          page.evaluate(() => {
+            const held = window as unknown as { shifts: number }
+            held.shifts = 0
+            new PerformanceObserver((list) => {
+              for (const entry of list.getEntries() as unknown as Array<{
+                value: number
+                hadRecentInput: boolean
+              }>)
+                if (!entry.hadRecentInput) held.shifts += entry.value
+            }).observe({ type: 'layout-shift' })
+          })
+        const shifts = () =>
+          page.evaluate(() => (window as unknown as { shifts: number }).shifts)
+
+        async function assign(place: string, label: string, on: boolean) {
+          await page.getByRole('button', { name: place, exact: true }).click()
+          const box = page.getByRole('checkbox', { name: label, exact: true })
+          await box.click()
+          await expect(box).toHaveAttribute('aria-checked', String(on))
+          await expect(box).toHaveAttribute('aria-disabled', 'false')
+          await page.keyboard.press('Escape')
+          await expect(box).toHaveCount(0)
+        }
+        async function removeLabels() {
+          await manage.click()
+          for (const name of names) {
+            const remove = dialog.getByRole('button', {
+              name: `Delete ${name}`,
+              exact: true,
+            })
+            if ((await remove.count()) === 0) continue
+            await remove.click()
+            const confirm = dialog.getByRole('button', { name: 'Delete label' })
+            if ((await confirm.count()) > 0) await confirm.click()
+            await expect(remove).toHaveCount(0)
+          }
+          await page.keyboard.press('Escape')
+          await expect(dialog).toHaveCount(0)
+          await expect(manage).toBeFocused()
+        }
+
+        try {
+          await manage.click()
+          await expect(dialog).toBeVisible()
+          await watchShifts()
+          const field = dialog
+            .getByRole('textbox', { name: 'Label name' })
+            .last()
+          for (const name of names) {
+            await field.fill(name)
+            await field.press('Enter')
+            await expect(
+              dialog.getByRole('button', {
+                name: `Rename ${name}`,
+                exact: true,
+              }),
+            ).toBeVisible()
+            await expect(field).toHaveValue('')
+          }
+          await page.keyboard.press('Escape')
+          await expect(manage).toBeFocused()
+
+          await assign(places[0]!, names[0]!, true)
+          await assign(places[1]!, names[1]!, true)
+          expect(await shifts()).toBe(0)
+
+          const filter = page.getByRole('group', { name: 'Filter by label' })
+          for (const name of names)
+            await filter.getByRole('button', { name }).click()
+          await expect(triggers).toHaveCount(2)
+          expect(new URL(page.url()).search).toContain('labels=')
+
+          // Taking the second label off its place removes that card and moves focus on.
+          await page
+            .getByRole('button', { name: places[1]!, exact: true })
+            .click()
+          await page
+            .getByRole('checkbox', { name: names[1]!, exact: true })
+            .click()
+          await expect(
+            page.getByRole('button', { name: places[1]!, exact: true }),
+          ).toHaveCount(0)
+          await expect(triggers).toHaveCount(1)
+          await expect(
+            page
+              .getByRole('status')
+              .filter({ hasText: 'no longer matches the label filter' }),
+          ).toBeAttached()
+
+          await removeLabels()
+          // Deleted labels are pruned from the filter, so every place is back.
+          await expect(triggers).toHaveCount(total)
+        } finally {
+          await page.goto(detailPath)
+          await settle(page, { ...routeCase, path: detailPath })
+          await removeLabels()
+        }
+        expect(watched().fatal).toEqual([])
+      },
+    )
+  }
 })
 
 /** Regions write only in Chromium; WebKit checks the same form without changing the shared fixture. */
