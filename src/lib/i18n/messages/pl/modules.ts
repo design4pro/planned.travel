@@ -101,8 +101,8 @@ const messages = {
   'transports.toast.statusFailed.title': 'Status się nie zmienił',
   'transports.toast.statusFailed.body': 'Przejazd został w poprzednim stanie.',
   'transports.refusal.gone':
-    'Ten transport został usunięty, gdy to okno było otwarte. Zapisz szkic jako nowy transport lub zamknij okno, aby zobaczyć aktualną listę.',
-  'transports.action.saveAsNew': 'Zapisz jako nowy transport',
+    'Ten przejazd został usunięty, gdy to okno było otwarte. Zapisz szkic jako nowy przejazd lub zamknij okno, aby zobaczyć aktualną listę.',
+  'transports.action.saveAsNew': 'Zapisz jako nowy przejazd',
   'transports.refusal.goneTitle': 'Ten przejazd już nie istnieje',
   'transports.error.saveFallback': 'Spróbuj za chwilę.',
   'transports.toast.removed': 'Przejazd usunięty',

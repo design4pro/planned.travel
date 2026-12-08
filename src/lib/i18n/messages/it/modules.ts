@@ -100,8 +100,8 @@ const messages = {
   'transports.toast.statusFailed.body':
     'Lo spostamento è rimasto nello stato precedente.',
   'transports.refusal.gone':
-    'Questo trasporto è stato eliminato mentre la finestra era aperta. Salva la bozza come nuovo trasporto o chiudi la finestra per vedere l’elenco aggiornato.',
-  'transports.action.saveAsNew': 'Salva come nuovo trasporto',
+    'Questo spostamento è stato eliminato mentre la finestra era aperta. Salva la bozza come nuovo spostamento o chiudi la finestra per vedere l’elenco aggiornato.',
+  'transports.action.saveAsNew': 'Salva come nuovo spostamento',
   'transports.refusal.goneTitle': 'Questo spostamento non esiste più',
   'transports.error.saveFallback': 'Riprova fra un momento.',
   'transports.toast.removed': 'Spostamento rimosso',

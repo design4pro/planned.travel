@@ -99,8 +99,8 @@ const messages = {
   'transports.toast.statusFailed.body':
     'El trayecto sigue en su estado anterior.',
   'transports.refusal.gone':
-    'Se eliminó mientras esta ventana estaba abierta. Guarda el borrador como un nuevo transporte o cierra esta ventana para ver la lista actualizada.',
-  'transports.action.saveAsNew': 'Guardar como nuevo transporte',
+    'Este trayecto se eliminó mientras esta ventana estaba abierta. Guarda el borrador como un nuevo trayecto o cierra esta ventana para ver la lista actualizada.',
+  'transports.action.saveAsNew': 'Guardar como nuevo trayecto',
   'transports.refusal.goneTitle': 'Este trayecto ya no existe',
   'transports.error.saveFallback': 'Vuelve a intentarlo en un momento.',
   'transports.toast.removed': 'Trayecto eliminado',
