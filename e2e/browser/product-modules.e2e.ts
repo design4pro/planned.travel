@@ -1259,6 +1259,8 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
             page.getByRole('button', { name: places[1]!, exact: true }),
           ).toHaveCount(0)
           await expect(triggers).toHaveCount(1)
+          // It was the last card, so focus lands on the list heading.
+          await expect(page.locator('main h2[tabindex="-1"]')).toBeFocused()
           await expect(
             page
               .getByRole('status')
