@@ -434,6 +434,8 @@ const messages = {
   'lists.toast.resetFailed': 'La liste n’a pas été réinitialisée',
   'lists.toast.tickFailed': 'La coche n’a pas été enregistrée',
   'lists.toast.tickFailedBody': 'L’élément est revenu tel qu’il était.',
+  'lists.toast.tickPartlyFailedBody':
+    'Seuls certains éléments ont été enregistrés. Les autres sont tels qu’ils étaient.',
   'lists.toast.assignFailed': 'L’attribution n’a pas été enregistrée',
   'lists.toast.orderFailed': 'Le nouvel ordre n’a pas été enregistré',
   'lists.toast.orderFailedBody': 'La liste est revenue telle qu’elle était.',

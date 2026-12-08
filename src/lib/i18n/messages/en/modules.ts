@@ -548,6 +548,8 @@ const messages = {
   'lists.toast.resetFailed': 'The list was not reset',
   'lists.toast.tickFailed': 'That tick did not save',
   'lists.toast.tickFailedBody': 'The item has been put back the way it was.',
+  'lists.toast.tickPartlyFailedBody':
+    'Only some of the items were saved. The rest are as they were.',
   'lists.toast.assignFailed': 'That assignment did not save',
   'lists.toast.orderFailed': 'The new order did not save',
   'lists.toast.orderFailedBody': 'The list has been put back the way it was.',

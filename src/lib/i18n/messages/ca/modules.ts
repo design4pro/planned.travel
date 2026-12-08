@@ -431,6 +431,8 @@ const messages = {
   'lists.toast.resetFailed': 'La llista no s’ha reiniciat',
   'lists.toast.tickFailed': 'La marca no s’ha desat',
   'lists.toast.tickFailedBody': 'L’element ha tornat com era.',
+  'lists.toast.tickPartlyFailedBody':
+    'Només s’han desat alguns elements. La resta és com era.',
   'lists.toast.assignFailed': 'L’assignació no s’ha desat',
   'lists.toast.orderFailed': 'El nou ordre no s’ha desat',
   'lists.toast.orderFailedBody': 'La llista ha tornat com era.',

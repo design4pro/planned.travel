@@ -416,6 +416,8 @@ const messages = {
   'lists.toast.resetFailed': 'Daftar tidak disetel ulang',
   'lists.toast.tickFailed': 'Centang itu tidak tersimpan',
   'lists.toast.tickFailedBody': 'Butir sudah kembali seperti semula.',
+  'lists.toast.tickPartlyFailedBody':
+    'Hanya sebagian butir yang tersimpan. Sisanya seperti semula.',
   'lists.toast.assignFailed': 'Penugasan itu tidak tersimpan',
   'lists.toast.orderFailed': 'Urutan baru tidak tersimpan',
   'lists.toast.orderFailedBody': 'Daftar sudah kembali seperti semula.',

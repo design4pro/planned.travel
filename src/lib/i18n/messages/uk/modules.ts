@@ -429,6 +429,8 @@ const messages = {
   'lists.toast.resetFailed': 'Список не скинуто',
   'lists.toast.tickFailed': 'Позначка не збереглася',
   'lists.toast.tickFailedBody': 'Пункт повернувся до попереднього вигляду.',
+  'lists.toast.tickPartlyFailedBody':
+    'Збереглася лише частина пунктів. Решта лишилася як була.',
   'lists.toast.assignFailed': 'Призначення не збереглося',
   'lists.toast.orderFailed': 'Новий порядок не зберігся',
   'lists.toast.orderFailedBody': 'Список повернувся до попереднього вигляду.',

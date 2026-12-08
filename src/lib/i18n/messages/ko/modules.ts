@@ -401,6 +401,8 @@ const messages = {
   'lists.toast.resetFailed': '목록을 초기화하지 못했습니다',
   'lists.toast.tickFailed': '체크를 저장하지 못했습니다',
   'lists.toast.tickFailedBody': '항목이 원래대로 돌아갔습니다.',
+  'lists.toast.tickPartlyFailedBody':
+    '일부 항목만 저장되었습니다. 나머지는 원래대로입니다.',
   'lists.toast.assignFailed': '담당 지정을 저장하지 못했습니다',
   'lists.toast.orderFailed': '새 순서를 저장하지 못했습니다',
   'lists.toast.orderFailedBody': '목록이 원래대로 돌아갔습니다.',

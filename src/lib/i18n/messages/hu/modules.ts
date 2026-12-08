@@ -421,6 +421,8 @@ const messages = {
   'lists.toast.resetFailed': 'A lista nem lett visszaállítva',
   'lists.toast.tickFailed': 'A pipa nem lett elmentve',
   'lists.toast.tickFailedBody': 'Az elem visszaállt úgy, ahogy volt.',
+  'lists.toast.tickPartlyFailedBody':
+    'Csak néhány elem lett elmentve. A többi olyan, amilyen volt.',
   'lists.toast.assignFailed': 'A hozzárendelés nem lett elmentve',
   'lists.toast.orderFailed': 'Az új sorrend nem lett elmentve',
   'lists.toast.orderFailedBody': 'A lista visszaállt úgy, ahogy volt.',

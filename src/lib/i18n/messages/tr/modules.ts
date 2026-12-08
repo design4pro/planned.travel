@@ -415,6 +415,8 @@ const messages = {
   'lists.toast.resetFailed': 'Liste sıfırlanmadı',
   'lists.toast.tickFailed': 'İşaret kaydedilmedi',
   'lists.toast.tickFailedBody': 'Madde eskisi gibi geri döndü.',
+  'lists.toast.tickPartlyFailedBody':
+    'Maddelerin yalnızca bir kısmı kaydedildi. Kalanlar eskisi gibi.',
   'lists.toast.assignFailed': 'Atama kaydedilmedi',
   'lists.toast.orderFailed': 'Yeni sıra kaydedilmedi',
   'lists.toast.orderFailedBody': 'Liste eskisi gibi geri döndü.',

@@ -405,6 +405,8 @@ const messages = {
   'lists.toast.resetFailed': 'リストをリセットできませんでした',
   'lists.toast.tickFailed': 'チェックを保存できませんでした',
   'lists.toast.tickFailedBody': '項目は元の状態に戻りました。',
+  'lists.toast.tickPartlyFailedBody':
+    '一部の項目だけが保存されました。残りは元のままです。',
   'lists.toast.assignFailed': '担当の割り当てを保存できませんでした',
   'lists.toast.orderFailed': '新しい並び順を保存できませんでした',
   'lists.toast.orderFailedBody': 'リストは元の状態に戻りました。',

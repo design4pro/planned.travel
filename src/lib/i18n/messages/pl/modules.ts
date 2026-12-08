@@ -434,6 +434,8 @@ const messages = {
   'lists.toast.resetFailed': 'Lista nie została wyczyszczona',
   'lists.toast.tickFailed': 'Odhaczenie nie zapisało się',
   'lists.toast.tickFailedBody': 'Pozycja wróciła do poprzedniego stanu.',
+  'lists.toast.tickPartlyFailedBody':
+    'Zapisała się tylko część pozycji. Reszta jest taka jak przedtem.',
   'lists.toast.assignFailed': 'Przypisanie nie zapisało się',
   'lists.toast.orderFailed': 'Nowa kolejność nie zapisała się',
   'lists.toast.orderFailedBody': 'Lista wróciła do poprzedniego stanu.',

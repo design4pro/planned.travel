@@ -201,6 +201,17 @@ describe('folding a group', () => {
       screen.getByRole('heading', { name: /Toiletries/u }).textContent,
     ).toContain('0/1')
     expect(toast.success).not.toHaveBeenCalled()
+    // Both chevrons turn with the reading direction.
+    const mirrored = () =>
+      button.querySelector('svg')!.hasAttribute('data-mirror-rtl')
+    expect(mirrored()).toBe(true)
+    fireEvent.click(button)
+    expect(mirrored()).toBe(true)
+    // A fold is the reader's own: nothing is written or read again for it.
+    expect(setListItemsDoneFn).not.toHaveBeenCalled()
+    expect(reorderListCategoriesFn).not.toHaveBeenCalled()
+    expect(moveItemToCategoryFn).not.toHaveBeenCalled()
+    expect(invalidate).not.toHaveBeenCalled()
   })
 
   it('animates a toggle, then hides what it folded', () => {
@@ -345,6 +356,21 @@ describe('folding a group', () => {
   })
 })
 
+describe('moving the only loose row into a folded group', () => {
+  it('focuses the fold that took it in', async () => {
+    deferred(vi.mocked(moveItemToCategoryFn))
+    mount(packing({ items: [row({ id: '9', name: 'Map' })] }))
+    fireEvent.click(toggle('Clothes'))
+    await choose('Map', 'Move to…')
+    await screen.findByRole('dialog')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clothes' }))
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await waitFor(() => expect(document.activeElement).toBe(toggle('Clothes')))
+  })
+})
+
 describe('moving a group', () => {
   it('disables the move that would leave the list', async () => {
     mount()
@@ -454,6 +480,21 @@ describe('ticking a group', () => {
 
     await waitFor(() => expect(toast.error).toHaveBeenCalled())
     expect(setListItemsDoneFn).toHaveBeenCalledTimes(1)
+  }, 30_000)
+
+  it('does not claim a partly saved tick went back', async () => {
+    vi.mocked(setListItemsDoneFn)
+      .mockResolvedValueOnce({ changed: 200 } as never)
+      .mockRejectedValue(new Error('offline'))
+    mount(packing({ items: many(201) }))
+
+    await choose('Toiletries', 'Tick everything in this group')
+
+    await waitFor(() => expect(toast.error).toHaveBeenCalled())
+    expect(vi.mocked(toast.error).mock.lastCall?.[1]).toEqual({
+      description:
+        'Only some of the items were saved. The rest are as they were.',
+    })
   }, 30_000)
 
   it.each([

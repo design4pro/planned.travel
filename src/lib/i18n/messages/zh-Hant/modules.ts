@@ -388,6 +388,7 @@ const messages = {
   'lists.toast.resetFailed': '未能重設該清單',
   'lists.toast.tickFailed': '這個勾沒存上',
   'lists.toast.tickFailedBody': '項目已經恢復原樣。',
+  'lists.toast.tickPartlyFailedBody': '只有一部分項目存上了，其餘保持原樣。',
   'lists.toast.assignFailed': '這次指派沒存上',
   'lists.toast.orderFailed': '新的順序沒存上',
   'lists.toast.orderFailedBody': '清單已經恢復原樣。',

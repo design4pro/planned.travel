@@ -429,6 +429,8 @@ const messages = {
   'lists.toast.resetFailed': 'A lista não foi zerada',
   'lists.toast.tickFailed': 'A marcação não foi salva',
   'lists.toast.tickFailedBody': 'O item voltou ao que era.',
+  'lists.toast.tickPartlyFailedBody':
+    'Só alguns itens foram salvos. Os demais continuam como estavam.',
   'lists.toast.assignFailed': 'A atribuição não foi salva',
   'lists.toast.orderFailed': 'A nova ordem não foi salva',
   'lists.toast.orderFailedBody': 'A lista voltou ao que era.',

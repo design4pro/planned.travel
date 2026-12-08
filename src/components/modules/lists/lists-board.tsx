@@ -113,6 +113,11 @@ export function ListsBoard({
     failure: t('modules.lists.toast.tickFailed'),
     fallback: t('modules.lists.toast.tickFailedBody'),
   })
+  // A later slice that fails leaves the earlier ones saved, so it cannot say all went back.
+  const setDoneRest = useAction(setListItemsDoneFn, {
+    failure: t('modules.lists.toast.tickFailed'),
+    fallback: t('modules.lists.toast.tickPartlyFailedBody'),
+  })
   const assign = useAction(updateListItemFn, {
     failure: t('modules.lists.toast.assignFailed'),
   })
@@ -133,8 +138,9 @@ export function ListsBoard({
       itemIds.map((id) => [id, isDone] as const),
       async () => {
         // One request after another, and none after a refusal.
-        for (const slice of tickSlices(itemIds)) {
-          const result = await setDone.run({
+        for (const [index, slice] of tickSlices(itemIds).entries()) {
+          const action = index === 0 ? setDone : setDoneRest
+          const result = await action.run({
             data: { tripId, itemIds: slice, isDone },
           })
           if (result === null) {

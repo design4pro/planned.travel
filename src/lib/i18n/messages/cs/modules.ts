@@ -428,6 +428,8 @@ const messages = {
   'lists.toast.resetFailed': 'Seznam nebyl vyčištěn',
   'lists.toast.tickFailed': 'Odškrtnutí se neuložilo',
   'lists.toast.tickFailedBody': 'Položka je zpátky tak, jak byla.',
+  'lists.toast.tickPartlyFailedBody':
+    'Uložila se jen část položek. Ostatní jsou tak, jak byly.',
   'lists.toast.assignFailed': 'Přiřazení se neuložilo',
   'lists.toast.orderFailed': 'Nové pořadí se neuložilo',
   'lists.toast.orderFailedBody': 'Seznam je zpátky tak, jak byl.',

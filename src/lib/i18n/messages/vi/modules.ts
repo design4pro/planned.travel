@@ -410,6 +410,8 @@ const messages = {
   'lists.toast.resetFailed': 'Chưa đặt lại được danh sách',
   'lists.toast.tickFailed': 'Dấu tích chưa được lưu',
   'lists.toast.tickFailedBody': 'Mục đã trở lại như trước.',
+  'lists.toast.tickPartlyFailedBody':
+    'Chỉ một số mục được lưu. Các mục còn lại vẫn như trước.',
   'lists.toast.assignFailed': 'Việc giao cho ai chưa được lưu',
   'lists.toast.orderFailed': 'Thứ tự mới chưa được lưu',
   'lists.toast.orderFailedBody': 'Danh sách đã trở lại như trước.',

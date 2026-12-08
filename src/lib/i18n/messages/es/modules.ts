@@ -431,6 +431,8 @@ const messages = {
   'lists.toast.resetFailed': 'La lista no se reinició',
   'lists.toast.tickFailed': 'La marca no se guardó',
   'lists.toast.tickFailedBody': 'El elemento ha vuelto a como estaba.',
+  'lists.toast.tickPartlyFailedBody':
+    'Solo se guardaron algunos elementos. El resto sigue como estaba.',
   'lists.toast.assignFailed': 'La asignación no se guardó',
   'lists.toast.orderFailed': 'El nuevo orden no se guardó',
   'lists.toast.orderFailedBody': 'La lista ha vuelto a como estaba.',

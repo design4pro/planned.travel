@@ -417,6 +417,8 @@ const messages = {
   'lists.toast.resetFailed': 'Listan nollställdes inte',
   'lists.toast.tickFailed': 'Bockningen sparades inte',
   'lists.toast.tickFailedBody': 'Posten står som förut igen.',
+  'lists.toast.tickPartlyFailedBody':
+    'Bara en del av posterna sparades. Resten står som förut.',
   'lists.toast.assignFailed': 'Tilldelningen sparades inte',
   'lists.toast.orderFailed': 'Den nya ordningen sparades inte',
   'lists.toast.orderFailedBody': 'Listan står som förut igen.',

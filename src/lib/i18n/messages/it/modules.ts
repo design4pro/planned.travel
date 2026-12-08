@@ -433,6 +433,8 @@ const messages = {
   'lists.toast.resetFailed': 'La lista non è stata azzerata',
   'lists.toast.tickFailed': 'La spunta non è stata salvata',
   'lists.toast.tickFailedBody': 'La voce è tornata com’era.',
+  'lists.toast.tickPartlyFailedBody':
+    'Solo alcune voci sono state salvate. Le altre sono com’erano.',
   'lists.toast.assignFailed': 'L’assegnazione non è stata salvata',
   'lists.toast.orderFailed': 'Il nuovo ordine non è stato salvato',
   'lists.toast.orderFailedBody': 'La lista è tornata com’era.',

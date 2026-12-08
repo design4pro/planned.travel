@@ -424,6 +424,8 @@ const messages = {
   'lists.toast.resetFailed': 'Η λίστα δεν μηδενίστηκε',
   'lists.toast.tickFailed': 'Το τσεκ δεν αποθηκεύτηκε',
   'lists.toast.tickFailedBody': 'Το στοιχείο επέστρεψε όπως ήταν.',
+  'lists.toast.tickPartlyFailedBody':
+    'Αποθηκεύτηκαν μόνο μερικά στοιχεία. Τα υπόλοιπα είναι όπως ήταν.',
   'lists.toast.assignFailed': 'Η ανάθεση δεν αποθηκεύτηκε',
   'lists.toast.orderFailed': 'Η νέα σειρά δεν αποθηκεύτηκε',
   'lists.toast.orderFailedBody': 'Η λίστα επέστρεψε όπως ήταν.',

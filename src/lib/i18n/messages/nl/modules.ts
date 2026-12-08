@@ -421,6 +421,8 @@ const messages = {
   'lists.toast.resetFailed': 'De lijst is niet opnieuw ingesteld',
   'lists.toast.tickFailed': 'Het vinkje is niet opgeslagen',
   'lists.toast.tickFailedBody': 'Het item staat er weer zoals het was.',
+  'lists.toast.tickPartlyFailedBody':
+    'Slechts een deel van de items is opgeslagen. De rest staat er zoals het was.',
   'lists.toast.assignFailed': 'De toewijzing is niet opgeslagen',
   'lists.toast.orderFailed': 'De nieuwe volgorde is niet opgeslagen',
   'lists.toast.orderFailedBody': 'De lijst staat er weer zoals hij was.',

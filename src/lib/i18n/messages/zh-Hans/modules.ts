@@ -388,6 +388,7 @@ const messages = {
   'lists.toast.resetFailed': '未能重置该清单',
   'lists.toast.tickFailed': '这个勾没保存上',
   'lists.toast.tickFailedBody': '条目已经恢复原样。',
+  'lists.toast.tickPartlyFailedBody': '只有一部分条目保存上了，其余保持原样。',
   'lists.toast.assignFailed': '这次指派没保存上',
   'lists.toast.orderFailed': '新的顺序没保存上',
   'lists.toast.orderFailedBody': '清单已经恢复原样。',

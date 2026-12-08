@@ -89,9 +89,13 @@ export function useItemMoves({
     const { categoryId, siblings, index } = opened.current
     const left = siblings.filter((id) => id !== itemId)
     const neighbour = left[Math.min(index, left.length - 1)]
+    // A loose row alone in its place leaves no heading either: the fold that took it in does.
+    const foldedInto = find('data-item-menu', itemId)?.closest('[inert]')
     const fallback =
       (neighbour === undefined ? null : triggerOf(neighbour)) ??
-      (categoryId === null ? undefined : find('data-group-heading', categoryId))
+      (categoryId === null
+        ? foldedInto && find('aria-controls', foldedInto.id)
+        : find('data-group-heading', categoryId))
     fallback?.focus()
     standIn.current = fallback ?? null
   }

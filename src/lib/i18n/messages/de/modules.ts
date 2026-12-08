@@ -428,6 +428,8 @@ const messages = {
   'lists.toast.resetFailed': 'Die Liste wurde nicht zurückgesetzt',
   'lists.toast.tickFailed': 'Das Häkchen wurde nicht gespeichert',
   'lists.toast.tickFailedBody': 'Der Eintrag steht wieder so da wie vorher.',
+  'lists.toast.tickPartlyFailedBody':
+    'Nur ein Teil der Einträge wurde gespeichert. Die übrigen stehen da wie vorher.',
   'lists.toast.assignFailed': 'Die Zuweisung wurde nicht gespeichert',
   'lists.toast.orderFailed': 'Die neue Reihenfolge wurde nicht gespeichert',
   'lists.toast.orderFailedBody': 'Die Liste steht wieder so da wie vorher.',

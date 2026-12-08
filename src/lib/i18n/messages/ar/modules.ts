@@ -432,6 +432,7 @@ const messages = {
   'lists.toast.resetFailed': 'لم يُعَد ضبط القائمة',
   'lists.toast.tickFailed': 'لم تُحفظ التأشيرة',
   'lists.toast.tickFailedBody': 'عاد العنصر كما كان.',
+  'lists.toast.tickPartlyFailedBody': 'حُفظ بعض العناصر فقط. الباقي كما كان.',
   'lists.toast.assignFailed': 'لم يُحفظ الإسناد',
   'lists.toast.orderFailed': 'لم يُحفظ الترتيب الجديد',
   'lists.toast.orderFailedBody': 'عادت القائمة كما كانت.',

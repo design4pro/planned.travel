@@ -430,6 +430,8 @@ const messages = {
   'lists.toast.resetFailed': 'Список не сброшен',
   'lists.toast.tickFailed': 'Отметка не сохранилась',
   'lists.toast.tickFailedBody': 'Пункт вернулся к прежнему виду.',
+  'lists.toast.tickPartlyFailedBody':
+    'Сохранилась только часть пунктов. Остальные остались как были.',
   'lists.toast.assignFailed': 'Назначение не сохранилось',
   'lists.toast.orderFailed': 'Новый порядок не сохранился',
   'lists.toast.orderFailedBody': 'Список вернулся к прежнему виду.',
