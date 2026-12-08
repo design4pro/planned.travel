@@ -200,6 +200,11 @@ import {
   requireTripItems,
   updateListItem,
   requireTripList,
+  deleteList,
+  deleteListItem,
+  resetList,
+  setListItemDone,
+  updateList,
   createTemplate,
   listTemplateItems,
   listTemplates,
@@ -2014,6 +2019,66 @@ describe('tenant isolation', () => {
         expect(await captureError(attempt)).toBeInstanceOf(NotFoundError)
       }
       expect(await stored()).toEqual(before)
+    })
+
+    // These writers address a row by id alone, so each attempt is the sequence the server function
+    // runs: tie the id to the authorised trip, then write.
+    it('leaves the stored rows alone on update, delete, reset, item delete and tick', async () => {
+      const scope = alpha.tenant.scope
+      const second = await createTrip(scope, { title: 'Second trip' })
+      const list = await createList(scope, {
+        tripId: second.id,
+        name: 'Other trip’s list',
+      })
+      const item = await createListItem(scope, second.id, {
+        listId: list.id,
+        name: 'Other trip’s item',
+      })
+      // Ticked, so a reset or an untick that got through would change the row.
+      await setListItemDone(scope, item.id, true)
+      const stored = async () => ({
+        lists: await packingListsRepository.findMany(scope),
+        items: await packingItemsRepository.findMany(scope),
+      })
+      const before = await stored()
+
+      const onList =
+        (write: (listId: string) => Promise<unknown>, listId: string) =>
+        async () => {
+          await requireTripList(scope, alpha.tripId, listId)
+          await write(listId)
+        }
+      const onItems =
+        (
+          write: (itemId: string) => Promise<unknown>,
+          itemIds: ReadonlyArray<string>,
+        ) =>
+        async () => {
+          await requireTripItems(scope, alpha.tripId, itemIds)
+          for (const itemId of itemIds) {
+            await write(itemId)
+          }
+        }
+      const rename = (id: string) => updateList(scope, id, { name: 'No' })
+      const remove = (id: string) => deleteList(scope, id)
+      const reset = (id: string) => resetList(scope, id)
+      const removeItem = (id: string) => deleteListItem(scope, id)
+      const untick = (id: string) => setListItemDone(scope, id, false)
+      const tick = (id: string) => setListItemDone(scope, id, true)
+
+      const attempts = [
+        onList(rename, list.id),
+        onList(remove, list.id),
+        onList(reset, list.id),
+        onItems(removeItem, [item.id]),
+        onItems(untick, [item.id]),
+        // The trip's own item first: one foreign id refuses the whole tick.
+        onItems(tick, [alpha.listItemId, item.id]),
+      ]
+      for (const attempt of attempts) {
+        expect(await captureError(attempt)).toBeInstanceOf(NotFoundError)
+        expect(await stored()).toEqual(before)
+      }
     })
   })
 
