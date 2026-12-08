@@ -473,6 +473,37 @@ const messages = {
   'lists.group.toast.added': 'Csoport hozzáadva',
   'lists.group.toast.addFailed': 'A csoportot nem sikerült hozzáadni.',
   'lists.group.toast.addFailedBody': 'Próbáld újra egy pillanat múlva.',
+  'lists.group.dialog.renameTitle': 'A csoport átnevezése',
+  'lists.group.dialog.save': 'Név mentése',
+  'lists.group.menu.rename': 'Csoport átnevezése…',
+  'lists.group.menu.delete': 'Csoport törlése',
+  'lists.group.remove.title': 'Törli ezt: „{name}”?',
+  'lists.group.remove.confirm': 'Csoport törlése',
+  'lists.group.remove.body': {
+    one: 'A benne lévő {count} tétel a listán marad, csoport nélkül.',
+    other: 'A benne lévő {count} tétel a listán marad, csoport nélkül.',
+  },
+  'lists.group.remove.bodyEmpty': 'Nincs benne semmi.',
+  'lists.group.toast.renamed': 'Csoport átnevezve',
+  'lists.group.toast.removed': 'Csoport törölve',
+  'lists.group.toast.renameFailed':
+    'Az új nevet nem sikerült menteni. A csoport megtartja a régi nevét.',
+  'lists.group.toast.renameFailedBody': 'Próbáld újra egy pillanat múlva.',
+  'lists.group.toast.removeFailed':
+    'A csoportot nem sikerült törölni. A tételei ott vannak, ahol voltak.',
+  'lists.group.toast.removeFailedBody': 'Próbáld újra egy pillanat múlva.',
+  'lists.group.legacy.body':
+    'Ezeket a címsorokat még nem lehet átnevezni vagy törölni.',
+  'lists.group.legacy.action': 'Legyenek csoportok',
+  'lists.group.legacy.actionAria':
+    'A(z) {list} címsorainak csoporttá alakítása',
+  'lists.group.legacy.done':
+    'Mostantól átnevezheti és törölheti őket, és tételeket mozgathat közöttük.',
+  'lists.group.legacy.ceiling':
+    'A már meglévő csoportokkal együtt ezek átlépnék a(z) {max} csoportos korlátot.',
+  'lists.group.legacy.failed':
+    'A címsorokat nem sikerült átalakítani. Semmi sem változott.',
+  'lists.group.legacy.failedBody': 'Próbáld újra egy pillanat múlva.',
   'lists.group.empty': 'Ebben a csoportban még nincs semmi',
   'lists.group.addItem': 'Tétel hozzáadása ehhez: {name}',
   'lists.item.field.group': 'Csoport',

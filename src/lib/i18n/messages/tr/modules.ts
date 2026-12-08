@@ -467,6 +467,36 @@ const messages = {
   'lists.group.toast.added': 'Grup eklendi',
   'lists.group.toast.addFailed': 'Grup eklenemedi.',
   'lists.group.toast.addFailedBody': 'Biraz sonra yeniden deneyin.',
+  'lists.group.dialog.renameTitle': 'Bu grubu yeniden adlandır',
+  'lists.group.dialog.save': 'Adı kaydet',
+  'lists.group.menu.rename': 'Grubu yeniden adlandır…',
+  'lists.group.menu.delete': 'Grubu sil',
+  'lists.group.remove.title': '“{name}” silinsin mi?',
+  'lists.group.remove.confirm': 'Grubu sil',
+  'lists.group.remove.body': {
+    one: 'İçindeki {count} öğe, grupsuz olarak listede kalır.',
+    other: 'İçindeki {count} öğe, grupsuz olarak listede kalır.',
+  },
+  'lists.group.remove.bodyEmpty': 'İçinde bir şey yok.',
+  'lists.group.toast.renamed': 'Grup yeniden adlandırıldı',
+  'lists.group.toast.removed': 'Grup silindi',
+  'lists.group.toast.renameFailed':
+    'Yeni ad kaydedilemedi. Grup eski adını koruyor.',
+  'lists.group.toast.renameFailedBody': 'Biraz sonra yeniden deneyin.',
+  'lists.group.toast.removeFailed': 'Grup silinemedi. Öğeleri olduğu yerde.',
+  'lists.group.toast.removeFailedBody': 'Biraz sonra yeniden deneyin.',
+  'lists.group.legacy.body':
+    'Bu başlıklar henüz yeniden adlandırılamaz veya silinemez.',
+  'lists.group.legacy.action': 'Gruba dönüştür',
+  'lists.group.legacy.actionAria':
+    '{list} listesindeki başlıkları gruba dönüştür',
+  'lists.group.legacy.done':
+    'Artık onları yeniden adlandırabilir, silebilir ve aralarında öğe taşıyabilirsiniz.',
+  'lists.group.legacy.ceiling':
+    'Mevcut gruplarla birlikte {max} grupluk sınırı aşarlar.',
+  'lists.group.legacy.failed':
+    'Başlıklar dönüştürülemedi. Hiçbir şey değişmedi.',
+  'lists.group.legacy.failedBody': 'Biraz sonra yeniden deneyin.',
   'lists.group.empty': 'Bu grupta henüz bir şey yok',
   'lists.group.addItem': '{name} grubuna öğe ekle',
   'lists.item.field.group': 'Grup',

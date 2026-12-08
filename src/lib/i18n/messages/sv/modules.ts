@@ -470,6 +470,36 @@ const messages = {
   'lists.group.toast.added': 'Gruppen har lagts till',
   'lists.group.toast.addFailed': 'Gruppen lades inte till.',
   'lists.group.toast.addFailedBody': 'Försök igen om en stund.',
+  'lists.group.dialog.renameTitle': 'Byt namn på gruppen',
+  'lists.group.dialog.save': 'Spara namnet',
+  'lists.group.menu.rename': 'Byt namn på grupp…',
+  'lists.group.menu.delete': 'Ta bort grupp',
+  'lists.group.remove.title': 'Ta bort ”{name}”?',
+  'lists.group.remove.confirm': 'Ta bort grupp',
+  'lists.group.remove.body': {
+    one: 'Den {count} saken i gruppen stannar på listan, utan grupp.',
+    other: 'De {count} sakerna i gruppen stannar på listan, utan grupp.',
+  },
+  'lists.group.remove.bodyEmpty': 'Den är tom.',
+  'lists.group.toast.renamed': 'Gruppen har bytt namn',
+  'lists.group.toast.removed': 'Gruppen har tagits bort',
+  'lists.group.toast.renameFailed':
+    'Det nya namnet sparades inte. Gruppen behåller sitt gamla namn.',
+  'lists.group.toast.renameFailedBody': 'Försök igen om en stund.',
+  'lists.group.toast.removeFailed':
+    'Gruppen togs inte bort. Sakerna ligger kvar där de var.',
+  'lists.group.toast.removeFailedBody': 'Försök igen om en stund.',
+  'lists.group.legacy.body':
+    'De här rubrikerna kan inte döpas om eller tas bort än.',
+  'lists.group.legacy.action': 'Gör dem till grupper',
+  'lists.group.legacy.actionAria': 'Gör rubrikerna i {list} till grupper',
+  'lists.group.legacy.done':
+    'Nu kan du döpa om dem, ta bort dem och flytta saker mellan dem.',
+  'lists.group.legacy.ceiling':
+    'Tillsammans med de grupper som redan finns skulle de överskrida gränsen på {max} grupper.',
+  'lists.group.legacy.failed':
+    'Rubrikerna omvandlades inte. Inget har ändrats.',
+  'lists.group.legacy.failedBody': 'Försök igen om en stund.',
   'lists.group.empty': 'Inget i den här gruppen än',
   'lists.group.addItem': 'Lägg till en sak i {name}',
   'lists.item.field.group': 'Grupp',

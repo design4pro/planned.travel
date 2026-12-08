@@ -63,6 +63,7 @@ export function ListToolbar({
       {onAddGroup === undefined ? null : (
         <div className="flex flex-wrap items-center gap-2">
           <Button
+            data-add-group=""
             variant="subtle"
             size="sm"
             shape="pill"

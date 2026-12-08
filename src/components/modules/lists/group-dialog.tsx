@@ -1,6 +1,7 @@
 /**
- * Adding a group to a list. The name is checked here, against the list's groups and the old headings
- * the server converts first, so the traveller is told in the field before anything is written.
+ * Naming a group, new or existing. The name is checked here, against the list's groups and the old
+ * headings the server converts first, so the traveller is told in the field before anything is
+ * written.
  */
 import { useId, useRef, useState } from 'react'
 
@@ -21,7 +22,7 @@ import { hasVisibleCharacter } from '#/lib/workspace-name'
 import { createListCategoryFn } from '#/server/fns/lists'
 import { useAction } from '../shared'
 
-export function GroupDialog({
+export function AddGroupDialog({
   tripId,
   listId,
   takenNames,
@@ -33,17 +34,61 @@ export function GroupDialog({
   onOpenChange: (open: boolean) => void
 }) {
   const t = useTranslate()
-  const formId = useId()
-  const input = useRef<HTMLInputElement>(null)
-  const [name, setName] = useState('')
-  const [submitted, setSubmitted] = useState(false)
   const create = useAction(createListCategoryFn, {
     success: t('modules.lists.group.toast.added'),
     failure: t('modules.lists.group.toast.addFailed'),
     fallback: t('modules.lists.group.toast.addFailedBody'),
   })
 
+  return (
+    <GroupNameDialog
+      title={t('modules.lists.group.dialog.addTitle')}
+      submitLabel={t('modules.lists.group.add')}
+      takenNames={takenNames}
+      pending={create.pending}
+      onOpenChange={onOpenChange}
+      onSubmit={async (name) => {
+        const result = await create.run({ data: { tripId, listId, name } })
+        if (result !== null) {
+          onOpenChange(false)
+        }
+      }}
+    />
+  )
+}
+
+export function GroupNameDialog({
+  title,
+  submitLabel,
+  initialName = '',
+  takenNames,
+  pending = false,
+  onSubmit,
+  onOpenChange,
+  onCloseAutoFocus,
+}: {
+  title: string
+  submitLabel: string
+  /** The group's present name. Submitting it unchanged writes nothing. */
+  initialName?: string
+  /** The other names on the list, not this group's own. */
+  takenNames: ReadonlyArray<string>
+  pending?: boolean
+  /** Called with a trimmed name that passed every check. */
+  onSubmit: (name: string) => void | Promise<void>
+  onOpenChange: (open: boolean) => void
+  onCloseAutoFocus?: React.ComponentProps<
+    typeof DialogContent
+  >['onCloseAutoFocus']
+}) {
+  const t = useTranslate()
+  const formId = useId()
+  const input = useRef<HTMLInputElement>(null)
+  const [name, setName] = useState(initialName)
+  const [submitted, setSubmitted] = useState(false)
+
   const trimmed = name.trim()
+  const unchanged = initialName !== '' && trimmed === initialName.trim()
   const invalid =
     !hasVisibleCharacter(trimmed) || trimmed.length > GROUP_NAME_MAX
   const duplicate = takenNames.some(
@@ -51,34 +96,34 @@ export function GroupDialog({
   )
   // An untouched or half-typed field is not an error yet; a name too long or taken already is.
   let error: string | undefined
-  if (invalid && (submitted || trimmed.length > GROUP_NAME_MAX)) {
-    error = t('modules.lists.group.error.name')
-  } else if (duplicate) {
-    error = t('modules.lists.group.error.duplicate')
+  if (!unchanged) {
+    if (invalid && (submitted || trimmed.length > GROUP_NAME_MAX)) {
+      error = t('modules.lists.group.error.name')
+    } else if (duplicate) {
+      error = t('modules.lists.group.error.duplicate')
+    }
   }
 
-  async function submit(): Promise<void> {
+  function submit(): void {
     setSubmitted(true)
+    if (unchanged) {
+      onOpenChange(false)
+      return
+    }
     if (invalid || duplicate) {
       input.current?.focus()
       return
     }
-    if (create.pending) {
-      return
-    }
-    const result = await create.run({
-      data: { tripId, listId, name: trimmed },
-    })
-    if (result !== null) {
-      onOpenChange(false)
+    if (!pending) {
+      void onSubmit(trimmed)
     }
   }
 
   return (
     <Dialog open onOpenChange={onOpenChange}>
-      <DialogContent size="sm">
+      <DialogContent size="sm" onCloseAutoFocus={onCloseAutoFocus}>
         <DialogHeader>
-          <DialogTitle>{t('modules.lists.group.dialog.addTitle')}</DialogTitle>
+          <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
         <DialogBody>
           <form
@@ -86,7 +131,7 @@ export function GroupDialog({
             noValidate
             onSubmit={(event) => {
               event.preventDefault()
-              void submit()
+              submit()
             }}
           >
             <Field
@@ -118,9 +163,9 @@ export function GroupDialog({
             form={formId}
             variant="primary"
             shape="pill"
-            loading={create.pending}
+            loading={pending}
           >
-            {t('modules.lists.group.add')}
+            {submitLabel}
           </Button>
         </DialogFooter>
       </DialogContent>

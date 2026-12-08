@@ -486,6 +486,38 @@ const messages = {
   'lists.group.toast.added': 'Gruppo aggiunto',
   'lists.group.toast.addFailed': 'Il gruppo non è stato aggiunto.',
   'lists.group.toast.addFailedBody': 'Riprova tra un momento.',
+  'lists.group.dialog.renameTitle': 'Rinomina questo gruppo',
+  'lists.group.dialog.save': 'Salva nome',
+  'lists.group.menu.rename': 'Rinomina gruppo…',
+  'lists.group.menu.delete': 'Elimina gruppo',
+  'lists.group.remove.title': 'Eliminare «{name}»?',
+  'lists.group.remove.confirm': 'Elimina gruppo',
+  'lists.group.remove.body': {
+    one: 'L’elemento ({count}) che contiene resta nella lista, senza gruppo.',
+    many: 'I {count} elementi che contiene restano nella lista, senza gruppo.',
+    other: 'I {count} elementi che contiene restano nella lista, senza gruppo.',
+  },
+  'lists.group.remove.bodyEmpty': 'Non contiene nulla.',
+  'lists.group.toast.renamed': 'Gruppo rinominato',
+  'lists.group.toast.removed': 'Gruppo eliminato',
+  'lists.group.toast.renameFailed':
+    'Il nuovo nome non è stato salvato. Il gruppo mantiene quello vecchio.',
+  'lists.group.toast.renameFailedBody': 'Riprova tra un momento.',
+  'lists.group.toast.removeFailed':
+    'Il gruppo non è stato eliminato. I suoi elementi sono dov’erano.',
+  'lists.group.toast.removeFailedBody': 'Riprova tra un momento.',
+  'lists.group.legacy.body':
+    'Queste intestazioni non si possono ancora rinominare né eliminare.',
+  'lists.group.legacy.action': 'Trasformale in gruppi',
+  'lists.group.legacy.actionAria':
+    'Trasforma in gruppi le intestazioni di {list}',
+  'lists.group.legacy.done':
+    'Ora puoi rinominarli, eliminarli e spostare elementi dall’uno all’altro.',
+  'lists.group.legacy.ceiling':
+    'Insieme ai gruppi già presenti supererebbero il limite di {max} gruppi.',
+  'lists.group.legacy.failed':
+    'Le intestazioni non sono state trasformate. Non è cambiato nulla.',
+  'lists.group.legacy.failedBody': 'Riprova tra un momento.',
   'lists.group.empty': 'Ancora niente in questo gruppo',
   'lists.group.addItem': 'Aggiungi un elemento a {name}',
   'lists.item.field.group': 'Gruppo',

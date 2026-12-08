@@ -463,6 +463,34 @@ const messages = {
   'lists.group.toast.added': 'Đã thêm nhóm',
   'lists.group.toast.addFailed': 'Chưa thêm được nhóm.',
   'lists.group.toast.addFailedBody': 'Hãy thử lại sau giây lát.',
+  'lists.group.dialog.renameTitle': 'Đổi tên nhóm này',
+  'lists.group.dialog.save': 'Lưu tên',
+  'lists.group.menu.rename': 'Đổi tên nhóm…',
+  'lists.group.menu.delete': 'Xoá nhóm',
+  'lists.group.remove.title': 'Xoá “{name}”?',
+  'lists.group.remove.confirm': 'Xoá nhóm',
+  'lists.group.remove.body': {
+    other: '{count} mục trong nhóm vẫn ở lại danh sách, không thuộc nhóm nào.',
+  },
+  'lists.group.remove.bodyEmpty': 'Nhóm này không có gì.',
+  'lists.group.toast.renamed': 'Đã đổi tên nhóm',
+  'lists.group.toast.removed': 'Đã xoá nhóm',
+  'lists.group.toast.renameFailed':
+    'Chưa lưu được tên mới. Nhóm vẫn giữ tên cũ.',
+  'lists.group.toast.renameFailedBody': 'Hãy thử lại sau giây lát.',
+  'lists.group.toast.removeFailed':
+    'Chưa xoá được nhóm. Các mục vẫn ở nguyên chỗ cũ.',
+  'lists.group.toast.removeFailedBody': 'Hãy thử lại sau giây lát.',
+  'lists.group.legacy.body': 'Chưa thể đổi tên hay xoá các tiêu đề này.',
+  'lists.group.legacy.action': 'Chuyển thành nhóm',
+  'lists.group.legacy.actionAria': 'Chuyển các tiêu đề trong {list} thành nhóm',
+  'lists.group.legacy.done':
+    'Giờ bạn có thể đổi tên, xoá và chuyển mục giữa các nhóm.',
+  'lists.group.legacy.ceiling':
+    'Cộng với các nhóm đã có, số này sẽ vượt giới hạn {max} nhóm.',
+  'lists.group.legacy.failed':
+    'Chưa chuyển được các tiêu đề. Không có gì thay đổi.',
+  'lists.group.legacy.failedBody': 'Hãy thử lại sau giây lát.',
   'lists.group.empty': 'Nhóm này chưa có gì',
   'lists.group.addItem': 'Thêm mục vào {name}',
   'lists.item.field.group': 'Nhóm',
