@@ -1,6 +1,6 @@
 # 0040. Sentry tickets are triaged unattended
 
-Status: accepted
+Status: superseded by ADR 0053
 Date: 2026-10-15
 Amends: ADR 0032 (a Sentry ticket is no longer kept from every unattended run), ADR 0039 (point 4).
 

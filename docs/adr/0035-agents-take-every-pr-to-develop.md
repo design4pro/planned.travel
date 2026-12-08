@@ -1,6 +1,6 @@
 # 0035. Agents take every PR to develop
 
-Status: accepted
+Status: superseded by ADR 0053
 Date: 2026-10-06
 Amends: ADR 0031 (`risk-high` QA no longer stays with the owner), ADR 0032 (the owner's
 `qa-approved` on `risk-high` is no longer a brake), ADR 0033 (the WIP limit counts `blocked` PRs and

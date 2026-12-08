@@ -79,20 +79,18 @@ function readableServerFnId({
 /**
  * An automated dev server outlives the checkout it was started for, and the port window is finite.
  *
- * `.ai/scripts/test-env-up.sh` starts this server with `nohup` on a port from 3030-3040 — the only
- * range `e2e.browser.config.ts` accepts outside CI — and deliberately leaves it running so the next
- * step of the same run reuses it. Nothing then ties its lifetime to the checkout: when the run's
- * worktree is removed (`git worktree remove`, or an `om-*` skill deleting its scratch directory),
- * the process keeps its deleted working directory open and keeps the port for as long as the host
- * is up. Eleven such orphans exhaust the window, and from then on every run's e2e gate on that
- * host fails with "no free port in 3030-3040" whatever branch it is testing (issue #327).
+ * A test run starts this server in the background on a port from 3030-3040 — the only range
+ * `e2e.browser.config.ts` accepts outside CI — and leaves it running so the next step reuses it.
+ * Nothing then ties its lifetime to the checkout: when the run's worktree is removed
+ * (`git worktree remove`), the process keeps its deleted working directory open and keeps the port
+ * for as long as the host is up. Eleven such orphans exhaust the window, and from then on no e2e run
+ * on that host finds a free port (issue #327).
  *
- * So the server watches for its own root disappearing and shuts itself down the way
- * `test-env-down.sh` would: `SIGTERM` to itself, which is the signal Vite's CLI already handles by
- * closing the server — and, through it, the workerd children the Cloudflare plugin spawned. A
- * `process.exit()` here would leave those behind.
+ * So the server watches for its own root disappearing and shuts itself down: `SIGTERM` to itself,
+ * which is the signal Vite's CLI already handles by closing the server — and, through it, the
+ * workerd children the Cloudflare plugin spawned. A `process.exit()` here would leave those behind.
  *
- * Only under `E2E=1`, which is to say only for a server an automated run started: a human running
+ * Only under `E2E=1`, which is to say only for a server started for a test run: a human running
  * `pnpm dev` sits on port 3000, exhausts nothing, and should not have their editor's file
  * shuffling decide when their server stops.
  *

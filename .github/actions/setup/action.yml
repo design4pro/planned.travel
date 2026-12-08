@@ -18,7 +18,7 @@ runs:
       uses: pnpm/action-setup@v6
 
     # A self-hosted pool may mount a persistent pnpm store at this path. The VPS
-    # pool (`host/runner/pool.sh` in design4pro/cezar) mounts none - its containers
+    # pool mounts none - its containers
     # are disposable and share nothing but the artifact store - so today this step
     # only reports. When a store was mounted, pnpm never used it without this step: action-setup exports PNPM_HOME, pnpm's default store is
     # $PNPM_HOME/store, and that lives in the disposable container. Pointed at

@@ -749,8 +749,8 @@ and phase number, and by issue number once that spec's tickets exist.
 
 ## Verification
 
-The gate is `validation.commands` in `.ai/agentic.config.json` (`pnpm typecheck`, `pnpm lint`,
-`pnpm test`, `bash .ai/scripts/check-generated.sh`, `pnpm build`), run on the last commit of every
+The checks are `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`,
+run on the last commit of every
 ticket's PR. No screenshot is compared anywhere (ADR 0016) and no `e2e/` declaration is added: every
 failure mode here — the D1 ceiling, the clash, the rules, the states — is reproduced by a harness or
 jsdom test, and the existing journeys already open the lists tab under `watchConsole`.

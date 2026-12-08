@@ -224,8 +224,7 @@ runs:
         # --host binds v4 and v6. The wait loop below (curl) reaches a
         # ::1-only vite over IPv6 and reports the server up, but Node's fetch
         # in seed.mjs resolves localhost to 127.0.0.1 and then finds nothing —
-        # the seed fails against a server curl just proved alive. Same trap,
-        # same fix as .ai/scripts/test-env-up.sh.
+        # the seed fails against a server curl just proved alive.
         # The bin shim `exec`s node, so `$!` is vite itself and the stop step can signal it.
         ./node_modules/.bin/vite dev --port 3000 --strictPort --host > dev-server.log 2>&1 &
         echo $! > dev-server.pid

@@ -748,7 +748,7 @@ or analytics URL carries the secret; the audit metadata carries the link id and 
     returns with its old secret.
 15. Tenant isolation: A cannot read, replace, switch off or reveal B's invite, and B's row is byte-identical
     afterwards.
-16. `pnpm lint`, `pnpm typecheck`, `pnpm test`, `bash .ai/scripts/check-generated.sh` and `pnpm build` are green; the
+16. `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build` are green; the
     23-locale parity test is green; the browser journey passes; zero console errors, zero layout shift after paint.
 
 ## 📝 Risks & Impact Review
@@ -857,10 +857,8 @@ invitation's `/register?redirect=` link, which has the same defect, and is shipp
 
 ## Verification
 
-- Gate, in order (`validation.commands`): `pnpm typecheck`, `pnpm lint`, `pnpm test`,
-  `bash .ai/scripts/check-generated.sh`, `pnpm build`; plus `pnpm exec vitest run --project=tooling scripts/specs` for this spec.
+- Checks: `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`.
 - `pnpm generate-routes` in Phase 3 (a route file is added); the tree is inspected, not edited.
-- `pnpm generate-spec-index` after any change to this spec.
 - Migration review (Phase 2): one `CREATE TABLE`, three indexes, no rebuild.
 - The 23-locale parity test per the `i18n-messages` skill.
 - Browser: Phase 4's journey, anonymous half in a fresh context rather than `AUTH_STATE`; console silent.

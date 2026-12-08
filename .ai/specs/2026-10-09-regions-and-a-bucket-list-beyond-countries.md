@@ -505,9 +505,8 @@ entry off or editing it (`achieveBucketListItem` has no server function and the 
 - **No sub-national geometry, so no region layer.** Disposition: **defer**, and record it, because the plan's pointer to a
   boundaries-and-blockers entry does not exist today (`docs/plans/11-boundaries-and-blockers.md` never mentions a region tileset).
   08-S2a files a tracker issue "Decide: a region tileset in the TILES bucket for the atlas" (infrastructure and cost) and cites
-  it in its PR. The issue body opens with `🤖 HUMAN-ONLY: ` and names the one decision a person owes, because the backlog planner
-  (`.ai/scripts/backlog-status.mjs`) starts no run on an issue whose body opens with that marker; without it triage could hand a
-  "Decide" issue to `implement-ticket`. The rows this stage writes are exactly the rows a layer would paint from.
+  it in its PR. The issue body opens with `🤖 HUMAN-ONLY: ` and names the one decision a person owes, so that no agent
+  picks up a "Decide" issue as work to implement. The rows this stage writes are exactly the rows a layer would paint from.
 - Nothing else. No package, no binding, no third-party service.
 
 ### Reference-row disposition
@@ -540,7 +539,7 @@ See "Phase boundaries (tickets)": 08-S2a then 08-S2b.
 
 ## Verification
 
-- The gate in `validation.commands` (`.ai/agentic.config.json`) on every phase's last commit.
+- The checks (`pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`) on every phase's last commit.
 - Unit: `src/lib/atlas/__tests__/place-name.test.ts`; `src/server/fns/__tests__/atlas.test.ts` (cascade once / not at all, heal after
   unmark, folded duplicates, seeded-row match, colleague and cross-workspace refusals, strict-input refusals, ceiling through both
   add functions, enqueue counts, race refusal read as success); `region-record.test.tsx`; `bucket-list-dialog.test.tsx`;
@@ -560,7 +559,7 @@ See "Phase boundaries (tickets)": 08-S2a then 08-S2b.
   `test.describe.configure({ mode: 'serial' })` and run on `chromium` only (`test.skip` on `mobile-safari`), and are named among the
   fixture writers in `playwright.config.ts`'s `workers` comment. Run
   `PLAYWRIGHT_BASE_URL=http://localhost:$PORT pnpm exec playwright test --project=setup` then
-  `... pnpm exec playwright test e2e/product-modules.spec.ts`, with the port from `bash .ai/scripts/e2e.sh`.
+  `... pnpm exec playwright test e2e/product-modules.spec.ts`, with the port per `docs/testing/e2e.md`.
 - Frames, the blind A/B pair a person reads at review, from `scripts/visual/capture.mjs` (the plan's `scripts/ultrabuild` path does not exist):
   `PT_SERVER_TODAY=2026-08-20 node scripts/visual/capture.mjs --url "http://localhost:$PORT/atlas" --out "<scratchpad>/shots/08-S2" --label B --viewports 360x800,1280x900,2560x1440 --themes light,dark --auth --map`,
   plus `--state regions --click '[data-part="country-panel-regions"]'` after selecting a country, and `--state bucket-dialog` on the dialog's trigger. The selectors are

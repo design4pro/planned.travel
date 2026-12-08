@@ -1,9 +1,8 @@
 # Backward compatibility
 
 What this repository treats as a protected contract surface, what counts as a breaking change to
-each, and the path a breaking change must take. Review skills (`om-code-review`,
-`om-auto-review-pr`) check diffs against this file; implementation skills (`om-fix`,
-`om-auto-create-pr`, `om-auto-implement-spec`) warn when a change is not compliant with it.
+each, and the path a breaking change must take. Check a diff against this file when reviewing it,
+and raise a non-compliant change while building it.
 
 planned.travel is a multi-tenant SaaS deployed continuously to Cloudflare Workers from `develop`
 (staging) and `main` (production). There is no versioned public API and no external SDK, so most
@@ -119,28 +118,19 @@ before rolling back the consumer.
   dependency is never part of a feature PR; Dependabot PRs and explicit maintenance PRs are the only
   path.
 
-### 8. Agent pipeline contract
-
-- **`.ai/agentic.config.json`, `.ai/trackers/github.md`, `.ai/browsers/playwright.md`,
-  `SDLC.md`, this file and `CODE_REVIEW.md`** are read by every `om-*` skill at run time. A change
-  to the label taxonomy, the validation commands or a tracker operation changes the behaviour of
-  every automated run; it is made by a human, in its own PR, with `SDLC.md` and the config updated
-  together.
-- **Labels** in the taxonomy are never deleted, renamed or recoloured by a skill.
-
 ## Not protected
 
 - Internal module boundaries inside `src/server`, `src/lib` and `src/components` (other than the
-  layering contract in CODE_REVIEW.md). Refactor freely with tests.
+  layering contract in `docs/agents/CODING_STANDARDS.md`). Refactor freely with tests.
 - Test helpers, seed data (`scripts/seed/`) and e2e fixtures.
-- Marketing copy and design tokens; a visual change is a QA question (`needs-qa`), not a
+- Marketing copy and design tokens; a visual change is a QA question, not a
   compatibility one.
 
 ## How to record an exception
 
 When a breaking change is unavoidable, the PR body carries a **Compatibility** section naming the
 surface, the breaking change, the deployment sequence, and the follow-up PR that completes the
-contraction. The reviewer labels the PR `risk-high` and `needs-qa`.
+contraction. The developer who merges confirms it.
 
 ## Account-authority rollout (#1758, ADR 0049)
 

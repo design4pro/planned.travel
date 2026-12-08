@@ -539,7 +539,7 @@ drawing on trips whose places become anchors) is complete after both tickets.
 
 ## Verification
 
-- The gate in `validation.commands` (`.ai/agentic.config.json`) on each phase's last commit.
+- The checks (`pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`) on each phase's last commit.
 - Unit: `src/lib/journal/__tests__/policy.test.ts`, `anchors.test.ts`; `src/routes/_app/-server/__tests__/journal.test.ts`;
   `journey-actions.test.tsx` (the destructive item opens the confirmation, the counts are named, `Escape` cancels, focus returns,
   the typed title gates the button); `trip-link-dialog.test.tsx` (count before and after; zero-new renders as information; only
@@ -555,7 +555,7 @@ drawing on trips whose places become anchors) is complete after both tickets.
   `e2e/product-modules.spec.ts` (create or append; `/journey` is already declared in `e2e/helpers/routes.ts`) reaches the story by
   clicking the first card, edits and restores a title, archives and restores a journal, creates then deletes a throwaway journal,
   imports an `organization`-visibility trip twice into the throwaway journal before deleting it (second reports zero), so a rerun on the same database drifts nothing, asserts the console is silent; serial, `chromium` only (`test.skip` on
-  `mobile-safari`), named among the fixture writers in `playwright.config.ts`. Port from `bash .ai/scripts/e2e.sh`:
+  `mobile-safari`), named among the fixture writers in `playwright.config.ts`. Port per `docs/testing/e2e.md`:
   `PLAYWRIGHT_BASE_URL=http://localhost:$PORT pnpm exec playwright test --project=setup` then
   `... pnpm exec playwright test e2e/product-modules.spec.ts`.
 - Frames, the blind A/B pair a person reads at review, from `scripts/visual/capture.mjs`:

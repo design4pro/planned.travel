@@ -28,12 +28,12 @@ lockfile. A newer major can change ICU/CLDR behavior: Node 26's ICU 79 gives
 Vietnamese an additional cardinal category that the shipped catalogue does not
 declare. Do not change translations or relax parity tests to accommodate a
 different local runtime during this migration.
-Provision a fresh checkout with `pnpm worktree:bootstrap`. For an automated QA
-port, run restart the dev server, then read `baseUrl` from
-`.ai/qa/test-env.json` and export it as both `E2E_BASE_URL` and
-`PLAYWRIGHT_BASE_URL`. Do not open the credentials file. Commands that need custom
-credentials may source the descriptor's `credentialsFile` without printing it.
-A manually managed `.dev.vars` is never rewritten to fit the QA port: use its
+Provision a fresh checkout with `pnpm worktree:bootstrap`. Outside CI the e2e
+configurations accept only ports 3030-3040, so a run can never drive another
+checkout's app: start the server with
+`E2E=1 pnpm worktree:bootstrap --port 3030` and export
+`http://localhost:3030` as both `E2E_BASE_URL` and `PLAYWRIGHT_BASE_URL`.
+A manually managed `.dev.vars` is never rewritten to fit that port: use its
 own deliberately selected server with `PLAYWRIGHT_ALLOW_ANY_PORT=1` instead.
 
 ```sh
@@ -211,9 +211,8 @@ For optional Codex diagnosis inside Actions, the official
 [`openai/codex-action`](https://developers.openai.com/codex/github-action) can
 analyze failure artifacts in a separately reviewed trusted job using an API key
 from GitHub secrets. This is different from ACP executing `agent.act` inside a
-test. The repository already has a Cezar owner for fixes and review, so do not
-activate a second autonomous repair allocator alongside it. No such workflow or
-new credential requirement is enabled by this migration.
+test. No such workflow or new credential requirement is enabled by this
+migration.
 
 ## Additional integrations
 

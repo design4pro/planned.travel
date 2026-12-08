@@ -857,7 +857,7 @@ and no assignees or list owner, remaps group ids, is idempotent on redelivery, a
 byte-for-byte unchanged; a `todo` list on the source is not copied and one already on the target
 survives; a copy of a trip from another organisation is refused.
 
-**Throughout.** `pnpm typecheck`, `pnpm lint`, `pnpm test`, `bash .ai/scripts/check-generated.sh` and
+**Throughout.** `pnpm typecheck`, `pnpm lint`, `pnpm test` and
 `pnpm build` pass on the last commit of each ticket's PR; zero console warnings on the lists tab;
 every new control has hover, `focus-visible`, active, disabled and loading states; WCAG 2.2 AA in both
 themes; every new string is in all 23 locales.
@@ -991,9 +991,9 @@ the module through the barrel.
 
 ## Verification
 
-The gate is `validation.commands` in `.ai/agentic.config.json` (`pnpm typecheck`, `pnpm lint`,
-`pnpm test`, `bash .ai/scripts/check-generated.sh`, `pnpm build`), run on the last commit of every
-ticket's PR; `pnpm generate-spec-index` and the `drizzle/` read-through for Phase 2. No screenshot is
+The checks are `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`,
+run on the last commit of every
+ticket's PR, plus the `drizzle/` read-through for Phase 2. No screenshot is
 compared anywhere (ADR 0016) and no new `e2e/` declaration is added: nothing here fails in a browser
 that a vitest or jsdom test cannot reproduce (the plan's two "never legacy" Playwright assertions
 become the repository `every(i => i.categoryId !== null)` assertion and a component test on the

@@ -1,6 +1,6 @@
 # 0033. The Reconciler starts the work
 
-Status: accepted
+Status: superseded by ADR 0053
 Date: 2026-10-02
 Amends: ADR 0032 (the schedule that starts implementation, the WIP limit, and who clears a hold),
 ADR 0031 (a spec PR `afk-plan-to-spec` wrote merges without a person; every other spec PR is still merged by a person).

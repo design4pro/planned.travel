@@ -1485,7 +1485,7 @@ The tooling guard checks the sole rule, the empty public assets namespace and Vi
 
 ### Verification
 
-Run every `validation.commands` entry from `.ai/agentic.config.json` in order. After the build,
+Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`. After the build,
 list `dist/client` and verify `_headers` is byte-identical to `public/_headers`, alongside the
 manifest and icons.
 

@@ -518,7 +518,7 @@ outcomes. The switcher ticket #1173 owns `applied` / `unapplied` with their call
 
 ## Verification
 
-- The gate in `validation.commands` (`.ai/agentic.config.json`) on each ticket's last commit.
+- The checks (`pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`) on each ticket's last commit.
 - **Server** (`server` project): negotiation order and fall-through; `saveVisitorLanguage` validation, cookie header attributes and
   no D1 call (a server module that reaches `cloudflare:workers` is tested through its injected source or with the bindings mocked,
   per `AGENTS.md`); the sign-up seeding through the real auth handler (the three paths, the admin path, `null` context, the

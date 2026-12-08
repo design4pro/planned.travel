@@ -1,6 +1,6 @@
 # 0014. Cezar replaces the sandcastle orchestrator
 
-Status: accepted
+Status: superseded by ADR 0053
 Date: 2026-09-02
 Supersedes: ADR 0004 (orchestrator), ADR 0009 (run coordination).
 
