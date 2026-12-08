@@ -1450,6 +1450,32 @@ const messages = {
   'collections.status.planned': 'Planificado',
   'collections.status.visited': 'Visitado',
   'collections.status.rejected': 'Descartado',
+  'collections.sharing.everyone': 'Todos en este espacio de trabajo',
+  'collections.sharing.onlyYou': 'Solo tú',
+  'collections.sharing.button': 'Cambiar quién puede ver esta colección',
+  'collections.sharing.title': 'Quién puede ver esta colección',
+  'collections.sharing.everyone.body':
+    'Los miembros pueden ver la colección y añadir, editar y etiquetar lugares. El propietario o un administrador puede quitarlos.',
+  'collections.sharing.onlyYou.body':
+    'Nadie más en este espacio de trabajo puede ver esta colección ni sus lugares.',
+  'collections.sharing.removers':
+    'Solo el propietario o un administrador puede quitar lugares o eliminar la colección.',
+  'collections.sharing.warning': {
+    one: '{count} lugar guardado por otra persona dejará de ser visible para ella. Si vuelves a compartir, se mostrará de nuevo.',
+    many: '{count} de lugares guardados por otras personas dejarán de ser visibles para ellas. Si vuelves a compartir, se mostrarán de nuevo.',
+    other:
+      '{count} lugares guardados por otras personas dejarán de ser visibles para ellas. Si vuelves a compartir, se mostrarán de nuevo.',
+  },
+  'collections.sharing.save': 'Guardar',
+  'collections.sharing.saved': 'Uso compartido actualizado.',
+  'collections.sharing.failed':
+    'No se pudo cambiar quién ve esta colección. No se ha modificado nada.',
+  'collections.sharing.unconfirmed':
+    'No se pudo confirmar que se haya guardado. Revisa la colección antes de volver a intentarlo.',
+  'collections.sharing.loadFailed':
+    'No se pudieron cargar los ajustes para compartir.',
+  'collections.page.owner': 'Propietario: {name}',
+  'collections.page.ownerLeft': 'Propietario: un antiguo miembro',
   'collections.empty.title': 'Todavía no hay lugares guardados',
   'collections.empty.body':
     'Guarda un lugar del mapa, de otro viaje o de una recomendación para añadirlo a esta colección.',

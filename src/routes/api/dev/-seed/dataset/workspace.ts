@@ -688,6 +688,31 @@ export const collections: ReadonlyArray<SeedCollection> = [
       },
     ],
   },
+  {
+    // The private fixture: seen by its owner alone. Last, so the shared ones stay first.
+    slug: 'anniversary-ideas',
+    name: 'Anniversary ideas',
+    description: 'Not to be seen before October.',
+    colour: '#b22f22',
+    icon: 'bookmark',
+    visibility: 'private',
+    labels: [],
+    places: [
+      {
+        name: 'Quinta da Regaleira',
+        categorySlug: 'sights',
+        description: 'The well, the tunnels and a long lunch afterwards.',
+        lat: 38.7963,
+        lng: -9.396,
+        address: 'R. Barbosa do Bocage 5, 2710-567 Sintra',
+        city: 'Sintra',
+        countryCode: 'PT',
+        status: 'idea',
+        labels: [],
+        sortOrder: 1,
+      },
+    ],
+  },
 ]
 
 /* -------------------------------------------------------------------------------------------------

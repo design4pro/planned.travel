@@ -308,8 +308,8 @@ reservations spanning confirmed/pending/cancelled, 29 expenses, 2 packing lists 
 14-message conversation with reactions and threaded replies, 2 shared notes, a poll with four votes,
 and 9 file rows.
 
-Workspace-level: 2 journeys (one published, one draft) with 3 entries and 2 photos, 2 collections with
-15 saved places and labels, 12 visited countries across five continents, 9 visited regions, 9
+Workspace-level: 2 journeys (one published, one draft) with 3 entries and 2 photos, 3 collections (one
+private to its owner) with 16 saved places and labels, 12 visited countries across five continents, 9 visited regions, 9
 bucket-list items (3 achieved), a 2026 vacation plan with entitlements, three holiday calendars, five
 company holidays and 70 day marks, 7 notifications (3 unread) and 7 audit entries.
 

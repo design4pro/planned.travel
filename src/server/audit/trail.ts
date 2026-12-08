@@ -73,6 +73,9 @@ export const AUDIT_ACTIONS = {
   TRIP_INVITE_ROTATED: 'trip_invite.rotated',
   TRIP_INVITE_UPDATED: 'trip_invite.updated',
   TRIP_MEMBER_JOINED: 'trip.member_joined',
+  // Ids, counts and enum values only: an admin reads the trail and cannot read a private collection.
+  COLLECTION_SHARING_CHANGED: 'collection.sharing_changed',
+  COLLECTION_DELETED: 'collection.deleted',
 } as const
 
 export type AuditAction = (typeof AUDIT_ACTIONS)[keyof typeof AUDIT_ACTIONS]

@@ -4,6 +4,7 @@ import {
   collectionIdSchema,
   deleteCollectionSchema,
   setPlaceStatusSchema,
+  setSharingSchema,
   createLabelSchema,
   updateLabelSchema,
   deleteLabelSchema,
@@ -14,6 +15,8 @@ import {
   collectionDeleteSummaryResult,
   deleteCollectionResult,
   setPlaceStatusResult,
+  loadSharingResult,
+  setSharingResult,
   createLabelResult,
   updateLabelResult,
   deleteLabelResult,
@@ -29,6 +32,12 @@ export const collectionDeleteSummaryFn = createServerFn({ method: 'GET' })
 export const deleteCollectionFn = createServerFn({ method: 'POST' })
   .validator(deleteCollectionSchema)
   .handler(({ data }) => deleteCollectionResult(data))
+export const loadSharingFn = createServerFn({ method: 'GET' })
+  .validator(collectionIdSchema)
+  .handler(({ data }) => loadSharingResult(data))
+export const setCollectionSharingFn = createServerFn({ method: 'POST' })
+  .validator(setSharingSchema)
+  .handler(({ data }) => setSharingResult(data))
 export const setPlaceStatusFn = createServerFn({ method: 'POST' })
   .validator(setPlaceStatusSchema)
   .handler(({ data }) => setPlaceStatusResult(data))

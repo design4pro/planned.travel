@@ -83,6 +83,11 @@ import {
   collectionPlacesRepository,
   collectionsRepository,
   collectionDeleteSummary,
+  collectionSharingSummary,
+  requireReadableCollection,
+  setCollectionSharing,
+  updateCollectionPlace,
+  deleteCollectionPlace,
   deleteCollection,
   deleteCollectionConfirmed,
   updateCollection,
@@ -1352,6 +1357,20 @@ describe('tenant isolation', () => {
           () => deleteCollection(scope, target.collectionId),
           () => deleteCollectionConfirmed(scope, target.collectionId, 'Forged'),
           () => collectionDeleteSummary(scope, target.collectionId),
+          () => requireReadableCollection(scope, target.collectionId),
+          () => collectionSharingSummary(scope, target.collectionId),
+          () =>
+            setCollectionSharing(scope, {
+              collectionId: target.collectionId,
+              visibility: 'private',
+            }),
+          () => updateCollectionPlace(scope, target.collectionPlaceId, {}),
+          () => deleteCollectionPlace(scope, target.collectionPlaceId),
+          () =>
+            addCollectionPlace(scope, {
+              collectionId: target.collectionId,
+              name: 'Forged',
+            }),
           () =>
             setCollectionPlaceStatus(
               scope,

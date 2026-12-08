@@ -1456,6 +1456,32 @@ const messages = {
   'collections.status.planned': 'Pianificato',
   'collections.status.visited': 'Visitato',
   'collections.status.rejected': 'Scartato',
+  'collections.sharing.everyone': 'Tutti in quest’area di lavoro',
+  'collections.sharing.onlyYou': 'Solo tu',
+  'collections.sharing.button': 'Cambia chi può vedere questa raccolta',
+  'collections.sharing.title': 'Chi può vedere questa raccolta',
+  'collections.sharing.everyone.body':
+    'I membri possono vedere la raccolta e aggiungere, modificare ed etichettare i luoghi. Il proprietario o un amministratore può rimuoverli.',
+  'collections.sharing.onlyYou.body':
+    'Nessun altro in quest’area di lavoro può vedere questa raccolta o i suoi luoghi.',
+  'collections.sharing.removers':
+    'Solo il proprietario o un amministratore può rimuovere i luoghi o eliminare la raccolta.',
+  'collections.sharing.warning': {
+    one: '{count} luogo salvato da un’altra persona non le sarà più visibile. Tornando alla condivisione ricomparirà.',
+    many: '{count} di luoghi salvati da altre persone non saranno più visibili a loro. Tornando alla condivisione ricompariranno.',
+    other:
+      '{count} luoghi salvati da altre persone non saranno più visibili a loro. Tornando alla condivisione ricompariranno.',
+  },
+  'collections.sharing.save': 'Salva',
+  'collections.sharing.saved': 'Condivisione aggiornata.',
+  'collections.sharing.failed':
+    'Impossibile cambiare chi vede questa raccolta. Non è stato modificato nulla.',
+  'collections.sharing.unconfirmed':
+    'Impossibile confermare il salvataggio. Controlla la raccolta prima di riprovare.',
+  'collections.sharing.loadFailed':
+    'Impossibile caricare le impostazioni di condivisione.',
+  'collections.page.owner': 'Proprietario: {name}',
+  'collections.page.ownerLeft': 'Proprietario: un ex membro',
   'collections.empty.title': 'Nessun luogo salvato per ora',
   'collections.empty.body':
     'Salva un luogo dalla mappa, da un altro viaggio o da un consiglio per aggiungerlo a questa raccolta.',

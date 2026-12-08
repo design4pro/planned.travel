@@ -1146,6 +1146,62 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
     },
   )
 
+  test(
+    '1132 - the owner stops sharing a collection and shares it again',
+    { timeout: 60_000 },
+    async ({ page }) => {
+      const routeCase: RouteCase = {
+        name: 'collection-sharing',
+        path: '/collections',
+        ready: 'main',
+      }
+      const watched = watchConsole(page, routeCase)
+      await visit(page, routeCase, 'light')
+      const card = page.locator('main a[href^="/collections/"]').first()
+      const detail = (await card.getAttribute('href'))!
+      await card.click()
+      const audience = page.getByRole('button', {
+        name: /^(Everyone in this workspace|Only you)$/,
+      })
+      await expect(audience).toHaveText('Everyone in this workspace')
+      async function share(choice: string) {
+        await audience.click()
+        const dialog = page.getByRole('dialog', {
+          name: 'Who can see this collection',
+        })
+        await dialog
+          .getByRole('radio', { name: new RegExp(`^${choice}`) })
+          .click()
+        await dialog.getByRole('button', { name: 'Save', exact: true }).click()
+        await expect(dialog).toHaveCount(0)
+        await expect(audience).toHaveText(choice)
+        await expect(audience).toBeFocused()
+        await expect(
+          page.getByRole('status').filter({ hasText: 'Sharing updated.' }),
+        ).toHaveCount(1)
+      }
+      try {
+        await share('Only you')
+        await page.getByRole('link', { name: 'All collections' }).click()
+        await expect(
+          page.locator(`main a[href="${detail}"]`).getByText('Only you'),
+        ).toBeVisible()
+        await page.locator(`main a[href="${detail}"]`).click()
+        await share('Everyone in this workspace')
+      } finally {
+        await page.goto(detail)
+        await settle(page, {
+          name: 'collection-detail',
+          path: detail,
+          ready: 'main',
+        })
+        if ((await audience.innerText()).trim() === 'Only you')
+          await share('Everyone in this workspace')
+      }
+      expect(watched().fatal, 'the console must be clean').toEqual([])
+    },
+  )
+
   for (const theme of ['light', 'dark'] as const) {
     test(
       `08-S4b - creates, assigns, filters by two and removes labels (${theme})`,
@@ -1262,8 +1318,12 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           expect(await shifts()).toBe(0)
 
           const filter = page.getByRole('group', { name: 'Filter by label' })
-          for (const name of names)
-            await filter.getByRole('button', { name }).click()
+          for (const name of names) {
+            const toggle = filter.getByRole('button', { name })
+            await toggle.click()
+            // The next press builds on the URL, so wait until this one is in it.
+            await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+          }
           await expect(triggers).toHaveCount(2)
           expect(new URL(page.url()).search).toContain('labels=')
 

@@ -1381,6 +1381,31 @@ const messages = {
   'collections.status.planned': 'Planerad',
   'collections.status.visited': 'Besökt',
   'collections.status.rejected': 'Avvisad',
+  'collections.sharing.everyone': 'Alla i den här arbetsytan',
+  'collections.sharing.onlyYou': 'Bara du',
+  'collections.sharing.button': 'Ändra vem som kan se den här samlingen',
+  'collections.sharing.title': 'Vem som kan se den här samlingen',
+  'collections.sharing.everyone.body':
+    'Medlemmar kan visa samlingen och lägga till, redigera och etikettera platser. Ägaren eller en administratör kan ta bort dem.',
+  'collections.sharing.onlyYou.body':
+    'Ingen annan i den här arbetsytan kan se den här samlingen eller dess platser.',
+  'collections.sharing.removers':
+    'Bara ägaren eller en administratör kan ta bort platser eller radera samlingen.',
+  'collections.sharing.warning': {
+    one: '{count} plats som någon annan har sparat slutar vara synlig för den personen. Om du delar igen visas den på nytt.',
+    other:
+      '{count} platser som andra har sparat slutar vara synliga för dem. Om du delar igen visas de på nytt.',
+  },
+  'collections.sharing.save': 'Spara',
+  'collections.sharing.saved': 'Delningen har uppdaterats.',
+  'collections.sharing.failed':
+    'Det gick inte att ändra vem som kan se samlingen. Inget har ändrats.',
+  'collections.sharing.unconfirmed':
+    'Det gick inte att bekräfta att detta sparades. Kontrollera samlingen innan du försöker igen.',
+  'collections.sharing.loadFailed':
+    'Det gick inte att läsa in delningsinställningarna.',
+  'collections.page.owner': 'Ägare: {name}',
+  'collections.page.ownerLeft': 'Ägare: en tidigare medlem',
   'collections.empty.title': 'Inga sparade platser här ännu',
   'collections.empty.body':
     'Spara en plats från kartan, en annan resa eller en rekommendation för att lägga till den i samlingen.',

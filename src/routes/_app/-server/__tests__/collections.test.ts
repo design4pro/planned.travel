@@ -86,11 +86,11 @@ describe('collections boundary', () => {
           name: 'Existing cafe',
         })
       }
-      const requireById = collectionsRepository.requireById
+      const findOne = collectionsRepository.findOne
       let reads = 0
-      vi.spyOn(collectionsRepository, 'requireById').mockImplementation(
-        async (scope, id) => {
-          const row = await requireById(scope, id)
+      vi.spyOn(collectionsRepository, 'findOne').mockImplementation(
+        async (scope, where) => {
+          const row = await findOne(scope, where)
           reads += 1
           if (reads === 2) {
             if (change === 'save') {
@@ -398,5 +398,94 @@ describe('collection label boundary', () => {
         labelIds: Array.from({ length: 17 }, (_, i) => `l${i}`),
       }).success,
     ).toBe(false)
+  })
+})
+
+describe('sharing and the audit trail (#1132)', () => {
+  const auditRows = () =>
+    harness.sqlite
+      .prepare(
+        "SELECT action, entity_type, entity_id, metadata FROM audit_log WHERE action LIKE 'collection.%' ORDER BY id",
+      )
+      .all() as unknown as Array<{
+      action: string
+      entity_type: string
+      entity_id: string
+      metadata: string
+    }>
+
+  it('accepts the two enforceable audiences and no other field', () => {
+    const input = { collectionId: 'c', visibility: 'private' }
+    expect(boundary.setSharingSchema.safeParse(input).success).toBe(true)
+    for (const bad of [
+      { ...input, visibility: 'public' },
+      { ...input, ownerUserId: 'someone' },
+    ]) {
+      expect(boundary.setSharingSchema.safeParse(bad).success).toBe(false)
+    }
+    expect(
+      boundary.collectionIdSchema.safeParse({ collectionId: 'c', x: 1 })
+        .success,
+    ).toBe(false)
+  })
+
+  it('reports the audience and writes one entry per change, with no name', async () => {
+    const collection = await createCollection(tenant.scope, {
+      name: 'Secret name',
+    })
+    await addCollectionPlace(tenant.scope, {
+      collectionId: collection.id,
+      name: 'Secret cafe',
+    })
+    const set = () =>
+      boundary.setSharingResult({
+        collectionId: collection.id,
+        visibility: 'private',
+      })
+    expect(await set()).toEqual({ visibility: 'private' })
+    // Saving what is already stored changes nothing, so it records nothing.
+    await set()
+    expect(
+      await boundary.loadSharingResult({ collectionId: collection.id }),
+    ).toEqual({ visibility: 'private', isOwner: true, othersPlaces: 0 })
+
+    await boundary.deleteCollectionResult({
+      collectionId: collection.id,
+      confirmName: 'Secret name',
+    })
+    const rows = auditRows()
+    expect(rows).toMatchObject([
+      {
+        action: 'collection.sharing_changed',
+        entity_type: 'collection',
+        entity_id: collection.id,
+      },
+      {
+        action: 'collection.deleted',
+        entity_type: 'collection',
+        entity_id: collection.id,
+      },
+    ])
+    expect(rows.map((row) => JSON.parse(row.metadata))).toEqual([
+      { from: 'organization', to: 'private' },
+      { places: 1 },
+    ])
+    expect(JSON.stringify(rows)).not.toContain('Secret')
+  })
+
+  it('records nothing for a refused change or delete', async () => {
+    const collection = await createCollection(tenant.scope, { name: 'Someday' })
+    stubs.scope = tenant.scopeFor(await tenant.addUser('Admin'), 'admin')
+    await expect(
+      boundary.setSharingResult({
+        collectionId: collection.id,
+        visibility: 'private',
+      }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    stubs.scope = tenant.scopeFor(await tenant.addUser('Member'), 'member')
+    await expect(
+      boundary.deleteCollectionResult({ collectionId: collection.id }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    expect(auditRows()).toEqual([])
   })
 })

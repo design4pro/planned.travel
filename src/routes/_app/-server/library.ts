@@ -742,7 +742,7 @@ export interface CollectionCard {
   readonly description: string | null
   readonly colour: string
   readonly icon: string
-  /** Still returned for one release: a tab on the previous bundle renders it (BACKWARD_COMPATIBILITY.md section 2). No screen shows it. */
+  /** The stored value. Screens read it through `sharingOf`. */
   readonly visibility: string
   readonly coverImageUrl: string | null
   readonly placeCount: number
@@ -801,6 +801,9 @@ export interface SavedPlaceRow {
 
 export interface CollectionDetailPayload {
   readonly canManage: boolean
+  readonly isOwner: boolean
+  /** `null` once the owner has left the workspace. */
+  readonly ownerName: string | null
   readonly collection: CollectionCard
   readonly labels: ReadonlyArray<{
     readonly id: string
@@ -823,9 +826,10 @@ export const loadCollectionDetail = createServerFn({ method: 'GET' })
     const collection = await getCollection(scope, data.collectionId)
     if (collection === null) return ABSENT
 
-    const [places, labels] = await Promise.all([
+    const [places, labels, owners] = await Promise.all([
       listCollectionPlacesWithLabels(scope, collection.id),
       listLabels(scope, collection.id),
+      listUserProfiles(scope, [collection.ownerUserId]),
     ])
 
     const people = await peopleFor(
@@ -836,6 +840,8 @@ export const loadCollectionDetail = createServerFn({ method: 'GET' })
     return {
       found: true,
       canManage: canManageCollection(scope, collection),
+      isOwner: collection.ownerUserId === scope.ctx.userId,
+      ownerName: owners.at(0)?.name ?? null,
       people,
       labels: labels.map((row) => ({
         id: row.id,

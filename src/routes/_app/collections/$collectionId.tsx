@@ -3,6 +3,7 @@ import type { ErrorComponentProps } from '@tanstack/react-router'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { CollectionActions } from '#/components/collections/collection-actions'
+import { CollectionAudience } from '#/components/collections/collection-audience'
 import {
   matchesFilter,
   selectedLabelIds,
@@ -24,11 +25,14 @@ import {
   updateLabelFn,
   deleteLabelFn,
   setPlaceLabelsFn,
+  loadSharingFn,
+  setCollectionSharingFn,
 } from '../-server/collections'
 import { Bookmark, ChevronLeft, ExternalLink, MapPin, Tag } from 'lucide-react'
 import { z } from 'zod'
 
 import { requireFound } from '#/lib/absence'
+import { sharingOf } from '#/lib/collections/sharing'
 import { MAX_LABELS_PER_COLLECTION } from '#/lib/collections/labels'
 import { useLocale, useTranslate } from '#/lib/i18n'
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
@@ -82,6 +86,8 @@ function CollectionPage() {
   const t = useTranslate()
   const router = useRouter()
   const [announcement, setAnnouncement] = useState('')
+  // The same sentence twice does not change a live region, so a repeat moves to the other one.
+  const [repeats, setRepeats] = useState(0)
   // A write that may take its card out of the filter, held until the screen's data shows it.
   const [saved, setSaved] = useState<
     | ({ id: string; name: string; index: number; filter: string } & (
@@ -261,6 +267,24 @@ function CollectionPage() {
             </>
           }
         >
+          <CollectionAudience
+            key={collectionId}
+            sharing={sharingOf(data.collection.visibility)}
+            isOwner={data.isOwner}
+            ownerName={data.ownerName}
+            load={() => loadSharingFn({ data: { collectionId } })}
+            save={(visibility) =>
+              setCollectionSharingFn({ data: { collectionId, visibility } })
+            }
+            onSaved={async () => {
+              const saidAlready =
+                announcement === t('modules.collections.sharing.saved')
+              if (saidAlready) setRepeats((count) => count + 1)
+              setAnnouncement(t('modules.collections.sharing.saved'))
+              await router.invalidate()
+            }}
+            onUnconfirmed={() => router.invalidate()}
+          />
           <div ref={filters}>
             <FilterBar>
               <div
@@ -338,9 +362,11 @@ function CollectionPage() {
           </div>
         </PageHeader>
 
-        <div role="status" aria-live="polite" className="sr-only">
-          {announcement}
-        </div>
+        {[0, 1].map((slot) => (
+          <div key={slot} role="status" aria-live="polite" className="sr-only">
+            {repeats % 2 === slot ? announcement : ''}
+          </div>
+        ))}
         {visible.length > 0 ? (
           <h2
             ref={heading}

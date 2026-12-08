@@ -1419,6 +1419,31 @@ const messages = {
   'collections.status.planned': 'Geplant',
   'collections.status.visited': 'Besucht',
   'collections.status.rejected': 'Verworfen',
+  'collections.sharing.everyone': 'Alle in diesem Arbeitsbereich',
+  'collections.sharing.onlyYou': 'Nur du',
+  'collections.sharing.button': 'Ändern, wer diese Sammlung sehen kann',
+  'collections.sharing.title': 'Wer diese Sammlung sehen kann',
+  'collections.sharing.everyone.body':
+    'Mitglieder können die Sammlung ansehen sowie Orte hinzufügen, bearbeiten und mit Labels versehen. Entfernen kann sie der Eigentümer oder ein Admin.',
+  'collections.sharing.onlyYou.body':
+    'Niemand sonst in diesem Arbeitsbereich kann diese Sammlung oder ihre Orte sehen.',
+  'collections.sharing.removers':
+    'Nur der Eigentümer oder ein Admin kann Orte entfernen oder die Sammlung löschen.',
+  'collections.sharing.warning': {
+    one: '{count} Ort, den jemand anderes gespeichert hat, ist für diese Person dann nicht mehr sichtbar. Beim Zurückwechseln erscheint er wieder.',
+    other:
+      '{count} Orte, die andere gespeichert haben, sind für sie dann nicht mehr sichtbar. Beim Zurückwechseln erscheinen sie wieder.',
+  },
+  'collections.sharing.save': 'Speichern',
+  'collections.sharing.saved': 'Freigabe aktualisiert.',
+  'collections.sharing.failed':
+    'Wer diese Sammlung sehen kann, konnte nicht geändert werden. Es wurde nichts geändert.',
+  'collections.sharing.unconfirmed':
+    'Das Speichern konnte nicht bestätigt werden. Prüfe die Sammlung, bevor du es erneut versuchst.',
+  'collections.sharing.loadFailed':
+    'Die Freigabeeinstellungen konnten nicht geladen werden.',
+  'collections.page.owner': 'Eigentümer: {name}',
+  'collections.page.ownerLeft': 'Eigentümer: ein ehemaliges Mitglied',
   'collections.empty.title': 'Hier sind noch keine Orte gespeichert',
   'collections.empty.body':
     'Speichere einen Ort von der Karte, aus einer anderen Reise oder aus einer Empfehlung in dieser Sammlung.',

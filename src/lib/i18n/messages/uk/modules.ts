@@ -1471,6 +1471,33 @@ const messages = {
   'collections.status.planned': 'Заплановано',
   'collections.status.visited': 'Відвідано',
   'collections.status.rejected': 'Відхилено',
+  'collections.sharing.everyone': 'Усі в цьому робочому просторі',
+  'collections.sharing.onlyYou': 'Лише ви',
+  'collections.sharing.button': 'Змінити, хто бачить цю колекцію',
+  'collections.sharing.title': 'Хто бачить цю колекцію',
+  'collections.sharing.everyone.body':
+    'Учасники можуть переглядати колекцію, додавати, редагувати й позначати місця. Вилучити їх може власник або адміністратор.',
+  'collections.sharing.onlyYou.body':
+    'Ніхто інший у цьому робочому просторі не бачить цю колекцію та її місця.',
+  'collections.sharing.removers':
+    'Лише власник або адміністратор може вилучати місця чи видалити колекцію.',
+  'collections.sharing.warning': {
+    one: '{count} місце, збережене іншими, перестане бути їм видиме. Якщо знову відкрити доступ, воно з’явиться.',
+    few: '{count} місця, збережені іншими, перестануть бути їм видимі. Якщо знову відкрити доступ, вони з’являться.',
+    many: '{count} місць, збережених іншими, перестануть бути їм видимі. Якщо знову відкрити доступ, вони з’являться.',
+    other:
+      '{count} місця, збереженого іншими, перестане бути їм видиме. Якщо знову відкрити доступ, воно з’явиться.',
+  },
+  'collections.sharing.save': 'Зберегти',
+  'collections.sharing.saved': 'Доступ оновлено.',
+  'collections.sharing.failed':
+    'Не вдалося змінити, хто бачить цю колекцію. Нічого не змінено.',
+  'collections.sharing.unconfirmed':
+    'Не вдалося підтвердити збереження. Перевірте колекцію, перш ніж повторити.',
+  'collections.sharing.loadFailed':
+    'Не вдалося завантажити налаштування доступу.',
+  'collections.page.owner': 'Власник: {name}',
+  'collections.page.ownerLeft': 'Власник: колишній учасник',
   'collections.empty.title': 'Тут ще немає збережених місць',
   'collections.empty.body':
     'Збережіть місце з мапи, іншої подорожі або рекомендації, щоб додати його до колекції.',

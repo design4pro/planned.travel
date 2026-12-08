@@ -85,11 +85,13 @@ A glossary and nothing else. No implementation details, no file paths, no comman
 - **Deletion ledger** — the platform's own record that a workspace deletion was requested and how far it got; it outlives the workspace it names and carries no workspace content. Distinct from the audit trail, which is evidence and is kept longer.
 - **Workspace claim** — the workspace a browser tab says it is showing, sent with every server call it makes from the signed-in shell and held only in that tab's memory. The server refuses the call (a trip room socket: stops it) when the session's workspace is a different one, so a tab left open before another tab switched workspace stops instead of writing into the workspace it is not showing. It only narrows access: the session alone decides which workspace a request runs in. _Avoid_: "tenant header", "workspace id" for it.
 
-- **Collection** - a named, coloured collection of saved places shared within a workspace and independent of any single trip. Its owner or a workspace administrator may change its details or delete it.
+- **Collection** - a named, coloured set of saved places in a workspace, independent of any single trip; the interface calls it a collection. It has one owner. Its owner or a workspace administrator may change its details or delete it, if they can see it.
+- **Collection sharing** - who can see a collection and everything in it: everyone in the workspace, or only its owner. Only the owner changes it. A collection kept to its owner does not exist for anyone else, administrators included.
+- **Stranded collection** - a collection kept to an owner who has since left the workspace, so nobody there can see it. It does not count against the plan, and counts again if the owner returns.
 - **Saved place** - a place kept in a collection for later, with its own status and labels. A saved copy of a trip place survives changes to or deletion of the original trip; deleting the copy never deletes the trip place.
 - **Collection edit draft** - unsaved name, description and colour held in memory for one authenticated user, workspace and collection. Passive dismissal keeps it; Cancel, successful save, confirmed deletion, deliberate departure or loss of access clears it. It has no persistent restore or expiry lifecycle.
 - **Collection label** - a named, coloured label belonging to one collection, used to group its saved places. A place can carry several labels.
-- **Place status** - where a saved place stands: idea, shortlisted, planned, visited or rejected. Any workspace member may change it.
+- **Place status** - where a saved place stands: idea, shortlisted, planned, visited or rejected. Anyone who can see the collection may change it.
 
 - **Setup key** - the shared authenticator secret used for two-factor codes. A proposed key becomes active only after a code from that new key is confirmed. Replacing an active key requires current possession; password alone cannot export it.
 - **Setup code** - a scannable QR representation of the authenticator setup URI. The same setup key remains available as text when the code cannot be drawn or scanned.

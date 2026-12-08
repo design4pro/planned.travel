@@ -1237,6 +1237,28 @@ const messages = {
   'collections.status.planned': '已規劃',
   'collections.status.visited': '去過',
   'collections.status.rejected': '已排除',
+  'collections.sharing.everyone': '此工作區中的所有人',
+  'collections.sharing.onlyYou': '僅限你自己',
+  'collections.sharing.button': '變更誰可以查看此收藏集',
+  'collections.sharing.title': '誰可以查看此收藏集',
+  'collections.sharing.everyone.body':
+    '成員可以查看收藏集，並新增、編輯地點及加上標籤。擁有者或管理員可以移除地點。',
+  'collections.sharing.onlyYou.body':
+    '此工作區中的其他人都看不到此收藏集及其地點。',
+  'collections.sharing.removers':
+    '只有擁有者或管理員可以移除地點或刪除收藏集。',
+  'collections.sharing.warning': {
+    other:
+      '其他人儲存的 {count} 個地點將不再對他們顯示。重新分享後會再次顯示。',
+  },
+  'collections.sharing.save': '儲存',
+  'collections.sharing.saved': '分享設定已更新。',
+  'collections.sharing.failed': '無法變更誰可以查看此收藏集。未做任何變更。',
+  'collections.sharing.unconfirmed':
+    '無法確認是否已儲存。請先檢查收藏集，再重試。',
+  'collections.sharing.loadFailed': '無法載入分享設定。',
+  'collections.page.owner': '擁有者：{name}',
+  'collections.page.ownerLeft': '擁有者：前成員',
   'collections.empty.title': '尚未儲存地點',
   'collections.empty.body':
     '從地圖、其他旅行或推薦中儲存地點，即可將其加入此收藏集。',

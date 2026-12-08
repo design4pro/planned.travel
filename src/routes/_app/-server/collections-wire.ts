@@ -3,6 +3,7 @@ import {
   MAX_LABELS_PER_PLACE,
   MAX_LABEL_NAME_LENGTH,
 } from '#/lib/collections/labels'
+import { SHARING_CHOICES } from '#/lib/collections/sharing'
 import { COLLECTION_PLACE_STATUSES } from '#/server/db/schema'
 import {
   colourSchema,
@@ -21,6 +22,10 @@ export const collectionIdSchema = z.strictObject({ collectionId: idSchema })
 export const deleteCollectionSchema = z.strictObject({
   collectionId: idSchema,
   confirmName: z.string().optional(),
+})
+export const setSharingSchema = z.strictObject({
+  collectionId: idSchema,
+  visibility: z.enum(SHARING_CHOICES, { error: 'Choose who can see it.' }),
 })
 export const setPlaceStatusSchema = z.strictObject({
   collectionPlaceId: idSchema,

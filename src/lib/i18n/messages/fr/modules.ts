@@ -1467,6 +1467,32 @@ const messages = {
   'collections.status.planned': 'Prévu',
   'collections.status.visited': 'Visité',
   'collections.status.rejected': 'Écarté',
+  'collections.sharing.everyone': 'Tout le monde dans cet espace de travail',
+  'collections.sharing.onlyYou': 'Vous uniquement',
+  'collections.sharing.button': 'Modifier qui peut voir cette collection',
+  'collections.sharing.title': 'Qui peut voir cette collection',
+  'collections.sharing.everyone.body':
+    'Les membres peuvent consulter la collection et ajouter, modifier et étiqueter des lieux. Le propriétaire ou un administrateur peut les retirer.',
+  'collections.sharing.onlyYou.body':
+    'Personne d’autre dans cet espace de travail ne peut voir cette collection ni ses lieux.',
+  'collections.sharing.removers':
+    'Seul le propriétaire ou un administrateur peut retirer des lieux ou supprimer la collection.',
+  'collections.sharing.warning': {
+    one: '{count} lieu enregistré par quelqu’un d’autre ne sera plus visible pour cette personne. Il réapparaîtra si vous partagez à nouveau.',
+    many: '{count} de lieux enregistrés par d’autres personnes ne seront plus visibles pour elles. Ils réapparaîtront si vous partagez à nouveau.',
+    other:
+      '{count} lieux enregistrés par d’autres personnes ne seront plus visibles pour elles. Ils réapparaîtront si vous partagez à nouveau.',
+  },
+  'collections.sharing.save': 'Enregistrer',
+  'collections.sharing.saved': 'Partage mis à jour.',
+  'collections.sharing.failed':
+    'Impossible de modifier qui peut voir cette collection. Rien n’a été changé.',
+  'collections.sharing.unconfirmed':
+    'Impossible de confirmer l’enregistrement. Vérifiez la collection avant de réessayer.',
+  'collections.sharing.loadFailed':
+    'Impossible de charger les paramètres de partage.',
+  'collections.page.owner': 'Propriétaire : {name}',
+  'collections.page.ownerLeft': 'Propriétaire : un ancien membre',
   'collections.empty.title': 'Aucun lieu enregistré pour le moment',
   'collections.empty.body':
     'Enregistrez un lieu depuis la carte, un autre voyage ou une recommandation pour l’ajouter à cette collection.',
