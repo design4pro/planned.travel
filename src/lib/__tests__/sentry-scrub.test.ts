@@ -1,3 +1,4 @@
+// @vitest-environment node
 /**
  * The one function standing between a travel planner's requests and a third-party service.
  *

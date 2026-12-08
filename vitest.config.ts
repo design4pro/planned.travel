@@ -28,11 +28,14 @@ export default defineConfig({
     ],
   },
   test: {
-    // Leave one CPU for the coordinator and cap process pressure on larger hosts.
+    // Half the CPUs, at most six. A 4-vCPU CI runner or VPS gets two - three
+    // workers per run pushed the VPS into swap with several agent gates side by
+    // side - and a larger host is not held to that machine's limit.
     // Node 24 reads the container CPU quota through availableParallelism().
-    // Two, not four: the 4-vCPU VPS runs several agent gates side by side, and
-    // three workers per run pushed it into swap.
-    maxWorkers: Math.max(1, Math.min(2, availableParallelism() - 1)),
+    maxWorkers: Math.max(
+      1,
+      Math.min(6, Math.floor(availableParallelism() / 2)),
+    ),
     projects: [
       {
         extends: true,
