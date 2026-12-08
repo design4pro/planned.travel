@@ -83,6 +83,8 @@ export default defineConfig({
             'src/server/**/*.test.{ts,tsx}',
             'src/routes/**/*.test.ts',
             'src/styles/**/*.test.ts',
+            // The pure halves of the e2e helpers: no browser, so they run here.
+            'e2e/helpers/__tests__/**/*.test.ts',
           ],
           restoreMocks: true,
         },
