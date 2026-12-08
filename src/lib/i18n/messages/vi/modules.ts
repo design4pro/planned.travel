@@ -492,6 +492,14 @@ const messages = {
     'Chưa chuyển được các tiêu đề. Không có gì thay đổi.',
   'lists.group.legacy.failedBody': 'Hãy thử lại sau giây lát.',
   'lists.group.empty': 'Nhóm này chưa có gì',
+  'lists.group.toast.itemAdded': 'Đã thêm {name}',
+  'lists.item.menu.moveTo': 'Chuyển đến…',
+  'lists.item.moveTo.title': 'Chuyển “{name}” đến',
+  'lists.item.toast.moved': 'Đã chuyển “{item}” đến {group}',
+  'lists.item.toast.movedOut': 'Đã chuyển “{item}” đến “Tất cả phần còn lại”',
+  'lists.item.toast.moveFailed':
+    'Chưa lưu được thao tác chuyển. Mục đã trở về chỗ cũ.',
+  'lists.item.toast.moveFailedBody': 'Hãy thử lại sau giây lát.',
   'lists.group.addItem': 'Thêm mục vào {name}',
   'lists.item.field.group': 'Nhóm',
   'lists.item.field.groupHint':

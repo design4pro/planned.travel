@@ -509,6 +509,14 @@ const messages = {
     'Οι επικεφαλίδες δεν μετατράπηκαν. Δεν άλλαξε τίποτα.',
   'lists.group.legacy.failedBody': 'Δοκιμάστε ξανά σε λίγο.',
   'lists.group.empty': 'Δεν υπάρχει ακόμη τίποτα σε αυτή την ομάδα',
+  'lists.group.toast.itemAdded': 'Προστέθηκε: {name}',
+  'lists.item.menu.moveTo': 'Μετακίνηση σε…',
+  'lists.item.moveTo.title': 'Μετακίνηση του «{name}» σε',
+  'lists.item.toast.moved': 'Το «{item}» μετακινήθηκε στην ομάδα {group}',
+  'lists.item.toast.movedOut': 'Το «{item}» μετακινήθηκε στα «Όλα τα υπόλοιπα»',
+  'lists.item.toast.moveFailed':
+    'Η μετακίνηση δεν αποθηκεύτηκε. Το είδος γύρισε στη θέση του.',
+  'lists.item.toast.moveFailedBody': 'Δοκιμάστε ξανά σε λίγο.',
   'lists.group.addItem': 'Προσθήκη είδους στην ομάδα {name}',
   'lists.item.field.group': 'Ομάδα',
   'lists.item.field.groupHint':

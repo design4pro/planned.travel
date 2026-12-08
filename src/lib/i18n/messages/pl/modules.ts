@@ -519,6 +519,14 @@ const messages = {
     'Nie udało się zamienić nagłówków. Nic się nie zmieniło.',
   'lists.group.legacy.failedBody': 'Spróbuj ponownie za chwilę.',
   'lists.group.empty': 'W tej grupie nic jeszcze nie ma',
+  'lists.group.toast.itemAdded': 'Dodano: {name}',
+  'lists.item.menu.moveTo': 'Przenieś do…',
+  'lists.item.moveTo.title': 'Przenieś „{name}” do',
+  'lists.item.toast.moved': 'Przeniesiono „{item}” do grupy {group}',
+  'lists.item.toast.movedOut': 'Przeniesiono „{item}” do „Wszystko pozostałe”',
+  'lists.item.toast.moveFailed':
+    'Nie udało się zapisać przeniesienia. Pozycja wróciła na swoje miejsce.',
+  'lists.item.toast.moveFailedBody': 'Spróbuj ponownie za chwilę.',
   'lists.group.addItem': 'Dodaj pozycję do grupy {name}',
   'lists.item.field.group': 'Grupa',
   'lists.item.field.groupHint':

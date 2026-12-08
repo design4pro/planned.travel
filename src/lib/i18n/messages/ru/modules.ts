@@ -517,6 +517,14 @@ const messages = {
     'Не удалось преобразовать заголовки. Ничего не изменилось.',
   'lists.group.legacy.failedBody': 'Повторите попытку чуть позже.',
   'lists.group.empty': 'В этой группе пока ничего нет',
+  'lists.group.toast.itemAdded': 'Добавлено: {name}',
+  'lists.item.menu.moveTo': 'Переместить в…',
+  'lists.item.moveTo.title': 'Переместить «{name}» в',
+  'lists.item.toast.moved': '«{item}» перемещено в группу {group}',
+  'lists.item.toast.movedOut': '«{item}» перемещено в «Всё остальное»',
+  'lists.item.toast.moveFailed':
+    'Перемещение не сохранилось. Позиция вернулась на место.',
+  'lists.item.toast.moveFailedBody': 'Повторите попытку чуть позже.',
   'lists.group.addItem': 'Добавить позицию в группу {name}',
   'lists.item.field.group': 'Группа',
   'lists.item.field.groupHint':

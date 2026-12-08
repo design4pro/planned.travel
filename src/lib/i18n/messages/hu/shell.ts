@@ -683,7 +683,7 @@ const messages = {
   'copyTrip.datesTogether': 'Add meg mindkét dátumot, vagy töröld mindkettőt.',
   'copyTrip.clearDates': 'Másolás dátumok nélkül',
   'copyTrip.carries':
-    'A napok, a helyek és a jegyzetek átkerülnek. A foglalások, a pénz, a fájlok és az emberek nem.',
+    'A napok, a helyek, a jegyzetek és a listák (a teendőlisták kivételével) átkerülnek. A foglalások, a pénz, a fájlok és az emberek nem.',
   'copyTrip.shorter':
     'Ez rövidebb az eredetinél. A fölös napok helyei az ötletek közé kerülnek, a jegyzeteik pedig elvesznek.',
   'copyTrip.submit': 'Utazás másolása',

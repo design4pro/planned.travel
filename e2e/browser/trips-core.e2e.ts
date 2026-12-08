@@ -476,7 +476,7 @@ test.describe('01-S1d — Copying a trip is asked for before it is started', () 
    * catalogue what the catalogue says would pass against a key that resolved to anything at all.
    */
   const CARRIES =
-    'Days, places and notes come across. Bookings, money, files and people do not.'
+    'Days, places, notes and lists (other than to-dos) come across. Bookings, money, files and people do not.'
   const SHORTER =
     'That is shorter than the original. The extra days’ places move to ideas, and their notes are dropped.'
 

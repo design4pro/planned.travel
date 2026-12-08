@@ -10,6 +10,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import {
   adoptListCategories,
+  assignItemToCategory,
   createList,
   createListCategory,
   createListItem,
@@ -20,6 +21,7 @@ import {
   listTripCategories,
   listTripListsWithProgress,
   packingCategoriesRepository,
+  packingItemsRepository,
   renameListCategory,
 } from '../lists'
 import { createTrip, deleteTrip } from '../trips'
@@ -524,4 +526,42 @@ describe('adding groups and items', () => {
       expect(tableCount(harness, 'packing_items')).toBe(0)
     },
   )
+
+  it('moves a row into a full list’s group without converting any heading', async () => {
+    const { trip, list } = await seedList()
+    for (let index = 0; index < 40; index += 1) {
+      await packingCategoriesRepository.insert(tenant.scope, {
+        listId: list.id,
+        tripId: trip.id,
+        name: `Group ${index}`,
+        sortOrder: index,
+      })
+    }
+    const [target] = await listPackingCategories(tenant.scope, list.id)
+    const item = await createListItem(tenant.scope, trip.id, {
+      listId: list.id,
+      name: 'Socks',
+    })
+    const legacy = await createListItem(tenant.scope, trip.id, {
+      listId: list.id,
+      name: 'Hat',
+    })
+    await packingItemsRepository.requireUpdate(tenant.scope, legacy.id, {
+      category: 'Old heading',
+    })
+
+    await assignItemToCategory(tenant.scope, trip.id, item.id, target.id)
+
+    expect(await listPackingCategories(tenant.scope, list.id)).toHaveLength(40)
+    const rows = await listItems(tenant.scope, list.id)
+    expect(rows.map((row) => [row.categoryId, row.category])).toEqual([
+      [target.id, target.name],
+      [null, 'Old heading'],
+    ])
+
+    // "No group" clears the mirrored heading with the group, a legacy one too.
+    await assignItemToCategory(tenant.scope, trip.id, legacy.id, null)
+    const [, cleared] = await listItems(tenant.scope, list.id)
+    expect([cleared.categoryId, cleared.category]).toEqual([null, null])
+  })
 })

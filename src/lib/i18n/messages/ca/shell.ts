@@ -707,7 +707,7 @@ const messages = {
   'copyTrip.datesTogether': 'Posa-hi les dues dates, o esborra-les totes dues.',
   'copyTrip.clearDates': 'Copia sense dates',
   'copyTrip.carries':
-    'Els dies, els llocs i les notes passen a la còpia. Les reserves, els diners, els fitxers i les persones no.',
+    'Els dies, els llocs, les notes i les llistes (excepte les de tasques) passen a la còpia. Les reserves, els diners, els fitxers i les persones no.',
   'copyTrip.shorter':
     'Això és més curt que l’original. Els llocs dels dies sobrants van a les idees i les seves notes es descarten.',
   'copyTrip.submit': 'Copia el viatge',

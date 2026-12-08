@@ -506,6 +506,14 @@ const messages = {
     'De kopjes zijn niet omgezet. Er is niets veranderd.',
   'lists.group.legacy.failedBody': 'Probeer het zo nog eens.',
   'lists.group.empty': 'Nog niets in deze groep',
+  'lists.group.toast.itemAdded': '{name} toegevoegd',
+  'lists.item.menu.moveTo': 'Verplaatsen naar…',
+  'lists.item.moveTo.title': '‘{name}’ verplaatsen naar',
+  'lists.item.toast.moved': '‘{item}’ verplaatst naar {group}',
+  'lists.item.toast.movedOut': '‘{item}’ verplaatst naar ‘Al het overige’',
+  'lists.item.toast.moveFailed':
+    'De verplaatsing is niet opgeslagen. Het item staat weer waar het stond.',
+  'lists.item.toast.moveFailedBody': 'Probeer het zo nog eens.',
   'lists.group.addItem': 'Item toevoegen aan {name}',
   'lists.item.field.group': 'Groep',
   'lists.item.field.groupHint':

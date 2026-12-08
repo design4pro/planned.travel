@@ -499,6 +499,14 @@ const messages = {
     'Judul-judul tidak diubah. Tidak ada yang berubah.',
   'lists.group.legacy.failedBody': 'Coba lagi sebentar lagi.',
   'lists.group.empty': 'Belum ada apa pun di grup ini',
+  'lists.group.toast.itemAdded': '{name} ditambahkan',
+  'lists.item.menu.moveTo': 'Pindahkan ke…',
+  'lists.item.moveTo.title': 'Pindahkan “{name}” ke',
+  'lists.item.toast.moved': '“{item}” dipindahkan ke {group}',
+  'lists.item.toast.movedOut': '“{item}” dipindahkan ke “Semua sisanya”',
+  'lists.item.toast.moveFailed':
+    'Pemindahan tidak tersimpan. Barang kembali ke tempat semula.',
+  'lists.item.toast.moveFailedBody': 'Coba lagi sebentar lagi.',
   'lists.group.addItem': 'Tambah barang ke {name}',
   'lists.item.field.group': 'Grup',
   'lists.item.field.groupHint':

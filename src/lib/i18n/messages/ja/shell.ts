@@ -585,7 +585,7 @@ const messages = {
   'copyTrip.datesTogether': '両方の日付を指定するか、両方を空にしてください。',
   'copyTrip.clearDates': '日程なしで複製',
   'copyTrip.carries':
-    '日程、場所、メモは引き継がれます。予約、費用、ファイル、メンバーは引き継がれません。',
+    '日程、場所、メモ、リスト（ToDo以外）は引き継がれます。予約、費用、ファイル、メンバーは引き継がれません。',
   'copyTrip.shorter':
     '元の旅行より短い日程です。あふれた日の場所はアイデアに移り、そのメモは引き継がれません。',
   'copyTrip.submit': '旅行を複製',

@@ -511,6 +511,14 @@ const messages = {
   'lists.group.legacy.failed': 'Nadpisy se nepřevedly. Nic se nezměnilo.',
   'lists.group.legacy.failedBody': 'Zkuste to za chvíli znovu.',
   'lists.group.empty': 'V této skupině zatím nic není',
+  'lists.group.toast.itemAdded': 'Přidáno: {name}',
+  'lists.item.menu.moveTo': 'Přesunout do…',
+  'lists.item.moveTo.title': 'Přesunout „{name}“ do',
+  'lists.item.toast.moved': '„{item}“ přesunuto do skupiny {group}',
+  'lists.item.toast.movedOut': '„{item}“ přesunuto do „Všechno ostatní“',
+  'lists.item.toast.moveFailed':
+    'Přesun se neuložil. Položka je zpátky, kde byla.',
+  'lists.item.toast.moveFailedBody': 'Zkuste to za chvíli znovu.',
   'lists.group.addItem': 'Přidat položku do skupiny {name}',
   'lists.item.field.group': 'Skupina',
   'lists.item.field.groupHint':

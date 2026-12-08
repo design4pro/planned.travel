@@ -1,4 +1,11 @@
-import { Check, Circle, Pencil, Trash2, UserRound } from 'lucide-react'
+import {
+  Check,
+  Circle,
+  FolderInput,
+  Pencil,
+  Trash2,
+  UserRound,
+} from 'lucide-react'
 import {
   Avatar,
   Badge,
@@ -13,7 +20,13 @@ import {
 import { cn } from '#/lib/cn'
 import { formatWeight } from '#/lib/format'
 import { useLocale, useTranslate } from '#/lib/i18n'
-import { NOT_SET, RowMenu, fromSelectValue, toSelectValue } from '../shared'
+import {
+  NOT_SET,
+  RowContextMenu,
+  RowMenu,
+  fromSelectValue,
+  toSelectValue,
+} from '../shared'
 
 import type { ReactNode } from 'react'
 import type { ListItemData, PersonOption, RenderedItem } from './types'
@@ -30,6 +43,7 @@ export function ItemRow({
   handle,
   onTick,
   onEdit,
+  onMove,
   onDelete,
   onAssign,
 }: {
@@ -40,13 +54,33 @@ export function ItemRow({
   handle?: ReactNode
   onTick: (next: boolean) => void
   onEdit: () => void
+  onMove: () => void
   onDelete: () => void
   onAssign: (userId: string) => void
 }) {
   const t = useTranslate()
   const locale = useLocale()
+  const actions = [
+    {
+      label: t('modules.lists.menu.editItem'),
+      icon: <Pencil aria-hidden />,
+      onSelect: onEdit,
+    },
+    {
+      label: t('modules.lists.item.menu.moveTo'),
+      icon: <FolderInput aria-hidden />,
+      onSelect: onMove,
+    },
+    {
+      label: t('modules.lists.remove.item'),
+      icon: <Trash2 aria-hidden />,
+      tone: 'danger' as const,
+      separated: true,
+      onSelect: onDelete,
+    },
+  ]
 
-  return (
+  const row = (
     <div
       className={cn(
         'group/row flex min-w-0 items-center gap-2.5 px-3 py-2 sm:px-5',
@@ -54,7 +88,19 @@ export function ItemRow({
         dragging && 'bg-surface-2',
       )}
     >
-      {handle ?? (
+      {handle ? (
+        // Holding the handle starts a drag, so the row's long-press menu must not see it.
+        <span
+          className="contents"
+          onPointerDown={(event) => event.stopPropagation()}
+          onContextMenu={(event) => {
+            event.preventDefault()
+            event.stopPropagation()
+          }}
+        >
+          {handle}
+        </span>
+      ) : (
         <span aria-hidden className="hidden size-6 shrink-0 sm:block" />
       )}
 
@@ -128,28 +174,18 @@ export function ItemRow({
       />
 
       {canWrite ? (
-        <RowMenu
-          label={t('modules.actionsFor', { name: item.name })}
-          size="sm"
-          className="shrink-0"
-          items={[
-            {
-              label: t('modules.lists.menu.editItem'),
-              icon: <Pencil aria-hidden />,
-              onSelect: onEdit,
-            },
-            {
-              label: t('modules.lists.remove.item'),
-              icon: <Trash2 aria-hidden />,
-              tone: 'danger',
-              separated: true,
-              onSelect: onDelete,
-            },
-          ]}
-        />
+        <span data-item-menu={item.id} className="shrink-0">
+          <RowMenu
+            label={t('modules.actionsFor', { name: item.name })}
+            size="sm"
+            items={actions}
+          />
+        </span>
       ) : null}
     </div>
   )
+
+  return canWrite ? <RowContextMenu items={actions}>{row}</RowContextMenu> : row
 }
 
 /** Assignment, as a control rather than a read-out. */

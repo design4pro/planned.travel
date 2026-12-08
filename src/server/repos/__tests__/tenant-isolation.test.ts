@@ -22,6 +22,7 @@ import {
   places,
   reservations,
   transports,
+  packingLists,
 } from '#/server/db/schema'
 import { NotFoundError, QuotaExceededError, RepositoryError } from '../context'
 import {
@@ -188,6 +189,7 @@ import {
 } from '../journey'
 import {
   applyTemplateToTrip,
+  assignItemToCategory,
   createList,
   createListCategory,
   createListItem,
@@ -1976,6 +1978,21 @@ describe('tenant isolation', () => {
         () => deleteListCategory(scope, alpha.tripId, group.id),
         () => deleteListCategory(scope, second.id, alpha.listCategoryId),
         () => deleteListCategory(scope, alpha.tripId, beta.listCategoryId),
+        // A move: the item and the group, each from another trip or another workspace.
+        () => assignItemToCategory(scope, alpha.tripId, item.id, group.id),
+        () => assignItemToCategory(scope, alpha.tripId, item.id, null),
+        () =>
+          assignItemToCategory(scope, alpha.tripId, alpha.listItemId, group.id),
+        () =>
+          assignItemToCategory(scope, second.id, item.id, alpha.listCategoryId),
+        () =>
+          assignItemToCategory(
+            scope,
+            alpha.tripId,
+            alpha.listItemId,
+            beta.listCategoryId,
+          ),
+        () => assignItemToCategory(scope, alpha.tripId, beta.listItemId, null),
         // Create and edit, with and without the group field.
         () =>
           createListItem(scope, alpha.tripId, { listId: list.id, name: 'No' }),
@@ -5105,6 +5122,35 @@ describe('tenant isolation', () => {
             eq(places.tripId, beta.tripId),
           ),
         ).toBe(1)
+      })
+
+      it('copies none of B’s lists into A’s target', async () => {
+        const targetId = await startTripCopy(alpha.tenant.scope, alpha.tripId, {
+          title: 'A copy of A’s own trip',
+        })
+        const before = await packingListsRepository.findMany(beta.tenant.scope)
+
+        for (const scope of bothScopes()) {
+          expect(
+            await captureError(() =>
+              copyTripContents(scope, beta.tripId, targetId),
+            ),
+          ).toBeInstanceOf(NotFoundError)
+          expect(
+            await captureError(() =>
+              copyTripContents(scope, alpha.tripId, beta.tripId),
+            ),
+          ).toBeInstanceOf(NotFoundError)
+        }
+
+        expect(
+          await packingListsRepository.findMany(alpha.tenant.scope, {
+            where: eq(packingLists.tripId, targetId),
+          }),
+        ).toEqual([])
+        expect(
+          await packingListsRepository.findMany(beta.tenant.scope),
+        ).toEqual(before)
       })
 
       it('refuses B’s trip as the target and leaves B’s inventory alone', async () => {

@@ -515,6 +515,13 @@ const messages = {
   'lists.group.legacy.failed': 'لم تُحوَّل العناوين. لم يتغيّر شيء.',
   'lists.group.legacy.failedBody': 'حاوِل مرة أخرى بعد قليل.',
   'lists.group.empty': 'لا شيء في هذه المجموعة بعد',
+  'lists.group.toast.itemAdded': 'تمت إضافة {name}',
+  'lists.item.menu.moveTo': 'نقل إلى…',
+  'lists.item.moveTo.title': 'نقل «{name}» إلى',
+  'lists.item.toast.moved': 'تم نقل «{item}» إلى {group}',
+  'lists.item.toast.movedOut': 'تم نقل «{item}» إلى «كل ما تبقّى»',
+  'lists.item.toast.moveFailed': 'لم يُحفَظ النقل. عاد العنصر إلى مكانه.',
+  'lists.item.toast.moveFailedBody': 'حاوِل مرة أخرى بعد قليل.',
   'lists.group.addItem': 'إضافة عنصر إلى {name}',
   'lists.item.field.group': 'المجموعة',
   'lists.item.field.groupHint':

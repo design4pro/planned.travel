@@ -542,7 +542,7 @@ const messages = {
   'copyTrip.datesTogether': '請同時填寫兩個日期，或兩個都清空。',
   'copyTrip.clearDates': '不帶日期複製',
   'copyTrip.carries':
-    '天數、地點與備註會一起複製。訂位、花費、檔案與成員不會。',
+    '天數、地點、備註與清單（待辦事項除外）會一起複製。訂位、花費、檔案與成員不會。',
   'copyTrip.shorter':
     '這比原行程更短。多出幾天的地點會移到想法，備註則會捨棄。',
   'copyTrip.submit': '複製行程',
