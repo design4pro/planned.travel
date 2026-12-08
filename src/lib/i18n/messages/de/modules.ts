@@ -94,8 +94,8 @@ const messages = {
   'transports.toast.statusFailed.body':
     'Der Transfer steht noch auf seinem vorherigen Stand.',
   'transports.refusal.gone':
-    'Dieser Transport wurde gelöscht, während dieses Fenster geöffnet war. Speichere deinen Entwurf als neuen Transport oder schließe das Fenster, um die aktuelle Liste zu sehen.',
-  'transports.action.saveAsNew': 'Als neuen Transport speichern',
+    'Dieser Transfer wurde gelöscht, während dieses Fenster geöffnet war. Speichere deinen Entwurf als neuen Transfer oder schließe das Fenster, um die aktuelle Liste zu sehen.',
+  'transports.action.saveAsNew': 'Als neuen Transfer speichern',
   'transports.refusal.goneTitle': 'Dieser Transfer existiert nicht mehr',
   'transports.error.saveFallback': 'Versuche es gleich noch einmal.',
   'transports.toast.removed': 'Transfer entfernt',
