@@ -5,7 +5,7 @@
 | **Status**         | in-progress                                |
 | **Issue**          | none                                       |
 | **Spec PR**        | #846                                       |
-| **Implementation** | #2003, #2016                               |
+| **Implementation** | #2003, #2016, #2020                        |
 | **Plan**           | 05-S1 (docs/plans/05-packing-and-todos.md) |
 
 ## 📝 TLDR
@@ -1048,15 +1048,13 @@ nothing, and nothing added here constructs an `Intl` formatter.
 
 ## Amendment
 
-**Phase 2 shipped as two tickets** (#2003 and #2016 for #851, then #852).
+**Phase 2 shipped as two tickets** (#2003 and #2016 for #851, then #2020 for #852).
 
 - #851: the records, adding a group, the item dialog's group select, adoption on add, the empty group,
   the ceilings, and every writer of the heading string moved onto the record. It exposes one new server
   function, `createListCategoryFn`; `reorderListItemsFn`, the item writers and `applyListTemplateFn`
   kept the guards #2013 gave them.
-- #852: rename, delete, the group header's menu, the legacy block with **Make them groups**
-  (`adoptListCategoriesFn`) and their focus rules. Until it lands, an old heading is read-only and is
-  converted only when a group is added to its list. The repository functions for all three exist and
-  have no role or archive check, so each server function needs `writableListsTrip` and the child's
-  trip check before it is exposed.
+- #852: rename, delete, the group header's menu, the legacy block with **Make them groups** and their
+  focus rules. It exposes `renameListCategoryFn`, `deleteListCategoryFn` and
+  `adoptListCategoriesFn`, each behind `writableListsTrip` and the child's trip check.
 - Phases 4 and 6 are blocked by #852, because both extend the header menu it builds.
