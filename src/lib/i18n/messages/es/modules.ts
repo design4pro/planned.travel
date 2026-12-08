@@ -483,6 +483,39 @@ const messages = {
   'lists.group.toast.added': 'Grupo añadido',
   'lists.group.toast.addFailed': 'No se ha añadido el grupo.',
   'lists.group.toast.addFailedBody': 'Vuelve a intentarlo en un momento.',
+  'lists.group.dialog.renameTitle': 'Cambiar el nombre de este grupo',
+  'lists.group.dialog.save': 'Guardar nombre',
+  'lists.group.menu.rename': 'Cambiar nombre del grupo…',
+  'lists.group.menu.delete': 'Eliminar grupo',
+  'lists.group.remove.title': '¿Eliminar «{name}»?',
+  'lists.group.remove.confirm': 'Eliminar grupo',
+  'lists.group.remove.body': {
+    one: 'El {count} elemento que contiene se queda en la lista, sin grupo.',
+    many: 'Los {count} elementos que contiene se quedan en la lista, sin grupo.',
+    other:
+      'Los {count} elementos que contiene se quedan en la lista, sin grupo.',
+  },
+  'lists.group.remove.bodyEmpty': 'No tiene nada dentro.',
+  'lists.group.toast.renamed': 'Grupo renombrado',
+  'lists.group.toast.removed': 'Grupo eliminado',
+  'lists.group.toast.renameFailed':
+    'No se ha guardado el nombre nuevo. El grupo conserva el anterior.',
+  'lists.group.toast.renameFailedBody': 'Vuelve a intentarlo en un momento.',
+  'lists.group.toast.removeFailed':
+    'No se ha eliminado el grupo. Sus elementos siguen donde estaban.',
+  'lists.group.toast.removeFailedBody': 'Vuelve a intentarlo en un momento.',
+  'lists.group.legacy.body':
+    'Estos encabezados todavía no se pueden renombrar ni eliminar.',
+  'lists.group.legacy.action': 'Convertirlos en grupos',
+  'lists.group.legacy.actionAria':
+    'Convertir en grupos los encabezados de {list}',
+  'lists.group.legacy.done':
+    'Ahora puedes renombrarlos, eliminarlos y mover elementos entre ellos.',
+  'lists.group.legacy.ceiling':
+    'Junto con los grupos que ya hay, superarían el límite de {max} grupos.',
+  'lists.group.legacy.failed':
+    'No se han convertido los encabezados. No ha cambiado nada.',
+  'lists.group.legacy.failedBody': 'Vuelve a intentarlo en un momento.',
   'lists.group.empty': 'Todavía no hay nada en este grupo',
   'lists.group.addItem': 'Añadir un elemento a {name}',
   'lists.item.field.group': 'Grupo',

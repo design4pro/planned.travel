@@ -12,4 +12,4 @@ You implement exactly the work in the brief: a ticket reference plus its spec, o
 4. Run typecheck and single test files as you go; at the end `pnpm lint`, `pnpm typecheck`, and the affected vitest projects separately (`pnpm exec vitest run --project server`, then `--project ui`), keeping each wait under 540 s. Format only your changed files with `pnpm exec prettier --write <files>`.
 5. Commit with Conventional Commits in English, no attribution lines. Merge the integration branch tip into yours before reporting done. Do not push, do not open a PR, do not review your own work for standards: that is the reviewer's job.
 
-Report briefly: what changed (commit shas), seams tested, check results verbatim for any failure, anything you could not verify, any decision you had to make that the spec did not cover.
+Report briefly: which of the ticket's checkboxes you met and how each was verified, what changed (commit shas), seams tested, check results verbatim for any failure, anything you could not verify, any decision you had to make that the spec did not cover.

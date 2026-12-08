@@ -13,6 +13,7 @@ import {
   selectAllState,
   weightSummary,
 } from '../list-utils'
+import { formatWeight } from '#/lib/format'
 import { canAddGroup, canAdoptHeadings } from '#/lib/lists/limits'
 
 import type { ListItemLike } from '../list-utils'
@@ -252,12 +253,19 @@ describe('selectAllState', () => {
     expect(weightSummary(0, null, 'en')).toBeNull()
   })
 
-  it('reads the packed weight alone when there is no limit', () => {
-    expect(weightSummary(2500, null, 'en')).toEqual({
-      key: 'modules.lists.weight.packed',
-      params: { weight: '2.5 kg' },
-    })
-  })
+  it.each([
+    ['en', 2000],
+    ['de', 2000],
+    ['de', 2500],
+  ] as const)(
+    'reads the packed weight alone when there is no limit (%s, %i g)',
+    (locale, grams) => {
+      expect(weightSummary(grams, null, locale)).toEqual({
+        key: 'modules.lists.weight.packed',
+        params: { weight: formatWeight(grams, locale) },
+      })
+    },
+  )
 
   it('switches to the over key once the packed weight passes the limit', () => {
     expect(weightSummary(5000, 4000, 'en')?.key).toBe(

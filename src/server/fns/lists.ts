@@ -12,14 +12,17 @@ import { z } from 'zod'
 import { GROUP_NAME_MAX } from '#/lib/lists/limits'
 import { ITEM_PRIORITIES, LIST_KINDS } from '#/server/db/schema'
 import {
+  adoptListCategories,
   applyTemplateToTrip,
   createList,
   createListCategory,
   createListItem,
   deleteList,
+  deleteListCategory,
   deleteListItem,
   listTemplateItems,
   listTemplates,
+  renameListCategory,
   reorderListItems,
   TRIP_WRITE_ROLES,
   assertTripRole,
@@ -49,6 +52,7 @@ const name = z
 
 const listKind = z.enum(LIST_KINDS)
 const priority = z.enum(ITEM_PRIORITIES)
+const groupName = name.pipe(z.string().max(GROUP_NAME_MAX))
 
 /** A hex colour, or `''` for "no colour" — the shape a radio group produces. */
 const colour = z
@@ -92,7 +96,12 @@ export const updateListInputSchema = z.object({
 export const createListCategoryInputSchema = z.strictObject({
   tripId,
   listId: rowId,
-  name: name.pipe(z.string().max(GROUP_NAME_MAX)),
+  name: groupName,
+})
+export const renameListCategoryInputSchema = z.strictObject({
+  tripId,
+  categoryId: rowId,
+  name: groupName,
 })
 export const createListItemInputSchema = z.object({
   tripId,
@@ -214,6 +223,58 @@ export const createListCategoryFn = createServerFn({ method: 'POST' })
       patch('trip', data.tripId, { listsChangedAt: Date.now() }),
     ])
     return { categoryId: group.id }
+  })
+
+export const renameListCategoryFn = createServerFn({ method: 'POST' })
+  .validator(renameListCategoryInputSchema)
+  .handler(async ({ data }): Promise<{ readonly categoryId: string }> => {
+    const scope = await appScope()
+    await writableListsTrip(scope, data.tripId)
+    // Ties the group to the authorised trip before it writes.
+    await renameListCategory(scope, data.tripId, data.categoryId, data.name)
+
+    await mirrorToRoom(scope, data.tripId, [
+      patch('trip', data.tripId, { listsChangedAt: Date.now() }),
+    ])
+    return { categoryId: data.categoryId }
+  })
+
+export const deleteListCategoryFn = createServerFn({ method: 'POST' })
+  .validator(z.strictObject({ tripId, categoryId: rowId }))
+  .handler(
+    async ({
+      data,
+    }): Promise<{
+      readonly categoryId: string
+      readonly released: number
+    }> => {
+      const scope = await appScope()
+      await writableListsTrip(scope, data.tripId)
+      const released = await deleteListCategory(
+        scope,
+        data.tripId,
+        data.categoryId,
+      )
+
+      await mirrorToRoom(scope, data.tripId, [
+        patch('trip', data.tripId, { listsChangedAt: Date.now() }),
+      ])
+      return { categoryId: data.categoryId, released }
+    },
+  )
+
+/** Turns a list's old string headings into groups. */
+export const adoptListCategoriesFn = createServerFn({ method: 'POST' })
+  .validator(z.strictObject({ tripId, listId: rowId }))
+  .handler(async ({ data }): Promise<{ readonly created: number }> => {
+    const scope = await appScope()
+    await writableListsTrip(scope, data.tripId)
+    const created = await adoptListCategories(scope, data.tripId, data.listId)
+
+    await mirrorToRoom(scope, data.tripId, [
+      patch('trip', data.tripId, { listsChangedAt: Date.now() }),
+    ])
+    return { created }
   })
 
 /* -------------------------------------------------------------------- items */

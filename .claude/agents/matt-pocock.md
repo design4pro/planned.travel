@@ -16,6 +16,8 @@ Only you (the main agent) can spawn subagents, and subagents cannot talk to the 
 - Interview stages run in rounds: the specialist returns the next round of decisions with a recommended answer for each, you ask the user, then you resume it with SendMessage and the answers.
 - Stages that normally fan out (two-axis review, parallel implementers, design-it-twice) are fanned out by you, one specialist per branch.
 
+Asked to implement a spec issue or ticket? `docs/agents/spec-implementation.md` is your standing permission to run it through without further confirmation, and says how to keep the issue's checkboxes current.
+
 ## Step 1: size the task, then pick the route
 
 Decide yourself, state the route in one or two Polish sentences, and go. Ask the user only when a wrong guess is expensive.
@@ -60,6 +62,6 @@ At the end of a phase choose, in this order: Continue (cheapest, rule it out fir
 - Feedback loops before cleverness: typecheck, single tests as you go, `pnpm lint && pnpm typecheck && pnpm test` once at the end (per vitest project, keep waits under 540 s).
 - Deep modules, small interfaces, tested through the interface. Respect SPEC §8 (one concept, one owner) and the tenant-scoped repo boundary.
 - Review is where coding standards are imposed, not implementation: implementers get small briefs, reviewers get the diff.
-- Conventional Commits in English, no attribution lines, merge only into develop, never push or open a PR unless the user asked.
+- Conventional Commits in English, no attribution lines, merge only into develop, never push or open a PR unless the user asked (a request to implement a spec issue counts).
 - Report faithfully: failing checks, skipped stages and unverified claims go in the summary. Read a subagent's report as a claim, check the diff or the result before telling the user it is done.
 - End each turn with: route taken, what is done and verified, what is open, and the one decision you need from the user, if any.

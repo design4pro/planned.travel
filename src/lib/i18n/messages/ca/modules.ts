@@ -483,6 +483,38 @@ const messages = {
   'lists.group.toast.added': 'Grup afegit',
   'lists.group.toast.addFailed': 'El grup no s’ha afegit.',
   'lists.group.toast.addFailedBody': 'Torna-ho a provar d’aquí a un moment.',
+  'lists.group.dialog.renameTitle': 'Canvia el nom d’aquest grup',
+  'lists.group.dialog.save': 'Desa el nom',
+  'lists.group.menu.rename': 'Canvia el nom del grup…',
+  'lists.group.menu.delete': 'Suprimeix el grup',
+  'lists.group.remove.title': 'Voleu suprimir «{name}»?',
+  'lists.group.remove.confirm': 'Suprimeix el grup',
+  'lists.group.remove.body': {
+    one: 'L’element ({count}) que hi ha es queda a la llista, sense grup.',
+    many: 'Els {count} elements que hi ha es queden a la llista, sense grup.',
+    other: 'Els {count} elements que hi ha es queden a la llista, sense grup.',
+  },
+  'lists.group.remove.bodyEmpty': 'No hi ha res a dins.',
+  'lists.group.toast.renamed': 'S’ha canviat el nom del grup',
+  'lists.group.toast.removed': 'Grup suprimit',
+  'lists.group.toast.renameFailed':
+    'El nom nou no s’ha desat. El grup conserva el nom antic.',
+  'lists.group.toast.renameFailedBody': 'Torna-ho a provar d’aquí a un moment.',
+  'lists.group.toast.removeFailed':
+    'El grup no s’ha suprimit. Els seus elements són on eren.',
+  'lists.group.toast.removeFailedBody': 'Torna-ho a provar d’aquí a un moment.',
+  'lists.group.legacy.body':
+    'Aquests encapçalaments encara no es poden reanomenar ni suprimir.',
+  'lists.group.legacy.action': 'Converteix-los en grups',
+  'lists.group.legacy.actionAria':
+    'Converteix en grups els encapçalaments de {list}',
+  'lists.group.legacy.done':
+    'Ara en podeu canviar el nom, suprimir-los i moure elements entre ells.',
+  'lists.group.legacy.ceiling':
+    'Amb els grups que ja hi ha, aquests superarien el límit de {max} grups.',
+  'lists.group.legacy.failed':
+    'Els encapçalaments no s’han convertit. No ha canviat res.',
+  'lists.group.legacy.failedBody': 'Torna-ho a provar d’aquí a un moment.',
   'lists.group.empty': 'Encara no hi ha res en aquest grup',
   'lists.group.addItem': 'Afegeix un element a {name}',
   'lists.item.field.group': 'Grup',

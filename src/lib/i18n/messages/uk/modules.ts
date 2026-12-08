@@ -482,6 +482,38 @@ const messages = {
   'lists.group.toast.added': 'Групу додано',
   'lists.group.toast.addFailed': 'Не вдалося додати групу.',
   'lists.group.toast.addFailedBody': 'Спробуйте ще раз трохи згодом.',
+  'lists.group.dialog.renameTitle': 'Перейменувати цю групу',
+  'lists.group.dialog.save': 'Зберегти назву',
+  'lists.group.menu.rename': 'Перейменувати групу…',
+  'lists.group.menu.delete': 'Видалити групу',
+  'lists.group.remove.title': 'Видалити «{name}»?',
+  'lists.group.remove.confirm': 'Видалити групу',
+  'lists.group.remove.body': {
+    one: '{count} позиція з неї залишиться у списку без групи.',
+    few: '{count} позиції з неї залишаться у списку без групи.',
+    many: '{count} позицій з неї залишаться у списку без групи.',
+    other: '{count} позиції з неї залишаться у списку без групи.',
+  },
+  'lists.group.remove.bodyEmpty': 'У ній нічого немає.',
+  'lists.group.toast.renamed': 'Групу перейменовано',
+  'lists.group.toast.removed': 'Групу видалено',
+  'lists.group.toast.renameFailed':
+    'Нова назва не збереглася. Група зберігає стару.',
+  'lists.group.toast.renameFailedBody': 'Спробуйте ще раз трохи згодом.',
+  'lists.group.toast.removeFailed':
+    'Не вдалося видалити групу. Її позиції там, де були.',
+  'lists.group.toast.removeFailedBody': 'Спробуйте ще раз трохи згодом.',
+  'lists.group.legacy.body':
+    'Ці заголовки поки не можна перейменувати чи видалити.',
+  'lists.group.legacy.action': 'Зробити їх групами',
+  'lists.group.legacy.actionAria': 'Зробити групами заголовки списку {list}',
+  'lists.group.legacy.done':
+    'Тепер їх можна перейменовувати, видаляти й переміщати між ними позиції.',
+  'lists.group.legacy.ceiling':
+    'Разом із наявними групами вони перевищили б ліміт у {max} груп.',
+  'lists.group.legacy.failed':
+    'Не вдалося перетворити заголовки. Нічого не змінилося.',
+  'lists.group.legacy.failedBody': 'Спробуйте ще раз трохи згодом.',
   'lists.group.empty': 'У цій групі поки нічого немає',
   'lists.group.addItem': 'Додати позицію до групи {name}',
   'lists.item.field.group': 'Група',

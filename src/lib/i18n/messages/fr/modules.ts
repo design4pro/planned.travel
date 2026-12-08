@@ -486,6 +486,39 @@ const messages = {
   'lists.group.toast.added': 'Groupe ajouté',
   'lists.group.toast.addFailed': 'Le groupe n’a pas été ajouté.',
   'lists.group.toast.addFailedBody': 'Réessayez dans un instant.',
+  'lists.group.dialog.renameTitle': 'Renommer ce groupe',
+  'lists.group.dialog.save': 'Enregistrer le nom',
+  'lists.group.menu.rename': 'Renommer le groupe…',
+  'lists.group.menu.delete': 'Supprimer le groupe',
+  'lists.group.remove.title': 'Supprimer « {name} » ?',
+  'lists.group.remove.confirm': 'Supprimer le groupe',
+  'lists.group.remove.body': {
+    one: 'L’élément ({count}) qu’il contient reste dans la liste, sans groupe.',
+    many: 'Les {count} éléments qu’il contient restent dans la liste, sans groupe.',
+    other:
+      'Les {count} éléments qu’il contient restent dans la liste, sans groupe.',
+  },
+  'lists.group.remove.bodyEmpty': 'Il ne contient rien.',
+  'lists.group.toast.renamed': 'Groupe renommé',
+  'lists.group.toast.removed': 'Groupe supprimé',
+  'lists.group.toast.renameFailed':
+    'Le nouveau nom n’a pas été enregistré. Le groupe garde son ancien nom.',
+  'lists.group.toast.renameFailedBody': 'Réessayez dans un instant.',
+  'lists.group.toast.removeFailed':
+    'Le groupe n’a pas été supprimé. Ses éléments sont restés en place.',
+  'lists.group.toast.removeFailedBody': 'Réessayez dans un instant.',
+  'lists.group.legacy.body':
+    'Ces intertitres ne peuvent pas encore être renommés ni supprimés.',
+  'lists.group.legacy.action': 'En faire des groupes',
+  'lists.group.legacy.actionAria':
+    'Transformer en groupes les intertitres de {list}',
+  'lists.group.legacy.done':
+    'Vous pouvez maintenant les renommer, les supprimer et déplacer des éléments de l’un à l’autre.',
+  'lists.group.legacy.ceiling':
+    'Avec les groupes déjà présents, ils dépasseraient la limite de {max} groupes.',
+  'lists.group.legacy.failed':
+    'Les intertitres n’ont pas été transformés. Rien n’a changé.',
+  'lists.group.legacy.failedBody': 'Réessayez dans un instant.',
   'lists.group.empty': 'Rien dans ce groupe pour l’instant',
   'lists.group.addItem': 'Ajouter un élément à {name}',
   'lists.item.field.group': 'Groupe',

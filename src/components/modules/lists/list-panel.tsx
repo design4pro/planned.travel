@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import {
   DndContext,
   KeyboardSensor,
@@ -31,7 +31,11 @@ import { Badge, Button, EmptyState, IconButton, Tooltip } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { paintFor } from '#/lib/swatches'
 import { useTranslate } from '#/lib/i18n'
-import { MAX_ITEMS_PER_LIST, canAddGroup } from '#/lib/lists/limits'
+import {
+  MAX_ITEMS_PER_LIST,
+  canAddGroup,
+  canAdoptHeadings,
+} from '#/lib/lists/limits'
 import { useKeyboardCodeFallback } from '#/lib/dnd-keyboard'
 import { ModulePanel, RowMenu, moveItem } from '../shared'
 import {
@@ -43,8 +47,9 @@ import {
   progressOf,
   selectAllState,
 } from './list-utils'
-import { GroupDialog } from './group-dialog'
-import { CategorySection } from './category-section'
+import { AddGroupDialog } from './group-dialog'
+import { CategorySection, LegacyBlock } from './category-section'
+import { useGroupManagement } from './use-group-management'
 import { ItemRow, ROW_DIVIDER } from './item-row'
 import { ListToolbar } from './list-toolbar'
 import { InlineItemComposer } from './item-composer'
@@ -137,10 +142,15 @@ export function ListPanel(props: ListPanelProps) {
   }, [list.items, props.orderOverride, tickOverride])
 
   const progress = progressOf(rendered)
-  const groups = useMemo(
-    () => groupItems(list.categories, rendered),
-    [list.categories, rendered],
-  )
+  const headings = legacyHeadings(rendered)
+  const root = useRef<HTMLDivElement>(null)
+  const management = useGroupManagement({
+    tripId: props.tripId,
+    list,
+    otherNames: headings,
+    root,
+  })
+  const groups = groupItems(management.categories, rendered)
   const t = useTranslate()
   const hasCategories = !isUngrouped(groups)
   // The body asks for a tick, which a reader who may not write cannot give.
@@ -151,9 +161,13 @@ export function ListPanel(props: ListPanelProps) {
   const showGroups =
     hasCategories && (mode === 'grouped' || rendered.length === 0)
   const listEmpty = rendered.length === 0 && list.categories.length === 0
-  const groupsFull = !canAddGroup(
+  const groupsFull = !canAddGroup(list.categories.length, headings.length)
+  // A heading a group already has by that name joins it, so it takes no new place.
+  const adoptFull = !canAdoptHeadings(
     list.categories.length,
-    legacyHeadings(rendered).length,
+    headings.filter(
+      (heading) => !list.categories.some((group) => group.name === heading),
+    ).length,
   )
   /** A new group is only visible in grouped mode. */
   function openAddGroup(): void {
@@ -176,6 +190,25 @@ export function ListPanel(props: ListPanelProps) {
           : []
       })
     : []
+  function renderSection({ group, rows }: (typeof sections)[number]) {
+    return (
+      <CategorySection
+        key={group.key}
+        group={group}
+        rows={rows}
+        people={people}
+        canWrite={canWrite}
+        onAddItem={props.onAddItem}
+        onTick={props.onTick}
+        onEditItem={props.onEditItem}
+        onDeleteItem={props.onDeleteItem}
+        onAssign={props.onAssign}
+        onRename={management.rename}
+        onDelete={management.remove}
+      />
+    )
+  }
+
   const menuItems: ReadonlyArray<RowMenuItem> = [
     {
       label: t('modules.lists.menu.editList'),
@@ -221,190 +254,194 @@ export function ListPanel(props: ListPanelProps) {
   ]
 
   return (
-    <ModulePanel
-      className="h-full"
-      label={
-        <span className="inline-flex min-w-0 items-center gap-2">
-          {list.colour === null ? null : (
-            <span
-              aria-hidden
-              className="size-2 shrink-0 rounded-full"
-              // Through the palette, so the dot is the swatch that was picked
-              // and not a hex frozen in the light theme.
-              style={{ backgroundColor: paintFor(list.colour) }}
-            />
-          )}
-          <span className="truncate">{list.name}</span>
-        </span>
-      }
-      count={`${progress.done}/${progress.total}`}
-      action={
-        <>
-          <Badge
-            tone={progress.complete ? 'success' : 'neutral'}
-            size="sm"
-            icon={<Icon aria-hidden className="size-3" />}
-            className="hidden sm:inline-flex"
-          >
-            {t(listKindLabel(list.kind))}
-          </Badge>
-          {list.ownerUserId === null ? null : (
-            <Badge tone="outline" size="sm">
-              {nameFor(people, list.ownerUserId, t).split(' ')[0]}
-            </Badge>
-          )}
-          {hasCategories && canWrite && rendered.length > 0 ? (
-            <Tooltip
-              content={
-                showGroups
-                  ? t('modules.lists.menu.dragOrderLong')
-                  : t('modules.lists.menu.groupAgain')
-              }
-            >
-              <IconButton
-                variant="ghost"
-                size="sm"
-                label={
-                  showGroups
-                    ? t('modules.lists.menu.dragOrder')
-                    : t('modules.lists.menu.groupByCategory')
-                }
-                icon={
-                  showGroups ? (
-                    <ArrowDownUp aria-hidden />
-                  ) : (
-                    <ListTree aria-hidden />
-                  )
-                }
-                onClick={() => setMode(showGroups ? 'order' : 'grouped')}
+    <div ref={root} className="h-full min-w-0">
+      <ModulePanel
+        className="h-full"
+        label={
+          <span className="inline-flex min-w-0 items-center gap-2">
+            {list.colour === null ? null : (
+              <span
+                aria-hidden
+                className="size-2 shrink-0 rounded-full"
+                // Through the palette, so the dot is the swatch that was picked
+                // and not a hex frozen in the light theme.
+                style={{ backgroundColor: paintFor(list.colour) }}
               />
-            </Tooltip>
-          ) : null}
-          {canWrite ? (
-            <RowMenu
-              label={t('modules.actionsFor', { name: list.name })}
-              items={menuItems}
+            )}
+            <span className="truncate">{list.name}</span>
+          </span>
+        }
+        count={`${progress.done}/${progress.total}`}
+        action={
+          <>
+            <Badge
+              tone={progress.complete ? 'success' : 'neutral'}
+              size="sm"
+              icon={<Icon aria-hidden className="size-3" />}
+              className="hidden sm:inline-flex"
+            >
+              {t(listKindLabel(list.kind))}
+            </Badge>
+            {list.ownerUserId === null ? null : (
+              <Badge tone="outline" size="sm">
+                {nameFor(people, list.ownerUserId, t).split(' ')[0]}
+              </Badge>
+            )}
+            {hasCategories && canWrite && rendered.length > 0 ? (
+              <Tooltip
+                content={
+                  showGroups
+                    ? t('modules.lists.menu.dragOrderLong')
+                    : t('modules.lists.menu.groupAgain')
+                }
+              >
+                <IconButton
+                  variant="ghost"
+                  size="sm"
+                  label={
+                    showGroups
+                      ? t('modules.lists.menu.dragOrder')
+                      : t('modules.lists.menu.groupByCategory')
+                  }
+                  icon={
+                    showGroups ? (
+                      <ArrowDownUp aria-hidden />
+                    ) : (
+                      <ListTree aria-hidden />
+                    )
+                  }
+                  onClick={() => setMode(showGroups ? 'order' : 'grouped')}
+                />
+              </Tooltip>
+            ) : null}
+            {canWrite ? (
+              <RowMenu
+                label={t('modules.actionsFor', { name: list.name })}
+                items={menuItems}
+              />
+            ) : null}
+          </>
+        }
+        toolbar={
+          <ListToolbar
+            list={list}
+            progress={progress}
+            onAddGroup={canWrite && !listEmpty ? openAddGroup : undefined}
+            groupsFull={groupsFull}
+          />
+        }
+        flush
+        footer={
+          canWrite ? (
+            <InlineItemComposer
+              tripId={props.tripId}
+              listId={list.id}
+              full={rendered.length >= MAX_ITEMS_PER_LIST}
+              onOpenFullForm={() => props.onAddItem()}
             />
-          ) : null}
-        </>
-      }
-      toolbar={
-        <ListToolbar
-          list={list}
-          progress={progress}
-          onAddGroup={canWrite && !listEmpty ? openAddGroup : undefined}
-          groupsFull={groupsFull}
-        />
-      }
-      flush
-      footer={
-        canWrite ? (
-          <InlineItemComposer
+          ) : undefined
+        }
+      >
+        {listEmpty ? (
+          <div className="m-3 rounded-md bg-surface-2 px-5 py-8">
+            <EmptyState
+              size="sm"
+              icon={<Icon />}
+              title={t('modules.lists.items.empty.title')}
+              // The writer's body points at the composer below, which a reader is not given.
+              description={
+                canWrite
+                  ? t('modules.lists.items.empty.body')
+                  : t('modules.lists.items.empty.viewerBody')
+              }
+              action={
+                canWrite ? (
+                  <Button
+                    data-add-group=""
+                    variant="subtle"
+                    size="sm"
+                    shape="pill"
+                    aria-label={t('modules.lists.group.addAria', {
+                      list: list.name,
+                    })}
+                    onClick={openAddGroup}
+                  >
+                    {t('modules.lists.group.add')}
+                  </Button>
+                ) : undefined
+              }
+            />
+          </div>
+        ) : (
+          <>
+            {nothingMatches ? (
+              <div className="px-5 py-8">
+                <EmptyState
+                  size="sm"
+                  icon={<Icon />}
+                  title={
+                    filter === 'done'
+                      ? t('modules.lists.items.doneEmpty.title')
+                      : t('modules.lists.items.todoEmpty.title')
+                  }
+                  description={
+                    filter === 'done'
+                      ? doneEmptyBody
+                      : t('modules.lists.items.todoEmpty.body', {
+                          label: t('modules.filter.all'),
+                        })
+                  }
+                />
+              </div>
+            ) : null}
+            {showGroups ? (
+              <div className="flex flex-col">
+                {sections
+                  .filter(({ group }) => group.kind === 'record')
+                  .map(renderSection)}
+                {canWrite && headings.length > 0 ? (
+                  <LegacyBlock
+                    listName={list.name}
+                    full={adoptFull}
+                    pending={management.adopting}
+                    onAdopt={() => management.adopt(headings[0])}
+                  />
+                ) : null}
+                {sections
+                  .filter(({ group }) => group.kind !== 'record')
+                  .map(renderSection)}
+              </div>
+            ) : null}
+            {!showGroups && visible.length > 0 ? (
+              <SortableItems
+                listId={list.id}
+                items={visible}
+                allIds={rendered.map((item) => item.id)}
+                people={people}
+                canWrite={canWrite}
+                onTick={props.onTick}
+                onReorder={props.onReorder}
+                onEditItem={props.onEditItem}
+                onDeleteItem={props.onDeleteItem}
+                onAssign={props.onAssign}
+              />
+            ) : null}
+          </>
+        )}
+        {addingGroup && canWrite ? (
+          <AddGroupDialog
             tripId={props.tripId}
             listId={list.id}
-            full={rendered.length >= MAX_ITEMS_PER_LIST}
-            onOpenFullForm={() => props.onAddItem()}
+            takenNames={[
+              ...management.categories.map((category) => category.name),
+              ...headings,
+            ]}
+            onOpenChange={setAddingGroup}
           />
-        ) : undefined
-      }
-    >
-      {listEmpty ? (
-        <div className="m-3 rounded-md bg-surface-2 px-5 py-8">
-          <EmptyState
-            size="sm"
-            icon={<Icon />}
-            title={t('modules.lists.items.empty.title')}
-            // The writer's body points at the composer below, which a reader is not given.
-            description={
-              canWrite
-                ? t('modules.lists.items.empty.body')
-                : t('modules.lists.items.empty.viewerBody')
-            }
-            action={
-              canWrite ? (
-                <Button
-                  variant="subtle"
-                  size="sm"
-                  shape="pill"
-                  aria-label={t('modules.lists.group.addAria', {
-                    list: list.name,
-                  })}
-                  onClick={openAddGroup}
-                >
-                  {t('modules.lists.group.add')}
-                </Button>
-              ) : undefined
-            }
-          />
-        </div>
-      ) : (
-        <>
-          {nothingMatches ? (
-            <div className="px-5 py-8">
-              <EmptyState
-                size="sm"
-                icon={<Icon />}
-                title={
-                  filter === 'done'
-                    ? t('modules.lists.items.doneEmpty.title')
-                    : t('modules.lists.items.todoEmpty.title')
-                }
-                description={
-                  filter === 'done'
-                    ? doneEmptyBody
-                    : t('modules.lists.items.todoEmpty.body', {
-                        label: t('modules.filter.all'),
-                      })
-                }
-              />
-            </div>
-          ) : null}
-          {showGroups ? (
-            <div className="flex flex-col">
-              {sections.map(({ group, rows }) => (
-                <CategorySection
-                  key={group.key}
-                  group={group}
-                  rows={rows}
-                  people={people}
-                  canWrite={canWrite}
-                  onAddItem={props.onAddItem}
-                  onTick={props.onTick}
-                  onEditItem={props.onEditItem}
-                  onDeleteItem={props.onDeleteItem}
-                  onAssign={props.onAssign}
-                />
-              ))}
-            </div>
-          ) : null}
-          {!showGroups && visible.length > 0 ? (
-            <SortableItems
-              listId={list.id}
-              items={visible}
-              allIds={rendered.map((item) => item.id)}
-              people={people}
-              canWrite={canWrite}
-              onTick={props.onTick}
-              onReorder={props.onReorder}
-              onEditItem={props.onEditItem}
-              onDeleteItem={props.onDeleteItem}
-              onAssign={props.onAssign}
-            />
-          ) : null}
-        </>
-      )}
-      {addingGroup && canWrite ? (
-        <GroupDialog
-          tripId={props.tripId}
-          listId={list.id}
-          takenNames={[
-            ...list.categories.map((category) => category.name),
-            ...legacyHeadings(rendered),
-          ]}
-          onOpenChange={setAddingGroup}
-        />
-      ) : null}
-    </ModulePanel>
+        ) : null}
+        {canWrite ? management.dialogs : null}
+      </ModulePanel>
+    </div>
   )
 }
 

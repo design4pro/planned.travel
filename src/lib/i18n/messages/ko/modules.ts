@@ -455,6 +455,35 @@ const messages = {
   'lists.group.toast.added': '그룹을 추가했습니다',
   'lists.group.toast.addFailed': '그룹을 추가하지 못했습니다.',
   'lists.group.toast.addFailedBody': '잠시 후 다시 시도해 주세요.',
+  'lists.group.dialog.renameTitle': '이 그룹 이름 바꾸기',
+  'lists.group.dialog.save': '이름 저장',
+  'lists.group.menu.rename': '그룹 이름 바꾸기…',
+  'lists.group.menu.delete': '그룹 삭제',
+  'lists.group.remove.title': '‘{name}’을(를) 삭제할까요?',
+  'lists.group.remove.confirm': '그룹 삭제',
+  'lists.group.remove.body': {
+    other: '안에 있는 항목 {count}개는 그룹 없이 목록에 남습니다.',
+  },
+  'lists.group.remove.bodyEmpty': '안에 아무것도 없습니다.',
+  'lists.group.toast.renamed': '그룹 이름을 바꿨습니다',
+  'lists.group.toast.removed': '그룹을 삭제했습니다',
+  'lists.group.toast.renameFailed':
+    '새 이름을 저장하지 못했습니다. 그룹은 이전 이름을 유지합니다.',
+  'lists.group.toast.renameFailedBody': '잠시 후 다시 시도해 주세요.',
+  'lists.group.toast.removeFailed':
+    '그룹을 삭제하지 못했습니다. 항목은 그대로 있습니다.',
+  'lists.group.toast.removeFailedBody': '잠시 후 다시 시도해 주세요.',
+  'lists.group.legacy.body':
+    '이 제목들은 아직 이름을 바꾸거나 삭제할 수 없습니다.',
+  'lists.group.legacy.action': '그룹으로 만들기',
+  'lists.group.legacy.actionAria': '{list}의 제목을 그룹으로 만들기',
+  'lists.group.legacy.done':
+    '이제 이름을 바꾸고, 삭제하고, 그룹 사이에서 항목을 옮길 수 있습니다.',
+  'lists.group.legacy.ceiling':
+    '이미 있는 그룹과 합치면 그룹 한도 {max}개를 넘습니다.',
+  'lists.group.legacy.failed':
+    '제목을 변환하지 못했습니다. 바뀐 것은 없습니다.',
+  'lists.group.legacy.failedBody': '잠시 후 다시 시도해 주세요.',
   'lists.group.empty': '이 그룹에는 아직 아무것도 없습니다',
   'lists.group.addItem': '{name}에 항목 추가',
   'lists.item.field.group': '그룹',
