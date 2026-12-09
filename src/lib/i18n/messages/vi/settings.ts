@@ -772,6 +772,17 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Ở lại đây',
   'twoFactor.codes.leave.go': 'Rời đi',
   'twoFactor.on.title': 'Hai yếu tố đang bật',
+  'twoFactor.codes.remaining': {
+    other: 'Còn {value} mã dự phòng',
+  },
+  'twoFactor.codes.none':
+    'Bạn không còn mã dự phòng nào. Hãy tạo bộ mới khi bạn vẫn dùng được ứng dụng xác thực.',
+  'twoFactor.codes.failed':
+    'Chúng tôi không kiểm tra được mã dự phòng của bạn. Hãy thử lại.',
+  'twoFactor.codes.checking': 'Đang kiểm tra mã dự phòng của bạn',
+  'twoFactor.codes.generate': 'Tạo mã dự phòng mới',
+  'twoFactor.codes.stale':
+    'Đăng nhập lại để xem bạn còn bao nhiêu mã dự phòng.',
   'twoFactor.on.badge': 'Đang bật',
   'twoFactor.on.body':
     'Chúng tôi yêu cầu mã trong ứng dụng khi bạn đăng nhập bằng email và mật khẩu, trừ khi bạn tin cậy trình duyệt này. Đăng nhập bằng Google, Apple hoặc khóa truy cập không yêu cầu mã.',

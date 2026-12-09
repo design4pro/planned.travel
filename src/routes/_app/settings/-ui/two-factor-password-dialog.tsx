@@ -29,6 +29,7 @@ export function TwoFactorPasswordDialog({
   pending,
   cancel,
   danger = false,
+  emphasis = false,
   disabled = false,
   onConfirm,
   focusReplacement,
@@ -40,6 +41,8 @@ export function TwoFactorPasswordDialog({
   pending: string
   cancel?: string
   danger?: boolean
+  /** Promotes the trigger when this is the one action that restores access. */
+  emphasis?: boolean
   disabled?: boolean
   onConfirm: (
     password: string,
@@ -130,7 +133,7 @@ export function TwoFactorPasswordDialog({
       <DialogTrigger asChild>
         <Button
           ref={trigger}
-          variant="secondary"
+          variant={emphasis ? 'primary' : 'secondary'}
           disabled={disabled}
           className="h-auto min-h-10 whitespace-normal"
         >

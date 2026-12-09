@@ -799,6 +799,19 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Resta qui',
   'twoFactor.codes.leave.go': 'Esci',
   'twoFactor.on.title': 'I due fattori sono attivi',
+  'twoFactor.codes.remaining': {
+    one: '{value} codice di riserva rimasto',
+    many: '{value} codici di riserva rimasti',
+    other: '{value} codici di riserva rimasti',
+  },
+  'twoFactor.codes.none':
+    'Non hai più codici di riserva. Genera un nuovo set finché puoi usare la tua app di autenticazione.',
+  'twoFactor.codes.failed':
+    'Non siamo riusciti a controllare i tuoi codici di riserva. Riprova.',
+  'twoFactor.codes.checking': 'Controllo dei tuoi codici di riserva',
+  'twoFactor.codes.generate': 'Genera nuovi codici di riserva',
+  'twoFactor.codes.stale':
+    'Accedi di nuovo per vedere quanti codici di riserva ti restano.',
   'twoFactor.on.badge': 'Attivi',
   'twoFactor.on.body':
     'Chiediamo un codice dall’app quando accedi con e-mail e password, a meno che questo browser sia attendibile. L’accesso con Google, Apple o una passkey non richiede un codice.',

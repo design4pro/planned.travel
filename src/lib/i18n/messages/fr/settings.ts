@@ -805,6 +805,19 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Rester ici',
   'twoFactor.codes.leave.go': 'Quitter',
   'twoFactor.on.title': 'Les deux facteurs sont activés',
+  'twoFactor.codes.remaining': {
+    one: '{value} code de secours restant',
+    many: '{value} codes de secours restants',
+    other: '{value} codes de secours restants',
+  },
+  'twoFactor.codes.none':
+    "Il ne vous reste aucun code de secours. Générez un nouveau jeu tant que vous pouvez utiliser votre application d'authentification.",
+  'twoFactor.codes.failed':
+    "Nous n'avons pas pu vérifier vos codes de secours. Réessayez.",
+  'twoFactor.codes.checking': 'Vérification de vos codes de secours',
+  'twoFactor.codes.generate': 'Générer de nouveaux codes de secours',
+  'twoFactor.codes.stale':
+    'Reconnectez-vous pour voir combien de codes de secours il vous reste.',
   'twoFactor.on.badge': 'Activés',
   'twoFactor.on.body':
     'Nous demandons un code de l’application lors de la connexion par e-mail et mot de passe, sauf si ce navigateur est approuvé. Les connexions par Google, Apple ou clé d’accès ne demandent pas de code.',

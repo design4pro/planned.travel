@@ -772,6 +772,17 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Tetap di sini',
   'twoFactor.codes.leave.go': 'Keluar',
   'twoFactor.on.title': 'Dua faktor aktif',
+  'twoFactor.codes.remaining': {
+    other: 'Tersisa {value} kode cadangan',
+  },
+  'twoFactor.codes.none':
+    'Kode cadanganmu sudah habis. Buat set baru selagi kamu masih bisa memakai aplikasi autentikator.',
+  'twoFactor.codes.failed':
+    'Kami tidak bisa memeriksa kode cadanganmu. Coba lagi.',
+  'twoFactor.codes.checking': 'Memeriksa kode cadanganmu',
+  'twoFactor.codes.generate': 'Buat kode cadangan baru',
+  'twoFactor.codes.stale':
+    'Masuk lagi untuk melihat berapa kode cadangan yang tersisa.',
   'twoFactor.on.badge': 'Aktif',
   'twoFactor.on.body':
     'Kami meminta kode dari aplikasi saat Anda masuk dengan email dan kata sandi, kecuali browser ini dipercaya. Masuk dengan Google, Apple, atau kunci sandi tidak meminta kode.',

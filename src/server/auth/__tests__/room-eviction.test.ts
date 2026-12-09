@@ -872,6 +872,7 @@ describe('ending one’s own session queues the close of the person’s trip-roo
         '/account-security/disable-factor': { window: 300, max: 5 },
         '/account-security/replace-backup-codes': { window: 300, max: 5 },
         '/account-security/operation-status': { window: 60, max: 20 },
+        '/account-security/backup-code-count': { window: 60, max: 20 },
         '/sign-in/email': { window: 60, max: 10 },
         '/sign-up/email': { window: 300, max: 5 },
         '/request-password-reset': { window: 300, max: 5 },

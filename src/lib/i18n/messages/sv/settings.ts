@@ -779,6 +779,18 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Stanna här',
   'twoFactor.codes.leave.go': 'Lämna',
   'twoFactor.on.title': 'Tvåfaktor är på',
+  'twoFactor.codes.remaining': {
+    one: '{value} reservkod kvar',
+    other: '{value} reservkoder kvar',
+  },
+  'twoFactor.codes.none':
+    'Du har inga reservkoder kvar. Skapa en ny uppsättning medan du fortfarande kan använda din autentiseringsapp.',
+  'twoFactor.codes.failed':
+    'Vi kunde inte kontrollera dina reservkoder. Försök igen.',
+  'twoFactor.codes.checking': 'Kontrollerar dina reservkoder',
+  'twoFactor.codes.generate': 'Skapa nya reservkoder',
+  'twoFactor.codes.stale':
+    'Logga in igen för att se hur många reservkoder du har kvar.',
   'twoFactor.on.badge': 'På',
   'twoFactor.on.body':
     'Vi ber om en kod från appen när du loggar in med e-post och lösenord, om du inte litar på webbläsaren. Inloggning med Google, Apple eller en passnyckel kräver ingen kod.',

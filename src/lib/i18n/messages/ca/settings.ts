@@ -801,6 +801,19 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Queda’m aquí',
   'twoFactor.codes.leave.go': 'Surt',
   'twoFactor.on.title': 'Els dos factors estan activats',
+  'twoFactor.codes.remaining': {
+    one: '{value} codi de reserva restant',
+    many: '{value} codis de reserva restants',
+    other: '{value} codis de reserva restants',
+  },
+  'twoFactor.codes.none':
+    "Ja no et queden codis de reserva. Genera'n un conjunt nou mentre encara puguis fer servir l'aplicació d'autenticació.",
+  'twoFactor.codes.failed':
+    'No hem pogut comprovar els teus codis de reserva. Torna-ho a provar.',
+  'twoFactor.codes.checking': 'Comprovant els teus codis de reserva',
+  'twoFactor.codes.generate': 'Genera nous codis de reserva',
+  'twoFactor.codes.stale':
+    'Torna a iniciar la sessió per veure quants codis de reserva et queden.',
   'twoFactor.on.badge': 'Activats',
   'twoFactor.on.body':
     'Demanem un codi de l’aplicació quan entres amb correu i contrasenya, tret que aquest navegador sigui de confiança. Entrar amb Google, Apple o una clau d’accés no demana cap codi.',

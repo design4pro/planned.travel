@@ -128,16 +128,9 @@ export function accountSessionManagement(
     }
   }
 
-  async function registeredFactor(
-    ctx: EndpointContext,
-    body: z.infer<typeof factorIntent>,
-  ) {
-    ctx.setHeader('cache-control', 'no-store')
-    if (
-      !enabled() ||
-      ctx.headers?.get('origin') !== new URL(ctx.context.baseURL).origin
-    )
-      refused()
+  /** A live, non-impersonated session created within the last five minutes; never renewed silently. */
+  async function freshSelfSession(ctx: EndpointContext) {
+    if (!enabled()) refused()
     const current = ctx.context.session
     const now = Date.now()
     if (
@@ -151,6 +144,17 @@ export function accountSessionManagement(
       current.session.createdAt.getTime() > now
     )
       factorError('FACTOR_FRESH_SESSION_REQUIRED')
+    return { current, now }
+  }
+
+  async function registeredFactor(
+    ctx: EndpointContext,
+    body: z.infer<typeof factorIntent>,
+  ) {
+    ctx.setHeader('cache-control', 'no-store')
+    if (ctx.headers?.get('origin') !== new URL(ctx.context.baseURL).origin)
+      refused()
+    const { current, now } = await freshSelfSession(ctx)
     const { scope, proof } = await authority.bind(current.user.id)
     const cookie = ctx.context.createAuthCookie('account_security_receipt', {
       path: '/api/auth/account-security',
@@ -514,6 +518,31 @@ export function accountSessionManagement(
               codes,
             ),
           )
+        },
+      ),
+      backupCodeCount: createAuthEndpoint(
+        '/account-security/backup-code-count',
+        {
+          method: 'GET',
+          // The account is the session's own; a supplied selector is refused, never used.
+          query: z.object({}).strict().optional(),
+          use: [sessionMiddleware],
+        },
+        async (ctx) => {
+          ctx.setHeader('cache-control', 'no-store')
+          const { current } = await freshSelfSession(ctx)
+          const { scope } = await authority.bind(current.user.id)
+          const snapshot = await factorSnapshot(scope)
+          if (!snapshot.enabled) return ctx.json({ remaining: 0 })
+          // An enabled flag without a verified factor is inconsistent state, never an empty set.
+          if (!snapshot.factor?.verified)
+            factorError('FACTOR_UNAVAILABLE', 'SERVICE_UNAVAILABLE')
+          const codes = await readMaterial(
+            ctx,
+            snapshot.factor.backupCodes,
+            z.array(z.string()).max(10),
+          )
+          return ctx.json({ remaining: codes.length })
         },
       ),
       otherDeviceRevocationAvailability: createAuthEndpoint(
