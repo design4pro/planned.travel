@@ -74,9 +74,38 @@ Examples of the last line:
 - `🟧 Status: Finished. Next: Continue in fresh session.`
 - `🟧 Status: Interrupted. Next: Say continue to restore the process.`
 
+When the status is `Finished` and the ticket was the last planned piece, the next step is never
+empty: pick the next ready ticket (open, not `in-progress`, unblocked, highest `priority-*` label,
+lowest `risk-*` on a tie, `docs/agents/triage-labels.md`) and give a ready prompt for it, one line a fresh session
+can run as it stands, for example `Next: Run "implement #1930" in a fresh session.` When the spec has
+nothing planned left, say so: `🟧 Status: Finished. Next: Nothing planned. Spec #<n> is complete.`
+Under the same conditions, start the next ticket yourself when this session has room for it, and
+use the prompt only when a fresh session fits better.
+
 The line is one word of status and a short next step, with nothing after it. The next step names work
 you will do yourself unless the status is Stopped on a developer's-call decision. When no GitHub
 ticket is involved, drop the `Work` block and keep the line.
+
+## Waiting for a merge: run a watcher
+
+Never end a turn on "waiting for the PR to merge" with only a promise to act later. A turn that
+stops while a PR is open leaves nothing to wake you, so the work after the merge (closing the ticket,
+ticking its last boxes, starting the next ticket) would wait for the developer to say so. Instead,
+before you stop:
+
+1. Bind the PR (`mcp__ccd_pr__bind_pr`) so Auto-fix wakes you on red CI, conflicts and review comments.
+2. Start a background watcher for the merge itself, for example a `Bash` call with
+   `run_in_background: true` that waits with
+   `gh event listen --resource <PR url> --event com.github.pull_request.state.changed.v1 --timeout 30m`
+   (or an `until` loop on `gh pr view <n> --json state --jq .state` that exits on `MERGED` or
+   `CLOSED`), then prints the state. Its completion wakes you.
+3. State in the status block what the watcher is waiting for and what you will do when it fires:
+   `Left: close #<n> once #<pr> merges (watcher running)`.
+
+When the watcher fires, do the follow-up at once: confirm the PR state, tick the remaining boxes,
+comment and close the ticket, and carry on with the next ticket as the status rules above say. If
+the PR closed without merging, find out why and fix it. A watcher that times out gets restarted
+unless the PR has merged.
 
 ## Keeping the issue current
 
