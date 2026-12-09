@@ -38,12 +38,40 @@ const triggerClasses = [
   'aria-[invalid=true]:border-danger',
 ]
 
+/** Letters that have no Unicode decomposition, folded by hand. */
+const UNDECOMPOSED: Record<string, string> = {
+  ł: 'l',
+  ø: 'o',
+  đ: 'd',
+  ħ: 'h',
+  ı: 'i',
+  ß: 'ss',
+  æ: 'ae',
+  œ: 'oe',
+  þ: 'th',
+}
+
+/**
+ * Folds text for lookup: lower-cased without locale, stripped of combining
+ * marks, with the letters that do not decompose mapped by hand. "Łukasz",
+ * "lukasz" and "ŁUKASZ" fold to the same string, as do "José" and "jose".
+ */
+export function foldSearchText(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[łøđħıßæœþ]/g, (letter) => UNDECOMPOSED[letter] ?? letter)
+}
+
 function defaultFilter(option: ComboboxOption, query: string): boolean {
-  const needle = query.trim().toLowerCase()
+  const needle = foldSearchText(query.trim())
   if (needle === '') return true
   return (
-    option.label.toLowerCase().includes(needle) ||
-    (option.description?.toLowerCase().includes(needle) ?? false)
+    foldSearchText(option.label).includes(needle) ||
+    (option.description
+      ? foldSearchText(option.description).includes(needle)
+      : false)
   )
 }
 
@@ -70,6 +98,8 @@ type ListboxProps = {
   loading: boolean
   /** True when several options can be selected at once, so assistive tech reads each as on or off. */
   multiselectable?: boolean
+  /** False when the caller announces results itself, so the line is shown but not spoken twice. */
+  announce: boolean
 }
 
 function Listbox({
@@ -82,6 +112,7 @@ function Listbox({
   emptyMessage,
   loading,
   multiselectable,
+  announce,
 }: ListboxProps) {
   const t = useUiCopy()
   const activeRef = React.useRef<HTMLDivElement | null>(null)
@@ -90,96 +121,106 @@ function Listbox({
     activeRef.current?.scrollIntoView({ block: 'nearest' })
   }, [activeIndex])
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center gap-2 py-6 text-caption text-ink-3">
-        <Spinner size="sm" label={null} />
-        {t('ui.status.searching')}
-      </div>
-    )
-  }
+  const message = loading ? (
+    <>
+      <Spinner size="sm" label={null} />
+      {t('ui.status.searching')}
+    </>
+  ) : options.length === 0 ? (
+    emptyMessage
+  ) : null
 
-  if (options.length === 0) {
-    return (
-      <p className="px-2.5 py-6 text-center text-caption text-ink-3">
-        {emptyMessage}
-      </p>
-    )
-  }
-
+  const rows = loading ? [] : options
   let index = -1
   return (
-    <div
-      role="listbox"
-      aria-multiselectable={multiselectable || undefined}
-      id={listId}
-      className="max-h-64 overflow-y-auto overscroll-contain py-1"
-    >
-      {groupOptions(options).map(([group, rows]) => (
-        <div
-          key={group || 'ungrouped'}
-          role="group"
-          aria-label={group || undefined}
-        >
-          {group ? <p className={menuLabelBase}>{group}</p> : null}
-          {rows.map((option) => {
-            index += 1
-            const optionIndex = index
-            const active = optionIndex === activeIndex
-            const selected = isSelected(option)
-            return (
-              <div
-                key={option.value}
-                ref={active ? activeRef : undefined}
-                id={`${listId}-option-${optionIndex}`}
-                role="option"
-                aria-selected={selected}
-                aria-disabled={option.disabled || undefined}
-                onPointerMove={() => {
-                  if (!option.disabled) onActiveIndexChange(optionIndex)
-                }}
-                onClick={() => {
-                  if (!option.disabled) onPick(option)
-                }}
-                className={cn(
-                  'relative mx-1 flex cursor-default items-center gap-2.5 rounded-md px-2.5 py-2 pe-8',
-                  'text-label text-ink-2',
-                  transitionBase,
-                  active && 'bg-hover text-ink',
-                  selected && 'font-semibold text-ink',
-                  option.disabled && 'pointer-events-none opacity-45',
-                )}
-              >
-                {option.icon ? (
-                  <span
-                    className="grid size-4 shrink-0 place-items-center text-ink-4 [&_svg]:size-4"
-                    aria-hidden="true"
-                  >
-                    {option.icon}
-                  </span>
-                ) : null}
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate">{option.label}</span>
-                  {option.description ? (
-                    <span className="block truncate text-caption font-normal text-ink-4">
-                      {option.description}
+    <>
+      <div
+        role="listbox"
+        aria-multiselectable={multiselectable || undefined}
+        aria-busy={loading || undefined}
+        id={listId}
+        className={cn(
+          'overflow-y-auto overscroll-contain',
+          rows.length > 0 && 'max-h-64 py-1',
+        )}
+      >
+        {groupOptions(rows).map(([group, groupRows]) => (
+          <div
+            key={group || 'ungrouped'}
+            role="group"
+            aria-label={group || undefined}
+          >
+            {group ? <p className={menuLabelBase}>{group}</p> : null}
+            {groupRows.map((option) => {
+              index += 1
+              const optionIndex = index
+              const active = optionIndex === activeIndex
+              const selected = isSelected(option)
+              return (
+                <div
+                  key={option.value}
+                  ref={active ? activeRef : undefined}
+                  id={`${listId}-option-${optionIndex}`}
+                  role="option"
+                  aria-selected={selected}
+                  aria-disabled={option.disabled || undefined}
+                  onPointerMove={() => {
+                    if (!option.disabled) onActiveIndexChange(optionIndex)
+                  }}
+                  onClick={() => {
+                    if (!option.disabled) onPick(option)
+                  }}
+                  className={cn(
+                    'relative mx-1 flex cursor-default items-center gap-2.5 rounded-md px-2.5 py-2 pe-8',
+                    'text-label text-ink-2',
+                    transitionBase,
+                    active && 'bg-hover text-ink',
+                    selected && 'font-semibold text-ink',
+                    option.disabled && 'pointer-events-none opacity-45',
+                  )}
+                >
+                  {option.icon ? (
+                    <span
+                      className="grid size-4 shrink-0 place-items-center text-ink-4 [&_svg]:size-4"
+                      aria-hidden="true"
+                    >
+                      {option.icon}
                     </span>
                   ) : null}
-                </span>
-                {selected ? (
-                  <Check
-                    size={14}
-                    strokeWidth={3}
-                    className="absolute end-2.5 text-brand"
-                    aria-hidden="true"
-                  />
-                ) : null}
-              </div>
-            )
-          })}
-        </div>
-      ))}
-    </div>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate">{option.label}</span>
+                    {option.description ? (
+                      <span className="block truncate text-caption font-normal text-ink-4">
+                        {option.description}
+                      </span>
+                    ) : null}
+                  </span>
+                  {selected ? (
+                    <Check
+                      size={14}
+                      strokeWidth={3}
+                      className="absolute end-2.5 text-brand"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                </div>
+              )
+            })}
+          </div>
+        ))}
+      </div>
+      <div
+        role={announce ? 'status' : undefined}
+        aria-live={announce ? 'polite' : undefined}
+        aria-atomic={announce ? 'true' : undefined}
+        className={cn(
+          message !== null &&
+            'flex items-center justify-center gap-2 px-2.5 py-6 text-center text-caption text-ink-3',
+        )}
+      >
+        {message}
+      </div>
+    </>
   )
 }
 
@@ -291,6 +332,8 @@ export type ComboboxProps = {
   /** Skips local filtering; the caller is already returning filtered options. */
   manualFiltering?: boolean
   loading?: boolean
+  /** Speaks the empty and searching lines politely. Turn off when the caller announces results itself. */
+  announceStatus?: boolean
   filter?: (option: ComboboxOption, query: string) => boolean
   ariaLabel?: string
   className?: string
@@ -321,6 +364,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
       onSearchChange,
       manualFiltering = false,
       loading = false,
+      announceStatus = true,
       filter = defaultFilter,
       ariaLabel,
       className,
@@ -468,6 +512,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
             }}
             emptyMessage={emptyMessage ?? t('ui.combobox.empty')}
             loading={loading}
+            announce={announceStatus}
           />
         </PopoverContent>
       </Popover>
@@ -512,6 +557,7 @@ export const MultiCombobox = React.forwardRef<
       onSearchChange,
       manualFiltering = false,
       loading = false,
+      announceStatus = true,
       filter = defaultFilter,
       ariaLabel,
       className,
@@ -656,6 +702,7 @@ export const MultiCombobox = React.forwardRef<
             onPick={(option) => toggle(option.value)}
             emptyMessage={emptyMessage ?? t('ui.combobox.empty')}
             loading={loading}
+            announce={announceStatus}
             multiselectable
           />
         </PopoverContent>
