@@ -370,12 +370,33 @@ const messages = {
   'lists.template.error.load': '範本沒有載入出來',
   'lists.template.empty.title': '還沒有範本',
   'lists.template.empty.body':
-    '等你有了一份還想照樣再做一次的清單，就存成範本，以後每次出行都會出現在這裡。',
+    '在清單上選擇「{menu}」，它就會出現在這裡，供日後每個行程使用。',
   'lists.template.applying': '正在套用範本',
   'lists.template.dialogTitle': '從範本開始',
   'lists.template.loading': '正在載入範本',
   'lists.template.apply': '套用範本',
   'lists.template.from': '從範本',
+  'lists.template.save.menu': '另存為範本',
+  'lists.template.save.title': '另存為範本',
+  'lists.template.save.disclosure':
+    '工作區中的每個人都能看到這個範本及其內容，並以它建立清單。',
+  'lists.template.save.nameLabel': '範本名稱',
+  'lists.template.save.submit': '儲存範本',
+  'lists.template.save.saving': '正在儲存範本',
+  'lists.template.save.toast': '範本已儲存',
+  'lists.template.save.toastBody':
+    '已儲存為「{name}」。在任何行程中透過「{from}」即可用它建立清單。',
+  'lists.template.save.toastFailed': '範本未儲存',
+  'lists.template.save.failed': '範本未儲存。請檢查網路連線後再試一次。',
+  'lists.template.save.forbidden':
+    '只有行程的擁有者和編輯者才能把它的清單儲存為範本。',
+  'lists.template.save.conflict.title': '工作區中已有名為「{name}」的範本',
+  'lists.template.save.conflict.body':
+    '請換一個名稱，或另存為「{suggested}」，兩者都保留。',
+  'lists.template.save.conflict.copy': '另存為「{suggested}」',
+  'lists.template.save.limit.templates': '工作區最多保留 {max} 個範本。',
+  'lists.template.save.limit.items':
+    '一個範本最多包含 {max} 個項目，而這份清單超出了。',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': '沒有指定人',
@@ -551,7 +572,7 @@ const messages = {
   'lists.item.dialog.body':
     '除了名稱，其他都可不填——填了重量，行李總重才算真的；選了群組，項目就歸到標題下。',
   'lists.template.dialogBody':
-    '範本就是你以前存過的清單。套用一個，會在這趟出行裡複製成一份新清單，原來的那份不動。',
+    '範本是工作區儲存的一份清單。套用時會把它作為新清單複製到這個行程，原範本維持不變。',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': '刪除「{name}」？',

@@ -397,12 +397,36 @@ const messages = {
   'lists.template.error.load': 'Şablonlar yüklenmedi',
   'lists.template.empty.title': 'Henüz şablon yok',
   'lists.template.empty.body':
-    'Aynısını yeniden kuracağın bir liste olduğunda onu şablon olarak kaydet; bundan sonraki her yolculukta burada durur.',
+    'Bir listede “{menu}” seçeneğini seçin; şablon sonraki her gezi için burada olur.',
   'lists.template.applying': 'Şablon uygulanıyor',
   'lists.template.dialogTitle': 'Bir şablondan başla',
   'lists.template.loading': 'Şablonlar yükleniyor',
   'lists.template.apply': 'Şablonu uygula',
   'lists.template.from': 'Şablondan',
+  'lists.template.save.menu': 'Şablon olarak kaydet',
+  'lists.template.save.title': 'Şablon olarak kaydet',
+  'lists.template.save.disclosure':
+    'Çalışma alanınızdaki herkes bu şablonu içindekilerle birlikte görebilecek ve ondan bir liste başlatabilecek.',
+  'lists.template.save.nameLabel': 'Şablon adı',
+  'lists.template.save.submit': 'Şablonu kaydet',
+  'lists.template.save.saving': 'Şablon kaydediliyor',
+  'lists.template.save.toast': 'Şablon kaydedildi',
+  'lists.template.save.toastBody':
+    '“{name}” olarak kaydedildi. Herhangi bir gezide “{from}” ile ondan liste başlatın.',
+  'lists.template.save.toastFailed': 'Şablon kaydedilmedi',
+  'lists.template.save.failed':
+    'Şablon kaydedilmedi. Bağlantınızı kontrol edip yeniden deneyin.',
+  'lists.template.save.forbidden':
+    'Gezinin listelerini şablon olarak yalnızca sahibi ve düzenleyenler kaydedebilir.',
+  'lists.template.save.conflict.title':
+    'Çalışma alanınızda “{name}” adlı bir şablon zaten var',
+  'lists.template.save.conflict.body':
+    'Başka bir ad seçin ya da bunu “{suggested}” olarak kaydederek ikisini de tutun.',
+  'lists.template.save.conflict.copy': '“{suggested}” olarak kaydet',
+  'lists.template.save.limit.templates':
+    'Çalışma alanınız en fazla {max} şablon tutar.',
+  'lists.template.save.limit.items':
+    'Bir şablon en fazla {max} öğe içerir ve bu listede daha fazlası var.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Atanmamış',
@@ -599,7 +623,7 @@ const messages = {
   'lists.item.dialog.body':
     'Ad dışında her şey isteğe bağlı — ağırlık toplam yükü gerçek kılar, grup ise öğeyi bir başlığın altına koyar.',
   'lists.template.dialogBody':
-    'Şablon, daha önce kaydettiğin bir listedir. Bir tanesini uygulamak onu bu yolculukta yeni bir liste olarak kopyalar — özgün hâli olduğu gibi kalır.',
+    'Şablon, çalışma alanınızın sakladığı bir listedir. Uygulamak onu bu geziye yeni bir liste olarak kopyalar — özgün şablon olduğu gibi kalır.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': '“{name}” kaldırılsın mı?',

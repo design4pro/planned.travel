@@ -412,12 +412,36 @@ const messages = {
   'lists.template.error.load': 'Las plantillas no se cargaron',
   'lists.template.empty.title': 'Todavía no hay plantillas',
   'lists.template.empty.body':
-    'Guarda una lista como plantilla en cuanto tengas una que volverías a montar igual, y aparecerá aquí en cada viaje futuro.',
+    'Elige «{menu}» en una lista y estará aquí para todos tus próximos viajes.',
   'lists.template.applying': 'Aplicando la plantilla',
   'lists.template.dialogTitle': 'Empezar desde una plantilla',
   'lists.template.loading': 'Cargando plantillas',
   'lists.template.apply': 'Aplicar la plantilla',
   'lists.template.from': 'Desde una plantilla',
+  'lists.template.save.menu': 'Guardar como plantilla',
+  'lists.template.save.title': 'Guardar como plantilla',
+  'lists.template.save.disclosure':
+    'Todos los miembros de tu espacio podrán ver esta plantilla, con lo que contiene, y empezar una lista a partir de ella.',
+  'lists.template.save.nameLabel': 'Nombre de la plantilla',
+  'lists.template.save.submit': 'Guardar plantilla',
+  'lists.template.save.saving': 'Guardando la plantilla',
+  'lists.template.save.toast': 'Plantilla guardada',
+  'lists.template.save.toastBody':
+    'Guardada como «{name}». Empieza una lista con «{from}» en cualquier viaje.',
+  'lists.template.save.toastFailed': 'No se guardó la plantilla',
+  'lists.template.save.failed':
+    'No se guardó la plantilla. Comprueba tu conexión e inténtalo de nuevo.',
+  'lists.template.save.forbidden':
+    'Solo el propietario y los editores del viaje pueden guardar sus listas como plantillas.',
+  'lists.template.save.conflict.title':
+    'Tu espacio ya tiene una plantilla llamada «{name}»',
+  'lists.template.save.conflict.body':
+    'Elige otro nombre, o conserva ambas guardando esta como «{suggested}».',
+  'lists.template.save.conflict.copy': 'Guardar como «{suggested}»',
+  'lists.template.save.limit.templates':
+    'Tu espacio guarda como máximo {max} plantillas.',
+  'lists.template.save.limit.items':
+    'Una plantilla contiene como máximo {max} elementos, y esta lista tiene más.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Sin asignar',
@@ -621,7 +645,7 @@ const messages = {
   'lists.item.dialog.body':
     'Todo es opcional salvo el nombre: el peso hace real el total del equipaje y el grupo pone el elemento bajo un encabezado.',
   'lists.template.dialogBody':
-    'Una plantilla es una lista que ya has guardado. Aplicarla la copia como una lista nueva en este viaje: el original se queda igual.',
+    'Una plantilla es una lista que tu espacio ha guardado. Aplicarla la copia como una lista nueva en este viaje; el original no se toca.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': '¿Eliminar «{name}»?',

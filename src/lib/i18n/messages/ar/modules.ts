@@ -414,12 +414,36 @@ const messages = {
   'lists.template.error.load': 'لم تُحمَّل القوالب',
   'lists.template.empty.title': 'لا قوالب بعد',
   'lists.template.empty.body':
-    'احفظ قائمة كقالب حين تصبح لديك واحدة تبنيها هكذا مرة أخرى، فتظهر هنا في كل رحلة قادمة.',
+    'اختر «{menu}» في قائمة وسيكون هنا لكل رحلة قادمة.',
   'lists.template.applying': 'جارٍ تطبيق القالب',
   'lists.template.dialogTitle': 'البدء من قالب',
   'lists.template.loading': 'جارٍ تحميل القوالب',
   'lists.template.apply': 'تطبيق القالب',
   'lists.template.from': 'من قالب',
+  'lists.template.save.menu': 'حفظ كقالب',
+  'lists.template.save.title': 'حفظ كقالب',
+  'lists.template.save.disclosure':
+    'سيتمكن الجميع في مساحة عملك من رؤية هذا القالب بما فيه، وبدء قائمة منه.',
+  'lists.template.save.nameLabel': 'اسم القالب',
+  'lists.template.save.submit': 'حفظ القالب',
+  'lists.template.save.saving': 'جارٍ حفظ القالب',
+  'lists.template.save.toast': 'تم حفظ القالب',
+  'lists.template.save.toastBody':
+    'تم الحفظ باسم «{name}». ابدأ قائمة منه عبر «{from}» في أي رحلة.',
+  'lists.template.save.toastFailed': 'لم يُحفظ القالب',
+  'lists.template.save.failed':
+    'لم يُحفظ القالب. تحقق من اتصالك وحاول مرة أخرى.',
+  'lists.template.save.forbidden':
+    'يمكن لمالك الرحلة ومحرريها فقط حفظ قوائمها كقوالب.',
+  'lists.template.save.conflict.title':
+    'لدى مساحة عملك بالفعل قالب باسم «{name}»',
+  'lists.template.save.conflict.body':
+    'اختر اسمًا آخر، أو احتفظ بالاثنين بحفظ هذا باسم «{suggested}».',
+  'lists.template.save.conflict.copy': 'حفظ باسم «{suggested}»',
+  'lists.template.save.limit.templates':
+    'تحتفظ مساحة عملك بما لا يزيد على {max} قالب.',
+  'lists.template.save.limit.items':
+    'يحتوي القالب على {max} عنصر على الأكثر، وهذه القائمة فيها أكثر.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'غير مُسند',
@@ -624,7 +648,7 @@ const messages = {
   'lists.item.dialog.body':
     'كل شيء عدا الاسم اختياري — الوزن يجعل مجموع الحزم حقيقيًا، والمجموعة تضع العنصر تحت عنوان.',
   'lists.template.dialogBody':
-    'القالب قائمة حفظتها سابقًا. تطبيقه ينسخها كقائمة جديدة في هذه الرحلة — والأصل يبقى كما هو.',
+    'القالب قائمة احتفظت بها مساحة عملك. تطبيقه ينسخه كقائمة جديدة في هذه الرحلة — ويبقى الأصل كما هو.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'إزالة «{name}»؟',

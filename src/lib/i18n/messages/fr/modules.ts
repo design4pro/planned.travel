@@ -416,12 +416,36 @@ const messages = {
   'lists.template.error.load': 'Les modèles ne se sont pas chargés',
   'lists.template.empty.title': 'Aucun modèle pour l’instant',
   'lists.template.empty.body':
-    'Enregistre une liste comme modèle dès que tu en as une que tu refarais à l’identique, et elle apparaîtra ici pour chaque voyage à venir.',
+    'Choisissez « {menu} » sur une liste et il sera ici pour chaque futur voyage.',
   'lists.template.applying': 'Application du modèle',
   'lists.template.dialogTitle': 'Partir d’un modèle',
   'lists.template.loading': 'Chargement des modèles',
   'lists.template.apply': 'Appliquer le modèle',
   'lists.template.from': 'Depuis un modèle',
+  'lists.template.save.menu': 'Enregistrer comme modèle',
+  'lists.template.save.title': 'Enregistrer comme modèle',
+  'lists.template.save.disclosure':
+    'Toutes les personnes de votre espace pourront voir ce modèle, y compris son contenu, et en créer une liste.',
+  'lists.template.save.nameLabel': 'Nom du modèle',
+  'lists.template.save.submit': 'Enregistrer le modèle',
+  'lists.template.save.saving': 'Enregistrement du modèle',
+  'lists.template.save.toast': 'Modèle enregistré',
+  'lists.template.save.toastBody':
+    'Enregistré sous « {name} ». Créez-en une liste avec « {from} » sur n’importe quel voyage.',
+  'lists.template.save.toastFailed': 'Le modèle n’a pas été enregistré',
+  'lists.template.save.failed':
+    'Le modèle n’a pas été enregistré. Vérifiez votre connexion et réessayez.',
+  'lists.template.save.forbidden':
+    'Seuls le propriétaire et les éditeurs du voyage peuvent enregistrer ses listes comme modèles.',
+  'lists.template.save.conflict.title':
+    'Votre espace a déjà un modèle nommé « {name} »',
+  'lists.template.save.conflict.body':
+    'Choisissez un autre nom, ou gardez les deux en l’enregistrant sous « {suggested} ».',
+  'lists.template.save.conflict.copy': 'Enregistrer sous « {suggested} »',
+  'lists.template.save.limit.templates':
+    'Votre espace garde au plus {max} modèles.',
+  'lists.template.save.limit.items':
+    'Un modèle contient au plus {max} éléments, et cette liste en a davantage.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Non attribué',
@@ -628,7 +652,7 @@ const messages = {
   'lists.item.dialog.body':
     'Tout est facultatif sauf le nom : un poids rend le total des bagages réel, et un groupe place l’élément sous un titre.',
   'lists.template.dialogBody':
-    'Un modèle est une liste que tu as déjà enregistrée. En appliquer un la copie comme nouvelle liste sur ce voyage — l’original reste intact.',
+    'Un modèle est une liste que votre espace a gardée. L’appliquer la copie comme nouvelle liste sur ce voyage — l’original reste intact.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Supprimer « {name} » ?',

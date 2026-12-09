@@ -370,12 +370,33 @@ const messages = {
   'lists.template.error.load': '模板没有加载出来',
   'lists.template.empty.title': '还没有模板',
   'lists.template.empty.body':
-    '等你有了一份还想照样再做一次的清单，就存成模板，以后每次出行都会出现在这里。',
+    '在清单上选择“{menu}”，它就会出现在这里，供以后每个行程使用。',
   'lists.template.applying': '正在应用模板',
   'lists.template.dialogTitle': '从模板开始',
   'lists.template.loading': '正在加载模板',
   'lists.template.apply': '应用模板',
   'lists.template.from': '从模板',
+  'lists.template.save.menu': '另存为模板',
+  'lists.template.save.title': '另存为模板',
+  'lists.template.save.disclosure':
+    '工作区里的每个人都能看到这个模板及其内容，并以它新建清单。',
+  'lists.template.save.nameLabel': '模板名称',
+  'lists.template.save.submit': '保存模板',
+  'lists.template.save.saving': '正在保存模板',
+  'lists.template.save.toast': '模板已保存',
+  'lists.template.save.toastBody':
+    '已保存为“{name}”。在任意行程中通过“{from}”即可用它新建清单。',
+  'lists.template.save.toastFailed': '模板未保存',
+  'lists.template.save.failed': '模板未保存。请检查网络连接后重试。',
+  'lists.template.save.forbidden':
+    '只有行程的所有者和编辑者才能把它的清单保存为模板。',
+  'lists.template.save.conflict.title': '工作区里已有名为“{name}”的模板',
+  'lists.template.save.conflict.body':
+    '请换一个名称，或另存为“{suggested}”，两者都保留。',
+  'lists.template.save.conflict.copy': '另存为“{suggested}”',
+  'lists.template.save.limit.templates': '工作区最多保留 {max} 个模板。',
+  'lists.template.save.limit.items':
+    '一个模板最多包含 {max} 个条目，而这份清单超出了。',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': '没有指定人',
@@ -551,7 +572,7 @@ const messages = {
   'lists.item.dialog.body':
     '除了名称，其他都可不填——填了重量，行李总重才算真的；选了分组，条目就归到标题下。',
   'lists.template.dialogBody':
-    '模板就是你以前存过的清单。套用一个，会在这趟出行里复制成一份新清单，原来的那份不动。',
+    '模板是工作区保存的一份清单。应用时会把它作为新清单复制到本行程，原模板保持不变。',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': '删除「{name}」？',

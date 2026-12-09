@@ -409,12 +409,36 @@ const messages = {
   'lists.template.error.load': 'Šablony se nenačetly',
   'lists.template.empty.title': 'Zatím žádné šablony',
   'lists.template.empty.body':
-    'Ulož seznam jako šablonu, až budeš mít takový, který bys postavil znovu stejně — objeví se tu u každé další cesty.',
+    'Zvolte u seznamu „{menu}“ a šablona tu bude pro každou další cestu.',
   'lists.template.applying': 'Používání šablony',
   'lists.template.dialogTitle': 'Začít ze šablony',
   'lists.template.loading': 'Načítání šablon',
   'lists.template.apply': 'Použít šablonu',
   'lists.template.from': 'Ze šablony',
+  'lists.template.save.menu': 'Uložit jako šablonu',
+  'lists.template.save.title': 'Uložit jako šablonu',
+  'lists.template.save.disclosure':
+    'Všichni ve vašem prostoru uvidí tuto šablonu i s jejím obsahem a budou z ní moci začít seznam.',
+  'lists.template.save.nameLabel': 'Název šablony',
+  'lists.template.save.submit': 'Uložit šablonu',
+  'lists.template.save.saving': 'Ukládání šablony',
+  'lists.template.save.toast': 'Šablona uložena',
+  'lists.template.save.toastBody':
+    'Uloženo jako „{name}“. Začněte z ní seznam přes „{from}“ na libovolné cestě.',
+  'lists.template.save.toastFailed': 'Šablona nebyla uložena',
+  'lists.template.save.failed':
+    'Šablona nebyla uložena. Zkontrolujte připojení a zkuste to znovu.',
+  'lists.template.save.forbidden':
+    'Seznamy cesty jako šablony mohou ukládat jen její vlastník a editoři.',
+  'lists.template.save.conflict.title':
+    'Váš prostor už má šablonu s názvem „{name}“',
+  'lists.template.save.conflict.body':
+    'Zvolte jiný název, nebo si nechte obě a uložte tuto jako „{suggested}“.',
+  'lists.template.save.conflict.copy': 'Uložit jako „{suggested}“',
+  'lists.template.save.limit.templates':
+    'Váš prostor uchovává nejvýše {max} šablon.',
+  'lists.template.save.limit.items':
+    'Šablona obsahuje nejvýše {max} položek a tento seznam jich má víc.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Bez přiřazení',
@@ -619,7 +643,7 @@ const messages = {
   'lists.item.dialog.body':
     'Kromě názvu je všechno nepovinné — váha dá celkové hmotnosti smysl a skupina zařadí položku pod nadpis.',
   'lists.template.dialogBody':
-    'Šablona je seznam, který jsi už uložil. Použití ji zkopíruje jako nový seznam na této cestě — původní zůstane nedotčený.',
+    'Šablona je seznam, který váš prostor uchoval. Použitím se zkopíruje jako nový seznam na této cestě — originál zůstane nedotčen.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Odebrat „{name}“?',

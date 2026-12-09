@@ -410,12 +410,36 @@ const messages = {
   'lists.template.error.load': 'Шаблони не завантажилися',
   'lists.template.empty.title': 'Поки немає шаблонів',
   'lists.template.empty.body':
-    'Збережіть список як шаблон, коли вийде такий, який ви склали б знову, — він зʼявиться тут для кожної майбутньої поїздки.',
+    'Виберіть «{menu}» у списку, і шаблон буде тут для кожної наступної поїздки.',
   'lists.template.applying': 'Застосування шаблону',
   'lists.template.dialogTitle': 'Почати з шаблону',
   'lists.template.loading': 'Завантаження шаблонів',
   'lists.template.apply': 'Застосувати шаблон',
   'lists.template.from': 'З шаблону',
+  'lists.template.save.menu': 'Зберегти як шаблон',
+  'lists.template.save.title': 'Зберегти як шаблон',
+  'lists.template.save.disclosure':
+    'Усі у вашому просторі зможуть бачити цей шаблон разом із вмістом і починати за ним список.',
+  'lists.template.save.nameLabel': 'Назва шаблону',
+  'lists.template.save.submit': 'Зберегти шаблон',
+  'lists.template.save.saving': 'Шаблон зберігається',
+  'lists.template.save.toast': 'Шаблон збережено',
+  'lists.template.save.toastBody':
+    'Збережено як «{name}». Почніть за ним список через «{from}» у будь-якій поїздці.',
+  'lists.template.save.toastFailed': 'Шаблон не збережено',
+  'lists.template.save.failed':
+    'Шаблон не збережено. Перевірте з’єднання та спробуйте ще раз.',
+  'lists.template.save.forbidden':
+    'Зберігати списки поїздки як шаблони можуть лише її власник і редактори.',
+  'lists.template.save.conflict.title':
+    'У вашому просторі вже є шаблон «{name}»',
+  'lists.template.save.conflict.body':
+    'Виберіть іншу назву або залиште обидва, зберігши цей як «{suggested}».',
+  'lists.template.save.conflict.copy': 'Зберегти як «{suggested}»',
+  'lists.template.save.limit.templates':
+    'У вашому просторі зберігається не більше {max} шаблонів.',
+  'lists.template.save.limit.items':
+    'У шаблоні не більше {max} пунктів, а в цьому списку їх більше.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Без призначення',
@@ -623,7 +647,7 @@ const messages = {
   'lists.item.dialog.body':
     'Усе, крім назви, необов’язкове: вага робить загальну вагу багажу справжньою, а група ставить позицію під заголовок.',
   'lists.template.dialogBody':
-    'Шаблон — це список, який ви вже зберегли. Застосування копіює його як новий список у цій поїздці; вихідний залишається недоторканим.',
+    'Шаблон — це список, який зберіг ваш простір. Під час застосування він копіюється як новий список у цій поїздці — оригінал не змінюється.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Видалити «{name}»?',

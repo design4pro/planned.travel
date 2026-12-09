@@ -21,6 +21,7 @@ import {
   GripVertical,
   ListChecks,
   ListTree,
+  Layers,
   Pencil,
   RotateCcw,
   ShoppingBag,
@@ -55,6 +56,7 @@ import { ItemRow, ROW_DIVIDER } from './item-row'
 import { ListToolbar } from './list-toolbar'
 import { InlineItemComposer } from './item-composer'
 import { StarterSetAction } from './starter-set-action'
+import { SaveTemplateDialog } from './save-template-dialog'
 
 import type { DragEndEvent } from '@dnd-kit/core'
 import type { LucideIcon } from 'lucide-react'
@@ -130,6 +132,8 @@ export function ListPanel(props: ListPanelProps) {
 
   const [mode, setMode] = useState<'grouped' | 'order'>('grouped')
   const [addingGroup, setAddingGroup] = useState(false)
+  const [savingTemplate, setSavingTemplate] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
 
   const root = useRef<HTMLDivElement>(null)
   const moves = useItemMoves({ tripId: props.tripId, list, root })
@@ -265,6 +269,13 @@ export function ListPanel(props: ListPanelProps) {
       },
     },
     {
+      label: t('modules.lists.template.save.menu'),
+      icon: <Layers aria-hidden />,
+      disabled: rendered.length === 0,
+      part: 'template-save',
+      onSelect: () => setSavingTemplate(true),
+    },
+    {
       label: t('modules.lists.menu.reset'),
       icon: <RotateCcw aria-hidden />,
       disabled: progress.done === 0,
@@ -344,6 +355,7 @@ export function ListPanel(props: ListPanelProps) {
               <RowMenu
                 label={t('modules.actionsFor', { name: list.name })}
                 items={menuItems}
+                triggerRef={menuButton}
               />
             ) : null}
           </>
@@ -472,6 +484,16 @@ export function ListPanel(props: ListPanelProps) {
               ...headings,
             ]}
             onOpenChange={setAddingGroup}
+          />
+        ) : null}
+        {canWrite ? (
+          <SaveTemplateDialog
+            tripId={props.tripId}
+            listId={list.id}
+            listName={list.name}
+            open={savingTemplate}
+            onOpenChange={setSavingTemplate}
+            triggerRef={menuButton}
           />
         ) : null}
         {canWrite ? management.dialogs : null}
