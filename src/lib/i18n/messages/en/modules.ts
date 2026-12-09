@@ -1773,6 +1773,55 @@ const messages = {
     one: 'Saved to {count} collection.',
     other: 'Saved to {count} collections.',
   },
+  'collections.bulk.region': 'Selected places',
+  'collections.bulk.selected': {
+    one: '{count} selected',
+    other: '{count} selected',
+  },
+  'collections.bulk.select': 'Select {name}',
+  'collections.bulk.cap': {
+    one: '{count} selected - the most you can act on at once.',
+    other: '{count} selected - the most you can act on at once.',
+  },
+  'collections.bulk.status': 'Set status',
+  'collections.bulk.label': 'Add label',
+  'collections.bulk.noLabels': 'No labels yet',
+  'collections.bulk.labelFull': {
+    one: '{count} place already has the most labels. Nothing was changed.',
+    other: '{count} places already have the most labels. Nothing was changed.',
+  },
+  'collections.bulk.copy': 'Copy to other collections',
+  'collections.bulk.remove': 'Remove',
+  'collections.bulk.clear': 'Clear selection',
+  'collections.bulk.removeConfirm': {
+    one: 'Remove {count} place from this collection? This cannot be undone.',
+    other: 'Remove {count} places from this collection? This cannot be undone.',
+  },
+  'collections.bulk.removeConfirmButton': 'Remove',
+  'collections.bulk.removed': {
+    one: '{count} place removed.',
+    other: '{count} places removed.',
+  },
+  'collections.bulk.statusSet': {
+    one: '{count} place set to {status}.',
+    other: '{count} places set to {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    one: '{label} added to {count} place.',
+    other: '{label} added to {count} places.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} place no longer matches this filter.',
+    other: '{count} places no longer match this filter.',
+  },
+  'collections.bulk.removeFailed':
+    'We could not remove these places. Nothing was changed. You can try again.',
+  'collections.bulk.statusFailed':
+    'We could not change the status. Nothing was changed. You can try again.',
+  'collections.bulk.labelFailed':
+    'We could not add the label. Nothing was changed. You can try again.',
+  'collections.bulk.unconfirmed':
+    'We could not confirm the result. Check the collection before trying again.',
   'collections.filtered.title': 'Nothing matches that filter',
   'collections.filtered.body':
     'Try another status, or clear the labels you are filtering by.',

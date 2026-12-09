@@ -1626,6 +1626,57 @@ const messages = {
     one: 'In {count} Sammlung gespeichert.',
     other: 'In {count} Sammlungen gespeichert.',
   },
+  'collections.bulk.region': 'Ausgewählte Orte',
+  'collections.bulk.selected': {
+    one: '{count} ausgewählt',
+    other: '{count} ausgewählt',
+  },
+  'collections.bulk.select': '{name} auswählen',
+  'collections.bulk.cap': {
+    one: '{count} ausgewählt - mehr lassen sich nicht auf einmal bearbeiten.',
+    other: '{count} ausgewählt - mehr lassen sich nicht auf einmal bearbeiten.',
+  },
+  'collections.bulk.status': 'Status festlegen',
+  'collections.bulk.label': 'Etikett hinzufügen',
+  'collections.bulk.noLabels': 'Noch keine Etiketten',
+  'collections.bulk.labelFull': {
+    one: '{count} Ort hat bereits die maximale Anzahl an Etiketten. Es wurde nichts geändert.',
+    other:
+      '{count} Orte haben bereits die maximale Anzahl an Etiketten. Es wurde nichts geändert.',
+  },
+  'collections.bulk.copy': 'In andere Sammlungen kopieren',
+  'collections.bulk.remove': 'Entfernen',
+  'collections.bulk.clear': 'Auswahl aufheben',
+  'collections.bulk.removeConfirm': {
+    one: '{count} Ort aus dieser Sammlung entfernen? Dies kann nicht rückgängig gemacht werden.',
+    other:
+      '{count} Orte aus dieser Sammlung entfernen? Dies kann nicht rückgängig gemacht werden.',
+  },
+  'collections.bulk.removeConfirmButton': 'Entfernen',
+  'collections.bulk.removed': {
+    one: '{count} Ort entfernt.',
+    other: '{count} Orte entfernt.',
+  },
+  'collections.bulk.statusSet': {
+    one: 'Status {status} für {count} Ort festgelegt.',
+    other: 'Status {status} für {count} Orte festgelegt.',
+  },
+  'collections.bulk.labelAdded': {
+    one: '{label} zu {count} Ort hinzugefügt.',
+    other: '{label} zu {count} Orten hinzugefügt.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} Ort passt nicht mehr zu diesem Filter.',
+    other: '{count} Orte passen nicht mehr zu diesem Filter.',
+  },
+  'collections.bulk.removeFailed':
+    'Wir konnten diese Orte nicht entfernen. Es wurde nichts geändert. Du kannst es erneut versuchen.',
+  'collections.bulk.statusFailed':
+    'Wir konnten den Status nicht ändern. Es wurde nichts geändert. Du kannst es erneut versuchen.',
+  'collections.bulk.labelFailed':
+    'Wir konnten das Etikett nicht hinzufügen. Es wurde nichts geändert. Du kannst es erneut versuchen.',
+  'collections.bulk.unconfirmed':
+    'Wir konnten das Ergebnis nicht bestätigen. Prüfe die Sammlung, bevor du es erneut versuchst.',
   'collections.filtered.title': 'Zu diesem Filter passt nichts',
   'collections.filtered.body':
     'Wähle einen anderen Status oder entferne die Etiketten, nach denen du filterst.',

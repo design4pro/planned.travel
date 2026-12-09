@@ -1504,6 +1504,49 @@ const messages = {
   'collections.saveTo.saved': {
     other: '{count}件のコレクションに保存しました。',
   },
+  'collections.bulk.region': '選択した場所',
+  'collections.bulk.selected': {
+    other: '{count}件選択中',
+  },
+  'collections.bulk.select': '{name}を選択',
+  'collections.bulk.cap': {
+    other: '{count}件選択中：一度に操作できる上限です。',
+  },
+  'collections.bulk.status': 'ステータスを設定',
+  'collections.bulk.label': 'ラベルを追加',
+  'collections.bulk.noLabels': 'ラベルはまだありません',
+  'collections.bulk.labelFull': {
+    other:
+      '{count}件の場所はすでにラベルの上限に達しています。何も変更されていません。',
+  },
+  'collections.bulk.copy': '他のコレクションにコピー',
+  'collections.bulk.remove': '削除',
+  'collections.bulk.clear': '選択を解除',
+  'collections.bulk.removeConfirm': {
+    other:
+      '{count}件の場所をこのコレクションから削除しますか？この操作は元に戻せません。',
+  },
+  'collections.bulk.removeConfirmButton': '削除',
+  'collections.bulk.removed': {
+    other: '{count}件の場所を削除しました。',
+  },
+  'collections.bulk.statusSet': {
+    other: '{count}件の場所のステータスを{status}に設定しました。',
+  },
+  'collections.bulk.labelAdded': {
+    other: '{count}件の場所に{label}を追加しました。',
+  },
+  'collections.bulk.hiddenNow': {
+    other: '{count}件の場所がこのフィルターに一致しなくなりました。',
+  },
+  'collections.bulk.removeFailed':
+    'これらの場所を削除できませんでした。何も変更されていません。もう一度お試しください。',
+  'collections.bulk.statusFailed':
+    'ステータスを変更できませんでした。何も変更されていません。もう一度お試しください。',
+  'collections.bulk.labelFailed':
+    'ラベルを追加できませんでした。何も変更されていません。もう一度お試しください。',
+  'collections.bulk.unconfirmed':
+    '結果を確認できませんでした。もう一度試す前にコレクションを確認してください。',
   'collections.filtered.title': 'このフィルターに合うものはありません',
   'collections.filtered.body':
     '別のステータスを選ぶか、絞り込みに使っているラベルを解除してください。',

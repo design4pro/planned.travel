@@ -871,3 +871,137 @@ describe('copying places into collections', () => {
     ).rejects.toMatchObject({ name: 'NotFoundError' })
   })
 })
+
+describe('acting on a selection (#1136)', () => {
+  const removedAudit = () =>
+    harness.sqlite
+      .prepare(
+        "SELECT entity_id, metadata FROM audit_log WHERE action = 'collection.places_removed' ORDER BY id",
+      )
+      .all() as unknown as Array<{ entity_id: string; metadata: string }>
+  const ids = (count: number) =>
+    Array.from({ length: count }, (_, index) => `id-${index}`)
+
+  it('bounds every bulk input at 100 ids and refuses a forged field', () => {
+    const base = { collectionPlaceIds: ids(100) }
+    expect(
+      boundary.setPlacesStatusSchema.safeParse({ ...base, status: 'visited' })
+        .success,
+    ).toBe(true)
+    expect(
+      boundary.setPlacesStatusSchema.safeParse({
+        collectionPlaceIds: ids(101),
+        status: 'visited',
+      }).success,
+    ).toBe(false)
+    expect(
+      boundary.addLabelToPlacesSchema.safeParse({
+        collectionPlaceIds: ids(101),
+        labelId: 'l',
+      }).success,
+    ).toBe(false)
+    expect(
+      boundary.deletePlacesSchema.safeParse({ collectionPlaceIds: ids(101) })
+        .success,
+    ).toBe(false)
+    expect(
+      boundary.deletePlacesSchema.safeParse({ collectionPlaceIds: [] }).success,
+    ).toBe(false)
+    expect(
+      boundary.deletePlacesSchema.safeParse({ ...base, source: 'forged' })
+        .success,
+    ).toBe(false)
+  })
+
+  it('refuses ids x targets over 100 and more than 10 targets', () => {
+    expect(
+      boundary.copyPlacesSchema.safeParse({
+        collectionPlaceIds: ids(10),
+        collectionIds: ids(10),
+      }).success,
+    ).toBe(true)
+    expect(
+      boundary.copyPlacesSchema.safeParse({
+        collectionPlaceIds: ids(34),
+        collectionIds: ids(3),
+      }).success,
+    ).toBe(false)
+    expect(
+      boundary.copyPlacesSchema.safeParse({
+        collectionPlaceIds: ids(1),
+        collectionIds: ids(11),
+      }).success,
+    ).toBe(false)
+  })
+
+  it('removes places and writes one audit entry per collection, with the count and no name', async () => {
+    const scope = tenant.scope
+    const a = await createCollection(scope, { name: 'Alpha' })
+    const b = await createCollection(scope, { name: 'Beta' })
+    const placeIds: Array<string> = []
+    for (const [collectionId, names] of [
+      [a.id, ['One', 'Two', 'Three']],
+      [b.id, ['Four']],
+    ] as const) {
+      for (const name of names) {
+        placeIds.push(
+          (await addCollectionPlace(scope, { collectionId, name })).id,
+        )
+      }
+    }
+    await expect(
+      boundary.deletePlacesResult({ collectionPlaceIds: placeIds }),
+    ).resolves.toEqual({ removed: 4 })
+    const rows = removedAudit()
+    expect(
+      rows.map((row) => [row.entity_id, JSON.parse(row.metadata)]),
+    ).toEqual(
+      expect.arrayContaining([
+        [a.id, { count: 3 }],
+        [b.id, { count: 1 }],
+      ]),
+    )
+    expect(rows).toHaveLength(2)
+    for (const row of rows) {
+      expect(row.metadata).not.toMatch(/One|Two|Three|Four|Alpha|Beta/)
+    }
+  })
+
+  it('writes no audit entry when the removal is refused', async () => {
+    const collection = await createCollection(tenant.scope, { name: 'Alpha' })
+    const place = await addCollectionPlace(tenant.scope, {
+      collectionId: collection.id,
+      name: 'One',
+    })
+    stubs.scope = tenant.scopeFor(await tenant.addUser('Member'), 'member')
+    await expect(
+      boundary.deletePlacesResult({ collectionPlaceIds: [place.id] }),
+    ).rejects.toMatchObject({ name: 'ForbiddenError' })
+    expect(removedAudit()).toEqual([])
+  })
+
+  it('answers a full label as a result, and a status change with the count', async () => {
+    const collection = await createCollection(tenant.scope, { name: 'Alpha' })
+    const place = await addCollectionPlace(tenant.scope, {
+      collectionId: collection.id,
+      name: 'One',
+    })
+    await expect(
+      boundary.setPlacesStatusResult({
+        collectionPlaceIds: [place.id],
+        status: 'visited',
+      }),
+    ).resolves.toEqual({ updated: 1, status: 'visited' })
+    const label = await createLabel(tenant.scope, {
+      collectionId: collection.id,
+      name: 'Brunch',
+      colour: '#112233',
+    })
+    await expect(
+      boundary.addLabelToPlacesResult({
+        collectionPlaceIds: [place.id],
+        labelId: label.id,
+      }),
+    ).resolves.toEqual({ ok: true, added: 1 })
+  })
+})

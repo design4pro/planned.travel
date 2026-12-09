@@ -1606,6 +1606,58 @@ const messages = {
     one: 'Opgeslagen in {count} verzameling.',
     other: 'Opgeslagen in {count} verzamelingen.',
   },
+  'collections.bulk.region': 'Geselecteerde plaatsen',
+  'collections.bulk.selected': {
+    one: '{count} geselecteerd',
+    other: '{count} geselecteerd',
+  },
+  'collections.bulk.select': '{name} selecteren',
+  'collections.bulk.cap': {
+    one: '{count} geselecteerd – het maximum waarop je in één keer kunt handelen.',
+    other:
+      '{count} geselecteerd – het maximum waarop je in één keer kunt handelen.',
+  },
+  'collections.bulk.status': 'Status instellen',
+  'collections.bulk.label': 'Label toevoegen',
+  'collections.bulk.noLabels': 'Nog geen labels',
+  'collections.bulk.labelFull': {
+    one: '{count} plaats heeft al het maximale aantal labels. Er is niets gewijzigd.',
+    other:
+      '{count} plaatsen hebben al het maximale aantal labels. Er is niets gewijzigd.',
+  },
+  'collections.bulk.copy': 'Kopiëren naar andere verzamelingen',
+  'collections.bulk.remove': 'Verwijderen',
+  'collections.bulk.clear': 'Selectie wissen',
+  'collections.bulk.removeConfirm': {
+    one: '{count} plaats uit deze verzameling verwijderen? Dit kan niet ongedaan worden gemaakt.',
+    other:
+      '{count} plaatsen uit deze verzameling verwijderen? Dit kan niet ongedaan worden gemaakt.',
+  },
+  'collections.bulk.removeConfirmButton': 'Verwijderen',
+  'collections.bulk.removed': {
+    one: '{count} plaats verwijderd.',
+    other: '{count} plaatsen verwijderd.',
+  },
+  'collections.bulk.statusSet': {
+    one: '{count} plaats ingesteld op {status}.',
+    other: '{count} plaatsen ingesteld op {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    one: '{label} toegevoegd aan {count} plaats.',
+    other: '{label} toegevoegd aan {count} plaatsen.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} plaats past niet meer bij dit filter.',
+    other: '{count} plaatsen passen niet meer bij dit filter.',
+  },
+  'collections.bulk.removeFailed':
+    'We konden deze plaatsen niet verwijderen. Er is niets gewijzigd. Je kunt het opnieuw proberen.',
+  'collections.bulk.statusFailed':
+    'We konden de status niet wijzigen. Er is niets gewijzigd. Je kunt het opnieuw proberen.',
+  'collections.bulk.labelFailed':
+    'We konden het label niet toevoegen. Er is niets gewijzigd. Je kunt het opnieuw proberen.',
+  'collections.bulk.unconfirmed':
+    'We konden het resultaat niet bevestigen. Controleer de verzameling voordat je het opnieuw probeert.',
   'collections.filtered.title': 'Niets past bij dit filter',
   'collections.filtered.body':
     'Kies een andere status of verwijder de labels waarop je filtert.',

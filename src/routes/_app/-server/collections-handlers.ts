@@ -3,7 +3,11 @@ import { foldLabelName } from '#/lib/collections/labels'
 import { AUDIT_ACTIONS, trail } from '#/server/audit/trail'
 import { isUniqueConstraintViolation } from '#/server/repos/context'
 import {
+  BulkLabelFullError,
   CollectionLabelLimitError,
+  addLabelToCollectionPlaces,
+  deleteCollectionPlaces,
+  setCollectionPlacesStatus,
   addCollectionPlace,
   deleteCollectionPlace,
   getCollectionPlace,
@@ -47,6 +51,10 @@ import {
   addFromTripSchema,
   loadPlaceListsSchema,
   savePlaceToCollectionsSchema,
+  setPlacesStatusSchema,
+  addLabelToPlacesSchema,
+  copyPlacesSchema,
+  deletePlacesSchema,
 } from './collections-wire'
 import { readCollectionPage, readCollectionPlace } from './collection-page'
 import { savedPlaceRow } from './collection-rows'
@@ -335,4 +343,64 @@ export async function savePlaceToCollectionsResult(
     fromIds: [collectionPlaceId],
     toCollectionIds: collectionIds,
   })
+}
+
+export async function setPlacesStatusResult(
+  input: z.infer<typeof setPlacesStatusSchema>,
+) {
+  const { collectionPlaceIds, status } = setPlacesStatusSchema.parse(input)
+  const { updated } = await setCollectionPlacesStatus(await appScope(), {
+    ids: collectionPlaceIds,
+    status,
+  })
+  return { updated, status }
+}
+/** A label the places have no room for is an answer, not a failure: nothing was written. */
+export async function addLabelToPlacesResult(
+  input: z.infer<typeof addLabelToPlacesSchema>,
+): Promise<
+  | { ok: true; added: number }
+  | { ok: false; reason: 'labelFull'; places: number }
+> {
+  const { collectionPlaceIds, labelId } = addLabelToPlacesSchema.parse(input)
+  try {
+    const { added } = await addLabelToCollectionPlaces(await appScope(), {
+      ids: collectionPlaceIds,
+      labelId,
+    })
+    return { ok: true, added }
+  } catch (cause) {
+    if (cause instanceof BulkLabelFullError)
+      return { ok: false, reason: 'labelFull', places: cause.places }
+    throw cause
+  }
+}
+export async function copyPlacesResult(
+  input: z.infer<typeof copyPlacesSchema>,
+) {
+  const { collectionPlaceIds, collectionIds } = copyPlacesSchema.parse(input)
+  return copyPlacesToCollections(await appScope(), {
+    fromIds: collectionPlaceIds,
+    toCollectionIds: collectionIds,
+  })
+}
+export async function deletePlacesResult(
+  input: z.infer<typeof deletePlacesSchema>,
+) {
+  const { collectionPlaceIds } = deletePlacesSchema.parse(input)
+  const scope = await appScope()
+  const removed = await deleteCollectionPlaces(scope, {
+    ids: collectionPlaceIds,
+  })
+  // One entry per collection touched, from the counts the writer returned. A count and no name: an
+  // admin reads the trail and cannot read a private collection.
+  for (const { collectionId, count } of removed) {
+    await trail(scope, {
+      action: AUDIT_ACTIONS.COLLECTION_PLACES_REMOVED,
+      entityType: 'collection',
+      entityId: collectionId,
+      metadata: { count },
+    })
+  }
+  return { removed: removed.reduce((total, row) => total + row.count, 0) }
 }

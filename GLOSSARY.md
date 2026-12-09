@@ -94,6 +94,7 @@ A glossary and nothing else. No implementation details, no file paths, no comman
 - **Collection edit draft** - unsaved name, description and colour held in memory for one authenticated user, workspace and collection. Passive dismissal keeps it; Cancel, successful save, confirmed deletion, deliberate departure or loss of access clears it. It has no persistent restore or expiry lifecycle.
 - **Collection label** - a named, coloured label belonging to one collection, used to group its saved places. A place can carry several labels.
 - **Place status** - where a saved place stands: idea, shortlisted, planned, visited or rejected. Anyone who can see the collection may change it.
+- **Place selection** - the saved places a traveller has ticked on a collection screen, up to 100, so that one action (set a status, add a label, copy to other collections, remove) changes all of them or none. Removing needs the collection's owner or a workspace administrator.
 
 - **Setup key** - the shared authenticator secret used for two-factor codes. A proposed key becomes active only after a code from that new key is confirmed. Replacing an active key requires current possession; password alone cannot export it.
 - **Setup code** - a scannable QR representation of the authenticator setup URI. The same setup key remains available as text when the code cannot be drawn or scanned.

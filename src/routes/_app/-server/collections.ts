@@ -19,6 +19,10 @@ import {
   addFromTripSchema,
   loadPlaceListsSchema,
   savePlaceToCollectionsSchema,
+  setPlacesStatusSchema,
+  addLabelToPlacesSchema,
+  copyPlacesSchema,
+  deletePlacesSchema,
 } from './collections-wire'
 import {
   updateCollectionResult,
@@ -41,6 +45,10 @@ import {
   addFromTripResult,
   loadPlaceListsResult,
   savePlaceToCollectionsResult,
+  setPlacesStatusResult,
+  addLabelToPlacesResult,
+  copyPlacesResult,
+  deletePlacesResult,
 } from './collections-handlers'
 
 export const updateCollectionFn = createServerFn({ method: 'POST' })
@@ -103,3 +111,15 @@ export const loadPlaceListsFn = createServerFn({ method: 'GET' })
 export const savePlaceToCollectionsFn = createServerFn({ method: 'POST' })
   .validator(savePlaceToCollectionsSchema)
   .handler(({ data }) => savePlaceToCollectionsResult(data))
+export const setPlacesStatusFn = createServerFn({ method: 'POST' })
+  .validator(setPlacesStatusSchema)
+  .handler(({ data }) => setPlacesStatusResult(data))
+export const addLabelToPlacesFn = createServerFn({ method: 'POST' })
+  .validator(addLabelToPlacesSchema)
+  .handler(({ data }) => addLabelToPlacesResult(data))
+export const copyPlacesFn = createServerFn({ method: 'POST' })
+  .validator(copyPlacesSchema)
+  .handler(({ data }) => copyPlacesResult(data))
+export const deletePlacesFn = createServerFn({ method: 'POST' })
+  .validator(deletePlacesSchema)
+  .handler(({ data }) => deletePlacesResult(data))

@@ -1406,6 +1406,44 @@ const messages = {
   'collections.saveTo.saved': {
     other: '已保存到 {count} 个收藏集。',
   },
+  'collections.bulk.region': '已选地点',
+  'collections.bulk.selected': {
+    other: '已选{count}项',
+  },
+  'collections.bulk.select': '选择{name}',
+  'collections.bulk.cap': {
+    other: '已选{count}项，这是一次最多可操作的数量。',
+  },
+  'collections.bulk.status': '设置状态',
+  'collections.bulk.label': '添加标签',
+  'collections.bulk.noLabels': '还没有标签',
+  'collections.bulk.labelFull': {
+    other: '{count}个地点的标签已达上限。未做任何更改。',
+  },
+  'collections.bulk.copy': '复制到其他收藏集',
+  'collections.bulk.remove': '移除',
+  'collections.bulk.clear': '清除选择',
+  'collections.bulk.removeConfirm': {
+    other: '要将{count}个地点从此收藏集中移除吗？此操作无法撤销。',
+  },
+  'collections.bulk.removeConfirmButton': '移除',
+  'collections.bulk.removed': {
+    other: '已移除{count}个地点。',
+  },
+  'collections.bulk.statusSet': {
+    other: '已将{count}个地点设为{status}。',
+  },
+  'collections.bulk.labelAdded': {
+    other: '已将{label}添加到{count}个地点。',
+  },
+  'collections.bulk.hiddenNow': {
+    other: '{count}个地点不再符合此筛选条件。',
+  },
+  'collections.bulk.removeFailed':
+    '无法移除这些地点。未做任何更改。你可以重试。',
+  'collections.bulk.statusFailed': '无法更改状态。未做任何更改。你可以重试。',
+  'collections.bulk.labelFailed': '无法添加标签。未做任何更改。你可以重试。',
+  'collections.bulk.unconfirmed': '无法确认结果。重试前请检查此收藏集。',
   'collections.filtered.title': '没有符合该筛选的内容',
   'collections.filtered.body': '请选择其他状态，或清除用于筛选的标签。',
   'collections.filtered.reset': '重置筛选',

@@ -1600,6 +1600,58 @@ const messages = {
     one: 'Mentve {count} gyűjteménybe.',
     other: 'Mentve {count} gyűjteménybe.',
   },
+  'collections.bulk.region': 'Kijelölt helyek',
+  'collections.bulk.selected': {
+    one: '{count} kijelölve',
+    other: '{count} kijelölve',
+  },
+  'collections.bulk.select': '{name} kijelölése',
+  'collections.bulk.cap': {
+    one: '{count} kijelölve – ennyi a legtöbb, amin egyszerre műveletet végezhetsz.',
+    other:
+      '{count} kijelölve – ennyi a legtöbb, amin egyszerre műveletet végezhetsz.',
+  },
+  'collections.bulk.status': 'Állapot beállítása',
+  'collections.bulk.label': 'Címke hozzáadása',
+  'collections.bulk.noLabels': 'Még nincs címke',
+  'collections.bulk.labelFull': {
+    one: '{count} hely már a lehető legtöbb címkét viseli. Semmi nem változott.',
+    other:
+      '{count} hely már a lehető legtöbb címkét viseli. Semmi nem változott.',
+  },
+  'collections.bulk.copy': 'Másolás más gyűjteményekbe',
+  'collections.bulk.remove': 'Eltávolítás',
+  'collections.bulk.clear': 'Kijelölés törlése',
+  'collections.bulk.removeConfirm': {
+    one: '{count} hely eltávolítása ebből a gyűjteményből? Ezt nem lehet visszavonni.',
+    other:
+      '{count} hely eltávolítása ebből a gyűjteményből? Ezt nem lehet visszavonni.',
+  },
+  'collections.bulk.removeConfirmButton': 'Eltávolítás',
+  'collections.bulk.removed': {
+    one: '{count} hely eltávolítva.',
+    other: '{count} hely eltávolítva.',
+  },
+  'collections.bulk.statusSet': {
+    one: '{count} hely állapota {status} lett.',
+    other: '{count} hely állapota {status} lett.',
+  },
+  'collections.bulk.labelAdded': {
+    one: '{count} helyhez hozzáadva: {label}.',
+    other: '{count} helyhez hozzáadva: {label}.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} hely már nem felel meg ennek a szűrőnek.',
+    other: '{count} hely már nem felel meg ennek a szűrőnek.',
+  },
+  'collections.bulk.removeFailed':
+    'Nem sikerült eltávolítani ezeket a helyeket. Semmi nem változott. Próbáld újra.',
+  'collections.bulk.statusFailed':
+    'Nem sikerült módosítani az állapotot. Semmi nem változott. Próbáld újra.',
+  'collections.bulk.labelFailed':
+    'Nem sikerült hozzáadni a címkét. Semmi nem változott. Próbáld újra.',
+  'collections.bulk.unconfirmed':
+    'Nem tudtuk megerősíteni az eredményt. Ellenőrizd a gyűjteményt, mielőtt újra próbálkoznál.',
   'collections.filtered.title': 'Erre a szűrőre semmi nem illik',
   'collections.filtered.body':
     'Válassz másik állapotot, vagy töröld azokat a címkéket, amelyekre szűrsz.',
