@@ -9,6 +9,16 @@ import {
   updateLabelSchema,
   deleteLabelSchema,
   setPlaceLabelsSchema,
+  addPlaceSchema,
+  updatePlaceSchema,
+  deletePlaceSchema,
+  loadCollectionPlacesSchema,
+  placeIdSchema,
+  loadTripOptionsSchema,
+  loadTripPlacesSchema,
+  addFromTripSchema,
+  loadPlaceListsSchema,
+  savePlaceToCollectionsSchema,
 } from './collections-wire'
 import {
   updateCollectionResult,
@@ -21,6 +31,16 @@ import {
   updateLabelResult,
   deleteLabelResult,
   setPlaceLabelsResult,
+  addPlaceResult,
+  updatePlaceResult,
+  deletePlaceResult,
+  loadCollectionPlacesResult,
+  loadPlaceResult,
+  loadTripOptionsResult,
+  loadTripPlacesResult,
+  addFromTripResult,
+  loadPlaceListsResult,
+  savePlaceToCollectionsResult,
 } from './collections-handlers'
 
 export const updateCollectionFn = createServerFn({ method: 'POST' })
@@ -53,3 +73,33 @@ export const deleteLabelFn = createServerFn({ method: 'POST' })
 export const setPlaceLabelsFn = createServerFn({ method: 'POST' })
   .validator(setPlaceLabelsSchema)
   .handler(({ data }) => setPlaceLabelsResult(data))
+export const addPlaceFn = createServerFn({ method: 'POST' })
+  .validator(addPlaceSchema)
+  .handler(({ data }) => addPlaceResult(data))
+export const updatePlaceFn = createServerFn({ method: 'POST' })
+  .validator(updatePlaceSchema)
+  .handler(({ data }) => updatePlaceResult(data))
+export const deletePlaceFn = createServerFn({ method: 'POST' })
+  .validator(deletePlaceSchema)
+  .handler(({ data }) => deletePlaceResult(data))
+export const loadCollectionPlacesFn = createServerFn({ method: 'GET' })
+  .validator(loadCollectionPlacesSchema)
+  .handler(({ data }) => loadCollectionPlacesResult(data))
+export const loadPlaceFn = createServerFn({ method: 'GET' })
+  .validator(placeIdSchema)
+  .handler(({ data }) => loadPlaceResult(data))
+export const loadTripOptionsFn = createServerFn({ method: 'GET' })
+  .validator(loadTripOptionsSchema)
+  .handler(({ data }) => loadTripOptionsResult(data))
+export const loadTripPlacesFn = createServerFn({ method: 'GET' })
+  .validator(loadTripPlacesSchema)
+  .handler(({ data }) => loadTripPlacesResult(data))
+export const addFromTripFn = createServerFn({ method: 'POST' })
+  .validator(addFromTripSchema)
+  .handler(({ data }) => addFromTripResult(data))
+export const loadPlaceListsFn = createServerFn({ method: 'GET' })
+  .validator(loadPlaceListsSchema)
+  .handler(({ data }) => loadPlaceListsResult(data))
+export const savePlaceToCollectionsFn = createServerFn({ method: 'POST' })
+  .validator(savePlaceToCollectionsSchema)
+  .handler(({ data }) => savePlaceToCollectionsResult(data))

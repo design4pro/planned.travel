@@ -416,12 +416,51 @@ const messages = {
   'lists.template.error.load': 'Les modèles ne se sont pas chargés',
   'lists.template.empty.title': 'Aucun modèle pour l’instant',
   'lists.template.empty.body':
-    'Enregistre une liste comme modèle dès que tu en as une que tu refarais à l’identique, et elle apparaîtra ici pour chaque voyage à venir.',
+    'Choisissez « {menu} » sur une liste et il sera ici pour chaque futur voyage.',
   'lists.template.applying': 'Application du modèle',
   'lists.template.dialogTitle': 'Partir d’un modèle',
   'lists.template.loading': 'Chargement des modèles',
   'lists.template.apply': 'Appliquer le modèle',
   'lists.template.from': 'Depuis un modèle',
+  'lists.template.save.menu': 'Enregistrer comme modèle',
+  'lists.template.save.title': 'Enregistrer comme modèle',
+  'lists.template.save.disclosure':
+    'Toutes les personnes de votre espace pourront voir ce modèle, y compris son contenu, et en créer une liste.',
+  'lists.template.save.nameLabel': 'Nom du modèle',
+  'lists.template.save.submit': 'Enregistrer le modèle',
+  'lists.template.save.saving': 'Enregistrement du modèle',
+  'lists.template.save.toast': 'Modèle enregistré',
+  'lists.template.save.toastBody':
+    'Enregistré sous « {name} ». Créez-en une liste avec « {from} » sur n’importe quel voyage.',
+  'lists.template.save.toastFailed': 'Le modèle n’a pas été enregistré',
+  'lists.template.save.failed':
+    'Le modèle n’a pas été enregistré. Vérifiez votre connexion et réessayez.',
+  'lists.template.save.forbidden':
+    'Seuls le propriétaire et les éditeurs du voyage peuvent enregistrer ses listes comme modèles.',
+  'lists.template.save.conflict.title':
+    'Votre espace a déjà un modèle nommé « {name} »',
+  'lists.template.save.conflict.body':
+    'Choisissez un autre nom, ou gardez les deux en l’enregistrant sous « {suggested} ».',
+  'lists.template.save.conflict.copy': 'Enregistrer sous « {suggested} »',
+  'lists.template.save.limit.templates':
+    'Votre espace garde au plus {max} modèles. Supprimez-en un que vous n’utilisez plus, puis enregistrez celui-ci.',
+  'lists.template.save.limit.items':
+    'Un modèle contient au plus {max} éléments, et cette liste en a davantage.',
+  'lists.template.delete.label': 'Supprimer « {name} »',
+  'lists.template.delete.title': 'Supprimer « {name} » ?',
+  'lists.template.delete.body': {
+    one: 'Le modèle et son {value} élément sont supprimés pour tous les membres de votre espace. Les listes déjà créées à partir de lui restent intactes. Cette action est irréversible.',
+    many: 'Le modèle et ses {value} éléments sont supprimés pour tous les membres de votre espace. Les listes déjà créées à partir de lui restent intactes. Cette action est irréversible.',
+    other:
+      'Le modèle et ses {value} éléments sont supprimés pour tous les membres de votre espace. Les listes déjà créées à partir de lui restent intactes. Cette action est irréversible.',
+  },
+  'lists.template.delete.confirm': 'Supprimer le modèle',
+  'lists.template.delete.done': '« {name} » a été supprimé.',
+  'lists.template.delete.toastFailed': 'Le modèle n’a pas été supprimé',
+  'lists.template.delete.failed':
+    'Ce modèle n’a pas été supprimé. Vérifiez votre connexion et réessayez.',
+  'lists.template.delete.forbidden':
+    'Seule la personne qui l’a enregistré, ou un administrateur de l’espace, peut supprimer ce modèle.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Non attribué',
@@ -502,6 +541,41 @@ const messages = {
     'Cet ordre n’a pas été enregistré. Les groupes restent comme avant.',
   'lists.group.toast.reorderFailedBody': 'Réessayez dans un instant.',
   'lists.group.toggle': 'Éléments de {name}',
+  'lists.starter.action': 'Ajouter le kit de départ',
+  'lists.starter.preview': {
+    one: 'Documents, vêtements, toilette, technologie et santé. Éléments pour démarrer : {count}.',
+    many: 'Documents, vêtements, toilette, technologie et santé. Éléments pour démarrer : {count}.',
+    other:
+      'Documents, vêtements, toilette, technologie et santé. Éléments pour démarrer : {count}.',
+  },
+  'lists.starter.toast': 'Kit de départ ajouté',
+  'lists.starter.failed':
+    'Le kit de départ n’a pas été ajouté. Rien n’a changé.',
+  'lists.starter.group.documents': 'Documents',
+  'lists.starter.group.clothing': 'Vêtements',
+  'lists.starter.group.toiletries': 'Toilette',
+  'lists.starter.group.tech': 'Technologie',
+  'lists.starter.group.health': 'Santé',
+  'lists.starter.item.passport': 'Passeport ou pièce d’identité',
+  'lists.starter.item.insurance': 'Assurance voyage',
+  'lists.starter.item.tickets': 'Billets et réservations',
+  'lists.starter.item.cards': 'Cartes bancaires et espèces',
+  'lists.starter.item.tshirts': 'T-shirts',
+  'lists.starter.item.underwear': 'Sous-vêtements et chaussettes',
+  'lists.starter.item.jacket': 'Veste',
+  'lists.starter.item.shoes': 'Chaussures confortables',
+  'lists.starter.item.toothbrush': 'Brosse à dents et dentifrice',
+  'lists.starter.item.shampoo': 'Shampooing et savon',
+  'lists.starter.item.deodorant': 'Déodorant',
+  'lists.starter.item.sunscreen': 'Crème solaire',
+  'lists.starter.item.charger': 'Chargeur de téléphone',
+  'lists.starter.item.powerbank': 'Batterie externe',
+  'lists.starter.item.adapter': 'Adaptateur de prise',
+  'lists.starter.item.headphones': 'Écouteurs',
+  'lists.starter.item.medication': 'Médicaments sur ordonnance',
+  'lists.starter.item.firstAid': 'Trousse de premiers secours',
+  'lists.starter.item.painkillers': 'Antidouleurs',
+  'lists.starter.item.sanitizer': 'Gel hydroalcoolique',
   'lists.group.remove.title': 'Supprimer « {name} » ?',
   'lists.group.remove.confirm': 'Supprimer le groupe',
   'lists.group.remove.body': {
@@ -525,7 +599,16 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Transformer en groupes les intertitres de {list}',
   'lists.group.legacy.done':
-    'Vous pouvez maintenant les renommer, les supprimer, les replier et déplacer des éléments de l’un à l’autre.',
+    'Vous pouvez maintenant les renommer, les supprimer, les replier, déplacer des éléments de l’un à l’autre et dire qui les prépare.',
+  'lists.group.people.title': 'Qui le prépare',
+  'lists.group.people.done': 'Terminé',
+  'lists.group.peopleAria':
+    'Choisissez qui prépare {name}, actuellement : {people}',
+  'lists.group.peopleNone': 'Personne pour l’instant',
+  'lists.group.toast.peopleSaved': 'Qui prépare {name} est enregistré',
+  'lists.group.toast.peopleFailed':
+    'Qui le prépare n’a pas été enregistré. Rien n’a changé.',
+  'lists.group.toast.peopleFailedBody': 'Réessayez dans un instant.',
   'lists.group.legacy.ceiling':
     'Avec les groupes déjà présents, ils dépasseraient la limite de {max} groupes.',
   'lists.group.legacy.failed':
@@ -584,7 +667,7 @@ const messages = {
   'lists.item.dialog.body':
     'Tout est facultatif sauf le nom : un poids rend le total des bagages réel, et un groupe place l’élément sous un titre.',
   'lists.template.dialogBody':
-    'Un modèle est une liste que tu as déjà enregistrée. En appliquer un la copie comme nouvelle liste sur ce voyage — l’original reste intact.',
+    'Un modèle est une liste que votre espace a gardée. L’appliquer la copie comme nouvelle liste sur ce voyage — l’original reste intact.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Supprimer « {name} » ?',
@@ -1522,7 +1605,90 @@ const messages = {
   'collections.page.ownerLeft': 'Propriétaire : un ancien membre',
   'collections.empty.title': 'Aucun lieu enregistré pour le moment',
   'collections.empty.body':
-    'Enregistrez un lieu depuis la carte, un autre voyage ou une recommandation pour l’ajouter à cette collection.',
+    'Ajoutez un lieu vous-même, ou ajoutez des lieux depuis l’un de vos voyages.',
+  'collections.fromTrip.button': 'Ajouter depuis un voyage',
+  'collections.fromTrip.title': 'Ajouter des lieux depuis un voyage',
+  'collections.fromTrip.loading': 'Chargement',
+  'collections.fromTrip.tripsLoadFailed':
+    'Nous n’avons pas pu charger vos voyages.',
+  'collections.fromTrip.placesLoadFailed':
+    'Nous n’avons pas pu charger les lieux de ce voyage.',
+  'collections.fromTrip.noTrips':
+    'Vous n’avez pas encore de voyage dont ajouter des lieux.',
+  'collections.fromTrip.tripEmpty':
+    'Ce voyage ne contient aucun lieu à ajouter.',
+  'collections.fromTrip.back': 'Retour aux voyages',
+  'collections.fromTrip.placesTitle': 'Lieux dans {trip}',
+  'collections.fromTrip.alreadyIn': 'Déjà dans cette collection',
+  'collections.fromTrip.addNone': 'Ajouter des lieux',
+  'collections.fromTrip.noneTicked': 'Cochez les lieux à ajouter.',
+  'collections.fromTrip.privateNote':
+    'Ce voyage n’est pas partagé avec votre espace de travail : ses notes et descriptions ne sont donc pas copiées.',
+  'collections.fromTrip.addedNone': 'Aucun lieu n’a été ajouté.',
+  'collections.fromTrip.failed':
+    'Nous n’avons pas pu ajouter ces lieux. Rien n’a été ajouté.',
+  'collections.fromTrip.unconfirmed':
+    'Nous n’avons pas pu confirmer l’ajout des lieux. Vérifiez la collection avant de réessayer.',
+  'collections.saveTo.button': 'Enregistrer dans d’autres collections',
+  'collections.saveTo.title': 'Enregistrer dans d’autres collections',
+  'collections.saveTo.loadFailed':
+    'Nous n’avons pas pu charger vos collections.',
+  'collections.saveTo.empty':
+    'Vous n’avez aucune autre collection où enregistrer ce lieu.',
+  'collections.saveTo.alreadySaved': 'Déjà enregistré',
+  'collections.saveTo.saveNone': 'Enregistrer',
+  'collections.saveTo.noneChecked':
+    'Choisissez les collections où enregistrer.',
+  'collections.saveTo.failed':
+    'Nous n’avons pas pu enregistrer ce lieu. Rien n’a été enregistré.',
+  'collections.saveTo.unconfirmed':
+    'Nous n’avons pas pu confirmer l’enregistrement du lieu. Vérifiez vos collections avant de réessayer.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} lieu',
+    many: '{count} lieux',
+    other: '{count} lieux',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} sélectionné, le maximum à ajouter en une fois',
+    many: '{count} sélectionnés, le maximum à ajouter en une fois',
+    other: '{count} sélectionnés, le maximum à ajouter en une fois',
+  },
+  'collections.fromTrip.footer': {
+    one: '{count} lieu sera ajouté',
+    many: '{count} lieux seront ajoutés',
+    other: '{count} lieux seront ajoutés',
+  },
+  'collections.fromTrip.add': {
+    one: 'Ajouter {count} lieu',
+    many: 'Ajouter {count} lieux',
+    other: 'Ajouter {count} lieux',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} lieu ajouté.',
+    many: '{count} lieux ajoutés.',
+    other: '{count} lieux ajoutés.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} y était déjà.',
+    many: '{count} y étaient déjà.',
+    other: '{count} y étaient déjà.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Un lieu peut être enregistré dans {count} collection au maximum à la fois.',
+    many: 'Un lieu peut être enregistré dans {count} collections au maximum à la fois.',
+    other:
+      'Un lieu peut être enregistré dans {count} collections au maximum à la fois.',
+  },
+  'collections.saveTo.save': {
+    one: 'Enregistrer dans {count} collection',
+    many: 'Enregistrer dans {count} collections',
+    other: 'Enregistrer dans {count} collections',
+  },
+  'collections.saveTo.saved': {
+    one: 'Enregistré dans {count} collection.',
+    many: 'Enregistré dans {count} collections.',
+    other: 'Enregistré dans {count} collections.',
+  },
   'collections.filtered.title': 'Rien ne correspond à ce filtre',
   'collections.filtered.body':
     'Essayez un autre statut ou retirez les étiquettes utilisées pour filtrer.',
@@ -1531,6 +1697,35 @@ const messages = {
     one: 'Lieux enregistrés affichés : {count}',
     many: 'Lieux enregistrés affichés : {count}',
     other: 'Lieux enregistrés affichés : {count}',
+  },
+  'collections.map.label': 'Carte des lieux de cette collection',
+  'collections.map.toggle': 'Carte',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Ajouter une position à {name}',
+  'collections.map.openFailed': 'Nous n’avons pas pu ouvrir ce lieu.',
+  'collections.list.showMore': 'Afficher plus',
+  'collections.list.loading': 'Chargement d’autres lieux',
+  'collections.list.retry': 'Réessayer',
+  'collections.list.loadFailed': 'Nous n’avons pas pu charger d’autres lieux.',
+  'collections.map.empty': {
+    one: 'Lieux sans position pour l’instant : {count}',
+    many: 'Lieux sans position pour l’instant : {count}',
+    other: 'Lieux sans position pour l’instant : {count}',
+  },
+  'collections.map.partial': {
+    one: 'Lieux absents de la carte : {count}',
+    many: 'Lieux absents de la carte : {count}',
+    other: 'Lieux absents de la carte : {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Premières épingles affichées : {count}',
+    many: 'Premières épingles affichées : {count}',
+    other: 'Premières épingles affichées : {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Lieux supplémentaires chargés : {count}',
+    many: 'Lieux supplémentaires chargés : {count}',
+    other: 'Lieux supplémentaires chargés : {count}',
   },
   'collections.filters.statusGroup': 'Filtrer par statut',
   'collections.labels.filterGroup': 'Filtrer par étiquette',
@@ -1630,6 +1825,77 @@ const messages = {
     other: 'Longueur maximale du nom en caractères : {count}',
   },
   'collections.edit.currentColour': 'Couleur actuelle',
+  'collections.discard.title': 'Abandonner vos modifications ?',
+  'collections.discard.confirm': 'Abandonner',
+  'collections.discard.keep': 'Continuer la modification',
+  'collections.add.button': 'Ajouter un lieu',
+  'collections.add.title': 'Ajouter un lieu',
+  'collections.add.name': 'Nom',
+  'collections.add.city': 'Ville',
+  'collections.add.country': 'Pays',
+  'collections.add.address': 'Adresse',
+  'collections.add.website': 'Site web',
+  'collections.add.phone': 'Téléphone',
+  'collections.add.notes': 'Notes',
+  'collections.add.price': 'Prix',
+  'collections.add.currency': 'Devise',
+  'collections.add.position': 'Position (facultatif)',
+  'collections.add.position.hint':
+    'Collez une position depuis une carte : les deux champs se remplissent.',
+  'collections.add.latitude': 'Latitude',
+  'collections.add.longitude': 'Longitude',
+  'collections.add.position.pair':
+    'Saisissez la latitude et la longitude, ou laissez les deux champs vides.',
+  'collections.add.name.required': 'Saisissez un nom.',
+  'collections.add.name.tooLong': {
+    one: 'Utilisez {count} caractères ou moins.',
+    many: 'Utilisez {count} caractères ou moins.',
+    other: 'Utilisez {count} caractères ou moins.',
+  },
+  'collections.add.price.invalid': 'Saisissez un prix valide.',
+  'collections.add.currency.required': 'Choisissez une devise pour ce prix.',
+  'collections.add.website.invalid':
+    'Saisissez une adresse web commençant par https://.',
+  'collections.add.latitude.range':
+    'La latitude doit être comprise entre -90 et 90.',
+  'collections.add.longitude.range':
+    'La longitude doit être comprise entre -180 et 180.',
+  'collections.add.save': 'Enregistrer le lieu',
+  'collections.add.saved': '{name} a été ajouté à cette collection.',
+  'collections.add.failed':
+    'Impossible d’enregistrer ce lieu. Vos saisies sont toujours là.',
+  'collections.add.unconfirmed':
+    'Impossible de confirmer que ce lieu a été enregistré. Vérifiez la collection avant de l’ajouter à nouveau.',
+  'collections.sheet.close': 'Fermer',
+  'collections.sheet.edit': 'Modifier',
+  'collections.sheet.cancelEdit': 'Annuler la modification',
+  'collections.sheet.remove': 'Retirer le lieu',
+  'collections.sheet.removeHint':
+    'Seul {owner} ou un administrateur peut retirer des lieux.',
+  'collections.sheet.removeHintAdminOnly':
+    'Seul un administrateur peut retirer des lieux.',
+  'collections.sheet.save': 'Enregistrer les modifications',
+  'collections.sheet.notes': 'Notes',
+  'collections.sheet.noNotes': 'Aucune note pour l’instant',
+  'collections.sheet.phone': 'Téléphone',
+  'collections.sheet.website': 'Site web',
+  'collections.sheet.savedBy': 'Enregistré par {name}',
+  'collections.sheet.provenance': 'Enregistré depuis {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Enregistré depuis {trip}',
+  'collections.sheet.provenance.unknown': 'Enregistré depuis un voyage',
+  'collections.sheet.saved': 'Modifications enregistrées.',
+  'collections.sheet.failed':
+    'Impossible d’enregistrer vos modifications. Vos saisies sont toujours là.',
+  'collections.sheet.unconfirmed':
+    'Impossible de confirmer que vos modifications ont été enregistrées. Vérifiez le lieu avant de réessayer.',
+  'collections.sheet.removeConfirm':
+    'Retirer {name} de cette collection ? Cette action est irréversible.',
+  'collections.sheet.removeConfirmButton': 'Retirer',
+  'collections.sheet.removed': '{name} a été retiré de cette collection.',
+  'collections.sheet.removeFailed':
+    'Impossible de retirer ce lieu. Rien n’a été modifié.',
+  'collections.sheet.removeUnconfirmed':
+    'Impossible de confirmer que ce lieu a été retiré. Vérifiez la collection.',
   'collections.delete.title': 'Supprimer {name} ?',
   'collections.delete.loading': 'Chargement du contenu de la collection',
   'collections.delete.loadErrorTitle': 'Impossible de vérifier la collection',

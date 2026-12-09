@@ -223,6 +223,10 @@ const messages = {
   'notification.expense.settled.body': '{tripTitle} gezisindeki bakiye ödendi.',
   'notification.list.assigned.title': '{actorName} size bir madde atadı',
   'notification.list.assigned.body': '{tripTitle} gezisinde {title}.',
+  'notification.list.category_assigned.title':
+    '{actorName} sizden {categoryName} grubunu hazırlamanızı istedi',
+  'notification.list.category_assigned.body':
+    '{tripTitle} için {listName} listesinde.',
   'notification.collab.message.title':
     '{actorName}, {tripTitle} gezisine yazdı',
   'notification.collab.message.body': '“{preview}”',

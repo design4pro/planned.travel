@@ -32,7 +32,9 @@ const EN: Catalogue = {
 }
 
 vi.mock('#/server/fns/lists', () => ({
+  setCategoryAssigneesFn: vi.fn(),
   adoptListCategoriesFn: vi.fn(),
+  seedStarterSetFn: vi.fn(),
   deleteListCategoryFn: vi.fn(),
   renameListCategoryFn: vi.fn(),
   createListCategoryFn: vi.fn(),
@@ -49,6 +51,10 @@ vi.mock('#/server/fns/lists', () => ({
   updateListFn: vi.fn(),
   loadListTemplatesFn: vi.fn(),
   applyListTemplateFn: vi.fn(),
+}))
+vi.mock('#/server/fns/list-templates', () => ({
+  saveListAsTemplateFn: vi.fn(),
+  deleteListTemplateFn: vi.fn(),
 }))
 const invalidate = vi.hoisted(() => vi.fn())
 vi.mock('@tanstack/react-router', () => ({

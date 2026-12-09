@@ -171,6 +171,9 @@ const messages = {
   'notification.expense.settled.body': '{tripTitle}里的余额已经付清。',
   'notification.list.assigned.title': '{actorName}给你安排了一项',
   'notification.list.assigned.body': '{tripTitle}里的{title}。',
+  'notification.list.category_assigned.title':
+    '{actorName}请你打包{categoryName}',
+  'notification.list.category_assigned.body': '在{tripTitle}的{listName}中。',
   'notification.collab.message.title': '{actorName}在{tripTitle}里留了言',
   /**
    * The body is entirely a quotation of somebody else's message, and

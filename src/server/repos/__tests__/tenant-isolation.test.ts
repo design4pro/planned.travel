@@ -96,6 +96,8 @@ import {
   createLabel,
   listCollectionsWithCounts,
   getCollection,
+  listCollectionPins,
+  listCollectionPlacePage,
   listCollectionPlaces,
   saveTripPlaceToCollection,
   setCollectionPlaceLabels,
@@ -205,8 +207,10 @@ import {
   packingCategoriesRepository,
   packingCategoryMembersRepository,
   adoptListCategories,
+  seedStarterCategories,
   deleteListCategory,
   renameListCategory,
+  setCategoryAssignees,
   reorderListItems,
   requireTripItems,
   updateListItem,
@@ -217,6 +221,9 @@ import {
   setListItemDone,
   updateList,
   createTemplate,
+  createTemplateFromList,
+  deleteTemplate,
+  MAX_TEMPLATES_PER_WORKSPACE,
   listTemplateItems,
   listTemplates,
   packingItemsRepository,
@@ -1358,6 +1365,12 @@ describe('tenant isolation', () => {
           () => deleteCollectionConfirmed(scope, target.collectionId, 'Forged'),
           () => collectionDeleteSummary(scope, target.collectionId),
           () => requireReadableCollection(scope, target.collectionId),
+          () =>
+            listCollectionPlacePage(scope, {
+              collectionId: target.collectionId,
+            }),
+          () =>
+            listCollectionPins(scope, { collectionId: target.collectionId }),
           () => collectionSharingSummary(scope, target.collectionId),
           () =>
             setCollectionSharing(scope, {
@@ -2053,6 +2066,9 @@ describe('tenant isolation', () => {
         groups: await packingCategoriesRepository.findMany(scope),
         items: await packingItemsRepository.findMany(scope),
       })
+      const starter = [
+        { name: 'Documents', items: [{ name: 'Passport', quantity: 1 }] },
+      ]
       const before = await stored()
 
       const attempts: ReadonlyArray<() => Promise<unknown>> = [
@@ -2061,11 +2077,25 @@ describe('tenant isolation', () => {
         () => adoptListCategories(scope, alpha.tripId, list.id),
         () => adoptListCategories(scope, second.id, alpha.listId),
         () => adoptListCategories(scope, alpha.tripId, beta.listId),
+        // The starter set: a list of another trip, another workspace, or a trip that is not the list's.
+        () => seedStarterCategories(scope, alpha.tripId, list.id, starter),
+        () => seedStarterCategories(scope, second.id, alpha.listId, starter),
+        () => seedStarterCategories(scope, alpha.tripId, beta.listId, starter),
         () => renameListCategory(scope, alpha.tripId, group.id, 'Mine'),
         () =>
           renameListCategory(scope, second.id, alpha.listCategoryId, 'Mine'),
         () =>
           renameListCategory(scope, alpha.tripId, beta.listCategoryId, 'Mine'),
+        // A group's people: a group of another trip, the wrong trip for the group, another workspace.
+        () => setCategoryAssignees(scope, alpha.tripId, group.id, []),
+        () =>
+          setCategoryAssignees(scope, second.id, alpha.listCategoryId, [
+            alpha.tenant.ownerUserId,
+          ]),
+        () =>
+          setCategoryAssignees(scope, alpha.tripId, beta.listCategoryId, [
+            alpha.tenant.ownerUserId,
+          ]),
         () => deleteListCategory(scope, alpha.tripId, group.id),
         () => deleteListCategory(scope, second.id, alpha.listCategoryId),
         () => deleteListCategory(scope, alpha.tripId, beta.listCategoryId),
@@ -2131,6 +2161,28 @@ describe('tenant isolation', () => {
 
     // These writers address a row by id alone, so each attempt is the sequence the server function
     // runs: tie the id to the authorised trip, then write.
+    it('rejects, rather than drops, a member of another trip of the workspace as a group’s person', async () => {
+      const scope = alpha.tenant.scope
+      const second = await createTrip(scope, { title: 'Second trip' })
+      const traveller = await alpha.tenant.addUser('Only on the second trip')
+      await addTripMember(scope, {
+        tripId: second.id,
+        userId: traveller,
+        role: 'editor',
+      })
+      const before = await packingCategoryMembersRepository.findMany(scope)
+      const error = await captureError(() =>
+        setCategoryAssignees(scope, alpha.tripId, alpha.listCategoryId, [
+          alpha.tenant.ownerUserId,
+          traveller,
+        ]),
+      )
+      expect(error).toBeInstanceOf(RepositoryError)
+      expect(await packingCategoryMembersRepository.findMany(scope)).toEqual(
+        before,
+      )
+    })
+
     it('leaves the stored rows alone on update, delete, reset, item delete and tick', async () => {
       const scope = alpha.tenant.scope
       const second = await createTrip(scope, { title: 'Second trip' })
@@ -8067,6 +8119,67 @@ describe('tenant isolation', () => {
           beta.templateId,
         ),
       ).toEqual(untouched)
+    })
+
+    it('refuses to save another workspace’s list as a template, writing nothing', async () => {
+      const before = (await listTemplates(alpha.tenant.scope)).length
+      const beforeBeta = (await listTemplates(beta.tenant.scope)).length
+
+      const error = await captureError(() =>
+        createTemplateFromList(alpha.tenant.scope, beta.listId),
+      )
+
+      expect(error).toBeInstanceOf(NotFoundError)
+      expect((await listTemplates(alpha.tenant.scope)).length).toBe(before)
+      expect((await listTemplates(beta.tenant.scope)).length).toBe(beforeBeta)
+    })
+
+    it('never returns, in one workspace, a template written for the other', async () => {
+      const saved = await createTemplate(beta.tenant.scope, {
+        name: 'Beta only',
+      })
+
+      expect(
+        (await listTemplates(alpha.tenant.scope)).map((row) => row.id),
+      ).not.toContain(saved.id)
+    })
+
+    it('does not count another workspace’s templates against the limit', async () => {
+      const before = (await listTemplates(alpha.tenant.scope)).length
+      for (
+        let index = (await listTemplates(beta.tenant.scope)).length;
+        index < MAX_TEMPLATES_PER_WORKSPACE;
+        index += 1
+      ) {
+        await createTemplate(beta.tenant.scope, {
+          name: `Beta filler ${index}`,
+        })
+      }
+
+      await createTemplate(alpha.tenant.scope, { name: 'Alpha still saves' })
+
+      expect((await listTemplates(alpha.tenant.scope)).length).toBe(before + 1)
+    })
+
+    it('does not find another workspace’s template to delete, leaving its rows', async () => {
+      const items = (
+        await listTemplateItems(beta.tenant.scope, beta.templateId)
+      ).length
+
+      const error = await captureError(() =>
+        deleteTemplate(alpha.tenant.scope, beta.templateId),
+      )
+
+      expect(error).toBeInstanceOf(NotFoundError)
+      expect(
+        await packingTemplatesRepository.findById(
+          beta.tenant.scope,
+          beta.templateId,
+        ),
+      ).not.toBeNull()
+      expect(
+        (await listTemplateItems(beta.tenant.scope, beta.templateId)).length,
+      ).toBe(items)
     })
   })
 

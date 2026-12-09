@@ -4,6 +4,11 @@ import { AUDIT_ACTIONS, trail } from '#/server/audit/trail'
 import { isUniqueConstraintViolation } from '#/server/repos/context'
 import {
   CollectionLabelLimitError,
+  addCollectionPlace,
+  deleteCollectionPlace,
+  getCollectionPlace,
+  listCollectionPlaceProvenance,
+  updateCollectionPlace,
   collectionSharingSummary,
   setCollectionSharing,
   createLabel,
@@ -15,6 +20,11 @@ import {
   deleteCollectionConfirmed,
   setCollectionPlaceStatus,
   updateCollection,
+  copyPlacesToCollections,
+  listPlaceLists,
+  listTripOptions,
+  listTripPlacesForSaving,
+  saveTripPlacesToCollection,
 } from '#/server/repos/collections'
 import { appScope } from './context'
 import {
@@ -27,7 +37,20 @@ import {
   updateLabelSchema,
   deleteLabelSchema,
   setPlaceLabelsSchema,
+  addPlaceSchema,
+  updatePlaceSchema,
+  deletePlaceSchema,
+  loadCollectionPlacesSchema,
+  placeIdSchema,
+  loadTripOptionsSchema,
+  loadTripPlacesSchema,
+  addFromTripSchema,
+  loadPlaceListsSchema,
+  savePlaceToCollectionsSchema,
 } from './collections-wire'
+import { readCollectionPage, readCollectionPlace } from './collection-page'
+import { savedPlaceRow } from './collection-rows'
+import type { SavedPlaceRow } from './collection-rows'
 import type { CollectionLabel } from '#/server/db/types'
 import type { LabelResult } from '#/components/collections/label-types'
 
@@ -178,4 +201,138 @@ export async function setPlaceLabelsResult(
       labelIds,
     ),
   }
+}
+
+type PlaceFields = Omit<z.infer<typeof addPlaceSchema>, 'collectionId' | 'name'>
+
+/** A blank text becomes `null` (clears the column); a field left out stays out. */
+function placeColumns(values: PlaceFields) {
+  const text = (value: string | undefined) =>
+    value === undefined ? undefined : value === '' ? null : value
+  return {
+    city: text(values.city),
+    countryCode: text(values.countryCode),
+    address: text(values.address),
+    website: text(values.website),
+    phone: text(values.phone),
+    notes: text(values.notes),
+    priceMinor: values.priceMinor,
+    currency: text(values.currency),
+    lat: values.lat,
+    lng: values.lng,
+  }
+}
+
+async function readPlaceRow(
+  scope: Awaited<ReturnType<typeof appScope>>,
+  collectionPlaceId: string,
+): Promise<SavedPlaceRow> {
+  const stored = await getCollectionPlace(scope, collectionPlaceId)
+  if (stored === null) throw new Error('The saved place disappeared.')
+  const provenance = await listCollectionPlaceProvenance(scope, [stored])
+  return savedPlaceRow(stored, provenance.get(stored.id) ?? null)
+}
+
+export async function addPlaceResult(
+  input: z.infer<typeof addPlaceSchema>,
+): Promise<SavedPlaceRow> {
+  const { collectionId, name, ...fields } = addPlaceSchema.parse(input)
+  const scope = await appScope()
+  const created = await addCollectionPlace(scope, {
+    collectionId,
+    name,
+    ...definedColumns(placeColumns(fields)),
+  })
+  return readPlaceRow(scope, created.id)
+}
+export async function updatePlaceResult(
+  input: z.infer<typeof updatePlaceSchema>,
+): Promise<SavedPlaceRow> {
+  const { collectionPlaceId, name, ...fields } = updatePlaceSchema.parse(input)
+  const scope = await appScope()
+  await updateCollectionPlace(scope, collectionPlaceId, {
+    ...(name === undefined ? {} : { name }),
+    ...definedColumns(placeColumns(fields)),
+  })
+  return readPlaceRow(scope, collectionPlaceId)
+}
+export async function deletePlaceResult(
+  input: z.infer<typeof deletePlaceSchema>,
+) {
+  const { collectionPlaceId } = deletePlaceSchema.parse(input)
+  const scope = await appScope()
+  const stored = await getCollectionPlace(scope, collectionPlaceId)
+  await deleteCollectionPlace(scope, collectionPlaceId)
+  if (stored !== null) {
+    // Ids and a count only: an admin reads the trail and cannot read a private collection.
+    await trail(scope, {
+      action: AUDIT_ACTIONS.COLLECTION_PLACES_REMOVED,
+      entityType: 'collection',
+      entityId: stored.collectionId,
+      metadata: { count: 1 },
+    })
+  }
+  return { ok: true, collectionId: stored?.collectionId ?? null }
+}
+
+function definedColumns<T extends Record<string, unknown>>(columns: T) {
+  return Object.fromEntries(
+    Object.entries(columns).filter(([, value]) => value !== undefined),
+  ) as { [K in keyof T]?: Exclude<T[K], undefined> }
+}
+
+export async function loadCollectionPlacesResult(
+  input: z.infer<typeof loadCollectionPlacesSchema>,
+) {
+  const { labels, ...values } = loadCollectionPlacesSchema.parse(input)
+  const scope = await appScope()
+  // The labels of this collection only: an id that is not one narrows nothing, as the loader's does.
+  const known = new Set(
+    (await listLabels(scope, values.collectionId)).map((row) => row.id),
+  )
+  return readCollectionPage(scope, {
+    ...values,
+    labelIds: (labels ?? []).filter((id) => known.has(id)),
+  })
+}
+export async function loadPlaceResult(input: z.infer<typeof placeIdSchema>) {
+  const { collectionPlaceId } = placeIdSchema.parse(input)
+  return readCollectionPlace(await appScope(), collectionPlaceId)
+}
+
+export async function loadTripOptionsResult(
+  input: z.infer<typeof loadTripOptionsSchema>,
+) {
+  loadTripOptionsSchema.parse(input)
+  return { trips: await listTripOptions(await appScope()) }
+}
+export async function loadTripPlacesResult(
+  input: z.infer<typeof loadTripPlacesSchema>,
+) {
+  return listTripPlacesForSaving(
+    await appScope(),
+    loadTripPlacesSchema.parse(input),
+  )
+}
+export async function addFromTripResult(
+  input: z.infer<typeof addFromTripSchema>,
+) {
+  const values = addFromTripSchema.parse(input)
+  return saveTripPlacesToCollection(await appScope(), values)
+}
+export async function loadPlaceListsResult(
+  input: z.infer<typeof loadPlaceListsSchema>,
+) {
+  const { collectionPlaceId } = loadPlaceListsSchema.parse(input)
+  return listPlaceLists(await appScope(), collectionPlaceId)
+}
+export async function savePlaceToCollectionsResult(
+  input: z.infer<typeof savePlaceToCollectionsSchema>,
+) {
+  const { collectionPlaceId, collectionIds } =
+    savePlaceToCollectionsSchema.parse(input)
+  return copyPlacesToCollections(await appScope(), {
+    fromIds: [collectionPlaceId],
+    toCollectionIds: collectionIds,
+  })
 }

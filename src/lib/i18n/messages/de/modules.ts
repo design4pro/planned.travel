@@ -409,12 +409,50 @@ const messages = {
   'lists.template.error.load': 'Die Vorlagen wurden nicht geladen',
   'lists.template.empty.title': 'Noch keine Vorlagen',
   'lists.template.empty.body':
-    'Speichere eine Liste als Vorlage, sobald du eine hast, die du wieder so bauen würdest — dann steht sie hier für jede künftige Reise.',
+    'Wähle in einer Liste „{menu}“, und sie steht hier für jede künftige Reise bereit.',
   'lists.template.applying': 'Vorlage wird angewendet',
   'lists.template.dialogTitle': 'Mit einer Vorlage beginnen',
   'lists.template.loading': 'Vorlagen werden geladen',
   'lists.template.apply': 'Vorlage anwenden',
   'lists.template.from': 'Aus einer Vorlage',
+  'lists.template.save.menu': 'Als Vorlage speichern',
+  'lists.template.save.title': 'Als Vorlage speichern',
+  'lists.template.save.disclosure':
+    'Alle in deinem Arbeitsbereich können diese Vorlage samt Inhalt sehen und daraus eine Liste starten.',
+  'lists.template.save.nameLabel': 'Name der Vorlage',
+  'lists.template.save.submit': 'Vorlage speichern',
+  'lists.template.save.saving': 'Vorlage wird gespeichert',
+  'lists.template.save.toast': 'Vorlage gespeichert',
+  'lists.template.save.toastBody':
+    'Gespeichert als „{name}“. Starte auf jeder Reise mit „{from}“ eine Liste daraus.',
+  'lists.template.save.toastFailed': 'Die Vorlage wurde nicht gespeichert',
+  'lists.template.save.failed':
+    'Die Vorlage wurde nicht gespeichert. Prüfe deine Verbindung und versuche es erneut.',
+  'lists.template.save.forbidden':
+    'Nur wer die Reise besitzt oder bearbeiten darf, kann ihre Listen als Vorlagen speichern.',
+  'lists.template.save.conflict.title':
+    'Dein Arbeitsbereich hat bereits eine Vorlage namens „{name}“',
+  'lists.template.save.conflict.body':
+    'Wähle einen anderen Namen oder behalte beide, indem du diese als „{suggested}“ speicherst.',
+  'lists.template.save.conflict.copy': 'Als „{suggested}“ speichern',
+  'lists.template.save.limit.templates':
+    'Dein Arbeitsbereich behält höchstens {max} Vorlagen. Lösche eine, die du nicht mehr brauchst, und speichere dann diese.',
+  'lists.template.save.limit.items':
+    'Eine Vorlage enthält höchstens {max} Einträge, und diese Liste hat mehr.',
+  'lists.template.delete.label': '„{name}“ löschen',
+  'lists.template.delete.title': '„{name}“ löschen?',
+  'lists.template.delete.body': {
+    one: 'Die Vorlage und ihr {value} Eintrag werden für alle in deinem Arbeitsbereich entfernt. Bereits daraus erstellte Listen bleiben unverändert. Das lässt sich nicht rückgängig machen.',
+    other:
+      'Die Vorlage und ihre {value} Einträge werden für alle in deinem Arbeitsbereich entfernt. Bereits daraus erstellte Listen bleiben unverändert. Das lässt sich nicht rückgängig machen.',
+  },
+  'lists.template.delete.confirm': 'Vorlage löschen',
+  'lists.template.delete.done': '„{name}“ gelöscht.',
+  'lists.template.delete.toastFailed': 'Die Vorlage wurde nicht gelöscht',
+  'lists.template.delete.failed':
+    'Diese Vorlage wurde nicht gelöscht. Prüfe deine Verbindung und versuche es erneut.',
+  'lists.template.delete.forbidden':
+    'Nur wer die Vorlage gespeichert hat oder ein Administrator des Arbeitsbereichs kann sie löschen.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Nicht zugewiesen',
@@ -499,6 +537,40 @@ const messages = {
     'Die Reihenfolge wurde nicht gespeichert. Die Gruppen sind wie vorher.',
   'lists.group.toast.reorderFailedBody': 'Versuch es gleich noch einmal.',
   'lists.group.toggle': 'Einträge in {name}',
+  'lists.starter.action': 'Starterset hinzufügen',
+  'lists.starter.preview': {
+    one: 'Dokumente, Kleidung, Kulturbeutel, Technik und Gesundheit. Einträge zum Start: {count}.',
+    other:
+      'Dokumente, Kleidung, Kulturbeutel, Technik und Gesundheit. Einträge zum Start: {count}.',
+  },
+  'lists.starter.toast': 'Starterset hinzugefügt',
+  'lists.starter.failed':
+    'Das Starterset wurde nicht hinzugefügt. Nichts hat sich geändert.',
+  'lists.starter.group.documents': 'Dokumente',
+  'lists.starter.group.clothing': 'Kleidung',
+  'lists.starter.group.toiletries': 'Kulturbeutel',
+  'lists.starter.group.tech': 'Technik',
+  'lists.starter.group.health': 'Gesundheit',
+  'lists.starter.item.passport': 'Reisepass oder Ausweis',
+  'lists.starter.item.insurance': 'Reiseversicherung',
+  'lists.starter.item.tickets': 'Tickets und Buchungen',
+  'lists.starter.item.cards': 'Bankkarten und Bargeld',
+  'lists.starter.item.tshirts': 'T-Shirts',
+  'lists.starter.item.underwear': 'Unterwäsche und Socken',
+  'lists.starter.item.jacket': 'Jacke',
+  'lists.starter.item.shoes': 'Bequeme Schuhe',
+  'lists.starter.item.toothbrush': 'Zahnbürste und Zahnpasta',
+  'lists.starter.item.shampoo': 'Shampoo und Seife',
+  'lists.starter.item.deodorant': 'Deo',
+  'lists.starter.item.sunscreen': 'Sonnencreme',
+  'lists.starter.item.charger': 'Handy-Ladegerät',
+  'lists.starter.item.powerbank': 'Powerbank',
+  'lists.starter.item.adapter': 'Reiseadapter',
+  'lists.starter.item.headphones': 'Kopfhörer',
+  'lists.starter.item.medication': 'Verschreibungspflichtige Medikamente',
+  'lists.starter.item.firstAid': 'Erste-Hilfe-Set',
+  'lists.starter.item.painkillers': 'Schmerzmittel',
+  'lists.starter.item.sanitizer': 'Desinfektionsgel',
   'lists.group.remove.title': '„{name}“ löschen?',
   'lists.group.remove.confirm': 'Gruppe löschen',
   'lists.group.remove.body': {
@@ -520,7 +592,15 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Überschriften in {list} in Gruppen umwandeln',
   'lists.group.legacy.done':
-    'Jetzt kannst du sie umbenennen, löschen, einklappen und Einträge zwischen ihnen verschieben.',
+    'Jetzt kannst du sie umbenennen, löschen, einklappen, Einträge zwischen ihnen verschieben und festlegen, wer sie packt.',
+  'lists.group.people.title': 'Wer packt',
+  'lists.group.people.done': 'Fertig',
+  'lists.group.peopleAria': 'Wähle, wer {name} packt, aktuell: {people}',
+  'lists.group.peopleNone': 'Noch niemand',
+  'lists.group.toast.peopleSaved': 'Gespeichert, wer {name} packt',
+  'lists.group.toast.peopleFailed':
+    'Wer packt, wurde nicht gespeichert. Nichts hat sich geändert.',
+  'lists.group.toast.peopleFailedBody': 'Versuch es gleich noch einmal.',
   'lists.group.legacy.ceiling':
     'Zusammen mit den vorhandenen Gruppen würden diese die Grenze von {max} Gruppen überschreiten.',
   'lists.group.legacy.failed':
@@ -575,7 +655,7 @@ const messages = {
   'lists.item.dialog.body':
     'Alles außer dem Namen ist optional — ein Gewicht macht die Packsumme echt, und eine Gruppe stellt den Eintrag unter eine Überschrift.',
   'lists.template.dialogBody':
-    'Eine Vorlage ist eine Liste, die du schon gespeichert hast. Sie anzuwenden kopiert sie als neue Liste auf diese Reise — das Original bleibt unberührt.',
+    'Eine Vorlage ist eine Liste, die dein Arbeitsbereich aufbewahrt hat. Sie anzuwenden kopiert sie als neue Liste auf diese Reise — das Original bleibt unberührt.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': '„{name}“ entfernen?',
@@ -1471,7 +1551,81 @@ const messages = {
   'collections.page.ownerLeft': 'Eigentümer: ein ehemaliges Mitglied',
   'collections.empty.title': 'Hier sind noch keine Orte gespeichert',
   'collections.empty.body':
-    'Speichere einen Ort von der Karte, aus einer anderen Reise oder aus einer Empfehlung in dieser Sammlung.',
+    'Füge selbst einen Ort hinzu oder übernimm Orte aus einer deiner Reisen.',
+  'collections.fromTrip.button': 'Aus einer Reise hinzufügen',
+  'collections.fromTrip.title': 'Orte aus einer Reise hinzufügen',
+  'collections.fromTrip.loading': 'Wird geladen',
+  'collections.fromTrip.tripsLoadFailed':
+    'Wir konnten deine Reisen nicht laden.',
+  'collections.fromTrip.placesLoadFailed':
+    'Wir konnten die Orte dieser Reise nicht laden.',
+  'collections.fromTrip.noTrips':
+    'Du hast noch keine Reisen, aus denen du Orte hinzufügen kannst.',
+  'collections.fromTrip.tripEmpty':
+    'Diese Reise hat keine Orte zum Hinzufügen.',
+  'collections.fromTrip.back': 'Zurück zu den Reisen',
+  'collections.fromTrip.placesTitle': 'Orte in {trip}',
+  'collections.fromTrip.alreadyIn': 'Schon in dieser Sammlung',
+  'collections.fromTrip.addNone': 'Orte hinzufügen',
+  'collections.fromTrip.noneTicked':
+    'Wähle die Orte aus, die du hinzufügen möchtest.',
+  'collections.fromTrip.privateNote':
+    'Diese Reise ist nicht für deinen Arbeitsbereich freigegeben, daher werden ihre Notizen und Beschreibungen nicht mitkopiert.',
+  'collections.fromTrip.addedNone': 'Es wurden keine Orte hinzugefügt.',
+  'collections.fromTrip.failed':
+    'Wir konnten diese Orte nicht hinzufügen. Es wurde nichts hinzugefügt.',
+  'collections.fromTrip.unconfirmed':
+    'Wir konnten nicht bestätigen, dass die Orte hinzugefügt wurden. Prüfe die Sammlung, bevor du es erneut versuchst.',
+  'collections.saveTo.button': 'In andere Sammlungen speichern',
+  'collections.saveTo.title': 'In andere Sammlungen speichern',
+  'collections.saveTo.loadFailed': 'Wir konnten deine Sammlungen nicht laden.',
+  'collections.saveTo.empty':
+    'Du hast keine andere Sammlung, in der du diesen Ort speichern kannst.',
+  'collections.saveTo.alreadySaved': 'Bereits gespeichert',
+  'collections.saveTo.saveNone': 'Speichern',
+  'collections.saveTo.noneChecked':
+    'Wähle die Sammlungen aus, in denen du speichern möchtest.',
+  'collections.saveTo.failed':
+    'Wir konnten diesen Ort nicht speichern. Es wurde nichts gespeichert.',
+  'collections.saveTo.unconfirmed':
+    'Wir konnten nicht bestätigen, dass der Ort gespeichert wurde. Prüfe deine Sammlungen, bevor du es erneut versuchst.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} Ort',
+    other: '{count} Orte',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} ausgewählt, mehr kannst du nicht auf einmal hinzufügen',
+    other: '{count} ausgewählt, mehr kannst du nicht auf einmal hinzufügen',
+  },
+  'collections.fromTrip.footer': {
+    one: '{count} Ort wird hinzugefügt',
+    other: '{count} Orte werden hinzugefügt',
+  },
+  'collections.fromTrip.add': {
+    one: '{count} Ort hinzufügen',
+    other: '{count} Orte hinzufügen',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} Ort hinzugefügt.',
+    other: '{count} Orte hinzugefügt.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} war schon vorhanden.',
+    other: '{count} waren schon vorhanden.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Ein Ort kann gleichzeitig in höchstens {count} Sammlung gespeichert werden.',
+    other:
+      'Ein Ort kann gleichzeitig in höchstens {count} Sammlungen gespeichert werden.',
+  },
+  'collections.saveTo.save': {
+    one: 'In {count} Sammlung speichern',
+    other: 'In {count} Sammlungen speichern',
+  },
+  'collections.saveTo.saved': {
+    one: 'In {count} Sammlung gespeichert.',
+    other: 'In {count} Sammlungen gespeichert.',
+  },
   'collections.filtered.title': 'Zu diesem Filter passt nichts',
   'collections.filtered.body':
     'Wähle einen anderen Status oder entferne die Etiketten, nach denen du filterst.',
@@ -1479,6 +1633,31 @@ const messages = {
   'collections.filtered.showing': {
     one: 'Angezeigte gespeicherte Orte: {count}',
     other: 'Angezeigte gespeicherte Orte: {count}',
+  },
+  'collections.map.label': 'Karte der Orte in dieser Sammlung',
+  'collections.map.toggle': 'Karte',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Position für {name} hinzufügen',
+  'collections.map.openFailed': 'Wir konnten diesen Ort nicht öffnen.',
+  'collections.list.showMore': 'Mehr anzeigen',
+  'collections.list.loading': 'Weitere Orte werden geladen',
+  'collections.list.retry': 'Erneut versuchen',
+  'collections.list.loadFailed': 'Wir konnten keine weiteren Orte laden.',
+  'collections.map.empty': {
+    one: 'Orte ohne Position: {count}',
+    other: 'Orte ohne Position: {count}',
+  },
+  'collections.map.partial': {
+    one: 'Orte nicht auf der Karte: {count}',
+    other: 'Orte nicht auf der Karte: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Erste angezeigte Pins: {count}',
+    other: 'Erste angezeigte Pins: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Weitere geladene Orte: {count}',
+    other: 'Weitere geladene Orte: {count}',
   },
   'collections.filters.statusGroup': 'Nach Status filtern',
   'collections.labels.filterGroup': 'Nach Etikett filtern',
@@ -1570,6 +1749,75 @@ const messages = {
     other: 'Maximale Namenslänge in Zeichen: {count}',
   },
   'collections.edit.currentColour': 'Aktuelle Farbe',
+  'collections.discard.title': 'Änderungen verwerfen?',
+  'collections.discard.confirm': 'Verwerfen',
+  'collections.discard.keep': 'Weiter bearbeiten',
+  'collections.add.button': 'Ort hinzufügen',
+  'collections.add.title': 'Ort hinzufügen',
+  'collections.add.name': 'Name',
+  'collections.add.city': 'Stadt',
+  'collections.add.country': 'Land',
+  'collections.add.address': 'Adresse',
+  'collections.add.website': 'Website',
+  'collections.add.phone': 'Telefon',
+  'collections.add.notes': 'Notizen',
+  'collections.add.price': 'Preis',
+  'collections.add.currency': 'Währung',
+  'collections.add.position': 'Position (optional)',
+  'collections.add.position.hint':
+    'Position aus einer Karte einfügen: Beide Felder werden ausgefüllt.',
+  'collections.add.latitude': 'Breitengrad',
+  'collections.add.longitude': 'Längengrad',
+  'collections.add.position.pair':
+    'Gib Breiten- und Längengrad an oder lass beide leer.',
+  'collections.add.name.required': 'Gib einen Namen ein.',
+  'collections.add.name.tooLong': {
+    one: 'Verwende höchstens {count} Zeichen.',
+    other: 'Verwende höchstens {count} Zeichen.',
+  },
+  'collections.add.price.invalid': 'Gib einen gültigen Preis ein.',
+  'collections.add.currency.required': 'Wähle eine Währung für diesen Preis.',
+  'collections.add.website.invalid':
+    'Gib eine Webadresse ein, die mit https:// beginnt.',
+  'collections.add.latitude.range':
+    'Der Breitengrad muss zwischen -90 und 90 liegen.',
+  'collections.add.longitude.range':
+    'Der Längengrad muss zwischen -180 und 180 liegen.',
+  'collections.add.save': 'Ort speichern',
+  'collections.add.saved': '{name} wurde zu dieser Sammlung hinzugefügt.',
+  'collections.add.failed':
+    'Wir konnten diesen Ort nicht speichern. Deine Eingaben sind noch da.',
+  'collections.add.unconfirmed':
+    'Wir konnten nicht bestätigen, dass dieser Ort gespeichert wurde. Prüfe die Sammlung, bevor du ihn erneut hinzufügst.',
+  'collections.sheet.close': 'Schließen',
+  'collections.sheet.edit': 'Bearbeiten',
+  'collections.sheet.cancelEdit': 'Bearbeiten abbrechen',
+  'collections.sheet.remove': 'Ort entfernen',
+  'collections.sheet.removeHint':
+    'Nur {owner} oder ein Admin kann Orte entfernen.',
+  'collections.sheet.removeHintAdminOnly': 'Nur ein Admin kann Orte entfernen.',
+  'collections.sheet.save': 'Änderungen speichern',
+  'collections.sheet.notes': 'Notizen',
+  'collections.sheet.noNotes': 'Noch keine Notizen',
+  'collections.sheet.phone': 'Telefon',
+  'collections.sheet.website': 'Website',
+  'collections.sheet.savedBy': 'Gespeichert von {name}',
+  'collections.sheet.provenance': 'Gespeichert aus {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Gespeichert aus {trip}',
+  'collections.sheet.provenance.unknown': 'Aus einer Reise gespeichert',
+  'collections.sheet.saved': 'Änderungen gespeichert.',
+  'collections.sheet.failed':
+    'Wir konnten deine Änderungen nicht speichern. Deine Eingaben sind noch da.',
+  'collections.sheet.unconfirmed':
+    'Wir konnten nicht bestätigen, dass deine Änderungen gespeichert wurden. Prüfe den Ort, bevor du es erneut versuchst.',
+  'collections.sheet.removeConfirm':
+    '{name} aus dieser Sammlung entfernen? Das lässt sich nicht rückgängig machen.',
+  'collections.sheet.removeConfirmButton': 'Entfernen',
+  'collections.sheet.removed': '{name} wurde aus dieser Sammlung entfernt.',
+  'collections.sheet.removeFailed':
+    'Wir konnten diesen Ort nicht entfernen. Es wurde nichts geändert.',
+  'collections.sheet.removeUnconfirmed':
+    'Wir konnten nicht bestätigen, dass dieser Ort entfernt wurde. Prüfe die Sammlung.',
   'collections.delete.title': '{name} löschen?',
   'collections.delete.loading': 'Inhalt der Sammlung wird geladen',
   'collections.delete.loadErrorTitle': 'Sammlung konnte nicht geprüft werden',
