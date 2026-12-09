@@ -89,6 +89,8 @@ const messages = {
   'combobox.search': 'Hledat',
   'combobox.empty': 'Žádné výsledky',
   'combobox.clear': 'Zrušit výběr',
+  'combobox.remove': 'Odebrat {label}',
+  'combobox.removed': '{label} odebrán',
 
   /* --------------------------------------------------------- date picker */
   'datePicker.placeholder': 'Zvolte datum',

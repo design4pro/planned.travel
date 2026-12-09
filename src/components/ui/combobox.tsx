@@ -2,7 +2,12 @@ import * as React from 'react'
 import { Check, ChevronsUpDown, Search, X } from 'lucide-react'
 
 import { cn } from '#/lib/cn'
-import { Popover, PopoverContent, PopoverTrigger } from './popover'
+import {
+  Popover,
+  PopoverAnchor,
+  PopoverContent,
+  PopoverTrigger,
+} from './popover'
 import { Spinner } from './spinner'
 import { useFieldControl } from './field'
 import { useUiCopy } from './copy'
@@ -602,9 +607,41 @@ export const MultiCombobox = React.forwardRef<
       () => setOpen(false),
     )
 
+    const [removedMessage, setRemovedMessage] = React.useState('')
+    const triggerRef = React.useRef<HTMLButtonElement | null>(null)
+    const removeRefs = React.useRef(new Map<string, HTMLButtonElement>())
+    /** Where focus goes once a removed tag has left the DOM. */
+    const focusAfter = React.useRef<string | 'trigger' | null>(null)
+    const shown = chosen.slice(0, maxVisibleTags)
+
+    React.useEffect(() => {
+      const target = focusAfter.current
+      if (target === null) return
+      focusAfter.current = null
+      if (target === 'trigger') triggerRef.current?.focus()
+      else removeRefs.current.get(target)?.focus()
+    }, [selected])
+
+    const announceRemoval = (optionValue: string) => {
+      const option = options.find((entry) => entry.value === optionValue)
+      if (option) {
+        setRemovedMessage(t('ui.combobox.removed', { label: option.label }))
+      }
+    }
+
+    const removeTag = (optionValue: string) => {
+      const at = shown.findIndex((option) => option.value === optionValue)
+      const neighbour = shown[at + 1] ?? shown[at - 1]
+      focusAfter.current = neighbour?.value ?? 'trigger'
+      announceRemoval(optionValue)
+      setSelected(selected.filter((entry) => entry !== optionValue))
+    }
+
     const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
       if (event.key === 'Backspace' && query === '' && selected.length > 0) {
         event.preventDefault()
+        const last = selected[selected.length - 1]!
+        announceRemoval(last)
         setSelected(selected.slice(0, -1))
         return
       }
@@ -622,48 +659,97 @@ export const MultiCombobox = React.forwardRef<
           }
         }}
       >
-        <PopoverTrigger asChild>
-          <button
-            ref={ref}
-            type="button"
-            aria-label={ariaLabel}
+        <PopoverAnchor asChild>
+          <div
+            data-state={open ? 'open' : 'closed'}
+            aria-invalid={field['aria-invalid']}
             className={cn(
-              triggerClasses,
-              'h-auto min-h-10 flex-wrap gap-1.5 px-2 py-1.5',
+              'flex w-full min-w-0 flex-wrap items-center gap-1.5 rounded-md border border-edge-strong bg-surface px-2 py-1.5 text-start text-ink',
+              'min-h-10',
               size === 'sm' && 'min-h-8',
               size === 'lg' && 'min-h-12',
+              transitionBase,
+              'hover:border-ink-4 focus-within:border-brand data-[state=open]:border-brand',
+              field.disabled &&
+                'cursor-not-allowed bg-surface-2 text-ink-4 hover:border-edge-strong',
+              'aria-[invalid=true]:border-danger',
               className,
             )}
-            {...field}
           >
-            {chosen.length === 0 ? (
-              <span className="px-1 text-label text-ink-4">
-                {placeholder ?? t('ui.select.placeholder')}
-              </span>
-            ) : (
-              <>
-                {chosen.slice(0, maxVisibleTags).map((option) => (
-                  <span
+            {shown.length > 0 ? (
+              <ul className="contents">
+                {shown.map((option) => (
+                  <li
                     key={option.value}
-                    className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2 py-0.5 text-caption font-medium text-ink-2"
+                    className="inline-flex min-w-0 max-w-full items-center gap-0.5 rounded-full bg-surface-2 ps-2 text-caption font-medium text-ink-2"
                   >
-                    {option.label}
-                  </span>
+                    <span
+                      className="min-w-0 truncate py-0.5"
+                      title={option.label}
+                    >
+                      {option.label}
+                    </span>
+                    <button
+                      type="button"
+                      ref={(node) => {
+                        if (node) removeRefs.current.set(option.value, node)
+                        else removeRefs.current.delete(option.value)
+                      }}
+                      disabled={field.disabled}
+                      aria-label={t('ui.combobox.remove', {
+                        label: option.label,
+                      })}
+                      onClick={() => removeTag(option.value)}
+                      className={cn(
+                        'grid size-6 shrink-0 place-items-center rounded-full text-ink-4',
+                        transitionBase,
+                        focusRing,
+                        'hover:bg-hover hover:text-ink disabled:pointer-events-none',
+                      )}
+                    >
+                      <X size={12} aria-hidden="true" />
+                    </button>
+                  </li>
                 ))}
-                {chosen.length > maxVisibleTags ? (
+              </ul>
+            ) : null}
+            <PopoverTrigger asChild>
+              <button
+                ref={(node) => {
+                  triggerRef.current = node
+                  if (typeof ref === 'function') ref(node)
+                  else if (ref) ref.current = node
+                }}
+                type="button"
+                aria-label={ariaLabel}
+                className={cn(
+                  'flex min-h-6 min-w-8 flex-1 items-center gap-2 rounded-md text-start',
+                  focusRing,
+                  'disabled:cursor-not-allowed',
+                )}
+                {...field}
+              >
+                {chosen.length === 0 ? (
+                  <span className="px-1 text-label text-ink-4">
+                    {placeholder ?? t('ui.select.placeholder')}
+                  </span>
+                ) : chosen.length > maxVisibleTags ? (
                   <span className="text-caption tabular-nums text-ink-3">
                     +{chosen.length - maxVisibleTags}
                   </span>
                 ) : null}
-              </>
-            )}
-            <ChevronsUpDown
-              size={iconSizes[size]}
-              className="ms-auto shrink-0 text-ink-4"
-              aria-hidden="true"
-            />
-          </button>
-        </PopoverTrigger>
+                <ChevronsUpDown
+                  size={iconSizes[size]}
+                  className="ms-auto shrink-0 text-ink-4"
+                  aria-hidden="true"
+                />
+              </button>
+            </PopoverTrigger>
+            <span role="status" aria-live="polite" className="sr-only">
+              {removedMessage}
+            </span>
+          </div>
+        </PopoverAnchor>
 
         <PopoverContent
           padding="none"

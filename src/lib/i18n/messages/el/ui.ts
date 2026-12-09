@@ -76,6 +76,8 @@ const messages = {
   'combobox.search': 'Αναζήτηση',
   'combobox.empty': 'Καμία αντιστοιχία',
   'combobox.clear': 'Καθαρισμός επιλογής',
+  'combobox.remove': 'Αφαίρεση {label}',
+  'combobox.removed': 'Το {label} αφαιρέθηκε',
 
   /* --------------------------------------------------------- date picker */
   'datePicker.placeholder': 'Διαλέξτε ημερομηνία',

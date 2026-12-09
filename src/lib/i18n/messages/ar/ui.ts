@@ -106,6 +106,8 @@ const messages = {
   'combobox.search': 'بحث',
   'combobox.empty': 'لا نتائج مطابقة',
   'combobox.clear': 'إلغاء الاختيار',
+  'combobox.remove': 'إزالة {label}',
+  'combobox.removed': 'تمت إزالة {label}',
 
   /* --------------------------------------------------------- date picker */
   'datePicker.placeholder': 'حدّد تاريخًا',
