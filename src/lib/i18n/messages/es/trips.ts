@@ -62,6 +62,12 @@ const messages = {
   'gallery.publish.title': 'Vista previa de la galería',
   'gallery.publish.publicTitle': 'Título público',
   'gallery.publish.attribution': 'Nombre visible',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    one: 'Hasta {value} carácter.',
+    many: 'Hasta {value} caracteres.',
+    other: 'Hasta {value} caracteres.',
+  },
   'gallery.publish.showDates': 'Incluir las fechas del viaje',
   'gallery.publish.preview': 'Ver lo que se compartirá',
   'gallery.publish.confirm': 'Confirmar esta vista previa',

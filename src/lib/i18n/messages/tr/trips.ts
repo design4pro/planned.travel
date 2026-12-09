@@ -60,6 +60,11 @@ const messages = {
   'gallery.publish.title': 'Galeri önizlemesi',
   'gallery.publish.publicTitle': 'Herkese açık başlık',
   'gallery.publish.attribution': 'Görünen ad',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    one: 'En fazla {value} karakter.',
+    other: 'En fazla {value} karakter.',
+  },
   'gallery.publish.showDates': 'Seyahat tarihlerini ekle',
   'gallery.publish.preview': 'Paylaşılacak içeriği önizle',
   'gallery.publish.confirm': 'Bu önizlemeyi onayla',

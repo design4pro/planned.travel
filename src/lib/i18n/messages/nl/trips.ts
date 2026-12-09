@@ -61,6 +61,11 @@ const messages = {
   'gallery.publish.title': 'Galerijvoorbeeld',
   'gallery.publish.publicTitle': 'Openbare titel',
   'gallery.publish.attribution': 'Weergavenaam',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    one: 'Maximaal {value} teken.',
+    other: 'Maximaal {value} tekens.',
+  },
   'gallery.publish.showDates': 'Reisdatums opnemen',
   'gallery.publish.preview': 'Bekijken wat wordt gedeeld',
   'gallery.publish.confirm': 'Dit voorbeeld bevestigen',

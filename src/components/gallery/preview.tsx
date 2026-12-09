@@ -93,7 +93,7 @@ function PreviewSession({
     )
       return undefined
     if (fields[field].trim().length > maximum)
-      return t('auth.validation.passwordLong', {
+      return t('trips.gallery.publish.maxLength', {
         count: maximum,
         value: maximum,
       })
@@ -159,7 +159,10 @@ function PreviewSession({
         <fieldset disabled={disabled} className="space-y-3">
           <Field
             label={t('trips.gallery.publish.publicTitle')}
-            hint={t('auth.validation.passwordLong', { count: 120, value: 120 })}
+            hint={t('trips.gallery.publish.maxLength', {
+              count: 120,
+              value: 120,
+            })}
             error={fieldError('publicTitle', 120)}
           >
             <Input
@@ -171,7 +174,10 @@ function PreviewSession({
           </Field>
           <Field
             label={t('shell.newTrip.summary')}
-            hint={t('auth.validation.passwordLong', { count: 280, value: 280 })}
+            hint={t('trips.gallery.publish.maxLength', {
+              count: 280,
+              value: 280,
+            })}
             error={fieldError('summary', 280)}
           >
             <Input
@@ -183,7 +189,10 @@ function PreviewSession({
           </Field>
           <Field
             label={t('trips.gallery.publish.attribution')}
-            hint={t('auth.validation.passwordLong', { count: 80, value: 80 })}
+            hint={t('trips.gallery.publish.maxLength', {
+              count: 80,
+              value: 80,
+            })}
             error={fieldError('attribution', 80)}
           >
             <Input

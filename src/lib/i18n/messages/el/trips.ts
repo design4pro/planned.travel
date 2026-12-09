@@ -62,6 +62,11 @@ const messages = {
   'gallery.publish.title': 'Προεπισκόπηση συλλογής',
   'gallery.publish.publicTitle': 'Δημόσιος τίτλος',
   'gallery.publish.attribution': 'Εμφανιζόμενο όνομα',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    one: 'Έως {value} χαρακτήρας.',
+    other: 'Έως {value} χαρακτήρες.',
+  },
   'gallery.publish.showDates': 'Συμπερίληψη ημερομηνιών ταξιδιού',
   'gallery.publish.preview': 'Προεπισκόπηση κοινοποίησης',
   'gallery.publish.confirm': 'Επιβεβαίωση προεπισκόπησης',

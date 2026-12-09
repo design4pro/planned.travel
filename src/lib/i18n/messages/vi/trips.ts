@@ -60,6 +60,10 @@ const messages = {
   'gallery.publish.title': 'Xem trước thư viện',
   'gallery.publish.publicTitle': 'Tiêu đề công khai',
   'gallery.publish.attribution': 'Tên hiển thị',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    other: 'Tối đa {value} ký tự.',
+  },
   'gallery.publish.showDates': 'Bao gồm ngày đi',
   'gallery.publish.preview': 'Xem trước nội dung sẽ chia sẻ',
   'gallery.publish.confirm': 'Xác nhận bản xem trước này',
