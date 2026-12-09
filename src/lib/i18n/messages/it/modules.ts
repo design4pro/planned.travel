@@ -441,9 +441,24 @@ const messages = {
     'Scegli un altro nome, oppure tienili entrambi salvando questo come «{suggested}».',
   'lists.template.save.conflict.copy': 'Salva come «{suggested}»',
   'lists.template.save.limit.templates':
-    'Il tuo spazio conserva al massimo {max} modelli.',
+    'Il tuo spazio conserva al massimo {max} modelli. Elimina un modello che non usi più, poi salva questo.',
   'lists.template.save.limit.items':
     'Un modello contiene al massimo {max} voci, e questa lista ne ha di più.',
+  'lists.template.delete.label': 'Elimina «{name}»',
+  'lists.template.delete.title': 'Eliminare «{name}»?',
+  'lists.template.delete.body': {
+    one: 'Il modello e il suo {value} elemento vengono rimossi per tutti nel tuo spazio. Le liste già create a partire da esso restano invariate. Questa azione non può essere annullata.',
+    many: 'Il modello e i suoi {value} elementi vengono rimossi per tutti nel tuo spazio. Le liste già create a partire da esso restano invariate. Questa azione non può essere annullata.',
+    other:
+      'Il modello e i suoi {value} elementi vengono rimossi per tutti nel tuo spazio. Le liste già create a partire da esso restano invariate. Questa azione non può essere annullata.',
+  },
+  'lists.template.delete.confirm': 'Elimina modello',
+  'lists.template.delete.done': '«{name}» eliminato.',
+  'lists.template.delete.toastFailed': 'Il modello non è stato eliminato',
+  'lists.template.delete.failed':
+    'Quel modello non è stato eliminato. Controlla la connessione e riprova.',
+  'lists.template.delete.forbidden':
+    'Solo chi lo ha salvato, o un amministratore dello spazio, può eliminare questo modello.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Non assegnato',

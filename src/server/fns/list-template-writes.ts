@@ -12,12 +12,15 @@
 import { z } from 'zod'
 
 import {
+  ForbiddenError,
   NotFoundError,
   TRIP_WRITE_ROLES,
   TemplateLimitError,
   TripRoleError,
   assertTripRole,
   createTemplateFromList,
+  deleteTemplate,
+  hasAtLeastRole,
   isUniqueConstraintViolation,
   listTemplates,
   listTripLists,
@@ -131,4 +134,51 @@ export async function saveListAsTemplate(
     }
     throw error
   }
+}
+
+export const deleteTemplateInput = z.strictObject({ templateId: rowId })
+export type DeleteTemplateInput = z.input<typeof deleteTemplateInput>
+
+export type DeleteTemplateResult =
+  | { readonly status: 'deleted'; readonly templateId: string }
+  | { readonly status: 'forbidden' }
+
+/**
+ * Deletes a template. A refusal by the author rule is a result, so the dialog can tell "you may not"
+ * from "it failed". A template that is already gone, or belongs to another workspace, answers
+ * `deleted`: the delete is idempotent (a colleague's earlier delete or a retry after a lost response
+ * must not read as a connection problem) and one answer for both leaks nothing. The repository
+ * still deletes nothing across workspaces. Any other error propagates.
+ */
+export async function deleteListTemplate(
+  scope: TenantScope,
+  input: DeleteTemplateInput,
+): Promise<DeleteTemplateResult> {
+  const { templateId } = deleteTemplateInput.parse(input)
+  try {
+    await deleteTemplate(scope, templateId)
+  } catch (error) {
+    if (error instanceof ForbiddenError) {
+      return { status: 'forbidden' }
+    }
+    if (!(error instanceof NotFoundError)) {
+      throw error
+    }
+  }
+  return { status: 'deleted', templateId }
+}
+
+/**
+ * Whether the reader may delete a template: its author, or a workspace admin or owner. The same rule
+ * as `deleteTemplate`'s, so the library offers Delete only where the repository would allow it; the
+ * repository's refusal is the rule and a hidden button a courtesy.
+ */
+export function canDeleteTemplate(
+  scope: TenantScope,
+  template: { readonly createdBy: string | null },
+): boolean {
+  return (
+    template.createdBy === scope.ctx.userId ||
+    hasAtLeastRole(scope.ctx, 'admin')
+  )
 }

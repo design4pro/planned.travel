@@ -437,9 +437,24 @@ const messages = {
     'Escolha outro nome, ou mantenha os dois salvando este como “{suggested}”.',
   'lists.template.save.conflict.copy': 'Salvar como “{suggested}”',
   'lists.template.save.limit.templates':
-    'Seu espaço guarda no máximo {max} modelos.',
+    'Seu espaço guarda no máximo {max} modelos. Exclua um que você não usa mais e depois salve este.',
   'lists.template.save.limit.items':
     'Um modelo guarda no máximo {max} itens, e esta lista tem mais.',
+  'lists.template.delete.label': 'Excluir “{name}”',
+  'lists.template.delete.title': 'Excluir “{name}”?',
+  'lists.template.delete.body': {
+    one: 'O modelo e o {value} item dele são removidos para todos no seu espaço. As listas já criadas a partir dele não são alteradas. Isso não pode ser desfeito.',
+    many: 'O modelo e os {value} itens dele são removidos para todos no seu espaço. As listas já criadas a partir dele não são alteradas. Isso não pode ser desfeito.',
+    other:
+      'O modelo e os {value} itens dele são removidos para todos no seu espaço. As listas já criadas a partir dele não são alteradas. Isso não pode ser desfeito.',
+  },
+  'lists.template.delete.confirm': 'Excluir modelo',
+  'lists.template.delete.done': '“{name}” excluído.',
+  'lists.template.delete.toastFailed': 'O modelo não foi excluído',
+  'lists.template.delete.failed':
+    'Esse modelo não foi excluído. Verifique sua conexão e tente novamente.',
+  'lists.template.delete.forbidden':
+    'Somente quem o salvou, ou um administrador do espaço, pode excluir este modelo.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Sem responsável',

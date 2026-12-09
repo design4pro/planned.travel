@@ -429,9 +429,23 @@ const messages = {
     'Kies een andere naam, of bewaar beide door dit op te slaan als “{suggested}”.',
   'lists.template.save.conflict.copy': 'Opslaan als “{suggested}”',
   'lists.template.save.limit.templates':
-    'Je werkruimte bewaart maximaal {max} sjablonen.',
+    'Je werkruimte bewaart maximaal {max} sjablonen. Verwijder er een die je niet meer gebruikt en sla dan dit sjabloon op.',
   'lists.template.save.limit.items':
     'Een sjabloon bevat maximaal {max} items, en deze lijst heeft er meer.',
+  'lists.template.delete.label': '“{name}” verwijderen',
+  'lists.template.delete.title': '“{name}” verwijderen?',
+  'lists.template.delete.body': {
+    one: 'Het sjabloon en het bijbehorende {value} item worden verwijderd voor iedereen in je werkruimte. Lijsten die er al van gemaakt zijn, blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.',
+    other:
+      'Het sjabloon en de bijbehorende {value} items worden verwijderd voor iedereen in je werkruimte. Lijsten die er al van gemaakt zijn, blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.',
+  },
+  'lists.template.delete.confirm': 'Sjabloon verwijderen',
+  'lists.template.delete.done': '“{name}” verwijderd.',
+  'lists.template.delete.toastFailed': 'Het sjabloon is niet verwijderd',
+  'lists.template.delete.failed':
+    'Dat sjabloon is niet verwijderd. Controleer je verbinding en probeer het opnieuw.',
+  'lists.template.delete.forbidden':
+    'Alleen wie het heeft opgeslagen, of een beheerder van de werkruimte, kan dit sjabloon verwijderen.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Niet toegewezen',

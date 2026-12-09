@@ -19,12 +19,19 @@ import {
   createListItem,
   createTemplate,
   createTrip,
+  deleteTemplate,
   listTemplateItems,
   listTemplates,
 } from '#/server/repos'
 import { captureError, createHarness } from '#/server/repos/__tests__/harness'
 
-import { saveListAsTemplate, saveTemplateInput } from '../list-template-writes'
+import {
+  canDeleteTemplate,
+  deleteListTemplate,
+  deleteTemplateInput,
+  saveListAsTemplate,
+  saveTemplateInput,
+} from '../list-template-writes'
 
 import type { TenantScope } from '#/server/repos'
 import type { Harness } from '#/server/repos/__tests__/harness'
@@ -322,6 +329,97 @@ describe('the wrapper’s input', () => {
     expect(() => saveTemplateInput.parse({ ...valid, name: '  ' })).toThrow()
     expect(() =>
       saveTemplateInput.parse({ ...valid, name: 'x'.repeat(121) }),
+    ).toThrow()
+  })
+})
+
+describe('deleting a template', () => {
+  let admin: TenantScope
+  let other: TenantScope
+  let templateId: string
+
+  beforeEach(async () => {
+    const tenant = await harness.seedTenant('delete-template')
+    admin = tenant.scope
+    const authorId = await tenant.addUser('Author')
+    const strangerId = await tenant.addUser('Stranger')
+    other = tenant.scopeFor(strangerId)
+    editor = tenant.scopeFor(authorId)
+    templateId = (
+      await createTemplate(editor, { name: 'Authored', items: [{ name: 'A' }] })
+    ).id
+  })
+
+  it('deletes for the author and for an admin', async () => {
+    expect(await deleteListTemplate(editor, { templateId })).toEqual({
+      status: 'deleted',
+      templateId,
+    })
+    expect(await listTemplates(admin)).toEqual([])
+
+    const again = (await createTemplate(editor, { name: 'Again' })).id
+    expect(await deleteListTemplate(admin, { templateId: again })).toEqual({
+      status: 'deleted',
+      templateId: again,
+    })
+  })
+
+  it('answers forbidden for a member who is not the author, deleting nothing', async () => {
+    expect(await deleteListTemplate(other, { templateId })).toEqual({
+      status: 'forbidden',
+    })
+    expect(await listTemplates(admin)).toHaveLength(1)
+    expect(await listTemplateItems(admin, templateId)).toHaveLength(1)
+  })
+
+  it('answers deleted for a template that is already gone, and again on a retry', async () => {
+    await deleteTemplate(editor, templateId)
+
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      expect(await deleteListTemplate(editor, { templateId })).toEqual({
+        status: 'deleted',
+        templateId,
+      })
+    }
+  })
+
+  it('answers deleted for another workspace’s id, leaving that workspace’s rows', async () => {
+    const foreign = await harness.seedTenant('foreign-workspace')
+    const foreignTemplate = await createTemplate(foreign.scope, {
+      name: 'Foreign',
+      items: [{ name: 'X' }, { name: 'Y' }],
+    })
+
+    expect(
+      await deleteListTemplate(admin, { templateId: foreignTemplate.id }),
+    ).toEqual({ status: 'deleted', templateId: foreignTemplate.id })
+    expect(await listTemplates(foreign.scope)).toHaveLength(1)
+    expect(
+      await listTemplateItems(foreign.scope, foreignTemplate.id),
+    ).toHaveLength(2)
+  })
+
+  it('lets a failure other than the two expected ones propagate', async () => {
+    const error = await captureError(() =>
+      deleteListTemplate(admin, { templateId: undefined as unknown as string }),
+    )
+
+    expect(error).toBeDefined()
+  })
+
+  it('reports who may delete: the author and admins, not another member', async () => {
+    const [row] = await listTemplates(admin)
+    if (row === undefined) throw new Error('no template')
+
+    expect(canDeleteTemplate(editor, row)).toBe(true)
+    expect(canDeleteTemplate(admin, row)).toBe(true)
+    expect(canDeleteTemplate(other, row)).toBe(false)
+  })
+
+  it('refuses unknown fields and an empty id', () => {
+    expect(() => deleteTemplateInput.parse({ templateId: '' })).toThrow()
+    expect(() =>
+      deleteTemplateInput.parse({ templateId: 'a', extra: 1 }),
     ).toThrow()
   })
 })

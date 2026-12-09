@@ -31,6 +31,10 @@ vi.mock('#/server/fns/lists', () => ({
   loadListTemplatesFn: vi.fn(),
 }))
 vi.mock('#/server/fns/files', () => ({ updateTripFileFn: vi.fn() }))
+vi.mock('#/server/fns/list-templates', () => ({
+  saveListAsTemplateFn: vi.fn(),
+  deleteListTemplateFn: vi.fn(),
+}))
 
 const messages = {
   ...namespaceCatalogue('modules', Modules),

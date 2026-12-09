@@ -19,6 +19,7 @@ import {
   createTemplateFromList,
   createList,
   createListItem,
+  deleteTemplate,
   listPackingCategories,
   listTemplateItems,
   listTemplates,
@@ -30,6 +31,7 @@ import { packingItems } from '#/server/db/schema'
 import { createTrip } from '../trips'
 import { captureError, createHarness } from './harness'
 import type { Harness, SeededTenant } from './harness'
+import { ForbiddenError, NotFoundError } from '../context'
 
 const SENTINEL = 'ABORT-THIS-ITEM'
 
@@ -385,5 +387,80 @@ describe('the template ceilings', () => {
     await createTemplate(tenant.scope, { name: 'Mine' })
 
     expect(await listTemplates(tenant.scope)).toHaveLength(1)
+  })
+})
+
+describe('deleting a template', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+  let authorId: string
+  let otherMemberId: string
+  let adminId: string
+
+  beforeEach(async () => {
+    harness = await createHarness()
+    tenant = await harness.seedTenant('deleting')
+    authorId = await tenant.addUser('Author', 'member')
+    otherMemberId = await tenant.addUser('Another member', 'member')
+    adminId = await tenant.addUser('Admin', 'admin')
+  })
+
+  const savedBy = (userId: string, name: string) =>
+    createTemplate(tenant.scopeFor(userId, 'member'), {
+      name,
+      items: itemsNamed(3),
+    })
+
+  it('lets the author delete it, with its items', async () => {
+    const template = await savedBy(authorId, 'Mine')
+
+    await deleteTemplate(tenant.scopeFor(authorId, 'member'), template.id)
+
+    expect(await listTemplates(tenant.scope)).toEqual([])
+    expect(tableCount(harness, 'packing_template_items')).toBe(0)
+  })
+
+  it('lets an admin and an owner delete another traveller’s template', async () => {
+    const first = await savedBy(authorId, 'First')
+    const second = await savedBy(authorId, 'Second')
+
+    await deleteTemplate(tenant.scopeFor(adminId, 'admin'), first.id)
+    await deleteTemplate(tenant.scope, second.id)
+
+    expect(await listTemplates(tenant.scope)).toEqual([])
+    expect(tableCount(harness, 'packing_template_items')).toBe(0)
+  })
+
+  it('lets an admin delete the template of someone who has left', async () => {
+    const template = await createTemplate(tenant.scope, { name: 'Orphan' })
+    harness.sqlite
+      .prepare('update packing_templates set created_by = ? where id = ?')
+      .run('a-user-who-left', template.id)
+
+    await deleteTemplate(tenant.scopeFor(adminId, 'admin'), template.id)
+
+    expect(await listTemplates(tenant.scope)).toEqual([])
+  })
+
+  it('refuses a member deleting another member’s template, rows unchanged', async () => {
+    const template = await savedBy(authorId, 'Not yours')
+
+    const error = await captureError(() =>
+      deleteTemplate(tenant.scopeFor(otherMemberId, 'member'), template.id),
+    )
+
+    expect(error).toBeInstanceOf(ForbiddenError)
+    expect((await listTemplates(tenant.scope)).map((row) => row.id)).toEqual([
+      template.id,
+    ])
+    expect(tableCount(harness, 'packing_template_items')).toBe(3)
+  })
+
+  it('does not find an id that is not there', async () => {
+    const error = await captureError(() =>
+      deleteTemplate(tenant.scope, 'no-such-template'),
+    )
+
+    expect(error).toBeInstanceOf(NotFoundError)
   })
 })

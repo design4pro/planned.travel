@@ -556,9 +556,23 @@ const messages = {
     'Choose another name, or keep both by saving this one as “{suggested}”.',
   'lists.template.save.conflict.copy': 'Save as “{suggested}”',
   'lists.template.save.limit.templates':
-    'Your workspace keeps at most {max} templates.',
+    'Your workspace keeps at most {max} templates. Delete one you no longer use, then save this one.',
   'lists.template.save.limit.items':
     'A template holds at most {max} items, and this list has more.',
+  'lists.template.delete.label': 'Delete “{name}”',
+  'lists.template.delete.title': 'Delete “{name}”?',
+  'lists.template.delete.body': {
+    one: 'The template and its {value} item are removed for everyone in your workspace. Lists already made from it are untouched. This cannot be undone.',
+    other:
+      'The template and its {value} items are removed for everyone in your workspace. Lists already made from it are untouched. This cannot be undone.',
+  },
+  'lists.template.delete.confirm': 'Delete template',
+  'lists.template.delete.done': 'Deleted “{name}”.',
+  'lists.template.delete.toastFailed': 'The template was not deleted',
+  'lists.template.delete.failed':
+    'That template was not deleted. Check your connection and try again.',
+  'lists.template.delete.forbidden':
+    'Only the person who saved it, or a workspace admin, can delete this template.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Unassigned',

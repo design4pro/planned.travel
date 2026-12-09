@@ -440,9 +440,24 @@ const messages = {
     'Tria un altre nom, o conserva-les totes dues desant aquesta com a «{suggested}».',
   'lists.template.save.conflict.copy': 'Desa com a «{suggested}»',
   'lists.template.save.limit.templates':
-    'El teu espai guarda com a màxim {max} plantilles.',
+    'El teu espai guarda com a màxim {max} plantilles. Elimina’n una que ja no facis servir i després desa aquesta.',
   'lists.template.save.limit.items':
     'Una plantilla conté com a màxim {max} elements, i aquesta llista en té més.',
+  'lists.template.delete.label': 'Elimina «{name}»',
+  'lists.template.delete.title': 'Vols eliminar «{name}»?',
+  'lists.template.delete.body': {
+    one: 'La plantilla i el seu {value} element s’eliminen per a tothom al teu espai. Les llistes ja creades a partir d’ella no es toquen. Aquesta acció no es pot desfer.',
+    many: 'La plantilla i els seus {value} elements s’eliminen per a tothom al teu espai. Les llistes ja creades a partir d’ella no es toquen. Aquesta acció no es pot desfer.',
+    other:
+      'La plantilla i els seus {value} elements s’eliminen per a tothom al teu espai. Les llistes ja creades a partir d’ella no es toquen. Aquesta acció no es pot desfer.',
+  },
+  'lists.template.delete.confirm': 'Elimina la plantilla',
+  'lists.template.delete.done': 'S’ha eliminat «{name}».',
+  'lists.template.delete.toastFailed': 'La plantilla no s’ha eliminat',
+  'lists.template.delete.failed':
+    'Aquesta plantilla no s’ha eliminat. Comprova la connexió i torna-ho a provar.',
+  'lists.template.delete.forbidden':
+    'Només la persona que la va desar, o un administrador de l’espai, pot eliminar aquesta plantilla.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Sense assignar',

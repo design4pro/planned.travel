@@ -436,9 +436,23 @@ const messages = {
     'Wähle einen anderen Namen oder behalte beide, indem du diese als „{suggested}“ speicherst.',
   'lists.template.save.conflict.copy': 'Als „{suggested}“ speichern',
   'lists.template.save.limit.templates':
-    'Dein Arbeitsbereich behält höchstens {max} Vorlagen.',
+    'Dein Arbeitsbereich behält höchstens {max} Vorlagen. Lösche eine, die du nicht mehr brauchst, und speichere dann diese.',
   'lists.template.save.limit.items':
     'Eine Vorlage enthält höchstens {max} Einträge, und diese Liste hat mehr.',
+  'lists.template.delete.label': '„{name}“ löschen',
+  'lists.template.delete.title': '„{name}“ löschen?',
+  'lists.template.delete.body': {
+    one: 'Die Vorlage und ihr {value} Eintrag werden für alle in deinem Arbeitsbereich entfernt. Bereits daraus erstellte Listen bleiben unverändert. Das lässt sich nicht rückgängig machen.',
+    other:
+      'Die Vorlage und ihre {value} Einträge werden für alle in deinem Arbeitsbereich entfernt. Bereits daraus erstellte Listen bleiben unverändert. Das lässt sich nicht rückgängig machen.',
+  },
+  'lists.template.delete.confirm': 'Vorlage löschen',
+  'lists.template.delete.done': '„{name}“ gelöscht.',
+  'lists.template.delete.toastFailed': 'Die Vorlage wurde nicht gelöscht',
+  'lists.template.delete.failed':
+    'Diese Vorlage wurde nicht gelöscht. Prüfe deine Verbindung und versuche es erneut.',
+  'lists.template.delete.forbidden':
+    'Nur wer die Vorlage gespeichert hat oder ein Administrator des Arbeitsbereichs kann sie löschen.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Nicht zugewiesen',
