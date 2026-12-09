@@ -1389,6 +1389,31 @@ const messages = {
     other: 'Mentett helyek: {count}',
   },
   'collections.page.loadErrorTitle': 'A gyűjtemény nem tölthető be',
+  'collections.index.eyebrow': 'Mentett helyek',
+  'collections.index.title': 'Gyűjtemények',
+  'collections.index.intro':
+    'Őrizd meg a talált helyeket, még mielőtt tudnád, melyik utazáshoz tartoznak',
+  'collections.index.collectionCount': {
+    one: '{count} gyűjtemény',
+    other: '{count} gyűjtemény',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} mentett hely',
+    other: '{count} mentett hely',
+  },
+  'collections.index.placeCount': {
+    one: '{count} hely',
+    other: '{count} hely',
+  },
+  'collections.index.emptyTitle': 'Még nincsenek gyűjtemények',
+  'collections.index.emptyBody':
+    'Egy barát ajánlotta étterem, egy magazinban látott szálloda, egy túra, amire egyszer még sort kerítesz. A gyűjtemények mindezt megőrzik, amíg egy utazásnak szüksége nem lesz rá.',
+  'collections.index.countriesTitle': 'Hol vannak',
+  'collections.index.noCountriesTitle': 'Még nincsenek országok',
+  'collections.index.noCountriesBody':
+    'Itt jelennek meg az országgal rendelkező mentett helyek, elöl a leggyakoribb országokkal.',
+  'collections.index.loadErrorTitle':
+    'A gyűjteményeidet nem sikerült betölteni',
   'collections.status.idea': 'Ötlet',
   'collections.status.shortlisted': 'Kiválasztva',
   'collections.status.planned': 'Tervezett',

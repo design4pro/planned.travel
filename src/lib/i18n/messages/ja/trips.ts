@@ -61,6 +61,10 @@ const messages = {
   'gallery.publish.title': 'ギャラリーのプレビュー',
   'gallery.publish.publicTitle': '公開タイトル',
   'gallery.publish.attribution': '表示名',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    other: '{value}文字まで。',
+  },
   'gallery.publish.showDates': '旅行の日付を含める',
   'gallery.publish.preview': '共有する内容を確認',
   'gallery.publish.confirm': 'このプレビューを確認',

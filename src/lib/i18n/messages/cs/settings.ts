@@ -793,6 +793,20 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Zůstat zde',
   'twoFactor.codes.leave.go': 'Odejít',
   'twoFactor.on.title': 'Dvoufaktorové ověřování je zapnuté',
+  'twoFactor.codes.remaining': {
+    one: 'Zbývá {value} záložní kód',
+    few: 'Zbývají {value} záložní kódy',
+    many: 'Zbývá {value} záložního kódu',
+    other: 'Zbývá {value} záložních kódů',
+  },
+  'twoFactor.codes.none':
+    'Nezbývají vám žádné záložní kódy. Vytvořte novou sadu, dokud můžete používat svou ověřovací aplikaci.',
+  'twoFactor.codes.failed':
+    'Nepodařilo se nám zkontrolovat vaše záložní kódy. Zkuste to znovu.',
+  'twoFactor.codes.checking': 'Kontrolujeme vaše záložní kódy',
+  'twoFactor.codes.generate': 'Vytvořit nové záložní kódy',
+  'twoFactor.codes.stale':
+    'Přihlaste se znovu a uvidíte, kolik záložních kódů vám zbývá.',
   'twoFactor.on.badge': 'Zapnuto',
   'twoFactor.on.body':
     'Při přihlášení e-mailem a heslem žádáme kód z aplikace, pokud tento prohlížeč není důvěryhodný. Přihlášení přes Google, Apple nebo přístupový klíč kód nevyžaduje.',

@@ -56,6 +56,10 @@ const messages = {
   'gallery.publish.title': '图库预览',
   'gallery.publish.publicTitle': '公开标题',
   'gallery.publish.attribution': '显示名称',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    other: '最多 {value} 个字符。',
+  },
   'gallery.publish.showDates': '包含旅行日期',
   'gallery.publish.preview': '预览将分享的内容',
   'gallery.publish.confirm': '确认此预览',

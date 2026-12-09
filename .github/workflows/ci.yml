@@ -104,6 +104,28 @@ jobs:
           E2E_BASE_URL: http://localhost:3000
         run: pnpm exec e2e run --target chromium --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
+  # The two-factor journeys need the account-security cutover, which is irreversible per database
+  # and changes how every session is proven, so they get an environment of their own instead of
+  # switching it on for the sharded journeys above (which skip them: the screen reports the
+  # cutover unavailable there).
+  e2e-two-factor:
+    name: e2e · two-factor
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    runs-on: ${{ fromJSON(vars.RUNNER_CI || '["self-hosted","linux","X64","ci"]') }}
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+      - name: Prepare the e2e environment
+        uses: ./.github/actions/e2e-env
+        with:
+          verify-seed: 'false'
+          enforcement: 'true'
+      - name: Two-factor journeys
+        env:
+          E2E_BASE_URL: http://localhost:3000
+        run: pnpm exec e2e run --config e2e.browser.config.ts --target chromium e2e/browser/two-factor-count.e2e.ts
+
   # Stable names for the required checks in the `develop` and `main` rulesets; the
   # matrix jobs above are an implementation detail that may be resharded freely.
   unit-gate:
@@ -116,11 +138,11 @@ jobs:
 
   e2e-gate:
     name: e2e · merged report
-    needs: [e2e]
+    needs: [e2e, e2e-two-factor]
     if: ${{ always() && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
     runs-on: ${{ fromJSON(vars.RUNNER_CI || '["self-hosted","linux","X64","ci"]') }}
     steps:
-      - run: test "${{ needs.e2e.result }}" = "success"
+      - run: test "${{ needs.e2e.result }}" = "success" && test "${{ needs.e2e-two-factor.result }}" = "success"
 
   deploy-staging:
     name: deploy · staging

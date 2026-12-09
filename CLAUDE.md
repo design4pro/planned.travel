@@ -32,6 +32,11 @@ Multi-tenant SaaS travel planner on Cloudflare Workers (TanStack Start + React 1
 - A running dev server serves the module it loaded before your edit; restart it before trusting a browser result.
 </important>
 
+<important if="you are exploring, editing several files or verifying a change">
+- Batch each stage into one turn: read the related files together, then chain format, tests and typecheck in one call with short output.
+- Make a repetitive multi-file edit (the same change across locales, say) as one inline Python script that asserts every match count before writing anything.
+</important>
+
 <important if="you are writing or modifying SQL, repositories or tenant-scoped data access">
 - All SQL lives in `src/server/repos` and goes through the tenant-scoped base repository. The documented exceptions (account-security repo, `server/catalog`, identity tables in `src/server/auth/provisioning.ts`, `…Unscoped` functions, content/release repos) are listed in docs/SPEC.md §5/§6 and ADR 0048/0049/0051; do not add new ones.
 </important>
@@ -53,6 +58,13 @@ Multi-tenant SaaS travel planner on Cloudflare Workers (TanStack Start + React 1
 
 <important if="you are asked to implement a spec issue or one of its tickets">
 - Follow `docs/agents/spec-implementation.md`: run it to an open PR without asking before launching subagents or sessions, and tick the issue's checkboxes as each item lands.
+- Never ask for confirmation of a recommended next step (QA, follow-up tickets, ticking or closing the issue, local environment changes): do it and report. You also merge your own PRs into `develop` once CI is green and fix CI, conflicts and review comments without being told. Only the developer's-call list in that file stops you.
+- Every final message ends with the status block and the exact last line `🟧 Status: <one word>. Next: <short next step>.` (format in that file); the ticket's checkboxes are ticked as items land and the ticket is closed when done.
+</important>
+
+<important if="a task's acceptance criteria cannot be met because of a separate defect, flake or missing piece">
+- Do not stop at "blocked by #N": take on the blocking task in the same run, as its own issue and its own PR into `develop`, then resume the original. File the blocker first if it has no issue.
+- Stop and ask only for what `docs/agents/spec-implementation.md` reserves to the developer (merging, promotion, production, new dependencies, product decisions).
 </important>
 
 <important if="you are changing PRs or issues, labels, or running gh commands">

@@ -20,12 +20,15 @@ import {
 } from '#/components/ui'
 import { useAtlasCopy, useAtlasI18n } from '#/components/map'
 import { cn } from '#/lib/cn'
-import { countryName } from '#/lib/atlas/country-names'
+import { useCountryNames } from '#/lib/atlas/country-names-context'
+import { foldForSearch } from '#/lib/atlas/fold'
+import { SOURCE_COUNTRY_NAMES } from '#/lib/atlas/localised-country-names'
 import { visitSpan } from '#/lib/atlas/visit-span'
 import { countryFlag, formatNumber, trimmedOrNull } from '#/lib/format'
 import { continentLabel, continentLabelOrUnknown } from './continent'
 import { visitCells } from './visit-copy'
 
+import type { CountryNames } from '#/lib/atlas/localised-country-names'
 import type { MessageKey, Translate } from '#/lib/i18n'
 
 /**
@@ -106,22 +109,10 @@ function normaliseCode(code: string): string {
 /* --------------------------------------------------------------------- order */
 
 /**
- * Text comparison that cannot disagree with itself across two runtimes.
- *
- * `localeCompare` and `Intl.Collator` are the obvious tools and the wrong ones:
- * the Worker and the browser can order the same two strings differently, and a
- * list whose server order differs from its client order is a hydration error,
- * not a cosmetic one. Diacritics are folded so "Côte d’Ivoire" files under C
- * rather than after Z, and the rest is a plain code-unit comparison, which is
- * identical everywhere by definition.
+ * Plain code-unit comparison, identical in every runtime. `localeCompare` is
+ * not: a list whose server order differs from its client order is a hydration
+ * error. Name order comes from {@link CountryNames.compare}.
  */
-function collationKey(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toUpperCase()
-}
-
 function compareText(left: string, right: string): number {
   if (left < right) return -1
   if (left > right) return 1
@@ -141,6 +132,7 @@ interface SortDefinition {
   readonly compare: (
     left: CountriesListCountry,
     right: CountriesListCountry,
+    names: CountryNames,
   ) => number
 }
 
@@ -153,11 +145,8 @@ const SORTS: Readonly<Record<CountriesListSort, SortDefinition>> = {
   name: {
     label: 'atlas.list.sort.name',
     statement: 'atlas.list.sort.nameStatement',
-    compare: (left, right) =>
-      compareText(
-        collationKey(countryName(left.countryCode)),
-        collationKey(countryName(right.countryCode)),
-      ),
+    compare: (left, right, names) =>
+      names.compare(left.countryCode, right.countryCode),
   },
   recent: {
     label: 'atlas.list.sort.recent',
@@ -197,11 +186,12 @@ function sortOptions(
 export function sortCountries(
   countries: ReadonlyArray<CountriesListCountry>,
   sort: CountriesListSort,
+  names: CountryNames = SOURCE_COUNTRY_NAMES,
 ): ReadonlyArray<CountriesListCountry> {
   const { compare } = SORTS[sort]
   return [...countries].sort(
     (left, right) =>
-      compare(left, right) ||
+      compare(left, right, names) ||
       compareText(
         normaliseCode(left.countryCode),
         normaliseCode(right.countryCode),
@@ -351,6 +341,7 @@ export const CountriesList = React.forwardRef<
     ref,
   ) => {
     const { locale, t } = useAtlasI18n()
+    const names = useCountryNames()
     const baseId = React.useId()
     const [order, setOrder] = useControllableState<CountriesListSort>({
       value: sort,
@@ -385,8 +376,8 @@ export const CountriesList = React.forwardRef<
     const [repeats, setRepeats] = React.useState(0)
 
     const rows = React.useMemo(
-      () => sortCountries(countries, order),
-      [countries, order],
+      () => sortCountries(countries, order, names),
+      [countries, order, names],
     )
     const selectedKey = selected === null ? '' : normaliseCode(selected)
     const selectedIndex =
@@ -496,7 +487,7 @@ export const CountriesList = React.forwardRef<
           : typed.current.buffer + event.key
       typed.current = { buffer, at: now }
 
-      const needle = collationKey(buffer)
+      const needle = foldForSearch(buffer)
       // A repeated single letter cycles through the countries beginning with
       // it; a longer run keeps refining the row already reached.
       const from = buffer.length === 1 ? activeIndex + 1 : activeIndex
@@ -506,7 +497,7 @@ export const CountriesList = React.forwardRef<
         if (row === undefined) continue
         const code = normaliseCode(row.countryCode)
         if (
-          collationKey(countryName(code)).startsWith(needle) ||
+          foldForSearch(names.name(code)).startsWith(needle) ||
           code.startsWith(needle)
         ) {
           event.preventDefault()
@@ -541,10 +532,10 @@ export const CountriesList = React.forwardRef<
         ? ''
         : statusCountry.hasOutline
           ? t('atlas.list.announce.selected', {
-              name: countryName(statusCountry.countryCode),
+              name: names.name(statusCountry.countryCode),
             })
           : t('atlas.list.announce.selectedUnframed', {
-              name: countryName(statusCountry.countryCode),
+              name: names.name(statusCountry.countryCode),
               reason: t('atlas.list.noOutline'),
             })
 
@@ -576,7 +567,7 @@ export const CountriesList = React.forwardRef<
         >
           {rows.map((row, index) => {
             const code = normaliseCode(row.countryCode)
-            const name = countryName(code)
+            const name = names.name(code)
             const cells = visitCells(
               visitSpan(row.firstVisitedOn, row.lastVisitedOn),
               t,

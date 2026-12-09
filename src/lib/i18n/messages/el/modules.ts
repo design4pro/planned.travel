@@ -1413,6 +1413,31 @@ const messages = {
     other: 'Αποθηκευμένα μέρη: {count}',
   },
   'collections.page.loadErrorTitle': 'Δεν ήταν δυνατή η φόρτωση της συλλογής',
+  'collections.index.eyebrow': 'Αποθηκευμένα μέρη',
+  'collections.index.title': 'Συλλογές',
+  'collections.index.intro':
+    'Κρατήστε τα μέρη που βρίσκετε πριν ξέρετε σε ποιο ταξίδι ανήκουν',
+  'collections.index.collectionCount': {
+    one: '{count} συλλογή',
+    other: '{count} συλλογές',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} αποθηκευμένο μέρος',
+    other: '{count} αποθηκευμένα μέρη',
+  },
+  'collections.index.placeCount': {
+    one: '{count} μέρος',
+    other: '{count} μέρη',
+  },
+  'collections.index.emptyTitle': 'Δεν υπάρχουν συλλογές ακόμη',
+  'collections.index.emptyBody':
+    'Ένα εστιατόριο που πρότεινε ένας φίλος, ένα ξενοδοχείο που είδατε σε περιοδικό, μια πεζοπορία που θα κάνετε κάποτε. Οι συλλογές τα κρατούν όλα μέχρι να τα χρειαστεί ένα ταξίδι.',
+  'collections.index.countriesTitle': 'Πού βρίσκονται',
+  'collections.index.noCountriesTitle': 'Δεν υπάρχουν χώρες ακόμη',
+  'collections.index.noCountriesBody':
+    'Εδώ εμφανίζονται τα αποθηκευμένα μέρη που έχουν χώρα, με πρώτες τις χώρες με τα περισσότερα.',
+  'collections.index.loadErrorTitle':
+    'Δεν ήταν δυνατή η φόρτωση των συλλογών σας',
   'collections.status.idea': 'Ιδέα',
   'collections.status.shortlisted': 'Στην τελική λίστα',
   'collections.status.planned': 'Προγραμματισμένο',

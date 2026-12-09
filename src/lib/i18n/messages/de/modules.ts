@@ -94,8 +94,8 @@ const messages = {
   'transports.toast.statusFailed.body':
     'Der Transfer steht noch auf seinem vorherigen Stand.',
   'transports.refusal.gone':
-    'Dieser Transport wurde gelöscht, während dieses Fenster geöffnet war. Speichere deinen Entwurf als neuen Transport oder schließe das Fenster, um die aktuelle Liste zu sehen.',
-  'transports.action.saveAsNew': 'Als neuen Transport speichern',
+    'Dieser Transfer wurde gelöscht, während dieses Fenster geöffnet war. Speichere deinen Entwurf als neuen Transfer oder schließe das Fenster, um die aktuelle Liste zu sehen.',
+  'transports.action.saveAsNew': 'Als neuen Transfer speichern',
   'transports.refusal.goneTitle': 'Dieser Transfer existiert nicht mehr',
   'transports.error.saveFallback': 'Versuche es gleich noch einmal.',
   'transports.toast.removed': 'Transfer entfernt',
@@ -1414,6 +1414,31 @@ const messages = {
   },
   'collections.page.loadErrorTitle':
     'Diese Sammlung konnte nicht geladen werden',
+  'collections.index.eyebrow': 'Gespeicherte Orte',
+  'collections.index.title': 'Sammlungen',
+  'collections.index.intro':
+    'Bewahre die Orte auf, die du findest, bevor du weißt, zu welcher Reise sie gehören',
+  'collections.index.collectionCount': {
+    one: '{count} Sammlung',
+    other: '{count} Sammlungen',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} gespeicherter Ort',
+    other: '{count} gespeicherte Orte',
+  },
+  'collections.index.placeCount': {
+    one: '{count} Ort',
+    other: '{count} Orte',
+  },
+  'collections.index.emptyTitle': 'Noch keine Sammlungen',
+  'collections.index.emptyBody':
+    'Ein Restaurant, das jemand aus dem Freundeskreis empfohlen hat, ein Hotel aus einer Zeitschrift, eine Wanderung für irgendwann. Sammlungen bewahren all das auf, bis eine Reise es braucht.',
+  'collections.index.countriesTitle': 'Wo sie liegen',
+  'collections.index.noCountriesTitle': 'Noch keine Länder',
+  'collections.index.noCountriesBody':
+    'Gespeicherte Orte mit einem Land erscheinen hier, die häufigsten Länder zuerst.',
+  'collections.index.loadErrorTitle':
+    'Deine Sammlungen konnten nicht geladen werden',
   'collections.status.idea': 'Idee',
   'collections.status.shortlisted': 'In der engeren Auswahl',
   'collections.status.planned': 'Geplant',

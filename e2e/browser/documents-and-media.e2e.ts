@@ -1,8 +1,9 @@
+import { randomInt } from 'node:crypto'
 import { createRequire } from 'node:module'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { expect, browserTest } from '../driver/test'
-import type { BrowserContext, Page } from '@playwright/test'
+import type { APIRequest, BrowserContext, Page } from '@playwright/test'
 import { visit, watchConsole } from '../helpers/console.ts'
 import {
   onRoute,
@@ -21,6 +22,19 @@ import {
 } from '../helpers/session.ts'
 
 const test = browserTest()
+
+/**
+ * An unauthenticated probe of the calendar feed with an address of its own. The feed spends a
+ * per-address budget on unknown tokens (20 a minute), and every probe from one machine shares
+ * it, so repeated runs or neighbouring journeys would otherwise answer 429 for a 404 check.
+ */
+function feedProbe(playwright: { request: APIRequest }) {
+  return playwright.request.newContext({
+    extraHTTPHeaders: {
+      'cf-connecting-ip': `198.18.${randomInt(0, 256)}.${randomInt(1, 255)}`,
+    },
+  })
+}
 
 /**
  * The documents-and-media plan's own end-to-end gate (`docs/plans/06-documents-and-media.md`).
@@ -1250,7 +1264,7 @@ test.describe('06-S5b — live calendar link', () => {
     async ({ context, page, playwright }) => {
       const tripId = await tripIdByName(context, PORTO)
       const cleanup = await context.newPage()
-      const unauthenticated = await playwright.request.newContext()
+      const unauthenticated = await feedProbe(playwright)
       const urls: string[] = []
       try {
         await visit(cleanup, filesRoute(tripId), 'light')
@@ -1298,7 +1312,7 @@ test.describe('06-S5b — live calendar link', () => {
       await page.setViewportSize({ width: 320, height: PHONE_HEIGHT })
       const tripId = await tripIdByName(context, PORTO)
       const cleanup = await context.newPage()
-      const unauthenticated = await playwright.request.newContext()
+      const unauthenticated = await feedProbe(playwright)
       let finishRefresh = () => {}
       try {
         await visit(cleanup, filesRoute(tripId), 'light')

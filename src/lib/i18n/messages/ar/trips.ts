@@ -59,6 +59,15 @@ const messages = {
   'gallery.publish.title': 'معاينة المعرض',
   'gallery.publish.publicTitle': 'العنوان العام',
   'gallery.publish.attribution': 'اسم العرض',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    zero: 'حتى {value} حرف.',
+    one: 'حتى حرف واحد.',
+    two: 'حتى حرفين.',
+    few: 'حتى {value} أحرف.',
+    many: 'حتى {value} حرفًا.',
+    other: 'حتى {value} حرف.',
+  },
   'gallery.publish.showDates': 'تضمين تواريخ الرحلة',
   'gallery.publish.preview': 'معاينة ما ستتم مشاركته',
   'gallery.publish.confirm': 'تأكيد هذه المعاينة',

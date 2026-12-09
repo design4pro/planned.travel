@@ -11,7 +11,7 @@ import {
 } from '#/components/ui'
 import { useAction, useOptimistic } from '#/components/modules/shared'
 import { useAtlasI18n } from '#/components/map'
-import { countryName } from '#/lib/atlas/country-names'
+import { useCountryNames } from '#/lib/atlas/country-names-context'
 import {
   hasHiddenPlaceCharacters,
   placeNameSchema,
@@ -84,11 +84,14 @@ export function RegionRecord({
   const router = useRouter()
   const instance = React.useId()
   const loadRevision = React.useRef(0)
-  const country = countryName(countryCode)
+  const names = useCountryNames()
+  const country = names.name(countryCode)
   // Router invalidation replaces catalogue objects; that must not reload the
   // section and disable the input just as an add restores focus.
   const copyRef = React.useRef(t)
   copyRef.current = t
+  const namesRef = React.useRef(names)
+  namesRef.current = names
   const [state, setState] = React.useState<AtlasRegionsState>({
     countryCode,
     regions: [],
@@ -135,7 +138,7 @@ export function RegionRecord({
           setLoadFailed(true)
           setStatus(
             copyRef.current('atlas.regions.error.load', {
-              country: countryName(countryCode),
+              country: namesRef.current.name(countryCode),
             }),
           )
         }

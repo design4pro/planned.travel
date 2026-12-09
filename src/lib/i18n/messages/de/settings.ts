@@ -800,6 +800,18 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Hier bleiben',
   'twoFactor.codes.leave.go': 'Verlassen',
   'twoFactor.on.title': 'Zwei-Faktor ist aktiviert',
+  'twoFactor.codes.remaining': {
+    one: '{value} Ersatzcode übrig',
+    other: '{value} Ersatzcodes übrig',
+  },
+  'twoFactor.codes.none':
+    'Du hast keine Ersatzcodes mehr. Erstelle einen neuen Satz, solange du deine Authentifizierungs-App nutzen kannst.',
+  'twoFactor.codes.failed':
+    'Wir konnten deine Ersatzcodes nicht prüfen. Versuche es erneut.',
+  'twoFactor.codes.checking': 'Ersatzcodes werden geprüft',
+  'twoFactor.codes.generate': 'Neue Ersatzcodes erstellen',
+  'twoFactor.codes.stale':
+    'Melde dich erneut an, um zu sehen, wie viele Ersatzcodes du noch hast.',
   'twoFactor.on.badge': 'Aktiviert',
   'twoFactor.on.body':
     'Bei der Anmeldung mit E-Mail und Passwort fragen wir nach einem App-Code, außer du vertraust diesem Browser. Die Anmeldung mit Google, Apple oder einem Passkey erfordert keinen Code.',

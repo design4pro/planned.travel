@@ -62,6 +62,11 @@ const messages = {
   'gallery.publish.title': 'Galéria előnézete',
   'gallery.publish.publicTitle': 'Nyilvános cím',
   'gallery.publish.attribution': 'Megjelenített név',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    one: 'Legfeljebb {value} karakter.',
+    other: 'Legfeljebb {value} karakter.',
+  },
   'gallery.publish.showDates': 'Utazási dátumok megjelenítése',
   'gallery.publish.preview': 'Megosztandó tartalom előnézete',
   'gallery.publish.confirm': 'Előnézet megerősítése',

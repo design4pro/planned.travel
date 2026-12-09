@@ -7,11 +7,12 @@ const files = [
     .filter((name) => name.endsWith('.tsx'))
     .map((name) => `src/components/collections/${name}`),
   'src/routes/_app/collections/$collectionId.tsx',
+  'src/routes/_app/collections/index.tsx',
 ]
 
 // TypeScript 7 ships no parser API, so these read the source text.
 const SPOKEN_LITERAL =
-  /\b(?:alt|aria-label|closeLabel|description|label|legend|placeholder|title)="[^"]*\p{L}[^"]*"/gu
+  /\b(?:alt|aria-label|closeLabel|description|eyebrow|label|legend|placeholder|title)="[^"]*\p{L}[^"]*"/gu
 const TEXT_LITERAL = /(?<![=-])>[^<>{}()=;]*\p{L}[^<>{}()=;]*<\//gu
 
 function literals(file: string): Array<string> {

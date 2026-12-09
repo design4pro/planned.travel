@@ -1460,6 +1460,36 @@ const messages = {
     other: 'Uložená místa: {count}',
   },
   'collections.page.loadErrorTitle': 'Tuto sbírku se nepodařilo načíst',
+  'collections.index.eyebrow': 'Uložená místa',
+  'collections.index.title': 'Sbírky',
+  'collections.index.intro':
+    'Ukládejte si místa, která najdete, ještě než víte, ke které cestě patří',
+  'collections.index.collectionCount': {
+    one: '{count} sbírka',
+    few: '{count} sbírky',
+    many: '{count} sbírky',
+    other: '{count} sbírek',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} uložené místo',
+    few: '{count} uložená místa',
+    many: '{count} uloženého místa',
+    other: '{count} uložených míst',
+  },
+  'collections.index.placeCount': {
+    one: '{count} místo',
+    few: '{count} místa',
+    many: '{count} místa',
+    other: '{count} míst',
+  },
+  'collections.index.emptyTitle': 'Zatím žádné sbírky',
+  'collections.index.emptyBody':
+    'Restaurace, kterou doporučil kamarád, hotel z časopisu, túra, na kterou jednou dojde. Sbírky to všechno uchovají, dokud to nebude potřebovat nějaká cesta.',
+  'collections.index.countriesTitle': 'Kde jsou',
+  'collections.index.noCountriesTitle': 'Zatím žádné země',
+  'collections.index.noCountriesBody':
+    'Tady se zobrazí uložená místa se zemí, nejčastější země jako první.',
+  'collections.index.loadErrorTitle': 'Vaše sbírky se nepodařilo načíst',
   'collections.status.idea': 'Nápad',
   'collections.status.shortlisted': 'V užším výběru',
   'collections.status.planned': 'Naplánováno',

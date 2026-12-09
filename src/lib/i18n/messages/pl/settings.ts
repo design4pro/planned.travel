@@ -813,6 +813,20 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Zostań tutaj',
   'twoFactor.codes.leave.go': 'Opuść stronę',
   'twoFactor.on.title': 'Uwierzytelnianie dwuskładnikowe jest włączone',
+  'twoFactor.codes.remaining': {
+    one: 'Pozostał {value} kod zapasowy',
+    few: 'Pozostały {value} kody zapasowe',
+    many: 'Pozostało {value} kodów zapasowych',
+    other: 'Pozostało {value} kodu zapasowego',
+  },
+  'twoFactor.codes.none':
+    'Nie masz już kodów zapasowych. Wygeneruj nowy zestaw, dopóki możesz korzystać z aplikacji uwierzytelniającej.',
+  'twoFactor.codes.failed':
+    'Nie udało się sprawdzić Twoich kodów zapasowych. Spróbuj ponownie.',
+  'twoFactor.codes.checking': 'Sprawdzamy Twoje kody zapasowe',
+  'twoFactor.codes.generate': 'Wygeneruj nowe kody zapasowe',
+  'twoFactor.codes.stale':
+    'Zaloguj się ponownie, aby zobaczyć, ile kodów zapasowych Ci zostało.',
   'twoFactor.on.badge': 'Włączone',
   'twoFactor.on.body':
     'Pytamy o kod z aplikacji przy logowaniu adresem e-mail i hasłem, chyba że ta przeglądarka jest zaufana. Logowanie przez Google, Apple lub klucz dostępu nie wymaga kodu.',

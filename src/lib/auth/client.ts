@@ -196,7 +196,7 @@ async function requestAuth(
     method,
     credentials: 'include',
     ...(path.startsWith('/account-security/')
-      ? { signal: AbortSignal.timeout(15000) }
+      ? { cache: 'no-store' as const, signal: AbortSignal.timeout(15000) }
       : {}),
     ...(method === 'POST'
       ? {
@@ -724,18 +724,25 @@ export async function factorAvailability() {
   }
 }
 
+/** How many backup codes remain, 0 to 10. Only the integer crosses the wire; a failure never reads as zero. */
+export async function backupCodeCount(): Promise<number> {
+  return z
+    .object({ remaining: z.number().int().min(0).max(10) })
+    .strict()
+    .parse(await requestAuth('GET', '/account-security/backup-code-count'))
+    .remaining
+}
+
 export async function registerFactorOperation(
   operation: FactorOperation,
   intent: string = crypto.randomUUID(),
 ): Promise<FactorRegistration> {
-  const value = z
-    .object({ id: z.string().uuid() })
-    .parse(
-      await requestAuth('POST', '/account-security/register-operation', {
-        intent,
-        operation,
-      }),
-    )
+  const value = z.object({ id: z.string().uuid() }).parse(
+    await requestAuth('POST', '/account-security/register-operation', {
+      intent,
+      operation,
+    }),
+  )
   return { id: value.id, intent, operation }
 }
 

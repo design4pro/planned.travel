@@ -1316,6 +1316,27 @@ const messages = {
   'collections.page.back': 'すべてのコレクション',
   'collections.page.savedPlaces': { other: '保存した場所：{count}件' },
   'collections.page.loadErrorTitle': 'このコレクションを読み込めませんでした',
+  'collections.index.eyebrow': '保存した場所',
+  'collections.index.title': 'コレクション',
+  'collections.index.intro':
+    'どの旅行のものか決まる前に、見つけた場所をとっておきましょう',
+  'collections.index.collectionCount': {
+    other: 'コレクション{count}件',
+  },
+  'collections.index.savedPlaceCount': {
+    other: '保存した場所{count}件',
+  },
+  'collections.index.placeCount': {
+    other: '{count}か所',
+  },
+  'collections.index.emptyTitle': 'コレクションはまだありません',
+  'collections.index.emptyBody':
+    '友人がすすめてくれたレストラン、雑誌で見たホテル、いつか歩きたいハイキングコース。旅行で必要になるまで、コレクションがすべて預かります。',
+  'collections.index.countriesTitle': '場所の分布',
+  'collections.index.noCountriesTitle': '国はまだありません',
+  'collections.index.noCountriesBody':
+    '国が設定された保存済みの場所が、件数の多い順にここに表示されます。',
+  'collections.index.loadErrorTitle': 'コレクションを読み込めませんでした',
   'collections.status.idea': '検討中',
   'collections.status.shortlisted': '候補',
   'collections.status.planned': '計画済み',

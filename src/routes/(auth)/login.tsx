@@ -1,5 +1,10 @@
 import * as React from 'react'
-import { Link, createFileRoute, redirect } from '@tanstack/react-router'
+import {
+  Link,
+  createFileRoute,
+  redirect,
+  useHydrated,
+} from '@tanstack/react-router'
 import { useForm } from '@tanstack/react-form'
 import { z } from 'zod'
 
@@ -65,6 +70,7 @@ function LoginPage() {
   const t = useTranslate()
   const schemas = useAuthSchemas()
 
+  const hydrated = useHydrated()
   const [failure, setFailure] = React.useState<AuthMessage | null>(() =>
     search.error ? describeCallbackError(search.error) : null,
   )
@@ -190,6 +196,7 @@ function LoginPage() {
         ) : null}
 
         <form
+          method="post"
           noValidate
           onSubmit={(event) => {
             event.preventDefault()
@@ -291,7 +298,7 @@ function LoginPage() {
                   block
                   loading={isSubmitting || handingOff}
                   loadingLabel={t('auth.login.submitting')}
-                  disabled={!canSubmit || busy}
+                  disabled={!hydrated || !canSubmit || busy}
                 >
                   {t('auth.login.submit')}
                 </Button>

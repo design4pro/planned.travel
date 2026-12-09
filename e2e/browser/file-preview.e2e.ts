@@ -48,8 +48,20 @@ test(
     } else {
       await page.mouse.move(0, 0)
       await expect(control).toHaveCSS('opacity', '0')
+      const row = page
+        .locator('tr, li')
+        .filter({ has: opener })
+        .filter({ visible: true })
+        .first()
+      const restingBackground = await row.evaluate(
+        (element) => getComputedStyle(element).backgroundColor,
+      )
       await opener.hover()
       await expect(control).toHaveCSS('opacity', '1')
+      // The filename is the real preview target; the row only signals it.
+      await expect(opener).toHaveCSS('cursor', 'pointer')
+      await expect(row).not.toHaveCSS('background-color', restingBackground)
+      await expect(row).not.toHaveCSS('cursor', 'pointer')
     }
     const failures: unknown[] = []
     try {

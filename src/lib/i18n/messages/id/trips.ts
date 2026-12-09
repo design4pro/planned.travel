@@ -60,6 +60,10 @@ const messages = {
   'gallery.publish.title': 'Pratinjau galeri',
   'gallery.publish.publicTitle': 'Judul publik',
   'gallery.publish.attribution': 'Nama tampilan',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    other: 'Maksimal {value} karakter.',
+  },
   'gallery.publish.showDates': 'Sertakan tanggal perjalanan',
   'gallery.publish.preview': 'Lihat konten yang akan dibagikan',
   'gallery.publish.confirm': 'Konfirmasi pratinjau ini',

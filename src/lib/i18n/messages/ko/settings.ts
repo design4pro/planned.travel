@@ -714,6 +714,16 @@ const messages = {
   'twoFactor.codes.leave.stay': '여기 머물기',
   'twoFactor.codes.leave.go': '떠나기',
   'twoFactor.on.title': '2단계 인증이 켜져 있습니다',
+  'twoFactor.codes.remaining': {
+    other: '남은 백업 코드 {value}개',
+  },
+  'twoFactor.codes.none':
+    '남은 백업 코드가 없어요. 인증 앱을 쓸 수 있을 때 새 코드를 만들어 두세요.',
+  'twoFactor.codes.failed':
+    '백업 코드를 확인하지 못했어요. 다시 시도해 주세요.',
+  'twoFactor.codes.checking': '백업 코드를 확인하는 중',
+  'twoFactor.codes.generate': '새 백업 코드 만들기',
+  'twoFactor.codes.stale': '남은 백업 코드 수를 보려면 다시 로그인해 주세요.',
   'twoFactor.on.badge': '켜짐',
   'twoFactor.on.body':
     '이메일과 비밀번호로 로그인할 때 신뢰하는 브라우저가 아니면 인증 앱 코드를 요청합니다. Google, Apple 또는 패스키로 로그인하면 코드를 요청하지 않습니다.',

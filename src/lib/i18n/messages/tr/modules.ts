@@ -1370,6 +1370,30 @@ const messages = {
     other: 'Kaydedilen yerler: {count}',
   },
   'collections.page.loadErrorTitle': 'Bu koleksiyon yüklenemedi',
+  'collections.index.eyebrow': 'Kaydedilen yerler',
+  'collections.index.title': 'Koleksiyonlar',
+  'collections.index.intro':
+    'Bulduğun yerleri hangi geziye ait olduklarını bilmeden önce sakla',
+  'collections.index.collectionCount': {
+    one: '{count} koleksiyon',
+    other: '{count} koleksiyon',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} kayıtlı yer',
+    other: '{count} kayıtlı yer',
+  },
+  'collections.index.placeCount': {
+    one: '{count} yer',
+    other: '{count} yer',
+  },
+  'collections.index.emptyTitle': 'Henüz koleksiyon yok',
+  'collections.index.emptyBody':
+    'Bir arkadaşının önerdiği restoran, bir dergide gördüğün otel, bir gün mutlaka yapacağın bir yürüyüş. Koleksiyonlar bir gezi ihtiyaç duyana kadar hepsini saklar.',
+  'collections.index.countriesTitle': 'Nerede oldukları',
+  'collections.index.noCountriesTitle': 'Henüz ülke yok',
+  'collections.index.noCountriesBody':
+    'Ülkesi belli olan kayıtlı yerler, en çok yer olan ülkeden başlayarak burada görünür.',
+  'collections.index.loadErrorTitle': 'Koleksiyonların yüklenemedi',
   'collections.status.idea': 'Fikir',
   'collections.status.shortlisted': 'Kısa listede',
   'collections.status.planned': 'Planlandı',

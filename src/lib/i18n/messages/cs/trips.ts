@@ -62,6 +62,13 @@ const messages = {
   'gallery.publish.title': 'Náhled galerie',
   'gallery.publish.publicTitle': 'Veřejný název',
   'gallery.publish.attribution': 'Zobrazované jméno',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    one: 'Nejvýše {value} znak.',
+    few: 'Nejvýše {value} znaky.',
+    many: 'Nejvýše {value} znaku.',
+    other: 'Nejvýše {value} znaků.',
+  },
   'gallery.publish.showDates': 'Zahrnout data cesty',
   'gallery.publish.preview': 'Zobrazit sdílený obsah',
   'gallery.publish.confirm': 'Potvrdit tento náhled',

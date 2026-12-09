@@ -62,6 +62,13 @@ const messages = {
   'gallery.publish.title': 'Попередній перегляд галереї',
   'gallery.publish.publicTitle': 'Публічна назва',
   'gallery.publish.attribution': 'Відображуване ім’я',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    one: 'До {value} символу.',
+    few: 'До {value} символів.',
+    many: 'До {value} символів.',
+    other: 'До {value} символів.',
+  },
   'gallery.publish.showDates': 'Включити дати подорожі',
   'gallery.publish.preview': 'Переглянути дані для поширення',
   'gallery.publish.confirm': 'Підтвердити цей перегляд',

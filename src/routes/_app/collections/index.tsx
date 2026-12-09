@@ -1,37 +1,31 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 import { Bookmark, Globe, Lock, MapPin } from 'lucide-react'
 
 import { sharingOf } from '#/lib/collections/sharing'
 import { useLocale, useTranslate } from '#/lib/i18n'
+import { useCountryNames } from '#/lib/atlas/country-names-context'
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
 import { PageHeader } from '#/components/layout/page-header'
 import { Badge, Card, EmptyState } from '#/components/ui'
 import { paintFor } from '#/lib/swatches'
 import { loadCollections } from '../-server/library'
-import {
-  countryFlag,
-  countryName,
-  formatNumber,
-  pluralise,
-} from '../-lib/format'
+import { countryFlag, formatNumber } from '../-lib/format'
 import { NewCollectionDialog } from '../-ui/create-dialogs'
 import { CardsSkeleton, HeaderSkeleton, Panel } from '../-ui/scaffold'
 
 export const Route = createFileRoute('/_app/collections/')({
   loader: () => loadCollections(),
   pendingComponent: CollectionsPending,
-  errorComponent: ({ error }) => (
-    <AppFrame>
-      <ErrorPanel error={error} title="Your collections did not load" />
-    </AppFrame>
-  ),
+  errorComponent: CollectionsError,
   component: CollectionsPage,
 })
 
 function CollectionsPage() {
   const locale = useLocale()
   const t = useTranslate()
+  const names = useCountryNames()
   const data = Route.useLoaderData()
   const saved = data.collections.reduce(
     (total, row) => total + row.placeCount,
@@ -42,12 +36,19 @@ function CollectionsPage() {
     <AppFrame>
       <AppSections>
         <PageHeader
-          eyebrow="Saved places"
-          title="Collections"
+          eyebrow={t('modules.collections.index.eyebrow')}
+          title={t('modules.collections.index.title')}
           description={
             data.collections.length === 0
-              ? 'Keep the places you find before you know which trip they belong to'
-              : `${pluralise(data.collections.length, 'collection')} · ${pluralise(saved, 'saved place')}`
+              ? t('modules.collections.index.intro')
+              : [
+                  t('modules.collections.index.collectionCount', {
+                    count: data.collections.length,
+                  }),
+                  t('modules.collections.index.savedPlaceCount', {
+                    count: saved,
+                  }),
+                ].join(' · ')
           }
           actions={<NewCollectionDialog />}
         />
@@ -58,8 +59,8 @@ function CollectionsPage() {
               size="lg"
               tone="brand"
               icon={<Bookmark />}
-              title="No collections yet"
-              description="A restaurant a friend recommended, a hotel you saw in a magazine, a hike you will get to eventually. Collections hold all of it until a trip needs it."
+              title={t('modules.collections.index.emptyTitle')}
+              description={t('modules.collections.index.emptyBody')}
               action={<NewCollectionDialog size="md" />}
             />
           </Card>
@@ -105,7 +106,9 @@ function CollectionsPage() {
                               className="size-3.5 text-ink-4"
                             />
                             <span className="tabular-nums">
-                              {pluralise(collection.placeCount, 'place')}
+                              {t('modules.collections.index.placeCount', {
+                                count: collection.placeCount,
+                              })}
                             </span>
                           </p>
                           {sharingOf(collection.visibility) === 'private' ? (
@@ -123,7 +126,7 @@ function CollectionsPage() {
 
             <aside className="min-w-0">
               <Panel
-                label="Where they are"
+                label={t('modules.collections.index.countriesTitle')}
                 count={
                   data.byCountry.length === 0
                     ? undefined
@@ -136,8 +139,10 @@ function CollectionsPage() {
                     <EmptyState
                       size="sm"
                       icon={<Globe />}
-                      title="No countries yet"
-                      description="Saved places with a country show up here, busiest first."
+                      title={t('modules.collections.index.noCountriesTitle')}
+                      description={t(
+                        'modules.collections.index.noCountriesBody',
+                      )}
                     />
                   </div>
                 ) : (
@@ -154,7 +159,7 @@ function CollectionsPage() {
                           {countryFlag(row.countryCode)}
                         </span>
                         <span className="min-w-0 flex-1 truncate text-caption text-ink">
-                          {countryName(row.countryCode)}
+                          {names.name(row.countryCode)}
                         </span>
                         <span className="shrink-0 text-caption tabular-nums text-ink-4">
                           {formatNumber(row.value, locale)}
@@ -179,6 +184,18 @@ function CollectionsPending() {
         <HeaderSkeleton />
         <CardsSkeleton cards={4} />
       </AppSections>
+    </AppFrame>
+  )
+}
+
+function CollectionsError({ error }: ErrorComponentProps) {
+  const t = useTranslate()
+  return (
+    <AppFrame>
+      <ErrorPanel
+        error={error}
+        title={t('modules.collections.index.loadErrorTitle')}
+      />
     </AppFrame>
   )
 }

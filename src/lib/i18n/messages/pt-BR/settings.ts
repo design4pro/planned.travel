@@ -793,6 +793,19 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Ficar aqui',
   'twoFactor.codes.leave.go': 'Sair',
   'twoFactor.on.title': 'Dois fatores ativados',
+  'twoFactor.codes.remaining': {
+    one: 'Resta {value} código de backup',
+    many: 'Restam {value} códigos de backup',
+    other: 'Restam {value} códigos de backup',
+  },
+  'twoFactor.codes.none':
+    'Você não tem mais códigos de backup. Gere um novo conjunto enquanto ainda puder usar seu app autenticador.',
+  'twoFactor.codes.failed':
+    'Não conseguimos verificar seus códigos de backup. Tente novamente.',
+  'twoFactor.codes.checking': 'Verificando seus códigos de backup',
+  'twoFactor.codes.generate': 'Gerar novos códigos de backup',
+  'twoFactor.codes.stale':
+    'Entre novamente para ver quantos códigos de backup ainda restam.',
   'twoFactor.on.badge': 'Ativados',
   'twoFactor.on.body':
     'Pedimos um código do aplicativo ao entrar com e-mail e senha, a menos que este navegador seja confiável. Entrar com Google, Apple ou uma chave de acesso não pede código.',

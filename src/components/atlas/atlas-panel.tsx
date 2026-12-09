@@ -35,7 +35,9 @@ import {
 import { useAtlasCopy, useAtlasI18n } from '#/components/map'
 import { MEDIA_LG_UP } from '#/lib/breakpoints'
 import { cn } from '#/lib/cn'
+import { useCountryNames } from '#/lib/atlas/country-names-context'
 import { countryName } from '#/lib/atlas/country-names'
+import type { CountryNames } from '#/lib/atlas/localised-country-names'
 import {
   countryFlag,
   formatDistance,
@@ -305,6 +307,18 @@ export interface AtlasPanelBucketItem {
 }
 
 /**
+ * A country goal is stored under its English name, so a row still carrying it
+ * prints the reader's name for the country instead.
+ */
+function bucketTitle(row: AtlasPanelBucketItem, names: CountryNames): string {
+  return row.kind === 'country' &&
+    row.countryCode !== null &&
+    row.name === countryName(row.countryCode)
+    ? names.name(row.countryCode)
+    : row.name
+}
+
+/**
  * The second line of a bucket-list row: what kind of entry it is, the country
  * it names, and the year it is aimed at.
  *
@@ -313,7 +327,11 @@ export interface AtlasPanelBucketItem {
  * dropped. The year is written out and never grouped — `2,027` is a quantity,
  * and every one of the twenty-three tags carries the `latn` numbering system.
  */
-function bucketMeta(row: AtlasPanelBucketItem, t: Translate): string {
+function bucketMeta(
+  row: AtlasPanelBucketItem,
+  t: Translate,
+  names: CountryNames,
+): string {
   const parts: Array<string> = [
     row.kind === 'country'
       ? t('atlas.panel.bucket.kind.country')
@@ -323,7 +341,7 @@ function bucketMeta(row: AtlasPanelBucketItem, t: Translate): string {
           ? t('atlas.panel.bucket.kind.place')
           : humaniseToken(row.kind),
   ]
-  if (row.countryCode !== null) parts.push(countryName(row.countryCode))
+  if (row.countryCode !== null) parts.push(names.name(row.countryCode))
   if (row.targetYear !== null) {
     parts.push(t('atlas.panel.bucket.target', { year: String(row.targetYear) }))
   }
@@ -577,6 +595,7 @@ export const AtlasPanel = React.forwardRef<HTMLDivElement, AtlasPanelProps>(
     ref,
   ) => {
     const { locale, t } = useAtlasI18n()
+    const names = useCountryNames()
     const bodyId = React.useId()
     const periodId = React.useId()
     const [chosenPeriod, setChosenPeriod] = React.useState(0)
@@ -970,7 +989,7 @@ export const AtlasPanel = React.forwardRef<HTMLDivElement, AtlasPanelProps>(
                       <article
                         data-part="country-pane"
                         data-country={selectedKey}
-                        aria-label={countryName(selectedKey)}
+                        aria-label={names.name(selectedKey)}
                         className={layout.pane}
                       >
                         {record === null ? (
@@ -989,7 +1008,7 @@ export const AtlasPanel = React.forwardRef<HTMLDivElement, AtlasPanelProps>(
                             </span>
                             <div className="min-w-0 flex-1">
                               <h3 className="text-balance wrap-anywhere text-subtitle font-semibold text-ink">
-                                {countryName(selectedKey)}
+                                {names.name(selectedKey)}
                               </h3>
                               <p className="mt-1 text-caption font-semibold tracking-wide tabular-nums text-ink-3">
                                 {selectedKey}
@@ -1327,10 +1346,10 @@ export const AtlasPanel = React.forwardRef<HTMLDivElement, AtlasPanelProps>(
                                   : 'font-medium text-ink',
                               )}
                             >
-                              {row.name}
+                              {bucketTitle(row, names)}
                             </p>
                             <p className="truncate text-caption tabular-nums text-ink-3">
-                              {bucketMeta(row, t)}
+                              {bucketMeta(row, t, names)}
                             </p>
                           </div>
                           {row.isAchieved ? (

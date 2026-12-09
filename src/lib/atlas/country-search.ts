@@ -19,13 +19,12 @@
  * two are always compared in the same alphabet. The curly apostrophe folds to the
  * straight one for the same reason: nobody types U+2019.
  *
- * **`localeCompare` is never called.** Ordering runs on plain code-unit
- * comparisons of the folded key. The atlas renders on the server first and then
+ * **`localeCompare` is never called.** Ordering is {@link CountryNames.compare}:
+ * the folded English name, or a collation order frozen into the locale's table. The atlas renders on the server first and then
  * hydrates in the reader's browser, and those two runtimes ship different ICU
  * builds: a list ordered by collation can legitimately come back in two
  * different orders, and a text node that differs between the passes is a
- * hydration error. Folding first is also what puts "Côte d'Ivoire" under C
- * instead of after Z.
+ * hydration error.
  *
  * **Relevance outranks the record.** Results are tiered by *why* they matched —
  * an exact code, then a name prefix, then a word prefix, then anything
@@ -52,7 +51,13 @@
  * a world map, and the entry says plainly that it is not on the record yet.
  */
 
-import { COUNTRY_NAMES, countryName } from './country-names'
+import { COUNTRY_NAMES } from './country-names'
+import { foldForSearch } from './fold'
+import { SOURCE_COUNTRY_NAMES } from './localised-country-names'
+
+import type { CountryNames } from './localised-country-names'
+
+export { foldForSearch }
 
 /** One row of the traveller's record, as the atlas loader returns it. */
 export interface CountrySearchVisit {
@@ -81,6 +86,8 @@ export interface CountrySearchEntry {
   readonly key: string
   /** The folded name split on everything that is not a letter or a digit. */
   readonly words: ReadonlyArray<string>
+  /** Place in the locale's name order. */
+  readonly rank: number
   readonly visited: boolean
   /** The record row, or `null` for a country the traveller has not been to. */
   readonly visit: CountrySearchVisit | null
@@ -149,23 +156,6 @@ export const COUNTRY_SEARCH_LIMIT = 10
 /** ISO alpha-2 is exactly two letters — the length that can be a code at all. */
 const CODE_LENGTH = 2
 
-/**
- * The one form of a string this module compares.
- *
- * Decomposes to strip diacritics, straightens the three apostrophes that turn up
- * in country names and on keyboards, upper-cases, and collapses runs of
- * whitespace so `new  zealand` still finds New Zealand.
- */
-export function foldForSearch(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .replace(/[‘’ʼ]/gu, "'")
-    .toUpperCase()
-    .trim()
-    .replace(/\s+/gu, ' ')
-}
-
 /** Trims and upper-cases a code, so a padded database column still matches. */
 function normaliseCode(code: string): string {
   return code.trim().toUpperCase()
@@ -173,12 +163,6 @@ function normaliseCode(code: string): string {
 
 function splitWords(key: string): ReadonlyArray<string> {
   return key.split(/[^\p{Letter}\p{Number}]+/gu).filter((word) => word !== '')
-}
-
-function compareText(left: string, right: string): number {
-  if (left < right) return -1
-  if (left > right) return 1
-  return 0
 }
 
 /**
@@ -195,6 +179,7 @@ function compareText(left: string, right: string): number {
  */
 export function countrySearchEntries(
   visits: ReadonlyArray<CountrySearchVisit>,
+  names: CountryNames = SOURCE_COUNTRY_NAMES,
 ): ReadonlyArray<CountrySearchEntry> {
   const record = new Map<string, CountrySearchVisit>()
   for (const visit of visits) {
@@ -206,27 +191,21 @@ export function countrySearchEntries(
   const codes = new Set<string>(Object.keys(COUNTRY_NAMES))
   for (const code of record.keys()) codes.add(code)
 
-  const entries: Array<CountrySearchEntry> = []
-  for (const code of codes) {
-    const name = countryName(code)
+  // In name order, so the blank-query answer and every tie inside a tier are
+  // already in reading order and no caller has to re-sort.
+  return [...codes].sort(names.compare).map((code, rank) => {
+    const name = names.name(code)
     const key = foldForSearch(name)
-    entries.push({
+    return {
       code,
       name,
       key,
       words: splitWords(key),
+      rank,
       visited: record.has(code),
       visit: record.get(code) ?? null,
-    })
-  }
-
-  // Sorted by the folded name, so the blank-query answer and every tie inside a
-  // tier are already in reading order and no caller has to re-sort.
-  entries.sort(
-    (left, right) =>
-      compareText(left.key, right.key) || compareText(left.code, right.code),
-  )
-  return entries
+    }
+  })
 }
 
 const KIND_RANK: Readonly<Record<CountryMatchKind, number>> = {
@@ -252,7 +231,7 @@ function matchKind(
 /**
  * The countries that answer `query`, best first.
  *
- * Ties break on the folded name and then the code, so any given index and query
+ * Ties break on the name order, so any given index and query
  * have exactly one correct answer — no dependence on input order, and no two
  * renders of the same state that disagree.
  *
@@ -286,8 +265,7 @@ export function searchCountries(
       (left, right) =>
         KIND_RANK[left.kind] - KIND_RANK[right.kind] ||
         Number(right.entry.visited) - Number(left.entry.visited) ||
-        compareText(left.entry.key, right.entry.key) ||
-        compareText(left.entry.code, right.entry.code),
+        left.entry.rank - right.entry.rank,
     )
   }
 

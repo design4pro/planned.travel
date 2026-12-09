@@ -100,8 +100,8 @@ const messages = {
   'transports.toast.statusFailed.body':
     'Lo spostamento è rimasto nello stato precedente.',
   'transports.refusal.gone':
-    'Questo trasporto è stato eliminato mentre la finestra era aperta. Salva la bozza come nuovo trasporto o chiudi la finestra per vedere l’elenco aggiornato.',
-  'transports.action.saveAsNew': 'Salva come nuovo trasporto',
+    'Questo spostamento è stato eliminato mentre la finestra era aperta. Salva la bozza come nuovo spostamento o chiudi la finestra per vedere l’elenco aggiornato.',
+  'transports.action.saveAsNew': 'Salva come nuovo spostamento',
   'transports.refusal.goneTitle': 'Questo spostamento non esiste più',
   'transports.error.saveFallback': 'Riprova fra un momento.',
   'transports.toast.removed': 'Spostamento rimosso',
@@ -1451,6 +1451,33 @@ const messages = {
     other: 'Luoghi salvati: {count}',
   },
   'collections.page.loadErrorTitle': 'Impossibile caricare questa raccolta',
+  'collections.index.eyebrow': 'Luoghi salvati',
+  'collections.index.title': 'Raccolte',
+  'collections.index.intro':
+    'Conserva i luoghi che trovi prima di sapere a quale viaggio appartengono',
+  'collections.index.collectionCount': {
+    one: '{count} raccolta',
+    many: '{count} raccolte',
+    other: '{count} raccolte',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} luogo salvato',
+    many: '{count} luoghi salvati',
+    other: '{count} luoghi salvati',
+  },
+  'collections.index.placeCount': {
+    one: '{count} luogo',
+    many: '{count} luoghi',
+    other: '{count} luoghi',
+  },
+  'collections.index.emptyTitle': 'Nessuna raccolta per ora',
+  'collections.index.emptyBody':
+    'Un ristorante consigliato da un amico, un hotel visto su una rivista, un’escursione che prima o poi farai. Le raccolte conservano tutto finché un viaggio non ne ha bisogno.',
+  'collections.index.countriesTitle': 'Dove si trovano',
+  'collections.index.noCountriesTitle': 'Nessun paese per ora',
+  'collections.index.noCountriesBody':
+    'Qui compaiono i luoghi salvati che hanno un paese, prima i paesi con più luoghi.',
+  'collections.index.loadErrorTitle': 'Impossibile caricare le tue raccolte',
   'collections.status.idea': 'Un’idea',
   'collections.status.shortlisted': 'Selezionato',
   'collections.status.planned': 'Pianificato',

@@ -1349,6 +1349,27 @@ const messages = {
   'collections.page.back': 'Semua koleksi',
   'collections.page.savedPlaces': { other: 'Tempat tersimpan: {count}' },
   'collections.page.loadErrorTitle': 'Koleksi ini tidak dapat dimuat',
+  'collections.index.eyebrow': 'Tempat tersimpan',
+  'collections.index.title': 'Koleksi',
+  'collections.index.intro':
+    'Simpan tempat yang kamu temukan sebelum tahu masuk ke perjalanan yang mana',
+  'collections.index.collectionCount': {
+    other: '{count} koleksi',
+  },
+  'collections.index.savedPlaceCount': {
+    other: '{count} tempat tersimpan',
+  },
+  'collections.index.placeCount': {
+    other: '{count} tempat',
+  },
+  'collections.index.emptyTitle': 'Belum ada koleksi',
+  'collections.index.emptyBody':
+    'Restoran rekomendasi teman, hotel yang kamu lihat di majalah, jalur pendakian yang suatu saat akan kamu coba. Koleksi menyimpan semuanya sampai ada perjalanan yang membutuhkannya.',
+  'collections.index.countriesTitle': 'Di mana letaknya',
+  'collections.index.noCountriesTitle': 'Belum ada negara',
+  'collections.index.noCountriesBody':
+    'Tempat tersimpan yang memiliki negara muncul di sini, negara terbanyak lebih dulu.',
+  'collections.index.loadErrorTitle': 'Koleksimu tidak dapat dimuat',
   'collections.status.idea': 'Gagasan',
   'collections.status.shortlisted': 'Dalam daftar pilihan',
   'collections.status.planned': 'Direncanakan',

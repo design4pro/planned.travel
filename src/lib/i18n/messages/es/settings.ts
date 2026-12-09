@@ -803,6 +803,19 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Quedarme aquí',
   'twoFactor.codes.leave.go': 'Salir',
   'twoFactor.on.title': 'Los dos factores están activados',
+  'twoFactor.codes.remaining': {
+    one: 'Queda {value} código de respaldo',
+    many: 'Quedan {value} códigos de respaldo',
+    other: 'Quedan {value} códigos de respaldo',
+  },
+  'twoFactor.codes.none':
+    'Ya no te quedan códigos de respaldo. Genera un conjunto nuevo mientras puedas usar tu aplicación de autenticación.',
+  'twoFactor.codes.failed':
+    'No pudimos comprobar tus códigos de respaldo. Inténtalo de nuevo.',
+  'twoFactor.codes.checking': 'Comprobando tus códigos de respaldo',
+  'twoFactor.codes.generate': 'Generar nuevos códigos de respaldo',
+  'twoFactor.codes.stale':
+    'Vuelve a iniciar sesión para ver cuántos códigos de respaldo te quedan.',
   'twoFactor.on.badge': 'Activados',
   'twoFactor.on.body':
     'Pedimos un código de tu aplicación al iniciar sesión con correo y contraseña, salvo que confíes en este navegador. No se pide al entrar con Google, Apple o una clave de acceso.',

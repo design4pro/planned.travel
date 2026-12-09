@@ -94,8 +94,8 @@ const messages = {
   'transports.toast.statusFailed.body':
     'Het traject staat nog op de vorige stand.',
   'transports.refusal.gone':
-    'Dit vervoer is verwijderd terwijl dit venster openstond. Sla je concept op als nieuw vervoer of sluit dit venster om de bijgewerkte lijst te zien.',
-  'transports.action.saveAsNew': 'Opslaan als nieuw vervoer',
+    'Dit traject is verwijderd terwijl dit venster openstond. Sla je concept op als nieuw traject of sluit dit venster om de bijgewerkte lijst te zien.',
+  'transports.action.saveAsNew': 'Opslaan als nieuw traject',
   'transports.refusal.goneTitle': 'Dit traject bestaat niet meer',
   'transports.error.saveFallback': 'Probeer het zo nog eens.',
   'transports.toast.removed': 'Traject verwijderd',
@@ -1397,6 +1397,31 @@ const messages = {
     other: 'Opgeslagen plaatsen: {count}',
   },
   'collections.page.loadErrorTitle': 'Deze verzameling kon niet worden geladen',
+  'collections.index.eyebrow': 'Opgeslagen plaatsen',
+  'collections.index.title': 'Verzamelingen',
+  'collections.index.intro':
+    'Bewaar de plekken die je vindt voordat je weet bij welke reis ze horen',
+  'collections.index.collectionCount': {
+    one: '{count} verzameling',
+    other: '{count} verzamelingen',
+  },
+  'collections.index.savedPlaceCount': {
+    one: '{count} opgeslagen plaats',
+    other: '{count} opgeslagen plaatsen',
+  },
+  'collections.index.placeCount': {
+    one: '{count} plaats',
+    other: '{count} plaatsen',
+  },
+  'collections.index.emptyTitle': 'Nog geen verzamelingen',
+  'collections.index.emptyBody':
+    'Een restaurant dat een vriend aanraadde, een hotel uit een tijdschrift, een wandeling die er ooit nog van komt. Verzamelingen bewaren het allemaal tot een reis het nodig heeft.',
+  'collections.index.countriesTitle': 'Waar ze liggen',
+  'collections.index.noCountriesTitle': 'Nog geen landen',
+  'collections.index.noCountriesBody':
+    'Opgeslagen plaatsen met een land verschijnen hier, de meest voorkomende landen eerst.',
+  'collections.index.loadErrorTitle':
+    'Je verzamelingen konden niet worden geladen',
   'collections.status.idea': 'Idee',
   'collections.status.shortlisted': 'Op de shortlist',
   'collections.status.planned': 'Gepland',

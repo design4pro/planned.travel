@@ -61,6 +61,10 @@ const messages = {
   'gallery.publish.title': '갤러리 미리보기',
   'gallery.publish.publicTitle': '공개 제목',
   'gallery.publish.attribution': '표시 이름',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    other: '최대 {value}자까지.',
+  },
   'gallery.publish.showDates': '여행 날짜 포함',
   'gallery.publish.preview': '공유할 내용 미리보기',
   'gallery.publish.confirm': '이 미리보기 확인',

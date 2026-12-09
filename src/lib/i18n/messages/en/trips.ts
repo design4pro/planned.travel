@@ -62,6 +62,11 @@ const messages = {
   'gallery.publish.title': 'Gallery preview',
   'gallery.publish.publicTitle': 'Public title',
   'gallery.publish.attribution': 'Display name',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    one: 'Up to {value} character.',
+    other: 'Up to {value} characters.',
+  },
   'gallery.publish.showDates': 'Include trip dates',
   'gallery.publish.preview': 'Preview what will be shared',
   'gallery.publish.confirm': 'Confirm this preview',

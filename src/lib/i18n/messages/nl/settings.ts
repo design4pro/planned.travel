@@ -795,6 +795,18 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Hier blijven',
   'twoFactor.codes.leave.go': 'Verlaten',
   'twoFactor.on.title': 'Tweestapsverificatie staat aan',
+  'twoFactor.codes.remaining': {
+    one: '{value} back-upcode over',
+    other: '{value} back-upcodes over',
+  },
+  'twoFactor.codes.none':
+    'Je hebt geen back-upcodes meer. Maak een nieuwe set aan zolang je je authenticator-app kunt gebruiken.',
+  'twoFactor.codes.failed':
+    'We konden je back-upcodes niet controleren. Probeer het opnieuw.',
+  'twoFactor.codes.checking': 'Je back-upcodes worden gecontroleerd',
+  'twoFactor.codes.generate': 'Nieuwe back-upcodes aanmaken',
+  'twoFactor.codes.stale':
+    'Log opnieuw in om te zien hoeveel back-upcodes je nog hebt.',
   'twoFactor.on.badge': 'Aan',
   'twoFactor.on.body':
     'We vragen een app-code bij aanmelden met e-mail en wachtwoord, tenzij je deze browser vertrouwt. Aanmelden met Google, Apple of een toegangssleutel vraagt geen code.',

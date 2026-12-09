@@ -33,6 +33,7 @@ import { useTranslate } from '#/lib/i18n'
 import { extractSetupKey } from '../-lib/two-factor'
 import { TwoFactorKey } from './two-factor-key'
 import { TwoFactorCodes } from './two-factor-codes'
+import { TwoFactorBackupCodes } from './two-factor-backup-codes'
 import { TwoFactorPasswordDialog } from './two-factor-password-dialog'
 import { TwoFactorFeedback, useTwoFactorFeedback } from './two-factor-feedback'
 import type { MessageKey } from '#/lib/i18n'
@@ -111,6 +112,7 @@ export function TwoFactorSettings({
   const [busy, setBusy] = useState(false)
   const [invalid, setInvalid] = useState(false)
   const [restart, setRestart] = useState(false)
+  const [codesEpoch, setCodesEpoch] = useState(0)
   const heading = useRef<HTMLHeadingElement>(null)
   const field = useRef<HTMLInputElement>(null)
   const feedback = useTwoFactorFeedback()
@@ -179,6 +181,7 @@ export function TwoFactorSettings({
     if (result.status !== 'committed' || result.enabled === null) return
     registration.current = null
     pendingIntent.current = null
+    setCodesEpoch((value) => value + 1)
     setRecovery(null)
     clearSetup()
     setStep(0)
@@ -432,6 +435,19 @@ export function TwoFactorSettings({
       setBusy(false)
     }
   }
+  function signInAgain() {
+    setBusy(true)
+    void authClient
+      .signOut()
+      .then(({ error }) => {
+        if (!error) window.location.assign('/login')
+        else feedback.reject(toAuthFailure(error), 'password')
+      })
+      .catch((cause: unknown) =>
+        feedback.reject(authRequestFailure(cause), 'password'),
+      )
+      .finally(() => setBusy(false))
+  }
   let recoveryMessage: MessageKey = 'settings.twoFactor.security.unavailable'
   if (needsSignIn) recoveryMessage = 'settings.twoFactor.security.fresh'
   if (recovery) recoveryMessage = 'settings.security.other.unknown'
@@ -450,22 +466,7 @@ export function TwoFactorSettings({
           </Button>
         ) : null}
         {needsSignIn ? (
-          <Button
-            loading={busy}
-            onClick={() => {
-              setBusy(true)
-              void authClient
-                .signOut()
-                .then(({ error }) => {
-                  if (!error) window.location.assign('/login')
-                  else feedback.reject(toAuthFailure(error), 'password')
-                })
-                .catch((cause: unknown) =>
-                  feedback.reject(authRequestFailure(cause), 'password'),
-                )
-                .finally(() => setBusy(false))
-            }}
-          >
+          <Button loading={busy} onClick={signInAgain}>
             {t('auth.login.submit')}
           </Button>
         ) : null}
@@ -501,14 +502,12 @@ export function TwoFactorSettings({
             {t('auth.error.twoFactorOn.detail')}
           </Alert>
         ) : null}
-        <TwoFactorPasswordDialog
-          action={t('settings.twoFactor.replace.action')}
-          title={t('settings.twoFactor.replace.title')}
-          body={t('settings.twoFactor.replace.body')}
-          confirm={t('settings.twoFactor.replace.confirm')}
-          pending={t('settings.twoFactor.replace.pending')}
+        <TwoFactorBackupCodes
+          key={codesEpoch}
           onConfirm={(password, proof) => change('backup', password, proof)}
           focusReplacement={() => heading.current?.focus()}
+          onSignIn={signInAgain}
+          signingIn={busy}
         />
         <TwoFactorPasswordDialog
           action={t('settings.twoFactor.security.replace')}

@@ -775,6 +775,17 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Burada kal',
   'twoFactor.codes.leave.go': 'Ayrıl',
   'twoFactor.on.title': 'İki faktör açık',
+  'twoFactor.codes.remaining': {
+    one: '{value} yedek kod kaldı',
+    other: '{value} yedek kod kaldı',
+  },
+  'twoFactor.codes.none':
+    'Hiç yedek kodun kalmadı. Kimlik doğrulama uygulamanı kullanabiliyorken yeni bir set oluştur.',
+  'twoFactor.codes.failed': 'Yedek kodlarını kontrol edemedik. Tekrar dene.',
+  'twoFactor.codes.checking': 'Yedek kodların kontrol ediliyor',
+  'twoFactor.codes.generate': 'Yeni yedek kodlar oluştur',
+  'twoFactor.codes.stale':
+    'Kaç yedek kodun kaldığını görmek için tekrar giriş yap.',
   'twoFactor.on.badge': 'Açık',
   'twoFactor.on.body':
     'Bu tarayıcıya güvenmiyorsanız e-posta ve parolayla girişte uygulamanızdan bir kod isteriz. Google, Apple veya geçiş anahtarıyla giriş kod istemez.',
