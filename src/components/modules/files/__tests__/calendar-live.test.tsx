@@ -1,5 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, render, screen, waitFor, within } from '@testing-library/react'
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { I18nProvider } from '#/lib/i18n'
 import { namespaceCatalogue } from '#/lib/i18n/__tests__/namespace-translate'
@@ -298,6 +305,39 @@ describe('live calendar link', () => {
     )
     const error = await screen.findByRole('alert')
     await waitFor(() => expect(document.activeElement).toBe(error))
+  })
+
+  it('keeps focus where the user moved it while the close guard is closing', async () => {
+    stubs.load.mockResolvedValueOnce(null).mockResolvedValue(feed)
+    stubs.rotate.mockResolvedValue({
+      feedId: 'feed-1',
+      tripTitle: 'Lisbon',
+      url,
+      webcalUrl: url.replace('https:', 'webcal:'),
+    })
+    mount()
+    await reveal()
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Make a new link' }),
+    )
+    const region = await screen.findByRole('region', { name: 'Link address' })
+    await waitFor(() => expect(document.activeElement).toBe(region))
+    const turnOff = await screen.findByRole('button', { name: 'Turn off' })
+    // Escape asks the close guard while the address holds focus.
+    await userEvent.keyboard('{Escape}')
+    const guard = await screen.findByRole('dialog', {
+      name: 'Close without copying the link?',
+    })
+    fireEvent.click(within(guard).getByRole('button', { name: 'Keep open' }))
+    // The user (or a keyboard driver) moves on before the guard's focus return.
+    turnOff.focus()
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    })
+    expect(
+      screen.queryByRole('dialog', { name: 'Close without copying the link?' }),
+    ).toBeNull()
+    expect(document.activeElement).toBe(turnOff)
   })
 
   it('restores create focus after confirmed revocation', async () => {
