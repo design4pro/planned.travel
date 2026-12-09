@@ -397,12 +397,36 @@ const messages = {
   'lists.template.error.load': 'Şablonlar yüklenmedi',
   'lists.template.empty.title': 'Henüz şablon yok',
   'lists.template.empty.body':
-    'Aynısını yeniden kuracağın bir liste olduğunda onu şablon olarak kaydet; bundan sonraki her yolculukta burada durur.',
+    'Bir listede “{menu}” seçeneğini seçin; şablon sonraki her gezi için burada olur.',
   'lists.template.applying': 'Şablon uygulanıyor',
   'lists.template.dialogTitle': 'Bir şablondan başla',
   'lists.template.loading': 'Şablonlar yükleniyor',
   'lists.template.apply': 'Şablonu uygula',
   'lists.template.from': 'Şablondan',
+  'lists.template.save.menu': 'Şablon olarak kaydet',
+  'lists.template.save.title': 'Şablon olarak kaydet',
+  'lists.template.save.disclosure':
+    'Çalışma alanınızdaki herkes bu şablonu içindekilerle birlikte görebilecek ve ondan bir liste başlatabilecek.',
+  'lists.template.save.nameLabel': 'Şablon adı',
+  'lists.template.save.submit': 'Şablonu kaydet',
+  'lists.template.save.saving': 'Şablon kaydediliyor',
+  'lists.template.save.toast': 'Şablon kaydedildi',
+  'lists.template.save.toastBody':
+    '“{name}” olarak kaydedildi. Herhangi bir gezide “{from}” ile ondan liste başlatın.',
+  'lists.template.save.toastFailed': 'Şablon kaydedilmedi',
+  'lists.template.save.failed':
+    'Şablon kaydedilmedi. Bağlantınızı kontrol edip yeniden deneyin.',
+  'lists.template.save.forbidden':
+    'Gezinin listelerini şablon olarak yalnızca sahibi ve düzenleyenler kaydedebilir.',
+  'lists.template.save.conflict.title':
+    'Çalışma alanınızda “{name}” adlı bir şablon zaten var',
+  'lists.template.save.conflict.body':
+    'Başka bir ad seçin ya da bunu “{suggested}” olarak kaydederek ikisini de tutun.',
+  'lists.template.save.conflict.copy': '“{suggested}” olarak kaydet',
+  'lists.template.save.limit.templates':
+    'Çalışma alanınız en fazla {max} şablon tutar.',
+  'lists.template.save.limit.items':
+    'Bir şablon en fazla {max} öğe içerir ve bu listede daha fazlası var.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Atanmamış',
@@ -483,6 +507,39 @@ const messages = {
     'Bu sıra kaydedilemedi. Gruplar eskisi gibi.',
   'lists.group.toast.reorderFailedBody': 'Biraz sonra yeniden deneyin.',
   'lists.group.toggle': '{name} grubundaki öğeler',
+  'lists.starter.action': 'Başlangıç setini ekle',
+  'lists.starter.preview': {
+    one: 'Belgeler, giysiler, kişisel bakım, teknoloji ve sağlık. Başlamak için öğe sayısı: {count}.',
+    other:
+      'Belgeler, giysiler, kişisel bakım, teknoloji ve sağlık. Başlamak için öğe sayısı: {count}.',
+  },
+  'lists.starter.toast': 'Başlangıç seti eklendi',
+  'lists.starter.failed': 'Başlangıç seti eklenmedi. Hiçbir şey değişmedi.',
+  'lists.starter.group.documents': 'Belgeler',
+  'lists.starter.group.clothing': 'Giysiler',
+  'lists.starter.group.toiletries': 'Kişisel bakım',
+  'lists.starter.group.tech': 'Teknoloji',
+  'lists.starter.group.health': 'Sağlık',
+  'lists.starter.item.passport': 'Pasaport veya kimlik',
+  'lists.starter.item.insurance': 'Seyahat sigortası',
+  'lists.starter.item.tickets': 'Biletler ve rezervasyonlar',
+  'lists.starter.item.cards': 'Banka kartları ve nakit',
+  'lists.starter.item.tshirts': 'Tişörtler',
+  'lists.starter.item.underwear': 'İç çamaşırı ve çorap',
+  'lists.starter.item.jacket': 'Ceket',
+  'lists.starter.item.shoes': 'Rahat ayakkabı',
+  'lists.starter.item.toothbrush': 'Diş fırçası ve macunu',
+  'lists.starter.item.shampoo': 'Şampuan ve sabun',
+  'lists.starter.item.deodorant': 'Deodorant',
+  'lists.starter.item.sunscreen': 'Güneş kremi',
+  'lists.starter.item.charger': 'Telefon şarj aleti',
+  'lists.starter.item.powerbank': 'Powerbank',
+  'lists.starter.item.adapter': 'Priz adaptörü',
+  'lists.starter.item.headphones': 'Kulaklık',
+  'lists.starter.item.medication': 'Reçeteli ilaçlar',
+  'lists.starter.item.firstAid': 'İlk yardım çantası',
+  'lists.starter.item.painkillers': 'Ağrı kesici',
+  'lists.starter.item.sanitizer': 'El dezenfektanı',
   'lists.group.remove.title': '“{name}” silinsin mi?',
   'lists.group.remove.confirm': 'Grubu sil',
   'lists.group.remove.body': {
@@ -503,7 +560,17 @@ const messages = {
   'lists.group.legacy.actionAria':
     '{list} listesindeki başlıkları gruba dönüştür',
   'lists.group.legacy.done':
-    'Artık onları yeniden adlandırabilir, silebilir, daraltabilir ve aralarında öğe taşıyabilirsiniz.',
+    'Artık onları yeniden adlandırabilir, silebilir, daraltabilir, aralarında öğe taşıyabilir ve kimin hazırlayacağını belirleyebilirsiniz.',
+  'lists.group.people.title': 'Kim hazırlıyor',
+  'lists.group.people.done': 'Tamam',
+  'lists.group.peopleAria':
+    '{name} grubunu kimin hazırlayacağını seçin, şu an: {people}',
+  'lists.group.peopleNone': 'Henüz kimse yok',
+  'lists.group.toast.peopleSaved':
+    '{name} grubunu kimin hazırladığı kaydedildi',
+  'lists.group.toast.peopleFailed':
+    'Kimin hazırladığı kaydedilemedi. Hiçbir şey değişmedi.',
+  'lists.group.toast.peopleFailedBody': 'Biraz sonra yeniden deneyin.',
   'lists.group.legacy.ceiling':
     'Mevcut gruplarla birlikte {max} grupluk sınırı aşarlar.',
   'lists.group.legacy.failed':
@@ -556,7 +623,7 @@ const messages = {
   'lists.item.dialog.body':
     'Ad dışında her şey isteğe bağlı — ağırlık toplam yükü gerçek kılar, grup ise öğeyi bir başlığın altına koyar.',
   'lists.template.dialogBody':
-    'Şablon, daha önce kaydettiğin bir listedir. Bir tanesini uygulamak onu bu yolculukta yeni bir liste olarak kopyalar — özgün hâli olduğu gibi kalır.',
+    'Şablon, çalışma alanınızın sakladığı bir listedir. Uygulamak onu bu geziye yeni bir liste olarak kopyalar — özgün şablon olduğu gibi kalır.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': '“{name}” kaldırılsın mı?',
@@ -1425,8 +1492,7 @@ const messages = {
   'collections.page.owner': 'Sahibi: {name}',
   'collections.page.ownerLeft': 'Sahibi: eski bir üye',
   'collections.empty.title': 'Henüz kaydedilmiş yer yok',
-  'collections.empty.body':
-    'Haritadan, başka bir geziden veya bir öneriden bir yer kaydederek bu koleksiyona ekleyin.',
+  'collections.empty.body': 'Kendiniz bir yer ekleyin.',
   'collections.filtered.title': 'Bu filtreye uyan bir şey yok',
   'collections.filtered.body':
     'Başka bir durum seçin veya filtrelediğiniz etiketleri kaldırın.',
@@ -1434,6 +1500,31 @@ const messages = {
   'collections.filtered.showing': {
     one: 'Gösterilen kayıtlı yerler: {count}',
     other: 'Gösterilen kayıtlı yerler: {count}',
+  },
+  'collections.map.label': 'Bu koleksiyondaki yerlerin haritası',
+  'collections.map.toggle': 'Harita',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': '{name} için konum ekle',
+  'collections.map.openFailed': 'Bu yer açılamadı.',
+  'collections.list.showMore': 'Daha fazla göster',
+  'collections.list.loading': 'Daha fazla yer yükleniyor',
+  'collections.list.retry': 'Tekrar dene',
+  'collections.list.loadFailed': 'Daha fazla yer yüklenemedi.',
+  'collections.map.empty': {
+    one: 'Henüz konumu olmayan yerler: {count}',
+    other: 'Henüz konumu olmayan yerler: {count}',
+  },
+  'collections.map.partial': {
+    one: 'Haritada olmayan yerler: {count}',
+    other: 'Haritada olmayan yerler: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Gösterilen ilk iğneler: {count}',
+    other: 'Gösterilen ilk iğneler: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Yüklenen ek yerler: {count}',
+    other: 'Yüklenen ek yerler: {count}',
   },
   'collections.filters.statusGroup': 'Duruma göre filtrele',
   'collections.labels.filterGroup': 'Etikete göre filtrele',
@@ -1524,6 +1615,73 @@ const messages = {
     other: 'Adın en fazla karakter sayısı: {count}',
   },
   'collections.edit.currentColour': 'Geçerli renk',
+  'collections.discard.title': 'Değişiklikler silinsin mi?',
+  'collections.discard.confirm': 'Sil',
+  'collections.discard.keep': 'Düzenlemeye devam et',
+  'collections.add.button': 'Yer ekle',
+  'collections.add.title': 'Yer ekle',
+  'collections.add.name': 'Ad',
+  'collections.add.city': 'Şehir',
+  'collections.add.country': 'Ülke',
+  'collections.add.address': 'Adres',
+  'collections.add.website': 'Web sitesi',
+  'collections.add.phone': 'Telefon',
+  'collections.add.notes': 'Notlar',
+  'collections.add.price': 'Fiyat',
+  'collections.add.currency': 'Para birimi',
+  'collections.add.position': 'Konum (isteğe bağlı)',
+  'collections.add.position.hint':
+    'Bir haritadan konum yapıştırın: iki alan da dolar.',
+  'collections.add.latitude': 'Enlem',
+  'collections.add.longitude': 'Boylam',
+  'collections.add.position.pair':
+    'Hem enlemi hem boylamı girin ya da ikisini de boş bırakın.',
+  'collections.add.name.required': 'Bir ad girin.',
+  'collections.add.name.tooLong': {
+    one: 'En fazla {count} karakter kullanın.',
+    other: 'En fazla {count} karakter kullanın.',
+  },
+  'collections.add.price.invalid': 'Geçerli bir fiyat girin.',
+  'collections.add.currency.required': 'Bu fiyat için bir para birimi seçin.',
+  'collections.add.website.invalid':
+    'https:// ile başlayan bir web adresi girin.',
+  'collections.add.latitude.range': 'Enlem -90 ile 90 arasında olmalıdır.',
+  'collections.add.longitude.range': 'Boylam -180 ile 180 arasında olmalıdır.',
+  'collections.add.save': 'Yeri kaydet',
+  'collections.add.saved': '{name} bu koleksiyona eklendi.',
+  'collections.add.failed': 'Bu yer kaydedilemedi. Girdikleriniz hâlâ burada.',
+  'collections.add.unconfirmed':
+    'Bu yerin kaydedildiği doğrulanamadı. Yeniden eklemeden önce koleksiyonu kontrol edin.',
+  'collections.sheet.close': 'Kapat',
+  'collections.sheet.edit': 'Düzenle',
+  'collections.sheet.cancelEdit': 'Düzenlemeyi iptal et',
+  'collections.sheet.remove': 'Yeri kaldır',
+  'collections.sheet.removeHint':
+    'Yalnızca {owner} veya bir yönetici yerleri kaldırabilir.',
+  'collections.sheet.removeHintAdminOnly':
+    'Yalnızca bir yönetici yerleri kaldırabilir.',
+  'collections.sheet.save': 'Değişiklikleri kaydet',
+  'collections.sheet.notes': 'Notlar',
+  'collections.sheet.noNotes': 'Henüz not yok',
+  'collections.sheet.phone': 'Telefon',
+  'collections.sheet.website': 'Web sitesi',
+  'collections.sheet.savedBy': 'Kaydeden: {name}',
+  'collections.sheet.provenance': 'Kaynak: {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Kaynak: {trip}',
+  'collections.sheet.provenance.unknown': 'Bir geziden kaydedildi',
+  'collections.sheet.saved': 'Değişiklikler kaydedildi.',
+  'collections.sheet.failed':
+    'Değişiklikleriniz kaydedilemedi. Girdikleriniz hâlâ burada.',
+  'collections.sheet.unconfirmed':
+    'Değişikliklerinizin kaydedildiği doğrulanamadı. Yeniden denemeden önce yeri kontrol edin.',
+  'collections.sheet.removeConfirm':
+    '{name} bu koleksiyondan kaldırılsın mı? Bu işlem geri alınamaz.',
+  'collections.sheet.removeConfirmButton': 'Kaldır',
+  'collections.sheet.removed': '{name} bu koleksiyondan kaldırıldı.',
+  'collections.sheet.removeFailed':
+    'Bu yer kaldırılamadı. Hiçbir şey değişmedi.',
+  'collections.sheet.removeUnconfirmed':
+    'Bu yerin kaldırıldığı doğrulanamadı. Koleksiyonu kontrol edin.',
   'collections.delete.title': '{name} silinsin mi?',
   'collections.delete.loading': 'Koleksiyonun içeriği yükleniyor',
   'collections.delete.loadErrorTitle': 'Koleksiyon kontrol edilemedi',

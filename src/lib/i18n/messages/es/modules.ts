@@ -412,12 +412,36 @@ const messages = {
   'lists.template.error.load': 'Las plantillas no se cargaron',
   'lists.template.empty.title': 'Todavía no hay plantillas',
   'lists.template.empty.body':
-    'Guarda una lista como plantilla en cuanto tengas una que volverías a montar igual, y aparecerá aquí en cada viaje futuro.',
+    'Elige «{menu}» en una lista y estará aquí para todos tus próximos viajes.',
   'lists.template.applying': 'Aplicando la plantilla',
   'lists.template.dialogTitle': 'Empezar desde una plantilla',
   'lists.template.loading': 'Cargando plantillas',
   'lists.template.apply': 'Aplicar la plantilla',
   'lists.template.from': 'Desde una plantilla',
+  'lists.template.save.menu': 'Guardar como plantilla',
+  'lists.template.save.title': 'Guardar como plantilla',
+  'lists.template.save.disclosure':
+    'Todos los miembros de tu espacio podrán ver esta plantilla, con lo que contiene, y empezar una lista a partir de ella.',
+  'lists.template.save.nameLabel': 'Nombre de la plantilla',
+  'lists.template.save.submit': 'Guardar plantilla',
+  'lists.template.save.saving': 'Guardando la plantilla',
+  'lists.template.save.toast': 'Plantilla guardada',
+  'lists.template.save.toastBody':
+    'Guardada como «{name}». Empieza una lista con «{from}» en cualquier viaje.',
+  'lists.template.save.toastFailed': 'No se guardó la plantilla',
+  'lists.template.save.failed':
+    'No se guardó la plantilla. Comprueba tu conexión e inténtalo de nuevo.',
+  'lists.template.save.forbidden':
+    'Solo el propietario y los editores del viaje pueden guardar sus listas como plantillas.',
+  'lists.template.save.conflict.title':
+    'Tu espacio ya tiene una plantilla llamada «{name}»',
+  'lists.template.save.conflict.body':
+    'Elige otro nombre, o conserva ambas guardando esta como «{suggested}».',
+  'lists.template.save.conflict.copy': 'Guardar como «{suggested}»',
+  'lists.template.save.limit.templates':
+    'Tu espacio guarda como máximo {max} plantillas.',
+  'lists.template.save.limit.items':
+    'Una plantilla contiene como máximo {max} elementos, y esta lista tiene más.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Sin asignar',
@@ -499,6 +523,40 @@ const messages = {
     'No se ha guardado el orden. Los grupos siguen como estaban.',
   'lists.group.toast.reorderFailedBody': 'Vuelve a intentarlo en un momento.',
   'lists.group.toggle': 'Elementos de {name}',
+  'lists.starter.action': 'Añadir el kit inicial',
+  'lists.starter.preview': {
+    one: 'Documentos, ropa, aseo, tecnología y salud. Elementos para empezar: {count}.',
+    many: 'Documentos, ropa, aseo, tecnología y salud. Elementos para empezar: {count}.',
+    other:
+      'Documentos, ropa, aseo, tecnología y salud. Elementos para empezar: {count}.',
+  },
+  'lists.starter.toast': 'Kit inicial añadido',
+  'lists.starter.failed': 'No se añadió el kit inicial. No ha cambiado nada.',
+  'lists.starter.group.documents': 'Documentos',
+  'lists.starter.group.clothing': 'Ropa',
+  'lists.starter.group.toiletries': 'Aseo',
+  'lists.starter.group.tech': 'Tecnología',
+  'lists.starter.group.health': 'Salud',
+  'lists.starter.item.passport': 'Pasaporte o DNI',
+  'lists.starter.item.insurance': 'Seguro de viaje',
+  'lists.starter.item.tickets': 'Billetes y reservas',
+  'lists.starter.item.cards': 'Tarjetas bancarias y efectivo',
+  'lists.starter.item.tshirts': 'Camisetas',
+  'lists.starter.item.underwear': 'Ropa interior y calcetines',
+  'lists.starter.item.jacket': 'Chaqueta',
+  'lists.starter.item.shoes': 'Calzado cómodo',
+  'lists.starter.item.toothbrush': 'Cepillo y pasta de dientes',
+  'lists.starter.item.shampoo': 'Champú y jabón',
+  'lists.starter.item.deodorant': 'Desodorante',
+  'lists.starter.item.sunscreen': 'Protector solar',
+  'lists.starter.item.charger': 'Cargador del móvil',
+  'lists.starter.item.powerbank': 'Batería externa',
+  'lists.starter.item.adapter': 'Adaptador de enchufe',
+  'lists.starter.item.headphones': 'Auriculares',
+  'lists.starter.item.medication': 'Medicación con receta',
+  'lists.starter.item.firstAid': 'Botiquín',
+  'lists.starter.item.painkillers': 'Analgésicos',
+  'lists.starter.item.sanitizer': 'Gel desinfectante',
   'lists.group.remove.title': '¿Eliminar «{name}»?',
   'lists.group.remove.confirm': 'Eliminar grupo',
   'lists.group.remove.body': {
@@ -522,7 +580,15 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Convertir en grupos los encabezados de {list}',
   'lists.group.legacy.done':
-    'Ahora puedes renombrarlos, eliminarlos, plegarlos y mover elementos entre ellos.',
+    'Ahora puedes renombrarlos, eliminarlos, plegarlos, mover elementos entre ellos e indicar quién los prepara.',
+  'lists.group.people.title': 'Quién lo prepara',
+  'lists.group.people.done': 'Hecho',
+  'lists.group.peopleAria': 'Elige quién prepara {name}, ahora: {people}',
+  'lists.group.peopleNone': 'Nadie todavía',
+  'lists.group.toast.peopleSaved': 'Guardado quién prepara {name}',
+  'lists.group.toast.peopleFailed':
+    'No se guardó quién lo prepara. No ha cambiado nada.',
+  'lists.group.toast.peopleFailedBody': 'Vuelve a intentarlo en un momento.',
   'lists.group.legacy.ceiling':
     'Junto con los grupos que ya hay, superarían el límite de {max} grupos.',
   'lists.group.legacy.failed':
@@ -579,7 +645,7 @@ const messages = {
   'lists.item.dialog.body':
     'Todo es opcional salvo el nombre: el peso hace real el total del equipaje y el grupo pone el elemento bajo un encabezado.',
   'lists.template.dialogBody':
-    'Una plantilla es una lista que ya has guardado. Aplicarla la copia como una lista nueva en este viaje: el original se queda igual.',
+    'Una plantilla es una lista que tu espacio ha guardado. Aplicarla la copia como una lista nueva en este viaje; el original no se toca.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': '¿Eliminar «{name}»?',
@@ -1504,8 +1570,7 @@ const messages = {
   'collections.page.owner': 'Propietario: {name}',
   'collections.page.ownerLeft': 'Propietario: un antiguo miembro',
   'collections.empty.title': 'Todavía no hay lugares guardados',
-  'collections.empty.body':
-    'Guarda un lugar del mapa, de otro viaje o de una recomendación para añadirlo a esta colección.',
+  'collections.empty.body': 'Añade un lugar tú mismo.',
   'collections.filtered.title': 'Nada coincide con ese filtro',
   'collections.filtered.body':
     'Prueba otro estado o quita las etiquetas por las que estás filtrando.',
@@ -1514,6 +1579,35 @@ const messages = {
     one: 'Lugares guardados visibles: {count}',
     many: 'Lugares guardados visibles: {count}',
     other: 'Lugares guardados visibles: {count}',
+  },
+  'collections.map.label': 'Mapa de los lugares de esta colección',
+  'collections.map.toggle': 'Mapa',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Añadir una posición a {name}',
+  'collections.map.openFailed': 'No hemos podido abrir este lugar.',
+  'collections.list.showMore': 'Mostrar más',
+  'collections.list.loading': 'Cargando más lugares',
+  'collections.list.retry': 'Reintentar',
+  'collections.list.loadFailed': 'No hemos podido cargar más lugares.',
+  'collections.map.empty': {
+    one: 'Lugares sin posición todavía: {count}',
+    many: 'Lugares sin posición todavía: {count}',
+    other: 'Lugares sin posición todavía: {count}',
+  },
+  'collections.map.partial': {
+    one: 'Lugares que no están en el mapa: {count}',
+    many: 'Lugares que no están en el mapa: {count}',
+    other: 'Lugares que no están en el mapa: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Primeros marcadores mostrados: {count}',
+    many: 'Primeros marcadores mostrados: {count}',
+    other: 'Primeros marcadores mostrados: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Más lugares cargados: {count}',
+    many: 'Más lugares cargados: {count}',
+    other: 'Más lugares cargados: {count}',
   },
   'collections.filters.statusGroup': 'Filtrar por estado',
   'collections.labels.filterGroup': 'Filtrar por etiqueta',
@@ -1612,6 +1706,75 @@ const messages = {
     other: 'Longitud máxima del nombre en caracteres: {count}',
   },
   'collections.edit.currentColour': 'Color actual',
+  'collections.discard.title': '¿Descartar los cambios?',
+  'collections.discard.confirm': 'Descartar',
+  'collections.discard.keep': 'Seguir editando',
+  'collections.add.button': 'Añadir un lugar',
+  'collections.add.title': 'Añadir un lugar',
+  'collections.add.name': 'Nombre',
+  'collections.add.city': 'Ciudad',
+  'collections.add.country': 'País',
+  'collections.add.address': 'Dirección',
+  'collections.add.website': 'Sitio web',
+  'collections.add.phone': 'Teléfono',
+  'collections.add.notes': 'Notas',
+  'collections.add.price': 'Precio',
+  'collections.add.currency': 'Moneda',
+  'collections.add.position': 'Posición (opcional)',
+  'collections.add.position.hint':
+    'Pega una posición de un mapa: se rellenan los dos campos.',
+  'collections.add.latitude': 'Latitud',
+  'collections.add.longitude': 'Longitud',
+  'collections.add.position.pair':
+    'Introduce la latitud y la longitud, o deja ambas vacías.',
+  'collections.add.name.required': 'Introduce un nombre.',
+  'collections.add.name.tooLong': {
+    one: 'Usa {count} caracteres o menos.',
+    many: 'Usa {count} caracteres o menos.',
+    other: 'Usa {count} caracteres o menos.',
+  },
+  'collections.add.price.invalid': 'Introduce un precio válido.',
+  'collections.add.currency.required': 'Elige una moneda para este precio.',
+  'collections.add.website.invalid':
+    'Introduce una dirección web que empiece por https://.',
+  'collections.add.latitude.range': 'La latitud debe estar entre -90 y 90.',
+  'collections.add.longitude.range': 'La longitud debe estar entre -180 y 180.',
+  'collections.add.save': 'Guardar lugar',
+  'collections.add.saved': '{name} se ha añadido a esta colección.',
+  'collections.add.failed':
+    'No hemos podido guardar este lugar. Tus datos siguen aquí.',
+  'collections.add.unconfirmed':
+    'No hemos podido confirmar que este lugar se guardó. Revisa la colección antes de volver a añadirlo.',
+  'collections.sheet.close': 'Cerrar',
+  'collections.sheet.edit': 'Editar',
+  'collections.sheet.cancelEdit': 'Cancelar la edición',
+  'collections.sheet.remove': 'Quitar lugar',
+  'collections.sheet.removeHint':
+    'Solo {owner} o un administrador puede quitar lugares.',
+  'collections.sheet.removeHintAdminOnly':
+    'Solo un administrador puede quitar lugares.',
+  'collections.sheet.save': 'Guardar cambios',
+  'collections.sheet.notes': 'Notas',
+  'collections.sheet.noNotes': 'Aún no hay notas',
+  'collections.sheet.phone': 'Teléfono',
+  'collections.sheet.website': 'Sitio web',
+  'collections.sheet.savedBy': 'Guardado por {name}',
+  'collections.sheet.provenance': 'Guardado desde {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Guardado desde {trip}',
+  'collections.sheet.provenance.unknown': 'Guardado desde un viaje',
+  'collections.sheet.saved': 'Cambios guardados.',
+  'collections.sheet.failed':
+    'No hemos podido guardar tus cambios. Tus datos siguen aquí.',
+  'collections.sheet.unconfirmed':
+    'No hemos podido confirmar que tus cambios se guardaron. Revisa el lugar antes de volver a intentarlo.',
+  'collections.sheet.removeConfirm':
+    '¿Quitar {name} de esta colección? No se puede deshacer.',
+  'collections.sheet.removeConfirmButton': 'Quitar',
+  'collections.sheet.removed': '{name} se ha quitado de esta colección.',
+  'collections.sheet.removeFailed':
+    'No hemos podido quitar este lugar. No se ha cambiado nada.',
+  'collections.sheet.removeUnconfirmed':
+    'No hemos podido confirmar que este lugar se quitó. Revisa la colección.',
   'collections.delete.title': '¿Eliminar {name}?',
   'collections.delete.loading': 'Cargando el contenido de la colección',
   'collections.delete.loadErrorTitle': 'No se pudo comprobar la colección',

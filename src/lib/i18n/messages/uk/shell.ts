@@ -233,6 +233,10 @@ const messages = {
   'notification.expense.settled.body': 'Баланс у поїздці {tripTitle} закрито.',
   'notification.list.assigned.title': 'Завдання від {actorName}',
   'notification.list.assigned.body': '{title} у поїздці {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} просить вас зібрати «{categoryName}»',
+  'notification.list.category_assigned.body':
+    'У списку {listName} для {tripTitle}.',
   'notification.collab.message.title':
     'Нове повідомлення від {actorName} у {tripTitle}',
   'notification.collab.message.body': '«{preview}»',

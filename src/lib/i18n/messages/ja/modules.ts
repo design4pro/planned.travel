@@ -387,12 +387,36 @@ const messages = {
   'lists.template.error.load': 'テンプレートを読み込めませんでした',
   'lists.template.empty.title': 'テンプレートはまだありません',
   'lists.template.empty.body':
-    'また同じように作りたいリストができたらテンプレートとして保存しましょう。以降の旅行すべてでここに並びます。',
+    'リストの「{menu}」を選ぶと、今後のどの旅行でもここに表示されます。',
   'lists.template.applying': 'テンプレートを適用中',
   'lists.template.dialogTitle': 'テンプレートから始める',
   'lists.template.loading': 'テンプレートを読み込み中',
   'lists.template.apply': 'テンプレートを適用',
   'lists.template.from': 'テンプレートから',
+  'lists.template.save.menu': 'テンプレートとして保存',
+  'lists.template.save.title': 'テンプレートとして保存',
+  'lists.template.save.disclosure':
+    'ワークスペースの全員が、このテンプレートと中身を見て、そこからリストを作成できます。',
+  'lists.template.save.nameLabel': 'テンプレート名',
+  'lists.template.save.submit': 'テンプレートを保存',
+  'lists.template.save.saving': 'テンプレートを保存しています',
+  'lists.template.save.toast': 'テンプレートを保存しました',
+  'lists.template.save.toastBody':
+    '「{name}」として保存しました。どの旅行でも「{from}」からリストを作成できます。',
+  'lists.template.save.toastFailed': 'テンプレートを保存できませんでした',
+  'lists.template.save.failed':
+    'テンプレートを保存できませんでした。接続を確認して、もう一度お試しください。',
+  'lists.template.save.forbidden':
+    '旅行のリストをテンプレートとして保存できるのは、その旅行のオーナーと編集者だけです。',
+  'lists.template.save.conflict.title':
+    'ワークスペースには「{name}」という名前のテンプレートがすでにあります',
+  'lists.template.save.conflict.body':
+    '別の名前を選ぶか、「{suggested}」として保存して両方を残してください。',
+  'lists.template.save.conflict.copy': '「{suggested}」として保存',
+  'lists.template.save.limit.templates':
+    'ワークスペースに保存できるテンプレートは最大{max}件です。',
+  'lists.template.save.limit.items':
+    'テンプレートに入れられる項目は最大{max}件で、このリストはそれを超えています。',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': '担当なし',
@@ -474,6 +498,39 @@ const messages = {
   'lists.group.toast.reorderFailedBody':
     '少し待ってからもう一度お試しください。',
   'lists.group.toggle': '{name}の項目',
+  'lists.starter.action': 'スターターセットを追加',
+  'lists.starter.preview': {
+    other:
+      '書類、衣類、洗面用具、ガジェット、健康。まず使える項目数：{count}。',
+  },
+  'lists.starter.toast': 'スターターセットを追加しました',
+  'lists.starter.failed':
+    'スターターセットを追加できませんでした。何も変更されていません。',
+  'lists.starter.group.documents': '書類',
+  'lists.starter.group.clothing': '衣類',
+  'lists.starter.group.toiletries': '洗面用具',
+  'lists.starter.group.tech': 'ガジェット',
+  'lists.starter.group.health': '健康',
+  'lists.starter.item.passport': 'パスポートまたは身分証',
+  'lists.starter.item.insurance': '旅行保険',
+  'lists.starter.item.tickets': 'チケットと予約',
+  'lists.starter.item.cards': '銀行カードと現金',
+  'lists.starter.item.tshirts': 'Tシャツ',
+  'lists.starter.item.underwear': '下着と靴下',
+  'lists.starter.item.jacket': '上着',
+  'lists.starter.item.shoes': '歩きやすい靴',
+  'lists.starter.item.toothbrush': '歯ブラシと歯磨き粉',
+  'lists.starter.item.shampoo': 'シャンプーと石けん',
+  'lists.starter.item.deodorant': '制汗剤',
+  'lists.starter.item.sunscreen': '日焼け止め',
+  'lists.starter.item.charger': 'スマホの充電器',
+  'lists.starter.item.powerbank': 'モバイルバッテリー',
+  'lists.starter.item.adapter': '変換プラグ',
+  'lists.starter.item.headphones': 'ヘッドホン',
+  'lists.starter.item.medication': '処方薬',
+  'lists.starter.item.firstAid': '救急セット',
+  'lists.starter.item.painkillers': '鎮痛剤',
+  'lists.starter.item.sanitizer': '手指消毒液',
   'lists.group.remove.title': '「{name}」を削除しますか？',
   'lists.group.remove.confirm': 'グループを削除',
   'lists.group.remove.body': {
@@ -495,7 +552,16 @@ const messages = {
   'lists.group.legacy.action': 'グループにする',
   'lists.group.legacy.actionAria': '{list}の見出しをグループにする',
   'lists.group.legacy.done':
-    '名前の変更や削除、折りたたみ、グループ間の項目の移動ができるようになりました。',
+    '名前の変更や削除、折りたたみ、グループ間の項目の移動、担当者の指定ができるようになりました。',
+  'lists.group.people.title': '担当する人',
+  'lists.group.people.done': '完了',
+  'lists.group.peopleAria': '{name}の担当を選択（現在：{people}）',
+  'lists.group.peopleNone': 'まだ誰もいません',
+  'lists.group.toast.peopleSaved': '{name}の担当を保存しました',
+  'lists.group.toast.peopleFailed':
+    '担当を保存できませんでした。変更はありません。',
+  'lists.group.toast.peopleFailedBody':
+    '少し待ってからもう一度お試しください。',
   'lists.group.legacy.ceiling':
     'すでにあるグループと合わせると、上限の{max}個を超えます。',
   'lists.group.legacy.failed':
@@ -546,7 +612,7 @@ const messages = {
   'lists.item.dialog.body':
     '名前以外は任意です。重さを入れると荷物の合計が正確になり、グループを選ぶと見出しの下にまとまります。',
   'lists.template.dialogBody':
-    'テンプレートは以前に保存したリストです。適用するとこの旅行の新しいリストとして複製され、元のリストはそのまま残ります。',
+    'テンプレートは、ワークスペースが保存しているリストです。適用すると、この旅行に新しいリストとしてコピーされます。元のテンプレートは変わりません。',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': '「{name}」を削除しますか？',
@@ -1366,13 +1432,33 @@ const messages = {
   'collections.page.owner': '所有者：{name}',
   'collections.page.ownerLeft': '所有者：元メンバー',
   'collections.empty.title': 'まだ場所が保存されていません',
-  'collections.empty.body':
-    '地図、別の旅行、おすすめから場所を保存すると、このコレクションに追加されます。',
+  'collections.empty.body': '自分で場所を追加してください。',
   'collections.filtered.title': 'このフィルターに合うものはありません',
   'collections.filtered.body':
     '別のステータスを選ぶか、絞り込みに使っているラベルを解除してください。',
   'collections.filtered.reset': 'フィルターをリセット',
   'collections.filtered.showing': { other: '表示中の保存した場所：{count}件' },
+  'collections.map.label': 'このコレクションの場所の地図',
+  'collections.map.toggle': '地図',
+  'collections.map.pin': '{name}、{status}',
+  'collections.map.fixFirst': '{name}に位置を追加',
+  'collections.map.openFailed': 'この場所を開けませんでした。',
+  'collections.list.showMore': 'さらに表示',
+  'collections.list.loading': '場所をさらに読み込み中',
+  'collections.list.retry': 'もう一度試す',
+  'collections.list.loadFailed': '場所をさらに読み込めませんでした。',
+  'collections.map.empty': {
+    other: 'まだ位置のない場所：{count}件',
+  },
+  'collections.map.partial': {
+    other: '地図にない場所：{count}件',
+  },
+  'collections.map.truncated': {
+    other: '表示中の最初のピン：{count}件',
+  },
+  'collections.list.loaded': {
+    other: '追加で読み込んだ場所：{count}件',
+  },
   'collections.filters.statusGroup': 'ステータスで絞り込む',
   'collections.labels.filterGroup': 'ラベルで絞り込む',
   'collections.labels.panel': 'このコレクションのラベル',
@@ -1452,6 +1538,74 @@ const messages = {
   'collections.edit.nameRequired': 'コレクションに名前を付けてください。',
   'collections.edit.nameTooLong': { other: '名前の最大文字数：{count}' },
   'collections.edit.currentColour': '現在の色',
+  'collections.discard.title': '変更を破棄しますか？',
+  'collections.discard.confirm': '破棄',
+  'collections.discard.keep': '編集を続ける',
+  'collections.add.button': '場所を追加',
+  'collections.add.title': '場所を追加',
+  'collections.add.name': '名前',
+  'collections.add.city': '市区町村',
+  'collections.add.country': '国',
+  'collections.add.address': '住所',
+  'collections.add.website': 'ウェブサイト',
+  'collections.add.phone': '電話',
+  'collections.add.notes': 'メモ',
+  'collections.add.price': '価格',
+  'collections.add.currency': '通貨',
+  'collections.add.position': '位置（任意）',
+  'collections.add.position.hint':
+    '地図から位置を貼り付けると、両方の欄に入力されます。',
+  'collections.add.latitude': '緯度',
+  'collections.add.longitude': '経度',
+  'collections.add.position.pair':
+    '緯度と経度の両方を入力するか、両方とも空にしてください。',
+  'collections.add.name.required': '名前を入力してください。',
+  'collections.add.name.tooLong': {
+    other: '{count}文字以内で入力してください。',
+  },
+  'collections.add.price.invalid': '有効な価格を入力してください。',
+  'collections.add.currency.required': 'この価格の通貨を選んでください。',
+  'collections.add.website.invalid':
+    'https://で始まるウェブアドレスを入力してください。',
+  'collections.add.latitude.range': '緯度は-90から90の間で入力してください。',
+  'collections.add.longitude.range':
+    '経度は-180から180の間で入力してください。',
+  'collections.add.save': '場所を保存',
+  'collections.add.saved': '{name}をこのコレクションに追加しました。',
+  'collections.add.failed':
+    'この場所を保存できませんでした。入力内容はそのまま残っています。',
+  'collections.add.unconfirmed':
+    'この場所が保存されたか確認できませんでした。もう一度追加する前にコレクションを確認してください。',
+  'collections.sheet.close': '閉じる',
+  'collections.sheet.edit': '編集',
+  'collections.sheet.cancelEdit': '編集をキャンセル',
+  'collections.sheet.remove': '場所を削除',
+  'collections.sheet.removeHint':
+    '場所を削除できるのは{owner}または管理者だけです。',
+  'collections.sheet.removeHintAdminOnly':
+    '場所を削除できるのは管理者だけです。',
+  'collections.sheet.save': '変更を保存',
+  'collections.sheet.notes': 'メモ',
+  'collections.sheet.noNotes': 'メモはまだありません',
+  'collections.sheet.phone': '電話',
+  'collections.sheet.website': 'ウェブサイト',
+  'collections.sheet.savedBy': '{name}が保存',
+  'collections.sheet.provenance': '{trip}（{month}）から保存',
+  'collections.sheet.provenance.noDate': '{trip}から保存',
+  'collections.sheet.provenance.unknown': '旅行から保存',
+  'collections.sheet.saved': '変更を保存しました。',
+  'collections.sheet.failed':
+    '変更を保存できませんでした。入力内容はそのまま残っています。',
+  'collections.sheet.unconfirmed':
+    '変更が保存されたか確認できませんでした。もう一度試す前に場所を確認してください。',
+  'collections.sheet.removeConfirm':
+    '{name}をこのコレクションから削除しますか？この操作は元に戻せません。',
+  'collections.sheet.removeConfirmButton': '削除',
+  'collections.sheet.removed': '{name}をこのコレクションから削除しました。',
+  'collections.sheet.removeFailed':
+    'この場所を削除できませんでした。何も変更されていません。',
+  'collections.sheet.removeUnconfirmed':
+    'この場所が削除されたか確認できませんでした。コレクションを確認してください。',
   'collections.delete.title': '{name}を削除しますか？',
   'collections.delete.loading': 'コレクションの内容を読み込み中',
   'collections.delete.loadErrorTitle': 'コレクションを確認できませんでした',

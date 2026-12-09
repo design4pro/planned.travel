@@ -409,12 +409,36 @@ const messages = {
   'lists.template.error.load': 'Šablony se nenačetly',
   'lists.template.empty.title': 'Zatím žádné šablony',
   'lists.template.empty.body':
-    'Ulož seznam jako šablonu, až budeš mít takový, který bys postavil znovu stejně — objeví se tu u každé další cesty.',
+    'Zvolte u seznamu „{menu}“ a šablona tu bude pro každou další cestu.',
   'lists.template.applying': 'Používání šablony',
   'lists.template.dialogTitle': 'Začít ze šablony',
   'lists.template.loading': 'Načítání šablon',
   'lists.template.apply': 'Použít šablonu',
   'lists.template.from': 'Ze šablony',
+  'lists.template.save.menu': 'Uložit jako šablonu',
+  'lists.template.save.title': 'Uložit jako šablonu',
+  'lists.template.save.disclosure':
+    'Všichni ve vašem prostoru uvidí tuto šablonu i s jejím obsahem a budou z ní moci začít seznam.',
+  'lists.template.save.nameLabel': 'Název šablony',
+  'lists.template.save.submit': 'Uložit šablonu',
+  'lists.template.save.saving': 'Ukládání šablony',
+  'lists.template.save.toast': 'Šablona uložena',
+  'lists.template.save.toastBody':
+    'Uloženo jako „{name}“. Začněte z ní seznam přes „{from}“ na libovolné cestě.',
+  'lists.template.save.toastFailed': 'Šablona nebyla uložena',
+  'lists.template.save.failed':
+    'Šablona nebyla uložena. Zkontrolujte připojení a zkuste to znovu.',
+  'lists.template.save.forbidden':
+    'Seznamy cesty jako šablony mohou ukládat jen její vlastník a editoři.',
+  'lists.template.save.conflict.title':
+    'Váš prostor už má šablonu s názvem „{name}“',
+  'lists.template.save.conflict.body':
+    'Zvolte jiný název, nebo si nechte obě a uložte tuto jako „{suggested}“.',
+  'lists.template.save.conflict.copy': 'Uložit jako „{suggested}“',
+  'lists.template.save.limit.templates':
+    'Váš prostor uchovává nejvýše {max} šablon.',
+  'lists.template.save.limit.items':
+    'Šablona obsahuje nejvýše {max} položek a tento seznam jich má víc.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Bez přiřazení',
@@ -496,6 +520,41 @@ const messages = {
     'Pořadí se neuložilo. Skupiny zůstávají, jak byly.',
   'lists.group.toast.reorderFailedBody': 'Zkuste to za chvíli znovu.',
   'lists.group.toggle': 'Položky ve skupině {name}',
+  'lists.starter.action': 'Přidat startovní sadu',
+  'lists.starter.preview': {
+    one: 'Doklady, oblečení, hygiena, technika a zdraví. Položek na začátek: {count}.',
+    few: 'Doklady, oblečení, hygiena, technika a zdraví. Položek na začátek: {count}.',
+    many: 'Doklady, oblečení, hygiena, technika a zdraví. Položek na začátek: {count}.',
+    other:
+      'Doklady, oblečení, hygiena, technika a zdraví. Položek na začátek: {count}.',
+  },
+  'lists.starter.toast': 'Startovní sada přidána',
+  'lists.starter.failed': 'Startovní sada nebyla přidána. Nic se nezměnilo.',
+  'lists.starter.group.documents': 'Doklady',
+  'lists.starter.group.clothing': 'Oblečení',
+  'lists.starter.group.toiletries': 'Hygiena',
+  'lists.starter.group.tech': 'Technika',
+  'lists.starter.group.health': 'Zdraví',
+  'lists.starter.item.passport': 'Pas nebo občanský průkaz',
+  'lists.starter.item.insurance': 'Cestovní pojištění',
+  'lists.starter.item.tickets': 'Jízdenky a rezervace',
+  'lists.starter.item.cards': 'Platební karty a hotovost',
+  'lists.starter.item.tshirts': 'Trička',
+  'lists.starter.item.underwear': 'Spodní prádlo a ponožky',
+  'lists.starter.item.jacket': 'Bunda',
+  'lists.starter.item.shoes': 'Pohodlné boty',
+  'lists.starter.item.toothbrush': 'Zubní kartáček a pasta',
+  'lists.starter.item.shampoo': 'Šampon a mýdlo',
+  'lists.starter.item.deodorant': 'Deodorant',
+  'lists.starter.item.sunscreen': 'Opalovací krém',
+  'lists.starter.item.charger': 'Nabíječka telefonu',
+  'lists.starter.item.powerbank': 'Powerbanka',
+  'lists.starter.item.adapter': 'Cestovní adaptér',
+  'lists.starter.item.headphones': 'Sluchátka',
+  'lists.starter.item.medication': 'Léky na předpis',
+  'lists.starter.item.firstAid': 'Lékárnička',
+  'lists.starter.item.painkillers': 'Léky proti bolesti',
+  'lists.starter.item.sanitizer': 'Dezinfekční gel',
   'lists.group.remove.title': 'Smazat „{name}“?',
   'lists.group.remove.confirm': 'Smazat skupinu',
   'lists.group.remove.body': {
@@ -517,7 +576,15 @@ const messages = {
   'lists.group.legacy.action': 'Udělat z nich skupiny',
   'lists.group.legacy.actionAria': 'Udělat skupiny z nadpisů v seznamu {list}',
   'lists.group.legacy.done':
-    'Teď je můžete přejmenovat, mazat, sbalovat a přesouvat mezi nimi položky.',
+    'Teď je můžete přejmenovat, mazat, sbalovat, přesouvat mezi nimi položky a určit, kdo je balí.',
+  'lists.group.people.title': 'Kdo to balí',
+  'lists.group.people.done': 'Hotovo',
+  'lists.group.peopleAria': 'Vyberte, kdo balí {name}, nyní: {people}',
+  'lists.group.peopleNone': 'Zatím nikdo',
+  'lists.group.toast.peopleSaved': 'Uloženo, kdo balí {name}',
+  'lists.group.toast.peopleFailed':
+    'Uložení, kdo to balí, se nepodařilo. Nic se nezměnilo.',
+  'lists.group.toast.peopleFailedBody': 'Zkuste to za chvíli znovu.',
   'lists.group.legacy.ceiling':
     'Spolu se skupinami, které tu už jsou, by překročily limit {max} skupin.',
   'lists.group.legacy.failed': 'Nadpisy se nepřevedly. Nic se nezměnilo.',
@@ -576,7 +643,7 @@ const messages = {
   'lists.item.dialog.body':
     'Kromě názvu je všechno nepovinné — váha dá celkové hmotnosti smysl a skupina zařadí položku pod nadpis.',
   'lists.template.dialogBody':
-    'Šablona je seznam, který jsi už uložil. Použití ji zkopíruje jako nový seznam na této cestě — původní zůstane nedotčený.',
+    'Šablona je seznam, který váš prostor uchoval. Použitím se zkopíruje jako nový seznam na této cestě — originál zůstane nedotčen.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Odebrat „{name}“?',
@@ -1522,8 +1589,7 @@ const messages = {
   'collections.page.owner': 'Vlastník: {name}',
   'collections.page.ownerLeft': 'Vlastník: bývalý člen',
   'collections.empty.title': 'Zatím tu nejsou uložená místa',
-  'collections.empty.body':
-    'Uložte místo z mapy, jiné cesty nebo doporučení a přidá se do této sbírky.',
+  'collections.empty.body': 'Přidejte místo sami.',
   'collections.filtered.title': 'Tomuto filtru nic neodpovídá',
   'collections.filtered.body':
     'Zkuste jiný stav nebo zrušte štítky, podle kterých filtrujete.',
@@ -1533,6 +1599,39 @@ const messages = {
     few: 'Zobrazená uložená místa: {count}',
     many: 'Zobrazená uložená místa: {count}',
     other: 'Zobrazená uložená místa: {count}',
+  },
+  'collections.map.label': 'Mapa míst v této sbírce',
+  'collections.map.toggle': 'Mapa',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Přidat polohu k místu {name}',
+  'collections.map.openFailed': 'Toto místo se nepodařilo otevřít.',
+  'collections.list.showMore': 'Zobrazit více',
+  'collections.list.loading': 'Načítají se další místa',
+  'collections.list.retry': 'Zkusit znovu',
+  'collections.list.loadFailed': 'Další místa se nepodařilo načíst.',
+  'collections.map.empty': {
+    one: 'Místa zatím bez polohy: {count}',
+    few: 'Místa zatím bez polohy: {count}',
+    many: 'Místa zatím bez polohy: {count}',
+    other: 'Místa zatím bez polohy: {count}',
+  },
+  'collections.map.partial': {
+    one: 'Místa mimo mapu: {count}',
+    few: 'Místa mimo mapu: {count}',
+    many: 'Místa mimo mapu: {count}',
+    other: 'Místa mimo mapu: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Zobrazené první piny: {count}',
+    few: 'Zobrazené první piny: {count}',
+    many: 'Zobrazené první piny: {count}',
+    other: 'Zobrazené první piny: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Načtená další místa: {count}',
+    few: 'Načtená další místa: {count}',
+    many: 'Načtená další místa: {count}',
+    other: 'Načtená další místa: {count}',
   },
   'collections.filters.statusGroup': 'Filtrovat podle stavu',
   'collections.labels.filterGroup': 'Filtrovat podle štítku',
@@ -1639,6 +1738,75 @@ const messages = {
     other: 'Maximální délka názvu ve znacích: {count}',
   },
   'collections.edit.currentColour': 'Aktuální barva',
+  'collections.discard.title': 'Zahodit změny?',
+  'collections.discard.confirm': 'Zahodit',
+  'collections.discard.keep': 'Pokračovat v úpravách',
+  'collections.add.button': 'Přidat místo',
+  'collections.add.title': 'Přidat místo',
+  'collections.add.name': 'Název',
+  'collections.add.city': 'Město',
+  'collections.add.country': 'Země',
+  'collections.add.address': 'Adresa',
+  'collections.add.website': 'Web',
+  'collections.add.phone': 'Telefon',
+  'collections.add.notes': 'Poznámky',
+  'collections.add.price': 'Cena',
+  'collections.add.currency': 'Měna',
+  'collections.add.position': 'Poloha (volitelné)',
+  'collections.add.position.hint': 'Vložte polohu z mapy: obě pole se vyplní.',
+  'collections.add.latitude': 'Zeměpisná šířka',
+  'collections.add.longitude': 'Zeměpisná délka',
+  'collections.add.position.pair':
+    'Zadejte zeměpisnou šířku i délku, nebo nechte obě pole prázdná.',
+  'collections.add.name.required': 'Zadejte název.',
+  'collections.add.name.tooLong': {
+    one: 'Použijte nejvýše {count} znaků.',
+    few: 'Použijte nejvýše {count} znaků.',
+    many: 'Použijte nejvýše {count} znaků.',
+    other: 'Použijte nejvýše {count} znaků.',
+  },
+  'collections.add.price.invalid': 'Zadejte platnou cenu.',
+  'collections.add.currency.required': 'Vyberte měnu pro tuto cenu.',
+  'collections.add.website.invalid':
+    'Zadejte webovou adresu, která začíná https://.',
+  'collections.add.latitude.range': 'Zeměpisná šířka musí být mezi -90 a 90.',
+  'collections.add.longitude.range':
+    'Zeměpisná délka musí být mezi -180 a 180.',
+  'collections.add.save': 'Uložit místo',
+  'collections.add.saved': 'Místo {name} bylo přidáno do této kolekce.',
+  'collections.add.failed':
+    'Toto místo se nepodařilo uložit. Vaše údaje tu zůstávají.',
+  'collections.add.unconfirmed':
+    'Nepodařilo se potvrdit, že bylo místo uloženo. Zkontrolujte kolekci, než ho přidáte znovu.',
+  'collections.sheet.close': 'Zavřít',
+  'collections.sheet.edit': 'Upravit',
+  'collections.sheet.cancelEdit': 'Zrušit úpravy',
+  'collections.sheet.remove': 'Odebrat místo',
+  'collections.sheet.removeHint':
+    'Místa může odebírat jen {owner} nebo správce.',
+  'collections.sheet.removeHintAdminOnly': 'Místa může odebírat jen správce.',
+  'collections.sheet.save': 'Uložit změny',
+  'collections.sheet.notes': 'Poznámky',
+  'collections.sheet.noNotes': 'Zatím žádné poznámky',
+  'collections.sheet.phone': 'Telefon',
+  'collections.sheet.website': 'Web',
+  'collections.sheet.savedBy': 'Uložil(a): {name}',
+  'collections.sheet.provenance': 'Uloženo z: {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Uloženo z: {trip}',
+  'collections.sheet.provenance.unknown': 'Uloženo z cesty',
+  'collections.sheet.saved': 'Změny byly uloženy.',
+  'collections.sheet.failed':
+    'Změny se nepodařilo uložit. Vaše údaje tu zůstávají.',
+  'collections.sheet.unconfirmed':
+    'Nepodařilo se potvrdit, že byly změny uloženy. Zkontrolujte místo, než to zkusíte znovu.',
+  'collections.sheet.removeConfirm':
+    'Odebrat místo {name} z této kolekce? Tuto akci nelze vrátit zpět.',
+  'collections.sheet.removeConfirmButton': 'Odebrat',
+  'collections.sheet.removed': 'Místo {name} bylo odebráno z této kolekce.',
+  'collections.sheet.removeFailed':
+    'Toto místo se nepodařilo odebrat. Nic se nezměnilo.',
+  'collections.sheet.removeUnconfirmed':
+    'Nepodařilo se potvrdit, že bylo místo odebráno. Zkontrolujte kolekci.',
   'collections.delete.title': 'Smazat {name}?',
   'collections.delete.loading': 'Načítání obsahu sbírky',
   'collections.delete.loadErrorTitle': 'Sbírku se nepodařilo ověřit',

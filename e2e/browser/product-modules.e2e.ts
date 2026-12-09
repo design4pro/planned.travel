@@ -58,6 +58,16 @@ const WIDE = 2560
 
 const TILE = /^Edit days, currently \d+$/
 
+/**
+ * Settle a collection's detail page. It draws a live map only when some place
+ * has a position, so the declaration follows what the page rendered.
+ */
+async function settleDetail(page: Page, route: RouteCase) {
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  const mapped = (await page.locator('[data-map-ready]').count()) > 0
+  await settle(page, mapped ? { ...route, map: true } : route)
+}
+
 function tile(page: Page) {
   return page.getByRole('button', { name: TILE })
 }
@@ -900,7 +910,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       await warning.getByRole('button', { name: 'Discard and leave' }).click()
       await expect(page).toHaveURL(/\/collections$/)
       await page.goto(detail)
-      await settle(page, routeCase)
+      await settleDetail(page, { ...routeCase, path: detail })
       await openEditor()
       await expect(
         page.getByRole('textbox', { name: 'Name', exact: true }),
@@ -914,7 +924,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         void dialog.accept()
       })
       await page.reload()
-      await settle(page, routeCase)
+      await settleDetail(page, { ...routeCase, path: detail })
       await openEditor()
       await expect(
         page.getByRole('textbox', { name: 'Name', exact: true }),
@@ -1011,7 +1021,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           .toBe(originalId)
         await expect(page.getByRole('dialog')).toHaveCount(0)
         await page.goto(detail)
-        await settle(page, { ...routeCase, path: detail })
+        await settleDetail(page, { ...routeCase, path: detail })
         await openEditor()
         await expect(
           page.getByRole('textbox', { name: 'Name', exact: true }),
@@ -1123,7 +1133,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           page.getByRole('status').filter({ hasText: 'hidden by the filter' }),
         ).toContainText(nextStatus)
         await page.goto(detailPath)
-        await settle(page, {
+        await settleDetail(page, {
           name: 'collection-detail',
           path: detailPath,
           ready: 'main',
@@ -1132,7 +1142,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       } finally {
         await page.keyboard.press('Escape')
         await page.goto(detailPath)
-        await settle(page, {
+        await settleDetail(page, {
           name: 'collection-detail',
           path: detailPath,
           ready: 'main',
@@ -1141,6 +1151,96 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           await rename(originalName)
         if ((await statusTrigger.innerText()).trim() !== originalStatus)
           await status(originalStatus)
+      }
+      expect(watched().fatal).toEqual([])
+    },
+  )
+
+  test(
+    '1133 - adds a place by hand, reads it in its sheet and removes it',
+    { timeout: 90_000 },
+    async ({ page }) => {
+      const routeCase: RouteCase = {
+        name: 'collection-add-place',
+        path: '/collections',
+        ready: 'main',
+      }
+      const watched = watchConsole(page, routeCase)
+      await visit(page, routeCase, 'light')
+      await page.locator('main a[href^="/collections/"]').first().click()
+      await expect(
+        page.getByRole('button', { name: /^Actions for / }),
+      ).toBeVisible()
+      const detailPath = new URL(page.url()).pathname
+      const name = `e2e by hand ${Date.now()}`
+      const activeIsBody = () =>
+        page.evaluate(() => document.activeElement === document.body)
+
+      const add = page.locator('[data-part="collection-add-place"]')
+      await add.click()
+      const dialog = page.getByRole('dialog')
+      await expect(dialog.getByRole('textbox', { name: /^Name/ })).toBeFocused()
+      // An empty name is named, not swallowed.
+      await dialog.getByRole('button', { name: 'Save place' }).click()
+      await expect(dialog.getByText('Enter a name.')).toBeVisible()
+      await dialog.getByRole('textbox', { name: /^Name/ }).fill(name)
+      await dialog.getByRole('textbox', { name: 'City' }).fill('Kyoto')
+      // A pasted position fills both halves.
+      await dialog.getByRole('textbox', { name: 'Latitude' }).fill('35.0116')
+      await dialog.getByRole('textbox', { name: 'Longitude' }).fill('135.7681')
+      await dialog.getByRole('button', { name: 'Save place' }).click()
+
+      // The dialog closes and the new place's sheet opens.
+      const sheet = page.locator('[data-part="place-sheet"]')
+      await expect(sheet).toBeVisible()
+      await expect(sheet.getByRole('heading', { name })).toBeVisible()
+      await expect(
+        page
+          .getByRole('status')
+          .filter({ hasText: `${name} added to this collection.` }),
+      ).toHaveCount(1)
+      expect(await activeIsBody()).toBe(false)
+
+      try {
+        await page.keyboard.press('Escape')
+        await expect(sheet).toHaveCount(0)
+        expect(await activeIsBody()).toBe(false)
+
+        // The card's name opens the same sheet.
+        const open = page
+          .locator('[data-part="collection-place-open"]')
+          .filter({ hasText: name })
+        await open.click()
+        await expect(sheet).toBeVisible()
+        await sheet.getByRole('button', { name: 'Remove place' }).click()
+        await page
+          .getByRole('dialog')
+          .getByRole('button', { name: 'Remove', exact: true })
+          .click()
+        await expect(sheet).toHaveCount(0)
+        await expect(open).toHaveCount(0)
+        expect(await activeIsBody()).toBe(false)
+      } finally {
+        await page.goto(detailPath)
+        await settleDetail(page, {
+          name: 'collection-detail',
+          path: detailPath,
+          ready: 'main',
+        })
+        const leftover = page
+          .locator('[data-part="collection-place-open"]')
+          .filter({ hasText: name })
+        if ((await leftover.count()) > 0) {
+          await leftover.click()
+          await page
+            .locator('[data-part="place-sheet"]')
+            .getByRole('button', { name: 'Remove place' })
+            .click()
+          await page
+            .getByRole('dialog')
+            .getByRole('button', { name: 'Remove', exact: true })
+            .click()
+        }
       }
       expect(watched().fatal).toEqual([])
     },
@@ -1190,7 +1290,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         await share('Everyone in this workspace')
       } finally {
         await page.goto(detail)
-        await settle(page, {
+        await settleDetail(page, {
           name: 'collection-detail',
           path: detail,
           ready: 'main',
@@ -1198,6 +1298,56 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         if ((await audience.innerText()).trim() === 'Only you')
           await share('Everyone in this workspace')
       }
+      expect(watched().fatal, 'the console must be clean').toEqual([])
+    },
+  )
+
+  test(
+    '08-S5 - the collection list and its map agree and stay still',
+    { timeout: 90_000 },
+    async ({ page }) => {
+      const routeCase: RouteCase = {
+        name: 'collection-map',
+        path: '/collections',
+        ready: 'main',
+      }
+      const watched = watchConsole(page, routeCase)
+      await visit(page, routeCase, 'light')
+      await page.locator('main a[href^="/collections/"]').first().click()
+      await expect(
+        page.getByRole('button', { name: /^Actions for / }),
+      ).toBeVisible()
+      const opens = page.locator('[data-part="collection-place-open"]')
+      await expect.poll(() => opens.count()).toBeGreaterThan(0)
+      const map = page.locator('[data-part="collection-map"]')
+      const empty = page.locator('[data-part="collection-map-empty"]')
+      // A collection with nothing placed says so in words instead of an empty map.
+      await expect(map.or(empty)).toBeVisible()
+      if ((await map.count()) > 0) {
+        await expect(map.locator('[data-map-ready]')).toHaveAttribute(
+          'data-map-ready',
+          'true',
+          { timeout: 30_000 },
+        )
+      }
+      const shifts = await page.evaluate(
+        () =>
+          new Promise<number>((resolve) => {
+            let total = 0
+            new PerformanceObserver((list) => {
+              for (const entry of list.getEntries() as unknown as Array<{
+                value: number
+                hadRecentInput: boolean
+              }>)
+                if (!entry.hadRecentInput) total += entry.value
+            }).observe({ type: 'layout-shift', buffered: true })
+            setTimeout(() => resolve(total), 1000)
+          }),
+      )
+      expect(
+        shifts,
+        'the map and the list must not shift once drawn',
+      ).toBeLessThan(0.1)
       expect(watched().fatal, 'the console must be clean').toEqual([])
     },
   )
@@ -1233,18 +1383,38 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         /** Shifts nobody asked for, counted from the moment this is called. */
         const watchShifts = () =>
           page.evaluate(() => {
-            const held = window as unknown as { shifts: number }
+            const held = window as unknown as {
+              shifts: number
+              sources: Array<string>
+            }
             held.shifts = 0
+            held.sources = []
             new PerformanceObserver((list) => {
               for (const entry of list.getEntries() as unknown as Array<{
                 value: number
                 hadRecentInput: boolean
-              }>)
-                if (!entry.hadRecentInput) held.shifts += entry.value
+                sources?: Array<{ node: Node | null }>
+              }>) {
+                if (entry.hadRecentInput) continue
+                held.shifts += entry.value
+                for (const source of entry.sources ?? []) {
+                  const node = source.node
+                  if (node instanceof Element)
+                    held.sources.push(
+                      `${entry.value.toFixed(4)} ${node.tagName.toLowerCase()}[${node.getAttribute('data-part') ?? node.className.toString().slice(0, 60)}]`,
+                    )
+                }
+              }
             }).observe({ type: 'layout-shift' })
           })
         const shifts = () =>
           page.evaluate(() => (window as unknown as { shifts: number }).shifts)
+        const shiftSources = () =>
+          page.evaluate(() =>
+            (window as unknown as { sources: Array<string> }).sources.join(
+              '; ',
+            ),
+          )
 
         async function assign(place: string, label: string, on: boolean) {
           await page.getByRole('button', { name: place, exact: true }).click()
@@ -1315,7 +1485,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
 
           await assign(places[0]!, names[0]!, true)
           await assign(places[1]!, names[1]!, true)
-          expect(await shifts()).toBe(0)
+          expect(await shifts(), await shiftSources()).toBe(0)
 
           const filter = page.getByRole('group', { name: 'Filter by label' })
           for (const name of names) {
@@ -1351,7 +1521,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           await expect(triggers).toHaveCount(total)
         } finally {
           await page.goto(detailPath)
-          await settle(page, { ...routeCase, path: detailPath })
+          await settleDetail(page, { ...routeCase, path: detailPath })
           await removeLabels()
         }
         expect(watched().fatal).toEqual([])

@@ -155,6 +155,7 @@ export function ListFilterRow({
           size="sm"
           shape="pill"
           className="ms-auto"
+          data-part="template-library"
           onClick={onFromTemplate}
         >
           <Plus aria-hidden />

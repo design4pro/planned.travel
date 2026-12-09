@@ -180,6 +180,9 @@ const messages = {
   'notification.expense.settled.body': '{tripTitle}의 잔액이 지급됐어요.',
   'notification.list.assigned.title': '{actorName} 님이 할 일을 맡겼어요',
   'notification.list.assigned.body': '{tripTitle}의 {title}.',
+  'notification.list.category_assigned.title':
+    '{actorName}님이 {categoryName}을(를) 챙겨 달라고 요청했습니다',
+  'notification.list.category_assigned.body': '{tripTitle}의 {listName}에서.',
   'notification.collab.message.title':
     '{actorName} 님이 {tripTitle}에 글을 남겼어요',
   /**

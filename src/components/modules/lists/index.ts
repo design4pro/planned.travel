@@ -3,6 +3,7 @@ export { ListsBoard, NewListAction } from './lists-board'
 export type { ListsBoardProps } from './lists-board'
 
 export { ItemDialog, ListDialog, TemplateDialog } from './list-dialogs'
+export { SaveTemplateDialog } from './save-template-dialog'
 
 export {
   ITEM_PRIORITIES,

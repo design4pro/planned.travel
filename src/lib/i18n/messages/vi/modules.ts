@@ -392,12 +392,36 @@ const messages = {
   'lists.template.error.load': 'Các mẫu chưa tải được',
   'lists.template.empty.title': 'Chưa có mẫu nào',
   'lists.template.empty.body':
-    'Khi bạn có một danh sách mà bạn sẽ làm lại y như vậy, hãy lưu thành mẫu — nó sẽ hiện ở đây cho mọi chuyến sau.',
+    'Chọn “{menu}” trên một danh sách và mẫu sẽ ở đây cho mọi chuyến đi sau này.',
   'lists.template.applying': 'Đang áp dụng mẫu',
   'lists.template.dialogTitle': 'Bắt đầu từ một mẫu',
   'lists.template.loading': 'Đang tải các mẫu',
   'lists.template.apply': 'Áp dụng mẫu',
   'lists.template.from': 'Từ một mẫu',
+  'lists.template.save.menu': 'Lưu làm mẫu',
+  'lists.template.save.title': 'Lưu làm mẫu',
+  'lists.template.save.disclosure':
+    'Mọi người trong không gian của bạn sẽ thấy được mẫu này cùng nội dung bên trong và bắt đầu một danh sách từ đó.',
+  'lists.template.save.nameLabel': 'Tên mẫu',
+  'lists.template.save.submit': 'Lưu mẫu',
+  'lists.template.save.saving': 'Đang lưu mẫu',
+  'lists.template.save.toast': 'Đã lưu mẫu',
+  'lists.template.save.toastBody':
+    'Đã lưu với tên “{name}”. Bắt đầu một danh sách từ mẫu bằng “{from}” trong bất kỳ chuyến đi nào.',
+  'lists.template.save.toastFailed': 'Mẫu chưa được lưu',
+  'lists.template.save.failed':
+    'Mẫu chưa được lưu. Hãy kiểm tra kết nối rồi thử lại.',
+  'lists.template.save.forbidden':
+    'Chỉ chủ chuyến đi và những người biên tập mới có thể lưu danh sách của chuyến đi làm mẫu.',
+  'lists.template.save.conflict.title':
+    'Không gian của bạn đã có một mẫu tên “{name}”',
+  'lists.template.save.conflict.body':
+    'Chọn tên khác, hoặc giữ cả hai bằng cách lưu mẫu này với tên “{suggested}”.',
+  'lists.template.save.conflict.copy': 'Lưu với tên “{suggested}”',
+  'lists.template.save.limit.templates':
+    'Không gian của bạn giữ tối đa {max} mẫu.',
+  'lists.template.save.limit.items':
+    'Một mẫu chứa tối đa {max} mục, và danh sách này có nhiều hơn.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Chưa giao ai',
@@ -478,6 +502,38 @@ const messages = {
     'Chưa lưu được thứ tự. Các nhóm vẫn như cũ.',
   'lists.group.toast.reorderFailedBody': 'Hãy thử lại sau giây lát.',
   'lists.group.toggle': 'Mục trong {name}',
+  'lists.starter.action': 'Thêm bộ khởi đầu',
+  'lists.starter.preview': {
+    other:
+      'Giấy tờ, quần áo, đồ vệ sinh, thiết bị và sức khỏe. Số mục để bắt đầu: {count}.',
+  },
+  'lists.starter.toast': 'Đã thêm bộ khởi đầu',
+  'lists.starter.failed': 'Chưa thêm được bộ khởi đầu. Không có gì thay đổi.',
+  'lists.starter.group.documents': 'Giấy tờ',
+  'lists.starter.group.clothing': 'Quần áo',
+  'lists.starter.group.toiletries': 'Đồ vệ sinh',
+  'lists.starter.group.tech': 'Thiết bị',
+  'lists.starter.group.health': 'Sức khỏe',
+  'lists.starter.item.passport': 'Hộ chiếu hoặc CCCD',
+  'lists.starter.item.insurance': 'Bảo hiểm du lịch',
+  'lists.starter.item.tickets': 'Vé và đặt chỗ',
+  'lists.starter.item.cards': 'Thẻ ngân hàng và tiền mặt',
+  'lists.starter.item.tshirts': 'Áo thun',
+  'lists.starter.item.underwear': 'Đồ lót và tất',
+  'lists.starter.item.jacket': 'Áo khoác',
+  'lists.starter.item.shoes': 'Giày thoải mái',
+  'lists.starter.item.toothbrush': 'Bàn chải và kem đánh răng',
+  'lists.starter.item.shampoo': 'Dầu gội và xà phòng',
+  'lists.starter.item.deodorant': 'Lăn khử mùi',
+  'lists.starter.item.sunscreen': 'Kem chống nắng',
+  'lists.starter.item.charger': 'Sạc điện thoại',
+  'lists.starter.item.powerbank': 'Pin dự phòng',
+  'lists.starter.item.adapter': 'Đầu chuyển ổ cắm',
+  'lists.starter.item.headphones': 'Tai nghe',
+  'lists.starter.item.medication': 'Thuốc theo toa',
+  'lists.starter.item.firstAid': 'Hộp sơ cứu',
+  'lists.starter.item.painkillers': 'Thuốc giảm đau',
+  'lists.starter.item.sanitizer': 'Nước rửa tay khô',
   'lists.group.remove.title': 'Xoá “{name}”?',
   'lists.group.remove.confirm': 'Xoá nhóm',
   'lists.group.remove.body': {
@@ -496,7 +552,15 @@ const messages = {
   'lists.group.legacy.action': 'Chuyển thành nhóm',
   'lists.group.legacy.actionAria': 'Chuyển các tiêu đề trong {list} thành nhóm',
   'lists.group.legacy.done':
-    'Giờ bạn có thể đổi tên, xoá, thu gọn và chuyển mục giữa các nhóm.',
+    'Giờ bạn có thể đổi tên, xoá, thu gọn, chuyển mục giữa các nhóm và chọn người chuẩn bị.',
+  'lists.group.people.title': 'Ai chuẩn bị',
+  'lists.group.people.done': 'Xong',
+  'lists.group.peopleAria': 'Chọn người chuẩn bị {name}, hiện tại: {people}',
+  'lists.group.peopleNone': 'Chưa có ai',
+  'lists.group.toast.peopleSaved': 'Đã lưu người chuẩn bị {name}',
+  'lists.group.toast.peopleFailed':
+    'Chưa lưu được người chuẩn bị. Không có gì thay đổi.',
+  'lists.group.toast.peopleFailedBody': 'Hãy thử lại sau giây lát.',
   'lists.group.legacy.ceiling':
     'Cộng với các nhóm đã có, số này sẽ vượt giới hạn {max} nhóm.',
   'lists.group.legacy.failed':
@@ -547,7 +611,7 @@ const messages = {
   'lists.item.dialog.body':
     'Ngoài tên ra, mọi thứ đều không bắt buộc — cân nặng giúp tổng hành lý chính xác, còn nhóm đưa mục vào dưới một tiêu đề.',
   'lists.template.dialogBody':
-    'Mẫu là một danh sách bạn đã lưu trước đó. Áp dụng một mẫu sẽ chép nó thành danh sách mới trong chuyến này — bản gốc vẫn nguyên.',
+    'Mẫu là một danh sách mà không gian của bạn đã giữ lại. Áp dụng mẫu sẽ sao chép nó thành danh sách mới trong chuyến đi này — bản gốc không bị thay đổi.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Xóa “{name}”?',
@@ -1372,14 +1436,34 @@ const messages = {
   'collections.page.owner': 'Chủ sở hữu: {name}',
   'collections.page.ownerLeft': 'Chủ sở hữu: một thành viên cũ',
   'collections.empty.title': 'Chưa có địa điểm nào được lưu',
-  'collections.empty.body':
-    'Lưu địa điểm từ bản đồ, chuyến đi khác hoặc đề xuất để thêm vào bộ sưu tập này.',
+  'collections.empty.body': 'Tự thêm một địa điểm.',
   'collections.filtered.title': 'Không có gì khớp với bộ lọc đó',
   'collections.filtered.body':
     'Thử trạng thái khác hoặc bỏ các nhãn bạn đang dùng để lọc.',
   'collections.filtered.reset': 'Đặt lại bộ lọc',
   'collections.filtered.showing': {
     other: 'Địa điểm đã lưu đang hiển thị: {count}',
+  },
+  'collections.map.label': 'Bản đồ các địa điểm trong bộ sưu tập này',
+  'collections.map.toggle': 'Bản đồ',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Thêm vị trí cho {name}',
+  'collections.map.openFailed': 'Chúng tôi không thể mở địa điểm này.',
+  'collections.list.showMore': 'Xem thêm',
+  'collections.list.loading': 'Đang tải thêm địa điểm',
+  'collections.list.retry': 'Thử lại',
+  'collections.list.loadFailed': 'Chúng tôi không thể tải thêm địa điểm.',
+  'collections.map.empty': {
+    other: 'Địa điểm chưa có vị trí: {count}',
+  },
+  'collections.map.partial': {
+    other: 'Địa điểm không có trên bản đồ: {count}',
+  },
+  'collections.map.truncated': {
+    other: 'Các ghim đầu tiên đang hiển thị: {count}',
+  },
+  'collections.list.loaded': {
+    other: 'Địa điểm đã tải thêm: {count}',
   },
   'collections.filters.statusGroup': 'Lọc theo trạng thái',
   'collections.labels.filterGroup': 'Lọc theo nhãn',
@@ -1461,6 +1545,74 @@ const messages = {
     other: 'Độ dài tên tối đa tính bằng ký tự: {count}',
   },
   'collections.edit.currentColour': 'Màu hiện tại',
+  'collections.discard.title': 'Hủy các thay đổi?',
+  'collections.discard.confirm': 'Hủy thay đổi',
+  'collections.discard.keep': 'Tiếp tục chỉnh sửa',
+  'collections.add.button': 'Thêm địa điểm',
+  'collections.add.title': 'Thêm địa điểm',
+  'collections.add.name': 'Tên',
+  'collections.add.city': 'Thành phố',
+  'collections.add.country': 'Quốc gia',
+  'collections.add.address': 'Địa chỉ',
+  'collections.add.website': 'Trang web',
+  'collections.add.phone': 'Điện thoại',
+  'collections.add.notes': 'Ghi chú',
+  'collections.add.price': 'Giá',
+  'collections.add.currency': 'Tiền tệ',
+  'collections.add.position': 'Vị trí (không bắt buộc)',
+  'collections.add.position.hint':
+    'Dán vị trí từ bản đồ: cả hai ô sẽ được điền.',
+  'collections.add.latitude': 'Vĩ độ',
+  'collections.add.longitude': 'Kinh độ',
+  'collections.add.position.pair':
+    'Nhập cả vĩ độ và kinh độ, hoặc để trống cả hai.',
+  'collections.add.name.required': 'Nhập tên.',
+  'collections.add.name.tooLong': {
+    other: 'Dùng tối đa {count} ký tự.',
+  },
+  'collections.add.price.invalid': 'Nhập giá hợp lệ.',
+  'collections.add.currency.required': 'Chọn đơn vị tiền tệ cho giá này.',
+  'collections.add.website.invalid': 'Nhập địa chỉ web bắt đầu bằng https://.',
+  'collections.add.latitude.range':
+    'Vĩ độ phải nằm trong khoảng từ -90 đến 90.',
+  'collections.add.longitude.range':
+    'Kinh độ phải nằm trong khoảng từ -180 đến 180.',
+  'collections.add.save': 'Lưu địa điểm',
+  'collections.add.saved': 'Đã thêm {name} vào bộ sưu tập này.',
+  'collections.add.failed':
+    'Chúng tôi không thể lưu địa điểm này. Nội dung bạn nhập vẫn còn.',
+  'collections.add.unconfirmed':
+    'Chúng tôi không thể xác nhận địa điểm đã được lưu. Hãy kiểm tra bộ sưu tập trước khi thêm lại.',
+  'collections.sheet.close': 'Đóng',
+  'collections.sheet.edit': 'Chỉnh sửa',
+  'collections.sheet.cancelEdit': 'Hủy chỉnh sửa',
+  'collections.sheet.remove': 'Xóa địa điểm',
+  'collections.sheet.removeHint':
+    'Chỉ {owner} hoặc quản trị viên mới có thể xóa địa điểm.',
+  'collections.sheet.removeHintAdminOnly':
+    'Chỉ quản trị viên mới có thể xóa địa điểm.',
+  'collections.sheet.save': 'Lưu thay đổi',
+  'collections.sheet.notes': 'Ghi chú',
+  'collections.sheet.noNotes': 'Chưa có ghi chú',
+  'collections.sheet.phone': 'Điện thoại',
+  'collections.sheet.website': 'Trang web',
+  'collections.sheet.savedBy': 'Được lưu bởi {name}',
+  'collections.sheet.provenance': 'Lưu từ {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Lưu từ {trip}',
+  'collections.sheet.provenance.unknown': 'Lưu từ một chuyến đi',
+  'collections.sheet.saved': 'Đã lưu thay đổi.',
+  'collections.sheet.failed':
+    'Chúng tôi không thể lưu thay đổi của bạn. Nội dung bạn nhập vẫn còn.',
+  'collections.sheet.unconfirmed':
+    'Chúng tôi không thể xác nhận thay đổi đã được lưu. Hãy kiểm tra địa điểm trước khi thử lại.',
+  'collections.sheet.removeConfirm':
+    'Xóa {name} khỏi bộ sưu tập này? Không thể hoàn tác.',
+  'collections.sheet.removeConfirmButton': 'Xóa',
+  'collections.sheet.removed': 'Đã xóa {name} khỏi bộ sưu tập này.',
+  'collections.sheet.removeFailed':
+    'Chúng tôi không thể xóa địa điểm này. Không có gì thay đổi.',
+  'collections.sheet.removeUnconfirmed':
+    'Chúng tôi không thể xác nhận địa điểm đã bị xóa. Hãy kiểm tra bộ sưu tập.',
   'collections.delete.title': 'Xóa {name}?',
   'collections.delete.loading': 'Đang tải nội dung bộ sưu tập',
   'collections.delete.loadErrorTitle': 'Không thể kiểm tra bộ sưu tập',

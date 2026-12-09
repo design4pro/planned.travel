@@ -405,12 +405,36 @@ const messages = {
   'lists.template.error.load': 'Τα πρότυπα δεν φόρτωσαν',
   'lists.template.empty.title': 'Κανένα πρότυπο ακόμη',
   'lists.template.empty.body':
-    'Αποθήκευσε μια λίστα ως πρότυπο μόλις έχεις μία που θα έφτιαχνες ξανά ίδια, και θα εμφανίζεται εδώ σε κάθε επόμενο ταξίδι.',
+    'Επιλέξτε «{menu}» σε μια λίστα και θα βρίσκεται εδώ για κάθε μελλοντικό ταξίδι.',
   'lists.template.applying': 'Εφαρμογή προτύπου',
   'lists.template.dialogTitle': 'Ξεκίνα από πρότυπο',
   'lists.template.loading': 'Φόρτωση προτύπων',
   'lists.template.apply': 'Εφαρμογή του προτύπου',
   'lists.template.from': 'Από πρότυπο',
+  'lists.template.save.menu': 'Αποθήκευση ως πρότυπο',
+  'lists.template.save.title': 'Αποθήκευση ως πρότυπο',
+  'lists.template.save.disclosure':
+    'Όλοι στον χώρο εργασίας σας θα μπορούν να δουν αυτό το πρότυπο, μαζί με το περιεχόμενό του, και να ξεκινήσουν μια λίστα από αυτό.',
+  'lists.template.save.nameLabel': 'Όνομα προτύπου',
+  'lists.template.save.submit': 'Αποθήκευση προτύπου',
+  'lists.template.save.saving': 'Γίνεται αποθήκευση του προτύπου',
+  'lists.template.save.toast': 'Το πρότυπο αποθηκεύτηκε',
+  'lists.template.save.toastBody':
+    'Αποθηκεύτηκε ως «{name}». Ξεκινήστε λίστα από αυτό με το «{from}» σε οποιοδήποτε ταξίδι.',
+  'lists.template.save.toastFailed': 'Το πρότυπο δεν αποθηκεύτηκε',
+  'lists.template.save.failed':
+    'Το πρότυπο δεν αποθηκεύτηκε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.',
+  'lists.template.save.forbidden':
+    'Μόνο ο κάτοχος και οι συντάκτες του ταξιδιού μπορούν να αποθηκεύουν τις λίστες του ως πρότυπα.',
+  'lists.template.save.conflict.title':
+    'Ο χώρος εργασίας σας έχει ήδη πρότυπο με όνομα «{name}»',
+  'lists.template.save.conflict.body':
+    'Επιλέξτε άλλο όνομα ή κρατήστε και τα δύο αποθηκεύοντας αυτό ως «{suggested}».',
+  'lists.template.save.conflict.copy': 'Αποθήκευση ως «{suggested}»',
+  'lists.template.save.limit.templates':
+    'Ο χώρος εργασίας σας κρατά το πολύ {max} πρότυπα.',
+  'lists.template.save.limit.items':
+    'Ένα πρότυπο περιέχει το πολύ {max} στοιχεία και αυτή η λίστα έχει περισσότερα.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Χωρίς ανάθεση',
@@ -493,6 +517,39 @@ const messages = {
     'Η σειρά δεν αποθηκεύτηκε. Οι ομάδες είναι όπως πριν.',
   'lists.group.toast.reorderFailedBody': 'Δοκιμάστε ξανά σε λίγο.',
   'lists.group.toggle': 'Είδη στην ομάδα {name}',
+  'lists.starter.action': 'Προσθήκη του βασικού συνόλου',
+  'lists.starter.preview': {
+    one: 'Έγγραφα, ρούχα, είδη υγιεινής, τεχνολογία και υγεία. Στοιχεία για αρχή: {count}.',
+    other:
+      'Έγγραφα, ρούχα, είδη υγιεινής, τεχνολογία και υγεία. Στοιχεία για αρχή: {count}.',
+  },
+  'lists.starter.toast': 'Το βασικό σύνολο προστέθηκε',
+  'lists.starter.failed': 'Το βασικό σύνολο δεν προστέθηκε. Δεν άλλαξε τίποτα.',
+  'lists.starter.group.documents': 'Έγγραφα',
+  'lists.starter.group.clothing': 'Ρούχα',
+  'lists.starter.group.toiletries': 'Είδη υγιεινής',
+  'lists.starter.group.tech': 'Τεχνολογία',
+  'lists.starter.group.health': 'Υγεία',
+  'lists.starter.item.passport': 'Διαβατήριο ή ταυτότητα',
+  'lists.starter.item.insurance': 'Ταξιδιωτική ασφάλιση',
+  'lists.starter.item.tickets': 'Εισιτήρια και κρατήσεις',
+  'lists.starter.item.cards': 'Κάρτες και μετρητά',
+  'lists.starter.item.tshirts': 'Μπλουζάκια',
+  'lists.starter.item.underwear': 'Εσώρουχα και κάλτσες',
+  'lists.starter.item.jacket': 'Μπουφάν',
+  'lists.starter.item.shoes': 'Άνετα παπούτσια',
+  'lists.starter.item.toothbrush': 'Οδοντόβουρτσα και οδοντόκρεμα',
+  'lists.starter.item.shampoo': 'Σαμπουάν και σαπούνι',
+  'lists.starter.item.deodorant': 'Αποσμητικό',
+  'lists.starter.item.sunscreen': 'Αντηλιακό',
+  'lists.starter.item.charger': 'Φορτιστής κινητού',
+  'lists.starter.item.powerbank': 'Power bank',
+  'lists.starter.item.adapter': 'Αντάπτορας πρίζας',
+  'lists.starter.item.headphones': 'Ακουστικά',
+  'lists.starter.item.medication': 'Φάρμακα με συνταγή',
+  'lists.starter.item.firstAid': 'Φαρμακείο πρώτων βοηθειών',
+  'lists.starter.item.painkillers': 'Παυσίπονα',
+  'lists.starter.item.sanitizer': 'Αντισηπτικό χεριών',
   'lists.group.remove.title': 'Διαγραφή της «{name}»;',
   'lists.group.remove.confirm': 'Διαγραφή ομάδας',
   'lists.group.remove.body': {
@@ -514,7 +571,15 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Μετατροπή των επικεφαλίδων της λίστας {list} σε ομάδες',
   'lists.group.legacy.done':
-    'Τώρα μπορείς να τις μετονομάζεις, να τις διαγράφεις, να τις συμπτύσσεις και να μετακινείς είδη ανάμεσά τους.',
+    'Τώρα μπορείς να τις μετονομάζεις, να τις διαγράφεις, να τις συμπτύσσεις, να μετακινείς είδη ανάμεσά τους και να ορίζεις ποιος τις πακετάρει.',
+  'lists.group.people.title': 'Ποιος το πακετάρει',
+  'lists.group.people.done': 'Τέλος',
+  'lists.group.peopleAria': 'Διάλεξε ποιος πακετάρει «{name}», τώρα: {people}',
+  'lists.group.peopleNone': 'Κανείς ακόμη',
+  'lists.group.toast.peopleSaved': 'Αποθηκεύτηκε ποιος πακετάρει «{name}»',
+  'lists.group.toast.peopleFailed':
+    'Δεν αποθηκεύτηκε ποιος το πακετάρει. Δεν άλλαξε τίποτα.',
+  'lists.group.toast.peopleFailedBody': 'Δοκιμάστε ξανά σε λίγο.',
   'lists.group.legacy.ceiling':
     'Μαζί με τις υπάρχουσες ομάδες θα ξεπερνούσαν το όριο των {max} ομάδων.',
   'lists.group.legacy.failed':
@@ -570,7 +635,7 @@ const messages = {
   'lists.item.dialog.body':
     'Όλα εκτός από το όνομα είναι προαιρετικά — το βάρος κάνει το σύνολο των αποσκευών αληθινό και η ομάδα βάζει το είδος κάτω από επικεφαλίδα.',
   'lists.template.dialogBody':
-    'Ένα πρότυπο είναι μια λίστα που έχεις αποθηκεύσει παλιότερα. Η εφαρμογή του την αντιγράφει ως νέα λίστα σε αυτό το ταξίδι — το αρχικό μένει ως έχει.',
+    'Ένα πρότυπο είναι μια λίστα που κράτησε ο χώρος εργασίας σας. Η εφαρμογή του το αντιγράφει ως νέα λίστα σε αυτό το ταξίδι — το πρωτότυπο μένει ανέγγιχτο.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Αφαίρεση του «{name}»;',
@@ -1469,8 +1534,7 @@ const messages = {
   'collections.page.owner': 'Κάτοχος: {name}',
   'collections.page.ownerLeft': 'Κάτοχος: πρώην μέλος',
   'collections.empty.title': 'Δεν υπάρχουν αποθηκευμένα μέρη ακόμη',
-  'collections.empty.body':
-    'Αποθηκεύστε ένα μέρος από τον χάρτη, άλλο ταξίδι ή μια πρόταση για να προστεθεί στη συλλογή.',
+  'collections.empty.body': 'Προσθέστε μόνοι σας μια τοποθεσία.',
   'collections.filtered.title': 'Τίποτα δεν ταιριάζει σε αυτό το φίλτρο',
   'collections.filtered.body':
     'Επιλέξτε άλλη κατάσταση ή καταργήστε τις ετικέτες με τις οποίες φιλτράρετε.',
@@ -1478,6 +1542,33 @@ const messages = {
   'collections.filtered.showing': {
     one: 'Εμφανιζόμενα αποθηκευμένα μέρη: {count}',
     other: 'Εμφανιζόμενα αποθηκευμένα μέρη: {count}',
+  },
+  'collections.map.label': 'Χάρτης των τοποθεσιών σε αυτή τη συλλογή',
+  'collections.map.toggle': 'Χάρτης',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Προσθήκη θέσης στο {name}',
+  'collections.map.openFailed':
+    'Δεν μπορέσαμε να ανοίξουμε αυτή την τοποθεσία.',
+  'collections.list.showMore': 'Εμφάνιση περισσότερων',
+  'collections.list.loading': 'Φόρτωση περισσότερων τοποθεσιών',
+  'collections.list.retry': 'Δοκιμάστε ξανά',
+  'collections.list.loadFailed':
+    'Δεν μπορέσαμε να φορτώσουμε περισσότερες τοποθεσίες.',
+  'collections.map.empty': {
+    one: 'Τοποθεσίες χωρίς θέση ακόμη: {count}',
+    other: 'Τοποθεσίες χωρίς θέση ακόμη: {count}',
+  },
+  'collections.map.partial': {
+    one: 'Τοποθεσίες εκτός χάρτη: {count}',
+    other: 'Τοποθεσίες εκτός χάρτη: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Πρώτες καρφίτσες που εμφανίζονται: {count}',
+    other: 'Πρώτες καρφίτσες που εμφανίζονται: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Επιπλέον τοποθεσίες που φορτώθηκαν: {count}',
+    other: 'Επιπλέον τοποθεσίες που φορτώθηκαν: {count}',
   },
   'collections.filters.statusGroup': 'Φιλτράρισμα κατά κατάσταση',
   'collections.labels.filterGroup': 'Φιλτράρισμα κατά ετικέτα',
@@ -1568,6 +1659,77 @@ const messages = {
     other: 'Μέγιστο μήκος ονόματος σε χαρακτήρες: {count}',
   },
   'collections.edit.currentColour': 'Τρέχον χρώμα',
+  'collections.discard.title': 'Να απορριφθούν οι αλλαγές;',
+  'collections.discard.confirm': 'Απόρριψη',
+  'collections.discard.keep': 'Συνέχεια επεξεργασίας',
+  'collections.add.button': 'Προσθήκη τοποθεσίας',
+  'collections.add.title': 'Προσθήκη τοποθεσίας',
+  'collections.add.name': 'Όνομα',
+  'collections.add.city': 'Πόλη',
+  'collections.add.country': 'Χώρα',
+  'collections.add.address': 'Διεύθυνση',
+  'collections.add.website': 'Ιστότοπος',
+  'collections.add.phone': 'Τηλέφωνο',
+  'collections.add.notes': 'Σημειώσεις',
+  'collections.add.price': 'Τιμή',
+  'collections.add.currency': 'Νόμισμα',
+  'collections.add.position': 'Θέση (προαιρετικά)',
+  'collections.add.position.hint':
+    'Επικολλήστε μια θέση από έναν χάρτη: συμπληρώνονται και τα δύο πεδία.',
+  'collections.add.latitude': 'Γεωγραφικό πλάτος',
+  'collections.add.longitude': 'Γεωγραφικό μήκος',
+  'collections.add.position.pair':
+    'Εισαγάγετε και το γεωγραφικό πλάτος και το μήκος ή αφήστε και τα δύο κενά.',
+  'collections.add.name.required': 'Εισαγάγετε ένα όνομα.',
+  'collections.add.name.tooLong': {
+    one: 'Χρησιμοποιήστε το πολύ {count} χαρακτήρες.',
+    other: 'Χρησιμοποιήστε το πολύ {count} χαρακτήρες.',
+  },
+  'collections.add.price.invalid': 'Εισαγάγετε έγκυρη τιμή.',
+  'collections.add.currency.required': 'Επιλέξτε νόμισμα για αυτή την τιμή.',
+  'collections.add.website.invalid':
+    'Εισαγάγετε διεύθυνση ιστού που ξεκινά με https://.',
+  'collections.add.latitude.range':
+    'Το γεωγραφικό πλάτος πρέπει να είναι από -90 έως 90.',
+  'collections.add.longitude.range':
+    'Το γεωγραφικό μήκος πρέπει να είναι από -180 έως 180.',
+  'collections.add.save': 'Αποθήκευση τοποθεσίας',
+  'collections.add.saved': 'Η τοποθεσία {name} προστέθηκε σε αυτή τη συλλογή.',
+  'collections.add.failed':
+    'Δεν ήταν δυνατή η αποθήκευση αυτής της τοποθεσίας. Τα στοιχεία σας παραμένουν εδώ.',
+  'collections.add.unconfirmed':
+    'Δεν ήταν δυνατό να επιβεβαιωθεί ότι η τοποθεσία αποθηκεύτηκε. Ελέγξτε τη συλλογή πριν την προσθέσετε ξανά.',
+  'collections.sheet.close': 'Κλείσιμο',
+  'collections.sheet.edit': 'Επεξεργασία',
+  'collections.sheet.cancelEdit': 'Ακύρωση επεξεργασίας',
+  'collections.sheet.remove': 'Αφαίρεση τοποθεσίας',
+  'collections.sheet.removeHint':
+    'Μόνο ο/η {owner} ή ένας διαχειριστής μπορεί να αφαιρέσει τοποθεσίες.',
+  'collections.sheet.removeHintAdminOnly':
+    'Μόνο ένας διαχειριστής μπορεί να αφαιρέσει τοποθεσίες.',
+  'collections.sheet.save': 'Αποθήκευση αλλαγών',
+  'collections.sheet.notes': 'Σημειώσεις',
+  'collections.sheet.noNotes': 'Δεν υπάρχουν σημειώσεις ακόμη',
+  'collections.sheet.phone': 'Τηλέφωνο',
+  'collections.sheet.website': 'Ιστότοπος',
+  'collections.sheet.savedBy': 'Αποθηκεύτηκε από {name}',
+  'collections.sheet.provenance': 'Αποθηκεύτηκε από {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Αποθηκεύτηκε από {trip}',
+  'collections.sheet.provenance.unknown': 'Αποθηκεύτηκε από ένα ταξίδι',
+  'collections.sheet.saved': 'Οι αλλαγές αποθηκεύτηκαν.',
+  'collections.sheet.failed':
+    'Δεν ήταν δυνατή η αποθήκευση των αλλαγών. Τα στοιχεία σας παραμένουν εδώ.',
+  'collections.sheet.unconfirmed':
+    'Δεν ήταν δυνατό να επιβεβαιωθεί ότι οι αλλαγές αποθηκεύτηκαν. Ελέγξτε την τοποθεσία πριν προσπαθήσετε ξανά.',
+  'collections.sheet.removeConfirm':
+    'Να αφαιρεθεί η τοποθεσία {name} από αυτή τη συλλογή; Δεν μπορεί να αναιρεθεί.',
+  'collections.sheet.removeConfirmButton': 'Αφαίρεση',
+  'collections.sheet.removed':
+    'Η τοποθεσία {name} αφαιρέθηκε από αυτή τη συλλογή.',
+  'collections.sheet.removeFailed':
+    'Δεν ήταν δυνατή η αφαίρεση αυτής της τοποθεσίας. Δεν άλλαξε τίποτα.',
+  'collections.sheet.removeUnconfirmed':
+    'Δεν ήταν δυνατό να επιβεβαιωθεί ότι η τοποθεσία αφαιρέθηκε. Ελέγξτε τη συλλογή.',
   'collections.delete.title': 'Διαγραφή του {name};',
   'collections.delete.loading': 'Φόρτωση περιεχομένου συλλογής',
   'collections.delete.loadErrorTitle':

@@ -56,6 +56,7 @@ export type {
   ClusterPinProps,
   DayPinProps,
   PinSize,
+  PinStatusGlyph,
   PlacePinProps,
 } from './pins'
 export { MarkerPopover, markerLabel } from './marker-popover'

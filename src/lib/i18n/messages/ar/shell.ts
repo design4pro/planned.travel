@@ -248,6 +248,10 @@ const messages = {
   'notification.expense.settled.body': 'تم سداد الرصيد في {tripTitle}.',
   'notification.list.assigned.title': 'أسند إليك {actorName} عنصرًا',
   'notification.list.assigned.body': '{title} في {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} طلب منك حزم {categoryName}',
+  'notification.list.category_assigned.body':
+    'في {listName} لرحلة {tripTitle}.',
   'notification.collab.message.title': 'كتب {actorName} في {tripTitle}',
   'notification.collab.message.body': '«{preview}»',
   'notification.collab.poll.title': 'هناك تصويت مفتوح في {tripTitle}',

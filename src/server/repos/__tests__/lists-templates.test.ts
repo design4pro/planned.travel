@@ -22,7 +22,11 @@ import {
   listPackingCategories,
   listTemplateItems,
   listTemplates,
+  MAX_TEMPLATES_PER_WORKSPACE,
+  MAX_TEMPLATE_ITEMS,
+  TemplateLimitError,
 } from '../lists'
+import { packingItems } from '#/server/db/schema'
 import { createTrip } from '../trips'
 import { captureError, createHarness } from './harness'
 import type { Harness, SeededTenant } from './harness'
@@ -284,5 +288,102 @@ describe('applying a template, and saving a list back', () => {
       ['Socks', 'Clothes'],
       ['Charger', 'Tech'],
     ])
+  })
+})
+
+describe('the template ceilings', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+
+  beforeEach(async () => {
+    harness = await createHarness()
+    tenant = await harness.seedTenant('ceilings')
+  })
+
+  const fill = async (scope: SeededTenant['scope'], count: number) => {
+    for (let index = 0; index < count; index += 1) {
+      await createTemplate(scope, { name: `Filler ${index}` })
+    }
+  }
+
+  const listWith = async (count: number) => {
+    const trip = await createTrip(tenant.scope, { title: 'Ceiling trip' })
+    const list = await createList(tenant.scope, {
+      tripId: trip.id,
+      name: 'Big list',
+    })
+    const rows = Array.from({ length: count }, (_, index) => ({
+      id: `item-${index}`,
+      organizationId: tenant.organizationId,
+      tripId: trip.id,
+      listId: list.id,
+      name: `Item ${index}`,
+      sortOrder: index,
+    }))
+    for (let start = 0; start < rows.length; start += 8) {
+      await tenant.scope.db
+        .insert(packingItems)
+        .values(rows.slice(start, start + 8))
+    }
+    return list
+  }
+
+  it('names the ceilings', () => {
+    expect(MAX_TEMPLATES_PER_WORKSPACE).toBe(100)
+    expect(MAX_TEMPLATE_ITEMS).toBe(500)
+  })
+
+  it('accepts the 100th template and refuses the 101st, writing nothing', async () => {
+    await fill(tenant.scope, MAX_TEMPLATES_PER_WORKSPACE - 1)
+    const trip = await createTrip(tenant.scope, { title: 'Last slot' })
+    const list = await createList(tenant.scope, {
+      tripId: trip.id,
+      name: 'The 100th',
+    })
+    await createListItem(tenant.scope, trip.id, { listId: list.id, name: 'A' })
+
+    await createTemplateFromList(tenant.scope, list.id)
+    expect(tableCount(harness, 'packing_templates')).toBe(100)
+    const items = tableCount(harness, 'packing_template_items')
+
+    const error = await captureError(() =>
+      createTemplateFromList(tenant.scope, list.id, 'The 101st'),
+    )
+
+    expect(error).toBeInstanceOf(TemplateLimitError)
+    expect(error).toMatchObject({
+      code: 'TEMPLATE_LIMIT',
+      limit: 'templates',
+      max: 100,
+    })
+    expect(tableCount(harness, 'packing_templates')).toBe(100)
+    expect(tableCount(harness, 'packing_template_items')).toBe(items)
+  })
+
+  it('refuses a 501st item and accepts the 500th, writing nothing on a refusal', async () => {
+    const ok = await listWith(MAX_TEMPLATE_ITEMS)
+    const saved = await createTemplateFromList(tenant.scope, ok.id, 'Full')
+    expect(await listTemplateItems(tenant.scope, saved.id)).toHaveLength(500)
+
+    const before = tableCount(harness, 'packing_templates')
+    const error = await captureError(() =>
+      createTemplate(tenant.scope, {
+        name: 'Over',
+        items: itemsNamed(MAX_TEMPLATE_ITEMS + 1),
+      }),
+    )
+
+    expect(error).toBeInstanceOf(TemplateLimitError)
+    expect(error).toMatchObject({ limit: 'items', max: 500 })
+    expect(tableCount(harness, 'packing_templates')).toBe(before)
+  })
+
+  it('does not count another workspace against the limit', async () => {
+    const other = await harness.seedTenant('other-ceilings')
+    await fill(other.scope, MAX_TEMPLATES_PER_WORKSPACE)
+
+    await createTemplate(tenant.scope, { name: 'Mine' })
+
+    expect(await listTemplates(tenant.scope)).toHaveLength(1)
   })
 })

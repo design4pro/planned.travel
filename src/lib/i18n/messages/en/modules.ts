@@ -529,12 +529,36 @@ const messages = {
   'lists.template.error.load': 'The templates did not load',
   'lists.template.empty.title': 'No templates yet',
   'lists.template.empty.body':
-    'Save a list as a template once you have one you would build again, and it will show up here for every future trip.',
+    'Choose “{menu}” on a list and it will be here for every future trip.',
   'lists.template.applying': 'Applying the template',
   'lists.template.dialogTitle': 'Start from a template',
   'lists.template.loading': 'Loading templates',
   'lists.template.apply': 'Apply template',
   'lists.template.from': 'From a template',
+  'lists.template.save.menu': 'Save as template',
+  'lists.template.save.title': 'Save as a template',
+  'lists.template.save.disclosure':
+    'Everyone in your workspace will be able to see this template, including what is in it, and start a list from it.',
+  'lists.template.save.nameLabel': 'Template name',
+  'lists.template.save.submit': 'Save template',
+  'lists.template.save.saving': 'Saving the template',
+  'lists.template.save.toast': 'Template saved',
+  'lists.template.save.toastBody':
+    'Saved as “{name}”. Start a list from it with “{from}” on any trip.',
+  'lists.template.save.toastFailed': 'The template was not saved',
+  'lists.template.save.failed':
+    'The template was not saved. Check your connection and try again.',
+  'lists.template.save.forbidden':
+    'Only the trip’s owner and editors can save its lists as templates.',
+  'lists.template.save.conflict.title':
+    'Your workspace already has a template called “{name}”',
+  'lists.template.save.conflict.body':
+    'Choose another name, or keep both by saving this one as “{suggested}”.',
+  'lists.template.save.conflict.copy': 'Save as “{suggested}”',
+  'lists.template.save.limit.templates':
+    'Your workspace keeps at most {max} templates.',
+  'lists.template.save.limit.items':
+    'A template holds at most {max} items, and this list has more.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Unassigned',
@@ -623,6 +647,39 @@ const messages = {
     'That order did not save. The groups are as they were.',
   'lists.group.toast.reorderFailedBody': 'Try again in a moment.',
   'lists.group.toggle': 'Items in {name}',
+  'lists.starter.action': 'Add the starter set',
+  'lists.starter.preview': {
+    one: 'Documents, clothing, toiletries, tech and health: {count} thing to start from.',
+    other:
+      'Documents, clothing, toiletries, tech and health: {count} things to start from.',
+  },
+  'lists.starter.toast': 'Starter set added',
+  'lists.starter.failed': 'The starter set was not added. Nothing changed.',
+  'lists.starter.group.documents': 'Documents',
+  'lists.starter.group.clothing': 'Clothing',
+  'lists.starter.group.toiletries': 'Toiletries',
+  'lists.starter.group.tech': 'Tech',
+  'lists.starter.group.health': 'Health',
+  'lists.starter.item.passport': 'Passport or ID',
+  'lists.starter.item.insurance': 'Travel insurance',
+  'lists.starter.item.tickets': 'Tickets and bookings',
+  'lists.starter.item.cards': 'Bank cards and cash',
+  'lists.starter.item.tshirts': 'T-shirts',
+  'lists.starter.item.underwear': 'Underwear and socks',
+  'lists.starter.item.jacket': 'Jacket',
+  'lists.starter.item.shoes': 'Comfortable shoes',
+  'lists.starter.item.toothbrush': 'Toothbrush and toothpaste',
+  'lists.starter.item.shampoo': 'Shampoo and soap',
+  'lists.starter.item.deodorant': 'Deodorant',
+  'lists.starter.item.sunscreen': 'Sunscreen',
+  'lists.starter.item.charger': 'Phone charger',
+  'lists.starter.item.powerbank': 'Power bank',
+  'lists.starter.item.adapter': 'Plug adapter',
+  'lists.starter.item.headphones': 'Headphones',
+  'lists.starter.item.medication': 'Prescription medication',
+  'lists.starter.item.firstAid': 'First-aid kit',
+  'lists.starter.item.painkillers': 'Pain relievers',
+  'lists.starter.item.sanitizer': 'Hand sanitiser',
   'lists.group.remove.title': 'Delete “{name}”?',
   'lists.group.remove.confirm': 'Delete group',
   'lists.group.remove.body': {
@@ -642,7 +699,15 @@ const messages = {
   'lists.group.legacy.action': 'Make them groups',
   'lists.group.legacy.actionAria': 'Make the headings in {list} groups',
   'lists.group.legacy.done':
-    'Now you can rename them, delete them, fold them and move items between them.',
+    'Now you can rename them, delete them, fold them, move items between them and say who packs them.',
+  'lists.group.people.title': 'Who packs it',
+  'lists.group.people.done': 'Done',
+  'lists.group.peopleAria': 'Choose who packs {name}, now: {people}',
+  'lists.group.peopleNone': 'Nobody yet',
+  'lists.group.toast.peopleSaved': 'Saved who packs {name}',
+  'lists.group.toast.peopleFailed':
+    'Who packs it did not save. Nothing changed.',
+  'lists.group.toast.peopleFailedBody': 'Try again in a moment.',
   'lists.group.legacy.ceiling':
     'Together with the groups already here these would pass the limit of {max} groups.',
   'lists.group.legacy.failed':
@@ -704,7 +769,7 @@ const messages = {
   'lists.item.dialog.body':
     'Everything except the name is optional — a weight makes the pack total real, and a group puts it under a heading.',
   'lists.template.dialogBody':
-    'A template is a list you have saved before. Applying one copies it in as a new list on this trip — the original is left alone.',
+    'A template is a list your workspace has kept. Applying one copies it in as a new list on this trip — the original is left alone.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Remove “{name}”?',
@@ -1624,8 +1689,7 @@ const messages = {
   'collections.page.owner': 'Owner: {name}',
   'collections.page.ownerLeft': 'Owner: a former member',
   'collections.empty.title': 'Nothing saved here yet',
-  'collections.empty.body':
-    'Save a place from the map, from another trip, or straight from a recommendation, and it lands in this collection.',
+  'collections.empty.body': 'Add a place yourself.',
   'collections.filtered.title': 'Nothing matches that filter',
   'collections.filtered.body':
     'Try another status, or clear the labels you are filtering by.',
@@ -1633,6 +1697,31 @@ const messages = {
   'collections.filtered.showing': {
     one: 'Showing {count} saved place',
     other: 'Showing {count} saved places',
+  },
+  'collections.map.label': 'Map of the places in this collection',
+  'collections.map.toggle': 'Map',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Add a position to {name}',
+  'collections.map.openFailed': 'We could not open that place.',
+  'collections.list.showMore': 'Show more',
+  'collections.list.loading': 'Loading more places',
+  'collections.list.retry': 'Try again',
+  'collections.list.loadFailed': 'We could not load more places.',
+  'collections.map.empty': {
+    one: 'This place has no position yet.',
+    other: 'None of these {count} places has a position yet.',
+  },
+  'collections.map.partial': {
+    one: '{count} place is not on the map.',
+    other: '{count} places are not on the map.',
+  },
+  'collections.map.truncated': {
+    one: 'Showing the first {count} pin.',
+    other: 'Showing the first {count} pins.',
+  },
+  'collections.list.loaded': {
+    one: '{count} more place loaded.',
+    other: '{count} more places loaded.',
   },
   'collections.filters.statusGroup': 'Filter by status',
   'collections.labels.filterGroup': 'Filter by label',
@@ -1722,6 +1811,72 @@ const messages = {
     other: 'A collection name can have at most {count} characters.',
   },
   'collections.edit.currentColour': 'Current colour',
+  'collections.discard.title': 'Discard your changes?',
+  'collections.discard.confirm': 'Discard',
+  'collections.discard.keep': 'Keep editing',
+  'collections.add.button': 'Add a place',
+  'collections.add.title': 'Add a place',
+  'collections.add.name': 'Name',
+  'collections.add.city': 'City',
+  'collections.add.country': 'Country',
+  'collections.add.address': 'Address',
+  'collections.add.website': 'Website',
+  'collections.add.phone': 'Phone',
+  'collections.add.notes': 'Notes',
+  'collections.add.price': 'Price',
+  'collections.add.currency': 'Currency',
+  'collections.add.position': 'Position (optional)',
+  'collections.add.position.hint':
+    'Paste a position from a map: both fields fill.',
+  'collections.add.latitude': 'Latitude',
+  'collections.add.longitude': 'Longitude',
+  'collections.add.position.pair':
+    'Enter both latitude and longitude, or leave both empty.',
+  'collections.add.name.required': 'Enter a name.',
+  'collections.add.name.tooLong': {
+    one: 'Use {count} characters or fewer.',
+    other: 'Use {count} characters or fewer.',
+  },
+  'collections.add.price.invalid': 'Enter a valid price.',
+  'collections.add.currency.required': 'Choose a currency for this price.',
+  'collections.add.website.invalid':
+    'Enter a web address that starts with https://.',
+  'collections.add.latitude.range': 'Latitude must be between -90 and 90.',
+  'collections.add.longitude.range': 'Longitude must be between -180 and 180.',
+  'collections.add.save': 'Save place',
+  'collections.add.saved': '{name} added to this collection.',
+  'collections.add.failed':
+    'We could not save this place. Your entries are still here.',
+  'collections.add.unconfirmed':
+    'We could not confirm this place was saved. Check the collection before adding it again.',
+  'collections.sheet.close': 'Close',
+  'collections.sheet.edit': 'Edit',
+  'collections.sheet.cancelEdit': 'Cancel editing',
+  'collections.sheet.remove': 'Remove place',
+  'collections.sheet.removeHint': 'Only {owner} or an admin can remove places.',
+  'collections.sheet.removeHintAdminOnly': 'Only an admin can remove places.',
+  'collections.sheet.save': 'Save changes',
+  'collections.sheet.notes': 'Notes',
+  'collections.sheet.noNotes': 'No notes yet',
+  'collections.sheet.phone': 'Phone',
+  'collections.sheet.website': 'Website',
+  'collections.sheet.savedBy': 'Saved by {name}',
+  'collections.sheet.provenance': 'Saved from {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Saved from {trip}',
+  'collections.sheet.provenance.unknown': 'Saved from a trip',
+  'collections.sheet.saved': 'Changes saved.',
+  'collections.sheet.failed':
+    'We could not save your changes. Your entries are still here.',
+  'collections.sheet.unconfirmed':
+    'We could not confirm your changes were saved. Check the place before trying again.',
+  'collections.sheet.removeConfirm':
+    'Remove {name} from this collection? This cannot be undone.',
+  'collections.sheet.removeConfirmButton': 'Remove',
+  'collections.sheet.removed': '{name} removed from this collection.',
+  'collections.sheet.removeFailed':
+    'We could not remove this place. Nothing was changed.',
+  'collections.sheet.removeUnconfirmed':
+    'We could not confirm this place was removed. Check the collection.',
   'collections.delete.title': 'Delete {name}?',
   'collections.delete.loading': 'Loading what this collection holds',
   'collections.delete.loadErrorTitle': 'Could not check the collection',
