@@ -17,6 +17,27 @@ Still the developer's call: merging pull requests, promoting `develop` to `main`
 deletes data or writes to production, a new dependency (SPEC §3), and a product decision the spec
 does not answer. For that last one, finish everything that does not depend on it, then ask once.
 
+## No confirmation questions
+
+The developer accepts the recommendation every time, so asking only costs a turn. Do not ask, offer
+a button for, or wait on any of these; decide and do them:
+
+- the next step of the job: QA, a manual pass in the browser, an extra test, a review fix, the
+  follow-up the work itself turned up;
+- opening a ticket for work the pull request deliberately leaves out (labels per
+  `triage-labels.md`), and linking it from the issue and the pull request;
+- ticking checkboxes, commenting on the issue, and closing it once every box is ticked or the
+  leftovers are tracked by a linked ticket and the pull request is merged into `develop`;
+- changing the state of the disposable local environment (bootstrap, local D1 and KV, `.dev.vars`,
+  the dev server) to see the change working, including an irreversible bit there, then say so in
+  the report;
+- choosing between equal approaches: pick the one you would recommend.
+
+Report what was done in the closing message. If the work is blocked by something only the developer
+can supply, say so once and carry on with whatever is not blocked. The "Still the developer's call"
+list above is the only place to stop and ask; the developer states those decisions in their own
+words, so do not prompt for them either, and act when they have.
+
 ## Keeping the issue current
 
 - Tick a checkbox (`- [ ]` to `- [x]`) as soon as that item is implemented, verified and pushed.

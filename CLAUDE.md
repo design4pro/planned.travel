@@ -58,6 +58,7 @@ Multi-tenant SaaS travel planner on Cloudflare Workers (TanStack Start + React 1
 
 <important if="you are asked to implement a spec issue or one of its tickets">
 - Follow `docs/agents/spec-implementation.md`: run it to an open PR without asking before launching subagents or sessions, and tick the issue's checkboxes as each item lands.
+- Never ask for confirmation of a recommended next step (QA, follow-up tickets, ticking or closing the issue, local environment changes): do it and report. Only the developer's-call list in that file stops you.
 </important>
 
 <important if="you are changing PRs or issues, labels, or running gh commands">
