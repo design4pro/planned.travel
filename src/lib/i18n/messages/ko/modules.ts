@@ -383,12 +383,36 @@ const messages = {
   'lists.template.error.load': '템플릿을 불러오지 못했습니다',
   'lists.template.empty.title': '아직 템플릿이 없습니다',
   'lists.template.empty.body':
-    '똑같이 다시 만들 목록이 생기면 템플릿으로 저장하세요. 이후 모든 여행에서 여기에 나타납니다.',
+    '목록에서 “{menu}”을(를) 선택하면 앞으로의 모든 여행에서 여기에 표시됩니다.',
   'lists.template.applying': '템플릿 적용 중',
   'lists.template.dialogTitle': '템플릿에서 시작',
   'lists.template.loading': '템플릿 불러오는 중',
   'lists.template.apply': '템플릿 적용',
   'lists.template.from': '템플릿에서',
+  'lists.template.save.menu': '템플릿으로 저장',
+  'lists.template.save.title': '템플릿으로 저장',
+  'lists.template.save.disclosure':
+    '워크스페이스의 모든 사람이 이 템플릿과 그 내용을 보고, 이를 바탕으로 목록을 만들 수 있습니다.',
+  'lists.template.save.nameLabel': '템플릿 이름',
+  'lists.template.save.submit': '템플릿 저장',
+  'lists.template.save.saving': '템플릿을 저장하는 중',
+  'lists.template.save.toast': '템플릿을 저장했습니다',
+  'lists.template.save.toastBody':
+    '“{name}”(으)로 저장했습니다. 어느 여행에서든 “{from}”로 이 템플릿에서 목록을 시작하세요.',
+  'lists.template.save.toastFailed': '템플릿을 저장하지 못했습니다',
+  'lists.template.save.failed':
+    '템플릿을 저장하지 못했습니다. 연결을 확인하고 다시 시도하세요.',
+  'lists.template.save.forbidden':
+    '여행의 목록을 템플릿으로 저장할 수 있는 사람은 여행의 소유자와 편집자뿐입니다.',
+  'lists.template.save.conflict.title':
+    '워크스페이스에 “{name}”(이)라는 템플릿이 이미 있습니다',
+  'lists.template.save.conflict.body':
+    '다른 이름을 고르거나 “{suggested}”(으)로 저장해 둘 다 보관하세요.',
+  'lists.template.save.conflict.copy': '“{suggested}”(으)로 저장',
+  'lists.template.save.limit.templates':
+    '워크스페이스에는 템플릿을 최대 {max}개까지 보관할 수 있습니다.',
+  'lists.template.save.limit.items':
+    '템플릿에는 항목을 최대 {max}개까지 담을 수 있는데, 이 목록은 그보다 많습니다.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': '담당 없음',
@@ -581,7 +605,7 @@ const messages = {
   'lists.item.dialog.body':
     '이름 말고는 모두 선택 사항입니다. 무게를 넣으면 짐 총무게가 정확해지고, 그룹을 고르면 제목 아래에 모입니다.',
   'lists.template.dialogBody':
-    '템플릿은 전에 저장해 둔 목록입니다. 적용하면 이 여행의 새 목록으로 복사되고, 원본은 그대로 남습니다.',
+    '템플릿은 워크스페이스가 보관한 목록입니다. 적용하면 이 여행에 새 목록으로 복사되며, 원본은 그대로 남습니다.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': '‘{name}’을(를) 삭제할까요?',

@@ -405,12 +405,36 @@ const messages = {
   'lists.template.error.load': 'Τα πρότυπα δεν φόρτωσαν',
   'lists.template.empty.title': 'Κανένα πρότυπο ακόμη',
   'lists.template.empty.body':
-    'Αποθήκευσε μια λίστα ως πρότυπο μόλις έχεις μία που θα έφτιαχνες ξανά ίδια, και θα εμφανίζεται εδώ σε κάθε επόμενο ταξίδι.',
+    'Επιλέξτε «{menu}» σε μια λίστα και θα βρίσκεται εδώ για κάθε μελλοντικό ταξίδι.',
   'lists.template.applying': 'Εφαρμογή προτύπου',
   'lists.template.dialogTitle': 'Ξεκίνα από πρότυπο',
   'lists.template.loading': 'Φόρτωση προτύπων',
   'lists.template.apply': 'Εφαρμογή του προτύπου',
   'lists.template.from': 'Από πρότυπο',
+  'lists.template.save.menu': 'Αποθήκευση ως πρότυπο',
+  'lists.template.save.title': 'Αποθήκευση ως πρότυπο',
+  'lists.template.save.disclosure':
+    'Όλοι στον χώρο εργασίας σας θα μπορούν να δουν αυτό το πρότυπο, μαζί με το περιεχόμενό του, και να ξεκινήσουν μια λίστα από αυτό.',
+  'lists.template.save.nameLabel': 'Όνομα προτύπου',
+  'lists.template.save.submit': 'Αποθήκευση προτύπου',
+  'lists.template.save.saving': 'Γίνεται αποθήκευση του προτύπου',
+  'lists.template.save.toast': 'Το πρότυπο αποθηκεύτηκε',
+  'lists.template.save.toastBody':
+    'Αποθηκεύτηκε ως «{name}». Ξεκινήστε λίστα από αυτό με το «{from}» σε οποιοδήποτε ταξίδι.',
+  'lists.template.save.toastFailed': 'Το πρότυπο δεν αποθηκεύτηκε',
+  'lists.template.save.failed':
+    'Το πρότυπο δεν αποθηκεύτηκε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.',
+  'lists.template.save.forbidden':
+    'Μόνο ο κάτοχος και οι συντάκτες του ταξιδιού μπορούν να αποθηκεύουν τις λίστες του ως πρότυπα.',
+  'lists.template.save.conflict.title':
+    'Ο χώρος εργασίας σας έχει ήδη πρότυπο με όνομα «{name}»',
+  'lists.template.save.conflict.body':
+    'Επιλέξτε άλλο όνομα ή κρατήστε και τα δύο αποθηκεύοντας αυτό ως «{suggested}».',
+  'lists.template.save.conflict.copy': 'Αποθήκευση ως «{suggested}»',
+  'lists.template.save.limit.templates':
+    'Ο χώρος εργασίας σας κρατά το πολύ {max} πρότυπα.',
+  'lists.template.save.limit.items':
+    'Ένα πρότυπο περιέχει το πολύ {max} στοιχεία και αυτή η λίστα έχει περισσότερα.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Χωρίς ανάθεση',
@@ -611,7 +635,7 @@ const messages = {
   'lists.item.dialog.body':
     'Όλα εκτός από το όνομα είναι προαιρετικά — το βάρος κάνει το σύνολο των αποσκευών αληθινό και η ομάδα βάζει το είδος κάτω από επικεφαλίδα.',
   'lists.template.dialogBody':
-    'Ένα πρότυπο είναι μια λίστα που έχεις αποθηκεύσει παλιότερα. Η εφαρμογή του την αντιγράφει ως νέα λίστα σε αυτό το ταξίδι — το αρχικό μένει ως έχει.',
+    'Ένα πρότυπο είναι μια λίστα που κράτησε ο χώρος εργασίας σας. Η εφαρμογή του το αντιγράφει ως νέα λίστα σε αυτό το ταξίδι — το πρωτότυπο μένει ανέγγιχτο.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Αφαίρεση του «{name}»;',

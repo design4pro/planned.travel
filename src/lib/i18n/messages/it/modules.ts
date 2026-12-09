@@ -414,12 +414,36 @@ const messages = {
   'lists.template.error.load': 'I modelli non si sono caricati',
   'lists.template.empty.title': 'Ancora nessun modello',
   'lists.template.empty.body':
-    'Salva una lista come modello quando ne hai una che rifaresti uguale, e comparirà qui per ogni viaggio futuro.',
+    'Scegli «{menu}» su una lista e sarà qui per ogni viaggio futuro.',
   'lists.template.applying': 'Applicazione del modello',
   'lists.template.dialogTitle': 'Parti da un modello',
   'lists.template.loading': 'Caricamento dei modelli',
   'lists.template.apply': 'Applica il modello',
   'lists.template.from': 'Da un modello',
+  'lists.template.save.menu': 'Salva come modello',
+  'lists.template.save.title': 'Salva come modello',
+  'lists.template.save.disclosure':
+    'Tutti nel tuo spazio potranno vedere questo modello, compreso ciò che contiene, e creare una lista a partire da esso.',
+  'lists.template.save.nameLabel': 'Nome del modello',
+  'lists.template.save.submit': 'Salva modello',
+  'lists.template.save.saving': 'Salvataggio del modello',
+  'lists.template.save.toast': 'Modello salvato',
+  'lists.template.save.toastBody':
+    'Salvato come «{name}». Crea una lista da esso con «{from}» in qualsiasi viaggio.',
+  'lists.template.save.toastFailed': 'Il modello non è stato salvato',
+  'lists.template.save.failed':
+    'Il modello non è stato salvato. Controlla la connessione e riprova.',
+  'lists.template.save.forbidden':
+    'Solo il proprietario e gli editor del viaggio possono salvare le sue liste come modelli.',
+  'lists.template.save.conflict.title':
+    'Il tuo spazio ha già un modello chiamato «{name}»',
+  'lists.template.save.conflict.body':
+    'Scegli un altro nome, oppure tienili entrambi salvando questo come «{suggested}».',
+  'lists.template.save.conflict.copy': 'Salva come «{suggested}»',
+  'lists.template.save.limit.templates':
+    'Il tuo spazio conserva al massimo {max} modelli.',
+  'lists.template.save.limit.items':
+    'Un modello contiene al massimo {max} voci, e questa lista ne ha di più.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Non assegnato',
@@ -624,7 +648,7 @@ const messages = {
   'lists.item.dialog.body':
     'Tutto tranne il nome è facoltativo: il peso rende vero il totale del bagaglio e il gruppo mette l’elemento sotto un titolo.',
   'lists.template.dialogBody':
-    'Un modello è una lista che hai già salvato. Applicarlo la copia come nuova lista in questo viaggio — l’originale resta com’è.',
+    'Un modello è una lista che il tuo spazio ha conservato. Applicarlo la copia come nuova lista in questo viaggio: l’originale resta intatto.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Rimuovere «{name}»?',

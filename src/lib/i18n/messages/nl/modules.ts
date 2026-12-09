@@ -402,12 +402,36 @@ const messages = {
   'lists.template.error.load': 'De sjablonen zijn niet geladen',
   'lists.template.empty.title': 'Nog geen sjablonen',
   'lists.template.empty.body':
-    'Sla een lijst op als sjabloon zodra je er een hebt die je zo weer zou maken, dan staat hij hier voor elke volgende reis.',
+    'Kies “{menu}” bij een lijst en het staat hier voor elke toekomstige reis.',
   'lists.template.applying': 'Sjabloon wordt toegepast',
   'lists.template.dialogTitle': 'Met een sjabloon beginnen',
   'lists.template.loading': 'Sjablonen worden geladen',
   'lists.template.apply': 'Sjabloon toepassen',
   'lists.template.from': 'Uit een sjabloon',
+  'lists.template.save.menu': 'Opslaan als sjabloon',
+  'lists.template.save.title': 'Opslaan als sjabloon',
+  'lists.template.save.disclosure':
+    'Iedereen in je werkruimte kan dit sjabloon en de inhoud ervan zien en er een lijst mee starten.',
+  'lists.template.save.nameLabel': 'Naam van het sjabloon',
+  'lists.template.save.submit': 'Sjabloon opslaan',
+  'lists.template.save.saving': 'Sjabloon wordt opgeslagen',
+  'lists.template.save.toast': 'Sjabloon opgeslagen',
+  'lists.template.save.toastBody':
+    'Opgeslagen als “{name}”. Start er op elke reis een lijst mee via “{from}”.',
+  'lists.template.save.toastFailed': 'Het sjabloon is niet opgeslagen',
+  'lists.template.save.failed':
+    'Het sjabloon is niet opgeslagen. Controleer je verbinding en probeer het opnieuw.',
+  'lists.template.save.forbidden':
+    'Alleen de eigenaar en de bewerkers van de reis kunnen de lijsten ervan als sjabloon opslaan.',
+  'lists.template.save.conflict.title':
+    'Je werkruimte heeft al een sjabloon met de naam “{name}”',
+  'lists.template.save.conflict.body':
+    'Kies een andere naam, of bewaar beide door dit op te slaan als “{suggested}”.',
+  'lists.template.save.conflict.copy': 'Opslaan als “{suggested}”',
+  'lists.template.save.limit.templates':
+    'Je werkruimte bewaart maximaal {max} sjablonen.',
+  'lists.template.save.limit.items':
+    'Een sjabloon bevat maximaal {max} items, en deze lijst heeft er meer.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Niet toegewezen',
@@ -606,7 +630,7 @@ const messages = {
   'lists.item.dialog.body':
     'Alles behalve de naam is optioneel — een gewicht maakt het paktotaal echt en een groep zet het item onder een kopje.',
   'lists.template.dialogBody':
-    'Een sjabloon is een lijst die je eerder hebt opgeslagen. Er een toepassen kopieert hem als nieuwe lijst op deze reis — het origineel blijft ongemoeid.',
+    'Een sjabloon is een lijst die je werkruimte heeft bewaard. Toepassen kopieert het als nieuwe lijst naar deze reis — het origineel blijft ongemoeid.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': '„{name}” verwijderen?',

@@ -221,6 +221,8 @@ import {
   setListItemDone,
   updateList,
   createTemplate,
+  createTemplateFromList,
+  MAX_TEMPLATES_PER_WORKSPACE,
   listTemplateItems,
   listTemplates,
   packingItemsRepository,
@@ -8116,6 +8118,46 @@ describe('tenant isolation', () => {
           beta.templateId,
         ),
       ).toEqual(untouched)
+    })
+
+    it('refuses to save another workspace’s list as a template, writing nothing', async () => {
+      const before = (await listTemplates(alpha.tenant.scope)).length
+      const beforeBeta = (await listTemplates(beta.tenant.scope)).length
+
+      const error = await captureError(() =>
+        createTemplateFromList(alpha.tenant.scope, beta.listId),
+      )
+
+      expect(error).toBeInstanceOf(NotFoundError)
+      expect((await listTemplates(alpha.tenant.scope)).length).toBe(before)
+      expect((await listTemplates(beta.tenant.scope)).length).toBe(beforeBeta)
+    })
+
+    it('never returns, in one workspace, a template written for the other', async () => {
+      const saved = await createTemplate(beta.tenant.scope, {
+        name: 'Beta only',
+      })
+
+      expect(
+        (await listTemplates(alpha.tenant.scope)).map((row) => row.id),
+      ).not.toContain(saved.id)
+    })
+
+    it('does not count another workspace’s templates against the limit', async () => {
+      const before = (await listTemplates(alpha.tenant.scope)).length
+      for (
+        let index = (await listTemplates(beta.tenant.scope)).length;
+        index < MAX_TEMPLATES_PER_WORKSPACE;
+        index += 1
+      ) {
+        await createTemplate(beta.tenant.scope, {
+          name: `Beta filler ${index}`,
+        })
+      }
+
+      await createTemplate(alpha.tenant.scope, { name: 'Alpha still saves' })
+
+      expect((await listTemplates(alpha.tenant.scope)).length).toBe(before + 1)
     })
   })
 

@@ -397,12 +397,36 @@ const messages = {
   'lists.template.error.load': 'Templat tidak termuat',
   'lists.template.empty.title': 'Belum ada templat',
   'lists.template.empty.body':
-    'Simpan sebuah daftar sebagai templat begitu kamu punya satu yang akan kamu susun sama lagi, dan ia akan muncul di sini untuk setiap perjalanan berikutnya.',
+    'Pilih “{menu}” pada sebuah daftar dan templat itu akan ada di sini untuk setiap perjalanan berikutnya.',
   'lists.template.applying': 'Menerapkan templat',
   'lists.template.dialogTitle': 'Mulai dari templat',
   'lists.template.loading': 'Memuat templat',
   'lists.template.apply': 'Terapkan templat',
   'lists.template.from': 'Dari templat',
+  'lists.template.save.menu': 'Simpan sebagai templat',
+  'lists.template.save.title': 'Simpan sebagai templat',
+  'lists.template.save.disclosure':
+    'Semua orang di ruang kerja Anda dapat melihat templat ini beserta isinya, dan memulai daftar darinya.',
+  'lists.template.save.nameLabel': 'Nama templat',
+  'lists.template.save.submit': 'Simpan templat',
+  'lists.template.save.saving': 'Menyimpan templat',
+  'lists.template.save.toast': 'Templat disimpan',
+  'lists.template.save.toastBody':
+    'Disimpan sebagai “{name}”. Mulai daftar darinya dengan “{from}” di perjalanan mana pun.',
+  'lists.template.save.toastFailed': 'Templat tidak disimpan',
+  'lists.template.save.failed':
+    'Templat tidak disimpan. Periksa koneksi Anda dan coba lagi.',
+  'lists.template.save.forbidden':
+    'Hanya pemilik dan editor perjalanan yang dapat menyimpan daftarnya sebagai templat.',
+  'lists.template.save.conflict.title':
+    'Ruang kerja Anda sudah punya templat bernama “{name}”',
+  'lists.template.save.conflict.body':
+    'Pilih nama lain, atau simpan keduanya dengan menyimpan ini sebagai “{suggested}”.',
+  'lists.template.save.conflict.copy': 'Simpan sebagai “{suggested}”',
+  'lists.template.save.limit.templates':
+    'Ruang kerja Anda menyimpan paling banyak {max} templat.',
+  'lists.template.save.limit.items':
+    'Sebuah templat memuat paling banyak {max} item, dan daftar ini punya lebih banyak.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Belum ada penanggung jawab',
@@ -597,7 +621,7 @@ const messages = {
   'lists.item.dialog.body':
     'Semua selain nama bersifat opsional — berat membuat total bawaan jadi nyata, dan grup menaruh barang di bawah judul.',
   'lists.template.dialogBody':
-    'Templat adalah daftar yang pernah kamu simpan. Menerapkannya menyalin daftar itu jadi daftar baru di perjalanan ini — aslinya dibiarkan.',
+    'Templat adalah daftar yang disimpan ruang kerja Anda. Menerapkannya menyalinnya sebagai daftar baru di perjalanan ini — aslinya tidak diubah.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Hapus “{name}”?',

@@ -410,12 +410,36 @@ const messages = {
   'lists.template.error.load': 'Os modelos não carregaram',
   'lists.template.empty.title': 'Ainda não há modelos',
   'lists.template.empty.body':
-    'Salve uma lista como modelo quando tiver uma que você montaria de novo igual, e ela vai aparecer aqui em toda viagem futura.',
+    'Escolha “{menu}” em uma lista e ele estará aqui para todas as próximas viagens.',
   'lists.template.applying': 'Aplicando o modelo',
   'lists.template.dialogTitle': 'Começar de um modelo',
   'lists.template.loading': 'Carregando modelos',
   'lists.template.apply': 'Aplicar o modelo',
   'lists.template.from': 'De um modelo',
+  'lists.template.save.menu': 'Salvar como modelo',
+  'lists.template.save.title': 'Salvar como modelo',
+  'lists.template.save.disclosure':
+    'Todos no seu espaço poderão ver este modelo, incluindo o que há nele, e começar uma lista a partir dele.',
+  'lists.template.save.nameLabel': 'Nome do modelo',
+  'lists.template.save.submit': 'Salvar modelo',
+  'lists.template.save.saving': 'Salvando o modelo',
+  'lists.template.save.toast': 'Modelo salvo',
+  'lists.template.save.toastBody':
+    'Salvo como “{name}”. Comece uma lista com “{from}” em qualquer viagem.',
+  'lists.template.save.toastFailed': 'O modelo não foi salvo',
+  'lists.template.save.failed':
+    'O modelo não foi salvo. Verifique sua conexão e tente novamente.',
+  'lists.template.save.forbidden':
+    'Só o dono e os editores da viagem podem salvar as listas dela como modelos.',
+  'lists.template.save.conflict.title':
+    'Seu espaço já tem um modelo chamado “{name}”',
+  'lists.template.save.conflict.body':
+    'Escolha outro nome, ou mantenha os dois salvando este como “{suggested}”.',
+  'lists.template.save.conflict.copy': 'Salvar como “{suggested}”',
+  'lists.template.save.limit.templates':
+    'Seu espaço guarda no máximo {max} modelos.',
+  'lists.template.save.limit.items':
+    'Um modelo guarda no máximo {max} itens, e esta lista tem mais.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Sem responsável',
@@ -616,7 +640,7 @@ const messages = {
   'lists.item.dialog.body':
     'Tudo, menos o nome, é opcional — o peso torna o total da bagagem real, e o grupo coloca o item sob um título.',
   'lists.template.dialogBody':
-    'Um modelo é uma lista que você já salvou. Aplicar um copia ela como uma lista nova nesta viagem: o original fica intacto.',
+    'Um modelo é uma lista que seu espaço guardou. Aplicá-lo copia a lista como nova nesta viagem — o original fica intacto.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Remover “{name}”?',

@@ -403,12 +403,36 @@ const messages = {
   'lists.template.error.load': 'A sablonok nem töltődtek be',
   'lists.template.empty.title': 'Még nincsenek sablonok',
   'lists.template.empty.body':
-    'Mentsd el sablonként azt a listát, amit ugyanígy újra összeállítanál, és ott lesz minden későbbi úton.',
+    'Válaszd a(z) „{menu}” lehetőséget egy listán, és itt lesz minden jövőbeli úthoz.',
   'lists.template.applying': 'Sablon alkalmazása folyamatban',
   'lists.template.dialogTitle': 'Indulás sablonból',
   'lists.template.loading': 'Sablonok betöltése',
   'lists.template.apply': 'Sablon alkalmazása',
   'lists.template.from': 'Sablonból',
+  'lists.template.save.menu': 'Mentés sablonként',
+  'lists.template.save.title': 'Mentés sablonként',
+  'lists.template.save.disclosure':
+    'A munkaterületed mindenki láthatja ezt a sablont a tartalmával együtt, és listát indíthat belőle.',
+  'lists.template.save.nameLabel': 'A sablon neve',
+  'lists.template.save.submit': 'Sablon mentése',
+  'lists.template.save.saving': 'Sablon mentése folyamatban',
+  'lists.template.save.toast': 'Sablon elmentve',
+  'lists.template.save.toastBody':
+    'Elmentve „{name}” néven. Indíts belőle listát a(z) „{from}” gombbal bármelyik úton.',
+  'lists.template.save.toastFailed': 'A sablon nem lett elmentve',
+  'lists.template.save.failed':
+    'A sablon nem lett elmentve. Ellenőrizd a kapcsolatot, és próbáld újra.',
+  'lists.template.save.forbidden':
+    'Az út listáit csak a tulajdonosa és a szerkesztői menthetik sablonként.',
+  'lists.template.save.conflict.title':
+    'A munkaterületeden már van „{name}” nevű sablon',
+  'lists.template.save.conflict.body':
+    'Válassz másik nevet, vagy tartsd meg mindkettőt úgy, hogy ezt „{suggested}” néven mented.',
+  'lists.template.save.conflict.copy': 'Mentés „{suggested}” néven',
+  'lists.template.save.limit.templates':
+    'A munkaterületed legfeljebb {max} sablont őriz.',
+  'lists.template.save.limit.items':
+    'Egy sablon legfeljebb {max} elemet tartalmaz, ennek a listának pedig több van.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Nincs hozzárendelve',
@@ -608,7 +632,7 @@ const messages = {
   'lists.item.dialog.body':
     'A néven kívül minden elhagyható — a súlytól lesz valós a csomag összsúlya, a csoport pedig címsor alá teszi a tételt.',
   'lists.template.dialogBody':
-    'A sablon egy korábban elmentett listád. Ha alkalmazod, új listaként másolódik erre az útra — az eredeti érintetlen marad.',
+    'A sablon egy lista, amelyet a munkaterületed megőrzött. Alkalmazásakor új listaként másolódik erre az útra — az eredeti érintetlen marad.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Eltávolítod ezt: „{name}”?',

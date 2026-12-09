@@ -387,12 +387,36 @@ const messages = {
   'lists.template.error.load': 'テンプレートを読み込めませんでした',
   'lists.template.empty.title': 'テンプレートはまだありません',
   'lists.template.empty.body':
-    'また同じように作りたいリストができたらテンプレートとして保存しましょう。以降の旅行すべてでここに並びます。',
+    'リストの「{menu}」を選ぶと、今後のどの旅行でもここに表示されます。',
   'lists.template.applying': 'テンプレートを適用中',
   'lists.template.dialogTitle': 'テンプレートから始める',
   'lists.template.loading': 'テンプレートを読み込み中',
   'lists.template.apply': 'テンプレートを適用',
   'lists.template.from': 'テンプレートから',
+  'lists.template.save.menu': 'テンプレートとして保存',
+  'lists.template.save.title': 'テンプレートとして保存',
+  'lists.template.save.disclosure':
+    'ワークスペースの全員が、このテンプレートと中身を見て、そこからリストを作成できます。',
+  'lists.template.save.nameLabel': 'テンプレート名',
+  'lists.template.save.submit': 'テンプレートを保存',
+  'lists.template.save.saving': 'テンプレートを保存しています',
+  'lists.template.save.toast': 'テンプレートを保存しました',
+  'lists.template.save.toastBody':
+    '「{name}」として保存しました。どの旅行でも「{from}」からリストを作成できます。',
+  'lists.template.save.toastFailed': 'テンプレートを保存できませんでした',
+  'lists.template.save.failed':
+    'テンプレートを保存できませんでした。接続を確認して、もう一度お試しください。',
+  'lists.template.save.forbidden':
+    '旅行のリストをテンプレートとして保存できるのは、その旅行のオーナーと編集者だけです。',
+  'lists.template.save.conflict.title':
+    'ワークスペースには「{name}」という名前のテンプレートがすでにあります',
+  'lists.template.save.conflict.body':
+    '別の名前を選ぶか、「{suggested}」として保存して両方を残してください。',
+  'lists.template.save.conflict.copy': '「{suggested}」として保存',
+  'lists.template.save.limit.templates':
+    'ワークスペースに保存できるテンプレートは最大{max}件です。',
+  'lists.template.save.limit.items':
+    'テンプレートに入れられる項目は最大{max}件で、このリストはそれを超えています。',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': '担当なし',
@@ -588,7 +612,7 @@ const messages = {
   'lists.item.dialog.body':
     '名前以外は任意です。重さを入れると荷物の合計が正確になり、グループを選ぶと見出しの下にまとまります。',
   'lists.template.dialogBody':
-    'テンプレートは以前に保存したリストです。適用するとこの旅行の新しいリストとして複製され、元のリストはそのまま残ります。',
+    'テンプレートは、ワークスペースが保存しているリストです。適用すると、この旅行に新しいリストとしてコピーされます。元のテンプレートは変わりません。',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': '「{name}」を削除しますか？',

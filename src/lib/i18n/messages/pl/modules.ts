@@ -415,12 +415,36 @@ const messages = {
   'lists.template.error.load': 'Szablony nie wczytały się',
   'lists.template.empty.title': 'Brak szablonów',
   'lists.template.empty.body':
-    'Zapisz listę jako szablon, gdy powstanie taka, którą zbudujesz ponownie — pojawi się tu przy każdym kolejnym wyjeździe.',
+    'Wybierz „{menu}” na liście, a szablon będzie tu na każdą przyszłą podróż.',
   'lists.template.applying': 'Stosowanie szablonu',
   'lists.template.dialogTitle': 'Zacznij od szablonu',
   'lists.template.loading': 'Wczytywanie szablonów',
   'lists.template.apply': 'Zastosuj szablon',
   'lists.template.from': 'Z szablonu',
+  'lists.template.save.menu': 'Zapisz jako szablon',
+  'lists.template.save.title': 'Zapisz jako szablon',
+  'lists.template.save.disclosure':
+    'Wszyscy w Twojej przestrzeni zobaczą ten szablon wraz z jego zawartością i będą mogli z niego zacząć listę.',
+  'lists.template.save.nameLabel': 'Nazwa szablonu',
+  'lists.template.save.submit': 'Zapisz szablon',
+  'lists.template.save.saving': 'Zapisywanie szablonu',
+  'lists.template.save.toast': 'Szablon zapisany',
+  'lists.template.save.toastBody':
+    'Zapisano jako „{name}”. Zacznij z niego listę przez „{from}” w dowolnej podróży.',
+  'lists.template.save.toastFailed': 'Szablon nie został zapisany',
+  'lists.template.save.failed':
+    'Szablon nie został zapisany. Sprawdź połączenie i spróbuj ponownie.',
+  'lists.template.save.forbidden':
+    'Tylko właściciel i redaktorzy podróży mogą zapisywać jej listy jako szablony.',
+  'lists.template.save.conflict.title':
+    'Twoja przestrzeń ma już szablon o nazwie „{name}”',
+  'lists.template.save.conflict.body':
+    'Wybierz inną nazwę albo zachowaj oba, zapisując ten jako „{suggested}”.',
+  'lists.template.save.conflict.copy': 'Zapisz jako „{suggested}”',
+  'lists.template.save.limit.templates':
+    'Twoja przestrzeń przechowuje najwyżej {max} szablonów.',
+  'lists.template.save.limit.items':
+    'Szablon zawiera najwyżej {max} pozycji, a ta lista ma ich więcej.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Bez przypisania',
@@ -628,7 +652,7 @@ const messages = {
   'lists.item.dialog.body':
     'Wszystko poza nazwą jest opcjonalne — waga sprawia, że suma pakowania jest prawdziwa, a grupa umieszcza pozycję pod nagłówkiem.',
   'lists.template.dialogBody':
-    'Szablon to lista, którą już zapisałeś. Zastosowanie kopiuje ją jako nową listę na tym wyjeździe — oryginał zostaje nietknięty.',
+    'Szablon to lista zachowana przez Twoją przestrzeń. Zastosowanie go kopiuje go jako nową listę w tej podróży — oryginał zostaje bez zmian.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Usunąć „{name}”?',

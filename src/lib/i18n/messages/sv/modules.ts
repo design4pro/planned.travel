@@ -399,12 +399,36 @@ const messages = {
   'lists.template.error.load': 'Mallarna lästes inte in',
   'lists.template.empty.title': 'Inga mallar än',
   'lists.template.empty.body':
-    'Spara en lista som mall när du har en du skulle bygga likadant igen, så ligger den här inför varje kommande resa.',
+    'Välj “{menu}” på en lista så finns den här för varje framtida resa.',
   'lists.template.applying': 'Tillämpar mallen',
   'lists.template.dialogTitle': 'Börja från en mall',
   'lists.template.loading': 'Läser in mallar',
   'lists.template.apply': 'Tillämpa mallen',
   'lists.template.from': 'Från en mall',
+  'lists.template.save.menu': 'Spara som mall',
+  'lists.template.save.title': 'Spara som mall',
+  'lists.template.save.disclosure':
+    'Alla i din arbetsyta kan se den här mallen och vad den innehåller, och starta en lista från den.',
+  'lists.template.save.nameLabel': 'Mallens namn',
+  'lists.template.save.submit': 'Spara mall',
+  'lists.template.save.saving': 'Sparar mallen',
+  'lists.template.save.toast': 'Mallen sparades',
+  'lists.template.save.toastBody':
+    'Sparad som “{name}”. Starta en lista från den med “{from}” på vilken resa som helst.',
+  'lists.template.save.toastFailed': 'Mallen sparades inte',
+  'lists.template.save.failed':
+    'Mallen sparades inte. Kontrollera anslutningen och försök igen.',
+  'lists.template.save.forbidden':
+    'Bara reseägaren och redaktörerna kan spara resans listor som mallar.',
+  'lists.template.save.conflict.title':
+    'Din arbetsyta har redan en mall som heter “{name}”',
+  'lists.template.save.conflict.body':
+    'Välj ett annat namn, eller behåll båda genom att spara den här som “{suggested}”.',
+  'lists.template.save.conflict.copy': 'Spara som “{suggested}”',
+  'lists.template.save.limit.templates':
+    'Din arbetsyta rymmer högst {max} mallar.',
+  'lists.template.save.limit.items':
+    'En mall rymmer högst {max} poster, och den här listan har fler.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Ingen tilldelad',
@@ -600,7 +624,7 @@ const messages = {
   'lists.item.dialog.body':
     'Allt utom namnet är valfritt — en vikt gör packningens summa verklig och en grupp lägger saken under en rubrik.',
   'lists.template.dialogBody':
-    'En mall är en lista du har sparat tidigare. Att tillämpa en kopierar den som en ny lista på den här resan — originalet lämnas i fred.',
+    'En mall är en lista som din arbetsyta har sparat. Att använda en kopierar in den som en ny lista på resan — originalet lämnas orört.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Ta bort ”{name}”?',

@@ -392,12 +392,36 @@ const messages = {
   'lists.template.error.load': 'Các mẫu chưa tải được',
   'lists.template.empty.title': 'Chưa có mẫu nào',
   'lists.template.empty.body':
-    'Khi bạn có một danh sách mà bạn sẽ làm lại y như vậy, hãy lưu thành mẫu — nó sẽ hiện ở đây cho mọi chuyến sau.',
+    'Chọn “{menu}” trên một danh sách và mẫu sẽ ở đây cho mọi chuyến đi sau này.',
   'lists.template.applying': 'Đang áp dụng mẫu',
   'lists.template.dialogTitle': 'Bắt đầu từ một mẫu',
   'lists.template.loading': 'Đang tải các mẫu',
   'lists.template.apply': 'Áp dụng mẫu',
   'lists.template.from': 'Từ một mẫu',
+  'lists.template.save.menu': 'Lưu làm mẫu',
+  'lists.template.save.title': 'Lưu làm mẫu',
+  'lists.template.save.disclosure':
+    'Mọi người trong không gian của bạn sẽ thấy được mẫu này cùng nội dung bên trong và bắt đầu một danh sách từ đó.',
+  'lists.template.save.nameLabel': 'Tên mẫu',
+  'lists.template.save.submit': 'Lưu mẫu',
+  'lists.template.save.saving': 'Đang lưu mẫu',
+  'lists.template.save.toast': 'Đã lưu mẫu',
+  'lists.template.save.toastBody':
+    'Đã lưu với tên “{name}”. Bắt đầu một danh sách từ mẫu bằng “{from}” trong bất kỳ chuyến đi nào.',
+  'lists.template.save.toastFailed': 'Mẫu chưa được lưu',
+  'lists.template.save.failed':
+    'Mẫu chưa được lưu. Hãy kiểm tra kết nối rồi thử lại.',
+  'lists.template.save.forbidden':
+    'Chỉ chủ chuyến đi và những người biên tập mới có thể lưu danh sách của chuyến đi làm mẫu.',
+  'lists.template.save.conflict.title':
+    'Không gian của bạn đã có một mẫu tên “{name}”',
+  'lists.template.save.conflict.body':
+    'Chọn tên khác, hoặc giữ cả hai bằng cách lưu mẫu này với tên “{suggested}”.',
+  'lists.template.save.conflict.copy': 'Lưu với tên “{suggested}”',
+  'lists.template.save.limit.templates':
+    'Không gian của bạn giữ tối đa {max} mẫu.',
+  'lists.template.save.limit.items':
+    'Một mẫu chứa tối đa {max} mục, và danh sách này có nhiều hơn.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Chưa giao ai',
@@ -587,7 +611,7 @@ const messages = {
   'lists.item.dialog.body':
     'Ngoài tên ra, mọi thứ đều không bắt buộc — cân nặng giúp tổng hành lý chính xác, còn nhóm đưa mục vào dưới một tiêu đề.',
   'lists.template.dialogBody':
-    'Mẫu là một danh sách bạn đã lưu trước đó. Áp dụng một mẫu sẽ chép nó thành danh sách mới trong chuyến này — bản gốc vẫn nguyên.',
+    'Mẫu là một danh sách mà không gian của bạn đã giữ lại. Áp dụng mẫu sẽ sao chép nó thành danh sách mới trong chuyến đi này — bản gốc không bị thay đổi.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Xóa “{name}”?',

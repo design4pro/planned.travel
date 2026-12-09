@@ -662,7 +662,9 @@ export function TemplateDialog({
               size="sm"
               icon={<Layers />}
               title={t('modules.lists.template.empty.title')}
-              description={t('modules.lists.template.empty.body')}
+              description={t('modules.lists.template.empty.body', {
+                menu: t('modules.lists.template.save.menu'),
+              })}
             />
           ) : (
             <ul className="flex flex-col gap-2.5">

@@ -529,12 +529,36 @@ const messages = {
   'lists.template.error.load': 'The templates did not load',
   'lists.template.empty.title': 'No templates yet',
   'lists.template.empty.body':
-    'Save a list as a template once you have one you would build again, and it will show up here for every future trip.',
+    'Choose “{menu}” on a list and it will be here for every future trip.',
   'lists.template.applying': 'Applying the template',
   'lists.template.dialogTitle': 'Start from a template',
   'lists.template.loading': 'Loading templates',
   'lists.template.apply': 'Apply template',
   'lists.template.from': 'From a template',
+  'lists.template.save.menu': 'Save as template',
+  'lists.template.save.title': 'Save as a template',
+  'lists.template.save.disclosure':
+    'Everyone in your workspace will be able to see this template, including what is in it, and start a list from it.',
+  'lists.template.save.nameLabel': 'Template name',
+  'lists.template.save.submit': 'Save template',
+  'lists.template.save.saving': 'Saving the template',
+  'lists.template.save.toast': 'Template saved',
+  'lists.template.save.toastBody':
+    'Saved as “{name}”. Start a list from it with “{from}” on any trip.',
+  'lists.template.save.toastFailed': 'The template was not saved',
+  'lists.template.save.failed':
+    'The template was not saved. Check your connection and try again.',
+  'lists.template.save.forbidden':
+    'Only the trip’s owner and editors can save its lists as templates.',
+  'lists.template.save.conflict.title':
+    'Your workspace already has a template called “{name}”',
+  'lists.template.save.conflict.body':
+    'Choose another name, or keep both by saving this one as “{suggested}”.',
+  'lists.template.save.conflict.copy': 'Save as “{suggested}”',
+  'lists.template.save.limit.templates':
+    'Your workspace keeps at most {max} templates.',
+  'lists.template.save.limit.items':
+    'A template holds at most {max} items, and this list has more.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Unassigned',
@@ -745,7 +769,7 @@ const messages = {
   'lists.item.dialog.body':
     'Everything except the name is optional — a weight makes the pack total real, and a group puts it under a heading.',
   'lists.template.dialogBody':
-    'A template is a list you have saved before. Applying one copies it in as a new list on this trip — the original is left alone.',
+    'A template is a list your workspace has kept. Applying one copies it in as a new list on this trip — the original is left alone.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Remove “{name}”?',

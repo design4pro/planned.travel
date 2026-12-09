@@ -409,12 +409,36 @@ const messages = {
   'lists.template.error.load': 'Die Vorlagen wurden nicht geladen',
   'lists.template.empty.title': 'Noch keine Vorlagen',
   'lists.template.empty.body':
-    'Speichere eine Liste als Vorlage, sobald du eine hast, die du wieder so bauen würdest — dann steht sie hier für jede künftige Reise.',
+    'Wähle in einer Liste „{menu}“, und sie steht hier für jede künftige Reise bereit.',
   'lists.template.applying': 'Vorlage wird angewendet',
   'lists.template.dialogTitle': 'Mit einer Vorlage beginnen',
   'lists.template.loading': 'Vorlagen werden geladen',
   'lists.template.apply': 'Vorlage anwenden',
   'lists.template.from': 'Aus einer Vorlage',
+  'lists.template.save.menu': 'Als Vorlage speichern',
+  'lists.template.save.title': 'Als Vorlage speichern',
+  'lists.template.save.disclosure':
+    'Alle in deinem Arbeitsbereich können diese Vorlage samt Inhalt sehen und daraus eine Liste starten.',
+  'lists.template.save.nameLabel': 'Name der Vorlage',
+  'lists.template.save.submit': 'Vorlage speichern',
+  'lists.template.save.saving': 'Vorlage wird gespeichert',
+  'lists.template.save.toast': 'Vorlage gespeichert',
+  'lists.template.save.toastBody':
+    'Gespeichert als „{name}“. Starte auf jeder Reise mit „{from}“ eine Liste daraus.',
+  'lists.template.save.toastFailed': 'Die Vorlage wurde nicht gespeichert',
+  'lists.template.save.failed':
+    'Die Vorlage wurde nicht gespeichert. Prüfe deine Verbindung und versuche es erneut.',
+  'lists.template.save.forbidden':
+    'Nur wer die Reise besitzt oder bearbeiten darf, kann ihre Listen als Vorlagen speichern.',
+  'lists.template.save.conflict.title':
+    'Dein Arbeitsbereich hat bereits eine Vorlage namens „{name}“',
+  'lists.template.save.conflict.body':
+    'Wähle einen anderen Namen oder behalte beide, indem du diese als „{suggested}“ speicherst.',
+  'lists.template.save.conflict.copy': 'Als „{suggested}“ speichern',
+  'lists.template.save.limit.templates':
+    'Dein Arbeitsbereich behält höchstens {max} Vorlagen.',
+  'lists.template.save.limit.items':
+    'Eine Vorlage enthält höchstens {max} Einträge, und diese Liste hat mehr.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Nicht zugewiesen',
@@ -617,7 +641,7 @@ const messages = {
   'lists.item.dialog.body':
     'Alles außer dem Namen ist optional — ein Gewicht macht die Packsumme echt, und eine Gruppe stellt den Eintrag unter eine Überschrift.',
   'lists.template.dialogBody':
-    'Eine Vorlage ist eine Liste, die du schon gespeichert hast. Sie anzuwenden kopiert sie als neue Liste auf diese Reise — das Original bleibt unberührt.',
+    'Eine Vorlage ist eine Liste, die dein Arbeitsbereich aufbewahrt hat. Sie anzuwenden kopiert sie als neue Liste auf diese Reise — das Original bleibt unberührt.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': '„{name}“ entfernen?',

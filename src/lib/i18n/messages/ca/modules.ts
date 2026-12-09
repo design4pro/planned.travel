@@ -413,12 +413,36 @@ const messages = {
   'lists.template.error.load': 'Les plantilles no s’han carregat',
   'lists.template.empty.title': 'Encara no hi ha plantilles',
   'lists.template.empty.body':
-    'Desa una llista com a plantilla quan en tinguis una que tornaries a muntar igual, i sortirà aquí a cada viatge futur.',
+    'Tria «{menu}» en una llista i serà aquí per a cada viatge futur.',
   'lists.template.applying': 'S’està aplicant la plantilla',
   'lists.template.dialogTitle': 'Comença des d’una plantilla',
   'lists.template.loading': 'S’estan carregant les plantilles',
   'lists.template.apply': 'Aplica la plantilla',
   'lists.template.from': 'Des d’una plantilla',
+  'lists.template.save.menu': 'Desa com a plantilla',
+  'lists.template.save.title': 'Desa com a plantilla',
+  'lists.template.save.disclosure':
+    'Tothom al teu espai podrà veure aquesta plantilla, amb el que conté, i començar-ne una llista.',
+  'lists.template.save.nameLabel': 'Nom de la plantilla',
+  'lists.template.save.submit': 'Desa la plantilla',
+  'lists.template.save.saving': 'Desant la plantilla',
+  'lists.template.save.toast': 'Plantilla desada',
+  'lists.template.save.toastBody':
+    'Desada com a «{name}». Comença una llista amb «{from}» en qualsevol viatge.',
+  'lists.template.save.toastFailed': 'La plantilla no s’ha desat',
+  'lists.template.save.failed':
+    'La plantilla no s’ha desat. Comprova la connexió i torna-ho a provar.',
+  'lists.template.save.forbidden':
+    'Només el propietari i els editors del viatge poden desar-ne les llistes com a plantilles.',
+  'lists.template.save.conflict.title':
+    'El teu espai ja té una plantilla anomenada «{name}»',
+  'lists.template.save.conflict.body':
+    'Tria un altre nom, o conserva-les totes dues desant aquesta com a «{suggested}».',
+  'lists.template.save.conflict.copy': 'Desa com a «{suggested}»',
+  'lists.template.save.limit.templates':
+    'El teu espai guarda com a màxim {max} plantilles.',
+  'lists.template.save.limit.items':
+    'Una plantilla conté com a màxim {max} elements, i aquesta llista en té més.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Sense assignar',
@@ -620,7 +644,7 @@ const messages = {
   'lists.item.dialog.body':
     'Tot és opcional menys el nom: el pes fa que el total de la maleta sigui real i el grup posa l’element sota un encapçalament.',
   'lists.template.dialogBody':
-    'Una plantilla és una llista que ja has desat. Aplicar-ne una la copia com a llista nova en aquest viatge: l’original es queda igual.',
+    'Una plantilla és una llista que el teu espai ha conservat. Aplicar-la la copia com a llista nova en aquest viatge; l’original queda intacte.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Vols eliminar «{name}»?',

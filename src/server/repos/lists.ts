@@ -150,6 +150,31 @@ export const updateListItemInput = z.object({
 })
 export type UpdateListItemInput = z.infer<typeof updateListItemInput>
 
+/** The most templates one workspace keeps. A repository ceiling, not a plan quota: no metric behind it. */
+export const MAX_TEMPLATES_PER_WORKSPACE = 100
+
+/** The most items one template holds. */
+export const MAX_TEMPLATE_ITEMS = 500
+
+/**
+ * Thrown when a save would pass {@link MAX_TEMPLATES_PER_WORKSPACE} or {@link MAX_TEMPLATE_ITEMS}.
+ * Read-then-write, so simultaneous saves can overshoot the template count by their number, as
+ * `TripGuestLimitError` does. Deliberately not a `QuotaExceededError`: no usage metric stands behind it.
+ */
+export class TemplateLimitError extends RepositoryError {
+  constructor(
+    readonly limit: 'templates' | 'items',
+    readonly max: number,
+  ) {
+    super(
+      limit === 'templates'
+        ? `A workspace keeps at most ${max} templates.`
+        : `A template holds at most ${max} items.`,
+      'TEMPLATE_LIMIT',
+    )
+  }
+}
+
 export const createTemplateInput = z.object({
   name: titleSchema,
   description: longTextSchema.nullish(),
@@ -165,7 +190,7 @@ export const createTemplateInput = z.object({
         sortOrder: sortOrderSchema.optional(),
       }),
     )
-    .max(500)
+    .max(MAX_TEMPLATE_ITEMS)
     .optional(),
 })
 export type CreateTemplateInput = z.infer<typeof createTemplateInput>
@@ -1101,7 +1126,16 @@ export async function createTemplate(
   scope: TenantScope,
   input: CreateTemplateInput,
 ): Promise<PackingTemplate> {
+  if ((input.items?.length ?? 0) > MAX_TEMPLATE_ITEMS) {
+    throw new TemplateLimitError('items', MAX_TEMPLATE_ITEMS)
+  }
   const { items, ...values } = createTemplateInput.parse(input)
+  if (
+    (await packingTemplatesRepository.count(scope)) >=
+    MAX_TEMPLATES_PER_WORKSPACE
+  ) {
+    throw new TemplateLimitError('templates', MAX_TEMPLATES_PER_WORKSPACE)
+  }
   const organizationId = scope.ctx.organizationId
   const templateId = newId()
 
