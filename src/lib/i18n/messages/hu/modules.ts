@@ -1512,7 +1512,80 @@ const messages = {
   'collections.page.owner': 'Tulajdonos: {name}',
   'collections.page.ownerLeft': 'Tulajdonos: egy korábbi tag',
   'collections.empty.title': 'Még nincsenek mentett helyek',
-  'collections.empty.body': 'Adj hozzá egy helyet magad.',
+  'collections.empty.body':
+    'Adj hozzá egy helyet magad, vagy adj hozzá helyeket az egyik utazásodból.',
+  'collections.fromTrip.button': 'Hozzáadás egy utazásból',
+  'collections.fromTrip.title': 'Helyek hozzáadása egy utazásból',
+  'collections.fromTrip.loading': 'Betöltés',
+  'collections.fromTrip.tripsLoadFailed':
+    'Nem sikerült betölteni az utazásaidat.',
+  'collections.fromTrip.placesLoadFailed':
+    'Nem sikerült betölteni az utazás helyeit.',
+  'collections.fromTrip.noTrips':
+    'Még nincs olyan utazásod, amelyből helyeket adhatnál hozzá.',
+  'collections.fromTrip.tripEmpty':
+    'Ebben az utazásban nincs hozzáadható hely.',
+  'collections.fromTrip.back': 'Vissza az utazásokhoz',
+  'collections.fromTrip.placesTitle': 'Helyek itt: {trip}',
+  'collections.fromTrip.alreadyIn': 'Már ebben a gyűjteményben van',
+  'collections.fromTrip.addNone': 'Helyek hozzáadása',
+  'collections.fromTrip.noneTicked': 'Jelöld be a hozzáadandó helyeket.',
+  'collections.fromTrip.privateNote':
+    'Ez az utazás nincs megosztva a munkaterületeddel, ezért a jegyzetei és leírásai nem másolódnak át.',
+  'collections.fromTrip.addedNone': 'Nem került hozzáadásra hely.',
+  'collections.fromTrip.failed':
+    'Nem sikerült hozzáadni ezeket a helyeket. Semmi sem került hozzáadásra.',
+  'collections.fromTrip.unconfirmed':
+    'Nem sikerült megerősíteni, hogy a helyek hozzáadódtak. Ellenőrizd a gyűjteményt, mielőtt újra próbálkozol.',
+  'collections.saveTo.button': 'Mentés más gyűjteményekbe',
+  'collections.saveTo.title': 'Mentés más gyűjteményekbe',
+  'collections.saveTo.loadFailed': 'Nem sikerült betölteni a gyűjteményeidet.',
+  'collections.saveTo.empty':
+    'Nincs más gyűjteményed, ahová ezt a helyet menthetnéd.',
+  'collections.saveTo.alreadySaved': 'Már mentve',
+  'collections.saveTo.saveNone': 'Mentés',
+  'collections.saveTo.noneChecked':
+    'Válaszd ki a gyűjteményeket, amelyekbe menteni szeretnél.',
+  'collections.saveTo.failed':
+    'Nem sikerült elmenteni ezt a helyet. Semmi sem lett mentve.',
+  'collections.saveTo.unconfirmed':
+    'Nem sikerült megerősíteni, hogy a hely mentésre került. Ellenőrizd a gyűjteményeidet, mielőtt újra próbálkozol.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} hely',
+    other: '{count} hely',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} kijelölve, ennél többet nem adhatsz hozzá egyszerre',
+    other: '{count} kijelölve, ennél többet nem adhatsz hozzá egyszerre',
+  },
+  'collections.fromTrip.footer': {
+    one: '{count} hely lesz hozzáadva',
+    other: '{count} hely lesz hozzáadva',
+  },
+  'collections.fromTrip.add': {
+    one: '{count} hely hozzáadása',
+    other: '{count} hely hozzáadása',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} hely hozzáadva.',
+    other: '{count} hely hozzáadva.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} már benne volt.',
+    other: '{count} már benne volt.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Egy hely egyszerre legfeljebb {count} gyűjteménybe menthető.',
+    other: 'Egy hely egyszerre legfeljebb {count} gyűjteménybe menthető.',
+  },
+  'collections.saveTo.save': {
+    one: 'Mentés {count} gyűjteménybe',
+    other: 'Mentés {count} gyűjteménybe',
+  },
+  'collections.saveTo.saved': {
+    one: 'Mentve {count} gyűjteménybe.',
+    other: 'Mentve {count} gyűjteménybe.',
+  },
   'collections.filtered.title': 'Erre a szűrőre semmi nem illik',
   'collections.filtered.body':
     'Válassz másik állapotot, vagy töröld azokat a címkéket, amelyekre szűrsz.',

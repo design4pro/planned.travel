@@ -1492,7 +1492,74 @@ const messages = {
   'collections.page.owner': 'Sahibi: {name}',
   'collections.page.ownerLeft': 'Sahibi: eski bir üye',
   'collections.empty.title': 'Henüz kaydedilmiş yer yok',
-  'collections.empty.body': 'Kendiniz bir yer ekleyin.',
+  'collections.empty.body':
+    'Kendiniz bir yer ekleyin ya da gezilerinizden birinden yerler ekleyin.',
+  'collections.fromTrip.button': 'Bir geziden ekle',
+  'collections.fromTrip.title': 'Bir geziden yer ekle',
+  'collections.fromTrip.loading': 'Yükleniyor',
+  'collections.fromTrip.tripsLoadFailed': 'Gezileriniz yüklenemedi.',
+  'collections.fromTrip.placesLoadFailed': 'Bu gezideki yerler yüklenemedi.',
+  'collections.fromTrip.noTrips':
+    'Henüz yer ekleyebileceğiniz bir geziniz yok.',
+  'collections.fromTrip.tripEmpty': 'Bu gezide eklenecek yer yok.',
+  'collections.fromTrip.back': 'Gezilere dön',
+  'collections.fromTrip.placesTitle': '{trip} içindeki yerler',
+  'collections.fromTrip.alreadyIn': 'Zaten bu koleksiyonda',
+  'collections.fromTrip.addNone': 'Yer ekle',
+  'collections.fromTrip.noneTicked': 'Eklemek istediğiniz yerleri işaretleyin.',
+  'collections.fromTrip.privateNote':
+    'Bu gezi çalışma alanınızla paylaşılmadığı için notları ve açıklamaları kopyalanmaz.',
+  'collections.fromTrip.addedNone': 'Hiç yer eklenmedi.',
+  'collections.fromTrip.failed': 'Bu yerler eklenemedi. Hiçbir şey eklenmedi.',
+  'collections.fromTrip.unconfirmed':
+    'Yerlerin eklendiği doğrulanamadı. Tekrar denemeden önce koleksiyonu kontrol edin.',
+  'collections.saveTo.button': 'Diğer koleksiyonlara kaydet',
+  'collections.saveTo.title': 'Diğer koleksiyonlara kaydet',
+  'collections.saveTo.loadFailed': 'Koleksiyonlarınız yüklenemedi.',
+  'collections.saveTo.empty':
+    'Bu yeri kaydedebileceğiniz başka bir koleksiyonunuz yok.',
+  'collections.saveTo.alreadySaved': 'Zaten kayıtlı',
+  'collections.saveTo.saveNone': 'Kaydet',
+  'collections.saveTo.noneChecked': 'Kaydedilecek koleksiyonları seçin.',
+  'collections.saveTo.failed': 'Bu yer kaydedilemedi. Hiçbir şey kaydedilmedi.',
+  'collections.saveTo.unconfirmed':
+    'Yerin kaydedildiği doğrulanamadı. Tekrar denemeden önce koleksiyonlarınızı kontrol edin.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} yer',
+    other: '{count} yer',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} seçildi, tek seferde ekleyebileceğiniz en fazla sayı',
+    other: '{count} seçildi, tek seferde ekleyebileceğiniz en fazla sayı',
+  },
+  'collections.fromTrip.footer': {
+    one: '{count} yer eklenecek',
+    other: '{count} yer eklenecek',
+  },
+  'collections.fromTrip.add': {
+    one: '{count} yer ekle',
+    other: '{count} yer ekle',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} yer eklendi.',
+    other: '{count} yer eklendi.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} tanesi zaten vardı.',
+    other: '{count} tanesi zaten vardı.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Bir yer tek seferde en fazla {count} koleksiyona kaydedilebilir.',
+    other: 'Bir yer tek seferde en fazla {count} koleksiyona kaydedilebilir.',
+  },
+  'collections.saveTo.save': {
+    one: '{count} koleksiyona kaydet',
+    other: '{count} koleksiyona kaydet',
+  },
+  'collections.saveTo.saved': {
+    one: '{count} koleksiyona kaydedildi.',
+    other: '{count} koleksiyona kaydedildi.',
+  },
   'collections.filtered.title': 'Bu filtreye uyan bir şey yok',
   'collections.filtered.body':
     'Başka bir durum seçin veya filtrelediğiniz etiketleri kaldırın.',

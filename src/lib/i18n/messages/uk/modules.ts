@@ -1596,7 +1596,97 @@ const messages = {
   'collections.page.owner': 'Власник: {name}',
   'collections.page.ownerLeft': 'Власник: колишній учасник',
   'collections.empty.title': 'Тут ще немає збережених місць',
-  'collections.empty.body': 'Додайте місце самостійно.',
+  'collections.empty.body':
+    'Додайте місце самостійно або додайте місця з однієї з ваших поїздок.',
+  'collections.fromTrip.button': 'Додати з поїздки',
+  'collections.fromTrip.title': 'Додати місця з поїздки',
+  'collections.fromTrip.loading': 'Завантаження',
+  'collections.fromTrip.tripsLoadFailed':
+    'Не вдалося завантажити ваші поїздки.',
+  'collections.fromTrip.placesLoadFailed':
+    'Не вдалося завантажити місця з цієї поїздки.',
+  'collections.fromTrip.noTrips':
+    'У вас ще немає поїздок, з яких можна додати місця.',
+  'collections.fromTrip.tripEmpty': 'У цій поїздці немає місць для додавання.',
+  'collections.fromTrip.back': 'Назад до поїздок',
+  'collections.fromTrip.placesTitle': 'Місця в поїздці «{trip}»',
+  'collections.fromTrip.alreadyIn': 'Уже в цій колекції',
+  'collections.fromTrip.addNone': 'Додати місця',
+  'collections.fromTrip.noneTicked': 'Позначте місця, які потрібно додати.',
+  'collections.fromTrip.privateNote':
+    'Цю поїздку не відкрито для вашого робочого простору, тому її нотатки й описи не копіюються.',
+  'collections.fromTrip.addedNone': 'Жодного місця не додано.',
+  'collections.fromTrip.failed':
+    'Не вдалося додати ці місця. Нічого не додано.',
+  'collections.fromTrip.unconfirmed':
+    'Не вдалося підтвердити, що місця додано. Перевірте колекцію, перш ніж повторити спробу.',
+  'collections.saveTo.button': 'Зберегти в інші колекції',
+  'collections.saveTo.title': 'Зберегти в інші колекції',
+  'collections.saveTo.loadFailed': 'Не вдалося завантажити ваші колекції.',
+  'collections.saveTo.empty':
+    'У вас немає іншої колекції, у яку можна зберегти це місце.',
+  'collections.saveTo.alreadySaved': 'Уже збережено',
+  'collections.saveTo.saveNone': 'Зберегти',
+  'collections.saveTo.noneChecked':
+    'Виберіть колекції, у які потрібно зберегти.',
+  'collections.saveTo.failed':
+    'Не вдалося зберегти це місце. Нічого не збережено.',
+  'collections.saveTo.unconfirmed':
+    'Не вдалося підтвердити, що місце збережено. Перевірте свої колекції, перш ніж повторити спробу.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} місце',
+    few: '{count} місця',
+    many: '{count} місць',
+    other: '{count} місця',
+  },
+  'collections.fromTrip.capped': {
+    one: 'Вибрано: {count}, більше за один раз додати не можна',
+    few: 'Вибрано: {count}, більше за один раз додати не можна',
+    many: 'Вибрано: {count}, більше за один раз додати не можна',
+    other: 'Вибрано: {count}, більше за один раз додати не можна',
+  },
+  'collections.fromTrip.footer': {
+    one: 'Буде додано {count} місце',
+    few: 'Буде додано {count} місця',
+    many: 'Буде додано {count} місць',
+    other: 'Буде додано {count} місця',
+  },
+  'collections.fromTrip.add': {
+    one: 'Додати {count} місце',
+    few: 'Додати {count} місця',
+    many: 'Додати {count} місць',
+    other: 'Додати {count} місця',
+  },
+  'collections.fromTrip.added': {
+    one: 'Додано {count} місце.',
+    few: 'Додано {count} місця.',
+    many: 'Додано {count} місць.',
+    other: 'Додано {count} місця.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} уже було в колекції.',
+    few: '{count} уже були в колекції.',
+    many: '{count} уже було в колекції.',
+    other: '{count} уже було в колекції.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Місце можна зберегти одразу щонайбільше в {count} колекцію.',
+    few: 'Місце можна зберегти одразу щонайбільше в {count} колекції.',
+    many: 'Місце можна зберегти одразу щонайбільше в {count} колекцій.',
+    other: 'Місце можна зберегти одразу щонайбільше в {count} колекції.',
+  },
+  'collections.saveTo.save': {
+    one: 'Зберегти в {count} колекцію',
+    few: 'Зберегти в {count} колекції',
+    many: 'Зберегти в {count} колекцій',
+    other: 'Зберегти в {count} колекції',
+  },
+  'collections.saveTo.saved': {
+    one: 'Збережено в {count} колекцію.',
+    few: 'Збережено в {count} колекції.',
+    many: 'Збережено в {count} колекцій.',
+    other: 'Збережено в {count} колекції.',
+  },
   'collections.filtered.title': 'Під цей фільтр нічого не підходить',
   'collections.filtered.body':
     'Виберіть інший статус або приберіть мітки, за якими фільтруєте.',

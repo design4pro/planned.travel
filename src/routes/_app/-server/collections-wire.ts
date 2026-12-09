@@ -4,6 +4,7 @@ import {
   MAX_LABELS_PER_PLACE,
   MAX_LABEL_NAME_LENGTH,
 } from '#/lib/collections/labels'
+import { MAX_BULK_PLACES, MAX_COPY_TARGETS } from '#/lib/collections/bulk'
 import { SHARING_CHOICES } from '#/lib/collections/sharing'
 import { COLLECTION_PLACE_STATUSES } from '#/server/db/schema'
 import {
@@ -139,3 +140,23 @@ export const loadCollectionPlacesSchema = z.strictObject({
   cursor: z.string().min(3).max(100).optional(),
 })
 export const placeIdSchema = z.strictObject({ collectionPlaceId: idSchema })
+
+/** The trips the caller may read take no input. */
+export const loadTripOptionsSchema = z.strictObject({})
+export const loadTripPlacesSchema = z.strictObject({
+  tripId: idSchema,
+  collectionId: idSchema,
+})
+export const addFromTripSchema = z.strictObject({
+  collectionId: idSchema,
+  tripId: idSchema,
+  placeIds: z.array(idSchema).min(1).max(MAX_BULK_PLACES),
+})
+export const loadPlaceListsSchema = z.strictObject({
+  collectionPlaceId: idSchema,
+})
+/** One place into at most `MAX_COPY_TARGETS` collections: `1 x 10` is well under the row cap. */
+export const savePlaceToCollectionsSchema = z.strictObject({
+  collectionPlaceId: idSchema,
+  collectionIds: z.array(idSchema).min(1).max(MAX_COPY_TARGETS),
+})

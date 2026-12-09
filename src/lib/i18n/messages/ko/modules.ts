@@ -1418,7 +1418,66 @@ const messages = {
   'collections.page.owner': '소유자: {name}',
   'collections.page.ownerLeft': '소유자: 이전 멤버',
   'collections.empty.title': '아직 저장한 장소가 없습니다',
-  'collections.empty.body': '직접 장소를 추가해 보세요.',
+  'collections.empty.body':
+    '직접 장소를 추가하거나 여행에서 장소를 추가해 보세요.',
+  'collections.fromTrip.button': '여행에서 추가',
+  'collections.fromTrip.title': '여행에서 장소 추가',
+  'collections.fromTrip.loading': '불러오는 중',
+  'collections.fromTrip.tripsLoadFailed': '여행을 불러오지 못했습니다.',
+  'collections.fromTrip.placesLoadFailed':
+    '이 여행의 장소를 불러오지 못했습니다.',
+  'collections.fromTrip.noTrips': '장소를 추가할 수 있는 여행이 아직 없습니다.',
+  'collections.fromTrip.tripEmpty': '이 여행에는 추가할 장소가 없습니다.',
+  'collections.fromTrip.back': '여행으로 돌아가기',
+  'collections.fromTrip.placesTitle': '{trip}의 장소',
+  'collections.fromTrip.alreadyIn': '이미 이 컬렉션에 있음',
+  'collections.fromTrip.addNone': '장소 추가',
+  'collections.fromTrip.noneTicked': '추가할 장소를 선택하세요.',
+  'collections.fromTrip.privateNote':
+    '이 여행은 워크스페이스와 공유되지 않으므로 메모와 설명은 복사되지 않습니다.',
+  'collections.fromTrip.addedNone': '추가된 장소가 없습니다.',
+  'collections.fromTrip.failed':
+    '이 장소들을 추가하지 못했습니다. 아무것도 추가되지 않았습니다.',
+  'collections.fromTrip.unconfirmed':
+    '장소가 추가되었는지 확인하지 못했습니다. 다시 시도하기 전에 컬렉션을 확인하세요.',
+  'collections.saveTo.button': '다른 컬렉션에 저장',
+  'collections.saveTo.title': '다른 컬렉션에 저장',
+  'collections.saveTo.loadFailed': '컬렉션을 불러오지 못했습니다.',
+  'collections.saveTo.empty': '이 장소를 저장할 다른 컬렉션이 없습니다.',
+  'collections.saveTo.alreadySaved': '이미 저장됨',
+  'collections.saveTo.saveNone': '저장',
+  'collections.saveTo.noneChecked': '저장할 컬렉션을 선택하세요.',
+  'collections.saveTo.failed':
+    '이 장소를 저장하지 못했습니다. 아무것도 저장되지 않았습니다.',
+  'collections.saveTo.unconfirmed':
+    '장소가 저장되었는지 확인하지 못했습니다. 다시 시도하기 전에 컬렉션을 확인하세요.',
+  'collections.fromTrip.tripPlaces': {
+    other: '장소 {count}곳',
+  },
+  'collections.fromTrip.capped': {
+    other: '{count}곳 선택됨, 한 번에 추가할 수 있는 최대 개수입니다',
+  },
+  'collections.fromTrip.footer': {
+    other: '장소 {count}곳이 추가됩니다',
+  },
+  'collections.fromTrip.add': {
+    other: '장소 {count}곳 추가',
+  },
+  'collections.fromTrip.added': {
+    other: '장소 {count}곳을 추가했습니다.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    other: '{count}곳은 이미 있었습니다.',
+  },
+  'collections.saveTo.cap': {
+    other: '장소 하나는 한 번에 최대 {count}개의 컬렉션에 저장할 수 있습니다.',
+  },
+  'collections.saveTo.save': {
+    other: '컬렉션 {count}개에 저장',
+  },
+  'collections.saveTo.saved': {
+    other: '컬렉션 {count}개에 저장했습니다.',
+  },
   'collections.filtered.title': '이 필터에 맞는 것이 없습니다',
   'collections.filtered.body':
     '다른 상태를 선택하거나 필터링 중인 라벨을 해제하세요.',

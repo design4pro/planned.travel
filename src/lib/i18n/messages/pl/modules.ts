@@ -1608,7 +1608,96 @@ const messages = {
   'collections.page.owner': 'Właściciel: {name}',
   'collections.page.ownerLeft': 'Właściciel: były członek',
   'collections.empty.title': 'Nie ma tu jeszcze zapisanych miejsc',
-  'collections.empty.body': 'Dodaj miejsce samodzielnie.',
+  'collections.empty.body':
+    'Dodaj miejsce samodzielnie albo dodaj miejsca z jednej ze swoich podróży.',
+  'collections.fromTrip.button': 'Dodaj z podróży',
+  'collections.fromTrip.title': 'Dodaj miejsca z podróży',
+  'collections.fromTrip.loading': 'Ładowanie',
+  'collections.fromTrip.tripsLoadFailed':
+    'Nie udało się wczytać Twoich podróży.',
+  'collections.fromTrip.placesLoadFailed':
+    'Nie udało się wczytać miejsc z tej podróży.',
+  'collections.fromTrip.noTrips':
+    'Nie masz jeszcze podróży, z których można dodać miejsca.',
+  'collections.fromTrip.tripEmpty': 'Ta podróż nie ma miejsc do dodania.',
+  'collections.fromTrip.back': 'Wróć do podróży',
+  'collections.fromTrip.placesTitle': 'Miejsca w: {trip}',
+  'collections.fromTrip.alreadyIn': 'Już w tej kolekcji',
+  'collections.fromTrip.addNone': 'Dodaj miejsca',
+  'collections.fromTrip.noneTicked': 'Zaznacz miejsca do dodania.',
+  'collections.fromTrip.privateNote':
+    'Ta podróż nie jest udostępniona Twojemu obszarowi roboczemu, więc jej notatki i opisy nie są kopiowane.',
+  'collections.fromTrip.addedNone': 'Nie dodano żadnych miejsc.',
+  'collections.fromTrip.failed':
+    'Nie udało się dodać tych miejsc. Nic nie dodano.',
+  'collections.fromTrip.unconfirmed':
+    'Nie udało się potwierdzić dodania miejsc. Sprawdź kolekcję, zanim spróbujesz ponownie.',
+  'collections.saveTo.button': 'Zapisz w innych kolekcjach',
+  'collections.saveTo.title': 'Zapisz w innych kolekcjach',
+  'collections.saveTo.loadFailed': 'Nie udało się wczytać Twoich kolekcji.',
+  'collections.saveTo.empty':
+    'Nie masz innej kolekcji, w której można zapisać to miejsce.',
+  'collections.saveTo.alreadySaved': 'Już zapisano',
+  'collections.saveTo.saveNone': 'Zapisz',
+  'collections.saveTo.noneChecked': 'Wybierz kolekcje, w których zapisać.',
+  'collections.saveTo.failed':
+    'Nie udało się zapisać tego miejsca. Nic nie zapisano.',
+  'collections.saveTo.unconfirmed':
+    'Nie udało się potwierdzić zapisania miejsca. Sprawdź swoje kolekcje, zanim spróbujesz ponownie.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} miejsce',
+    few: '{count} miejsca',
+    many: '{count} miejsc',
+    other: '{count} miejsca',
+  },
+  'collections.fromTrip.capped': {
+    one: 'Wybrano {count}, to najwięcej, ile można dodać naraz',
+    few: 'Wybrano {count}, to najwięcej, ile można dodać naraz',
+    many: 'Wybrano {count}, to najwięcej, ile można dodać naraz',
+    other: 'Wybrano {count}, to najwięcej, ile można dodać naraz',
+  },
+  'collections.fromTrip.footer': {
+    one: 'Zostanie dodane {count} miejsce',
+    few: 'Zostaną dodane {count} miejsca',
+    many: 'Zostanie dodanych {count} miejsc',
+    other: 'Zostanie dodanych {count} miejsca',
+  },
+  'collections.fromTrip.add': {
+    one: 'Dodaj {count} miejsce',
+    few: 'Dodaj {count} miejsca',
+    many: 'Dodaj {count} miejsc',
+    other: 'Dodaj {count} miejsca',
+  },
+  'collections.fromTrip.added': {
+    one: 'Dodano {count} miejsce.',
+    few: 'Dodano {count} miejsca.',
+    many: 'Dodano {count} miejsc.',
+    other: 'Dodano {count} miejsca.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} już tam było.',
+    few: '{count} już tam były.',
+    many: '{count} już tam było.',
+    other: '{count} już tam było.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Miejsce można zapisać naraz w co najwyżej {count} kolekcji.',
+    few: 'Miejsce można zapisać naraz w co najwyżej {count} kolekcjach.',
+    many: 'Miejsce można zapisać naraz w co najwyżej {count} kolekcjach.',
+    other: 'Miejsce można zapisać naraz w co najwyżej {count} kolekcji.',
+  },
+  'collections.saveTo.save': {
+    one: 'Zapisz w {count} kolekcji',
+    few: 'Zapisz w {count} kolekcjach',
+    many: 'Zapisz w {count} kolekcjach',
+    other: 'Zapisz w {count} kolekcji',
+  },
+  'collections.saveTo.saved': {
+    one: 'Zapisano w {count} kolekcji.',
+    few: 'Zapisano w {count} kolekcjach.',
+    many: 'Zapisano w {count} kolekcjach.',
+    other: 'Zapisano w {count} kolekcji.',
+  },
   'collections.filtered.title': 'Nic nie pasuje do tego filtra',
   'collections.filtered.body':
     'Wybierz inny status lub usuń etykiety, według których filtrujesz.',

@@ -1465,7 +1465,70 @@ const messages = {
   'collections.page.owner': 'Pemilik: {name}',
   'collections.page.ownerLeft': 'Pemilik: mantan anggota',
   'collections.empty.title': 'Belum ada tempat tersimpan',
-  'collections.empty.body': 'Tambahkan tempat sendiri.',
+  'collections.empty.body':
+    'Tambahkan tempat sendiri, atau tambahkan tempat dari salah satu perjalananmu.',
+  'collections.fromTrip.button': 'Tambah dari perjalanan',
+  'collections.fromTrip.title': 'Tambah tempat dari perjalanan',
+  'collections.fromTrip.loading': 'Memuat',
+  'collections.fromTrip.tripsLoadFailed': 'Perjalananmu tidak dapat dimuat.',
+  'collections.fromTrip.placesLoadFailed':
+    'Tempat di perjalanan ini tidak dapat dimuat.',
+  'collections.fromTrip.noTrips':
+    'Kamu belum punya perjalanan untuk menambahkan tempat.',
+  'collections.fromTrip.tripEmpty':
+    'Perjalanan ini tidak punya tempat untuk ditambahkan.',
+  'collections.fromTrip.back': 'Kembali ke perjalanan',
+  'collections.fromTrip.placesTitle': 'Tempat di {trip}',
+  'collections.fromTrip.alreadyIn': 'Sudah ada di koleksi ini',
+  'collections.fromTrip.addNone': 'Tambah tempat',
+  'collections.fromTrip.noneTicked': 'Centang tempat yang ingin ditambahkan.',
+  'collections.fromTrip.privateNote':
+    'Perjalanan ini tidak dibagikan ke ruang kerjamu, jadi catatan dan deskripsinya tidak disalin.',
+  'collections.fromTrip.addedNone': 'Tidak ada tempat yang ditambahkan.',
+  'collections.fromTrip.failed':
+    'Tempat tersebut tidak dapat ditambahkan. Tidak ada yang ditambahkan.',
+  'collections.fromTrip.unconfirmed':
+    'Kami tidak dapat memastikan tempat sudah ditambahkan. Periksa koleksi sebelum mencoba lagi.',
+  'collections.saveTo.button': 'Simpan ke koleksi lain',
+  'collections.saveTo.title': 'Simpan ke koleksi lain',
+  'collections.saveTo.loadFailed': 'Koleksimu tidak dapat dimuat.',
+  'collections.saveTo.empty':
+    'Kamu tidak punya koleksi lain untuk menyimpan tempat ini.',
+  'collections.saveTo.alreadySaved': 'Sudah tersimpan',
+  'collections.saveTo.saveNone': 'Simpan',
+  'collections.saveTo.noneChecked': 'Pilih koleksi tujuan penyimpanan.',
+  'collections.saveTo.failed':
+    'Tempat ini tidak dapat disimpan. Tidak ada yang tersimpan.',
+  'collections.saveTo.unconfirmed':
+    'Kami tidak dapat memastikan tempat sudah disimpan. Periksa koleksimu sebelum mencoba lagi.',
+  'collections.fromTrip.tripPlaces': {
+    other: '{count} tempat',
+  },
+  'collections.fromTrip.capped': {
+    other: '{count} dipilih, jumlah terbanyak yang dapat ditambahkan sekaligus',
+  },
+  'collections.fromTrip.footer': {
+    other: '{count} tempat akan ditambahkan',
+  },
+  'collections.fromTrip.add': {
+    other: 'Tambah {count} tempat',
+  },
+  'collections.fromTrip.added': {
+    other: '{count} tempat ditambahkan.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    other: '{count} sudah ada.',
+  },
+  'collections.saveTo.cap': {
+    other:
+      'Satu tempat dapat disimpan ke paling banyak {count} koleksi sekaligus.',
+  },
+  'collections.saveTo.save': {
+    other: 'Simpan ke {count} koleksi',
+  },
+  'collections.saveTo.saved': {
+    other: 'Tersimpan di {count} koleksi.',
+  },
   'collections.filtered.title': 'Tidak ada yang cocok dengan filter itu',
   'collections.filtered.body':
     'Coba status lain atau hapus label yang Anda gunakan untuk memfilter.',

@@ -1689,7 +1689,76 @@ const messages = {
   'collections.page.owner': 'Owner: {name}',
   'collections.page.ownerLeft': 'Owner: a former member',
   'collections.empty.title': 'Nothing saved here yet',
-  'collections.empty.body': 'Add a place yourself.',
+  'collections.empty.body':
+    'Add a place yourself, or add places from one of your trips.',
+  'collections.fromTrip.button': 'Add from a trip',
+  'collections.fromTrip.title': 'Add places from a trip',
+  'collections.fromTrip.loading': 'Loading',
+  'collections.fromTrip.tripsLoadFailed': 'We could not load your trips.',
+  'collections.fromTrip.placesLoadFailed':
+    'We could not load the places in this trip.',
+  'collections.fromTrip.noTrips': 'You have no trips to add places from yet.',
+  'collections.fromTrip.tripEmpty': 'This trip has no places to add.',
+  'collections.fromTrip.back': 'Back to trips',
+  'collections.fromTrip.placesTitle': 'Places in {trip}',
+  'collections.fromTrip.alreadyIn': 'Already in this collection',
+  'collections.fromTrip.addNone': 'Add places',
+  'collections.fromTrip.noneTicked': 'Tick the places to add.',
+  'collections.fromTrip.privateNote':
+    'This trip is not shared with your workspace, so its notes and descriptions are left out of the copies.',
+  'collections.fromTrip.addedNone': 'No places were added.',
+  'collections.fromTrip.failed':
+    'We could not add those places. Nothing was added.',
+  'collections.fromTrip.unconfirmed':
+    'We could not confirm the places were added. Check the collection before trying again.',
+  'collections.saveTo.button': 'Save to other collections',
+  'collections.saveTo.title': 'Save to other collections',
+  'collections.saveTo.loadFailed': 'We could not load your collections.',
+  'collections.saveTo.empty':
+    'You have no other collection to save this place to.',
+  'collections.saveTo.alreadySaved': 'Already saved',
+  'collections.saveTo.saveNone': 'Save',
+  'collections.saveTo.noneChecked': 'Choose the collections to save to.',
+  'collections.saveTo.failed':
+    'We could not save this place. Nothing was saved.',
+  'collections.saveTo.unconfirmed':
+    'We could not confirm the place was saved. Check your collections before trying again.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} place',
+    other: '{count} places',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} selected, the most you can add at once',
+    other: '{count} selected, the most you can add at once',
+  },
+  'collections.fromTrip.footer': {
+    one: '{count} place will be added',
+    other: '{count} places will be added',
+  },
+  'collections.fromTrip.add': {
+    one: 'Add {count} place',
+    other: 'Add {count} places',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} place added.',
+    other: '{count} places added.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} was already there.',
+    other: '{count} were already there.',
+  },
+  'collections.saveTo.cap': {
+    one: 'A place can be saved to at most {count} collection at once.',
+    other: 'A place can be saved to at most {count} collections at once.',
+  },
+  'collections.saveTo.save': {
+    one: 'Save to {count} collection',
+    other: 'Save to {count} collections',
+  },
+  'collections.saveTo.saved': {
+    one: 'Saved to {count} collection.',
+    other: 'Saved to {count} collections.',
+  },
   'collections.filtered.title': 'Nothing matches that filter',
   'collections.filtered.body':
     'Try another status, or clear the labels you are filtering by.',

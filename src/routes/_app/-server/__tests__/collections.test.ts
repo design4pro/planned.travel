@@ -752,3 +752,122 @@ describe('paging a collection (the paged server function)', () => {
     expect(page.places).toHaveLength(3)
   })
 })
+
+describe('copying places into collections', () => {
+  it('refuses 101 ids and a forged field before reaching the repository', () => {
+    const ids = Array.from({ length: 101 }, (_, index) => `p${index}`)
+    expect(
+      boundary.addFromTripSchema.safeParse({
+        collectionId: 'c',
+        tripId: 't',
+        placeIds: ids,
+      }).success,
+    ).toBe(false)
+    expect(
+      boundary.addFromTripSchema.safeParse({
+        collectionId: 'c',
+        tripId: 't',
+        placeIds: ids.slice(0, 100),
+      }).success,
+    ).toBe(true)
+    expect(
+      boundary.addFromTripSchema.safeParse({
+        collectionId: 'c',
+        tripId: 't',
+        placeIds: ['p'],
+        source: 'forged',
+      }).success,
+    ).toBe(false)
+    expect(boundary.loadTripOptionsSchema.safeParse({ extra: 1 }).success).toBe(
+      false,
+    )
+  })
+
+  it('refuses more than ten target collections and none', () => {
+    const targets = (count: number) =>
+      Array.from({ length: count }, (_, index) => `c${index}`)
+    const parse = (collectionIds: Array<string>) =>
+      boundary.savePlaceToCollectionsSchema.safeParse({
+        collectionPlaceId: 'p',
+        collectionIds,
+      }).success
+    expect(parse(targets(10))).toBe(true)
+    expect(parse(targets(11))).toBe(false)
+    expect(parse([])).toBe(false)
+  })
+
+  it('adds a trip place once, reports the skip the second time, and lists what is saved', async () => {
+    const { createTrip } = await import('#/server/repos/trips')
+    const { createPlace } = await import('#/server/repos/places')
+    const trip = await createTrip(tenant.scope, { title: 'Kyoto' })
+    const place = await createPlace(tenant.scope, {
+      tripId: trip.id,
+      name: 'Temple',
+    })
+    const collection = await createCollection(tenant.scope, { name: 'Someday' })
+    const input = {
+      collectionId: collection.id,
+      tripId: trip.id,
+      placeIds: [place.id],
+    }
+    expect(await boundary.addFromTripResult(input)).toEqual({
+      added: 1,
+      skipped: 0,
+    })
+    expect(await boundary.addFromTripResult(input)).toEqual({
+      added: 0,
+      skipped: 1,
+    })
+    const options = await boundary.loadTripOptionsResult({})
+    expect(options.trips).toMatchObject([{ id: trip.id, placeCount: 1 }])
+    const listed = await boundary.loadTripPlacesResult({
+      tripId: trip.id,
+      collectionId: collection.id,
+    })
+    expect(listed.places).toMatchObject([
+      { name: 'Temple', alreadySaved: true },
+    ])
+  })
+
+  it('saves a place to several collections and shows where it already is', async () => {
+    const { subscribeTenant } = await import('#/server/repos/__tests__/harness')
+    await subscribeTenant(tenant.scope, 'crew')
+    const source = await createCollection(tenant.scope, { name: 'Source' })
+    const first = await createCollection(tenant.scope, { name: 'First' })
+    const second = await createCollection(tenant.scope, { name: 'Second' })
+    const place = await addCollectionPlace(tenant.scope, {
+      collectionId: source.id,
+      name: 'Cafe',
+    })
+    expect(
+      await boundary.savePlaceToCollectionsResult({
+        collectionPlaceId: place.id,
+        collectionIds: [first.id, second.id],
+      }),
+    ).toEqual({ added: 2, skipped: 0 })
+    const lists = await boundary.loadPlaceListsResult({
+      collectionPlaceId: place.id,
+    })
+    expect(lists.collections.map((row) => row.alreadyIn)).toEqual([true, true])
+  })
+
+  it('is not found for a private collection the caller cannot read', async () => {
+    const { setCollectionSharing } = await import('#/server/repos/collections')
+    const hidden = await createCollection(tenant.scope, { name: 'Hidden' })
+    await setCollectionSharing(tenant.scope, {
+      collectionId: hidden.id,
+      visibility: 'private',
+    })
+    const place = await addCollectionPlace(tenant.scope, {
+      collectionId: hidden.id,
+      name: 'Secret',
+    })
+    stubs.scope = tenant.scopeFor(await tenant.addUser('Member'), 'member')
+    await expect(
+      boundary.loadPlaceListsResult({ collectionPlaceId: place.id }),
+    ).rejects.toMatchObject({ name: 'NotFoundError' })
+    await expect(
+      boundary.loadTripPlacesResult({ tripId: 't', collectionId: hidden.id }),
+    ).rejects.toMatchObject({ name: 'NotFoundError' })
+  })
+})

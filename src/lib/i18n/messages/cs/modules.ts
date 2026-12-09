@@ -1589,7 +1589,95 @@ const messages = {
   'collections.page.owner': 'Vlastník: {name}',
   'collections.page.ownerLeft': 'Vlastník: bývalý člen',
   'collections.empty.title': 'Zatím tu nejsou uložená místa',
-  'collections.empty.body': 'Přidejte místo sami.',
+  'collections.empty.body':
+    'Přidejte místo sami nebo přidejte místa z některé své cesty.',
+  'collections.fromTrip.button': 'Přidat z cesty',
+  'collections.fromTrip.title': 'Přidat místa z cesty',
+  'collections.fromTrip.loading': 'Načítání',
+  'collections.fromTrip.tripsLoadFailed': 'Nepodařilo se načíst vaše cesty.',
+  'collections.fromTrip.placesLoadFailed':
+    'Nepodařilo se načíst místa z této cesty.',
+  'collections.fromTrip.noTrips':
+    'Zatím nemáte žádné cesty, ze kterých by šlo místa přidat.',
+  'collections.fromTrip.tripEmpty': 'Tato cesta nemá žádná místa k přidání.',
+  'collections.fromTrip.back': 'Zpět na cesty',
+  'collections.fromTrip.placesTitle': 'Místa v cestě {trip}',
+  'collections.fromTrip.alreadyIn': 'Už v této sbírce',
+  'collections.fromTrip.addNone': 'Přidat místa',
+  'collections.fromTrip.noneTicked': 'Zaškrtněte místa, která chcete přidat.',
+  'collections.fromTrip.privateNote':
+    'Tato cesta není sdílená s vaším pracovním prostorem, takže se její poznámky a popisy nekopírují.',
+  'collections.fromTrip.addedNone': 'Nebyla přidána žádná místa.',
+  'collections.fromTrip.failed':
+    'Tato místa se nepodařilo přidat. Nic nebylo přidáno.',
+  'collections.fromTrip.unconfirmed':
+    'Nepodařilo se potvrdit, že byla místa přidána. Zkontrolujte sbírku, než to zkusíte znovu.',
+  'collections.saveTo.button': 'Uložit do dalších sbírek',
+  'collections.saveTo.title': 'Uložit do dalších sbírek',
+  'collections.saveTo.loadFailed': 'Nepodařilo se načíst vaše sbírky.',
+  'collections.saveTo.empty':
+    'Nemáte žádnou další sbírku, do které by šlo toto místo uložit.',
+  'collections.saveTo.alreadySaved': 'Už uloženo',
+  'collections.saveTo.saveNone': 'Uložit',
+  'collections.saveTo.noneChecked': 'Vyberte sbírky, do kterých chcete uložit.',
+  'collections.saveTo.failed':
+    'Toto místo se nepodařilo uložit. Nic nebylo uloženo.',
+  'collections.saveTo.unconfirmed':
+    'Nepodařilo se potvrdit, že bylo místo uloženo. Zkontrolujte své sbírky, než to zkusíte znovu.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} místo',
+    few: '{count} místa',
+    many: '{count} místa',
+    other: '{count} míst',
+  },
+  'collections.fromTrip.capped': {
+    one: 'Vybráno {count}, což je nejvíc, co lze přidat najednou',
+    few: 'Vybráno {count}, což je nejvíc, co lze přidat najednou',
+    many: 'Vybráno {count}, což je nejvíc, co lze přidat najednou',
+    other: 'Vybráno {count}, což je nejvíc, co lze přidat najednou',
+  },
+  'collections.fromTrip.footer': {
+    one: 'Bude přidáno {count} místo',
+    few: 'Budou přidána {count} místa',
+    many: 'Bude přidáno {count} místa',
+    other: 'Bude přidáno {count} míst',
+  },
+  'collections.fromTrip.add': {
+    one: 'Přidat {count} místo',
+    few: 'Přidat {count} místa',
+    many: 'Přidat {count} místa',
+    other: 'Přidat {count} míst',
+  },
+  'collections.fromTrip.added': {
+    one: 'Přidáno {count} místo.',
+    few: 'Přidána {count} místa.',
+    many: 'Přidáno {count} místa.',
+    other: 'Přidáno {count} míst.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} tam už bylo.',
+    few: '{count} tam už byla.',
+    many: '{count} tam už bylo.',
+    other: '{count} tam už bylo.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Místo lze najednou uložit nejvýše do {count} sbírky.',
+    few: 'Místo lze najednou uložit nejvýše do {count} sbírek.',
+    many: 'Místo lze najednou uložit nejvýše do {count} sbírek.',
+    other: 'Místo lze najednou uložit nejvýše do {count} sbírek.',
+  },
+  'collections.saveTo.save': {
+    one: 'Uložit do {count} sbírky',
+    few: 'Uložit do {count} sbírek',
+    many: 'Uložit do {count} sbírek',
+    other: 'Uložit do {count} sbírek',
+  },
+  'collections.saveTo.saved': {
+    one: 'Uloženo do {count} sbírky.',
+    few: 'Uloženo do {count} sbírek.',
+    many: 'Uloženo do {count} sbírek.',
+    other: 'Uloženo do {count} sbírek.',
+  },
   'collections.filtered.title': 'Tomuto filtru nic neodpovídá',
   'collections.filtered.body':
     'Zkuste jiný stav nebo zrušte štítky, podle kterých filtrujete.',

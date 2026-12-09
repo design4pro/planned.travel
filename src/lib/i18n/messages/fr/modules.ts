@@ -1589,7 +1589,91 @@ const messages = {
   'collections.page.owner': 'Propriétaire : {name}',
   'collections.page.ownerLeft': 'Propriétaire : un ancien membre',
   'collections.empty.title': 'Aucun lieu enregistré pour le moment',
-  'collections.empty.body': 'Ajoutez un lieu vous-même.',
+  'collections.empty.body':
+    'Ajoutez un lieu vous-même, ou ajoutez des lieux depuis l’un de vos voyages.',
+  'collections.fromTrip.button': 'Ajouter depuis un voyage',
+  'collections.fromTrip.title': 'Ajouter des lieux depuis un voyage',
+  'collections.fromTrip.loading': 'Chargement',
+  'collections.fromTrip.tripsLoadFailed':
+    'Nous n’avons pas pu charger vos voyages.',
+  'collections.fromTrip.placesLoadFailed':
+    'Nous n’avons pas pu charger les lieux de ce voyage.',
+  'collections.fromTrip.noTrips':
+    'Vous n’avez pas encore de voyage dont ajouter des lieux.',
+  'collections.fromTrip.tripEmpty':
+    'Ce voyage ne contient aucun lieu à ajouter.',
+  'collections.fromTrip.back': 'Retour aux voyages',
+  'collections.fromTrip.placesTitle': 'Lieux dans {trip}',
+  'collections.fromTrip.alreadyIn': 'Déjà dans cette collection',
+  'collections.fromTrip.addNone': 'Ajouter des lieux',
+  'collections.fromTrip.noneTicked': 'Cochez les lieux à ajouter.',
+  'collections.fromTrip.privateNote':
+    'Ce voyage n’est pas partagé avec votre espace de travail : ses notes et descriptions ne sont donc pas copiées.',
+  'collections.fromTrip.addedNone': 'Aucun lieu n’a été ajouté.',
+  'collections.fromTrip.failed':
+    'Nous n’avons pas pu ajouter ces lieux. Rien n’a été ajouté.',
+  'collections.fromTrip.unconfirmed':
+    'Nous n’avons pas pu confirmer l’ajout des lieux. Vérifiez la collection avant de réessayer.',
+  'collections.saveTo.button': 'Enregistrer dans d’autres collections',
+  'collections.saveTo.title': 'Enregistrer dans d’autres collections',
+  'collections.saveTo.loadFailed':
+    'Nous n’avons pas pu charger vos collections.',
+  'collections.saveTo.empty':
+    'Vous n’avez aucune autre collection où enregistrer ce lieu.',
+  'collections.saveTo.alreadySaved': 'Déjà enregistré',
+  'collections.saveTo.saveNone': 'Enregistrer',
+  'collections.saveTo.noneChecked':
+    'Choisissez les collections où enregistrer.',
+  'collections.saveTo.failed':
+    'Nous n’avons pas pu enregistrer ce lieu. Rien n’a été enregistré.',
+  'collections.saveTo.unconfirmed':
+    'Nous n’avons pas pu confirmer l’enregistrement du lieu. Vérifiez vos collections avant de réessayer.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} lieu',
+    many: '{count} lieux',
+    other: '{count} lieux',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} sélectionné, le maximum à ajouter en une fois',
+    many: '{count} sélectionnés, le maximum à ajouter en une fois',
+    other: '{count} sélectionnés, le maximum à ajouter en une fois',
+  },
+  'collections.fromTrip.footer': {
+    one: '{count} lieu sera ajouté',
+    many: '{count} lieux seront ajoutés',
+    other: '{count} lieux seront ajoutés',
+  },
+  'collections.fromTrip.add': {
+    one: 'Ajouter {count} lieu',
+    many: 'Ajouter {count} lieux',
+    other: 'Ajouter {count} lieux',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} lieu ajouté.',
+    many: '{count} lieux ajoutés.',
+    other: '{count} lieux ajoutés.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} y était déjà.',
+    many: '{count} y étaient déjà.',
+    other: '{count} y étaient déjà.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Un lieu peut être enregistré dans {count} collection au maximum à la fois.',
+    many: 'Un lieu peut être enregistré dans {count} collections au maximum à la fois.',
+    other:
+      'Un lieu peut être enregistré dans {count} collections au maximum à la fois.',
+  },
+  'collections.saveTo.save': {
+    one: 'Enregistrer dans {count} collection',
+    many: 'Enregistrer dans {count} collections',
+    other: 'Enregistrer dans {count} collections',
+  },
+  'collections.saveTo.saved': {
+    one: 'Enregistré dans {count} collection.',
+    many: 'Enregistré dans {count} collections.',
+    other: 'Enregistré dans {count} collections.',
+  },
   'collections.filtered.title': 'Rien ne correspond à ce filtre',
   'collections.filtered.body':
     'Essayez un autre statut ou retirez les étiquettes utilisées pour filtrer.',
