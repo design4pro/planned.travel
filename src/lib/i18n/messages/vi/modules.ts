@@ -1420,6 +1420,27 @@ const messages = {
   'collections.filtered.showing': {
     other: 'Địa điểm đã lưu đang hiển thị: {count}',
   },
+  'collections.map.label': 'Bản đồ các địa điểm trong bộ sưu tập này',
+  'collections.map.toggle': 'Bản đồ',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Thêm vị trí cho {name}',
+  'collections.map.openFailed': 'Chúng tôi không thể mở địa điểm này.',
+  'collections.list.showMore': 'Xem thêm',
+  'collections.list.loading': 'Đang tải thêm địa điểm',
+  'collections.list.retry': 'Thử lại',
+  'collections.list.loadFailed': 'Chúng tôi không thể tải thêm địa điểm.',
+  'collections.map.empty': {
+    other: 'Địa điểm chưa có vị trí: {count}',
+  },
+  'collections.map.partial': {
+    other: 'Địa điểm không có trên bản đồ: {count}',
+  },
+  'collections.map.truncated': {
+    other: 'Các ghim đầu tiên đang hiển thị: {count}',
+  },
+  'collections.list.loaded': {
+    other: 'Địa điểm đã tải thêm: {count}',
+  },
   'collections.filters.statusGroup': 'Lọc theo trạng thái',
   'collections.labels.filterGroup': 'Lọc theo nhãn',
   'collections.labels.panel': 'Nhãn trong bộ sưu tập này',

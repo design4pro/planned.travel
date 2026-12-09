@@ -96,6 +96,8 @@ import {
   createLabel,
   listCollectionsWithCounts,
   getCollection,
+  listCollectionPins,
+  listCollectionPlacePage,
   listCollectionPlaces,
   saveTripPlaceToCollection,
   setCollectionPlaceLabels,
@@ -1360,6 +1362,12 @@ describe('tenant isolation', () => {
           () => deleteCollectionConfirmed(scope, target.collectionId, 'Forged'),
           () => collectionDeleteSummary(scope, target.collectionId),
           () => requireReadableCollection(scope, target.collectionId),
+          () =>
+            listCollectionPlacePage(scope, {
+              collectionId: target.collectionId,
+            }),
+          () =>
+            listCollectionPins(scope, { collectionId: target.collectionId }),
           () => collectionSharingSummary(scope, target.collectionId),
           () =>
             setCollectionSharing(scope, {

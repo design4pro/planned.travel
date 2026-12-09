@@ -1323,6 +1323,27 @@ const messages = {
   'collections.filtered.body': '请选择其他状态，或清除用于筛选的标签。',
   'collections.filtered.reset': '重置筛选',
   'collections.filtered.showing': { other: '当前显示的已保存地点：{count}' },
+  'collections.map.label': '此收藏集中地点的地图',
+  'collections.map.toggle': '地图',
+  'collections.map.pin': '{name}，{status}',
+  'collections.map.fixFirst': '为 {name} 添加位置',
+  'collections.map.openFailed': '无法打开此地点。',
+  'collections.list.showMore': '显示更多',
+  'collections.list.loading': '正在加载更多地点',
+  'collections.list.retry': '重试',
+  'collections.list.loadFailed': '无法加载更多地点。',
+  'collections.map.empty': {
+    other: '尚无位置的地点：{count} 个',
+  },
+  'collections.map.partial': {
+    other: '不在地图上的地点：{count} 个',
+  },
+  'collections.map.truncated': {
+    other: '已显示的前几个图钉：{count} 个',
+  },
+  'collections.list.loaded': {
+    other: '已加载的更多地点：{count} 个',
+  },
   'collections.filters.statusGroup': '按状态筛选',
   'collections.labels.filterGroup': '按标签筛选',
   'collections.labels.panel': '此收藏集的标签',

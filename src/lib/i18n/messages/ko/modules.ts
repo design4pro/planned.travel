@@ -1400,6 +1400,27 @@ const messages = {
     '다른 상태를 선택하거나 필터링 중인 라벨을 해제하세요.',
   'collections.filtered.reset': '필터 초기화',
   'collections.filtered.showing': { other: '표시된 저장 장소: {count}개' },
+  'collections.map.label': '이 컬렉션 장소의 지도',
+  'collections.map.toggle': '지도',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': '{name}에 위치 추가',
+  'collections.map.openFailed': '이 장소를 열 수 없습니다.',
+  'collections.list.showMore': '더 보기',
+  'collections.list.loading': '장소를 더 불러오는 중',
+  'collections.list.retry': '다시 시도',
+  'collections.list.loadFailed': '장소를 더 불러오지 못했습니다.',
+  'collections.map.empty': {
+    other: '아직 위치가 없는 장소: {count}곳',
+  },
+  'collections.map.partial': {
+    other: '지도에 없는 장소: {count}곳',
+  },
+  'collections.map.truncated': {
+    other: '표시된 처음 핀: {count}개',
+  },
+  'collections.list.loaded': {
+    other: '추가로 불러온 장소: {count}곳',
+  },
   'collections.filters.statusGroup': '상태로 필터링',
   'collections.labels.filterGroup': '라벨로 필터링',
   'collections.labels.panel': '이 컬렉션의 라벨',

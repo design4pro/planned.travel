@@ -39,6 +39,9 @@ vi.mock('@tanstack/react-router', () => ({
       isOwner: true,
       ownerName: 'Ada',
       places: [],
+      page: { places: [], next: null },
+      pins: { items: [], total: 0, unmapped: 0 },
+      people: [],
       labels: [],
       byStatus: [],
     }),
@@ -60,6 +63,8 @@ vi.mock('#/routes/_app/-server/collections', () => ({
   setPlaceStatusFn: vi.fn(),
   loadSharingFn: vi.fn(),
   setCollectionSharingFn: vi.fn(),
+  loadCollectionPlacesFn: vi.fn(),
+  loadPlaceFn: vi.fn(),
 }))
 vi.mock('#/routes/_app/-server/library', () => ({
   loadCollectionDetail: async () => ({ collection: state.collection }),

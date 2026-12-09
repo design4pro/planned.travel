@@ -19,8 +19,13 @@ import {
   desc,
   eq,
   exists,
+  gt,
+  gte,
   inArray,
+  isNotNull,
+  isNull,
   like,
+  lt,
   ne,
   not,
   notExists,
@@ -447,6 +452,281 @@ export async function listCollectionPlaces(
     ),
     orderBy: [asc(collectionPlaces.sortOrder), desc(collectionPlaces.id)],
   })
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * Paging, pins and one predicate
+ * ---------------------------------------------------------------------------------------------- */
+
+/** Places in one page of a collection. */
+export const COLLECTION_PAGE_SIZE = 48
+/** Most pins one map draws; the note says so when it cuts. */
+export const COLLECTION_MAX_PINS = 1000
+
+export const collectionPlaceFilterInput = z.object({
+  collectionId: idSchema,
+  status: statusSchema.optional(),
+  // Any-of, bounded: the predicate is a correlated subquery, so this is its only parameter growth.
+  labelIds: z.array(idSchema).max(MAX_LABELS_PER_COLLECTION).optional(),
+})
+export type CollectionPlaceFilterInput = z.infer<
+  typeof collectionPlaceFilterInput
+>
+
+/**
+ * The one predicate the list, the pins and the counts read. It holds the tenant's collection, the
+ * readable check and the narrowing, so the list and the map cannot disagree. Labels are any-of as a
+ * correlated `EXISTS`, never a lifted id list.
+ */
+export function collectionPlaceFilter(
+  scope: TenantScope,
+  input: CollectionPlaceFilterInput,
+): SQL {
+  const labelIds = input.labelIds ?? []
+  return allOf(
+    eq(collectionPlaces.collectionId, input.collectionId),
+    inReadableCollection(scope, collectionPlaces.collectionId),
+    input.status ? eq(collectionPlaces.status, input.status) : undefined,
+    labelIds.length > 0
+      ? exists(
+          scope.db
+            .select({ present: sql`1` })
+            .from(collectionPlaceLabels)
+            .where(
+              tenantFilter(
+                scope,
+                collectionPlaceLabels,
+                eq(
+                  collectionPlaceLabels.collectionPlaceId,
+                  collectionPlaces.id,
+                ),
+                inArray(collectionPlaceLabels.labelId, [...labelIds]),
+              ),
+            ),
+        )
+      : undefined,
+  )
+}
+
+export const collectionPlacePageInput = collectionPlaceFilterInput.extend({
+  cursor: z.string().min(3).max(100).optional(),
+})
+export type CollectionPlacePageInput = z.infer<typeof collectionPlacePageInput>
+
+const CURSOR_SEPARATOR = ':'
+
+function encodeCursor(row: Pick<CollectionPlace, 'sortOrder' | 'id'>): string {
+  return `${row.sortOrder}${CURSOR_SEPARATOR}${row.id}`
+}
+
+function decodeCursor(cursor: string): { sortOrder: number; id: string } {
+  const at = cursor.indexOf(CURSOR_SEPARATOR)
+  const sortOrder = Number(cursor.slice(0, at))
+  const id = cursor.slice(at + 1)
+  if (at < 1 || !Number.isInteger(sortOrder) || id === '') {
+    throw new z.ZodError([
+      {
+        code: 'custom',
+        path: ['cursor'],
+        message: 'Bad cursor.',
+        input: cursor,
+      },
+    ])
+  }
+  return { sortOrder, id }
+}
+
+export interface CollectionPlacePage {
+  readonly places: Array<CollectionPlaceWithLabels>
+  /** Pass back as `cursor`; `null` once the list is exhausted. */
+  readonly next: string | null
+}
+
+/** Label ids of at most one page of places, in one statement. */
+async function attachLabelIds(
+  scope: TenantScope,
+  rows: ReadonlyArray<CollectionPlace>,
+): Promise<Array<CollectionPlaceWithLabels>> {
+  if (rows.length === 0) return []
+  const links = await collectionPlaceLabelsAccess.findMany(scope, {
+    where: inArray(
+      collectionPlaceLabels.collectionPlaceId,
+      rows.map((row) => row.id),
+    ),
+  })
+  const byPlace = new Map<string, Array<string>>()
+  for (const link of links) {
+    const bucket = byPlace.get(link.collectionPlaceId)
+    if (bucket) bucket.push(link.labelId)
+    else byPlace.set(link.collectionPlaceId, [link.labelId])
+  }
+  return rows.map((row) => ({ ...row, labelIds: byPlace.get(row.id) ?? [] }))
+}
+
+/**
+ * One page of a collection's places, by keyset on sort order ascending then id descending. Unlike
+ * {@link listCollectionPlaces}, an unknown or unreadable collection is not-found, not empty: the
+ * caller pages until told to stop, and must be able to tell "no such list" from "this list is empty".
+ */
+export async function listCollectionPlacePage(
+  scope: TenantScope,
+  input: CollectionPlacePageInput,
+): Promise<CollectionPlacePage> {
+  const options = collectionPlacePageInput.parse(input)
+  await requireReadableCollection(scope, options.collectionId)
+  const after = options.cursor ? decodeCursor(options.cursor) : null
+  const rows = await collectionPlacesRepository.findMany(scope, {
+    where: allOf(
+      collectionPlaceFilter(scope, options),
+      after
+        ? and(
+            gte(collectionPlaces.sortOrder, after.sortOrder),
+            or(
+              gt(collectionPlaces.sortOrder, after.sortOrder),
+              lt(collectionPlaces.id, after.id),
+            ),
+          )
+        : undefined,
+    ),
+    orderBy: [asc(collectionPlaces.sortOrder), desc(collectionPlaces.id)],
+    limit: COLLECTION_PAGE_SIZE + 1,
+  })
+  const page = rows.slice(0, COLLECTION_PAGE_SIZE)
+  const last = page.at(-1)
+  return {
+    places: await attachLabelIds(scope, page),
+    next:
+      rows.length > COLLECTION_PAGE_SIZE && last !== undefined
+        ? encodeCursor(last)
+        : null,
+  }
+}
+
+export interface CollectionPin {
+  readonly id: string
+  readonly name: string
+  readonly lat: number
+  readonly lng: number
+  readonly status: string
+}
+
+export interface CollectionPins {
+  readonly pins: Array<CollectionPin>
+  /** Every match, mapped or not. */
+  readonly total: number
+  /** Matches with no position. */
+  readonly unmapped: number
+}
+
+/** The pins of the same matches the page reads: those with a position, in list order, capped. */
+export async function listCollectionPins(
+  scope: TenantScope,
+  input: CollectionPlaceFilterInput,
+): Promise<CollectionPins> {
+  const options = collectionPlaceFilterInput.parse(input)
+  await requireReadableCollection(scope, options.collectionId)
+  const where = collectionPlaceFilter(scope, options)
+  const unmappedWhere = or(
+    isNull(collectionPlaces.lat),
+    isNull(collectionPlaces.lng),
+  )
+  const [pins, total, unmapped] = await Promise.all([
+    scope.db
+      .select({
+        id: collectionPlaces.id,
+        name: collectionPlaces.name,
+        lat: collectionPlaces.lat,
+        lng: collectionPlaces.lng,
+        status: collectionPlaces.status,
+      })
+      .from(collectionPlaces)
+      .where(
+        tenantFilter(
+          scope,
+          collectionPlaces,
+          where,
+          isNotNull(collectionPlaces.lat),
+          isNotNull(collectionPlaces.lng),
+        ),
+      )
+      .orderBy(asc(collectionPlaces.sortOrder), desc(collectionPlaces.id))
+      .limit(COLLECTION_MAX_PINS),
+    collectionPlacesRepository.count(scope, where),
+    collectionPlacesRepository.count(scope, allOf(where, unmappedWhere)),
+  ])
+  return {
+    pins: pins.flatMap((pin) =>
+      pin.lat === null || pin.lng === null
+        ? []
+        : [{ ...pin, lat: pin.lat, lng: pin.lng }],
+    ),
+    total,
+    unmapped,
+  }
+}
+
+export interface CollectionPlaceCounts {
+  readonly total: number
+  readonly byStatus: Array<{ status: string; value: number }>
+}
+
+/** The collection's true size by status, whatever page or filter the screen shows. */
+export async function listCollectionPlaceCounts(
+  scope: TenantScope,
+  collectionId: string,
+): Promise<CollectionPlaceCounts> {
+  const rows = await scope.db
+    .select({ status: collectionPlaces.status, value: count() })
+    .from(collectionPlaces)
+    .where(
+      tenantFilter(
+        scope,
+        collectionPlaces,
+        eq(collectionPlaces.collectionId, collectionId),
+        inReadableCollection(scope, collectionPlaces.collectionId),
+      ),
+    )
+    .groupBy(collectionPlaces.status)
+  const by = new Map(rows.map((row) => [row.status, row.value]))
+  return {
+    total: rows.reduce((sum, row) => sum + row.value, 0),
+    byStatus: COLLECTION_PLACE_STATUSES.map((status) => ({
+      status,
+      value: by.get(status) ?? 0,
+    })),
+  }
+}
+
+/** How many places carry each label of the collection, whatever page or filter the screen shows. */
+export async function listLabelPlaceCounts(
+  scope: TenantScope,
+  collectionId: string,
+): Promise<Map<string, number>> {
+  const rows = await scope.db
+    .select({ labelId: collectionPlaceLabels.labelId, value: count() })
+    .from(collectionPlaceLabels)
+    .where(
+      tenantFilter(
+        scope,
+        collectionPlaceLabels,
+        inArray(
+          collectionPlaceLabels.labelId,
+          scope.db
+            .select({ id: collectionLabels.id })
+            .from(collectionLabels)
+            .where(
+              tenantFilter(
+                scope,
+                collectionLabels,
+                eq(collectionLabels.collectionId, collectionId),
+                inReadableCollection(scope, collectionLabels.collectionId),
+              ),
+            ),
+        ),
+      ),
+    )
+    .groupBy(collectionPlaceLabels.labelId)
+  return new Map(rows.map((row) => [row.labelId, row.value]))
 }
 
 export async function listLabels(

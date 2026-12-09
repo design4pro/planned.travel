@@ -1519,6 +1519,33 @@ const messages = {
     one: 'Εμφανιζόμενα αποθηκευμένα μέρη: {count}',
     other: 'Εμφανιζόμενα αποθηκευμένα μέρη: {count}',
   },
+  'collections.map.label': 'Χάρτης των τοποθεσιών σε αυτή τη συλλογή',
+  'collections.map.toggle': 'Χάρτης',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Προσθήκη θέσης στο {name}',
+  'collections.map.openFailed':
+    'Δεν μπορέσαμε να ανοίξουμε αυτή την τοποθεσία.',
+  'collections.list.showMore': 'Εμφάνιση περισσότερων',
+  'collections.list.loading': 'Φόρτωση περισσότερων τοποθεσιών',
+  'collections.list.retry': 'Δοκιμάστε ξανά',
+  'collections.list.loadFailed':
+    'Δεν μπορέσαμε να φορτώσουμε περισσότερες τοποθεσίες.',
+  'collections.map.empty': {
+    one: 'Τοποθεσίες χωρίς θέση ακόμη: {count}',
+    other: 'Τοποθεσίες χωρίς θέση ακόμη: {count}',
+  },
+  'collections.map.partial': {
+    one: 'Τοποθεσίες εκτός χάρτη: {count}',
+    other: 'Τοποθεσίες εκτός χάρτη: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Πρώτες καρφίτσες που εμφανίζονται: {count}',
+    other: 'Πρώτες καρφίτσες που εμφανίζονται: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Επιπλέον τοποθεσίες που φορτώθηκαν: {count}',
+    other: 'Επιπλέον τοποθεσίες που φορτώθηκαν: {count}',
+  },
   'collections.filters.statusGroup': 'Φιλτράρισμα κατά κατάσταση',
   'collections.labels.filterGroup': 'Φιλτράρισμα κατά ετικέτα',
   'collections.labels.panel': 'Ετικέτες αυτής της συλλογής',

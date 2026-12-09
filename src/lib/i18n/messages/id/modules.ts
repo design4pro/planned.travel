@@ -1449,6 +1449,27 @@ const messages = {
   'collections.filtered.showing': {
     other: 'Tempat tersimpan yang ditampilkan: {count}',
   },
+  'collections.map.label': 'Peta tempat dalam koleksi ini',
+  'collections.map.toggle': 'Peta',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Tambahkan posisi untuk {name}',
+  'collections.map.openFailed': 'Kami tidak dapat membuka tempat ini.',
+  'collections.list.showMore': 'Tampilkan lebih banyak',
+  'collections.list.loading': 'Memuat tempat lainnya',
+  'collections.list.retry': 'Coba lagi',
+  'collections.list.loadFailed': 'Kami tidak dapat memuat tempat lainnya.',
+  'collections.map.empty': {
+    other: 'Tempat yang belum punya posisi: {count}',
+  },
+  'collections.map.partial': {
+    other: 'Tempat yang tidak ada di peta: {count}',
+  },
+  'collections.map.truncated': {
+    other: 'Pin pertama yang ditampilkan: {count}',
+  },
+  'collections.list.loaded': {
+    other: 'Tempat tambahan yang dimuat: {count}',
+  },
   'collections.filters.statusGroup': 'Filter menurut status',
   'collections.labels.filterGroup': 'Filter menurut label',
   'collections.labels.panel': 'Label dalam koleksi ini',

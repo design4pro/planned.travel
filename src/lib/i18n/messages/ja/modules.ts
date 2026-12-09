@@ -1414,6 +1414,27 @@ const messages = {
     '別のステータスを選ぶか、絞り込みに使っているラベルを解除してください。',
   'collections.filtered.reset': 'フィルターをリセット',
   'collections.filtered.showing': { other: '表示中の保存した場所：{count}件' },
+  'collections.map.label': 'このコレクションの場所の地図',
+  'collections.map.toggle': '地図',
+  'collections.map.pin': '{name}、{status}',
+  'collections.map.fixFirst': '{name}に位置を追加',
+  'collections.map.openFailed': 'この場所を開けませんでした。',
+  'collections.list.showMore': 'さらに表示',
+  'collections.list.loading': '場所をさらに読み込み中',
+  'collections.list.retry': 'もう一度試す',
+  'collections.list.loadFailed': '場所をさらに読み込めませんでした。',
+  'collections.map.empty': {
+    other: 'まだ位置のない場所：{count}件',
+  },
+  'collections.map.partial': {
+    other: '地図にない場所：{count}件',
+  },
+  'collections.map.truncated': {
+    other: '表示中の最初のピン：{count}件',
+  },
+  'collections.list.loaded': {
+    other: '追加で読み込んだ場所：{count}件',
+  },
   'collections.filters.statusGroup': 'ステータスで絞り込む',
   'collections.labels.filterGroup': 'ラベルで絞り込む',
   'collections.labels.panel': 'このコレクションのラベル',

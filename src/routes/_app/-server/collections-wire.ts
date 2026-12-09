@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import {
+  MAX_LABELS_PER_COLLECTION,
   MAX_LABELS_PER_PLACE,
   MAX_LABEL_NAME_LENGTH,
 } from '#/lib/collections/labels'
@@ -129,3 +130,12 @@ export const updatePlaceSchema = z
   })
   .superRefine(placeConsistency)
 export const deletePlaceSchema = z.strictObject({ collectionPlaceId: idSchema })
+
+/** One more page of a collection: the same narrowing as the loader's, plus where to resume. */
+export const loadCollectionPlacesSchema = z.strictObject({
+  collectionId: idSchema,
+  status: z.enum(COLLECTION_PLACE_STATUSES).optional(),
+  labels: z.array(idSchema).max(MAX_LABELS_PER_COLLECTION).optional(),
+  cursor: z.string().min(3).max(100).optional(),
+})
+export const placeIdSchema = z.strictObject({ collectionPlaceId: idSchema })
