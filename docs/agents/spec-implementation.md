@@ -107,6 +107,13 @@ comment and close the ticket, and carry on with the next ticket as the status ru
 the PR closed without merging, find out why and fix it. A watcher that times out gets restarted
 unless the PR has merged.
 
+## When something blocks the task
+
+An acceptance item that a separate defect, flake or missing piece prevents is not a reason to stop.
+Take the blocking task on in the same run: give it its own issue (file one if it has none) and its
+own pull request into `develop`, finish it, then resume the original and tick its items. Ask only
+for the calls reserved to the developer above.
+
 ## Keeping the issue current
 
 - Tick a checkbox (`- [ ]` to `- [x]`) as soon as that item is implemented, verified and pushed.
