@@ -64,6 +64,16 @@ inputs:
     required: false
     default: 'true'
 
+  enforcement:
+    description: >
+      Activate the account-security cutover in the throwaway database: completes the backfill
+      after seeding (scripts/e2e/activate-enforcement.ts) and then writes
+      `ACCOUNT_SECURITY_ENFORCEMENT=active` into `.dev.vars`. The cutover is irreversible per database
+      and changes how every session is proven, so only the dedicated `e2e-two-factor` job
+      turns it on; the sharded journeys run without it.
+    required: false
+    default: 'false'
+
 runs:
   using: composite
   steps:
@@ -348,6 +358,19 @@ runs:
         done
         echo "::error title=Dev server::still running or answering on :3000 30s after SIGTERM"
         exit 1
+
+    - name: Complete the account-security backfill
+      if: inputs.enforcement == 'true'
+      shell: bash
+      # After the seed on purpose: with enforcement requested but the backfill incomplete, sign-up
+      # (the seed's owner included) is refused. The flag goes into the built bundle's copy of
+      # `.dev.vars` as well, because that is the one `vite preview` reads.
+      run: |
+        set -euo pipefail
+        pnpm exec tsx scripts/e2e/activate-enforcement.ts
+        for file in .dev.vars $(find dist -name .dev.vars -not -path '*/node_modules/*'); do
+          printf '\nACCOUNT_SECURITY_ENFORCEMENT=active\n' >> "$file"
+        done
 
     - name: Start the preview server
       shell: bash

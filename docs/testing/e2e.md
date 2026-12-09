@@ -21,6 +21,18 @@ the dated migration inventory below retains its original baseline counts.
 responsive layout and reservation-reader journeys through that same engine.
 These additions do not change the dated migration inventory.
 
+`browser/two-factor-count.e2e.ts` covers the remaining backup-code count on the two-factor settings
+screen. It needs the account-security cutover, which is irreversible per database, so it has its own
+CI job (`e2e · two-factor`): the `enforcement` input of `.github/actions/e2e-env` completes the
+backfill after seeding (`scripts/e2e/activate-enforcement.ts`) and then sets
+`ACCOUNT_SECURITY_ENFORCEMENT=active`. In any other environment the journey skips, because the
+screen reports the cutover unavailable. It signs up its own traveller and enrols with a TOTP code
+computed from the setup link (`e2e/helpers/totp.ts`), so the shared owner keeps no second factor.
+The real count is read from the server; the failure, zero and expired-freshness answers are stubbed
+at that one endpoint (a real zero needs ten sign-ins, a real expiry five idle minutes). To run it
+locally, seed with the flag unset, run `pnpm exec tsx scripts/e2e/activate-enforcement.ts`, add the
+flag to `.dev.vars` and restart the server; reset with a fresh `.wrangler/state` afterwards.
+
 ## Run locally
 
 Use Node 24.x (at least 24.8), matching GitHub Actions, and the committed pnpm
