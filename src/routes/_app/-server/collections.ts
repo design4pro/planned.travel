@@ -12,6 +12,8 @@ import {
   addPlaceSchema,
   updatePlaceSchema,
   deletePlaceSchema,
+  loadCollectionPlacesSchema,
+  placeIdSchema,
 } from './collections-wire'
 import {
   updateCollectionResult,
@@ -27,6 +29,8 @@ import {
   addPlaceResult,
   updatePlaceResult,
   deletePlaceResult,
+  loadCollectionPlacesResult,
+  loadPlaceResult,
 } from './collections-handlers'
 
 export const updateCollectionFn = createServerFn({ method: 'POST' })
@@ -68,3 +72,9 @@ export const updatePlaceFn = createServerFn({ method: 'POST' })
 export const deletePlaceFn = createServerFn({ method: 'POST' })
   .validator(deletePlaceSchema)
   .handler(({ data }) => deletePlaceResult(data))
+export const loadCollectionPlacesFn = createServerFn({ method: 'GET' })
+  .validator(loadCollectionPlacesSchema)
+  .handler(({ data }) => loadCollectionPlacesResult(data))
+export const loadPlaceFn = createServerFn({ method: 'GET' })
+  .validator(placeIdSchema)
+  .handler(({ data }) => loadPlaceResult(data))

@@ -35,7 +35,10 @@ import {
   addPlaceSchema,
   updatePlaceSchema,
   deletePlaceSchema,
+  loadCollectionPlacesSchema,
+  placeIdSchema,
 } from './collections-wire'
+import { readCollectionPage, readCollectionPlace } from './collection-page'
 import { savedPlaceRow } from './collection-rows'
 import type { SavedPlaceRow } from './collection-rows'
 import type { CollectionLabel } from '#/server/db/types'
@@ -266,4 +269,23 @@ function definedColumns<T extends Record<string, unknown>>(columns: T) {
   return Object.fromEntries(
     Object.entries(columns).filter(([, value]) => value !== undefined),
   ) as { [K in keyof T]?: Exclude<T[K], undefined> }
+}
+
+export async function loadCollectionPlacesResult(
+  input: z.infer<typeof loadCollectionPlacesSchema>,
+) {
+  const { labels, ...values } = loadCollectionPlacesSchema.parse(input)
+  const scope = await appScope()
+  // The labels of this collection only: an id that is not one narrows nothing, as the loader's does.
+  const known = new Set(
+    (await listLabels(scope, values.collectionId)).map((row) => row.id),
+  )
+  return readCollectionPage(scope, {
+    ...values,
+    labelIds: (labels ?? []).filter((id) => known.has(id)),
+  })
+}
+export async function loadPlaceResult(input: z.infer<typeof placeIdSchema>) {
+  const { collectionPlaceId } = placeIdSchema.parse(input)
+  return readCollectionPlace(await appScope(), collectionPlaceId)
 }

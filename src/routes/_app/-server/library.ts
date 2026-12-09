@@ -7,7 +7,9 @@ import { createServerFn } from '@tanstack/react-start'
 import { COLLECTION_PLACE_STATUSES } from '#/server/db/schema'
 import {
   canManageCollection,
-  listCollectionPlaceProvenance,
+  listCollectionPins,
+  listCollectionPlaceCounts,
+  listLabelPlaceCounts,
 } from '#/server/repos/collections'
 import { z } from 'zod'
 
@@ -26,7 +28,6 @@ import {
   getPlanOverview,
   journalCoverage,
   listBucketList,
-  listCollectionPlacesWithLabels,
   listCollectionsWithCounts,
   listJourneysWithCounts,
   listLabels,
@@ -40,11 +41,13 @@ import {
   listVisitedCountries,
   tallyMoods,
 } from '#/server/repos'
+import { MAX_LABELS_PER_COLLECTION } from '#/lib/collections/labels'
 import { ABSENT } from '#/lib/absence'
 import { nullWhenMissing } from '#/server/fns/-lib/absence'
 import { appScope } from './context'
 import { createCollectionSchema } from './library-wire'
-import { savedPlaceRow } from './collection-rows'
+import { peopleFor, readCollectionPage } from './collection-page'
+import type { PersonRef } from './collection-page'
 import type { SavedPlaceRow } from './collection-rows'
 import { currentYear, isoOf, isoOfRequired, todayIso } from '#/server/serialise'
 
@@ -52,28 +55,7 @@ import type { OrAbsent } from '#/lib/absence'
 
 const idInput = z.string().trim().min(1).max(64)
 
-export interface PersonRef {
-  readonly userId: string
-  readonly name: string
-  readonly image: string | null
-}
-
-async function peopleFor(
-  scope: Awaited<ReturnType<typeof appScope>>,
-  userIds: ReadonlyArray<string>,
-): Promise<Array<PersonRef>> {
-  const unique = [...new Set(userIds)]
-  if (unique.length === 0) {
-    return []
-  }
-  const profiles = await listUserProfiles(scope, unique)
-  const byUser = new Map(profiles.map((row) => [row.userId, row]))
-  return unique.map((userId) => ({
-    userId,
-    name: byUser.get(userId)?.name ?? 'Removed traveller',
-    image: byUser.get(userId)?.image ?? null,
-  }))
-}
+export type { PersonRef }
 
 /* ------------------------------------------------------------------- vacay */
 
@@ -799,8 +781,27 @@ export interface CollectionDetailPayload {
     readonly id: string
     readonly name: string
     readonly colour: string
+    /** Places that carry it, in the whole collection. */
+    readonly placeCount: number
   }>
+  /** Deprecated alias of `page.places`, kept for one release (BACKWARD_COMPATIBILITY.md surface 2). */
   readonly places: ReadonlyArray<SavedPlaceRow>
+  readonly page: {
+    readonly places: ReadonlyArray<SavedPlaceRow>
+    readonly next: string | null
+  }
+  readonly pins: {
+    readonly items: ReadonlyArray<{
+      readonly id: string
+      readonly name: string
+      readonly lat: number
+      readonly lng: number
+      readonly status: string
+    }>
+    readonly total: number
+    readonly unmapped: number
+  }
+  /** The collection's true size by status, whatever page or filter the screen shows. */
   readonly byStatus: ReadonlyArray<{
     readonly status: string
     readonly value: number
@@ -808,38 +809,51 @@ export interface CollectionDetailPayload {
   readonly people: ReadonlyArray<PersonRef>
 }
 
+export const loadCollectionDetailSchema = z.strictObject({
+  collectionId: idInput,
+  status: z.enum(COLLECTION_PLACE_STATUSES).optional(),
+  labels: z.array(idInput).max(MAX_LABELS_PER_COLLECTION).optional(),
+})
+
 export const loadCollectionDetail = createServerFn({ method: 'GET' })
-  .validator(z.object({ collectionId: idInput }))
+  .validator(loadCollectionDetailSchema)
   .handler(async ({ data }): Promise<OrAbsent<CollectionDetailPayload>> => {
     const scope = await appScope()
 
     const collection = await getCollection(scope, data.collectionId)
     if (collection === null) return ABSENT
 
-    const [places, labels, owners] = await Promise.all([
-      listCollectionPlacesWithLabels(scope, collection.id),
+    const [labels, owners, counts, labelCounts] = await Promise.all([
       listLabels(scope, collection.id),
       listUserProfiles(scope, [collection.ownerUserId]),
+      listCollectionPlaceCounts(scope, collection.id),
+      listLabelPlaceCounts(scope, collection.id),
     ])
-
-    const [people, provenance] = await Promise.all([
-      peopleFor(
-        scope,
-        places.map((row) => row.savedBy),
-      ),
-      listCollectionPlaceProvenance(scope, places),
+    // An id that is not a label of this collection narrows nothing, as it never did.
+    const known = new Set(labels.map((row) => row.id))
+    const labelIds = (data.labels ?? []).filter((id) => known.has(id))
+    const filter = {
+      collectionId: collection.id,
+      status: data.status,
+      labelIds,
+    }
+    const [page, pins] = await Promise.all([
+      readCollectionPage(scope, filter),
+      listCollectionPins(scope, filter),
     ])
+    const owner = owners.at(0)
 
     return {
       found: true,
       canManage: canManageCollection(scope, collection),
       isOwner: collection.ownerUserId === scope.ctx.userId,
-      ownerName: owners.at(0)?.name ?? null,
-      people,
+      ownerName: owner?.name ?? null,
+      people: page.people,
       labels: labels.map((row) => ({
         id: row.id,
         name: row.name,
         colour: row.colour,
+        placeCount: labelCounts.get(row.id) ?? 0,
       })),
       collection: {
         id: collection.id,
@@ -850,16 +864,13 @@ export const loadCollectionDetail = createServerFn({ method: 'GET' })
         icon: collection.icon,
         visibility: collection.visibility,
         coverImageUrl: collection.coverImageUrl,
-        placeCount: places.length,
+        placeCount: counts.total,
         updatedAt: isoOfRequired(collection.updatedAt),
       },
-      byStatus: COLLECTION_PLACE_STATUSES.map((status) => ({
-        status,
-        value: places.filter((row) => row.status === status).length,
-      })),
-      places: places.map((row) =>
-        savedPlaceRow(row, provenance.get(row.id) ?? null),
-      ),
+      byStatus: counts.byStatus,
+      places: page.places,
+      page: { places: page.places, next: page.next },
+      pins: { items: pins.pins, total: pins.total, unmapped: pins.unmapped },
     }
   })
 

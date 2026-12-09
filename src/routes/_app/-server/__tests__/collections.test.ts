@@ -661,3 +661,94 @@ describe('adding, editing and removing a place by hand (#1133)', () => {
     expect(placeAudit()).toEqual([])
   })
 })
+
+describe('paging a collection (the paged server function)', () => {
+  async function many(count: number) {
+    const collection = await createCollection(tenant.scope, { name: 'Many' })
+    const now = Date.now()
+    const insert = harness.sqlite.prepare(
+      `INSERT INTO collection_places (id, organization_id, collection_id, name, status, source, saved_by, sort_order, created_at, updated_at)
+       VALUES (?, ?, ?, ?, 'idea', 'collection', ?, 0, ?, ?)`,
+    )
+    for (let index = 0; index < count; index += 1) {
+      insert.run(
+        `s-${String(index).padStart(3, '0')}`,
+        tenant.organizationId,
+        collection.id,
+        `Place ${index}`,
+        tenant.ownerUserId,
+        now,
+        now,
+      )
+    }
+    return collection
+  }
+
+  it('returns 48, then the rest, with the savers of each page and no repeat', async () => {
+    const collection = await many(60)
+    const first = await boundary.loadCollectionPlacesResult({
+      collectionId: collection.id,
+    })
+    expect(first.places).toHaveLength(48)
+    expect(first.next).not.toBeNull()
+    expect(first.people.map((person) => person.userId)).toEqual([
+      tenant.ownerUserId,
+    ])
+    const second = await boundary.loadCollectionPlacesResult({
+      collectionId: collection.id,
+      cursor: first.next ?? undefined,
+    })
+    expect(second.places).toHaveLength(12)
+    expect(second.next).toBeNull()
+    const ids = [...first.places, ...second.places].map((row) => row.id)
+    expect(new Set(ids).size).toBe(60)
+  })
+
+  it('answers a foreign or unknown collection with not-found, not an empty page', async () => {
+    const other = await harness.seedTenant('other-paging')
+    const foreign = await createCollection(other.scope, { name: 'Theirs' })
+    for (const collectionId of [foreign.id, 'missing']) {
+      await expect(
+        boundary.loadCollectionPlacesResult({ collectionId }),
+      ).rejects.toMatchObject({ code: 'NOT_FOUND' })
+    }
+  })
+
+  it('binds the label input at 30 and refuses a stray field or a bad cursor', async () => {
+    const collection = await many(1)
+    const labels = Array.from({ length: 31 }, (_, index) => `l-${index}`)
+    expect(
+      boundary.loadCollectionPlacesSchema.safeParse({
+        collectionId: collection.id,
+        labels,
+      }).success,
+    ).toBe(false)
+    expect(
+      boundary.loadCollectionPlacesSchema.safeParse({
+        collectionId: collection.id,
+        labels: labels.slice(0, 30),
+      }).success,
+    ).toBe(true)
+    expect(
+      boundary.loadCollectionPlacesSchema.safeParse({
+        collectionId: collection.id,
+        organizationId: 'x',
+      }).success,
+    ).toBe(false)
+    await expect(
+      boundary.loadCollectionPlacesResult({
+        collectionId: collection.id,
+        cursor: 'garbage',
+      }),
+    ).rejects.toBeDefined()
+  })
+
+  it('treats a label that is not one of the collection as no narrowing', async () => {
+    const collection = await many(3)
+    const page = await boundary.loadCollectionPlacesResult({
+      collectionId: collection.id,
+      labels: ['not-a-label'],
+    })
+    expect(page.places).toHaveLength(3)
+  })
+})

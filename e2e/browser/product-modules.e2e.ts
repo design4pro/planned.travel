@@ -1292,6 +1292,56 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
     },
   )
 
+  test(
+    '08-S5 - the collection list and its map agree and stay still',
+    { timeout: 90_000 },
+    async ({ page }) => {
+      const routeCase: RouteCase = {
+        name: 'collection-map',
+        path: '/collections',
+        ready: 'main',
+      }
+      const watched = watchConsole(page, routeCase)
+      await visit(page, routeCase, 'light')
+      await page.locator('main a[href^="/collections/"]').first().click()
+      await expect(
+        page.getByRole('button', { name: /^Actions for / }),
+      ).toBeVisible()
+      const opens = page.locator('[data-part="collection-place-open"]')
+      await expect.poll(() => opens.count()).toBeGreaterThan(0)
+      const map = page.locator('[data-part="collection-map"]')
+      const empty = page.locator('[data-part="collection-map-empty"]')
+      // A collection with nothing placed says so in words instead of an empty map.
+      await expect(map.or(empty)).toBeVisible()
+      if ((await map.count()) > 0) {
+        await expect(map.locator('[data-map-ready]')).toHaveAttribute(
+          'data-map-ready',
+          'true',
+          { timeout: 30_000 },
+        )
+      }
+      const shifts = await page.evaluate(
+        () =>
+          new Promise<number>((resolve) => {
+            let total = 0
+            new PerformanceObserver((list) => {
+              for (const entry of list.getEntries() as unknown as Array<{
+                value: number
+                hadRecentInput: boolean
+              }>)
+                if (!entry.hadRecentInput) total += entry.value
+            }).observe({ type: 'layout-shift', buffered: true })
+            setTimeout(() => resolve(total), 1000)
+          }),
+      )
+      expect(
+        shifts,
+        'the map and the list must not shift once drawn',
+      ).toBeLessThan(0.1)
+      expect(watched().fatal, 'the console must be clean').toEqual([])
+    },
+  )
+
   for (const theme of ['light', 'dark'] as const) {
     test(
       `08-S4b - creates, assigns, filters by two and removes labels (${theme})`,

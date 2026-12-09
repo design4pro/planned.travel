@@ -81,6 +81,7 @@ export function PlaceSheet({
   onDirtyChange,
   reread,
   returnFocus,
+  startInEdit = false,
 }: {
   place: SheetPlace
   labels: ReadonlyArray<{ id: string; name: string; colour: string }>
@@ -103,12 +104,14 @@ export function PlaceSheet({
   onDirtyChange?: (dirty: boolean) => void
   reread: () => Promise<unknown>
   returnFocus: () => void
+  /** Opens on the edit view: the way to give an unmapped place a position. */
+  startInEdit?: boolean
 }) {
   const t = useTranslate()
   const locale = useLocale()
   const names = useCountryNames()
   const direction = useSheetDirection('end')
-  const [editing, setEditing] = useState(false)
+  const [editing, setEditing] = useState(startInEdit)
   const [draft, setDraft] = useState<PlaceDraft>(() => draftOf(place))
   const baseline = useRef<PlaceDraft>(draft)
   const [errors, setErrors] = useState<DraftErrors>({})

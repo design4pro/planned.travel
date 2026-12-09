@@ -1323,6 +1323,27 @@ const messages = {
   'collections.filtered.body': '請選擇其他狀態，或清除用於篩選的標籤。',
   'collections.filtered.reset': '重設篩選',
   'collections.filtered.showing': { other: '目前顯示的已儲存地點：{count}' },
+  'collections.map.label': '此收藏集中地點的地圖',
+  'collections.map.toggle': '地圖',
+  'collections.map.pin': '{name}，{status}',
+  'collections.map.fixFirst': '為 {name} 新增位置',
+  'collections.map.openFailed': '無法開啟此地點。',
+  'collections.list.showMore': '顯示更多',
+  'collections.list.loading': '正在載入更多地點',
+  'collections.list.retry': '重試',
+  'collections.list.loadFailed': '無法載入更多地點。',
+  'collections.map.empty': {
+    other: '尚無位置的地點：{count} 個',
+  },
+  'collections.map.partial': {
+    other: '不在地圖上的地點：{count} 個',
+  },
+  'collections.map.truncated': {
+    other: '已顯示的前幾個圖釘：{count} 個',
+  },
+  'collections.list.loaded': {
+    other: '已載入的更多地點：{count} 個',
+  },
   'collections.filters.statusGroup': '依狀態篩選',
   'collections.labels.filterGroup': '依標籤篩選',
   'collections.labels.panel': '此收藏集的標籤',
