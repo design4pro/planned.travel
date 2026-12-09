@@ -579,6 +579,17 @@ export function CalendarLive({
             }}
             onCloseAutoFocus={(event) => {
               event.preventDefault()
+              // The user may already have moved on while the confirmation was
+              // closing: only restore focus when it has nowhere real to be.
+              const active = document.activeElement
+              const settled =
+                active instanceof HTMLElement &&
+                active !== document.body &&
+                !(event.target instanceof Node && event.target.contains(active))
+              if (open && settled) {
+                focusReveal.current = false
+                return
+              }
               if (!open) trigger.current?.focus()
               else if (error) alert.current?.focus()
               else if (focusCreate.current) create.current?.focus()
