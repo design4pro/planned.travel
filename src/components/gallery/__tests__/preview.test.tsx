@@ -17,6 +17,7 @@ import Modules from '#/lib/i18n/messages/en/modules'
 import Ui from '#/lib/i18n/messages/en/ui'
 import Auth from '#/lib/i18n/messages/en/auth'
 import { GalleryPreviewView } from '../preview'
+import { galleryPreviewInput } from '#/server/community/snapshot'
 import type { GalleryPreviewResult } from '#/server/community/snapshot'
 
 const initialFields = {
@@ -274,6 +275,44 @@ it.each([
     expect(document.activeElement).toBe(
       screen.getByRole('status', { name: 'Gallery preview' }),
     )
+  },
+)
+
+it.each([
+  ['publicTitle', 'Public title', 120],
+  ['summary', 'Summary', 280],
+  ['attribution', 'Display name', 80],
+] as const)(
+  'words the %s hint as an inclusive maximum, accepts exactly it and refuses one over',
+  async (field, label, maximum) => {
+    const onPreview = vi.fn(async (): Promise<GalleryPreviewResult> => ready)
+    render(
+      <I18nProvider locale="en" messages={messages}>
+        <GalleryPreviewView
+          initialFields={{ ...initialFields, [field]: 'a'.repeat(maximum) }}
+          onPreview={onPreview}
+          onConfirm={vi.fn()}
+        />
+      </I18nProvider>,
+    )
+    const input = screen.getByRole('textbox', { name: label })
+    const hint = (input.getAttribute('aria-describedby') ?? '')
+      .split(' ')
+      .map((id) => document.getElementById(id)?.textContent ?? '')
+      .join(' ')
+    expect(hint).toContain(`Up to ${maximum} characters.`)
+    expect(hint).not.toContain('under')
+    const form = input.closest('form')
+    if (!form) throw new Error('Missing preview form')
+    fireEvent.submit(form)
+    await waitFor(() => expect(onPreview).toHaveBeenCalledTimes(1))
+    expect(
+      galleryPreviewInput.shape[field].safeParse('a'.repeat(maximum)).success,
+    ).toBe(true)
+    expect(
+      galleryPreviewInput.shape[field].safeParse('a'.repeat(maximum + 1))
+        .success,
+    ).toBe(false)
   },
 )
 

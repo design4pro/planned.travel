@@ -60,6 +60,11 @@ const messages = {
   'gallery.publish.title': 'Förhandsvisning av galleri',
   'gallery.publish.publicTitle': 'Offentlig titel',
   'gallery.publish.attribution': 'Visningsnamn',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    one: 'Högst {value} tecken.',
+    other: 'Högst {value} tecken.',
+  },
   'gallery.publish.showDates': 'Ta med resedatum',
   'gallery.publish.preview': 'Visa vad som kommer att delas',
   'gallery.publish.confirm': 'Bekräfta denna förhandsvisning',

@@ -63,6 +63,11 @@ const messages = {
   'gallery.publish.title': 'Galerievorschau',
   'gallery.publish.publicTitle': 'Öffentlicher Titel',
   'gallery.publish.attribution': 'Anzeigename',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    one: 'Höchstens {value} Zeichen.',
+    other: 'Höchstens {value} Zeichen.',
+  },
   'gallery.publish.showDates': 'Reisedaten einschließen',
   'gallery.publish.preview': 'Geteilte Inhalte ansehen',
   'gallery.publish.confirm': 'Diese Vorschau bestätigen',

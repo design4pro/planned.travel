@@ -62,6 +62,13 @@ const messages = {
   'gallery.publish.title': 'Предпросмотр галереи',
   'gallery.publish.publicTitle': 'Публичное название',
   'gallery.publish.attribution': 'Отображаемое имя',
+  /** `{value}` is the inclusive maximum; `count` picks the branch. */
+  'gallery.publish.maxLength': {
+    one: 'До {value} символа.',
+    few: 'До {value} символов.',
+    many: 'До {value} символов.',
+    other: 'До {value} символа.',
+  },
   'gallery.publish.showDates': 'Включить даты поездки',
   'gallery.publish.preview': 'Посмотреть данные для публикации',
   'gallery.publish.confirm': 'Подтвердить этот предпросмотр',
