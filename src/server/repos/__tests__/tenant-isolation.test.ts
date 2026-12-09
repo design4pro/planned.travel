@@ -208,6 +208,7 @@ import {
   seedStarterCategories,
   deleteListCategory,
   renameListCategory,
+  setCategoryAssignees,
   reorderListItems,
   requireTripItems,
   updateListItem,
@@ -2074,6 +2075,16 @@ describe('tenant isolation', () => {
           renameListCategory(scope, second.id, alpha.listCategoryId, 'Mine'),
         () =>
           renameListCategory(scope, alpha.tripId, beta.listCategoryId, 'Mine'),
+        // A group's people: a group of another trip, the wrong trip for the group, another workspace.
+        () => setCategoryAssignees(scope, alpha.tripId, group.id, []),
+        () =>
+          setCategoryAssignees(scope, second.id, alpha.listCategoryId, [
+            alpha.tenant.ownerUserId,
+          ]),
+        () =>
+          setCategoryAssignees(scope, alpha.tripId, beta.listCategoryId, [
+            alpha.tenant.ownerUserId,
+          ]),
         () => deleteListCategory(scope, alpha.tripId, group.id),
         () => deleteListCategory(scope, second.id, alpha.listCategoryId),
         () => deleteListCategory(scope, alpha.tripId, beta.listCategoryId),
@@ -2139,6 +2150,28 @@ describe('tenant isolation', () => {
 
     // These writers address a row by id alone, so each attempt is the sequence the server function
     // runs: tie the id to the authorised trip, then write.
+    it('rejects, rather than drops, a member of another trip of the workspace as a group’s person', async () => {
+      const scope = alpha.tenant.scope
+      const second = await createTrip(scope, { title: 'Second trip' })
+      const traveller = await alpha.tenant.addUser('Only on the second trip')
+      await addTripMember(scope, {
+        tripId: second.id,
+        userId: traveller,
+        role: 'editor',
+      })
+      const before = await packingCategoryMembersRepository.findMany(scope)
+      const error = await captureError(() =>
+        setCategoryAssignees(scope, alpha.tripId, alpha.listCategoryId, [
+          alpha.tenant.ownerUserId,
+          traveller,
+        ]),
+      )
+      expect(error).toBeInstanceOf(RepositoryError)
+      expect(await packingCategoryMembersRepository.findMany(scope)).toEqual(
+        before,
+      )
+    })
+
     it('leaves the stored rows alone on update, delete, reset, item delete and tick', async () => {
       const scope = alpha.tenant.scope
       const second = await createTrip(scope, { title: 'Second trip' })

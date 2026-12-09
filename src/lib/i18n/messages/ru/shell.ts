@@ -239,6 +239,10 @@ const messages = {
   'notification.expense.settled.body': 'Баланс в поездке {tripTitle} закрыт.',
   'notification.list.assigned.title': 'Задача от {actorName}',
   'notification.list.assigned.body': '{title} в поездке {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} просит вас собрать «{categoryName}»',
+  'notification.list.category_assigned.body':
+    'В списке {listName} для {tripTitle}.',
   'notification.collab.message.title':
     'Новое сообщение от {actorName} в {tripTitle}',
   'notification.collab.message.body': '«{preview}»',

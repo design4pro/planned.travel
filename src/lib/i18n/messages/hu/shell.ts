@@ -225,6 +225,10 @@ const messages = {
     'Az egyenleg ki van fizetve ebben az utazásban: {tripTitle}.',
   'notification.list.assigned.title': '{actorName} Önhöz rendelt egy tételt',
   'notification.list.assigned.body': '{title} — utazás: {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} megkérte, hogy pakolja be: {categoryName}',
+  'notification.list.category_assigned.body':
+    'A(z) {listName} listán, {tripTitle}.',
   'notification.collab.message.title':
     '{actorName} írt ebben az utazásban: {tripTitle}',
   'notification.collab.message.body': '„{preview}”',

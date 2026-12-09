@@ -528,7 +528,16 @@ const messages = {
   'lists.group.legacy.action': 'グループにする',
   'lists.group.legacy.actionAria': '{list}の見出しをグループにする',
   'lists.group.legacy.done':
-    '名前の変更や削除、折りたたみ、グループ間の項目の移動ができるようになりました。',
+    '名前の変更や削除、折りたたみ、グループ間の項目の移動、担当者の指定ができるようになりました。',
+  'lists.group.people.title': '担当する人',
+  'lists.group.people.done': '完了',
+  'lists.group.peopleAria': '{name}の担当を選択（現在：{people}）',
+  'lists.group.peopleNone': 'まだ誰もいません',
+  'lists.group.toast.peopleSaved': '{name}の担当を保存しました',
+  'lists.group.toast.peopleFailed':
+    '担当を保存できませんでした。変更はありません。',
+  'lists.group.toast.peopleFailedBody':
+    '少し待ってからもう一度お試しください。',
   'lists.group.legacy.ceiling':
     'すでにあるグループと合わせると、上限の{max}個を超えます。',
   'lists.group.legacy.failed':

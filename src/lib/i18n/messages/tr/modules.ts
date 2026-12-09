@@ -536,7 +536,17 @@ const messages = {
   'lists.group.legacy.actionAria':
     '{list} listesindeki başlıkları gruba dönüştür',
   'lists.group.legacy.done':
-    'Artık onları yeniden adlandırabilir, silebilir, daraltabilir ve aralarında öğe taşıyabilirsiniz.',
+    'Artık onları yeniden adlandırabilir, silebilir, daraltabilir, aralarında öğe taşıyabilir ve kimin hazırlayacağını belirleyebilirsiniz.',
+  'lists.group.people.title': 'Kim hazırlıyor',
+  'lists.group.people.done': 'Tamam',
+  'lists.group.peopleAria':
+    '{name} grubunu kimin hazırlayacağını seçin, şu an: {people}',
+  'lists.group.peopleNone': 'Henüz kimse yok',
+  'lists.group.toast.peopleSaved':
+    '{name} grubunu kimin hazırladığı kaydedildi',
+  'lists.group.toast.peopleFailed':
+    'Kimin hazırladığı kaydedilemedi. Hiçbir şey değişmedi.',
+  'lists.group.toast.peopleFailedBody': 'Biraz sonra yeniden deneyin.',
   'lists.group.legacy.ceiling':
     'Mevcut gruplarla birlikte {max} grupluk sınırı aşarlar.',
   'lists.group.legacy.failed':

@@ -17,6 +17,7 @@ import {
   count,
   desc,
   eq,
+  inArray,
   isNotNull,
   isNull,
   ne,
@@ -48,7 +49,7 @@ import {
 import { allOf, createTenantRepository, tenantFilter } from './base'
 import { boundParametersPerRow, chunkFor, runBatch } from './batch'
 import { NotFoundError, RepositoryError } from './context'
-import { registerTripCopier, requireTrip } from './trips'
+import { listTripMembers, registerTripCopier, requireTrip } from './trips'
 import {
   colourSchema,
   dateSchema,
@@ -711,6 +712,129 @@ export async function renameListCategory(
       ),
   ])
   return { ...category, name: trimmed }
+}
+
+/** The most people one group can be for. */
+export const CATEGORY_ASSIGNEES_MAX = 50
+
+/** One sentence for every refused id: it never says whether the id exists in the workspace. */
+const ASSIGNEE_REFUSAL = 'Choose people who are on this trip'
+
+/**
+ * Says who a group is for: the stored people are replaced in one batch and the ids that were
+ * **added** come back, so the caller notifies exactly those and no diff is re-derived at the call
+ * site. The group is tied to the authorised trip before the membership is read; an empty
+ * membership is "not your trip"; any id that is not a member of that trip rejects the whole call
+ * (a silently dropped person is indistinguishable from a saved one). Ids are de-duplicated and
+ * capped at {@link CATEGORY_ASSIGNEES_MAX}. Guests are not assignable here.
+ */
+export async function setCategoryAssignees(
+  scope: TenantScope,
+  tripId: string,
+  categoryId: string,
+  userIds: ReadonlyArray<string>,
+): Promise<Array<string>> {
+  await requireCategoryForTrip(scope, tripId, categoryId)
+  const wanted = [...new Set(userIds.map((id) => idSchema.parse(id)))]
+  const members = new Set(
+    (await listTripMembers(scope, tripId)).map((row) => row.userId),
+  )
+  if (members.size === 0) {
+    throw new NotFoundError('list category', categoryId)
+  }
+  if (
+    wanted.length > CATEGORY_ASSIGNEES_MAX ||
+    wanted.some((id) => !members.has(id))
+  ) {
+    throw new RepositoryError(ASSIGNEE_REFUSAL, 'INVALID')
+  }
+
+  const current = await scope.db
+    .select({ userId: packingCategoryMembers.userId })
+    .from(packingCategoryMembers)
+    .where(
+      tenantFilter(
+        scope,
+        packingCategoryMembers,
+        eq(packingCategoryMembers.categoryId, categoryId),
+      ),
+    )
+  const before = new Set(current.map((row) => row.userId))
+  const added = wanted.filter((id) => !before.has(id))
+
+  const statements: Array<BatchStatement> = [
+    scope.db
+      .delete(packingCategoryMembers)
+      .where(
+        tenantFilter(
+          scope,
+          packingCategoryMembers,
+          eq(packingCategoryMembers.categoryId, categoryId),
+        ),
+      ),
+  ]
+  if (wanted.length > 0) {
+    statements.push(
+      scope.db.insert(packingCategoryMembers).values(
+        wanted.map((userId) => ({
+          organizationId: scope.ctx.organizationId,
+          categoryId,
+          userId,
+        })),
+      ),
+    )
+  }
+  await runBatch(scope, statements)
+  return added
+}
+
+/**
+ * The people each group of a trip is for, by group id. Only people who are still on the trip are
+ * shown: a stale row of someone who left is harmless and comes back if they rejoin, until the
+ * group's people are next saved.
+ */
+export async function listCategoryAssignees(
+  scope: TenantScope,
+  tripId: string,
+): Promise<Map<string, Array<string>>> {
+  const groups = await listTripCategories(scope, tripId)
+  const result = new Map<string, Array<string>>()
+  if (groups.length === 0) {
+    return result
+  }
+  const members = new Set(
+    (await listTripMembers(scope, tripId)).map((row) => row.userId),
+  )
+  const rows = await scope.db
+    .select({
+      categoryId: packingCategoryMembers.categoryId,
+      userId: packingCategoryMembers.userId,
+    })
+    .from(packingCategoryMembers)
+    .where(
+      tenantFilter(
+        scope,
+        packingCategoryMembers,
+        inArray(
+          packingCategoryMembers.categoryId,
+          groups.map((group) => group.id),
+        ),
+      ),
+    )
+    .orderBy(
+      asc(packingCategoryMembers.createdAt),
+      asc(packingCategoryMembers.id),
+    )
+  for (const row of rows) {
+    // A person whose account is gone keeps no user id; there is nobody to show.
+    if (row.userId !== null && members.has(row.userId)) {
+      result.set(row.categoryId, [
+        ...(result.get(row.categoryId) ?? []),
+        row.userId,
+      ])
+    }
+  }
+  return result
 }
 
 /**

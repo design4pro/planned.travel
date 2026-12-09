@@ -219,6 +219,10 @@ const messages = {
     'Tagihan pada {tripTitle} sudah dibayar.',
   'notification.list.assigned.title': '{actorName} memberi Anda satu tugas',
   'notification.list.assigned.body': '{title} pada {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} memintamu mengemas {categoryName}',
+  'notification.list.category_assigned.body':
+    'Di {listName} untuk {tripTitle}.',
   'notification.collab.message.title': '{actorName} menulis di {tripTitle}',
   'notification.collab.message.body': '“{preview}”',
   'notification.collab.poll.title': 'Ada jajak pendapat di {tripTitle}',

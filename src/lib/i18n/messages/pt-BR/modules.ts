@@ -552,7 +552,15 @@ const messages = {
   'lists.group.legacy.action': 'Transformar em grupos',
   'lists.group.legacy.actionAria': 'Transformar em grupos os títulos de {list}',
   'lists.group.legacy.done':
-    'Agora você pode renomeá-los, excluí-los, recolhê-los e mover itens entre eles.',
+    'Agora você pode renomeá-los, excluí-los, recolhê-los, mover itens entre eles e dizer quem os arruma.',
+  'lists.group.people.title': 'Quem arruma',
+  'lists.group.people.done': 'Concluir',
+  'lists.group.peopleAria': 'Escolha quem arruma {name}, agora: {people}',
+  'lists.group.peopleNone': 'Ninguém ainda',
+  'lists.group.toast.peopleSaved': 'Salvo quem arruma {name}',
+  'lists.group.toast.peopleFailed':
+    'Não foi possível salvar quem arruma. Nada mudou.',
+  'lists.group.toast.peopleFailedBody': 'Tente de novo daqui a pouco.',
   'lists.group.legacy.ceiling':
     'Junto com os grupos já existentes, eles passariam do limite de {max} grupos.',
   'lists.group.legacy.failed': 'Os títulos não foram convertidos. Nada mudou.',

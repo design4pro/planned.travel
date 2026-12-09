@@ -555,7 +555,15 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Converteix en grups els encapçalaments de {list}',
   'lists.group.legacy.done':
-    'Ara en podeu canviar el nom, suprimir-los, plegar-los i moure elements entre ells.',
+    'Ara en podeu canviar el nom, suprimir-los, plegar-los, moure elements entre ells i dir qui els fa la maleta.',
+  'lists.group.people.title': 'Qui ho fa',
+  'lists.group.people.done': 'Fet',
+  'lists.group.peopleAria': 'Trieu qui fa {name}, ara: {people}',
+  'lists.group.peopleNone': 'Ningú encara',
+  'lists.group.toast.peopleSaved': 'S’ha desat qui fa {name}',
+  'lists.group.toast.peopleFailed':
+    'No s’ha desat qui ho fa. No ha canviat res.',
+  'lists.group.toast.peopleFailedBody': 'Torna-ho a provar d’aquí a un moment.',
   'lists.group.legacy.ceiling':
     'Amb els grups que ja hi ha, aquests superarien el límit de {max} grups.',
   'lists.group.legacy.failed':

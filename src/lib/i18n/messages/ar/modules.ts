@@ -555,7 +555,14 @@ const messages = {
   'lists.group.legacy.action': 'حوّلها إلى مجموعات',
   'lists.group.legacy.actionAria': 'تحويل العناوين في {list} إلى مجموعات',
   'lists.group.legacy.done':
-    'يمكنك الآن إعادة تسميتها وحذفها وطيّها ونقل العناصر بينها.',
+    'يمكنك الآن إعادة تسميتها وحذفها وطيّها ونقل العناصر بينها وتحديد من يحزمها.',
+  'lists.group.people.title': 'من يحزمها',
+  'lists.group.people.done': 'تم',
+  'lists.group.peopleAria': 'اختر من يحزم {name}، الآن: {people}',
+  'lists.group.peopleNone': 'لا أحد بعد',
+  'lists.group.toast.peopleSaved': 'تم حفظ من يحزم {name}',
+  'lists.group.toast.peopleFailed': 'لم يُحفظ من يحزمها. لم يتغيّر شيء.',
+  'lists.group.toast.peopleFailedBody': 'حاوِل مرة أخرى بعد قليل.',
   'lists.group.legacy.ceiling':
     'مع المجموعات الموجودة هنا ستتجاوز هذه العناوين حدّ {max} مجموعة.',
   'lists.group.legacy.failed': 'لم تُحوَّل العناوين. لم يتغيّر شيء.',

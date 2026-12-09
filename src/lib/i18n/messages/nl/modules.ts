@@ -544,7 +544,15 @@ const messages = {
   'lists.group.legacy.action': 'Maak er groepen van',
   'lists.group.legacy.actionAria': 'Maak groepen van de kopjes in {list}',
   'lists.group.legacy.done':
-    'Nu kun je ze hernoemen, verwijderen, inklappen en items ertussen verplaatsen.',
+    'Nu kun je ze hernoemen, verwijderen, inklappen, items ertussen verplaatsen en aangeven wie ze inpakt.',
+  'lists.group.people.title': 'Wie pakt het in',
+  'lists.group.people.done': 'Klaar',
+  'lists.group.peopleAria': 'Kies wie {name} inpakt, nu: {people}',
+  'lists.group.peopleNone': 'Nog niemand',
+  'lists.group.toast.peopleSaved': 'Opgeslagen wie {name} inpakt',
+  'lists.group.toast.peopleFailed':
+    'Wie het inpakt is niet opgeslagen. Er is niets veranderd.',
+  'lists.group.toast.peopleFailedBody': 'Probeer het zo nog eens.',
   'lists.group.legacy.ceiling':
     'Samen met de groepen die er al zijn, zouden deze de limiet van {max} groepen overschrijden.',
   'lists.group.legacy.failed':

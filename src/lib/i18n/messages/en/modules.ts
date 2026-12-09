@@ -675,7 +675,15 @@ const messages = {
   'lists.group.legacy.action': 'Make them groups',
   'lists.group.legacy.actionAria': 'Make the headings in {list} groups',
   'lists.group.legacy.done':
-    'Now you can rename them, delete them, fold them and move items between them.',
+    'Now you can rename them, delete them, fold them, move items between them and say who packs them.',
+  'lists.group.people.title': 'Who packs it',
+  'lists.group.people.done': 'Done',
+  'lists.group.peopleAria': 'Choose who packs {name}, now: {people}',
+  'lists.group.peopleNone': 'Nobody yet',
+  'lists.group.toast.peopleSaved': 'Saved who packs {name}',
+  'lists.group.toast.peopleFailed':
+    'Who packs it did not save. Nothing changed.',
+  'lists.group.toast.peopleFailedBody': 'Try again in a moment.',
   'lists.group.legacy.ceiling':
     'Together with the groups already here these would pass the limit of {max} groups.',
   'lists.group.legacy.failed':

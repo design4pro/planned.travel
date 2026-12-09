@@ -536,7 +536,16 @@ const messages = {
   'lists.group.legacy.action': 'Jadikan grup',
   'lists.group.legacy.actionAria': 'Jadikan grup judul-judul di {list}',
   'lists.group.legacy.done':
-    'Sekarang Anda bisa mengganti nama, menghapus, melipat, dan memindahkan barang di antaranya.',
+    'Sekarang Anda bisa mengganti nama, menghapus, melipat, memindahkan barang di antaranya, dan menentukan siapa yang mengemasnya.',
+  'lists.group.people.title': 'Siapa yang mengemas',
+  'lists.group.people.done': 'Selesai',
+  'lists.group.peopleAria':
+    'Pilih siapa yang mengemas {name}, saat ini: {people}',
+  'lists.group.peopleNone': 'Belum ada',
+  'lists.group.toast.peopleSaved': 'Tersimpan siapa yang mengemas {name}',
+  'lists.group.toast.peopleFailed':
+    'Siapa yang mengemas tidak tersimpan. Tidak ada yang berubah.',
+  'lists.group.toast.peopleFailedBody': 'Coba lagi sebentar lagi.',
   'lists.group.legacy.ceiling':
     'Bersama grup yang sudah ada, ini akan melewati batas {max} grup.',
   'lists.group.legacy.failed':

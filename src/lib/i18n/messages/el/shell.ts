@@ -218,6 +218,10 @@ const messages = {
   'notification.expense.settled.body': 'Το υπόλοιπο στο {tripTitle} πληρώθηκε.',
   'notification.list.assigned.title': '{actorName} σας ανέθεσε ένα στοιχείο',
   'notification.list.assigned.body': '{title} στο {tripTitle}.',
+  'notification.list.category_assigned.title':
+    'Ο/Η {actorName} σου ζήτησε να πακετάρεις «{categoryName}»',
+  'notification.list.category_assigned.body':
+    'Στη λίστα {listName} για {tripTitle}.',
   'notification.collab.message.title': '{actorName} έγραψε στο {tripTitle}',
   'notification.collab.message.body': '«{preview}»',
   'notification.collab.poll.title': 'Άνοιξε ψηφοφορία στο {tripTitle}',

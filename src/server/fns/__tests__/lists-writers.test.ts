@@ -30,12 +30,19 @@ import type { TenantScope } from '#/server/repos'
 const stubs = vi.hoisted(() => ({
   scope: undefined as TenantScope | undefined,
   mirror: vi.fn(async (): Promise<void> => undefined),
+  dispatch: vi.fn(async (): Promise<unknown> => ({})),
+}))
+
+/** The shared dispatch, with its structural deps filled by a stub (a remote this repo owns). */
+vi.mock('#/server/notifications/dispatch', () => ({
+  dispatchQuietly: stubs.dispatch,
 }))
 
 /** `../context` imports `cloudflare:workers`. */
 vi.mock('../context', () => ({
   appScope: async () => stubs.scope,
   mirrorToRoom: stubs.mirror,
+  notificationDeps: () => ({ queue: null, appUrl: 'https://example.test' }),
   patch: (entity: string, id: string, data: object) => ({ entity, id, data }),
   tombstone: () => ({}),
   orNull: (value: string) => (value.trim() === '' ? null : value.trim()),
@@ -119,6 +126,11 @@ const payloads: Record<string, (target: Target) => object> = {
     name: 'Renamed',
   }),
   deleteListCategoryFn: ({ tripId, categoryId }) => ({ tripId, categoryId }),
+  setCategoryAssigneesFn: ({ tripId, categoryId }) => ({
+    tripId,
+    categoryId,
+    userIds: [],
+  }),
   adoptListCategoriesFn: ({ tripId, listId }) => ({ tripId, listId }),
   seedStarterSetFn: ({ tripId, starterListId }) => ({
     tripId,
@@ -147,6 +159,9 @@ const payloads: Record<string, (target: Target) => object> = {
 }
 
 let owner: TenantScope
+let ownerId: string
+let editorId: string
+let viewerId: string
 let editor: TenantScope
 let viewer: TenantScope
 /** A trip the editor and the viewer are on. */
@@ -216,13 +231,16 @@ async function expectRefused(
 
 beforeEach(async () => {
   stubs.mirror.mockClear()
+  stubs.dispatch.mockReset()
+  stubs.dispatch.mockResolvedValue({})
   const harness = await createHarness()
   const tenant = await harness.seedTenant('list-writers')
   owner = tenant.scope
   mine = await seedTrip('Mine')
   other = await seedTrip('Other')
-  const editorId = await tenant.addUser('An editor')
-  const viewerId = await tenant.addUser('A viewer')
+  ownerId = tenant.ownerUserId
+  editorId = await tenant.addUser('An editor')
+  viewerId = await tenant.addUser('A viewer')
   await addTripMember(owner, {
     tripId: mine.tripId,
     userId: editorId,
@@ -469,5 +487,68 @@ describe('list writers', () => {
         NotFoundError,
       )
     }
+  })
+})
+
+describe('setCategoryAssigneesFn', () => {
+  const call = (userIds: Array<string>) => {
+    stubs.scope = editor
+    return fns.setCategoryAssigneesFn({
+      data: { tripId: mine.tripId, categoryId: mine.categoryId, userIds },
+    })
+  }
+
+  it('notifies exactly the people it added, once, with names and no email', async () => {
+    await call([ownerId, viewerId])
+    expect(stubs.dispatch).toHaveBeenCalledTimes(1)
+    const [, event] = stubs.dispatch.mock.calls[0] as unknown as [
+      unknown,
+      Record<string, unknown>,
+    ]
+    expect(event).toMatchObject({
+      kind: 'list.assigned',
+      tripId: mine.tripId,
+      entityType: 'packing-category',
+      entityId: mine.categoryId,
+      actorUserId: editorId,
+      titleKey: 'list.category_assigned',
+      bodyKey: 'list.category_assigned',
+      audienceUserIds: [ownerId, viewerId],
+      titleParams: { categoryName: 'Seeded' },
+      bodyParams: { categoryName: 'Seeded', tripTitle: 'Mine' },
+      actionUrl: `/trips/${mine.tripId}/lists`,
+    })
+    expect(stubs.mirror).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not notify again for people who were already there', async () => {
+    await call([ownerId])
+    stubs.dispatch.mockClear()
+    await call([ownerId, viewerId])
+    const [, event] = stubs.dispatch.mock.calls[0] as unknown as [
+      unknown,
+      { audienceUserIds: Array<string> },
+    ]
+    expect(event.audienceUserIds).toEqual([viewerId])
+  })
+
+  it('sends nothing when nobody was added', async () => {
+    await call([])
+    expect(stubs.dispatch).not.toHaveBeenCalled()
+  })
+
+  it('refuses a non-member with one sentence and notifies nobody', async () => {
+    const error = await captureError(() => call(['someone-else']))
+    expect(error).toBeInstanceOf(RepositoryError)
+    expect(stubs.dispatch).not.toHaveBeenCalled()
+    expect(stubs.mirror).not.toHaveBeenCalled()
+  })
+
+  it('saves even when the dispatch fails', async () => {
+    stubs.dispatch.mockResolvedValue(null)
+    expect(await call([ownerId])).toEqual({
+      categoryId: mine.categoryId,
+      added: 1,
+    })
   })
 })

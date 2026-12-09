@@ -236,6 +236,10 @@ const messages = {
     'Zůstatek u cesty {tripTitle} je zaplacený.',
   'notification.list.assigned.title': 'Úkol od {actorName}',
   'notification.list.assigned.body': '{title} u cesty {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} vás požádal(a), abyste zabalil(a) {categoryName}',
+  'notification.list.category_assigned.body':
+    'V seznamu {listName} pro {tripTitle}.',
   'notification.collab.message.title':
     'Nová zpráva od {actorName} v {tripTitle}',
   'notification.collab.message.body': '„{preview}“',

@@ -223,6 +223,10 @@ const messages = {
     'Khoản còn lại trong {tripTitle} đã được trả.',
   'notification.list.assigned.title': '{actorName} giao cho bạn một việc',
   'notification.list.assigned.body': '{title} trong {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} nhờ bạn chuẩn bị {categoryName}',
+  'notification.list.category_assigned.body':
+    'Trong {listName} của {tripTitle}.',
   'notification.collab.message.title': '{actorName} vừa nhắn trong {tripTitle}',
   'notification.collab.message.body': '“{preview}”',
   'notification.collab.poll.title': 'Có một cuộc bình chọn trong {tripTitle}',

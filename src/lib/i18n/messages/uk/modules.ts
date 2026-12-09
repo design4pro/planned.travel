@@ -555,7 +555,15 @@ const messages = {
   'lists.group.legacy.action': 'Зробити їх групами',
   'lists.group.legacy.actionAria': 'Зробити групами заголовки списку {list}',
   'lists.group.legacy.done':
-    'Тепер їх можна перейменовувати, видаляти, згортати й переміщати між ними позиції.',
+    'Тепер їх можна перейменовувати, видаляти, згортати, переміщати між ними позиції та вказувати, хто їх збирає.',
+  'lists.group.people.title': 'Хто збирає',
+  'lists.group.people.done': 'Готово',
+  'lists.group.peopleAria': 'Виберіть, хто збирає «{name}», зараз: {people}',
+  'lists.group.peopleNone': 'Поки нікого',
+  'lists.group.toast.peopleSaved': 'Збережено, хто збирає «{name}»',
+  'lists.group.toast.peopleFailed':
+    'Не вдалося зберегти, хто збирає. Нічого не змінилося.',
+  'lists.group.toast.peopleFailedBody': 'Спробуйте ще раз трохи згодом.',
   'lists.group.legacy.ceiling':
     'Разом із наявними групами вони перевищили б ліміт у {max} груп.',
   'lists.group.legacy.failed':

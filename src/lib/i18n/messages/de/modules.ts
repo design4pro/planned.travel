@@ -554,7 +554,15 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Überschriften in {list} in Gruppen umwandeln',
   'lists.group.legacy.done':
-    'Jetzt kannst du sie umbenennen, löschen, einklappen und Einträge zwischen ihnen verschieben.',
+    'Jetzt kannst du sie umbenennen, löschen, einklappen, Einträge zwischen ihnen verschieben und festlegen, wer sie packt.',
+  'lists.group.people.title': 'Wer packt',
+  'lists.group.people.done': 'Fertig',
+  'lists.group.peopleAria': 'Wähle, wer {name} packt, aktuell: {people}',
+  'lists.group.peopleNone': 'Noch niemand',
+  'lists.group.toast.peopleSaved': 'Gespeichert, wer {name} packt',
+  'lists.group.toast.peopleFailed':
+    'Wer packt, wurde nicht gespeichert. Nichts hat sich geändert.',
+  'lists.group.toast.peopleFailedBody': 'Versuch es gleich noch einmal.',
   'lists.group.legacy.ceiling':
     'Zusammen mit den vorhandenen Gruppen würden diese die Grenze von {max} Gruppen überschreiten.',
   'lists.group.legacy.failed':

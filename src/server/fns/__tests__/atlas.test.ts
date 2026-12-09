@@ -1445,7 +1445,6 @@ describe('region cascade workspace boundary', () => {
   })
 })
 
-
 describe('visit correction boundary', () => {
   const patch = {
     countryCode: 'FR',
