@@ -69,6 +69,8 @@ const messages = {
   'combobox.search': '搜尋',
   'combobox.empty': '沒有符合的項目',
   'combobox.clear': '清除選擇',
+  'combobox.remove': '移除 {label}',
+  'combobox.removed': '已移除 {label}',
   'datePicker.placeholder': '挑一個日期',
   'datePicker.clear': '清除日期',
   'dateRange.placeholder': '選擇起迄日期',

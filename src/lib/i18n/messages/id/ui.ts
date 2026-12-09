@@ -67,6 +67,8 @@ const messages = {
   'combobox.search': 'Cari',
   'combobox.empty': 'Tidak ada yang cocok',
   'combobox.clear': 'Hapus pilihan',
+  'combobox.remove': 'Hapus {label}',
+  'combobox.removed': '{label} dihapus',
   'datePicker.placeholder': 'Pilih tanggal',
   'datePicker.clear': 'Hapus tanggal',
   'dateRange.placeholder': 'Pilih rentang',

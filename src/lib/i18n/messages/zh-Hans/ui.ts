@@ -68,6 +68,8 @@ const messages = {
   'combobox.search': '搜索',
   'combobox.empty': '没有匹配的结果',
   'combobox.clear': '清除所选',
+  'combobox.remove': '移除 {label}',
+  'combobox.removed': '已移除 {label}',
   'datePicker.placeholder': '选一个日期',
   'datePicker.clear': '清除日期',
   'dateRange.placeholder': '选择起止日期',

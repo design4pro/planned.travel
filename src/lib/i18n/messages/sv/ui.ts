@@ -85,6 +85,8 @@ const messages = {
   'combobox.search': 'Sök',
   'combobox.empty': 'Inga träffar',
   'combobox.clear': 'Rensa valet',
+  'combobox.remove': 'Ta bort {label}',
+  'combobox.removed': '{label} borttagen',
 
   /* --------------------------------------------------------- date picker */
   'datePicker.placeholder': 'Välj datum',
