@@ -1540,6 +1540,49 @@ const messages = {
   'collections.saveTo.saved': {
     other: 'Tersimpan di {count} koleksi.',
   },
+  'collections.bulk.region': 'Tempat terpilih',
+  'collections.bulk.selected': {
+    other: '{count} dipilih',
+  },
+  'collections.bulk.select': 'Pilih {name}',
+  'collections.bulk.cap': {
+    other: '{count} dipilih – batas maksimum untuk satu tindakan sekaligus.',
+  },
+  'collections.bulk.status': 'Atur status',
+  'collections.bulk.label': 'Tambah label',
+  'collections.bulk.noLabels': 'Belum ada label',
+  'collections.bulk.labelFull': {
+    other:
+      '{count} tempat sudah memiliki jumlah label maksimum. Tidak ada yang diubah.',
+  },
+  'collections.bulk.copy': 'Salin ke koleksi lain',
+  'collections.bulk.remove': 'Hapus',
+  'collections.bulk.clear': 'Hapus pilihan',
+  'collections.bulk.removeConfirm': {
+    other:
+      'Hapus {count} tempat dari koleksi ini? Tindakan ini tidak dapat dibatalkan.',
+  },
+  'collections.bulk.removeConfirmButton': 'Hapus',
+  'collections.bulk.removed': {
+    other: '{count} tempat dihapus.',
+  },
+  'collections.bulk.statusSet': {
+    other: 'Status {count} tempat diubah menjadi {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    other: '{label} ditambahkan ke {count} tempat.',
+  },
+  'collections.bulk.hiddenNow': {
+    other: '{count} tempat tidak lagi cocok dengan filter ini.',
+  },
+  'collections.bulk.removeFailed':
+    'Tempat-tempat ini tidak dapat dihapus. Tidak ada yang diubah. Anda dapat mencoba lagi.',
+  'collections.bulk.statusFailed':
+    'Status tidak dapat diubah. Tidak ada yang diubah. Anda dapat mencoba lagi.',
+  'collections.bulk.labelFailed':
+    'Label tidak dapat ditambahkan. Tidak ada yang diubah. Anda dapat mencoba lagi.',
+  'collections.bulk.unconfirmed':
+    'Hasilnya tidak dapat dikonfirmasi. Periksa koleksi sebelum mencoba lagi.',
   'collections.filtered.title': 'Tidak ada yang cocok dengan filter itu',
   'collections.filtered.body':
     'Coba status lain atau hapus label yang Anda gunakan untuk memfilter.',

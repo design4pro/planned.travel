@@ -1581,6 +1581,57 @@ const messages = {
     one: 'Sparad i {count} samling.',
     other: 'Sparad i {count} samlingar.',
   },
+  'collections.bulk.region': 'Valda platser',
+  'collections.bulk.selected': {
+    one: '{count} vald',
+    other: '{count} valda',
+  },
+  'collections.bulk.select': 'Välj {name}',
+  'collections.bulk.cap': {
+    one: '{count} vald – det mesta du kan hantera på en gång.',
+    other: '{count} valda – det mesta du kan hantera på en gång.',
+  },
+  'collections.bulk.status': 'Ställ in status',
+  'collections.bulk.label': 'Lägg till etikett',
+  'collections.bulk.noLabels': 'Inga etiketter än',
+  'collections.bulk.labelFull': {
+    one: '{count} plats har redan det största antalet etiketter. Inget har ändrats.',
+    other:
+      '{count} platser har redan det största antalet etiketter. Inget har ändrats.',
+  },
+  'collections.bulk.copy': 'Kopiera till andra samlingar',
+  'collections.bulk.remove': 'Ta bort',
+  'collections.bulk.clear': 'Rensa markering',
+  'collections.bulk.removeConfirm': {
+    one: 'Ta bort {count} plats från den här samlingen? Det går inte att ångra.',
+    other:
+      'Ta bort {count} platser från den här samlingen? Det går inte att ångra.',
+  },
+  'collections.bulk.removeConfirmButton': 'Ta bort',
+  'collections.bulk.removed': {
+    one: '{count} plats borttagen.',
+    other: '{count} platser borttagna.',
+  },
+  'collections.bulk.statusSet': {
+    one: '{count} plats har fått status {status}.',
+    other: '{count} platser har fått status {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    one: '{label} har lagts till på {count} plats.',
+    other: '{label} har lagts till på {count} platser.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} plats matchar inte längre filtret.',
+    other: '{count} platser matchar inte längre filtret.',
+  },
+  'collections.bulk.removeFailed':
+    'Vi kunde inte ta bort platserna. Inget har ändrats. Du kan försöka igen.',
+  'collections.bulk.statusFailed':
+    'Vi kunde inte ändra statusen. Inget har ändrats. Du kan försöka igen.',
+  'collections.bulk.labelFailed':
+    'Vi kunde inte lägga till etiketten. Inget har ändrats. Du kan försöka igen.',
+  'collections.bulk.unconfirmed':
+    'Vi kunde inte bekräfta resultatet. Kontrollera samlingen innan du försöker igen.',
   'collections.filtered.title': 'Inget matchar det filtret',
   'collections.filtered.body':
     'Välj en annan status eller ta bort etiketterna du filtrerar på.',

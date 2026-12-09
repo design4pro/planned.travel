@@ -1668,6 +1668,64 @@ const messages = {
     many: 'Desat en {count} col·leccions.',
     other: 'Desat en {count} col·leccions.',
   },
+  'collections.bulk.region': 'Llocs seleccionats',
+  'collections.bulk.selected': {
+    one: '{count} seleccionat',
+    many: '{count} seleccionats',
+    other: '{count} seleccionats',
+  },
+  'collections.bulk.select': 'Selecciona {name}',
+  'collections.bulk.cap': {
+    one: '{count} seleccionat: és el màxim amb què pots actuar alhora.',
+    many: '{count} seleccionats: és el màxim amb què pots actuar alhora.',
+    other: '{count} seleccionats: és el màxim amb què pots actuar alhora.',
+  },
+  'collections.bulk.status': 'Defineix l’estat',
+  'collections.bulk.label': 'Afegeix una etiqueta',
+  'collections.bulk.noLabels': 'Encara no hi ha etiquetes',
+  'collections.bulk.labelFull': {
+    one: '{count} lloc ja té el màxim d’etiquetes. No s’ha canviat res.',
+    many: '{count} llocs ja tenen el màxim d’etiquetes. No s’ha canviat res.',
+    other: '{count} llocs ja tenen el màxim d’etiquetes. No s’ha canviat res.',
+  },
+  'collections.bulk.copy': 'Copia a altres col·leccions',
+  'collections.bulk.remove': 'Treu',
+  'collections.bulk.clear': 'Esborra la selecció',
+  'collections.bulk.removeConfirm': {
+    one: 'Vols treure {count} lloc d’aquesta col·lecció? Aquesta acció no es pot desfer.',
+    many: 'Vols treure {count} llocs d’aquesta col·lecció? Aquesta acció no es pot desfer.',
+    other:
+      'Vols treure {count} llocs d’aquesta col·lecció? Aquesta acció no es pot desfer.',
+  },
+  'collections.bulk.removeConfirmButton': 'Treu',
+  'collections.bulk.removed': {
+    one: '{count} lloc tret.',
+    many: '{count} llocs trets.',
+    other: '{count} llocs trets.',
+  },
+  'collections.bulk.statusSet': {
+    one: '{count} lloc amb l’estat {status}.',
+    many: '{count} llocs amb l’estat {status}.',
+    other: '{count} llocs amb l’estat {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    one: 'S’ha afegit {label} a {count} lloc.',
+    many: 'S’ha afegit {label} a {count} llocs.',
+    other: 'S’ha afegit {label} a {count} llocs.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} lloc ja no coincideix amb aquest filtre.',
+    many: '{count} llocs ja no coincideixen amb aquest filtre.',
+    other: '{count} llocs ja no coincideixen amb aquest filtre.',
+  },
+  'collections.bulk.removeFailed':
+    'No hem pogut treure aquests llocs. No s’ha canviat res. Pots tornar-ho a provar.',
+  'collections.bulk.statusFailed':
+    'No hem pogut canviar l’estat. No s’ha canviat res. Pots tornar-ho a provar.',
+  'collections.bulk.labelFailed':
+    'No hem pogut afegir l’etiqueta. No s’ha canviat res. Pots tornar-ho a provar.',
+  'collections.bulk.unconfirmed':
+    'No hem pogut confirmar el resultat. Revisa la col·lecció abans de tornar-ho a provar.',
   'collections.filtered.title': 'Res no coincideix amb aquest filtre',
   'collections.filtered.body':
     'Prova un altre estat o treu les etiquetes per les quals filtres.',

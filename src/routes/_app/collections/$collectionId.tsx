@@ -11,6 +11,7 @@ import { CollectionMap } from '#/components/collections/collection-map'
 import { LoadMore } from '#/components/collections/load-more'
 import { CollectionExitGuard } from '#/components/collections/collection-exit-guard'
 import { PlaceSheet } from '#/components/collections/place-sheet'
+import { BulkBar } from '#/components/collections/bulk-bar'
 import { LabelManager } from '#/components/collections/label-manager'
 import { PlaceLabelsPicker } from '#/components/collections/place-labels-picker'
 import { StatusPicker } from '#/components/collections/status-picker'
@@ -40,6 +41,10 @@ import {
   loadTripOptionsFn,
   loadTripPlacesFn,
   savePlaceToCollectionsFn,
+  setPlacesStatusFn,
+  addLabelToPlacesFn,
+  copyPlacesFn,
+  deletePlacesFn,
 } from '../-server/collections'
 import { Bookmark, ChevronLeft, ExternalLink, MapPin, Tag } from 'lucide-react'
 import { z } from 'zod'
@@ -47,13 +52,23 @@ import { z } from 'zod'
 import { requireFound } from '#/lib/absence'
 import { sharingOf } from '#/lib/collections/sharing'
 import { MAX_LABELS_PER_COLLECTION } from '#/lib/collections/labels'
+import { MAX_BULK_PLACES } from '#/lib/collections/bulk'
+import {
+  EMPTY_SELECTION,
+  actionable,
+  atCap,
+  prune,
+  toggle,
+  without,
+} from '#/lib/collections/selection'
+import type { Selection } from '#/lib/collections/selection'
 import { useLocale, useTranslate } from '#/lib/i18n'
 import { useCountryNames } from '#/lib/atlas/country-names-context'
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
 import { NotFoundPanel } from '#/components/layout/not-found'
 import { PageHeader } from '#/components/layout/page-header'
-import { Button, Card, EmptyState } from '#/components/ui'
+import { Button, Card, Checkbox, EmptyState } from '#/components/ui'
 import { loadCollectionDetail, loadCollections } from '../-server/library'
 import type { SavedPlaceRow } from '../-server/library'
 import { countryFlag, formatMoneyMinor, formatNumber } from '../-lib/format'
@@ -153,6 +168,9 @@ function CollectionPage() {
     }>
   } | null>(null)
   const [startInEdit, setStartInEdit] = useState(false)
+  // The places chosen for a bulk action, and the checkbox toggled last (where focus returns).
+  const [selection, setSelection] = useState<Selection>(EMPTY_SELECTION)
+  const lastToggled = useRef<string | null>(null)
   const focusAfterLoad = useRef<string | null>(null)
   const showMore = useRef<HTMLButtonElement>(null)
   const addButton = useRef<HTMLButtonElement>(null)
@@ -214,6 +232,24 @@ function CollectionPage() {
       t('modules.collections.filtered.showing', { count: matchCount }),
     )
   }, [filter, matchCount, t])
+
+  // A filter change prunes the selection to what is still visible, and says what is left.
+  const visibleKey = visible.map((place) => place.id).join(',')
+  const selectionFilter = useRef(filter)
+  useEffect(() => {
+    const visibleIds = visible.map((place) => place.id)
+    const kept = prune(selection, visibleIds)
+    if (kept === selection) {
+      selectionFilter.current = filter
+      return
+    }
+    setSelection(kept)
+    if (selectionFilter.current !== filter && kept.length > 0) {
+      announce(t('modules.collections.bulk.selected', { count: kept.length }))
+    }
+    selectionFilter.current = filter
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visibleKey, filter])
 
   // At 360 px the bar scrolls sideways: bring the selection of an arriving URL into sight. A pill
   // the traveller just toggled has focus and must not move under their thumb.
@@ -457,6 +493,28 @@ function CollectionPage() {
   function manageLabels(opener: HTMLElement | null) {
     returnTo.current = opener
     setManaging(true)
+  }
+
+  const visibleIds = visible.map((place) => place.id)
+  const chosen = actionable(selection, visibleIds)
+  const selectionFull = atCap(selection)
+
+  function toggleSelected(id: string) {
+    lastToggled.current = id
+    setSelection((current) => toggle(current, id))
+  }
+
+  function clearSelection() {
+    setSelection(EMPTY_SELECTION)
+    const id = lastToggled.current
+    if (id === null) return
+    queueMicrotask(() =>
+      cards.current
+        ?.querySelector<HTMLElement>(
+          `[data-part="collection-place-select"][data-place-id="${CSS.escape(id)}"]`,
+        )
+        ?.focus(),
+    )
   }
 
   const countFor = (status: string): number =>
@@ -763,7 +821,29 @@ function CollectionPage() {
                       )}
                       <div className="flex min-w-0 flex-1 flex-col gap-2 p-5">
                         <div className="flex items-start justify-between gap-3">
-                          <h2 className="min-w-0 text-label font-semibold text-ink">
+                          <label
+                            className="relative z-10 grid min-size-6 shrink-0 place-items-center"
+                            aria-busy={undefined}
+                          >
+                            <Checkbox
+                              checked={selection.includes(place.id)}
+                              aria-label={t('modules.collections.bulk.select', {
+                                name: place.name,
+                              })}
+                              aria-disabled={
+                                selectionFull && !selection.includes(place.id)
+                              }
+                              aria-describedby={
+                                selectionFull && !selection.includes(place.id)
+                                  ? 'bulk-cap-reason'
+                                  : undefined
+                              }
+                              data-part="collection-place-select"
+                              data-place-id={place.id}
+                              onCheckedChange={() => toggleSelected(place.id)}
+                            />
+                          </label>
+                          <h2 className="min-w-0 flex-1 text-label font-semibold text-ink">
                             <button
                               type="button"
                               data-part="collection-place-open"
@@ -918,6 +998,13 @@ function CollectionPage() {
                 ))}
               </ul>
             )}
+            {selectionFull ? (
+              <p id="bulk-cap-reason" className="text-caption text-ink-3">
+                {t('modules.collections.bulk.cap', {
+                  count: MAX_BULK_PLACES,
+                })}
+              </p>
+            ) : null}
             {nextCursor === null ? null : (
               <LoadMore
                 ref={showMore}
@@ -928,6 +1015,75 @@ function CollectionPage() {
             )}
           </div>
         </div>
+
+        {chosen.length === 0 ? null : (
+          <BulkBar
+            count={chosen.length}
+            canManage={data.canManage}
+            labels={data.labels}
+            setStatus={(status) =>
+              setPlacesStatusFn({
+                data: { collectionPlaceIds: chosen, status },
+              })
+            }
+            addLabel={async (labelId) => {
+              const result = await addLabelToPlacesFn({
+                data: { collectionPlaceIds: chosen, labelId },
+              })
+              return result.ok
+                ? { ok: true }
+                : { ok: false, places: result.places }
+            }}
+            remove={() =>
+              deletePlacesFn({ data: { collectionPlaceIds: chosen } })
+            }
+            copy={{
+              load: async () => {
+                const lists = await loadPlaceListsFn({
+                  data: { collectionPlaceId: chosen[0]! },
+                })
+                return {
+                  collections: lists.collections.filter(
+                    (row) => row.id !== collectionId,
+                  ),
+                }
+              },
+              save: (collectionIds) =>
+                copyPlacesFn({
+                  data: { collectionPlaceIds: chosen, collectionIds },
+                }),
+              onSaved: () => void router.invalidate(),
+            }}
+            onStatusSet={(status) => {
+              if (search.status !== undefined && search.status !== status) {
+                announce(
+                  t('modules.collections.bulk.hiddenNow', {
+                    count: chosen.length,
+                  }),
+                )
+              }
+              void router.invalidate()
+            }}
+            onLabelAdded={() => void router.invalidate()}
+            onRemoved={() => {
+              const first = visible.findIndex((row) => chosen.includes(row.id))
+              const next =
+                visible.find(
+                  (row, index) => index > first && !chosen.includes(row.id),
+                ) ??
+                [...visible].reverse().find((row) => !chosen.includes(row.id))
+              setSelection((current) => without(current, chosen))
+              removal.current = {
+                removedId: chosen[0]!,
+                nextId: next?.id ?? null,
+              }
+              void router.invalidate()
+            }}
+            onClear={clearSelection}
+            onAnnounce={announce}
+            reread={() => router.invalidate()}
+          />
+        )}
 
         <Card>
           <div className="flex flex-wrap items-center justify-between gap-3">

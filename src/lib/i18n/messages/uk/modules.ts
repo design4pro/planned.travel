@@ -1703,6 +1703,72 @@ const messages = {
     many: 'Збережено в {count} колекцій.',
     other: 'Збережено в {count} колекції.',
   },
+  'collections.bulk.region': 'Вибрані місця',
+  'collections.bulk.selected': {
+    one: 'Вибрано: {count}',
+    few: 'Вибрано: {count}',
+    many: 'Вибрано: {count}',
+    other: 'Вибрано: {count}',
+  },
+  'collections.bulk.select': 'Вибрати {name}',
+  'collections.bulk.cap': {
+    one: 'Вибрано: {count} — це максимум для однієї дії.',
+    few: 'Вибрано: {count} — це максимум для однієї дії.',
+    many: 'Вибрано: {count} — це максимум для однієї дії.',
+    other: 'Вибрано: {count} — це максимум для однієї дії.',
+  },
+  'collections.bulk.status': 'Змінити статус',
+  'collections.bulk.label': 'Додати мітку',
+  'collections.bulk.noLabels': 'Міток ще немає',
+  'collections.bulk.labelFull': {
+    one: '{count} місце вже має максимальну кількість міток. Нічого не змінено.',
+    few: '{count} місця вже мають максимальну кількість міток. Нічого не змінено.',
+    many: '{count} місць уже мають максимальну кількість міток. Нічого не змінено.',
+    other:
+      '{count} місця вже мають максимальну кількість міток. Нічого не змінено.',
+  },
+  'collections.bulk.copy': 'Копіювати в інші колекції',
+  'collections.bulk.remove': 'Прибрати',
+  'collections.bulk.clear': 'Скасувати вибір',
+  'collections.bulk.removeConfirm': {
+    one: 'Прибрати {count} місце з цієї колекції? Цю дію не можна скасувати.',
+    few: 'Прибрати {count} місця з цієї колекції? Цю дію не можна скасувати.',
+    many: 'Прибрати {count} місць з цієї колекції? Цю дію не можна скасувати.',
+    other: 'Прибрати {count} місця з цієї колекції? Цю дію не можна скасувати.',
+  },
+  'collections.bulk.removeConfirmButton': 'Прибрати',
+  'collections.bulk.removed': {
+    one: '{count} місце прибрано.',
+    few: '{count} місця прибрано.',
+    many: '{count} місць прибрано.',
+    other: '{count} місця прибрано.',
+  },
+  'collections.bulk.statusSet': {
+    one: 'Для {count} місця встановлено статус {status}.',
+    few: 'Для {count} місць встановлено статус {status}.',
+    many: 'Для {count} місць встановлено статус {status}.',
+    other: 'Для {count} місця встановлено статус {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    one: 'Мітку {label} додано до {count} місця.',
+    few: 'Мітку {label} додано до {count} місць.',
+    many: 'Мітку {label} додано до {count} місць.',
+    other: 'Мітку {label} додано до {count} місця.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} місце більше не відповідає цьому фільтру.',
+    few: '{count} місця більше не відповідають цьому фільтру.',
+    many: '{count} місць більше не відповідають цьому фільтру.',
+    other: '{count} місця більше не відповідають цьому фільтру.',
+  },
+  'collections.bulk.removeFailed':
+    'Не вдалося прибрати ці місця. Нічого не змінено. Можна спробувати ще раз.',
+  'collections.bulk.statusFailed':
+    'Не вдалося змінити статус. Нічого не змінено. Можна спробувати ще раз.',
+  'collections.bulk.labelFailed':
+    'Не вдалося додати мітку. Нічого не змінено. Можна спробувати ще раз.',
+  'collections.bulk.unconfirmed':
+    'Не вдалося підтвердити результат. Перевірте колекцію, перш ніж пробувати ще раз.',
   'collections.filtered.title': 'Під цей фільтр нічого не підходить',
   'collections.filtered.body':
     'Виберіть інший статус або приберіть мітки, за якими фільтруєте.',

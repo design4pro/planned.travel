@@ -1841,6 +1841,189 @@ export async function deleteCollectionPlace(
   }
 }
 
+/* -------------------------------------------------------------------------------------------------
+ * Bulk writers (08-S9e)
+ *
+ * Each one resolves every id inside the caller's scope first (an unknown, foreign or unreadable id
+ * makes the whole call a `NotFoundError`), then submits chunked statements as ONE batch, so it
+ * changes every selected place or none. The tenant helpers execute at once and cannot go in a
+ * batch, so these use un-awaited builders, and every UPDATE and DELETE carries the tenant and the
+ * readable predicates in its own WHERE: a collection that went private between the lookup and the
+ * write must not take the write.
+ * ---------------------------------------------------------------------------------------------- */
+
+/** Ids per batched UPDATE or DELETE: the chunk, the organisation and the readable predicate stay under 100. */
+export const BULK_WRITE_CHUNK = 80
+
+const bulkIdsSchema = z
+  .array(idSchema)
+  .min(1)
+  .max(MAX_BULK_PLACES)
+  .transform((ids) => [...new Set(ids)])
+
+export const setPlacesStatusInput = z.strictObject({
+  ids: bulkIdsSchema,
+  status: statusSchema,
+})
+export type SetPlacesStatusInput = z.input<typeof setPlacesStatusInput>
+
+/** Sets the status of every named place, or of none. Returns how many changed. */
+export async function setCollectionPlacesStatus(
+  scope: TenantScope,
+  input: SetPlacesStatusInput,
+): Promise<{ updated: number }> {
+  const { ids, status } = setPlacesStatusInput.parse(input)
+  await requireSavedPlaces(scope, ids)
+  await runBatch(
+    scope,
+    chunked(ids, BULK_WRITE_CHUNK).map((chunk) =>
+      scope.db
+        .update(collectionPlaces)
+        .set({ status })
+        .where(
+          tenantFilter(
+            scope,
+            collectionPlaces,
+            inArray(collectionPlaces.id, chunk),
+            inReadableCollection(scope, collectionPlaces.collectionId),
+          ),
+        ),
+    ),
+  )
+  return { updated: ids.length }
+}
+
+/** Some selected places already hold the most labels a place may. */
+export class BulkLabelFullError extends RepositoryError {
+  readonly places: number
+  constructor(full: number) {
+    super(
+      `${full} places already hold ${MAX_LABELS_PER_PLACE} labels.`,
+      'LIMIT',
+    )
+    this.places = full
+  }
+}
+
+export const addLabelToPlacesInput = z.strictObject({
+  ids: bulkIdsSchema,
+  labelId: idSchema,
+})
+export type AddLabelToPlacesInput = z.input<typeof addLabelToPlacesInput>
+
+/**
+ * Adds one label to every named place. The label must belong to the collection of **every** place;
+ * the whole call is refused when any place would pass {@link MAX_LABELS_PER_PLACE}. Adding a label a
+ * place already holds is a no-op, so a repeat is idempotent. Returns how many places gained it.
+ */
+export async function addLabelToCollectionPlaces(
+  scope: TenantScope,
+  input: AddLabelToPlacesInput,
+): Promise<{ added: number }> {
+  const { ids, labelId } = addLabelToPlacesInput.parse(input)
+  const selected = await requireSavedPlaces(scope, ids)
+  const label = await collectionLabelsRepository.findOne(
+    scope,
+    allOf(
+      eq(collectionLabels.id, labelId),
+      inReadableCollection(scope, collectionLabels.collectionId),
+    ),
+  )
+  if (
+    label === null ||
+    selected.some((place) => place.collectionId !== label.collectionId)
+  ) {
+    throw new NotFoundError('collection label', labelId)
+  }
+
+  const held = new Map<string, Set<string>>()
+  for (const chunk of chunked(ids, BULK_WRITE_CHUNK)) {
+    for (const link of await collectionPlaceLabelsAccess.findMany(scope, {
+      where: inArray(collectionPlaceLabels.collectionPlaceId, chunk),
+    })) {
+      const labels = held.get(link.collectionPlaceId) ?? new Set<string>()
+      labels.add(link.labelId)
+      held.set(link.collectionPlaceId, labels)
+    }
+  }
+  const missing = ids.filter((id) => !held.get(id)?.has(labelId))
+  const full = missing.filter(
+    (id) => (held.get(id)?.size ?? 0) >= MAX_LABELS_PER_PLACE,
+  )
+  if (full.length > 0) {
+    throw new BulkLabelFullError(full.length)
+  }
+
+  const size = chunkFor(boundParametersPerRow(collectionPlaceLabels))
+  await runBatch(
+    scope,
+    chunked(missing, size).map((chunk) =>
+      scope.db
+        .insert(collectionPlaceLabels)
+        .values(
+          chunk.map((collectionPlaceId) => ({
+            organizationId: scope.ctx.organizationId,
+            collectionPlaceId,
+            labelId,
+          })),
+        )
+        .onConflictDoNothing(),
+    ),
+  )
+  return { added: missing.length }
+}
+
+export const deletePlacesInput = z.strictObject({ ids: bulkIdsSchema })
+export type DeletePlacesInput = z.input<typeof deletePlacesInput>
+
+/** What a bulk removal took out of one collection. */
+export interface RemovedFromCollection {
+  readonly collectionId: string
+  readonly count: number
+}
+
+/**
+ * Removes every named place, or none. The guard lives here, so no caller can skip it: every distinct
+ * collection of the ids must be one the caller owns (or administers) before any row is removed.
+ * Returns what was removed per collection, for the caller's audit entries.
+ */
+export async function deleteCollectionPlaces(
+  scope: TenantScope,
+  input: DeletePlacesInput,
+): Promise<Array<RemovedFromCollection>> {
+  const { ids } = deletePlacesInput.parse(input)
+  const selected = await requireSavedPlaces(scope, ids)
+  const perCollection = new Map<string, number>()
+  for (const place of selected) {
+    perCollection.set(
+      place.collectionId,
+      (perCollection.get(place.collectionId) ?? 0) + 1,
+    )
+  }
+  for (const collectionId of perCollection.keys()) {
+    await requireOwnedCollection(scope, collectionId)
+  }
+  await runBatch(
+    scope,
+    chunked(ids, BULK_WRITE_CHUNK).map((chunk) =>
+      scope.db
+        .delete(collectionPlaces)
+        .where(
+          tenantFilter(
+            scope,
+            collectionPlaces,
+            inArray(collectionPlaces.id, chunk),
+            inReadableCollection(scope, collectionPlaces.collectionId),
+          ),
+        ),
+    ),
+  )
+  return [...perCollection].map(([collectionId, removed]) => ({
+    collectionId,
+    count: removed,
+  }))
+}
+
 export async function createLabel(
   scope: TenantScope,
   input: CreateLabelInput,

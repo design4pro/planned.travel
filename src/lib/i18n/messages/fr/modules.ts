@@ -1689,6 +1689,65 @@ const messages = {
     many: 'Enregistré dans {count} collections.',
     other: 'Enregistré dans {count} collections.',
   },
+  'collections.bulk.region': 'Lieux sélectionnés',
+  'collections.bulk.selected': {
+    one: '{count} sélectionné',
+    many: '{count} sélectionnés',
+    other: '{count} sélectionnés',
+  },
+  'collections.bulk.select': 'Sélectionner {name}',
+  'collections.bulk.cap': {
+    one: '{count} sélectionné : c’est le maximum pour une action groupée.',
+    many: '{count} sélectionnés : c’est le maximum pour une action groupée.',
+    other: '{count} sélectionnés : c’est le maximum pour une action groupée.',
+  },
+  'collections.bulk.status': 'Définir le statut',
+  'collections.bulk.label': 'Ajouter une étiquette',
+  'collections.bulk.noLabels': 'Aucune étiquette pour le moment',
+  'collections.bulk.labelFull': {
+    one: '{count} lieu a déjà le nombre maximal d’étiquettes. Rien n’a été modifié.',
+    many: '{count} lieux ont déjà le nombre maximal d’étiquettes. Rien n’a été modifié.',
+    other:
+      '{count} lieux ont déjà le nombre maximal d’étiquettes. Rien n’a été modifié.',
+  },
+  'collections.bulk.copy': 'Copier dans d’autres collections',
+  'collections.bulk.remove': 'Retirer',
+  'collections.bulk.clear': 'Effacer la sélection',
+  'collections.bulk.removeConfirm': {
+    one: 'Retirer {count} lieu de cette collection ? Cette action est irréversible.',
+    many: 'Retirer {count} lieux de cette collection ? Cette action est irréversible.',
+    other:
+      'Retirer {count} lieux de cette collection ? Cette action est irréversible.',
+  },
+  'collections.bulk.removeConfirmButton': 'Retirer',
+  'collections.bulk.removed': {
+    one: '{count} lieu retiré.',
+    many: '{count} lieux retirés.',
+    other: '{count} lieux retirés.',
+  },
+  'collections.bulk.statusSet': {
+    one: 'Statut de {count} lieu défini sur {status}.',
+    many: 'Statut de {count} lieux défini sur {status}.',
+    other: 'Statut de {count} lieux défini sur {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    one: 'Étiquette ajoutée à {count} lieu : {label}.',
+    many: 'Étiquette ajoutée à {count} lieux : {label}.',
+    other: 'Étiquette ajoutée à {count} lieux : {label}.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} lieu ne correspond plus à ce filtre.',
+    many: '{count} lieux ne correspondent plus à ce filtre.',
+    other: '{count} lieux ne correspondent plus à ce filtre.',
+  },
+  'collections.bulk.removeFailed':
+    'Impossible de retirer ces lieux. Rien n’a été modifié. Vous pouvez réessayer.',
+  'collections.bulk.statusFailed':
+    'Impossible de modifier le statut. Rien n’a été modifié. Vous pouvez réessayer.',
+  'collections.bulk.labelFailed':
+    'Impossible d’ajouter l’étiquette. Rien n’a été modifié. Vous pouvez réessayer.',
+  'collections.bulk.unconfirmed':
+    'Impossible de confirmer le résultat. Vérifiez la collection avant de réessayer.',
   'collections.filtered.title': 'Rien ne correspond à ce filtre',
   'collections.filtered.body':
     'Essayez un autre statut ou retirez les étiquettes utilisées pour filtrer.',

@@ -1324,6 +1324,64 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
   )
 
   test(
+    '1136 - selects two saved places and copies them to another collection',
+    { timeout: 90_000 },
+    async ({ page }) => {
+      const routeCase: RouteCase = {
+        name: 'collection-bulk',
+        path: '/collections',
+        ready: 'main',
+      }
+      const watched = watchConsole(page, routeCase)
+      await visit(page, routeCase, 'light')
+      await page.locator('main a[href^="/collections/"]').first().click()
+      await expect(
+        page.getByRole('button', { name: /^Actions for / }),
+      ).toBeVisible()
+      const activeIsBody = () =>
+        page.evaluate(() => document.activeElement === document.body)
+      const status = (text: string | RegExp) =>
+        page.getByRole('status').filter({ hasText: text })
+      const boxes = page.locator('[data-part="collection-place-select"]')
+      const bar = page.locator('[data-part="collection-bulk-bar"]')
+
+      // Fewer than two saved places leaves nothing to select across: the journey needs two.
+      if ((await boxes.count()) < 2) {
+        expect(watched().fatal).toEqual([])
+        return
+      }
+      await expect(bar).toHaveCount(0)
+      await boxes.nth(0).click()
+      await boxes.nth(1).click()
+      await expect(bar).toBeVisible()
+      await expect(
+        bar.locator('[data-part="collection-bulk-count"]'),
+      ).toHaveText(/^2 selected/)
+      expect(await activeIsBody()).toBe(false)
+
+      await bar.locator('[data-part="collection-bulk-copy"]').click()
+      const choices = page.locator(
+        '[data-part="save-to-collection"] [role="checkbox"]:not([aria-disabled="true"])',
+      )
+      await expect(page.locator('[data-part="save-to-panel"]')).toBeVisible()
+      if ((await choices.count()) > 0) {
+        await choices.first().click()
+        await page.locator('[data-part="save-to-submit"]').click()
+        await expect(status(/collection/)).not.toHaveCount(0)
+        expect(await activeIsBody()).toBe(false)
+      } else {
+        await page.keyboard.press('Escape')
+      }
+
+      // Clearing leaves the keyboard on a card's checkbox, not on the page body.
+      await bar.locator('[data-part="collection-bulk-clear"]').click()
+      await expect(bar).toHaveCount(0)
+      expect(await activeIsBody()).toBe(false)
+      expect(watched().fatal, 'the console must be clean').toEqual([])
+    },
+  )
+
+  test(
     '1132 - the owner stops sharing a collection and shares it again',
     { timeout: 60_000 },
     async ({ page }) => {

@@ -1489,6 +1489,48 @@ const messages = {
   'collections.saveTo.saved': {
     other: '컬렉션 {count}개에 저장했습니다.',
   },
+  'collections.bulk.region': '선택한 장소',
+  'collections.bulk.selected': {
+    other: '{count}개 선택됨',
+  },
+  'collections.bulk.select': '{name} 선택',
+  'collections.bulk.cap': {
+    other: '{count}개 선택됨 - 한 번에 처리할 수 있는 최대 개수입니다.',
+  },
+  'collections.bulk.status': '상태 설정',
+  'collections.bulk.label': '라벨 추가',
+  'collections.bulk.noLabels': '아직 라벨이 없습니다',
+  'collections.bulk.labelFull': {
+    other:
+      '장소 {count}곳에 이미 라벨이 최대 개수로 있습니다. 변경된 내용은 없습니다.',
+  },
+  'collections.bulk.copy': '다른 컬렉션에 복사',
+  'collections.bulk.remove': '제거',
+  'collections.bulk.clear': '선택 해제',
+  'collections.bulk.removeConfirm': {
+    other: '이 컬렉션에서 장소 {count}곳을 제거할까요? 되돌릴 수 없습니다.',
+  },
+  'collections.bulk.removeConfirmButton': '제거',
+  'collections.bulk.removed': {
+    other: '장소 {count}곳을 제거했습니다.',
+  },
+  'collections.bulk.statusSet': {
+    other: '장소 {count}곳의 상태를 {status}(으)로 설정했습니다.',
+  },
+  'collections.bulk.labelAdded': {
+    other: '장소 {count}곳에 {label} 라벨을 추가했습니다.',
+  },
+  'collections.bulk.hiddenNow': {
+    other: '장소 {count}곳이 더 이상 이 필터에 맞지 않습니다.',
+  },
+  'collections.bulk.removeFailed':
+    '장소를 제거하지 못했습니다. 변경된 내용은 없습니다. 다시 시도할 수 있습니다.',
+  'collections.bulk.statusFailed':
+    '상태를 변경하지 못했습니다. 변경된 내용은 없습니다. 다시 시도할 수 있습니다.',
+  'collections.bulk.labelFailed':
+    '라벨을 추가하지 못했습니다. 변경된 내용은 없습니다. 다시 시도할 수 있습니다.',
+  'collections.bulk.unconfirmed':
+    '결과를 확인하지 못했습니다. 다시 시도하기 전에 컬렉션을 확인하세요.',
   'collections.filtered.title': '이 필터에 맞는 것이 없습니다',
   'collections.filtered.body':
     '다른 상태를 선택하거나 필터링 중인 라벨을 해제하세요.',

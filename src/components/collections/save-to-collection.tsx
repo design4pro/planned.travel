@@ -28,16 +28,19 @@ export function SaveToCollection({
   onSaved,
   onAnnounce,
   reread,
+  placeCount = 1,
 }: {
   collections: ReadonlyArray<PlaceListChoice>
   onSave: (collectionIds: Array<string>) => Promise<SaveOutcome>
   onSaved: (outcome: SaveOutcome) => void
   onAnnounce: (text: string) => void
   reread: () => Promise<unknown>
+  /** How many places go at once: `places x collections` may not pass the row ceiling. */
+  placeCount?: number
 }) {
   const t = useTranslate()
   const ids = useId()
-  const cap = maxCopyTargets(1)
+  const cap = maxCopyTargets(placeCount)
   const [chosen, setChosen] = useState<ReadonlyArray<string>>([])
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState<PlaceWriteFailure | null>(null)
@@ -200,12 +203,14 @@ export function SaveToCollectionPanel({
   onSaved,
   onAnnounce,
   reread,
+  placeCount = 1,
 }: {
   load: () => Promise<{ collections: ReadonlyArray<PlaceListChoice> }>
   onSave: (collectionIds: Array<string>) => Promise<SaveOutcome>
   onSaved: (outcome: SaveOutcome) => void
   onAnnounce: (text: string) => void
   reread: () => Promise<unknown>
+  placeCount?: number
 }) {
   const t = useTranslate()
   const [state, setState] = useState<
@@ -276,6 +281,7 @@ export function SaveToCollectionPanel({
           onSaved={onSaved}
           onAnnounce={onAnnounce}
           reread={reread}
+          placeCount={placeCount}
         />
       )}
     </section>

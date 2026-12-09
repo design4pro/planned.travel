@@ -1626,6 +1626,57 @@ const messages = {
     one: 'Αποθηκεύτηκε σε {count} συλλογή.',
     other: 'Αποθηκεύτηκε σε {count} συλλογές.',
   },
+  'collections.bulk.region': 'Επιλεγμένα μέρη',
+  'collections.bulk.selected': {
+    one: '{count} επιλεγμένο',
+    other: '{count} επιλεγμένα',
+  },
+  'collections.bulk.select': 'Επιλογή: {name}',
+  'collections.bulk.cap': {
+    one: '{count} επιλεγμένο - το μέγιστο που μπορείτε να επεξεργαστείτε ταυτόχρονα.',
+    other:
+      '{count} επιλεγμένα - το μέγιστο που μπορείτε να επεξεργαστείτε ταυτόχρονα.',
+  },
+  'collections.bulk.status': 'Ορισμός κατάστασης',
+  'collections.bulk.label': 'Προσθήκη ετικέτας',
+  'collections.bulk.noLabels': 'Δεν υπάρχουν ακόμη ετικέτες',
+  'collections.bulk.labelFull': {
+    one: '{count} μέρος έχει ήδη το μέγιστο αριθμό ετικετών. Δεν άλλαξε τίποτα.',
+    other:
+      '{count} μέρη έχουν ήδη το μέγιστο αριθμό ετικετών. Δεν άλλαξε τίποτα.',
+  },
+  'collections.bulk.copy': 'Αντιγραφή σε άλλες συλλογές',
+  'collections.bulk.remove': 'Αφαίρεση',
+  'collections.bulk.clear': 'Εκκαθάριση επιλογής',
+  'collections.bulk.removeConfirm': {
+    one: 'Αφαίρεση {count} μέρους από αυτή τη συλλογή; Αυτό δεν αναιρείται.',
+    other: 'Αφαίρεση {count} μερών από αυτή τη συλλογή; Αυτό δεν αναιρείται.',
+  },
+  'collections.bulk.removeConfirmButton': 'Αφαίρεση',
+  'collections.bulk.removed': {
+    one: 'Αφαιρέθηκε {count} μέρος.',
+    other: 'Αφαιρέθηκαν {count} μέρη.',
+  },
+  'collections.bulk.statusSet': {
+    one: 'Η κατάσταση {status} ορίστηκε για {count} μέρος.',
+    other: 'Η κατάσταση {status} ορίστηκε για {count} μέρη.',
+  },
+  'collections.bulk.labelAdded': {
+    one: 'Η ετικέτα {label} προστέθηκε σε {count} μέρος.',
+    other: 'Η ετικέτα {label} προστέθηκε σε {count} μέρη.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} μέρος δεν ταιριάζει πλέον σε αυτό το φίλτρο.',
+    other: '{count} μέρη δεν ταιριάζουν πλέον σε αυτό το φίλτρο.',
+  },
+  'collections.bulk.removeFailed':
+    'Δεν ήταν δυνατή η αφαίρεση αυτών των μερών. Δεν άλλαξε τίποτα. Μπορείτε να δοκιμάσετε ξανά.',
+  'collections.bulk.statusFailed':
+    'Δεν ήταν δυνατή η αλλαγή της κατάστασης. Δεν άλλαξε τίποτα. Μπορείτε να δοκιμάσετε ξανά.',
+  'collections.bulk.labelFailed':
+    'Δεν ήταν δυνατή η προσθήκη της ετικέτας. Δεν άλλαξε τίποτα. Μπορείτε να δοκιμάσετε ξανά.',
+  'collections.bulk.unconfirmed':
+    'Δεν ήταν δυνατή η επιβεβαίωση του αποτελέσματος. Ελέγξτε τη συλλογή πριν δοκιμάσετε ξανά.',
   'collections.filtered.title': 'Τίποτα δεν ταιριάζει σε αυτό το φίλτρο',
   'collections.filtered.body':
     'Επιλέξτε άλλη κατάσταση ή καταργήστε τις ετικέτες με τις οποίες φιλτράρετε.',

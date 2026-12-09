@@ -1574,6 +1574,57 @@ const messages = {
     one: '{count} koleksiyona kaydedildi.',
     other: '{count} koleksiyona kaydedildi.',
   },
+  'collections.bulk.region': 'Seçili yerler',
+  'collections.bulk.selected': {
+    one: '{count} seçildi',
+    other: '{count} seçildi',
+  },
+  'collections.bulk.select': '{name} öğesini seç',
+  'collections.bulk.cap': {
+    one: '{count} seçildi; tek seferde işlem yapabileceğiniz en yüksek sayı.',
+    other: '{count} seçildi; tek seferde işlem yapabileceğiniz en yüksek sayı.',
+  },
+  'collections.bulk.status': 'Durumu ayarla',
+  'collections.bulk.label': 'Etiket ekle',
+  'collections.bulk.noLabels': 'Henüz etiket yok',
+  'collections.bulk.labelFull': {
+    one: '{count} yerde zaten izin verilen en fazla etiket var. Hiçbir şey değiştirilmedi.',
+    other:
+      '{count} yerde zaten izin verilen en fazla etiket var. Hiçbir şey değiştirilmedi.',
+  },
+  'collections.bulk.copy': 'Diğer koleksiyonlara kopyala',
+  'collections.bulk.remove': 'Kaldır',
+  'collections.bulk.clear': 'Seçimi temizle',
+  'collections.bulk.removeConfirm': {
+    one: '{count} yer bu koleksiyondan kaldırılsın mı? Bu işlem geri alınamaz.',
+    other:
+      '{count} yer bu koleksiyondan kaldırılsın mı? Bu işlem geri alınamaz.',
+  },
+  'collections.bulk.removeConfirmButton': 'Kaldır',
+  'collections.bulk.removed': {
+    one: '{count} yer kaldırıldı.',
+    other: '{count} yer kaldırıldı.',
+  },
+  'collections.bulk.statusSet': {
+    one: '{count} yerin durumu {status} olarak ayarlandı.',
+    other: '{count} yerin durumu {status} olarak ayarlandı.',
+  },
+  'collections.bulk.labelAdded': {
+    one: '{label} etiketi {count} yere eklendi.',
+    other: '{label} etiketi {count} yere eklendi.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} yer artık bu filtreye uymuyor.',
+    other: '{count} yer artık bu filtreye uymuyor.',
+  },
+  'collections.bulk.removeFailed':
+    'Bu yerler kaldırılamadı. Hiçbir şey değiştirilmedi. Yeniden deneyebilirsiniz.',
+  'collections.bulk.statusFailed':
+    'Durum değiştirilemedi. Hiçbir şey değiştirilmedi. Yeniden deneyebilirsiniz.',
+  'collections.bulk.labelFailed':
+    'Etiket eklenemedi. Hiçbir şey değiştirilmedi. Yeniden deneyebilirsiniz.',
+  'collections.bulk.unconfirmed':
+    'Sonuç doğrulanamadı. Yeniden denemeden önce koleksiyonu kontrol edin.',
   'collections.filtered.title': 'Bu filtreye uyan bir şey yok',
   'collections.filtered.body':
     'Başka bir durum seçin veya filtrelediğiniz etiketleri kaldırın.',

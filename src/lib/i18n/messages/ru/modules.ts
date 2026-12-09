@@ -1705,6 +1705,73 @@ const messages = {
     many: 'Сохранено в {count} коллекций.',
     other: 'Сохранено в {count} коллекции.',
   },
+  'collections.bulk.region': 'Выбранные места',
+  'collections.bulk.selected': {
+    one: 'Выбрано: {count}',
+    few: 'Выбрано: {count}',
+    many: 'Выбрано: {count}',
+    other: 'Выбрано: {count}',
+  },
+  'collections.bulk.select': 'Выбрать: {name}',
+  'collections.bulk.cap': {
+    one: 'Выбрано: {count} — это максимум, с которым можно работать за один раз.',
+    few: 'Выбрано: {count} — это максимум, с которым можно работать за один раз.',
+    many: 'Выбрано: {count} — это максимум, с которым можно работать за один раз.',
+    other:
+      'Выбрано: {count} — это максимум, с которым можно работать за один раз.',
+  },
+  'collections.bulk.status': 'Задать статус',
+  'collections.bulk.label': 'Добавить метку',
+  'collections.bulk.noLabels': 'Меток пока нет',
+  'collections.bulk.labelFull': {
+    one: 'У {count} места уже максимум меток. Ничего не изменено.',
+    few: 'У {count} мест уже максимум меток. Ничего не изменено.',
+    many: 'У {count} мест уже максимум меток. Ничего не изменено.',
+    other: 'У {count} места уже максимум меток. Ничего не изменено.',
+  },
+  'collections.bulk.copy': 'Копировать в другие коллекции',
+  'collections.bulk.remove': 'Убрать',
+  'collections.bulk.clear': 'Сбросить выбор',
+  'collections.bulk.removeConfirm': {
+    one: 'Убрать из этой коллекции {count} место? Это действие нельзя отменить.',
+    few: 'Убрать из этой коллекции {count} места? Это действие нельзя отменить.',
+    many: 'Убрать из этой коллекции {count} мест? Это действие нельзя отменить.',
+    other:
+      'Убрать из этой коллекции {count} места? Это действие нельзя отменить.',
+  },
+  'collections.bulk.removeConfirmButton': 'Убрать',
+  'collections.bulk.removed': {
+    one: 'Убрано {count} место.',
+    few: 'Убрано {count} места.',
+    many: 'Убрано {count} мест.',
+    other: 'Убрано {count} места.',
+  },
+  'collections.bulk.statusSet': {
+    one: 'Статус {status} задан для {count} места.',
+    few: 'Статус {status} задан для {count} мест.',
+    many: 'Статус {status} задан для {count} мест.',
+    other: 'Статус {status} задан для {count} места.',
+  },
+  'collections.bulk.labelAdded': {
+    one: 'Метка {label} добавлена к {count} месту.',
+    few: 'Метка {label} добавлена к {count} местам.',
+    many: 'Метка {label} добавлена к {count} местам.',
+    other: 'Метка {label} добавлена к {count} места.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} место больше не соответствует этому фильтру.',
+    few: '{count} места больше не соответствуют этому фильтру.',
+    many: '{count} мест больше не соответствуют этому фильтру.',
+    other: '{count} места больше не соответствует этому фильтру.',
+  },
+  'collections.bulk.removeFailed':
+    'Не удалось убрать эти места. Ничего не изменено. Можно попробовать ещё раз.',
+  'collections.bulk.statusFailed':
+    'Не удалось изменить статус. Ничего не изменено. Можно попробовать ещё раз.',
+  'collections.bulk.labelFailed':
+    'Не удалось добавить метку. Ничего не изменено. Можно попробовать ещё раз.',
+  'collections.bulk.unconfirmed':
+    'Не удалось подтвердить результат. Проверьте коллекцию, прежде чем повторять попытку.',
   'collections.filtered.title': 'Под этот фильтр ничего не подходит',
   'collections.filtered.body':
     'Выберите другой статус или уберите метки, по которым фильтруете.',

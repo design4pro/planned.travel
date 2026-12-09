@@ -4,7 +4,11 @@ import {
   MAX_LABELS_PER_PLACE,
   MAX_LABEL_NAME_LENGTH,
 } from '#/lib/collections/labels'
-import { MAX_BULK_PLACES, MAX_COPY_TARGETS } from '#/lib/collections/bulk'
+import {
+  MAX_BULK_PLACES,
+  MAX_COPY_ROWS,
+  MAX_COPY_TARGETS,
+} from '#/lib/collections/bulk'
 import { SHARING_CHOICES } from '#/lib/collections/sharing'
 import { COLLECTION_PLACE_STATUSES } from '#/server/db/schema'
 import {
@@ -159,4 +163,35 @@ export const loadPlaceListsSchema = z.strictObject({
 export const savePlaceToCollectionsSchema = z.strictObject({
   collectionPlaceId: idSchema,
   collectionIds: z.array(idSchema).min(1).max(MAX_COPY_TARGETS),
+})
+
+const bulkIds = z.array(idSchema).min(1).max(MAX_BULK_PLACES)
+
+/** Bulk writes name at most `MAX_BULK_PLACES` places; nothing else is accepted, so provenance cannot be forged. */
+export const setPlacesStatusSchema = z.strictObject({
+  collectionPlaceIds: bulkIds,
+  status: z.enum(COLLECTION_PLACE_STATUSES),
+})
+export const addLabelToPlacesSchema = z.strictObject({
+  collectionPlaceIds: bulkIds,
+  labelId: idSchema,
+})
+export const copyPlacesSchema = z
+  .strictObject({
+    collectionPlaceIds: bulkIds,
+    collectionIds: z.array(idSchema).min(1).max(MAX_COPY_TARGETS),
+  })
+  .superRefine((value, ctx) => {
+    const rows =
+      new Set(value.collectionPlaceIds).size * new Set(value.collectionIds).size
+    if (rows > MAX_COPY_ROWS) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `A copy writes at most ${MAX_COPY_ROWS} rows at once.`,
+        path: ['collectionIds'],
+      })
+    }
+  })
+export const deletePlacesSchema = z.strictObject({
+  collectionPlaceIds: bulkIds,
 })

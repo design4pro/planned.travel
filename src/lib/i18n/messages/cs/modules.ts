@@ -1694,6 +1694,71 @@ const messages = {
     many: 'Uloženo do {count} sbírek.',
     other: 'Uloženo do {count} sbírek.',
   },
+  'collections.bulk.region': 'Vybraná místa',
+  'collections.bulk.selected': {
+    one: 'Vybráno: {count}',
+    few: 'Vybráno: {count}',
+    many: 'Vybráno: {count}',
+    other: 'Vybráno: {count}',
+  },
+  'collections.bulk.select': 'Vybrat {name}',
+  'collections.bulk.cap': {
+    one: 'Vybráno: {count} - více najednou zpracovat nelze.',
+    few: 'Vybráno: {count} - více najednou zpracovat nelze.',
+    many: 'Vybráno: {count} - více najednou zpracovat nelze.',
+    other: 'Vybráno: {count} - více najednou zpracovat nelze.',
+  },
+  'collections.bulk.status': 'Nastavit stav',
+  'collections.bulk.label': 'Přidat štítek',
+  'collections.bulk.noLabels': 'Zatím žádné štítky',
+  'collections.bulk.labelFull': {
+    one: '{count} místo už má nejvyšší počet štítků. Nic nebylo změněno.',
+    few: '{count} místa už mají nejvyšší počet štítků. Nic nebylo změněno.',
+    many: '{count} místa už mají nejvyšší počet štítků. Nic nebylo změněno.',
+    other: '{count} míst už má nejvyšší počet štítků. Nic nebylo změněno.',
+  },
+  'collections.bulk.copy': 'Kopírovat do dalších sbírek',
+  'collections.bulk.remove': 'Odebrat',
+  'collections.bulk.clear': 'Zrušit výběr',
+  'collections.bulk.removeConfirm': {
+    one: 'Odebrat {count} místo z této sbírky? Tuto akci nelze vrátit.',
+    few: 'Odebrat {count} místa z této sbírky? Tuto akci nelze vrátit.',
+    many: 'Odebrat {count} místa z této sbírky? Tuto akci nelze vrátit.',
+    other: 'Odebrat {count} míst z této sbírky? Tuto akci nelze vrátit.',
+  },
+  'collections.bulk.removeConfirmButton': 'Odebrat',
+  'collections.bulk.removed': {
+    one: 'Odebráno {count} místo.',
+    few: 'Odebrána {count} místa.',
+    many: 'Odebráno {count} místa.',
+    other: 'Odebráno {count} míst.',
+  },
+  'collections.bulk.statusSet': {
+    one: 'Stav {status} nastaven u {count} místa.',
+    few: 'Stav {status} nastaven u {count} míst.',
+    many: 'Stav {status} nastaven u {count} místa.',
+    other: 'Stav {status} nastaven u {count} míst.',
+  },
+  'collections.bulk.labelAdded': {
+    one: 'Štítek {label} přidán k {count} místu.',
+    few: 'Štítek {label} přidán ke {count} místům.',
+    many: 'Štítek {label} přidán ke {count} místa.',
+    other: 'Štítek {label} přidán k {count} místům.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} místo už tomuto filtru neodpovídá.',
+    few: '{count} místa už tomuto filtru neodpovídají.',
+    many: '{count} místa už tomuto filtru neodpovídá.',
+    other: '{count} míst už tomuto filtru neodpovídá.',
+  },
+  'collections.bulk.removeFailed':
+    'Tato místa se nepodařilo odebrat. Nic nebylo změněno. Můžete to zkusit znovu.',
+  'collections.bulk.statusFailed':
+    'Stav se nepodařilo změnit. Nic nebylo změněno. Můžete to zkusit znovu.',
+  'collections.bulk.labelFailed':
+    'Štítek se nepodařilo přidat. Nic nebylo změněno. Můžete to zkusit znovu.',
+  'collections.bulk.unconfirmed':
+    'Výsledek se nepodařilo potvrdit. Zkontrolujte sbírku, než to zkusíte znovu.',
   'collections.filtered.title': 'Tomuto filtru nic neodpovídá',
   'collections.filtered.body':
     'Zkuste jiný stav nebo zrušte štítky, podle kterých filtrujete.',

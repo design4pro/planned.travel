@@ -2993,8 +2993,9 @@ the feature, not an accident: a saved place survives the trip it came from being
     which places are missing them, with a link to fix the first one.
   - _Skeleton:_ `CardsSkeleton` for the list and a map placeholder at the settled height, so the two
     columns do not resize each other as they resolve.
-  - _Error:_ a failed bulk action names how many succeeded and how many did not, and offers a retry
-    over the failures only; a failed sheet save keeps the sheet open with its values; a quota
+  - _Error:_ a failed bulk action is all-or-nothing (one batch): it says nothing was changed and
+    offers a retry of the whole action, and a dropped connection re-reads first and says it could not
+    confirm (see the places-into-collections spec, "The plan's partial-success error"); a failed sheet save keeps the sheet open with its values; a quota
     rejection is a designed panel naming the ceiling and the plan, not a toast — it is the one error
     in this stage a traveller can act on by upgrading, and `QuotaExceededError` already carries the
     metric, the limit and the usage.

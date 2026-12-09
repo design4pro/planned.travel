@@ -1511,6 +1511,47 @@ const messages = {
   'collections.saveTo.saved': {
     other: 'Đã lưu vào {count} bộ sưu tập.',
   },
+  'collections.bulk.region': 'Địa điểm đã chọn',
+  'collections.bulk.selected': {
+    other: 'Đã chọn {count}',
+  },
+  'collections.bulk.select': 'Chọn {name}',
+  'collections.bulk.cap': {
+    other: 'Đã chọn {count} – đây là số lượng tối đa có thể thao tác cùng lúc.',
+  },
+  'collections.bulk.status': 'Đặt trạng thái',
+  'collections.bulk.label': 'Thêm nhãn',
+  'collections.bulk.noLabels': 'Chưa có nhãn nào',
+  'collections.bulk.labelFull': {
+    other: '{count} địa điểm đã có số nhãn tối đa. Không có gì được thay đổi.',
+  },
+  'collections.bulk.copy': 'Sao chép sang bộ sưu tập khác',
+  'collections.bulk.remove': 'Gỡ bỏ',
+  'collections.bulk.clear': 'Bỏ chọn',
+  'collections.bulk.removeConfirm': {
+    other: 'Gỡ {count} địa điểm khỏi bộ sưu tập này? Không thể hoàn tác.',
+  },
+  'collections.bulk.removeConfirmButton': 'Gỡ bỏ',
+  'collections.bulk.removed': {
+    other: 'Đã gỡ {count} địa điểm.',
+  },
+  'collections.bulk.statusSet': {
+    other: 'Đã đặt trạng thái {status} cho {count} địa điểm.',
+  },
+  'collections.bulk.labelAdded': {
+    other: 'Đã thêm nhãn {label} vào {count} địa điểm.',
+  },
+  'collections.bulk.hiddenNow': {
+    other: '{count} địa điểm không còn khớp với bộ lọc này.',
+  },
+  'collections.bulk.removeFailed':
+    'Không thể gỡ các địa điểm này. Không có gì được thay đổi. Bạn có thể thử lại.',
+  'collections.bulk.statusFailed':
+    'Không thể đổi trạng thái. Không có gì được thay đổi. Bạn có thể thử lại.',
+  'collections.bulk.labelFailed':
+    'Không thể thêm nhãn. Không có gì được thay đổi. Bạn có thể thử lại.',
+  'collections.bulk.unconfirmed':
+    'Không thể xác nhận kết quả. Hãy kiểm tra bộ sưu tập trước khi thử lại.',
   'collections.filtered.title': 'Không có gì khớp với bộ lọc đó',
   'collections.filtered.body':
     'Thử trạng thái khác hoặc bỏ các nhãn bạn đang dùng để lọc.',

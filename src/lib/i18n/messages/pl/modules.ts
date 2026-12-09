@@ -1714,6 +1714,74 @@ const messages = {
     many: 'Zapisano w {count} kolekcjach.',
     other: 'Zapisano w {count} kolekcji.',
   },
+  'collections.bulk.region': 'Zaznaczone miejsca',
+  'collections.bulk.selected': {
+    one: 'Zaznaczono: {count}',
+    few: 'Zaznaczono: {count}',
+    many: 'Zaznaczono: {count}',
+    other: 'Zaznaczono: {count}',
+  },
+  'collections.bulk.select': 'Zaznacz: {name}',
+  'collections.bulk.cap': {
+    one: 'Zaznaczono: {count} – to maksimum, na którym możesz działać jednocześnie.',
+    few: 'Zaznaczono: {count} – to maksimum, na którym możesz działać jednocześnie.',
+    many: 'Zaznaczono: {count} – to maksimum, na którym możesz działać jednocześnie.',
+    other:
+      'Zaznaczono: {count} – to maksimum, na którym możesz działać jednocześnie.',
+  },
+  'collections.bulk.status': 'Ustaw status',
+  'collections.bulk.label': 'Dodaj etykietę',
+  'collections.bulk.noLabels': 'Brak etykiet',
+  'collections.bulk.labelFull': {
+    one: '{count} miejsce ma już maksymalną liczbę etykiet. Nic nie zostało zmienione.',
+    few: '{count} miejsca mają już maksymalną liczbę etykiet. Nic nie zostało zmienione.',
+    many: '{count} miejsc ma już maksymalną liczbę etykiet. Nic nie zostało zmienione.',
+    other:
+      '{count} miejsca ma już maksymalną liczbę etykiet. Nic nie zostało zmienione.',
+  },
+  'collections.bulk.copy': 'Kopiuj do innych kolekcji',
+  'collections.bulk.remove': 'Usuń',
+  'collections.bulk.clear': 'Wyczyść zaznaczenie',
+  'collections.bulk.removeConfirm': {
+    one: 'Usunąć {count} miejsce z tej kolekcji? Tej operacji nie można cofnąć.',
+    few: 'Usunąć {count} miejsca z tej kolekcji? Tej operacji nie można cofnąć.',
+    many: 'Usunąć {count} miejsc z tej kolekcji? Tej operacji nie można cofnąć.',
+    other:
+      'Usunąć {count} miejsca z tej kolekcji? Tej operacji nie można cofnąć.',
+  },
+  'collections.bulk.removeConfirmButton': 'Usuń',
+  'collections.bulk.removed': {
+    one: 'Usunięto {count} miejsce.',
+    few: 'Usunięto {count} miejsca.',
+    many: 'Usunięto {count} miejsc.',
+    other: 'Usunięto {count} miejsca.',
+  },
+  'collections.bulk.statusSet': {
+    one: 'Ustawiono status {status} dla {count} miejsca.',
+    few: 'Ustawiono status {status} dla {count} miejsc.',
+    many: 'Ustawiono status {status} dla {count} miejsc.',
+    other: 'Ustawiono status {status} dla {count} miejsca.',
+  },
+  'collections.bulk.labelAdded': {
+    one: 'Dodano etykietę {label} do {count} miejsca.',
+    few: 'Dodano etykietę {label} do {count} miejsc.',
+    many: 'Dodano etykietę {label} do {count} miejsc.',
+    other: 'Dodano etykietę {label} do {count} miejsca.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} miejsce już nie pasuje do tego filtra.',
+    few: '{count} miejsca już nie pasują do tego filtra.',
+    many: '{count} miejsc już nie pasuje do tego filtra.',
+    other: '{count} miejsca już nie pasuje do tego filtra.',
+  },
+  'collections.bulk.removeFailed':
+    'Nie udało się usunąć tych miejsc. Nic nie zostało zmienione. Możesz spróbować ponownie.',
+  'collections.bulk.statusFailed':
+    'Nie udało się zmienić statusu. Nic nie zostało zmienione. Możesz spróbować ponownie.',
+  'collections.bulk.labelFailed':
+    'Nie udało się dodać etykiety. Nic nie zostało zmienione. Możesz spróbować ponownie.',
+  'collections.bulk.unconfirmed':
+    'Nie udało się potwierdzić wyniku. Sprawdź kolekcję, zanim spróbujesz ponownie.',
   'collections.filtered.title': 'Nic nie pasuje do tego filtra',
   'collections.filtered.body':
     'Wybierz inny status lub usuń etykiety, według których filtrujesz.',

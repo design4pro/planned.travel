@@ -1666,6 +1666,66 @@ const messages = {
     many: 'Guardado en {count} colecciones.',
     other: 'Guardado en {count} colecciones.',
   },
+  'collections.bulk.region': 'Lugares seleccionados',
+  'collections.bulk.selected': {
+    one: '{count} seleccionado',
+    many: '{count} seleccionados',
+    other: '{count} seleccionados',
+  },
+  'collections.bulk.select': 'Seleccionar {name}',
+  'collections.bulk.cap': {
+    one: '{count} seleccionado: es el máximo con el que puedes actuar a la vez.',
+    many: '{count} seleccionados: es el máximo con el que puedes actuar a la vez.',
+    other:
+      '{count} seleccionados: es el máximo con el que puedes actuar a la vez.',
+  },
+  'collections.bulk.status': 'Establecer estado',
+  'collections.bulk.label': 'Añadir etiqueta',
+  'collections.bulk.noLabels': 'Aún no hay etiquetas',
+  'collections.bulk.labelFull': {
+    one: '{count} lugar ya tiene el máximo de etiquetas. No se ha cambiado nada.',
+    many: '{count} lugares ya tienen el máximo de etiquetas. No se ha cambiado nada.',
+    other:
+      '{count} lugares ya tienen el máximo de etiquetas. No se ha cambiado nada.',
+  },
+  'collections.bulk.copy': 'Copiar a otras colecciones',
+  'collections.bulk.remove': 'Quitar',
+  'collections.bulk.clear': 'Borrar selección',
+  'collections.bulk.removeConfirm': {
+    one: '¿Quitar {count} lugar de esta colección? Esta acción no se puede deshacer.',
+    many: '¿Quitar {count} lugares de esta colección? Esta acción no se puede deshacer.',
+    other:
+      '¿Quitar {count} lugares de esta colección? Esta acción no se puede deshacer.',
+  },
+  'collections.bulk.removeConfirmButton': 'Quitar',
+  'collections.bulk.removed': {
+    one: '{count} lugar quitado.',
+    many: '{count} lugares quitados.',
+    other: '{count} lugares quitados.',
+  },
+  'collections.bulk.statusSet': {
+    one: '{count} lugar con el estado {status}.',
+    many: '{count} lugares con el estado {status}.',
+    other: '{count} lugares con el estado {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    one: '{label} añadida a {count} lugar.',
+    many: '{label} añadida a {count} lugares.',
+    other: '{label} añadida a {count} lugares.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} lugar ya no coincide con este filtro.',
+    many: '{count} lugares ya no coinciden con este filtro.',
+    other: '{count} lugares ya no coinciden con este filtro.',
+  },
+  'collections.bulk.removeFailed':
+    'No hemos podido quitar estos lugares. No se ha cambiado nada. Puedes volver a intentarlo.',
+  'collections.bulk.statusFailed':
+    'No hemos podido cambiar el estado. No se ha cambiado nada. Puedes volver a intentarlo.',
+  'collections.bulk.labelFailed':
+    'No hemos podido añadir la etiqueta. No se ha cambiado nada. Puedes volver a intentarlo.',
+  'collections.bulk.unconfirmed':
+    'No hemos podido confirmar el resultado. Revisa la colección antes de volver a intentarlo.',
   'collections.filtered.title': 'Nada coincide con ese filtro',
   'collections.filtered.body':
     'Prueba otro estado o quita las etiquetas por las que estás filtrando.',

@@ -1676,6 +1676,65 @@ const messages = {
     many: 'Salvato in {count} raccolte.',
     other: 'Salvato in {count} raccolte.',
   },
+  'collections.bulk.region': 'Luoghi selezionati',
+  'collections.bulk.selected': {
+    one: '{count} selezionato',
+    many: '{count} selezionati',
+    other: '{count} selezionati',
+  },
+  'collections.bulk.select': 'Seleziona {name}',
+  'collections.bulk.cap': {
+    one: '{count} selezionato: è il massimo su cui puoi agire in una volta.',
+    many: '{count} selezionati: è il massimo su cui puoi agire in una volta.',
+    other: '{count} selezionati: è il massimo su cui puoi agire in una volta.',
+  },
+  'collections.bulk.status': 'Imposta stato',
+  'collections.bulk.label': 'Aggiungi etichetta',
+  'collections.bulk.noLabels': 'Ancora nessuna etichetta',
+  'collections.bulk.labelFull': {
+    one: '{count} luogo ha già il numero massimo di etichette. Non è stato modificato nulla.',
+    many: '{count} luoghi hanno già il numero massimo di etichette. Non è stato modificato nulla.',
+    other:
+      '{count} luoghi hanno già il numero massimo di etichette. Non è stato modificato nulla.',
+  },
+  'collections.bulk.copy': 'Copia in altre raccolte',
+  'collections.bulk.remove': 'Rimuovi',
+  'collections.bulk.clear': 'Cancella selezione',
+  'collections.bulk.removeConfirm': {
+    one: 'Rimuovere {count} luogo da questa raccolta? L’operazione non può essere annullata.',
+    many: 'Rimuovere {count} luoghi da questa raccolta? L’operazione non può essere annullata.',
+    other:
+      'Rimuovere {count} luoghi da questa raccolta? L’operazione non può essere annullata.',
+  },
+  'collections.bulk.removeConfirmButton': 'Rimuovi',
+  'collections.bulk.removed': {
+    one: '{count} luogo rimosso.',
+    many: '{count} luoghi rimossi.',
+    other: '{count} luoghi rimossi.',
+  },
+  'collections.bulk.statusSet': {
+    one: 'Stato di {count} luogo impostato su {status}.',
+    many: 'Stato di {count} luoghi impostato su {status}.',
+    other: 'Stato di {count} luoghi impostato su {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    one: 'Etichetta aggiunta a {count} luogo: {label}.',
+    many: 'Etichetta aggiunta a {count} luoghi: {label}.',
+    other: 'Etichetta aggiunta a {count} luoghi: {label}.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} luogo non corrisponde più a questo filtro.',
+    many: '{count} luoghi non corrispondono più a questo filtro.',
+    other: '{count} luoghi non corrispondono più a questo filtro.',
+  },
+  'collections.bulk.removeFailed':
+    'Non è stato possibile rimuovere questi luoghi. Non è stato modificato nulla. Puoi riprovare.',
+  'collections.bulk.statusFailed':
+    'Non è stato possibile cambiare lo stato. Non è stato modificato nulla. Puoi riprovare.',
+  'collections.bulk.labelFailed':
+    'Non è stato possibile aggiungere l’etichetta. Non è stato modificato nulla. Puoi riprovare.',
+  'collections.bulk.unconfirmed':
+    'Non è stato possibile confermare il risultato. Controlla la raccolta prima di riprovare.',
   'collections.filtered.title': 'Niente corrisponde a questo filtro',
   'collections.filtered.body':
     'Prova un altro stato o rimuovi le etichette con cui stai filtrando.',

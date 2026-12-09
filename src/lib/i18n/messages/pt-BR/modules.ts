@@ -1663,6 +1663,64 @@ const messages = {
     many: 'Salvo em {count} coleções.',
     other: 'Salvo em {count} coleções.',
   },
+  'collections.bulk.region': 'Lugares selecionados',
+  'collections.bulk.selected': {
+    one: '{count} selecionado',
+    many: '{count} selecionados',
+    other: '{count} selecionados',
+  },
+  'collections.bulk.select': 'Selecionar {name}',
+  'collections.bulk.cap': {
+    one: '{count} selecionado – o máximo com que pode atuar de uma só vez.',
+    many: '{count} selecionados – o máximo com que pode atuar de uma só vez.',
+    other: '{count} selecionados – o máximo com que pode atuar de uma só vez.',
+  },
+  'collections.bulk.status': 'Definir estado',
+  'collections.bulk.label': 'Adicionar etiqueta',
+  'collections.bulk.noLabels': 'Ainda não há etiquetas',
+  'collections.bulk.labelFull': {
+    one: '{count} lugar já tem o máximo de etiquetas. Nada foi alterado.',
+    many: '{count} lugares já têm o máximo de etiquetas. Nada foi alterado.',
+    other: '{count} lugares já têm o máximo de etiquetas. Nada foi alterado.',
+  },
+  'collections.bulk.copy': 'Copiar para outras coleções',
+  'collections.bulk.remove': 'Remover',
+  'collections.bulk.clear': 'Limpar seleção',
+  'collections.bulk.removeConfirm': {
+    one: 'Remover {count} lugar desta coleção? Esta ação não pode ser desfeita.',
+    many: 'Remover {count} lugares desta coleção? Esta ação não pode ser desfeita.',
+    other:
+      'Remover {count} lugares desta coleção? Esta ação não pode ser desfeita.',
+  },
+  'collections.bulk.removeConfirmButton': 'Remover',
+  'collections.bulk.removed': {
+    one: '{count} lugar removido.',
+    many: '{count} lugares removidos.',
+    other: '{count} lugares removidos.',
+  },
+  'collections.bulk.statusSet': {
+    one: '{count} lugar definido como {status}.',
+    many: '{count} lugares definidos como {status}.',
+    other: '{count} lugares definidos como {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    one: '{label} adicionada a {count} lugar.',
+    many: '{label} adicionada a {count} lugares.',
+    other: '{label} adicionada a {count} lugares.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} lugar já não corresponde a este filtro.',
+    many: '{count} lugares já não correspondem a este filtro.',
+    other: '{count} lugares já não correspondem a este filtro.',
+  },
+  'collections.bulk.removeFailed':
+    'Não foi possível remover estes lugares. Nada foi alterado. Você pode tentar novamente.',
+  'collections.bulk.statusFailed':
+    'Não foi possível alterar o estado. Nada foi alterado. Você pode tentar novamente.',
+  'collections.bulk.labelFailed':
+    'Não foi possível adicionar a etiqueta. Nada foi alterado. Você pode tentar novamente.',
+  'collections.bulk.unconfirmed':
+    'Não foi possível confirmar o resultado. Confira a coleção antes de tentar novamente.',
   'collections.filtered.title': 'Nada corresponde a esse filtro',
   'collections.filtered.body':
     'Experimenta outro estado ou remove as etiquetas pelas quais estás a filtrar.',
