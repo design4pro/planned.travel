@@ -62,6 +62,11 @@ Multi-tenant SaaS travel planner on Cloudflare Workers (TanStack Start + React 1
 - Every final message ends with the status block and the exact last line `🟧 Status: <one word>. Next: <short next step>.` (format in that file); the ticket's checkboxes are ticked as items land and the ticket is closed when done.
 </important>
 
+<important if="a task's acceptance criteria cannot be met because of a separate defect, flake or missing piece">
+- Do not stop at "blocked by #N": take on the blocking task in the same run, as its own issue and its own PR into `develop`, then resume the original. File the blocker first if it has no issue.
+- Stop and ask only for what `docs/agents/spec-implementation.md` reserves to the developer (merging, promotion, production, new dependencies, product decisions).
+</important>
+
 <important if="you are changing PRs or issues, labels, or running gh commands">
 - `gh` here is below 2.82.1: use `gh api` REST for labels, titles, bodies and assignees, not `gh pr edit` / `gh issue edit`. See `docs/agents/issue-tracker.md`; labels in `docs/agents/triage-labels.md`.
 - Commits: Conventional Commits, in English. Merge only into `develop`.
