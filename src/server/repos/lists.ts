@@ -527,6 +527,111 @@ export async function createListCategory(
   })
 }
 
+export interface StarterGroupInput {
+  readonly name: string
+  readonly items: ReadonlyArray<{
+    readonly name: string
+    readonly quantity: number
+  }>
+}
+
+/**
+ * Seeds an empty packing list with groups and the rows on them, in one batch. Refuses a list that is
+ * not a packing list and a list that already has a group or an item, and counts both ceilings before
+ * it writes. Two overlapping calls can both pass the emptiness check: the group insert ignores a name
+ * that is already taken, so the loser's rows then point at ids that were never written and its whole
+ * batch rolls back on the foreign key, leaving the winner's set alone.
+ */
+export async function seedStarterCategories(
+  scope: TenantScope,
+  tripId: string,
+  listId: string,
+  groups: ReadonlyArray<StarterGroupInput>,
+): Promise<{ readonly categories: number; readonly items: number }> {
+  const list = await requireTripList(scope, tripId, listId)
+  if (list.kind !== 'packing') {
+    throw new RepositoryError(
+      'The starter set is for packing lists only',
+      'INVALID',
+    )
+  }
+  const names = groups.map((group) => group.name.trim())
+  if (
+    names.some((name) => name.length === 0 || name.length > GROUP_NAME_MAX) ||
+    new Set(names.map(foldGroupName)).size !== names.length
+  ) {
+    throw new RepositoryError(
+      `Group names must be distinct and 1 to ${GROUP_NAME_MAX} characters`,
+      'INVALID',
+    )
+  }
+  const total = groups.reduce((sum, group) => sum + group.items.length, 0)
+  if (groups.length > MAX_CATEGORIES_PER_LIST) {
+    throw groupLimit()
+  }
+  if (total > MAX_ITEMS_PER_LIST) {
+    throw itemLimit()
+  }
+  const heldGroups = await packingCategoriesRepository.count(
+    scope,
+    eq(packingCategories.listId, listId),
+  )
+  const heldItems = await packingItemsRepository.count(
+    scope,
+    eq(packingItems.listId, listId),
+  )
+  if (heldGroups > 0 || heldItems > 0) {
+    throw new RepositoryError('The list is not empty', 'INVALID')
+  }
+
+  const organizationId = scope.ctx.organizationId
+  const categoryRows = groups.map((group, index) => ({
+    id: newId(),
+    organizationId,
+    tripId,
+    listId,
+    name: names[index] ?? group.name,
+    sortOrder: index,
+  }))
+  let rank = 0
+  const itemRows = groups.flatMap((group, index) =>
+    group.items.map((item) => ({
+      organizationId,
+      tripId,
+      listId,
+      name: titleSchema.parse(item.name),
+      quantity: z.number().int().min(1).max(10_000).parse(item.quantity),
+      categoryId: categoryRows[index]?.id ?? null,
+      category: categoryRows[index]?.name ?? null,
+      sortOrder: rank++,
+    })),
+  )
+
+  const statements: Array<BatchStatement> = []
+  const categorySize = chunkFor(boundParametersPerRow(packingCategories))
+  for (let start = 0; start < categoryRows.length; start += categorySize) {
+    statements.push(
+      scope.db
+        .insert(packingCategories)
+        .values(categoryRows.slice(start, start + categorySize))
+        .onConflictDoNothing({
+          target: [packingCategories.listId, packingCategories.name],
+        }),
+    )
+  }
+  const itemSize = chunkFor(boundParametersPerRow(packingItems))
+  for (let start = 0; start < itemRows.length; start += itemSize) {
+    statements.push(
+      scope.db
+        .insert(packingItems)
+        .values(itemRows.slice(start, start + itemSize)),
+    )
+  }
+  await runBatch(scope, statements)
+
+  return { categories: categoryRows.length, items: itemRows.length }
+}
+
 /** Resolves a group under the authorised trip (I2); the group must belong to that trip's list. */
 async function requireCategoryForTrip(
   scope: TenantScope,

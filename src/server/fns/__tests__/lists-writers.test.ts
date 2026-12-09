@@ -22,7 +22,7 @@ import {
   listPackingCategories,
   listTripLists,
 } from '#/server/repos'
-import { NotFoundError } from '#/server/repos/context'
+import { NotFoundError, RepositoryError } from '#/server/repos/context'
 import { captureError, createHarness } from '#/server/repos/__tests__/harness'
 
 import type { TenantScope } from '#/server/repos'
@@ -65,6 +65,8 @@ interface Target {
   readonly listId: string
   readonly itemId: string
   readonly categoryId: string
+  /** An empty packing list, the only kind the starter set may seed. */
+  readonly starterListId: string
 }
 
 const listFields = {
@@ -118,6 +120,14 @@ const payloads: Record<string, (target: Target) => object> = {
   }),
   deleteListCategoryFn: ({ tripId, categoryId }) => ({ tripId, categoryId }),
   adoptListCategoriesFn: ({ tripId, listId }) => ({ tripId, listId }),
+  seedStarterSetFn: ({ tripId, starterListId }) => ({
+    tripId,
+    listId: starterListId,
+    groups: [
+      { name: 'Documents', items: [{ name: 'Passport', quantity: 1 }] },
+      { name: 'Tech', items: [{ name: 'Charger', quantity: 1 }] },
+    ],
+  }),
   reorderListCategoriesFn: ({ tripId, listId, categoryId }) => ({
     tripId,
     listId,
@@ -157,6 +167,10 @@ async function seedTrip(title: string): Promise<Target> {
     name: title,
   })
   const group = await createListCategory(owner, trip.id, list.id, 'Seeded')
+  const starter = await createList(owner, {
+    tripId: trip.id,
+    name: `${title} starter`,
+  })
   // An old heading, so a refused conversion has something it could have written.
   await packingItemsRepository.requireUpdate(owner, item.id, {
     category: 'Old heading',
@@ -166,6 +180,7 @@ async function seedTrip(title: string): Promise<Target> {
     listId: list.id,
     itemId: item.id,
     categoryId: group.id,
+    starterListId: starter.id,
   }
 }
 
@@ -329,6 +344,56 @@ describe('list writers', () => {
       )
     },
   )
+
+  it('seeds an empty packing list once and tells the room', async () => {
+    stubs.scope = editor
+    const call = () =>
+      fns.seedStarterSetFn({ data: payloads.seedStarterSetFn(mine) })
+
+    expect(await call()).toEqual({ categories: 2, items: 2 })
+    expect(stubs.mirror).toHaveBeenCalledTimes(1)
+    expect(await listPackingCategories(owner, mine.starterListId)).toHaveLength(
+      2,
+    )
+    expect(await listItems(owner, mine.starterListId)).toHaveLength(2)
+
+    stubs.mirror.mockClear()
+    expect(await captureError(call)).toBeInstanceOf(RepositoryError)
+    expect(stubs.mirror).not.toHaveBeenCalled()
+    expect(await listItems(owner, mine.starterListId)).toHaveLength(2)
+  })
+
+  it('refuses the starter set on a list that is not a packing list', async () => {
+    const todo = await createList(owner, {
+      tripId: mine.tripId,
+      name: 'To do',
+      kind: 'todo',
+    })
+    await expectRefused(
+      editor,
+      'seedStarterSetFn',
+      { ...payloads.seedStarterSetFn(mine), listId: todo.id },
+      RepositoryError,
+    )
+  })
+
+  it('refuses the starter set with groups of the wrong shape', async () => {
+    stubs.scope = editor
+    const bad = (groups: unknown) =>
+      captureError(() =>
+        fns.seedStarterSetFn({
+          data: { ...payloads.seedStarterSetFn(mine), groups },
+        }),
+      )
+    expect(await bad([])).toBeInstanceOf(Error)
+    expect(
+      await bad([{ name: 'A', items: [{ name: 'B', quantity: 0 }] }]),
+    ).toBeInstanceOf(Error)
+    expect(await bad([{ name: 'A', items: [], extra: 1 }])).toBeInstanceOf(
+      Error,
+    )
+    expect(await listItems(owner, mine.starterListId)).toEqual([])
+  })
 
   it('files an item under a group, and an empty choice takes it out', async () => {
     const group = await createListCategory(

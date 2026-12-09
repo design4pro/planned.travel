@@ -12,6 +12,7 @@ import { z } from 'zod'
 import {
   GROUP_NAME_MAX,
   MAX_CATEGORIES_PER_LIST,
+  MAX_ITEMS_PER_LIST,
   MAX_TICK_IDS,
 } from '#/lib/lists/limits'
 import { ITEM_PRIORITIES, LIST_KINDS } from '#/server/db/schema'
@@ -37,6 +38,7 @@ import {
   requireTripList,
   requireWritableTrip,
   resetList,
+  seedStarterCategories,
   setListItemDone,
   updateList,
   updateListItem,
@@ -282,6 +284,54 @@ export const adoptListCategoriesFn = createServerFn({ method: 'POST' })
     ])
     return { created }
   })
+
+/**
+ * Seeds an empty packing list with the starter set. The client resolves the set's catalogue keys in
+ * the reader's language and sends names and quantities; Zod checks shape and length, the repository
+ * refuses a list that is not an empty packing list.
+ */
+export const seedStarterSetFn = createServerFn({ method: 'POST' })
+  .validator(
+    z.strictObject({
+      tripId,
+      listId: rowId,
+      groups: z
+        .array(
+          z.strictObject({
+            name: groupName,
+            items: z
+              .array(
+                z.strictObject({
+                  name,
+                  quantity: z.number().int().min(1).max(10_000),
+                }),
+              )
+              .max(MAX_ITEMS_PER_LIST),
+          }),
+        )
+        .min(1)
+        .max(MAX_CATEGORIES_PER_LIST),
+    }),
+  )
+  .handler(
+    async ({
+      data,
+    }): Promise<{ readonly categories: number; readonly items: number }> => {
+      const scope = await appScope()
+      await writableListsTrip(scope, data.tripId)
+      const seeded = await seedStarterCategories(
+        scope,
+        data.tripId,
+        data.listId,
+        data.groups,
+      )
+
+      await mirrorToRoom(scope, data.tripId, [
+        patch('trip', data.tripId, { listsChangedAt: Date.now() }),
+      ])
+      return seeded
+    },
+  )
 
 export const reorderListCategoriesFn = createServerFn({ method: 'POST' })
   .validator(
