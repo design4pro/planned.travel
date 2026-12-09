@@ -12,6 +12,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 
 import {
   MAX_TEMPLATES_PER_WORKSPACE,
+  MAX_TEMPLATE_ITEMS,
   NotFoundError,
   addTripMember,
   archiveTrip,
@@ -23,6 +24,7 @@ import {
   listTemplateItems,
   listTemplates,
 } from '#/server/repos'
+import { packingItems } from '#/server/db/schema'
 import { captureError, createHarness } from '#/server/repos/__tests__/harness'
 
 import {
@@ -214,6 +216,7 @@ describe('the name', () => {
       status: 'conflict',
       name: 'Ski kit',
       suggestedName: 'Ski kit 2',
+      replaceTemplateId: expect.any(String),
     })
     expect(await names(owner)).toEqual(['Ski kit'])
   })
@@ -430,5 +433,175 @@ describe('the live room', () => {
       const source = readFileSync(new URL(file, import.meta.url), 'utf8')
       expect(source).not.toMatch(/mirrorToRoom|listsChangedAt/)
     }
+  })
+})
+
+describe('replacing a template whose name is taken', () => {
+  let admin: TenantScope
+  let author: TenantScope
+  let stranger: TenantScope
+  let templateId: string
+  let authorTrip: string
+  let authorList: string
+
+  beforeEach(async () => {
+    const tenant = await harness.seedTenant('replace-template')
+    admin = tenant.scope
+    const authorId = await tenant.addUser('Author')
+    const strangerId = await tenant.addUser('Stranger')
+    author = tenant.scopeFor(authorId)
+    stranger = tenant.scopeFor(strangerId)
+    authorTrip = (await createTrip(admin, { title: 'Replace trip' })).id
+    await addTripMember(admin, {
+      tripId: authorTrip,
+      userId: authorId,
+      role: 'editor',
+    })
+    await addTripMember(admin, {
+      tripId: authorTrip,
+      userId: strangerId,
+      role: 'editor',
+    })
+    authorList = await seedList(admin, authorTrip, 'Ski kit', 4)
+    templateId = (
+      await createTemplate(author, {
+        name: 'Ski kit',
+        items: [{ name: 'Old' }],
+      })
+    ).id
+  })
+
+  const replace = (
+    scope: TenantScope,
+    id: string,
+    name = 'Ski kit',
+    list = authorList,
+  ) =>
+    saveListAsTemplate(scope, {
+      tripId: authorTrip,
+      listId: list,
+      name,
+      mode: 'replace',
+      replaceTemplateId: id,
+    })
+
+  it('offers Replace in the conflict to the author and to an admin, not to another member', async () => {
+    const save = (scope: TenantScope) =>
+      saveListAsTemplate(scope, {
+        tripId: authorTrip,
+        listId: authorList,
+        name: 'ski KIT',
+        mode: 'new',
+      })
+
+    expect(await save(author)).toMatchObject({
+      status: 'conflict',
+      replaceTemplateId: templateId,
+    })
+    expect(await save(admin)).toMatchObject({
+      status: 'conflict',
+      replaceTemplateId: templateId,
+    })
+    expect(await save(stranger)).toMatchObject({
+      status: 'conflict',
+      replaceTemplateId: null,
+    })
+  })
+
+  it('swaps the template for the list’s items under the typed name', async () => {
+    const result = await replace(author, templateId)
+
+    expect(result.status).toBe('saved')
+    const rows = await listTemplates(admin)
+    expect(rows.map((row) => row.name)).toEqual(['Ski kit'])
+    expect(rows[0]?.id).not.toBe(templateId)
+    expect(await listTemplateItems(admin, rows[0]?.id ?? '')).toHaveLength(4)
+  })
+
+  it('lets an admin replace another traveller’s template', async () => {
+    expect((await replace(admin, templateId)).status).toBe('saved')
+    expect(await listTemplates(admin)).toHaveLength(1)
+  })
+
+  it('answers forbidden for another member, writing nothing', async () => {
+    expect(await replace(stranger, templateId)).toEqual({ status: 'forbidden' })
+
+    const rows = await listTemplates(admin)
+    expect(rows.map((row) => row.id)).toEqual([templateId])
+    expect(await listTemplateItems(admin, templateId)).toHaveLength(1)
+  })
+
+  it('can replace at the template limit', async () => {
+    for (let index = 1; index < MAX_TEMPLATES_PER_WORKSPACE; index += 1) {
+      await createTemplate(admin, { name: `Filler ${index}` })
+    }
+
+    expect((await replace(author, templateId)).status).toBe('saved')
+    expect(await listTemplates(admin)).toHaveLength(MAX_TEMPLATES_PER_WORKSPACE)
+  })
+
+  it('refuses a list over the item limit as a limit result, writing nothing', async () => {
+    const big = await createList(admin, { tripId: authorTrip, name: 'Big' })
+    const organizationId = (await listTemplates(admin))[0]?.organizationId ?? ''
+    const rows = Array.from({ length: MAX_TEMPLATE_ITEMS + 1 }, (_, index) => ({
+      id: `big-${index}`,
+      organizationId,
+      tripId: authorTrip,
+      listId: big.id,
+      name: `Item ${index}`,
+      sortOrder: index,
+    }))
+    for (let start = 0; start < rows.length; start += 8) {
+      await admin.db.insert(packingItems).values(rows.slice(start, start + 8))
+    }
+
+    expect(await replace(author, templateId, 'Ski kit', big.id)).toEqual({
+      status: 'limit',
+      limit: 'items',
+      max: MAX_TEMPLATE_ITEMS,
+    })
+    expect((await listTemplates(admin)).map((row) => row.id)).toEqual([
+      templateId,
+    ])
+  })
+
+  it('answers a conflict when the typed name belongs to a different template', async () => {
+    await createTemplate(admin, { name: 'Other name' })
+
+    const result = await replace(author, templateId, 'other NAME')
+
+    expect(result).toMatchObject({ status: 'conflict', name: 'other NAME' })
+    expect(await listTemplates(admin)).toHaveLength(2)
+    expect(await listTemplateItems(admin, templateId)).toHaveLength(1)
+  })
+
+  it('does not find another workspace’s template id, leaving that workspace’s rows', async () => {
+    const foreign = await harness.seedTenant('foreign-replace')
+    const foreignTemplate = await createTemplate(foreign.scope, {
+      name: 'Foreign',
+      items: [{ name: 'X' }, { name: 'Y' }],
+    })
+
+    const error = await captureError(() => replace(admin, foreignTemplate.id))
+
+    expect(error).toBeInstanceOf(NotFoundError)
+    expect((await listTemplates(foreign.scope)).map((row) => row.id)).toEqual([
+      foreignTemplate.id,
+    ])
+    expect(
+      await listTemplateItems(foreign.scope, foreignTemplate.id),
+    ).toHaveLength(2)
+    expect(await listTemplates(admin)).toHaveLength(1)
+  })
+
+  it('requires the template id in replace mode', () => {
+    expect(
+      saveTemplateInput.safeParse({
+        tripId: 't',
+        listId: 'l',
+        name: 'x',
+        mode: 'replace',
+      }).success,
+    ).toBe(false)
   })
 })

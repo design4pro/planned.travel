@@ -429,6 +429,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Válassz másik nevet, vagy tartsd meg mindkettőt úgy, hogy ezt „{suggested}” néven mented.',
   'lists.template.save.conflict.copy': 'Mentés „{suggested}” néven',
+  'lists.template.save.replace.action': 'Cserélje le',
+  'lists.template.save.replace.title': 'Lecseréli a(z) „{name}” sablont?',
+  'lists.template.save.replace.body':
+    'A sablont ez a lista váltja fel a munkaterület mindenki számára. A belőle már létrehozott listák nem változnak. Ez nem vonható vissza.',
+  'lists.template.save.replace.confirm': 'Sablon lecserélése',
+  'lists.template.save.replace.busy': 'A sablon cseréje folyamatban',
   'lists.template.save.limit.templates':
     'A munkaterületed legfeljebb {max} sablont őriz. Törölj egyet, amelyet már nem használsz, majd mentsd ezt.',
   'lists.template.save.limit.items':

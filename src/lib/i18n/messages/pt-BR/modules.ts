@@ -436,6 +436,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Escolha outro nome, ou mantenha os dois salvando este como “{suggested}”.',
   'lists.template.save.conflict.copy': 'Salvar como “{suggested}”',
+  'lists.template.save.replace.action': 'Substituir',
+  'lists.template.save.replace.title': 'Substituir “{name}”?',
+  'lists.template.save.replace.body':
+    'O modelo é trocado por esta lista para todos no seu espaço de trabalho. As listas já criadas a partir dele não mudam. Isso não pode ser desfeito.',
+  'lists.template.save.replace.confirm': 'Substituir modelo',
+  'lists.template.save.replace.busy': 'Substituindo o modelo',
   'lists.template.save.limit.templates':
     'Seu espaço guarda no máximo {max} modelos. Exclua um que você não usa mais e depois salve este.',
   'lists.template.save.limit.items':

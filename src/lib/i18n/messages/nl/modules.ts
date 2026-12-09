@@ -428,6 +428,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Kies een andere naam, of bewaar beide door dit op te slaan als “{suggested}”.',
   'lists.template.save.conflict.copy': 'Opslaan als “{suggested}”',
+  'lists.template.save.replace.action': 'Vervang het',
+  'lists.template.save.replace.title': '“{name}” vervangen?',
+  'lists.template.save.replace.body':
+    'De sjabloon wordt voor iedereen in je werkruimte vervangen door deze lijst. Lijsten die er al van gemaakt zijn, blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.',
+  'lists.template.save.replace.confirm': 'Sjabloon vervangen',
+  'lists.template.save.replace.busy': 'Sjabloon wordt vervangen',
   'lists.template.save.limit.templates':
     'Je werkruimte bewaart maximaal {max} sjablonen. Verwijder er een die je niet meer gebruikt en sla dan dit sjabloon op.',
   'lists.template.save.limit.items':

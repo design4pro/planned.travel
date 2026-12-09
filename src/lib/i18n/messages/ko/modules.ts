@@ -409,6 +409,12 @@ const messages = {
   'lists.template.save.conflict.body':
     '다른 이름을 고르거나 “{suggested}”(으)로 저장해 둘 다 보관하세요.',
   'lists.template.save.conflict.copy': '“{suggested}”(으)로 저장',
+  'lists.template.save.replace.action': '바꾸기',
+  'lists.template.save.replace.title': '“{name}”을(를) 바꾸시겠어요?',
+  'lists.template.save.replace.body':
+    '워크스페이스의 모든 사람에게 이 템플릿이 이 목록으로 교체됩니다. 이미 이 템플릿으로 만든 목록은 그대로입니다. 되돌릴 수 없습니다.',
+  'lists.template.save.replace.confirm': '템플릿 바꾸기',
+  'lists.template.save.replace.busy': '템플릿을 바꾸는 중',
   'lists.template.save.limit.templates':
     '워크스페이스에는 템플릿을 최대 {max}개까지 보관할 수 있습니다. 더 이상 쓰지 않는 템플릿을 하나 삭제한 다음 이 템플릿을 저장하세요.',
   'lists.template.save.limit.items':

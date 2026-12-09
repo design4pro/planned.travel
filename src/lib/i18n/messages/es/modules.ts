@@ -438,6 +438,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Elige otro nombre, o conserva ambas guardando esta como «{suggested}».',
   'lists.template.save.conflict.copy': 'Guardar como «{suggested}»',
+  'lists.template.save.replace.action': 'Reemplazarla',
+  'lists.template.save.replace.title': '¿Reemplazar «{name}»?',
+  'lists.template.save.replace.body':
+    'La plantilla se sustituye por esta lista para todos en tu espacio de trabajo. Las listas ya creadas con ella no cambian. No se puede deshacer.',
+  'lists.template.save.replace.confirm': 'Reemplazar plantilla',
+  'lists.template.save.replace.busy': 'Reemplazando la plantilla',
   'lists.template.save.limit.templates':
     'Tu espacio guarda como máximo {max} plantillas. Elimina una que ya no uses y luego guarda esta.',
   'lists.template.save.limit.items':

@@ -423,6 +423,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Başka bir ad seçin ya da bunu “{suggested}” olarak kaydederek ikisini de tutun.',
   'lists.template.save.conflict.copy': '“{suggested}” olarak kaydet',
+  'lists.template.save.replace.action': 'Değiştir',
+  'lists.template.save.replace.title': '“{name}” değiştirilsin mi?',
+  'lists.template.save.replace.body':
+    'Şablon, çalışma alanınızdaki herkes için bu listeyle değiştirilir. Ondan önceden oluşturulmuş listeler değişmez. Bu işlem geri alınamaz.',
+  'lists.template.save.replace.confirm': 'Şablonu değiştir',
+  'lists.template.save.replace.busy': 'Şablon değiştiriliyor',
   'lists.template.save.limit.templates':
     'Çalışma alanınız en fazla {max} şablon tutar. Artık kullanmadığınız birini silin, sonra bunu kaydedin.',
   'lists.template.save.limit.items':

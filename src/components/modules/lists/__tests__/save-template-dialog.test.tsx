@@ -89,6 +89,7 @@ const CONFLICT: SaveTemplateResult = {
   status: 'conflict',
   name: 'Ski kit',
   suggestedName: 'Ski kit 2',
+  replaceTemplateId: null,
 }
 
 let success: ReturnType<typeof vi.spyOn>
@@ -251,6 +252,110 @@ describe('a conflict', () => {
     expect(screen.queryByRole('alert')).toBeNull()
     expect(input.getAttribute('aria-invalid')).toBeNull()
     expect(submit().textContent).toBe('Save template')
+  })
+})
+
+describe('replacing the template whose name is taken', () => {
+  const REPLACEABLE: SaveTemplateResult = {
+    ...CONFLICT,
+    replaceTemplateId: 't-1',
+  }
+
+  async function conflicted(): Promise<HTMLInputElement> {
+    save.mockResolvedValueOnce(REPLACEABLE)
+    const input = openDialog()
+    fireEvent.click(submit())
+    await screen.findByRole('alert')
+    return input
+  }
+
+  const replaceAction = () =>
+    screen.getByRole<HTMLButtonElement>('button', { name: 'Replace it' })
+  const confirm = () =>
+    screen.getByRole<HTMLButtonElement>('button', { name: 'Replace template' })
+
+  it('offers no Replace when the reader may not delete the template', async () => {
+    save.mockResolvedValueOnce(CONFLICT)
+    openDialog()
+    fireEvent.click(submit())
+    await screen.findByRole('alert')
+
+    expect(screen.queryByRole('button', { name: 'Replace it' })).toBeNull()
+  })
+
+  it('asks first: nothing is sent until the confirmation is confirmed', async () => {
+    await conflicted()
+
+    fireEvent.click(replaceAction())
+
+    await screen.findByText('Replace “Ski kit”?')
+    expect(save).toHaveBeenCalledTimes(1)
+  })
+
+  it('cancelling sends nothing and puts focus back on Replace', async () => {
+    await conflicted()
+    fireEvent.click(replaceAction())
+    await screen.findByText('Replace “Ski kit”?')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+
+    await waitFor(() =>
+      expect(screen.queryByText('Replace “Ski kit”?')).toBeNull(),
+    )
+    expect(save).toHaveBeenCalledTimes(1)
+    expect(document.activeElement).toBe(replaceAction())
+  })
+
+  it('confirming replaces, then closes with the toast and focus only after the confirmation is gone', async () => {
+    await conflicted()
+    save.mockResolvedValueOnce({
+      status: 'saved',
+      templateId: 't-2',
+      name: 'Ski kit',
+    })
+    fireEvent.click(replaceAction())
+    await screen.findByText('Replace “Ski kit”?')
+    // The toast is asserted at the moment it fires: nothing of the confirmation may be left.
+    let confirmationLeft: boolean | null = null
+    success.mockImplementation(() => {
+      confirmationLeft = screen.queryByText('Replace “Ski kit”?') !== null
+      return 1
+    })
+
+    fireEvent.click(confirm())
+
+    await waitFor(() => expect(success).toHaveBeenCalledTimes(1))
+    expect(confirmationLeft).toBe(false)
+    expect(save).toHaveBeenLastCalledWith({
+      data: {
+        tripId: 'trip-1',
+        listId: 'list-1',
+        name: 'Ski kit',
+        mode: 'replace',
+        replaceTemplateId: 't-1',
+      },
+    })
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(
+      screen.getByRole('button', { name: 'Actions for list' }),
+    )
+  })
+
+  it('a refusal shows only once the confirmation has closed, with focus on the field', async () => {
+    const input = await conflicted()
+    save.mockResolvedValueOnce({ status: 'forbidden' })
+    fireEvent.click(replaceAction())
+    await screen.findByText('Replace “Ski kit”?')
+
+    fireEvent.click(confirm())
+
+    await waitFor(() =>
+      expect(screen.queryByText('Replace “Ski kit”?')).toBeNull(),
+    )
+    const alert = await screen.findByRole('alert')
+    expect(alert.textContent).toContain('Only the trip’s owner and editors')
+    expect(document.activeElement).toBe(input)
+    expect(success).not.toHaveBeenCalled()
   })
 })
 

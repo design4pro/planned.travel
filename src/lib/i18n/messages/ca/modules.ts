@@ -439,6 +439,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Tria un altre nom, o conserva-les totes dues desant aquesta com a «{suggested}».',
   'lists.template.save.conflict.copy': 'Desa com a «{suggested}»',
+  'lists.template.save.replace.action': 'Substitueix-la',
+  'lists.template.save.replace.title': 'Vols substituir «{name}»?',
+  'lists.template.save.replace.body':
+    "La plantilla es canvia per aquesta llista per a tothom al teu espai de treball. Les llistes que ja se n'han fet no canvien. No es pot desfer.",
+  'lists.template.save.replace.confirm': 'Substitueix la plantilla',
+  'lists.template.save.replace.busy': 'Substituint la plantilla',
   'lists.template.save.limit.templates':
     'El teu espai guarda com a màxim {max} plantilles. Elimina’n una que ja no facis servir i després desa aquesta.',
   'lists.template.save.limit.items':

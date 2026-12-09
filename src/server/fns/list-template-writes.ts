@@ -24,6 +24,7 @@ import {
   isUniqueConstraintViolation,
   listTemplates,
   listTripLists,
+  replaceTemplateFromList,
   requireTrip,
 } from '#/server/repos'
 
@@ -34,12 +35,19 @@ export const TEMPLATE_NAME_MAX = 120
 
 const rowId = z.string().trim().min(1).max(64)
 
-export const saveTemplateInput = z.strictObject({
-  tripId: rowId,
-  listId: rowId,
-  name: z.string().trim().min(1).max(TEMPLATE_NAME_MAX),
-  mode: z.enum(['new', 'copy']).default('new'),
-})
+export const saveTemplateInput = z
+  .strictObject({
+    tripId: rowId,
+    listId: rowId,
+    name: z.string().trim().min(1).max(TEMPLATE_NAME_MAX),
+    mode: z.enum(['new', 'copy', 'replace']).default('new'),
+    /** The template to swap out; required by, and only meaningful for, `replace`. */
+    replaceTemplateId: rowId.optional(),
+  })
+  .refine((data) => data.mode !== 'replace' || data.replaceTemplateId, {
+    message: 'replaceTemplateId is required to replace',
+    path: ['replaceTemplateId'],
+  })
 export type SaveTemplateInput = z.input<typeof saveTemplateInput>
 
 export type SaveTemplateResult =
@@ -52,6 +60,8 @@ export type SaveTemplateResult =
       readonly status: 'conflict'
       readonly name: string
       readonly suggestedName: string
+      /** The clashing template, when the reader may delete it and so may replace it; else `null`. */
+      readonly replaceTemplateId: string | null
     }
   | {
       readonly status: 'limit'
@@ -83,6 +93,26 @@ async function takenNames(scope: TenantScope): Promise<Set<string>> {
   return new Set((await listTemplates(scope)).map((row) => fold(row.name)))
 }
 
+/** The conflict answer: a suggestion, and the clashing template's id when this reader may replace it. */
+async function conflictResult(
+  scope: TenantScope,
+  name: string,
+  ignoreId: string | null = null,
+): Promise<SaveTemplateResult> {
+  const rows = await listTemplates(scope)
+  const taken = new Set(rows.map((row) => fold(row.name)))
+  const clash = rows.find(
+    (row) => row.id !== ignoreId && fold(row.name) === fold(name),
+  )
+  return {
+    status: 'conflict',
+    name,
+    suggestedName: suggestName(name, taken),
+    replaceTemplateId:
+      clash !== undefined && canDeleteTemplate(scope, clash) ? clash.id : null,
+  }
+}
+
 export async function saveListAsTemplate(
   scope: TenantScope,
   input: SaveTemplateInput,
@@ -106,31 +136,49 @@ export async function saveListAsTemplate(
     throw new NotFoundError('list', data.listId)
   }
 
+  const replacing = data.mode === 'replace' ? data.replaceTemplateId : undefined
   const taken = await takenNames(scope)
   const clashes = taken.has(fold(data.name))
-  if (clashes && data.mode === 'new') {
-    return {
-      status: 'conflict',
-      name: data.name,
-      suggestedName: suggestName(data.name, taken),
+  if (replacing !== undefined) {
+    // The typed name may differ from the replaced template's; it must not clash with another one.
+    // A missing or foreign id is not found, before anything is written.
+    const rows = await listTemplates(scope)
+    if (!rows.some((row) => row.id === replacing)) {
+      throw new NotFoundError('list template', replacing)
     }
+    if (
+      rows.some(
+        (row) => row.id !== replacing && fold(row.name) === fold(data.name),
+      )
+    ) {
+      return conflictResult(scope, data.name, replacing)
+    }
+  } else if (clashes && data.mode === 'new') {
+    return conflictResult(scope, data.name)
   }
   const resolved = clashes ? suggestName(data.name, taken) : data.name
 
   try {
-    const template = await createTemplateFromList(scope, data.listId, resolved)
+    const template =
+      replacing !== undefined
+        ? await replaceTemplateFromList(
+            scope,
+            replacing,
+            data.listId,
+            data.name,
+          )
+        : await createTemplateFromList(scope, data.listId, resolved)
     return { status: 'saved', templateId: template.id, name: template.name }
   } catch (error) {
     if (error instanceof TemplateLimitError) {
       return { status: 'limit', limit: error.limit, max: error.max }
     }
+    if (error instanceof ForbiddenError && replacing !== undefined) {
+      return { status: 'forbidden' }
+    }
     if (isUniqueConstraintViolation(error)) {
       // A concurrent save of the same name won the index: a result, never a thrown error.
-      return {
-        status: 'conflict',
-        name: data.name,
-        suggestedName: suggestName(data.name, await takenNames(scope)),
-      }
+      return conflictResult(scope, data.name, replacing ?? null)
     }
     throw error
   }

@@ -413,6 +413,12 @@ const messages = {
   'lists.template.save.conflict.body':
     '別の名前を選ぶか、「{suggested}」として保存して両方を残してください。',
   'lists.template.save.conflict.copy': '「{suggested}」として保存',
+  'lists.template.save.replace.action': '置き換える',
+  'lists.template.save.replace.title': '「{name}」を置き換えますか？',
+  'lists.template.save.replace.body':
+    'ワークスペースの全員にとって、このテンプレートがこのリストに置き換わります。すでにこのテンプレートから作成したリストは変わりません。この操作は元に戻せません。',
+  'lists.template.save.replace.confirm': 'テンプレートを置き換える',
+  'lists.template.save.replace.busy': 'テンプレートを置き換え中',
   'lists.template.save.limit.templates':
     'ワークスペースに保存できるテンプレートは最大{max}件です。使わないテンプレートを1つ削除してから、これを保存してください。',
   'lists.template.save.limit.items':

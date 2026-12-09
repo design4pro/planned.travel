@@ -431,6 +431,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Επιλέξτε άλλο όνομα ή κρατήστε και τα δύο αποθηκεύοντας αυτό ως «{suggested}».',
   'lists.template.save.conflict.copy': 'Αποθήκευση ως «{suggested}»',
+  'lists.template.save.replace.action': 'Αντικατάσταση',
+  'lists.template.save.replace.title': 'Αντικατάσταση της «{name}»;',
+  'lists.template.save.replace.body':
+    'Το πρότυπο αντικαθίσταται από αυτή τη λίστα για όλους στον χώρο εργασίας σας. Οι λίστες που έχουν ήδη δημιουργηθεί από αυτό δεν αλλάζουν. Αυτή η ενέργεια δεν αναιρείται.',
+  'lists.template.save.replace.confirm': 'Αντικατάσταση προτύπου',
+  'lists.template.save.replace.busy': 'Γίνεται αντικατάσταση του προτύπου',
   'lists.template.save.limit.templates':
     'Ο χώρος εργασίας σας κρατά το πολύ {max} πρότυπα. Διαγράψτε ένα που δεν χρησιμοποιείτε πια και μετά αποθηκεύστε αυτό.',
   'lists.template.save.limit.items':

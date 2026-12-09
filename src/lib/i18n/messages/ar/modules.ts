@@ -440,6 +440,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'اختر اسمًا آخر، أو احتفظ بالاثنين بحفظ هذا باسم «{suggested}».',
   'lists.template.save.conflict.copy': 'حفظ باسم «{suggested}»',
+  'lists.template.save.replace.action': 'استبدله',
+  'lists.template.save.replace.title': 'استبدال «{name}»؟',
+  'lists.template.save.replace.body':
+    'يُستبدل القالب بهذه القائمة لكل أفراد مساحة عملك. القوائم التي أُنشئت منه من قبل لا تتغير. لا يمكن التراجع عن ذلك.',
+  'lists.template.save.replace.confirm': 'استبدال القالب',
+  'lists.template.save.replace.busy': 'جارٍ استبدال القالب',
   'lists.template.save.limit.templates':
     'تحتفظ مساحة عملك بما لا يزيد على {max} قالب. احذف قالبًا لم تعد تستخدمه، ثم احفظ هذا القالب.',
   'lists.template.save.limit.items':
