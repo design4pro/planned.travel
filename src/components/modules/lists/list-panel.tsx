@@ -208,6 +208,10 @@ export function ListPanel(props: ListPanelProps) {
         group={group}
         rows={rows}
         people={people}
+        assigneeIds={
+          management.categories.find((category) => category.id === group.id)
+            ?.assigneeUserIds ?? []
+        }
         canWrite={canWrite}
         tripId={props.tripId}
         listId={list.id}

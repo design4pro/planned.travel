@@ -552,7 +552,15 @@ const messages = {
   'lists.group.legacy.action': 'Udělat z nich skupiny',
   'lists.group.legacy.actionAria': 'Udělat skupiny z nadpisů v seznamu {list}',
   'lists.group.legacy.done':
-    'Teď je můžete přejmenovat, mazat, sbalovat a přesouvat mezi nimi položky.',
+    'Teď je můžete přejmenovat, mazat, sbalovat, přesouvat mezi nimi položky a určit, kdo je balí.',
+  'lists.group.people.title': 'Kdo to balí',
+  'lists.group.people.done': 'Hotovo',
+  'lists.group.peopleAria': 'Vyberte, kdo balí {name}, nyní: {people}',
+  'lists.group.peopleNone': 'Zatím nikdo',
+  'lists.group.toast.peopleSaved': 'Uloženo, kdo balí {name}',
+  'lists.group.toast.peopleFailed':
+    'Uložení, kdo to balí, se nepodařilo. Nic se nezměnilo.',
+  'lists.group.toast.peopleFailedBody': 'Zkuste to za chvíli znovu.',
   'lists.group.legacy.ceiling':
     'Spolu se skupinami, které tu už jsou, by překročily limit {max} skupin.',
   'lists.group.legacy.failed': 'Nadpisy se nepřevedly. Nic se nezměnilo.',

@@ -538,7 +538,15 @@ const messages = {
   'lists.group.legacy.action': 'Gör dem till grupper',
   'lists.group.legacy.actionAria': 'Gör rubrikerna i {list} till grupper',
   'lists.group.legacy.done':
-    'Nu kan du döpa om dem, ta bort dem, fälla ihop dem och flytta saker mellan dem.',
+    'Nu kan du döpa om dem, ta bort dem, fälla ihop dem, flytta saker mellan dem och ange vem som packar dem.',
+  'lists.group.people.title': 'Vem packar',
+  'lists.group.people.done': 'Klart',
+  'lists.group.peopleAria': 'Välj vem som packar {name}, nu: {people}',
+  'lists.group.peopleNone': 'Ingen ännu',
+  'lists.group.toast.peopleSaved': 'Sparade vem som packar {name}',
+  'lists.group.toast.peopleFailed':
+    'Vem som packar sparades inte. Inget ändrades.',
+  'lists.group.toast.peopleFailedBody': 'Försök igen om en stund.',
   'lists.group.legacy.ceiling':
     'Tillsammans med de grupper som redan finns skulle de överskrida gränsen på {max} grupper.',
   'lists.group.legacy.failed':

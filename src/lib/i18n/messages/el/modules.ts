@@ -547,7 +547,15 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Μετατροπή των επικεφαλίδων της λίστας {list} σε ομάδες',
   'lists.group.legacy.done':
-    'Τώρα μπορείς να τις μετονομάζεις, να τις διαγράφεις, να τις συμπτύσσεις και να μετακινείς είδη ανάμεσά τους.',
+    'Τώρα μπορείς να τις μετονομάζεις, να τις διαγράφεις, να τις συμπτύσσεις, να μετακινείς είδη ανάμεσά τους και να ορίζεις ποιος τις πακετάρει.',
+  'lists.group.people.title': 'Ποιος το πακετάρει',
+  'lists.group.people.done': 'Τέλος',
+  'lists.group.peopleAria': 'Διάλεξε ποιος πακετάρει «{name}», τώρα: {people}',
+  'lists.group.peopleNone': 'Κανείς ακόμη',
+  'lists.group.toast.peopleSaved': 'Αποθηκεύτηκε ποιος πακετάρει «{name}»',
+  'lists.group.toast.peopleFailed':
+    'Δεν αποθηκεύτηκε ποιος το πακετάρει. Δεν άλλαξε τίποτα.',
+  'lists.group.toast.peopleFailedBody': 'Δοκιμάστε ξανά σε λίγο.',
   'lists.group.legacy.ceiling':
     'Μαζί με τις υπάρχουσες ομάδες θα ξεπερνούσαν το όριο των {max} ομάδων.',
   'lists.group.legacy.failed':

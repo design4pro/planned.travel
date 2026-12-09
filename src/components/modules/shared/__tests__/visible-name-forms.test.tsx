@@ -21,6 +21,7 @@ vi.mock('#/server/fns/collab-notes', () => ({
 }))
 vi.mock('#/server/fns/collab-polls', () => ({ createPollFn: vi.fn() }))
 vi.mock('#/server/fns/lists', () => ({
+  setCategoryAssigneesFn: vi.fn(),
   createListFn: vi.fn(),
   updateListFn: vi.fn(),
   createListItemFn: vi.fn(),

@@ -522,7 +522,15 @@ const messages = {
   'lists.group.legacy.action': '그룹으로 만들기',
   'lists.group.legacy.actionAria': '{list}의 제목을 그룹으로 만들기',
   'lists.group.legacy.done':
-    '이제 이름을 바꾸고, 삭제하고, 접고, 그룹 사이에서 항목을 옮길 수 있습니다.',
+    '이제 이름을 바꾸고, 삭제하고, 접고, 그룹 사이에서 항목을 옮기고, 누가 챙길지 정할 수 있습니다.',
+  'lists.group.people.title': '챙길 사람',
+  'lists.group.people.done': '완료',
+  'lists.group.peopleAria': '{name}을(를) 챙길 사람 선택, 현재: {people}',
+  'lists.group.peopleNone': '아직 없음',
+  'lists.group.toast.peopleSaved': '{name}을(를) 챙길 사람을 저장했습니다',
+  'lists.group.toast.peopleFailed':
+    '챙길 사람을 저장하지 못했습니다. 변경된 내용은 없습니다.',
+  'lists.group.toast.peopleFailedBody': '잠시 후 다시 시도해 주세요.',
   'lists.group.legacy.ceiling':
     '이미 있는 그룹과 합치면 그룹 한도 {max}개를 넘습니다.',
   'lists.group.legacy.failed':

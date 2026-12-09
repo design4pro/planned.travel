@@ -226,6 +226,9 @@ const messages = {
     'Het openstaande bedrag op {tripTitle} is betaald.',
   'notification.list.assigned.title': '{actorName} heeft jou een taak gegeven',
   'notification.list.assigned.body': '{title} op {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} vraagt je om {categoryName} in te pakken',
+  'notification.list.category_assigned.body': 'In {listName} voor {tripTitle}.',
   'notification.collab.message.title':
     '{actorName} schreef iets bij {tripTitle}',
   /**

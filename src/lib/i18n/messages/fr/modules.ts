@@ -560,7 +560,16 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Transformer en groupes les intertitres de {list}',
   'lists.group.legacy.done':
-    'Vous pouvez maintenant les renommer, les supprimer, les replier et déplacer des éléments de l’un à l’autre.',
+    'Vous pouvez maintenant les renommer, les supprimer, les replier, déplacer des éléments de l’un à l’autre et dire qui les prépare.',
+  'lists.group.people.title': 'Qui le prépare',
+  'lists.group.people.done': 'Terminé',
+  'lists.group.peopleAria':
+    'Choisissez qui prépare {name}, actuellement : {people}',
+  'lists.group.peopleNone': 'Personne pour l’instant',
+  'lists.group.toast.peopleSaved': 'Qui prépare {name} est enregistré',
+  'lists.group.toast.peopleFailed':
+    'Qui le prépare n’a pas été enregistré. Rien n’a changé.',
+  'lists.group.toast.peopleFailedBody': 'Réessayez dans un instant.',
   'lists.group.legacy.ceiling':
     'Avec les groupes déjà présents, ils dépasseraient la limite de {max} groupes.',
   'lists.group.legacy.failed':

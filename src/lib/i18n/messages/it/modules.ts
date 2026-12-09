@@ -558,7 +558,15 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Trasforma in gruppi le intestazioni di {list}',
   'lists.group.legacy.done':
-    'Ora puoi rinominarli, eliminarli, comprimerli e spostare elementi dall’uno all’altro.',
+    'Ora puoi rinominarli, eliminarli, comprimerli, spostare elementi dall’uno all’altro e dire chi li prepara.',
+  'lists.group.people.title': 'Chi lo prepara',
+  'lists.group.people.done': 'Fatto',
+  'lists.group.peopleAria': 'Scegli chi prepara {name}, ora: {people}',
+  'lists.group.peopleNone': 'Nessuno per ora',
+  'lists.group.toast.peopleSaved': 'Salvato chi prepara {name}',
+  'lists.group.toast.peopleFailed':
+    'Chi lo prepara non è stato salvato. Non è cambiato nulla.',
+  'lists.group.toast.peopleFailedBody': 'Riprova tra un momento.',
   'lists.group.legacy.ceiling':
     'Insieme ai gruppi già presenti supererebbero il limite di {max} gruppi.',
   'lists.group.legacy.failed':

@@ -27,6 +27,9 @@ import {
   deleteListCategory,
   deleteListItem,
   listTemplateItems,
+  listTripCategories,
+  listTripLists,
+  NotFoundError,
   listTemplates,
   renameListCategory,
   reorderListCategories,
@@ -39,11 +42,20 @@ import {
   requireWritableTrip,
   resetList,
   seedStarterCategories,
+  setCategoryAssignees,
   setListItemDone,
   updateList,
   updateListItem,
 } from '#/server/repos'
-import { appScope, mirrorToRoom, orNull, patch, tombstone } from './context'
+import { dispatchQuietly } from '#/server/notifications/dispatch'
+import {
+  appScope,
+  mirrorToRoom,
+  notificationDeps,
+  orNull,
+  patch,
+  tombstone,
+} from './context'
 
 import type { TenantScope } from '#/server/repos'
 
@@ -268,6 +280,76 @@ export const deleteListCategoryFn = createServerFn({ method: 'POST' })
         patch('trip', data.tripId, { listsChangedAt: Date.now() }),
       ])
       return { categoryId: data.categoryId, released }
+    },
+  )
+
+/**
+ * Says who a group is for and tells the people it just added, once. The names the notice carries
+ * are read before the write, so only the dispatch itself happens after it, and that one cannot fail
+ * the save (`dispatchQuietly`). The actor is dropped from the audience by the dispatcher.
+ */
+export const setCategoryAssigneesFn = createServerFn({ method: 'POST' })
+  .validator(
+    z.strictObject({
+      tripId,
+      categoryId: rowId,
+      // The repository de-duplicates and enforces the 50 cap; this only bounds the request.
+      userIds: z.array(rowId).max(200),
+    }),
+  )
+  .handler(
+    async ({
+      data,
+    }): Promise<{ readonly categoryId: string; readonly added: number }> => {
+      const scope = await appScope()
+      await writableListsTrip(scope, data.tripId)
+
+      const trip = await requireTrip(scope, data.tripId)
+      const group = (await listTripCategories(scope, data.tripId)).find(
+        (candidate) => candidate.id === data.categoryId,
+      )
+      if (group === undefined) {
+        throw new NotFoundError('list category', data.categoryId)
+      }
+      const list = (await listTripLists(scope, data.tripId)).find(
+        (candidate) => candidate.id === group.listId,
+      )
+
+      const added = await setCategoryAssignees(
+        scope,
+        data.tripId,
+        data.categoryId,
+        data.userIds,
+      )
+
+      await mirrorToRoom(scope, data.tripId, [
+        patch('trip', data.tripId, { listsChangedAt: Date.now() }),
+      ])
+      if (added.length > 0) {
+        await dispatchQuietly(
+          scope,
+          {
+            kind: 'list.assigned',
+            scope: 'trip',
+            tripId: data.tripId,
+            entityType: 'packing-category',
+            entityId: data.categoryId,
+            actorUserId: scope.ctx.userId,
+            titleKey: 'list.category_assigned',
+            bodyKey: 'list.category_assigned',
+            audienceUserIds: added,
+            titleParams: { categoryName: group.name },
+            bodyParams: {
+              categoryName: group.name,
+              listName: list?.name ?? '',
+              tripTitle: trip.title,
+            },
+            actionUrl: `/trips/${data.tripId}/lists`,
+          },
+          notificationDeps(),
+        )
+      }
+      return { categoryId: data.categoryId, added: added.length }
     },
   )
 

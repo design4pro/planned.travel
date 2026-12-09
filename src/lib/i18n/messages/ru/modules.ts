@@ -557,7 +557,15 @@ const messages = {
   'lists.group.legacy.action': 'Сделать группами',
   'lists.group.legacy.actionAria': 'Сделать группами заголовки списка {list}',
   'lists.group.legacy.done':
-    'Теперь их можно переименовывать, удалять, сворачивать и переносить между ними позиции.',
+    'Теперь их можно переименовывать, удалять, сворачивать, переносить между ними позиции и указывать, кто их собирает.',
+  'lists.group.people.title': 'Кто собирает',
+  'lists.group.people.done': 'Готово',
+  'lists.group.peopleAria': 'Выберите, кто собирает «{name}», сейчас: {people}',
+  'lists.group.peopleNone': 'Пока никого',
+  'lists.group.toast.peopleSaved': 'Сохранено, кто собирает «{name}»',
+  'lists.group.toast.peopleFailed':
+    'Не удалось сохранить, кто собирает. Ничего не изменилось.',
+  'lists.group.toast.peopleFailedBody': 'Повторите попытку чуть позже.',
   'lists.group.legacy.ceiling':
     'Вместе с уже существующими группами они превысят предел в {max} групп.',
   'lists.group.legacy.failed':

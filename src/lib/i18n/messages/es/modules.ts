@@ -556,7 +556,15 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Convertir en grupos los encabezados de {list}',
   'lists.group.legacy.done':
-    'Ahora puedes renombrarlos, eliminarlos, plegarlos y mover elementos entre ellos.',
+    'Ahora puedes renombrarlos, eliminarlos, plegarlos, mover elementos entre ellos e indicar quién los prepara.',
+  'lists.group.people.title': 'Quién lo prepara',
+  'lists.group.people.done': 'Hecho',
+  'lists.group.peopleAria': 'Elige quién prepara {name}, ahora: {people}',
+  'lists.group.peopleNone': 'Nadie todavía',
+  'lists.group.toast.peopleSaved': 'Guardado quién prepara {name}',
+  'lists.group.toast.peopleFailed':
+    'No se guardó quién lo prepara. No ha cambiado nada.',
+  'lists.group.toast.peopleFailedBody': 'Vuelve a intentarlo en un momento.',
   'lists.group.legacy.ceiling':
     'Junto con los grupos que ya hay, superarían el límite de {max} grupos.',
   'lists.group.legacy.failed':

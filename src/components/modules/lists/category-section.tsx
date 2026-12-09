@@ -19,6 +19,7 @@ import { cn } from '#/lib/cn'
 import { useTranslate } from '#/lib/i18n'
 import { MAX_CATEGORIES_PER_LIST } from '#/lib/lists/limits'
 import { RowMenu } from '../shared'
+import { CategoryPeople } from './category-people'
 import { ItemRow, ROW_DIVIDER } from './item-row'
 import { GroupItemComposer } from './item-composer'
 import { selectAllState } from './list-utils'
@@ -32,6 +33,7 @@ export function CategorySection({
   group,
   rows,
   people,
+  assigneeIds,
   canWrite,
   tripId,
   listId,
@@ -51,6 +53,8 @@ export function CategorySection({
   /** The group's rows that survive the filter. The counts are of every row. */
   rows: ReadonlyArray<RenderedItem>
   people: ReadonlyArray<PersonOption>
+  /** Who the group is for; empty for a heading that is not a stored group. */
+  assigneeIds: ReadonlyArray<string>
   canWrite: boolean
   tripId: string
   listId: string
@@ -132,6 +136,16 @@ export function CategorySection({
             {group.items.length}
           </span>
         </h3>
+        {group.kind === 'record' && group.id !== null ? (
+          <CategoryPeople
+            tripId={tripId}
+            categoryId={group.id}
+            name={group.name ?? ''}
+            members={people}
+            assigneeIds={assigneeIds}
+            canWrite={canWrite}
+          />
+        ) : null}
         {menuId === null ? null : (
           <IconButton
             data-group-add={menuId}

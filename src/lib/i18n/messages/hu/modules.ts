@@ -544,7 +544,16 @@ const messages = {
   'lists.group.legacy.actionAria':
     'A(z) {list} címsorainak csoporttá alakítása',
   'lists.group.legacy.done':
-    'Mostantól átnevezheti, törölheti és összecsukhatja őket, és tételeket mozgathat közöttük.',
+    'Mostantól átnevezheti, törölheti és összecsukhatja őket, tételeket mozgathat közöttük, és megadhatja, ki pakolja be őket.',
+  'lists.group.people.title': 'Ki pakolja',
+  'lists.group.people.done': 'Kész',
+  'lists.group.peopleAria':
+    'Válassza ki, ki pakolja be a(z) {name} csoportot, most: {people}',
+  'lists.group.peopleNone': 'Még senki',
+  'lists.group.toast.peopleSaved': 'Elmentve, ki pakolja a(z) {name} csoportot',
+  'lists.group.toast.peopleFailed':
+    'Nem sikerült menteni, ki pakolja. Semmi nem változott.',
+  'lists.group.toast.peopleFailedBody': 'Próbáld újra egy pillanat múlva.',
   'lists.group.legacy.ceiling':
     'A már meglévő csoportokkal együtt ezek átlépnék a(z) {max} csoportos korlátot.',
   'lists.group.legacy.failed':

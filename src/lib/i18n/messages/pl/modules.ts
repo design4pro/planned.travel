@@ -560,7 +560,15 @@ const messages = {
   'lists.group.legacy.action': 'Zamień je w grupy',
   'lists.group.legacy.actionAria': 'Zamień nagłówki na liście {list} w grupy',
   'lists.group.legacy.done':
-    'Teraz możesz zmieniać ich nazwy, usuwać je, zwijać i przenosić między nimi pozycje.',
+    'Teraz możesz zmieniać ich nazwy, usuwać je, zwijać, przenosić między nimi pozycje i wskazywać, kto je pakuje.',
+  'lists.group.people.title': 'Kto to pakuje',
+  'lists.group.people.done': 'Gotowe',
+  'lists.group.peopleAria': 'Wybierz, kto pakuje „{name}”, teraz: {people}',
+  'lists.group.peopleNone': 'Jeszcze nikt',
+  'lists.group.toast.peopleSaved': 'Zapisano, kto pakuje „{name}”',
+  'lists.group.toast.peopleFailed':
+    'Nie zapisano, kto to pakuje. Nic się nie zmieniło.',
+  'lists.group.toast.peopleFailedBody': 'Spróbuj ponownie za chwilę.',
   'lists.group.legacy.ceiling':
     'Razem z istniejącymi grupami przekroczyłyby limit {max} grup.',
   'lists.group.legacy.failed':

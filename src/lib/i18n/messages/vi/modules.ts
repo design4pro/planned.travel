@@ -528,7 +528,15 @@ const messages = {
   'lists.group.legacy.action': 'Chuyển thành nhóm',
   'lists.group.legacy.actionAria': 'Chuyển các tiêu đề trong {list} thành nhóm',
   'lists.group.legacy.done':
-    'Giờ bạn có thể đổi tên, xoá, thu gọn và chuyển mục giữa các nhóm.',
+    'Giờ bạn có thể đổi tên, xoá, thu gọn, chuyển mục giữa các nhóm và chọn người chuẩn bị.',
+  'lists.group.people.title': 'Ai chuẩn bị',
+  'lists.group.people.done': 'Xong',
+  'lists.group.peopleAria': 'Chọn người chuẩn bị {name}, hiện tại: {people}',
+  'lists.group.peopleNone': 'Chưa có ai',
+  'lists.group.toast.peopleSaved': 'Đã lưu người chuẩn bị {name}',
+  'lists.group.toast.peopleFailed':
+    'Chưa lưu được người chuẩn bị. Không có gì thay đổi.',
+  'lists.group.toast.peopleFailedBody': 'Hãy thử lại sau giây lát.',
   'lists.group.legacy.ceiling':
     'Cộng với các nhóm đã có, số này sẽ vượt giới hạn {max} nhóm.',
   'lists.group.legacy.failed':
