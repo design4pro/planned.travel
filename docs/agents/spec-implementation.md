@@ -75,8 +75,8 @@ Examples of the last line:
 - `🟧 Status: Interrupted. Next: Say continue to restore the process.`
 
 When the status is `Finished` and the ticket was the last planned piece, the next step is never
-empty: pick the next ready ticket by the order in `docs/agents/issue-tracker.md` (open, not
-`in-progress`, unblocked, highest priority) and give a ready prompt for it, one line a fresh session
+empty: pick the next ready ticket (open, not `in-progress`, unblocked, highest `priority-*` label,
+lowest `risk-*` on a tie, `docs/agents/triage-labels.md`) and give a ready prompt for it, one line a fresh session
 can run as it stands, for example `Next: Run "implement #1930" in a fresh session.` When the spec has
 nothing planned left, say so: `🟧 Status: Finished. Next: Nothing planned. Spec #<n> is complete.`
 Under the same conditions, start the next ticket yourself when this session has room for it, and
