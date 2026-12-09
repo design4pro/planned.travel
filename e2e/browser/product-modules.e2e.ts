@@ -58,6 +58,16 @@ const WIDE = 2560
 
 const TILE = /^Edit days, currently \d+$/
 
+/**
+ * Settle a collection's detail page. It draws a live map only when some place
+ * has a position, so the declaration follows what the page rendered.
+ */
+async function settleDetail(page: Page, route: RouteCase) {
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  const mapped = (await page.locator('[data-map-ready]').count()) > 0
+  await settle(page, mapped ? { ...route, map: true } : route)
+}
+
 function tile(page: Page) {
   return page.getByRole('button', { name: TILE })
 }
@@ -900,7 +910,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       await warning.getByRole('button', { name: 'Discard and leave' }).click()
       await expect(page).toHaveURL(/\/collections$/)
       await page.goto(detail)
-      await settle(page, routeCase)
+      await settleDetail(page, { ...routeCase, path: detail })
       await openEditor()
       await expect(
         page.getByRole('textbox', { name: 'Name', exact: true }),
@@ -914,7 +924,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         void dialog.accept()
       })
       await page.reload()
-      await settle(page, routeCase)
+      await settleDetail(page, { ...routeCase, path: detail })
       await openEditor()
       await expect(
         page.getByRole('textbox', { name: 'Name', exact: true }),
@@ -1011,7 +1021,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           .toBe(originalId)
         await expect(page.getByRole('dialog')).toHaveCount(0)
         await page.goto(detail)
-        await settle(page, { ...routeCase, path: detail })
+        await settleDetail(page, { ...routeCase, path: detail })
         await openEditor()
         await expect(
           page.getByRole('textbox', { name: 'Name', exact: true }),
@@ -1123,7 +1133,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           page.getByRole('status').filter({ hasText: 'hidden by the filter' }),
         ).toContainText(nextStatus)
         await page.goto(detailPath)
-        await settle(page, {
+        await settleDetail(page, {
           name: 'collection-detail',
           path: detailPath,
           ready: 'main',
@@ -1132,7 +1142,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       } finally {
         await page.keyboard.press('Escape')
         await page.goto(detailPath)
-        await settle(page, {
+        await settleDetail(page, {
           name: 'collection-detail',
           path: detailPath,
           ready: 'main',
@@ -1212,7 +1222,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         expect(await activeIsBody()).toBe(false)
       } finally {
         await page.goto(detailPath)
-        await settle(page, {
+        await settleDetail(page, {
           name: 'collection-detail',
           path: detailPath,
           ready: 'main',
@@ -1280,7 +1290,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         await share('Everyone in this workspace')
       } finally {
         await page.goto(detail)
-        await settle(page, {
+        await settleDetail(page, {
           name: 'collection-detail',
           path: detail,
           ready: 'main',
@@ -1491,7 +1501,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           await expect(triggers).toHaveCount(total)
         } finally {
           await page.goto(detailPath)
-          await settle(page, { ...routeCase, path: detailPath })
+          await settleDetail(page, { ...routeCase, path: detailPath })
           await removeLabels()
         }
         expect(watched().fatal).toEqual([])
