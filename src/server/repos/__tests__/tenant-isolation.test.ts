@@ -205,6 +205,7 @@ import {
   packingCategoriesRepository,
   packingCategoryMembersRepository,
   adoptListCategories,
+  seedStarterCategories,
   deleteListCategory,
   renameListCategory,
   reorderListItems,
@@ -2053,6 +2054,9 @@ describe('tenant isolation', () => {
         groups: await packingCategoriesRepository.findMany(scope),
         items: await packingItemsRepository.findMany(scope),
       })
+      const starter = [
+        { name: 'Documents', items: [{ name: 'Passport', quantity: 1 }] },
+      ]
       const before = await stored()
 
       const attempts: ReadonlyArray<() => Promise<unknown>> = [
@@ -2061,6 +2065,10 @@ describe('tenant isolation', () => {
         () => adoptListCategories(scope, alpha.tripId, list.id),
         () => adoptListCategories(scope, second.id, alpha.listId),
         () => adoptListCategories(scope, alpha.tripId, beta.listId),
+        // The starter set: a list of another trip, another workspace, or a trip that is not the list's.
+        () => seedStarterCategories(scope, alpha.tripId, list.id, starter),
+        () => seedStarterCategories(scope, second.id, alpha.listId, starter),
+        () => seedStarterCategories(scope, alpha.tripId, beta.listId, starter),
         () => renameListCategory(scope, alpha.tripId, group.id, 'Mine'),
         () =>
           renameListCategory(scope, second.id, alpha.listCategoryId, 'Mine'),
