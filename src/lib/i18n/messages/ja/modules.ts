@@ -414,9 +414,20 @@ const messages = {
     '別の名前を選ぶか、「{suggested}」として保存して両方を残してください。',
   'lists.template.save.conflict.copy': '「{suggested}」として保存',
   'lists.template.save.limit.templates':
-    'ワークスペースに保存できるテンプレートは最大{max}件です。',
+    'ワークスペースに保存できるテンプレートは最大{max}件です。使わないテンプレートを1つ削除してから、これを保存してください。',
   'lists.template.save.limit.items':
     'テンプレートに入れられる項目は最大{max}件で、このリストはそれを超えています。',
+  'lists.template.delete.label': '「{name}」を削除',
+  'lists.template.delete.title': '「{name}」を削除しますか？',
+  'lists.template.delete.body':
+    'このテンプレートと{value}件の項目は、ワークスペースの全員から削除されます。このテンプレートから作成済みのリストは変更されません。この操作は元に戻せません。',
+  'lists.template.delete.confirm': 'テンプレートを削除',
+  'lists.template.delete.done': '「{name}」を削除しました。',
+  'lists.template.delete.toastFailed': 'テンプレートを削除できませんでした',
+  'lists.template.delete.failed':
+    'このテンプレートを削除できませんでした。接続を確認して、もう一度お試しください。',
+  'lists.template.delete.forbidden':
+    'このテンプレートを削除できるのは、保存した本人かワークスペースの管理者だけです。',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': '担当なし',

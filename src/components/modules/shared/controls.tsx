@@ -232,6 +232,7 @@ export function ConfirmDialog({
   busyLabel,
   cancelLabel,
   onCloseAutoFocus,
+  onClosed,
 }: {
   request: ConfirmRequest | null
   onOpenChange: (open: boolean) => void
@@ -241,6 +242,12 @@ export function ConfirmDialog({
   onCloseAutoFocus?: React.ComponentProps<
     typeof DialogContent
   >['onCloseAutoFocus']
+  /**
+   * Runs once the dialog has fully closed, after its exit animation (Radix fires
+   * `onCloseAutoFocus` on unmount), however it closed: confirmed, cancelled or Escape.
+   * The place to announce or move focus without talking over the closing dialog.
+   */
+  onClosed?: () => void
 }) {
   // `useUiCopy` rather than `useTranslate`: the atlas and map suites render
   // this dialog with no provider above it, and `src/components/ui/copy.ts`
@@ -250,9 +257,17 @@ export function ConfirmDialog({
 
   return (
     <Dialog open={request !== null} onOpenChange={onOpenChange}>
-      <DialogContent size="sm" onCloseAutoFocus={onCloseAutoFocus}>
+      <DialogContent
+        size="sm"
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event)
+          onClosed?.()
+        }}
+      >
         <DialogHeader>
-          <DialogTitle>{request?.title ?? ''}</DialogTitle>
+          <DialogTitle className="[overflow-wrap:anywhere]">
+            {request?.title ?? ''}
+          </DialogTitle>
           <DialogDescription>{request?.description ?? ''}</DialogDescription>
         </DialogHeader>
         <DialogFooter>

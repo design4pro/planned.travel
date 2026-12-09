@@ -443,9 +443,24 @@ const messages = {
     'Choisissez un autre nom, ou gardez les deux en l’enregistrant sous « {suggested} ».',
   'lists.template.save.conflict.copy': 'Enregistrer sous « {suggested} »',
   'lists.template.save.limit.templates':
-    'Votre espace garde au plus {max} modèles.',
+    'Votre espace garde au plus {max} modèles. Supprimez-en un que vous n’utilisez plus, puis enregistrez celui-ci.',
   'lists.template.save.limit.items':
     'Un modèle contient au plus {max} éléments, et cette liste en a davantage.',
+  'lists.template.delete.label': 'Supprimer « {name} »',
+  'lists.template.delete.title': 'Supprimer « {name} » ?',
+  'lists.template.delete.body': {
+    one: 'Le modèle et son {value} élément sont supprimés pour tous les membres de votre espace. Les listes déjà créées à partir de lui restent intactes. Cette action est irréversible.',
+    many: 'Le modèle et ses {value} éléments sont supprimés pour tous les membres de votre espace. Les listes déjà créées à partir de lui restent intactes. Cette action est irréversible.',
+    other:
+      'Le modèle et ses {value} éléments sont supprimés pour tous les membres de votre espace. Les listes déjà créées à partir de lui restent intactes. Cette action est irréversible.',
+  },
+  'lists.template.delete.confirm': 'Supprimer le modèle',
+  'lists.template.delete.done': '« {name} » a été supprimé.',
+  'lists.template.delete.toastFailed': 'Le modèle n’a pas été supprimé',
+  'lists.template.delete.failed':
+    'Ce modèle n’a pas été supprimé. Vérifiez votre connexion et réessayez.',
+  'lists.template.delete.forbidden':
+    'Seule la personne qui l’a enregistré, ou un administrateur de l’espace, peut supprimer ce modèle.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Non attribué',

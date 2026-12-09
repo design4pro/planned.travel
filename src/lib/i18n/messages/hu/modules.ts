@@ -430,9 +430,23 @@ const messages = {
     'Válassz másik nevet, vagy tartsd meg mindkettőt úgy, hogy ezt „{suggested}” néven mented.',
   'lists.template.save.conflict.copy': 'Mentés „{suggested}” néven',
   'lists.template.save.limit.templates':
-    'A munkaterületed legfeljebb {max} sablont őriz.',
+    'A munkaterületed legfeljebb {max} sablont őriz. Törölj egyet, amelyet már nem használsz, majd mentsd ezt.',
   'lists.template.save.limit.items':
     'Egy sablon legfeljebb {max} elemet tartalmaz, ennek a listának pedig több van.',
+  'lists.template.delete.label': 'A(z) „{name}” törlése',
+  'lists.template.delete.title': 'Törlöd a(z) „{name}” sablont?',
+  'lists.template.delete.body': {
+    one: 'A sablon és a benne lévő {value} elem mindenki számára törlődik a munkaterületeden. Az ebből már létrehozott listák érintetlenek maradnak. Ez nem vonható vissza.',
+    other:
+      'A sablon és a benne lévő {value} elem mindenki számára törlődik a munkaterületeden. Az ebből már létrehozott listák érintetlenek maradnak. Ez nem vonható vissza.',
+  },
+  'lists.template.delete.confirm': 'Sablon törlése',
+  'lists.template.delete.done': 'Törölve: „{name}”.',
+  'lists.template.delete.toastFailed': 'A sablon törlése nem sikerült',
+  'lists.template.delete.failed':
+    'A sablon törlése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.',
+  'lists.template.delete.forbidden':
+    'Ezt a sablont csak az törölheti, aki mentette, vagy a munkaterület rendszergazdája.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Nincs hozzárendelve',

@@ -48,7 +48,7 @@ import {
 } from '#/server/db/schema'
 import { allOf, createTenantRepository, tenantFilter } from './base'
 import { boundParametersPerRow, chunkFor, runBatch } from './batch'
-import { NotFoundError, RepositoryError } from './context'
+import { ForbiddenError, NotFoundError, RepositoryError } from './context'
 import { listTripMembers, registerTripCopier, requireTrip } from './trips'
 import {
   colourSchema,
@@ -1166,10 +1166,26 @@ export async function createTemplate(
   return packingTemplatesRepository.requireById(scope, templateId)
 }
 
+/**
+ * Removes a template and, by cascade, its items. The author rule lives here rather than in a handler
+ * so it holds for the next caller: a plain member removes only what they saved, while an `owner` or
+ * `admin` removes any, including a template whose author has left (`created_by` is a plain user id).
+ * A foreign workspace's id is `NotFoundError`.
+ */
 export async function deleteTemplate(
   scope: TenantScope,
   templateId: string,
 ): Promise<void> {
+  const template = await packingTemplatesRepository.requireById(
+    scope,
+    templateId,
+  )
+  if (scope.ctx.role === 'member' && template.createdBy !== scope.ctx.userId) {
+    throw new ForbiddenError('delete another traveller’s template', [
+      'owner',
+      'admin',
+    ])
+  }
   await packingTemplatesRepository.requireRemove(scope, templateId)
 }
 

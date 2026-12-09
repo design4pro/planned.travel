@@ -424,9 +424,23 @@ const messages = {
     'Başka bir ad seçin ya da bunu “{suggested}” olarak kaydederek ikisini de tutun.',
   'lists.template.save.conflict.copy': '“{suggested}” olarak kaydet',
   'lists.template.save.limit.templates':
-    'Çalışma alanınız en fazla {max} şablon tutar.',
+    'Çalışma alanınız en fazla {max} şablon tutar. Artık kullanmadığınız birini silin, sonra bunu kaydedin.',
   'lists.template.save.limit.items':
     'Bir şablon en fazla {max} öğe içerir ve bu listede daha fazlası var.',
+  'lists.template.delete.label': '“{name}” öğesini sil',
+  'lists.template.delete.title': '“{name}” silinsin mi?',
+  'lists.template.delete.body': {
+    one: 'Şablon ve içindeki {value} öğe, çalışma alanınızdaki herkes için kaldırılır. Bu şablondan daha önce oluşturulan listeler değişmez. Bu işlem geri alınamaz.',
+    other:
+      'Şablon ve içindeki {value} öğe, çalışma alanınızdaki herkes için kaldırılır. Bu şablondan daha önce oluşturulan listeler değişmez. Bu işlem geri alınamaz.',
+  },
+  'lists.template.delete.confirm': 'Şablonu sil',
+  'lists.template.delete.done': '“{name}” silindi.',
+  'lists.template.delete.toastFailed': 'Şablon silinmedi',
+  'lists.template.delete.failed':
+    'Bu şablon silinmedi. Bağlantınızı kontrol edip yeniden deneyin.',
+  'lists.template.delete.forbidden':
+    'Bu şablonu yalnızca kaydeden kişi veya çalışma alanı yöneticisi silebilir.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Atanmamış',

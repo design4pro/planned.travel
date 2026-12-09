@@ -436,9 +436,25 @@ const messages = {
     'Zvolte jiný název, nebo si nechte obě a uložte tuto jako „{suggested}“.',
   'lists.template.save.conflict.copy': 'Uložit jako „{suggested}“',
   'lists.template.save.limit.templates':
-    'Váš prostor uchovává nejvýše {max} šablon.',
+    'Váš prostor uchovává nejvýše {max} šablon. Smažte jednu, kterou už nepoužíváte, a poté uložte tuto.',
   'lists.template.save.limit.items':
     'Šablona obsahuje nejvýše {max} položek a tento seznam jich má víc.',
+  'lists.template.delete.label': 'Smazat „{name}“',
+  'lists.template.delete.title': 'Smazat „{name}“?',
+  'lists.template.delete.body': {
+    one: 'Šablona a její {value} položka se odstraní pro všechny ve vašem prostoru. Seznamy, které už z ní vznikly, zůstanou beze změny. Tuto akci nelze vrátit.',
+    few: 'Šablona a její {value} položky se odstraní pro všechny ve vašem prostoru. Seznamy, které už z ní vznikly, zůstanou beze změny. Tuto akci nelze vrátit.',
+    many: 'Šablona a jejích {value} položky se odstraní pro všechny ve vašem prostoru. Seznamy, které už z ní vznikly, zůstanou beze změny. Tuto akci nelze vrátit.',
+    other:
+      'Šablona a jejích {value} položek se odstraní pro všechny ve vašem prostoru. Seznamy, které už z ní vznikly, zůstanou beze změny. Tuto akci nelze vrátit.',
+  },
+  'lists.template.delete.confirm': 'Smazat šablonu',
+  'lists.template.delete.done': 'Smazáno: „{name}“.',
+  'lists.template.delete.toastFailed': 'Šablona nebyla smazána',
+  'lists.template.delete.failed':
+    'Tato šablona nebyla smazána. Zkontrolujte připojení a zkuste to znovu.',
+  'lists.template.delete.forbidden':
+    'Tuto šablonu může smazat jen ten, kdo ji uložil, nebo správce prostoru.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Bez přiřazení',

@@ -439,9 +439,24 @@ const messages = {
     'Elige otro nombre, o conserva ambas guardando esta como «{suggested}».',
   'lists.template.save.conflict.copy': 'Guardar como «{suggested}»',
   'lists.template.save.limit.templates':
-    'Tu espacio guarda como máximo {max} plantillas.',
+    'Tu espacio guarda como máximo {max} plantillas. Elimina una que ya no uses y luego guarda esta.',
   'lists.template.save.limit.items':
     'Una plantilla contiene como máximo {max} elementos, y esta lista tiene más.',
+  'lists.template.delete.label': 'Eliminar «{name}»',
+  'lists.template.delete.title': '¿Eliminar «{name}»?',
+  'lists.template.delete.body': {
+    one: 'La plantilla y su {value} elemento se eliminan para todos en tu espacio. Las listas ya creadas a partir de ella no se modifican. Esta acción no se puede deshacer.',
+    many: 'La plantilla y sus {value} elementos se eliminan para todos en tu espacio. Las listas ya creadas a partir de ella no se modifican. Esta acción no se puede deshacer.',
+    other:
+      'La plantilla y sus {value} elementos se eliminan para todos en tu espacio. Las listas ya creadas a partir de ella no se modifican. Esta acción no se puede deshacer.',
+  },
+  'lists.template.delete.confirm': 'Eliminar plantilla',
+  'lists.template.delete.done': 'Se eliminó «{name}».',
+  'lists.template.delete.toastFailed': 'La plantilla no se eliminó',
+  'lists.template.delete.failed':
+    'Esa plantilla no se eliminó. Comprueba tu conexión e inténtalo de nuevo.',
+  'lists.template.delete.forbidden':
+    'Solo quien la guardó, o un administrador del espacio, puede eliminar esta plantilla.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Sin asignar',

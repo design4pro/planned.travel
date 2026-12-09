@@ -8,8 +8,8 @@
  * form can show it inline as well as in a toast.
  */
 import { hasVisibleCharacter } from '#/lib/workspace-name'
-import { useEffect, useId, useState } from 'react'
-import { Layers, Sparkles } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { Layers, Sparkles, Trash2 } from 'lucide-react'
 
 import {
   Alert,
@@ -24,12 +24,13 @@ import {
   DialogTitle,
   EmptyState,
   Field,
+  IconButton,
   Input,
   SimpleSelect,
   Skeleton,
 } from '#/components/ui'
 import { cn } from '#/lib/cn'
-import { useTranslate } from '#/lib/i18n'
+import { useLocale, useTranslate } from '#/lib/i18n'
 import { MAX_ITEMS_PER_LIST } from '#/lib/lists/limits'
 import {
   applyListTemplateFn,
@@ -39,8 +40,10 @@ import {
   updateListFn,
   updateListItemFn,
 } from '#/server/fns/lists'
+import { deleteListTemplateFn } from '#/server/fns/list-templates'
 import { SwatchPicker } from '../shared/swatch-picker'
 import {
+  ConfirmDialog,
   NOT_SET,
   fromSelectValue,
   messageOf,
@@ -574,6 +577,28 @@ export function TemplateDialog({
     useState<ReadonlyArray<ListTemplateOption> | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
+  // The delete's own words, in the slot the apply error already uses (never two alerts), and the
+  // polite status line. Both stay empty until the confirmation has fully closed.
+  const [deleteNotice, setDeleteNotice] = useState<
+    'forbidden' | 'failed' | null
+  >(null)
+  const [status, setStatus] = useState('')
+  const [confirming, setConfirming] = useState<ListTemplateOption | null>(null)
+  // What the confirmation ended in, read by `onClosed`; `null` when it was cancelled.
+  const outcome = useRef<{
+    readonly kind: 'deleted' | 'forbidden' | 'failed'
+    readonly id: string
+    readonly name: string
+    readonly focusId: string | null
+  } | null>(null)
+  // The row whose Delete opened the confirmation: where focus returns unless the row is gone.
+  const deleteTrigger = useRef<string | null>(null)
+  const templatesRef = useRef<ReadonlyArray<ListTemplateOption> | null>(null)
+  const selectButtons = useRef(new Map<string, HTMLButtonElement>())
+  const deleteButtons = useRef(new Map<string, HTMLButtonElement>())
+  const cancelButton = useRef<HTMLButtonElement>(null)
+  const numberFormat = new Intl.NumberFormat(useLocale())
+  templatesRef.current = templates
 
   // Loaded when the dialog opens rather than with the screen: a template
   // catalogue nobody opens is a query nobody needed.
@@ -585,6 +610,10 @@ export function TemplateDialog({
     setTemplates(null)
     setLoadError(null)
     setSelected(null)
+    setDeleteNotice(null)
+    setStatus('')
+    setConfirming(null)
+    outcome.current = null
 
     loadListTemplatesFn({ data: { tripId } })
       .then((rows) => {
@@ -611,10 +640,103 @@ export function TemplateDialog({
     failure: t('modules.lists.template.toast.addFailed'),
   })
 
+  // No success toast and no trip re-read: the toaster sits outside the modal and the trip's loader
+  // shows no template. The failure toast carries the dedicated copy, never an English default.
+  const remove = useAction(deleteListTemplateFn, {
+    invalidate: false,
+    failure: t('modules.lists.template.delete.toastFailed'),
+    fallback: t('modules.lists.template.delete.failed'),
+  })
+
+  function clearNotices(): void {
+    apply.reset()
+    remove.reset()
+    setDeleteNotice(null)
+    setStatus('')
+  }
+
+  function select(id: string): void {
+    clearNotices()
+    setSelected(id)
+  }
+
+  async function confirmDelete(template: ListTemplateOption): Promise<void> {
+    clearNotices()
+    const result = await remove.run({ data: { templateId: template.id } })
+    if (result === null || result.status === 'forbidden') {
+      outcome.current = {
+        kind: result === null ? 'failed' : 'forbidden',
+        id: template.id,
+        name: template.name,
+        focusId: null,
+      }
+      setConfirming(null)
+      return
+    }
+
+    // Gone: the row leaves at once, so a slow re-read never leaves a deleted template with Apply.
+    const rows = templatesRef.current ?? []
+    const index = rows.findIndex((row) => row.id === template.id)
+    const remaining = rows.filter((row) => row.id !== template.id)
+    const next = remaining[index] ?? remaining[index - 1] ?? null
+    outcome.current = {
+      kind: 'deleted',
+      id: template.id,
+      name: template.name,
+      focusId: next?.id ?? null,
+    }
+    setTemplates(remaining)
+    setSelected((current) =>
+      current === template.id || current === null
+        ? (next?.id ?? null)
+        : current,
+    )
+    setConfirming(null)
+
+    // Re-read in place: never the skeleton, and a failed re-read shows no load error.
+    loadListTemplatesFn({ data: { tripId } })
+      .then((fresh) => {
+        setTemplates(fresh)
+        setSelected((current) =>
+          current !== null && fresh.some((row) => row.id === current)
+            ? current
+            : (fresh[0]?.id ?? null),
+        )
+      })
+      .catch(() => undefined)
+  }
+
+  // The confirmation has fully closed: only now is anything announced and focus moved.
+  function onConfirmClosed(): void {
+    const result = outcome.current
+    outcome.current = null
+    if (result === null) {
+      // Cancelled (the button or Escape): nothing changes, nothing is announced. Focus is placed
+      // here as well as by the primitive, which restores nothing when pointer activation left the
+      // page root active.
+      if (deleteTrigger.current !== null) {
+        deleteButtons.current.get(deleteTrigger.current)?.focus()
+      }
+      return
+    }
+    if (result.kind === 'deleted') {
+      const target =
+        result.focusId === null
+          ? cancelButton.current
+          : (selectButtons.current.get(result.focusId) ?? null)
+      target?.focus()
+      setStatus(t('modules.lists.template.delete.done', { name: result.name }))
+      return
+    }
+    deleteButtons.current.get(result.id)?.focus()
+    setDeleteNotice(result.kind)
+  }
+
   async function submit(): Promise<void> {
     if (selected === null) {
       return
     }
+    clearNotices()
     const result = await apply.run({
       data: { tripId, templateId: selected, name: '' },
     })
@@ -624,117 +746,201 @@ export function TemplateDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="md">
-        <DialogHeader>
-          <DialogTitle>{t('modules.lists.template.dialogTitle')}</DialogTitle>
-          <DialogDescription>
-            {t('modules.lists.template.dialogBody')}
-          </DialogDescription>
-        </DialogHeader>
+    <>
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent size="md">
+          <DialogHeader>
+            <DialogTitle>{t('modules.lists.template.dialogTitle')}</DialogTitle>
+            <DialogDescription>
+              {t('modules.lists.template.dialogBody')}
+            </DialogDescription>
+          </DialogHeader>
 
-        <DialogBody>
-          {apply.error === null ? null : (
-            <Alert
-              tone="danger"
-              title={t('modules.lists.template.error.apply')}
-              className="mb-4"
-            >
-              {apply.error}
-            </Alert>
-          )}
+          <DialogBody>
+            {deleteNotice !== null ? (
+              <Alert tone="danger" className="mb-4">
+                {deleteNotice === 'forbidden'
+                  ? t('modules.lists.template.delete.forbidden')
+                  : t('modules.lists.template.delete.failed')}
+              </Alert>
+            ) : apply.error === null ? null : (
+              <Alert
+                tone="danger"
+                title={t('modules.lists.template.error.apply')}
+                className="mb-4"
+              >
+                {apply.error}
+              </Alert>
+            )}
+            {templates === null || loadError !== null ? null : (
+              <p
+                role="status"
+                className="mb-3 text-caption text-ink-3 empty:mb-0"
+              >
+                {status}
+              </p>
+            )}
 
-          {loadError !== null ? (
-            <Alert tone="danger" title={t('modules.lists.template.error.load')}>
-              {loadError}
-            </Alert>
-          ) : templates === null ? (
-            <div aria-busy="true" className="flex flex-col gap-3">
-              <span className="sr-only">
-                {t('modules.lists.template.loading')}
-              </span>
-              {[0, 1, 2].map((row) => (
-                <Skeleton key={row} className="h-20 w-full" radius="lg" />
-              ))}
-            </div>
-          ) : templates.length === 0 ? (
-            <EmptyState
-              size="sm"
-              icon={<Layers />}
-              title={t('modules.lists.template.empty.title')}
-              description={t('modules.lists.template.empty.body', {
-                menu: t('modules.lists.template.save.menu'),
-              })}
-            />
-          ) : (
-            <ul className="flex flex-col gap-2.5">
-              {templates.map((template) => (
-                <li key={template.id}>
-                  <button
-                    type="button"
-                    aria-pressed={selected === template.id}
-                    onClick={() => setSelected(template.id)}
-                    className={cn(
-                      'flex w-full flex-col gap-1.5 rounded-lg border p-4 text-start focus-ring',
-                      'transition-[border-color,background-color] duration-base ease-out-quint',
-                      selected === template.id
-                        ? 'border-brand bg-brand-subtle'
-                        : 'border-edge-faint bg-surface-2/60 hover:border-edge-strong',
-                    )}
-                  >
-                    <span className="flex min-w-0 items-center gap-2">
-                      <span className="min-w-0 flex-1 truncate text-label font-semibold text-ink">
-                        {template.name}
+            {loadError !== null ? (
+              <Alert
+                tone="danger"
+                title={t('modules.lists.template.error.load')}
+              >
+                {loadError}
+              </Alert>
+            ) : templates === null ? (
+              <div aria-busy="true" className="flex flex-col gap-3">
+                <span className="sr-only">
+                  {t('modules.lists.template.loading')}
+                </span>
+                {[0, 1, 2].map((row) => (
+                  <Skeleton key={row} className="h-20 w-full" radius="lg" />
+                ))}
+              </div>
+            ) : templates.length === 0 ? (
+              <EmptyState
+                size="sm"
+                icon={<Layers />}
+                title={t('modules.lists.template.empty.title')}
+                description={t('modules.lists.template.empty.body', {
+                  menu: t('modules.lists.template.save.menu'),
+                })}
+              />
+            ) : (
+              <ul className="flex flex-col gap-2.5">
+                {templates.map((template) => (
+                  <li key={template.id} className="flex items-start gap-2">
+                    <button
+                      type="button"
+                      aria-pressed={selected === template.id}
+                      data-template-id={template.id}
+                      ref={(node) => {
+                        if (node === null) {
+                          selectButtons.current.delete(template.id)
+                        } else {
+                          selectButtons.current.set(template.id, node)
+                        }
+                      }}
+                      onClick={() => select(template.id)}
+                      className={cn(
+                        'flex min-w-0 flex-1 flex-col gap-1.5 rounded-lg border p-4 text-start focus-ring',
+                        'transition-[border-color,background-color] duration-base ease-out-quint',
+                        selected === template.id
+                          ? 'border-brand bg-brand-subtle'
+                          : 'border-edge-faint bg-surface-2/60 hover:border-edge-strong',
+                      )}
+                    >
+                      <span className="flex min-w-0 items-center gap-2">
+                        <span className="min-w-0 flex-1 truncate text-label font-semibold text-ink">
+                          {template.name}
+                        </span>
+                        <Badge tone="neutral" size="sm">
+                          {t('modules.lists.template.itemCount', {
+                            count: template.itemCount,
+                          })}
+                        </Badge>
                       </span>
-                      <Badge tone="neutral" size="sm">
-                        {t('modules.lists.template.itemCount', {
-                          count: template.itemCount,
+                      {template.description === null ? null : (
+                        <span className="text-caption text-ink-3">
+                          {template.description}
+                        </span>
+                      )}
+                      {template.sample.length === 0 ? null : (
+                        <span className="truncate text-caption text-ink-4">
+                          {template.sample.join(' · ')}
+                          {template.itemCount > template.sample.length
+                            ? ' …'
+                            : ''}
+                        </span>
+                      )}
+                    </button>
+                    {template.canDelete ? (
+                      <IconButton
+                        data-part="template-delete"
+                        data-template-id={template.id}
+                        variant="ghost"
+                        size="sm"
+                        label={t('modules.lists.template.delete.label', {
+                          name: template.name,
                         })}
-                      </Badge>
-                    </span>
-                    {template.description === null ? null : (
-                      <span className="text-caption text-ink-3">
-                        {template.description}
-                      </span>
-                    )}
-                    {template.sample.length === 0 ? null : (
-                      <span className="truncate text-caption text-ink-4">
-                        {template.sample.join(' · ')}
-                        {template.itemCount > template.sample.length
-                          ? ' …'
-                          : ''}
-                      </span>
-                    )}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </DialogBody>
+                        icon={<Trash2 aria-hidden />}
+                        ref={(node: HTMLButtonElement | null) => {
+                          if (node === null) {
+                            deleteButtons.current.delete(template.id)
+                          } else {
+                            deleteButtons.current.set(template.id, node)
+                          }
+                        }}
+                        onClick={() => {
+                          deleteTrigger.current = template.id
+                          setConfirming(template)
+                        }}
+                      />
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </DialogBody>
 
-        <DialogFooter>
-          <Button
-            type="button"
-            variant="ghost"
-            shape="pill"
-            onClick={() => onOpenChange(false)}
-          >
-            {t('modules.action.cancel')}
-          </Button>
-          <Button
-            type="button"
-            variant="primary"
-            shape="pill"
-            icon={<Sparkles aria-hidden />}
-            disabled={selected === null || apply.pending}
-            loading={apply.pending}
-            loadingLabel={t('modules.lists.template.applying')}
-            onClick={() => void submit()}
-          >
-            {t('modules.lists.template.apply')}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          <DialogFooter>
+            <Button
+              ref={cancelButton}
+              type="button"
+              variant="ghost"
+              shape="pill"
+              onClick={() => onOpenChange(false)}
+            >
+              {t('modules.action.cancel')}
+            </Button>
+            <Button
+              type="button"
+              variant="primary"
+              shape="pill"
+              icon={<Sparkles aria-hidden />}
+              disabled={selected === null || apply.pending}
+              loading={apply.pending}
+              loadingLabel={t('modules.lists.template.applying')}
+              onClick={() => void submit()}
+            >
+              {t('modules.lists.template.apply')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <ConfirmDialog
+        request={
+          confirming === null
+            ? null
+            : {
+                title: t('modules.lists.template.delete.title', {
+                  name: confirming.name,
+                }),
+                description: t('modules.lists.template.delete.body', {
+                  count: confirming.itemCount,
+                  value: numberFormat.format(confirming.itemCount),
+                }),
+                confirmLabel: t('modules.lists.template.delete.confirm'),
+                onConfirm: () => confirmDelete(confirming),
+              }
+        }
+        pending={remove.pending}
+        cancelLabel={t('modules.action.cancel')}
+        onOpenChange={(next) => {
+          // A close while the delete is in flight is ignored: the request settles it.
+          if (!next && !remove.pending) {
+            outcome.current = null
+            setConfirming(null)
+          }
+        }}
+        onCloseAutoFocus={(event) => {
+          // Focus is placed by hand in `onClosed`: the primitive would return it to whatever held it
+          // when the confirmation opened, and a deleted row's button is gone.
+          event.preventDefault()
+        }}
+        onClosed={onConfirmClosed}
+      />
+    </>
   )
 }
