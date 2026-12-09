@@ -5,15 +5,30 @@
 import { createServerFn } from '@tanstack/react-start'
 
 import { appScope } from './context'
-import { saveListAsTemplate, saveTemplateInput } from './list-template-writes'
+import {
+  deleteListTemplate,
+  deleteTemplateInput,
+  saveListAsTemplate,
+  saveTemplateInput,
+} from './list-template-writes'
 
-import type { SaveTemplateResult } from './list-template-writes'
+import type {
+  DeleteTemplateResult,
+  SaveTemplateResult,
+} from './list-template-writes'
 
-export type { SaveTemplateResult }
+export type { DeleteTemplateResult, SaveTemplateResult }
 
 export const saveListAsTemplateFn = createServerFn({ method: 'POST' })
   .validator(saveTemplateInput)
   .handler(async ({ data }): Promise<SaveTemplateResult> => {
     const scope = await appScope()
     return saveListAsTemplate(scope, data)
+  })
+
+export const deleteListTemplateFn = createServerFn({ method: 'POST' })
+  .validator(deleteTemplateInput)
+  .handler(async ({ data }): Promise<DeleteTemplateResult> => {
+    const scope = await appScope()
+    return deleteListTemplate(scope, data)
   })

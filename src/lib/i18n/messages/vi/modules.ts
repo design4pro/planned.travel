@@ -419,9 +419,18 @@ const messages = {
     'Chọn tên khác, hoặc giữ cả hai bằng cách lưu mẫu này với tên “{suggested}”.',
   'lists.template.save.conflict.copy': 'Lưu với tên “{suggested}”',
   'lists.template.save.limit.templates':
-    'Không gian của bạn giữ tối đa {max} mẫu.',
+    'Không gian của bạn giữ tối đa {max} mẫu. Hãy xóa một mẫu bạn không còn dùng, rồi lưu mẫu này.',
   'lists.template.save.limit.items':
     'Một mẫu chứa tối đa {max} mục, và danh sách này có nhiều hơn.',
+  'lists.template.delete.label': 'Xóa “{name}”',
+  'lists.template.delete.title': 'Xóa “{name}”?',
+  'lists.template.delete.confirm': 'Xóa mẫu',
+  'lists.template.delete.done': 'Đã xóa “{name}”.',
+  'lists.template.delete.toastFailed': 'Mẫu chưa được xóa',
+  'lists.template.delete.failed':
+    'Mẫu đó chưa được xóa. Hãy kiểm tra kết nối rồi thử lại.',
+  'lists.template.delete.forbidden':
+    'Chỉ người đã lưu mẫu này hoặc quản trị viên không gian làm việc mới có thể xóa nó.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Chưa giao ai',
@@ -599,6 +608,10 @@ const messages = {
   /* ------------------------------- lists: counted in items */
   'lists.template.itemCount': {
     other: '{count} mục',
+  },
+  'lists.template.delete.body': {
+    other:
+      'Mẫu và {count} mục của nó sẽ bị xóa với mọi người trong không gian của bạn. Các danh sách đã tạo từ mẫu này không bị ảnh hưởng. Không thể hoàn tác.',
   },
   'lists.template.copiedIn': {
     other: 'Đã chép {count} mục, sẵn sàng để tích.',

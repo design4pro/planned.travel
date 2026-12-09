@@ -57,6 +57,7 @@ vi.mock('#/server/fns/lists', () => ({
   applyListTemplateFn: vi.fn(),
 }))
 vi.mock('#/server/fns/list-templates', () => ({
+  deleteListTemplateFn: vi.fn(),
   saveListAsTemplateFn: vi.fn(),
 }))
 const invalidate = vi.hoisted(() => vi.fn())

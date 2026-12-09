@@ -441,9 +441,18 @@ const messages = {
     'Scegli un altro nome, oppure tienili entrambi salvando questo come «{suggested}».',
   'lists.template.save.conflict.copy': 'Salva come «{suggested}»',
   'lists.template.save.limit.templates':
-    'Il tuo spazio conserva al massimo {max} modelli.',
+    'Il tuo spazio conserva al massimo {max} modelli. Eliminane uno che non usi più, poi salva questo.',
   'lists.template.save.limit.items':
     'Un modello contiene al massimo {max} voci, e questa lista ne ha di più.',
+  'lists.template.delete.label': 'Elimina «{name}»',
+  'lists.template.delete.title': 'Eliminare «{name}»?',
+  'lists.template.delete.confirm': 'Elimina modello',
+  'lists.template.delete.done': '«{name}» eliminato.',
+  'lists.template.delete.toastFailed': 'Il modello non è stato eliminato',
+  'lists.template.delete.failed':
+    'Il modello non è stato eliminato. Controlla la connessione e riprova.',
+  'lists.template.delete.forbidden':
+    'Solo chi lo ha salvato o un amministratore dello spazio può eliminare questo modello.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Non assegnato',
@@ -632,6 +641,12 @@ const messages = {
     one: '{count} voce',
     many: '{count} voci',
     other: '{count} voci',
+  },
+  'lists.template.delete.body': {
+    one: 'Il modello e la sua {count} voce vengono rimossi per tutto il tuo spazio. Le liste già create da esso restano intatte. Non si può annullare.',
+    many: 'Il modello e le sue {count} voci vengono rimossi per tutto il tuo spazio. Le liste già create da esso restano intatte. Non si può annullare.',
+    other:
+      'Il modello e le sue {count} voci vengono rimossi per tutto il tuo spazio. Le liste già create da esso restano intatte. Non si può annullare.',
   },
   'lists.template.copiedIn': {
     one: '{count} voce copiata, pronta da spuntare.',

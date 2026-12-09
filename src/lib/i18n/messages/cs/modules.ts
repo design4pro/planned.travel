@@ -436,9 +436,18 @@ const messages = {
     'Zvolte jiný název, nebo si nechte obě a uložte tuto jako „{suggested}“.',
   'lists.template.save.conflict.copy': 'Uložit jako „{suggested}“',
   'lists.template.save.limit.templates':
-    'Váš prostor uchovává nejvýše {max} šablon.',
+    'Váš prostor uchovává nejvýše {max} šablon. Smažte jednu, kterou už nepoužíváte, a pak uložte tuto.',
   'lists.template.save.limit.items':
     'Šablona obsahuje nejvýše {max} položek a tento seznam jich má víc.',
+  'lists.template.delete.label': 'Smazat „{name}“',
+  'lists.template.delete.title': 'Smazat „{name}“?',
+  'lists.template.delete.confirm': 'Smazat šablonu',
+  'lists.template.delete.done': 'Šablona „{name}“ byla smazána.',
+  'lists.template.delete.toastFailed': 'Šablona nebyla smazána',
+  'lists.template.delete.failed':
+    'Šablona nebyla smazána. Zkontrolujte připojení a zkuste to znovu.',
+  'lists.template.delete.forbidden':
+    'Tuto šablonu může smazat jen ten, kdo ji uložil, nebo správce prostoru.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Bez přiřazení',
@@ -625,6 +634,13 @@ const messages = {
     few: '{count} položky',
     many: '{count} položky',
     other: '{count} položek',
+  },
+  'lists.template.delete.body': {
+    one: 'Šablona a její {count} položka se odstraní všem ve vašem prostoru. Seznamy, které z ní už vznikly, zůstanou beze změny. Nelze to vzít zpět.',
+    few: 'Šablona a její {count} položky se odstraní všem ve vašem prostoru. Seznamy, které z ní už vznikly, zůstanou beze změny. Nelze to vzít zpět.',
+    many: 'Šablona a její {count} položky se odstraní všem ve vašem prostoru. Seznamy, které z ní už vznikly, zůstanou beze změny. Nelze to vzít zpět.',
+    other:
+      'Šablona a její {count} položek se odstraní všem ve vašem prostoru. Seznamy, které z ní už vznikly, zůstanou beze změny. Nelze to vzít zpět.',
   },
   'lists.template.copiedIn': {
     one: 'Zkopírována {count} položka, připravená k odškrtnutí.',

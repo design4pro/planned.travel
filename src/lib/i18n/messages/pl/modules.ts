@@ -442,9 +442,18 @@ const messages = {
     'Wybierz inną nazwę albo zachowaj oba, zapisując ten jako „{suggested}”.',
   'lists.template.save.conflict.copy': 'Zapisz jako „{suggested}”',
   'lists.template.save.limit.templates':
-    'Twoja przestrzeń przechowuje najwyżej {max} szablonów.',
+    'Twoja przestrzeń przechowuje najwyżej {max} szablonów. Usuń jeden, którego już nie używasz, a potem zapisz ten.',
   'lists.template.save.limit.items':
     'Szablon zawiera najwyżej {max} pozycji, a ta lista ma ich więcej.',
+  'lists.template.delete.label': 'Usuń „{name}”',
+  'lists.template.delete.title': 'Usunąć „{name}”?',
+  'lists.template.delete.confirm': 'Usuń szablon',
+  'lists.template.delete.done': 'Usunięto „{name}”.',
+  'lists.template.delete.toastFailed': 'Szablon nie został usunięty',
+  'lists.template.delete.failed':
+    'Ten szablon nie został usunięty. Sprawdź połączenie i spróbuj ponownie.',
+  'lists.template.delete.forbidden':
+    'Ten szablon może usunąć tylko osoba, która go zapisała, albo administrator przestrzeni.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Bez przypisania',
@@ -634,6 +643,13 @@ const messages = {
     few: '{count} pozycje',
     many: '{count} pozycji',
     other: '{count} pozycji',
+  },
+  'lists.template.delete.body': {
+    one: 'Szablon i jego {count} pozycja zostaną usunięte dla wszystkich w Twojej przestrzeni. Listy już z niego utworzone pozostaną bez zmian. Tego nie można cofnąć.',
+    few: 'Szablon i jego {count} pozycje zostaną usunięte dla wszystkich w Twojej przestrzeni. Listy już z niego utworzone pozostaną bez zmian. Tego nie można cofnąć.',
+    many: 'Szablon i jego {count} pozycji zostaną usunięte dla wszystkich w Twojej przestrzeni. Listy już z niego utworzone pozostaną bez zmian. Tego nie można cofnąć.',
+    other:
+      'Szablon i jego {count} pozycji zostaną usunięte dla wszystkich w Twojej przestrzeni. Listy już z niego utworzone pozostaną bez zmian. Tego nie można cofnąć.',
   },
   'lists.template.copiedIn': {
     one: 'Skopiowano {count} pozycję, gotową do odhaczenia.',

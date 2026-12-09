@@ -439,9 +439,18 @@ const messages = {
     'Elige otro nombre, o conserva ambas guardando esta como «{suggested}».',
   'lists.template.save.conflict.copy': 'Guardar como «{suggested}»',
   'lists.template.save.limit.templates':
-    'Tu espacio guarda como máximo {max} plantillas.',
+    'Tu espacio guarda como máximo {max} plantillas. Elimina una que ya no uses y guarda esta.',
   'lists.template.save.limit.items':
     'Una plantilla contiene como máximo {max} elementos, y esta lista tiene más.',
+  'lists.template.delete.label': 'Eliminar «{name}»',
+  'lists.template.delete.title': '¿Eliminar «{name}»?',
+  'lists.template.delete.confirm': 'Eliminar plantilla',
+  'lists.template.delete.done': 'Se eliminó «{name}».',
+  'lists.template.delete.toastFailed': 'No se eliminó la plantilla',
+  'lists.template.delete.failed':
+    'No se eliminó la plantilla. Comprueba tu conexión e inténtalo de nuevo.',
+  'lists.template.delete.forbidden':
+    'Solo quien la guardó o un administrador del espacio puede eliminar esta plantilla.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Sin asignar',
@@ -629,6 +638,12 @@ const messages = {
     one: '{count} elemento',
     many: '{count} elementos',
     other: '{count} elementos',
+  },
+  'lists.template.delete.body': {
+    one: 'La plantilla y su {count} elemento se eliminan para todo tu espacio. Las listas ya creadas a partir de ella no se tocan. Esta acción no se puede deshacer.',
+    many: 'La plantilla y sus {count} elementos se eliminan para todo tu espacio. Las listas ya creadas a partir de ella no se tocan. Esta acción no se puede deshacer.',
+    other:
+      'La plantilla y sus {count} elementos se eliminan para todo tu espacio. Las listas ya creadas a partir de ella no se tocan. Esta acción no se puede deshacer.',
   },
   'lists.template.copiedIn': {
     one: '{count} elemento copiado, listo para marcar.',

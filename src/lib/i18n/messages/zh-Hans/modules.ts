@@ -394,9 +394,18 @@ const messages = {
   'lists.template.save.conflict.body':
     '请换一个名称，或另存为“{suggested}”，两者都保留。',
   'lists.template.save.conflict.copy': '另存为“{suggested}”',
-  'lists.template.save.limit.templates': '工作区最多保留 {max} 个模板。',
+  'lists.template.save.limit.templates':
+    '工作区最多保留 {max} 个模板。删除一个不再使用的模板，然后再保存这个。',
   'lists.template.save.limit.items':
     '一个模板最多包含 {max} 个条目，而这份清单超出了。',
+  'lists.template.delete.label': '删除“{name}”',
+  'lists.template.delete.title': '删除“{name}”？',
+  'lists.template.delete.confirm': '删除模板',
+  'lists.template.delete.done': '已删除“{name}”。',
+  'lists.template.delete.toastFailed': '模板未删除',
+  'lists.template.delete.failed': '该模板未删除。请检查网络连接后重试。',
+  'lists.template.delete.forbidden':
+    '只有保存该模板的人或工作区管理员才能删除它。',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': '没有指定人',
@@ -560,6 +569,10 @@ const messages = {
   /* ------------------------------- lists: counted in items */
   'lists.template.itemCount': {
     other: '{count} 项',
+  },
+  'lists.template.delete.body': {
+    other:
+      '模板及其 {count} 项会对工作区里的所有人删除。已用它创建的清单不受影响。此操作无法撤销。',
   },
   'lists.template.copiedIn': {
     other: '已复制 {count} 项，可以开始勾了。',

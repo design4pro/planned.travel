@@ -8,8 +8,8 @@
  * form can show it inline as well as in a toast.
  */
 import { hasVisibleCharacter } from '#/lib/workspace-name'
-import { useEffect, useId, useState } from 'react'
-import { Layers, Sparkles } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { Layers, Sparkles, Trash2 } from 'lucide-react'
 
 import {
   Alert,
@@ -24,6 +24,7 @@ import {
   DialogTitle,
   EmptyState,
   Field,
+  IconButton,
   Input,
   SimpleSelect,
   Skeleton,
@@ -39,8 +40,10 @@ import {
   updateListFn,
   updateListItemFn,
 } from '#/server/fns/lists'
+import { deleteListTemplateFn } from '#/server/fns/list-templates'
 import { SwatchPicker } from '../shared/swatch-picker'
 import {
+  ConfirmDialog,
   NOT_SET,
   fromSelectValue,
   messageOf,
@@ -560,6 +563,16 @@ export function ItemDialog({
 
 /* ----------------------------------------------------------- template dialog */
 
+/** What the delete confirmation produced, held until it has fully closed. */
+type DeleteOutcome =
+  | {
+      readonly kind: 'deleted'
+      readonly id: string
+      readonly name: string
+      readonly index: number
+    }
+  | { readonly kind: 'refused' | 'failed'; readonly id: string }
+
 export function TemplateDialog({
   tripId,
   open,
@@ -574,6 +587,18 @@ export function TemplateDialog({
     useState<ReadonlyArray<ListTemplateOption> | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
+  // The delete's own state. The confirmation is closed by the time any of it shows: `outcome` is
+  // what the confirmation produced, held until its `onClosed` fires, and only then does the status
+  // line get text, the alert render or focus move (WCAG 4.1.3).
+  const [confirming, setConfirming] = useState<ListTemplateOption | null>(null)
+  const [deleteAlert, setDeleteAlert] = useState<string | null>(null)
+  const [status, setStatus] = useState('')
+  const contentRef = useRef<HTMLDivElement>(null)
+  const templatesRef = useRef<ReadonlyArray<ListTemplateOption> | null>(null)
+  const outcome = useRef<DeleteOutcome | null>(null)
+  const openedFor = useRef<string | null>(null)
+  const generation = useRef(0)
+  templatesRef.current = templates
 
   // Loaded when the dialog opens rather than with the screen: a template
   // catalogue nobody opens is a query nobody needed.
@@ -582,9 +607,14 @@ export function TemplateDialog({
       return
     }
     let cancelled = false
+    generation.current += 1
     setTemplates(null)
     setLoadError(null)
     setSelected(null)
+    setConfirming(null)
+    setDeleteAlert(null)
+    setStatus('')
+    outcome.current = null
 
     loadListTemplatesFn({ data: { tripId } })
       .then((rows) => {
@@ -611,10 +641,109 @@ export function TemplateDialog({
     failure: t('modules.lists.template.toast.addFailed'),
   })
 
+  const remove = useAction(deleteListTemplateFn, {
+    failure: t('modules.lists.template.delete.toastFailed'),
+    fallback: t('modules.lists.template.delete.failed'),
+    invalidate: false,
+  })
+
+  function clearNotices(): void {
+    setDeleteAlert(null)
+    setStatus('')
+    apply.reset()
+  }
+
+  function focusIn(selector: string, id?: string): void {
+    const nodes = contentRef.current?.querySelectorAll<HTMLElement>(selector)
+    const target = Array.from(nodes ?? []).find(
+      (node) => id === undefined || node.dataset.templateId === id,
+    )
+    target?.focus()
+  }
+
+  async function confirmDelete(template: ListTemplateOption): Promise<void> {
+    clearNotices()
+    const result = await remove.run({ data: { templateId: template.id } })
+    const rows = templatesRef.current ?? []
+    if (result === null) {
+      outcome.current = { kind: 'failed', id: template.id }
+    } else if (result.status === 'forbidden') {
+      outcome.current = { kind: 'refused', id: template.id }
+    } else {
+      const index = rows.findIndex((row) => row.id === template.id)
+      const next = rows.filter((row) => row.id !== template.id)
+      outcome.current = {
+        kind: 'deleted',
+        id: template.id,
+        name: template.name,
+        index,
+      }
+      // The row leaves at once: a slow re-read must never leave a deleted template on screen with
+      // Apply available. Selection moves to the row that took its place, or to the empty state.
+      setTemplates(next)
+      setSelected((current) =>
+        current === template.id || current === null
+          ? ((next[index] ?? next[index - 1] ?? null)?.id ?? null)
+          : current,
+      )
+      const token = generation.current
+      loadListTemplatesFn({ data: { tripId } })
+        .then((fresh) => {
+          if (token !== generation.current) {
+            return
+          }
+          // In place, never the skeleton; a failed re-read is silent because the delete succeeded.
+          setTemplates(fresh)
+          setSelected((current) =>
+            fresh.some((row) => row.id === current)
+              ? current
+              : (fresh[0]?.id ?? null),
+          )
+        })
+        .catch(() => undefined)
+    }
+    // Closing is what lets the outcome show: the confirmation closes on success, refusal and failure.
+    setConfirming(null)
+  }
+
+  /**
+   * The confirmation has fully closed: the page behind is exposed again, so now announce and focus.
+   * Focus is placed here rather than left to the primitive, which restores whatever was active when
+   * the confirmation opened and that is `body` where a pointer press does not focus a button.
+   */
+  function confirmationClosed(event: Event): void {
+    const done = outcome.current
+    outcome.current = null
+    event.preventDefault()
+    if (done?.kind === 'deleted') {
+      setStatus(t('modules.lists.template.delete.done', { name: done.name }))
+      const rows = templatesRef.current ?? []
+      const target = rows[done.index] ?? rows[done.index - 1]
+      if (target === undefined) {
+        focusIn('[data-part="template-cancel"]')
+      } else {
+        focusIn('[data-part="template-select"]', target.id)
+      }
+      return
+    }
+    // Cancel, Escape, a refusal or a failure: back to the row's Delete button, then the alert.
+    if (openedFor.current !== null) {
+      focusIn('[data-part="template-delete"]', openedFor.current)
+    }
+    if (done !== null) {
+      setDeleteAlert(
+        done.kind === 'refused'
+          ? t('modules.lists.template.delete.forbidden')
+          : t('modules.lists.template.delete.failed'),
+      )
+    }
+  }
+
   async function submit(): Promise<void> {
     if (selected === null) {
       return
     }
+    clearNotices()
     const result = await apply.run({
       data: { tripId, templateId: selected, name: '' },
     })
@@ -625,7 +754,7 @@ export function TemplateDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="md">
+      <DialogContent size="md" ref={contentRef}>
         <DialogHeader>
           <DialogTitle>{t('modules.lists.template.dialogTitle')}</DialogTitle>
           <DialogDescription>
@@ -634,7 +763,20 @@ export function TemplateDialog({
         </DialogHeader>
 
         <DialogBody>
-          {apply.error === null ? null : (
+          <p
+            role="status"
+            aria-live="polite"
+            className={
+              status === '' ? 'sr-only' : 'mb-4 text-caption text-ink-3'
+            }
+          >
+            {status}
+          </p>
+          {deleteAlert !== null ? (
+            <Alert tone="danger" className="mb-4">
+              {deleteAlert}
+            </Alert>
+          ) : apply.error === null ? null : (
             <Alert
               tone="danger"
               title={t('modules.lists.template.error.apply')}
@@ -669,13 +811,18 @@ export function TemplateDialog({
           ) : (
             <ul className="flex flex-col gap-2.5">
               {templates.map((template) => (
-                <li key={template.id}>
+                <li key={template.id} className="flex items-start gap-1.5">
                   <button
                     type="button"
+                    data-part="template-select"
+                    data-template-id={template.id}
                     aria-pressed={selected === template.id}
-                    onClick={() => setSelected(template.id)}
+                    onClick={() => {
+                      setSelected(template.id)
+                      clearNotices()
+                    }}
                     className={cn(
-                      'flex w-full flex-col gap-1.5 rounded-lg border p-4 text-start focus-ring',
+                      'flex min-w-0 flex-1 flex-col gap-1.5 rounded-lg border p-4 text-start focus-ring',
                       'transition-[border-color,background-color] duration-base ease-out-quint',
                       selected === template.id
                         ? 'border-brand bg-brand-subtle'
@@ -706,6 +853,22 @@ export function TemplateDialog({
                       </span>
                     )}
                   </button>
+                  {template.canDelete ? (
+                    <IconButton
+                      data-part="template-delete"
+                      data-template-id={template.id}
+                      icon={<Trash2 aria-hidden />}
+                      label={t('modules.lists.template.delete.label', {
+                        name: template.name,
+                      })}
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        openedFor.current = template.id
+                        setConfirming(template)
+                      }}
+                    />
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -717,6 +880,7 @@ export function TemplateDialog({
             type="button"
             variant="ghost"
             shape="pill"
+            data-part="template-cancel"
             onClick={() => onOpenChange(false)}
           >
             {t('modules.action.cancel')}
@@ -735,6 +899,31 @@ export function TemplateDialog({
           </Button>
         </DialogFooter>
       </DialogContent>
+      <ConfirmDialog
+        request={
+          confirming === null
+            ? null
+            : {
+                title: t('modules.lists.template.delete.title', {
+                  name: confirming.name,
+                }),
+                description: t('modules.lists.template.delete.body', {
+                  count: confirming.itemCount,
+                }),
+                confirmLabel: t('modules.lists.template.delete.confirm'),
+                onConfirm: () => confirmDelete(confirming),
+              }
+        }
+        onOpenChange={(next) => {
+          if (!next && !remove.pending) {
+            setConfirming(null)
+          }
+        }}
+        pending={remove.pending}
+        cancelLabel={t('modules.action.cancel')}
+        titleClassName="[overflow-wrap:anywhere]"
+        onClosed={confirmationClosed}
+      />
     </Dialog>
   )
 }

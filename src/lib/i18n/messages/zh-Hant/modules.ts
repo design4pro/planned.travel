@@ -394,9 +394,18 @@ const messages = {
   'lists.template.save.conflict.body':
     '請換一個名稱，或另存為「{suggested}」，兩者都保留。',
   'lists.template.save.conflict.copy': '另存為「{suggested}」',
-  'lists.template.save.limit.templates': '工作區最多保留 {max} 個範本。',
+  'lists.template.save.limit.templates':
+    '工作區最多保留 {max} 個範本。刪除一個不再使用的範本，然後再儲存這個。',
   'lists.template.save.limit.items':
     '一個範本最多包含 {max} 個項目，而這份清單超出了。',
+  'lists.template.delete.label': '刪除「{name}」',
+  'lists.template.delete.title': '刪除「{name}」？',
+  'lists.template.delete.confirm': '刪除範本',
+  'lists.template.delete.done': '已刪除「{name}」。',
+  'lists.template.delete.toastFailed': '範本未刪除',
+  'lists.template.delete.failed': '該範本未刪除。請檢查網路連線後再試一次。',
+  'lists.template.delete.forbidden':
+    '只有儲存該範本的人或工作區管理員才能刪除它。',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': '沒有指定人',
@@ -560,6 +569,10 @@ const messages = {
   /* ------------------------------- lists: counted in items */
   'lists.template.itemCount': {
     other: '{count} 項',
+  },
+  'lists.template.delete.body': {
+    other:
+      '範本及其 {count} 項會對工作區中的所有人刪除。已用它建立的清單不受影響。此操作無法復原。',
   },
   'lists.template.copiedIn': {
     other: '已複製 {count} 項，可以開始勾了。',

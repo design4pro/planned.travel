@@ -437,9 +437,18 @@ const messages = {
     'Escolha outro nome, ou mantenha os dois salvando este como “{suggested}”.',
   'lists.template.save.conflict.copy': 'Salvar como “{suggested}”',
   'lists.template.save.limit.templates':
-    'Seu espaço guarda no máximo {max} modelos.',
+    'Seu espaço guarda no máximo {max} modelos. Exclua um que você não usa mais e salve este.',
   'lists.template.save.limit.items':
     'Um modelo guarda no máximo {max} itens, e esta lista tem mais.',
+  'lists.template.delete.label': 'Excluir “{name}”',
+  'lists.template.delete.title': 'Excluir “{name}”?',
+  'lists.template.delete.confirm': 'Excluir modelo',
+  'lists.template.delete.done': '“{name}” foi excluído.',
+  'lists.template.delete.toastFailed': 'O modelo não foi excluído',
+  'lists.template.delete.failed':
+    'Esse modelo não foi excluído. Verifique sua conexão e tente novamente.',
+  'lists.template.delete.forbidden':
+    'Só quem salvou o modelo ou um administrador do espaço pode excluí-lo.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Sem responsável',
@@ -624,6 +633,12 @@ const messages = {
     one: '{count} item',
     many: '{count} itens',
     other: '{count} itens',
+  },
+  'lists.template.delete.body': {
+    one: 'O modelo e o seu {count} item são removidos para todos no seu espaço. As listas já criadas a partir dele ficam intactas. Isso não pode ser desfeito.',
+    many: 'O modelo e os seus {count} itens são removidos para todos no seu espaço. As listas já criadas a partir dele ficam intactas. Isso não pode ser desfeito.',
+    other:
+      'O modelo e os seus {count} itens são removidos para todos no seu espaço. As listas já criadas a partir dele ficam intactas. Isso não pode ser desfeito.',
   },
   'lists.template.copiedIn': {
     one: '{count} item copiado, pronto para marcar.',

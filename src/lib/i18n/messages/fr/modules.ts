@@ -443,9 +443,18 @@ const messages = {
     'Choisissez un autre nom, ou gardez les deux en l’enregistrant sous « {suggested} ».',
   'lists.template.save.conflict.copy': 'Enregistrer sous « {suggested} »',
   'lists.template.save.limit.templates':
-    'Votre espace garde au plus {max} modèles.',
+    'Votre espace garde au plus {max} modèles. Supprimez-en un que vous n’utilisez plus, puis enregistrez celui-ci.',
   'lists.template.save.limit.items':
     'Un modèle contient au plus {max} éléments, et cette liste en a davantage.',
+  'lists.template.delete.label': 'Supprimer « {name} »',
+  'lists.template.delete.title': 'Supprimer « {name} » ?',
+  'lists.template.delete.confirm': 'Supprimer le modèle',
+  'lists.template.delete.done': '« {name} » a été supprimé.',
+  'lists.template.delete.toastFailed': 'Le modèle n’a pas été supprimé',
+  'lists.template.delete.failed':
+    'Le modèle n’a pas été supprimé. Vérifiez votre connexion et réessayez.',
+  'lists.template.delete.forbidden':
+    'Seuls la personne qui l’a enregistré et un administrateur de l’espace peuvent supprimer ce modèle.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Non attribué',
@@ -636,6 +645,12 @@ const messages = {
     one: '{count} élément',
     many: '{count} éléments',
     other: '{count} éléments',
+  },
+  'lists.template.delete.body': {
+    one: 'Le modèle et son {count} élément sont supprimés pour tout votre espace. Les listes déjà créées à partir de lui ne changent pas. Cette action est irréversible.',
+    many: 'Le modèle et ses {count} éléments sont supprimés pour tout votre espace. Les listes déjà créées à partir de lui ne changent pas. Cette action est irréversible.',
+    other:
+      'Le modèle et ses {count} éléments sont supprimés pour tout votre espace. Les listes déjà créées à partir de lui ne changent pas. Cette action est irréversible.',
   },
   'lists.template.copiedIn': {
     one: '{count} élément copié, prêt à cocher.',

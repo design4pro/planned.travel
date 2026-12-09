@@ -14,6 +14,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 
 import {
   applyTemplateToTrip,
+  deleteTemplate,
   createListCategory,
   createTemplate,
   createTemplateFromList,
@@ -26,6 +27,7 @@ import {
   MAX_TEMPLATE_ITEMS,
   TemplateLimitError,
 } from '../lists'
+import { ForbiddenError, NotFoundError } from '../context'
 import { packingItems } from '#/server/db/schema'
 import { createTrip } from '../trips'
 import { captureError, createHarness } from './harness'
@@ -385,5 +387,81 @@ describe('the template ceilings', () => {
     await createTemplate(tenant.scope, { name: 'Mine' })
 
     expect(await listTemplates(tenant.scope)).toHaveLength(1)
+  })
+})
+
+describe('deleting a template', () => {
+  let harness: Harness
+  let owner: SeededTenant
+  let authorId: string
+  let author: SeededTenant['scope']
+  let otherMember: SeededTenant['scope']
+  let admin: SeededTenant['scope']
+
+  beforeEach(async () => {
+    harness = await createHarness()
+    owner = await harness.seedTenant('template-delete')
+    authorId = await owner.addUser('Author')
+    author = owner.scopeFor(authorId, 'member')
+    otherMember = owner.scopeFor(await owner.addUser('Other'), 'member')
+    admin = owner.scopeFor(await owner.addUser('Admin', 'admin'), 'admin')
+  })
+
+  const seed = (scope: SeededTenant['scope'], name: string) =>
+    createTemplate(scope, { name, items: itemsNamed(3) })
+
+  it('lets the author delete their own template, items included', async () => {
+    const template = await seed(author, 'Mine')
+
+    await deleteTemplate(author, template.id)
+
+    expect(await listTemplates(owner.scope)).toEqual([])
+    expect(tableCount(harness, 'packing_template_items')).toBe(0)
+  })
+
+  it.each(['owner', 'admin'] as const)(
+    'lets a workspace %s delete a member’s template',
+    async (who) => {
+      const template = await seed(author, 'Theirs')
+
+      await deleteTemplate(who === 'owner' ? owner.scope : admin, template.id)
+
+      expect(await listTemplates(owner.scope)).toEqual([])
+      expect(tableCount(harness, 'packing_template_items')).toBe(0)
+    },
+  )
+
+  it('refuses a member deleting another member’s template, rows unchanged', async () => {
+    const template = await seed(author, 'Theirs')
+
+    const error = await captureError(() =>
+      deleteTemplate(otherMember, template.id),
+    )
+
+    expect(error).toBeInstanceOf(ForbiddenError)
+    expect((await listTemplates(owner.scope)).map((row) => row.id)).toEqual([
+      template.id,
+    ])
+    expect(await listTemplateItems(owner.scope, template.id)).toHaveLength(3)
+  })
+
+  it('keeps a template whose author has left, for an admin to remove', async () => {
+    const template = await seed(author, 'Orphan')
+    harness.sqlite
+      .prepare('update packing_templates set created_by = ? where id = ?')
+      .run('user-who-left', template.id)
+
+    expect(
+      await captureError(() => deleteTemplate(otherMember, template.id)),
+    ).toBeInstanceOf(ForbiddenError)
+    await deleteTemplate(admin, template.id)
+
+    expect(await listTemplates(owner.scope)).toEqual([])
+  })
+
+  it('does not find a template that is not there', async () => {
+    const error = await captureError(() => deleteTemplate(owner.scope, 'nope'))
+
+    expect(error).toBeInstanceOf(NotFoundError)
   })
 })

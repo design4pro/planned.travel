@@ -47,6 +47,7 @@ import {
   updateList,
   updateListItem,
 } from '#/server/repos'
+
 import { dispatchQuietly } from '#/server/notifications/dispatch'
 import {
   appScope,
@@ -56,6 +57,7 @@ import {
   patch,
   tombstone,
 } from './context'
+import { canDeleteTemplate } from './list-template-writes'
 
 import type { TenantScope } from '#/server/repos'
 
@@ -603,6 +605,8 @@ export interface ListTemplateOption {
   readonly description: string | null
   readonly itemCount: number
   readonly sample: ReadonlyArray<string>
+  /** True for the person who saved it and for a workspace admin or owner: the repository's rule. */
+  readonly canDelete: boolean
 }
 
 /**
@@ -630,6 +634,7 @@ export const loadListTemplatesFn = createServerFn({ method: 'GET' })
         description: template.description,
         itemCount: rows.length,
         sample: rows.slice(0, 4).map((row) => row.name),
+        canDelete: canDeleteTemplate(scope, template),
       }
     })
   })

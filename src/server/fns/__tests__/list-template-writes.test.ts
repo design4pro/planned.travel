@@ -24,7 +24,13 @@ import {
 } from '#/server/repos'
 import { captureError, createHarness } from '#/server/repos/__tests__/harness'
 
-import { saveListAsTemplate, saveTemplateInput } from '../list-template-writes'
+import {
+  canDeleteTemplate,
+  deleteListTemplate,
+  deleteTemplateInput,
+  saveListAsTemplate,
+  saveTemplateInput,
+} from '../list-template-writes'
 
 import type { TenantScope } from '#/server/repos'
 import type { Harness } from '#/server/repos/__tests__/harness'
@@ -332,5 +338,80 @@ describe('the live room', () => {
       const source = readFileSync(new URL(file, import.meta.url), 'utf8')
       expect(source).not.toMatch(/mirrorToRoom|listsChangedAt/)
     }
+  })
+})
+
+describe('deleting a template', () => {
+  const seed = (scope: TenantScope, name: string) =>
+    createTemplate(scope, { name, items: [{ name: 'One' }, { name: 'Two' }] })
+
+  it('answers deleted for the author and removes the template with its items', async () => {
+    const template = await seed(editor, 'Mine')
+
+    const result = await deleteListTemplate(editor, { templateId: template.id })
+
+    expect(result).toEqual({ status: 'deleted', templateId: template.id })
+    expect(await names(owner)).toEqual([])
+    expect(await listTemplateItems(owner, template.id)).toEqual([])
+  })
+
+  it('answers deleted for the workspace owner on a member’s template', async () => {
+    const template = await seed(editor, 'Theirs')
+
+    expect(
+      await deleteListTemplate(owner, { templateId: template.id }),
+    ).toEqual({ status: 'deleted', templateId: template.id })
+    expect(await names(owner)).toEqual([])
+  })
+
+  it('answers forbidden to a member deleting another’s template, rows unchanged', async () => {
+    const template = await seed(editor, 'Theirs')
+
+    expect(
+      await deleteListTemplate(member, { templateId: template.id }),
+    ).toEqual({ status: 'forbidden' })
+    expect(await names(owner)).toEqual(['Theirs'])
+    expect(await listTemplateItems(owner, template.id)).toHaveLength(2)
+  })
+
+  it('answers deleted for a template that is already gone, twice over', async () => {
+    const template = await seed(editor, 'Gone')
+    await deleteListTemplate(editor, { templateId: template.id })
+
+    expect(
+      await deleteListTemplate(editor, { templateId: template.id }),
+    ).toEqual({ status: 'deleted', templateId: template.id })
+    expect(
+      await deleteListTemplate(owner, { templateId: 'never-existed' }),
+    ).toEqual({ status: 'deleted', templateId: 'never-existed' })
+  })
+
+  it('answers deleted for another workspace’s id and leaves that workspace’s rows alone', async () => {
+    const other = await harness.seedTenant('other-workspace')
+    const foreign = await seed(other.scope, 'Foreign')
+
+    expect(await deleteListTemplate(owner, { templateId: foreign.id })).toEqual(
+      { status: 'deleted', templateId: foreign.id },
+    )
+
+    expect(await names(other.scope)).toEqual(['Foreign'])
+    expect(await listTemplateItems(other.scope, foreign.id)).toHaveLength(2)
+  })
+
+  it('refuses an empty id before it reaches the repository', () => {
+    expect(deleteTemplateInput.safeParse({ templateId: ' ' }).success).toBe(
+      false,
+    )
+    expect(
+      deleteTemplateInput.safeParse({ templateId: 'x', extra: 1 }).success,
+    ).toBe(false)
+  })
+
+  it('reports who may delete: the author and an owner, never another member', async () => {
+    const template = await seed(editor, 'Theirs')
+
+    expect(canDeleteTemplate(editor, template)).toBe(true)
+    expect(canDeleteTemplate(owner, template)).toBe(true)
+    expect(canDeleteTemplate(member, template)).toBe(false)
   })
 })

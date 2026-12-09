@@ -426,9 +426,18 @@ const messages = {
     'Välj ett annat namn, eller behåll båda genom att spara den här som “{suggested}”.',
   'lists.template.save.conflict.copy': 'Spara som “{suggested}”',
   'lists.template.save.limit.templates':
-    'Din arbetsyta rymmer högst {max} mallar.',
+    'Din arbetsyta rymmer högst {max} mallar. Ta bort en du inte längre använder och spara sedan den här.',
   'lists.template.save.limit.items':
     'En mall rymmer högst {max} poster, och den här listan har fler.',
+  'lists.template.delete.label': 'Ta bort “{name}”',
+  'lists.template.delete.title': 'Ta bort “{name}”?',
+  'lists.template.delete.confirm': 'Ta bort mall',
+  'lists.template.delete.done': '“{name}” har tagits bort.',
+  'lists.template.delete.toastFailed': 'Mallen togs inte bort',
+  'lists.template.delete.failed':
+    'Mallen togs inte bort. Kontrollera anslutningen och försök igen.',
+  'lists.template.delete.forbidden':
+    'Bara den som sparade mallen eller en administratör för arbetsytan kan ta bort den.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Ingen tilldelad',
@@ -610,6 +619,11 @@ const messages = {
   'lists.template.itemCount': {
     one: '{count} post',
     other: '{count} poster',
+  },
+  'lists.template.delete.body': {
+    one: 'Mallen och dess {count} post tas bort för alla i din arbetsyta. Listor som redan skapats från den rörs inte. Det går inte att ångra.',
+    other:
+      'Mallen och dess {count} poster tas bort för alla i din arbetsyta. Listor som redan skapats från den rörs inte. Det går inte att ångra.',
   },
   'lists.template.copiedIn': {
     one: '{count} post kopierad, klar att bocka av.',

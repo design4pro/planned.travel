@@ -429,9 +429,18 @@ const messages = {
     'Kies een andere naam, of bewaar beide door dit op te slaan als “{suggested}”.',
   'lists.template.save.conflict.copy': 'Opslaan als “{suggested}”',
   'lists.template.save.limit.templates':
-    'Je werkruimte bewaart maximaal {max} sjablonen.',
+    'Je werkruimte bewaart maximaal {max} sjablonen. Verwijder er een die je niet meer gebruikt en sla deze daarna op.',
   'lists.template.save.limit.items':
     'Een sjabloon bevat maximaal {max} items, en deze lijst heeft er meer.',
+  'lists.template.delete.label': '“{name}” verwijderen',
+  'lists.template.delete.title': '“{name}” verwijderen?',
+  'lists.template.delete.confirm': 'Sjabloon verwijderen',
+  'lists.template.delete.done': '“{name}” is verwijderd.',
+  'lists.template.delete.toastFailed': 'Het sjabloon is niet verwijderd',
+  'lists.template.delete.failed':
+    'Dat sjabloon is niet verwijderd. Controleer je verbinding en probeer het opnieuw.',
+  'lists.template.delete.forbidden':
+    'Alleen wie het sjabloon heeft opgeslagen of een beheerder van de werkruimte kan het verwijderen.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Niet toegewezen',
@@ -616,6 +625,11 @@ const messages = {
   'lists.template.itemCount': {
     one: '{count} onderdeel',
     other: '{count} onderdelen',
+  },
+  'lists.template.delete.body': {
+    one: 'Het sjabloon en zijn {count} item worden voor iedereen in je werkruimte verwijderd. Lijsten die er al van gemaakt zijn, blijven ongemoeid. Dit kan niet ongedaan worden gemaakt.',
+    other:
+      'Het sjabloon en zijn {count} items worden voor iedereen in je werkruimte verwijderd. Lijsten die er al van gemaakt zijn, blijven ongemoeid. Dit kan niet ongedaan worden gemaakt.',
   },
   'lists.template.copiedIn': {
     one: '{count} item overgenomen, klaar om af te vinken.',

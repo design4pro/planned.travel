@@ -12,18 +12,22 @@
 import { z } from 'zod'
 
 import {
+  ForbiddenError,
   NotFoundError,
   TRIP_WRITE_ROLES,
   TemplateLimitError,
   TripRoleError,
   assertTripRole,
   createTemplateFromList,
+  deleteTemplate,
+  hasAtLeastRole,
   isUniqueConstraintViolation,
   listTemplates,
   listTripLists,
   requireTrip,
 } from '#/server/repos'
 
+import type { PackingTemplate } from '#/server/db/types'
 import type { TenantScope } from '#/server/repos'
 
 /** The longest template name, shared with the dialog's `maxLength`. */
@@ -131,4 +135,51 @@ export async function saveListAsTemplate(
     }
     throw error
   }
+}
+
+export const deleteTemplateInput = z.strictObject({ templateId: rowId })
+export type DeleteTemplateInput = z.input<typeof deleteTemplateInput>
+
+export type DeleteTemplateResult =
+  | { readonly status: 'deleted'; readonly templateId: string }
+  | { readonly status: 'forbidden' }
+
+/**
+ * Removes a template. An expected refusal is a result, so the dialog can tell "you may not" from "it
+ * failed". The delete is idempotent: a template a colleague already removed, a retry after a lost
+ * response and another workspace's id all answer `deleted` (the repository deleted nothing), so the
+ * answer reveals nothing about other workspaces and never tells the traveller to check their
+ * connection about a template that is gone. Anything else propagates.
+ */
+export async function deleteListTemplate(
+  scope: TenantScope,
+  input: DeleteTemplateInput,
+): Promise<DeleteTemplateResult> {
+  const { templateId } = deleteTemplateInput.parse(input)
+  try {
+    await deleteTemplate(scope, templateId)
+  } catch (error) {
+    if (error instanceof ForbiddenError) {
+      return { status: 'forbidden' }
+    }
+    if (!(error instanceof NotFoundError)) {
+      throw error
+    }
+  }
+  return { status: 'deleted', templateId }
+}
+
+/**
+ * Whether the reader may remove this template: the person who saved it, or a workspace admin or
+ * owner. The same rule `deleteTemplate` enforces, so the library offers Delete only to those the
+ * repository would allow; the repository's refusal is the rule and a hidden button a courtesy.
+ */
+export function canDeleteTemplate(
+  scope: TenantScope,
+  template: Pick<PackingTemplate, 'createdBy'>,
+): boolean {
+  return (
+    template.createdBy === scope.ctx.userId ||
+    hasAtLeastRole(scope.ctx, 'admin')
+  )
 }

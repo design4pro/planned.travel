@@ -410,9 +410,18 @@ const messages = {
     '다른 이름을 고르거나 “{suggested}”(으)로 저장해 둘 다 보관하세요.',
   'lists.template.save.conflict.copy': '“{suggested}”(으)로 저장',
   'lists.template.save.limit.templates':
-    '워크스페이스에는 템플릿을 최대 {max}개까지 보관할 수 있습니다.',
+    '워크스페이스에는 템플릿을 최대 {max}개까지 보관할 수 있습니다. 더 이상 쓰지 않는 템플릿을 삭제한 다음 이 템플릿을 저장하세요.',
   'lists.template.save.limit.items':
     '템플릿에는 항목을 최대 {max}개까지 담을 수 있는데, 이 목록은 그보다 많습니다.',
+  'lists.template.delete.label': '“{name}” 삭제',
+  'lists.template.delete.title': '“{name}”을(를) 삭제할까요?',
+  'lists.template.delete.confirm': '템플릿 삭제',
+  'lists.template.delete.done': '“{name}”을(를) 삭제했습니다.',
+  'lists.template.delete.toastFailed': '템플릿을 삭제하지 못했습니다',
+  'lists.template.delete.failed':
+    '그 템플릿을 삭제하지 못했습니다. 연결을 확인하고 다시 시도하세요.',
+  'lists.template.delete.forbidden':
+    '이 템플릿은 저장한 사람이나 워크스페이스 관리자만 삭제할 수 있습니다.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': '담당 없음',
@@ -593,6 +602,10 @@ const messages = {
   /* ------------------------------- lists: counted in items */
   'lists.template.itemCount': {
     other: '{count}개',
+  },
+  'lists.template.delete.body': {
+    other:
+      '템플릿과 항목 {count}개가 워크스페이스의 모든 사람에게서 삭제됩니다. 이미 이 템플릿으로 만든 목록은 그대로입니다. 되돌릴 수 없습니다.',
   },
   'lists.template.copiedIn': {
     other: '{count}개를 복사했습니다. 체크할 준비가 되었습니다.',

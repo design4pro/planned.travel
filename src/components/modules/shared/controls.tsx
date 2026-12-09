@@ -232,6 +232,8 @@ export function ConfirmDialog({
   busyLabel,
   cancelLabel,
   onCloseAutoFocus,
+  onClosed,
+  titleClassName,
 }: {
   request: ConfirmRequest | null
   onOpenChange: (open: boolean) => void
@@ -241,6 +243,15 @@ export function ConfirmDialog({
   onCloseAutoFocus?: React.ComponentProps<
     typeof DialogContent
   >['onCloseAutoFocus']
+  /**
+   * Runs once the confirmation has fully closed: Radix fires the close-autofocus after the exit
+   * animation, when the content has unmounted and the page behind is exposed to assistive
+   * technology again. Whatever must not be announced or focused earlier waits for it. It runs for
+   * every way of closing (confirm, Cancel, Escape), before the primitive returns focus.
+   */
+  onClosed?: (event: Event) => void
+  /** Extra classes for the title, for a caller whose title is a name that can be one long word. */
+  titleClassName?: string
 }) {
   // `useUiCopy` rather than `useTranslate`: the atlas and map suites render
   // this dialog with no provider above it, and `src/components/ui/copy.ts`
@@ -250,9 +261,17 @@ export function ConfirmDialog({
 
   return (
     <Dialog open={request !== null} onOpenChange={onOpenChange}>
-      <DialogContent size="sm" onCloseAutoFocus={onCloseAutoFocus}>
+      <DialogContent
+        size="sm"
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event)
+          onClosed?.(event)
+        }}
+      >
         <DialogHeader>
-          <DialogTitle>{request?.title ?? ''}</DialogTitle>
+          <DialogTitle className={titleClassName}>
+            {request?.title ?? ''}
+          </DialogTitle>
           <DialogDescription>{request?.description ?? ''}</DialogDescription>
         </DialogHeader>
         <DialogFooter>

@@ -424,9 +424,18 @@ const messages = {
     'Pilih nama lain, atau simpan keduanya dengan menyimpan ini sebagai “{suggested}”.',
   'lists.template.save.conflict.copy': 'Simpan sebagai “{suggested}”',
   'lists.template.save.limit.templates':
-    'Ruang kerja Anda menyimpan paling banyak {max} templat.',
+    'Ruang kerja Anda menyimpan paling banyak {max} templat. Hapus satu yang tidak lagi Anda pakai, lalu simpan yang ini.',
   'lists.template.save.limit.items':
     'Sebuah templat memuat paling banyak {max} item, dan daftar ini punya lebih banyak.',
+  'lists.template.delete.label': 'Hapus “{name}”',
+  'lists.template.delete.title': 'Hapus “{name}”?',
+  'lists.template.delete.confirm': 'Hapus templat',
+  'lists.template.delete.done': '“{name}” dihapus.',
+  'lists.template.delete.toastFailed': 'Templat tidak dihapus',
+  'lists.template.delete.failed':
+    'Templat itu tidak dihapus. Periksa koneksi Anda dan coba lagi.',
+  'lists.template.delete.forbidden':
+    'Hanya orang yang menyimpannya atau admin ruang kerja yang dapat menghapus templat ini.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Belum ada penanggung jawab',
@@ -609,6 +618,10 @@ const messages = {
   /* ------------------------------- lists: counted in items */
   'lists.template.itemCount': {
     other: '{count} butir',
+  },
+  'lists.template.delete.body': {
+    other:
+      'Templat dan {count} butirnya dihapus untuk semua orang di ruang kerja Anda. Daftar yang sudah dibuat darinya tidak tersentuh. Tindakan ini tidak dapat dibatalkan.',
   },
   'lists.template.copiedIn': {
     other: '{count} butir disalin, siap dicentang.',

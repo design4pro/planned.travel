@@ -222,6 +222,7 @@ import {
   updateList,
   createTemplate,
   createTemplateFromList,
+  deleteTemplate,
   MAX_TEMPLATES_PER_WORKSPACE,
   listTemplateItems,
   listTemplates,
@@ -8118,6 +8119,21 @@ describe('tenant isolation', () => {
           beta.templateId,
         ),
       ).toEqual(untouched)
+    })
+
+    it('does not find another workspace’s template to delete, leaving its rows unchanged', async () => {
+      const items = await listTemplateItems(beta.tenant.scope, beta.templateId)
+      const before = (await listTemplates(beta.tenant.scope)).length
+
+      const error = await captureError(() =>
+        deleteTemplate(alpha.tenant.scope, beta.templateId),
+      )
+
+      expect(error).toBeInstanceOf(NotFoundError)
+      expect((await listTemplates(beta.tenant.scope)).length).toBe(before)
+      expect(
+        await listTemplateItems(beta.tenant.scope, beta.templateId),
+      ).toEqual(items)
     })
 
     it('refuses to save another workspace’s list as a template, writing nothing', async () => {

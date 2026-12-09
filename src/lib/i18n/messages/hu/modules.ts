@@ -430,9 +430,18 @@ const messages = {
     'Válassz másik nevet, vagy tartsd meg mindkettőt úgy, hogy ezt „{suggested}” néven mented.',
   'lists.template.save.conflict.copy': 'Mentés „{suggested}” néven',
   'lists.template.save.limit.templates':
-    'A munkaterületed legfeljebb {max} sablont őriz.',
+    'A munkaterületed legfeljebb {max} sablont őriz. Törölj egyet, amelyet már nem használsz, aztán mentsd el ezt.',
   'lists.template.save.limit.items':
     'Egy sablon legfeljebb {max} elemet tartalmaz, ennek a listának pedig több van.',
+  'lists.template.delete.label': '„{name}” törlése',
+  'lists.template.delete.title': 'Törlöd a(z) „{name}” sablont?',
+  'lists.template.delete.confirm': 'Sablon törlése',
+  'lists.template.delete.done': '„{name}” törölve.',
+  'lists.template.delete.toastFailed': 'A sablon nem lett törölve',
+  'lists.template.delete.failed':
+    'A sablon nem lett törölve. Ellenőrizd a kapcsolatot, és próbáld újra.',
+  'lists.template.delete.forbidden':
+    'Ezt a sablont csak az törölheti, aki elmentette, vagy a munkaterület adminisztrátora.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Nincs hozzárendelve',
@@ -618,6 +627,11 @@ const messages = {
   'lists.template.itemCount': {
     one: '{count} elem',
     other: '{count} elem',
+  },
+  'lists.template.delete.body': {
+    one: 'A sablon és {count} eleme mindenki számára törlődik a munkaterületeden. A belőle már létrehozott listák érintetlenek maradnak. Ez nem vonható vissza.',
+    other:
+      'A sablon és {count} eleme mindenki számára törlődik a munkaterületeden. A belőle már létrehozott listák érintetlenek maradnak. Ez nem vonható vissza.',
   },
   'lists.template.copiedIn': {
     one: '{count} elem átmásolva, kipipálásra készen.',
