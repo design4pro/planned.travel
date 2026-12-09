@@ -1383,18 +1383,38 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         /** Shifts nobody asked for, counted from the moment this is called. */
         const watchShifts = () =>
           page.evaluate(() => {
-            const held = window as unknown as { shifts: number }
+            const held = window as unknown as {
+              shifts: number
+              sources: Array<string>
+            }
             held.shifts = 0
+            held.sources = []
             new PerformanceObserver((list) => {
               for (const entry of list.getEntries() as unknown as Array<{
                 value: number
                 hadRecentInput: boolean
-              }>)
-                if (!entry.hadRecentInput) held.shifts += entry.value
+                sources?: Array<{ node: Node | null }>
+              }>) {
+                if (entry.hadRecentInput) continue
+                held.shifts += entry.value
+                for (const source of entry.sources ?? []) {
+                  const node = source.node
+                  if (node instanceof Element)
+                    held.sources.push(
+                      `${entry.value.toFixed(4)} ${node.tagName.toLowerCase()}[${node.getAttribute('data-part') ?? node.className.toString().slice(0, 60)}]`,
+                    )
+                }
+              }
             }).observe({ type: 'layout-shift' })
           })
         const shifts = () =>
           page.evaluate(() => (window as unknown as { shifts: number }).shifts)
+        const shiftSources = () =>
+          page.evaluate(() =>
+            (window as unknown as { sources: Array<string> }).sources.join(
+              '; ',
+            ),
+          )
 
         async function assign(place: string, label: string, on: boolean) {
           await page.getByRole('button', { name: place, exact: true }).click()
@@ -1465,7 +1485,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
 
           await assign(places[0]!, names[0]!, true)
           await assign(places[1]!, names[1]!, true)
-          expect(await shifts()).toBe(0)
+          expect(await shifts(), await shiftSources()).toBe(0)
 
           const filter = page.getByRole('group', { name: 'Filter by label' })
           for (const name of names) {
