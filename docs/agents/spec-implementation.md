@@ -13,9 +13,18 @@ opening the pull request, and the issue updates below.
 Where a session tool distinguishes who asked, the developer asked (`initiation: "user_asked"`).
 Two writers never work on the same files at once.
 
-Still the developer's call: merging pull requests, promoting `develop` to `main`, anything that
+Still the developer's call: promoting `develop` to `main`, anything that
 deletes data or writes to production, a new dependency (SPEC §3), and a product decision the spec
 does not answer. For that last one, finish everything that does not depend on it, then ask once.
+
+## Merging
+
+Merging into `develop` is automatic: it is part of the job, not a request to the developer. Once a
+pull request is open, own it until it is merged: turn on auto-merge (`mcp__ccd_pr__set_auto_merge`)
+or merge it yourself as soon as the required checks are green, fix red CI and review comments,
+merge `develop` in (never rebase or force-push) to resolve conflicts, then close the issue and
+tick what is left. A developer who tells you to merge has been asked a question they should never
+have been asked: do it, and do not wait for the instruction next time. Never merge into `main`.
 
 ## No confirmation questions
 
@@ -26,8 +35,8 @@ a button for, or wait on any of these; decide and do them:
   follow-up the work itself turned up;
 - opening a ticket for work the pull request deliberately leaves out (labels per
   `triage-labels.md`), and linking it from the issue and the pull request;
-- ticking checkboxes, commenting on the issue, and closing it once every box is ticked or the
-  leftovers are tracked by a linked ticket and the pull request is merged into `develop`;
+- ticking checkboxes, commenting on the issue, merging the pull request into `develop` and closing
+  the issue once every box is ticked or the leftovers are tracked by a linked ticket;
 - changing the state of the disposable local environment (bootstrap, local D1 and KV, `.dev.vars`,
   the dev server) to see the change working, including an irreversible bit there, then say so in
   the report;
