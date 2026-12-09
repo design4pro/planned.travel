@@ -1473,8 +1473,7 @@ const messages = {
   'collections.page.owner': 'Ägare: {name}',
   'collections.page.ownerLeft': 'Ägare: en tidigare medlem',
   'collections.empty.title': 'Inga sparade platser här ännu',
-  'collections.empty.body':
-    'Spara en plats från kartan, en annan resa eller en rekommendation för att lägga till den i samlingen.',
+  'collections.empty.body': 'Lägg till en plats själv.',
   'collections.filtered.title': 'Inget matchar det filtret',
   'collections.filtered.body':
     'Välj en annan status eller ta bort etiketterna du filtrerar på.',
@@ -1573,6 +1572,75 @@ const messages = {
     other: 'Högsta namnlängd i tecken: {count}',
   },
   'collections.edit.currentColour': 'Nuvarande färg',
+  'collections.discard.title': 'Vill du förkasta ändringarna?',
+  'collections.discard.confirm': 'Förkasta',
+  'collections.discard.keep': 'Fortsätt redigera',
+  'collections.add.button': 'Lägg till en plats',
+  'collections.add.title': 'Lägg till en plats',
+  'collections.add.name': 'Namn',
+  'collections.add.city': 'Stad',
+  'collections.add.country': 'Land',
+  'collections.add.address': 'Adress',
+  'collections.add.website': 'Webbplats',
+  'collections.add.phone': 'Telefon',
+  'collections.add.notes': 'Anteckningar',
+  'collections.add.price': 'Pris',
+  'collections.add.currency': 'Valuta',
+  'collections.add.position': 'Position (valfritt)',
+  'collections.add.position.hint':
+    'Klistra in en position från en karta: båda fälten fylls i.',
+  'collections.add.latitude': 'Latitud',
+  'collections.add.longitude': 'Longitud',
+  'collections.add.position.pair':
+    'Ange både latitud och longitud, eller lämna båda tomma.',
+  'collections.add.name.required': 'Ange ett namn.',
+  'collections.add.name.tooLong': {
+    one: 'Använd högst {count} tecken.',
+    other: 'Använd högst {count} tecken.',
+  },
+  'collections.add.price.invalid': 'Ange ett giltigt pris.',
+  'collections.add.currency.required': 'Välj en valuta för det här priset.',
+  'collections.add.website.invalid':
+    'Ange en webbadress som börjar med https://.',
+  'collections.add.latitude.range': 'Latituden måste ligga mellan -90 och 90.',
+  'collections.add.longitude.range':
+    'Longituden måste ligga mellan -180 och 180.',
+  'collections.add.save': 'Spara plats',
+  'collections.add.saved': '{name} har lagts till i den här samlingen.',
+  'collections.add.failed':
+    'Vi kunde inte spara platsen. Dina uppgifter finns kvar.',
+  'collections.add.unconfirmed':
+    'Vi kunde inte bekräfta att platsen sparades. Kontrollera samlingen innan du lägger till den igen.',
+  'collections.sheet.close': 'Stäng',
+  'collections.sheet.edit': 'Redigera',
+  'collections.sheet.cancelEdit': 'Avbryt redigeringen',
+  'collections.sheet.remove': 'Ta bort platsen',
+  'collections.sheet.removeHint':
+    'Bara {owner} eller en administratör kan ta bort platser.',
+  'collections.sheet.removeHintAdminOnly':
+    'Bara en administratör kan ta bort platser.',
+  'collections.sheet.save': 'Spara ändringar',
+  'collections.sheet.notes': 'Anteckningar',
+  'collections.sheet.noNotes': 'Inga anteckningar än',
+  'collections.sheet.phone': 'Telefon',
+  'collections.sheet.website': 'Webbplats',
+  'collections.sheet.savedBy': 'Sparad av {name}',
+  'collections.sheet.provenance': 'Sparad från {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Sparad från {trip}',
+  'collections.sheet.provenance.unknown': 'Sparad från en resa',
+  'collections.sheet.saved': 'Ändringarna sparades.',
+  'collections.sheet.failed':
+    'Vi kunde inte spara dina ändringar. Dina uppgifter finns kvar.',
+  'collections.sheet.unconfirmed':
+    'Vi kunde inte bekräfta att ändringarna sparades. Kontrollera platsen innan du försöker igen.',
+  'collections.sheet.removeConfirm':
+    'Ta bort {name} från den här samlingen? Det går inte att ångra.',
+  'collections.sheet.removeConfirmButton': 'Ta bort',
+  'collections.sheet.removed': '{name} har tagits bort från den här samlingen.',
+  'collections.sheet.removeFailed':
+    'Vi kunde inte ta bort platsen. Inget ändrades.',
+  'collections.sheet.removeUnconfirmed':
+    'Vi kunde inte bekräfta att platsen togs bort. Kontrollera samlingen.',
   'collections.delete.title': 'Ta bort {name}?',
   'collections.delete.loading': 'Läser in samlingens innehåll',
   'collections.delete.loadErrorTitle':

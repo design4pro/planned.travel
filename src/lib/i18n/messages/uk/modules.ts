@@ -1572,8 +1572,7 @@ const messages = {
   'collections.page.owner': 'Власник: {name}',
   'collections.page.ownerLeft': 'Власник: колишній учасник',
   'collections.empty.title': 'Тут ще немає збережених місць',
-  'collections.empty.body':
-    'Збережіть місце з мапи, іншої подорожі або рекомендації, щоб додати його до колекції.',
+  'collections.empty.body': 'Додайте місце самостійно.',
   'collections.filtered.title': 'Під цей фільтр нічого не підходить',
   'collections.filtered.body':
     'Виберіть інший статус або приберіть мітки, за якими фільтруєте.',
@@ -1688,6 +1687,76 @@ const messages = {
     other: 'Максимальна довжина назви в символах: {count}',
   },
   'collections.edit.currentColour': 'Поточний колір',
+  'collections.discard.title': 'Скасувати зміни?',
+  'collections.discard.confirm': 'Скасувати зміни',
+  'collections.discard.keep': 'Продовжити редагування',
+  'collections.add.button': 'Додати місце',
+  'collections.add.title': 'Додати місце',
+  'collections.add.name': 'Назва',
+  'collections.add.city': 'Місто',
+  'collections.add.country': 'Країна',
+  'collections.add.address': 'Адреса',
+  'collections.add.website': 'Вебсайт',
+  'collections.add.phone': 'Телефон',
+  'collections.add.notes': 'Нотатки',
+  'collections.add.price': 'Ціна',
+  'collections.add.currency': 'Валюта',
+  'collections.add.position': 'Координати (необов’язково)',
+  'collections.add.position.hint':
+    'Вставте координати з карти: обидва поля заповняться.',
+  'collections.add.latitude': 'Широта',
+  'collections.add.longitude': 'Довгота',
+  'collections.add.position.pair':
+    'Вкажіть і широту, і довготу або залиште обидва поля порожніми.',
+  'collections.add.name.required': 'Введіть назву.',
+  'collections.add.name.tooLong': {
+    one: 'Використайте не більше {count} символів.',
+    few: 'Використайте не більше {count} символів.',
+    many: 'Використайте не більше {count} символів.',
+    other: 'Використайте не більше {count} символів.',
+  },
+  'collections.add.price.invalid': 'Введіть коректну ціну.',
+  'collections.add.currency.required': 'Виберіть валюту для цієї ціни.',
+  'collections.add.website.invalid':
+    'Введіть вебадресу, що починається з https://.',
+  'collections.add.latitude.range': 'Широта має бути від -90 до 90.',
+  'collections.add.longitude.range': 'Довгота має бути від -180 до 180.',
+  'collections.add.save': 'Зберегти місце',
+  'collections.add.saved': 'Місце «{name}» додано до цієї колекції.',
+  'collections.add.failed':
+    'Не вдалося зберегти це місце. Введені дані залишилися у формі.',
+  'collections.add.unconfirmed':
+    'Не вдалося підтвердити, що місце збережено. Перевірте колекцію, перш ніж додавати його знову.',
+  'collections.sheet.close': 'Закрити',
+  'collections.sheet.edit': 'Редагувати',
+  'collections.sheet.cancelEdit': 'Скасувати редагування',
+  'collections.sheet.remove': 'Видалити місце',
+  'collections.sheet.removeHint':
+    'Видаляти місця можуть лише {owner} та адміністратори.',
+  'collections.sheet.removeHintAdminOnly':
+    'Видаляти місця можуть лише адміністратори.',
+  'collections.sheet.save': 'Зберегти зміни',
+  'collections.sheet.notes': 'Нотатки',
+  'collections.sheet.noNotes': 'Нотаток ще немає',
+  'collections.sheet.phone': 'Телефон',
+  'collections.sheet.website': 'Вебсайт',
+  'collections.sheet.savedBy': 'Зберіг(ла): {name}',
+  'collections.sheet.provenance': 'Збережено з поїздки «{trip}», {month}',
+  'collections.sheet.provenance.noDate': 'Збережено з поїздки «{trip}»',
+  'collections.sheet.provenance.unknown': 'Збережено з поїздки',
+  'collections.sheet.saved': 'Зміни збережено.',
+  'collections.sheet.failed':
+    'Не вдалося зберегти зміни. Введені дані залишилися у формі.',
+  'collections.sheet.unconfirmed':
+    'Не вдалося підтвердити, що зміни збережено. Перевірте місце, перш ніж пробувати знову.',
+  'collections.sheet.removeConfirm':
+    'Видалити «{name}» з цієї колекції? Цю дію не можна скасувати.',
+  'collections.sheet.removeConfirmButton': 'Видалити',
+  'collections.sheet.removed': 'Місце «{name}» видалено з цієї колекції.',
+  'collections.sheet.removeFailed':
+    'Не вдалося видалити це місце. Нічого не змінилося.',
+  'collections.sheet.removeUnconfirmed':
+    'Не вдалося підтвердити, що місце видалено. Перевірте колекцію.',
   'collections.delete.title': 'Видалити {name}?',
   'collections.delete.loading': 'Завантаження вмісту колекції',
   'collections.delete.loadErrorTitle': 'Не вдалося перевірити колекцію',

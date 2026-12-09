@@ -3,11 +3,14 @@ import type { ErrorComponentProps } from '@tanstack/react-router'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { CollectionActions } from '#/components/collections/collection-actions'
+import { AddPlaceDialog } from '#/components/collections/add-place-dialog'
 import { CollectionAudience } from '#/components/collections/collection-audience'
 import {
   matchesFilter,
   selectedLabelIds,
 } from '#/components/collections/filters'
+import { CollectionExitGuard } from '#/components/collections/collection-exit-guard'
+import { PlaceSheet } from '#/components/collections/place-sheet'
 import { LabelManager } from '#/components/collections/label-manager'
 import { PlaceLabelsPicker } from '#/components/collections/place-labels-picker'
 import { StatusPicker } from '#/components/collections/status-picker'
@@ -17,7 +20,10 @@ import {
 } from '#/components/collections/status-copy'
 import type { PlaceStatus } from '#/components/collections/status-copy'
 import {
+  addPlaceFn,
   collectionDeleteSummaryFn,
+  deletePlaceFn,
+  updatePlaceFn,
   deleteCollectionFn,
   setPlaceStatusFn,
   updateCollectionFn,
@@ -42,6 +48,7 @@ import { NotFoundPanel } from '#/components/layout/not-found'
 import { PageHeader } from '#/components/layout/page-header'
 import { Button, Card, EmptyState } from '#/components/ui'
 import { loadCollectionDetail, loadCollections } from '../-server/library'
+import type { SavedPlaceRow } from '../-server/library'
 import { countryFlag, formatMoneyMinor, formatNumber } from '../-lib/format'
 import {
   CardsSkeleton,
@@ -94,6 +101,17 @@ function CollectionPage() {
     | null
   >(null)
   const [managing, setManaging] = useState(false)
+  const [adding, setAdding] = useState(false)
+  const [openId, setOpenId] = useState<string | null>(null)
+  // A place just added, until the screen's data carries it.
+  const [justAdded, setJustAdded] = useState<SavedPlaceRow | null>(null)
+  const [surfaceDirty, setSurfaceDirty] = useState(false)
+  const [surfaceBusy, setSurfaceBusy] = useState(false)
+  const addButton = useRef<HTMLButtonElement>(null)
+  const returnTarget = useRef<HTMLElement | null>(null)
+  const removal = useRef<{ removedId: string; nextId: string | null } | null>(
+    null,
+  )
   const manageButton = useRef<HTMLButtonElement>(null)
   const returnTo = useRef<HTMLElement | null>(null)
   const filters = useRef<HTMLDivElement>(null)
@@ -115,6 +133,11 @@ function CollectionPage() {
       knownLabelIds,
     )
   const visible = data.places.filter(matches)
+  const openedPlace =
+    openId === null
+      ? undefined
+      : (data.places.find((place) => place.id === openId) ??
+        (justAdded?.id === openId ? justAdded : undefined))
   const placeCounts = new Map(
     knownLabelIds.map((id) => [
       id,
@@ -203,6 +226,78 @@ function CollectionPage() {
     })
   }
 
+  function announce(text: string) {
+    if (announcement === text) setRepeats((count) => count + 1)
+    setAnnouncement(text)
+  }
+
+  function returnFocus() {
+    const target = returnTarget.current
+    if (target?.isConnected) target.focus()
+    else addButton.current?.focus()
+  }
+
+  function openAdd(opener: HTMLElement | null) {
+    returnTarget.current = opener
+    setAdding(true)
+  }
+
+  function openPlace(id: string, opener: HTMLElement | null) {
+    returnTarget.current = opener
+    setOpenId(id)
+  }
+
+  function closeSurfaces() {
+    setAdding(false)
+    setOpenId(null)
+    setJustAdded(null)
+    setSurfaceDirty(false)
+    setSurfaceBusy(false)
+  }
+
+  // After a removal the focus goes to the next card's open button, else the previous one, else
+  // the "Add a place" action: the card that had it is gone.
+  useLayoutEffect(() => {
+    const done = removal.current
+    if (!done || data.places.some((place) => place.id === done.removedId))
+      return
+    removal.current = null
+    const next =
+      done.nextId === null
+        ? null
+        : cards.current?.querySelector<HTMLElement>(
+            `[data-part="collection-place-open"][data-place-id="${CSS.escape(done.nextId)}"]`,
+          )
+    returnTarget.current = next ?? addButton.current
+    returnFocus()
+  }, [data.places])
+
+  function readStatusOf(placeId: string) {
+    return async () => {
+      const current = requireFound(
+        await loadCollectionDetail({ data: { collectionId } }),
+      )
+      const stored = current.places.find((row) => row.id === placeId)
+      if (!stored) throw new Error()
+      return stored.status
+    }
+  }
+
+  async function statusSaved(
+    place: { id: string; name: string },
+    status: PlaceStatus,
+  ) {
+    setSaved({
+      kind: 'status',
+      id: place.id,
+      name: place.name,
+      status,
+      index: visible.findIndex((row) => row.id === place.id),
+      filter,
+    })
+    await router.invalidate()
+  }
+
   function manageLabels(opener: HTMLElement | null) {
     returnTo.current = opener
     setManaging(true)
@@ -226,6 +321,16 @@ function CollectionPage() {
           }
           actions={
             <>
+              <Button
+                ref={addButton}
+                size="sm"
+                shape="pill"
+                variant="primary"
+                data-part="collection-add-place"
+                onClick={() => openAdd(addButton.current)}
+              >
+                {t('modules.collections.add.button')}
+              </Button>
               <CollectionActions
                 key={JSON.stringify([
                   shell.session.user.id,
@@ -407,7 +512,16 @@ function CollectionPage() {
                 )
               }
               action={
-                data.places.length === 0 ? undefined : (
+                data.places.length === 0 ? (
+                  <Button
+                    variant="primary"
+                    shape="pill"
+                    data-part="collection-add-place-empty"
+                    onClick={(event) => openAdd(event.currentTarget)}
+                  >
+                    {t('modules.collections.add.button')}
+                  </Button>
+                ) : (
                   <Button asChild variant="primary" shape="pill">
                     <Link
                       to="/collections/$collectionId"
@@ -428,7 +542,7 @@ function CollectionPage() {
               <li key={place.id} className="min-w-0">
                 <Card
                   padding="none"
-                  className="flex h-full flex-col overflow-hidden"
+                  className="relative flex h-full flex-col overflow-hidden"
                 >
                   {place.imageUrl === null ? null : (
                     <img
@@ -441,38 +555,29 @@ function CollectionPage() {
                   )}
                   <div className="flex min-w-0 flex-1 flex-col gap-2 p-5">
                     <div className="flex items-start justify-between gap-3">
-                      <h2 className="min-w-0 truncate text-label font-semibold text-ink">
-                        {place.name}
+                      <h2 className="min-w-0 text-label font-semibold text-ink">
+                        <button
+                          type="button"
+                          data-part="collection-place-open"
+                          data-place-id={place.id}
+                          className="focus-ring block max-w-full truncate rounded-sm text-start after:absolute after:inset-0"
+                          onClick={(event) =>
+                            openPlace(place.id, event.currentTarget)
+                          }
+                        >
+                          {place.name}
+                        </button>
                       </h2>
-                      <StatusPicker
-                        place={place}
-                        readCurrent={async () => {
-                          const current = requireFound(
-                            await loadCollectionDetail({
-                              data: { collectionId },
-                            }),
-                          )
-                          const stored = current.places.find(
-                            (row) => row.id === place.id,
-                          )
-                          if (!stored) throw new Error()
-                          return stored.status
-                        }}
-                        setStatus={(input) => setPlaceStatusFn({ data: input })}
-                        onSaved={async (status) => {
-                          setSaved({
-                            kind: 'status',
-                            id: place.id,
-                            name: place.name,
-                            status,
-                            index: visible.findIndex(
-                              (row) => row.id === place.id,
-                            ),
-                            filter,
-                          })
-                          await router.invalidate()
-                        }}
-                      />
+                      <div className="relative z-10">
+                        <StatusPicker
+                          place={place}
+                          readCurrent={readStatusOf(place.id)}
+                          setStatus={(input) =>
+                            setPlaceStatusFn({ data: input })
+                          }
+                          onSaved={(status) => statusSaved(place, status)}
+                        />
+                      </div>
                     </div>
 
                     <p className="inline-flex min-w-0 items-center gap-1.5 truncate text-caption text-ink-3">
@@ -528,7 +633,7 @@ function CollectionPage() {
                       </ul>
                     )}
 
-                    <div className="mt-auto pt-2">
+                    <div className="relative z-10 mt-auto pt-2">
                       <PlaceLabelsPicker
                         place={place}
                         labels={data.labels}
@@ -574,7 +679,13 @@ function CollectionPage() {
                         </span>
                       )}
                       {place.website === null ? null : (
-                        <Button asChild variant="ghost" size="sm" shape="pill">
+                        <Button
+                          asChild
+                          variant="ghost"
+                          size="sm"
+                          shape="pill"
+                          className="relative z-10"
+                        >
                           <a
                             href={place.website}
                             target="_blank"
@@ -649,6 +760,76 @@ function CollectionPage() {
             onChanged={() => router.invalidate()}
             onClose={() => setManaging(false)}
             returnFocus={() => returnTo.current?.focus()}
+          />
+        ) : null}
+        {adding ? (
+          <AddPlaceDialog
+            add={(values) => addPlaceFn({ data: { collectionId, ...values } })}
+            onAdded={(row) => {
+              closeSurfaces()
+              announce(t('modules.collections.add.saved', { name: row.name }))
+              // The new place sorts last and may be off the first screen: show it.
+              setJustAdded(row)
+              setOpenId(row.id)
+              void router.invalidate()
+            }}
+            onClose={closeSurfaces}
+            onBusyChange={setSurfaceBusy}
+            onDirtyChange={setSurfaceDirty}
+            reread={() => router.invalidate()}
+            returnFocus={returnFocus}
+          />
+        ) : null}
+        {openedPlace === undefined ? null : (
+          <PlaceSheet
+            key={openedPlace.id}
+            place={openedPlace}
+            labels={data.labels}
+            savedByName={
+              data.people.find(
+                (person) => person.userId === openedPlace.savedBy,
+              )?.name ?? null
+            }
+            canManage={data.canManage}
+            ownerName={data.ownerName}
+            update={(values) =>
+              updatePlaceFn({
+                data: { collectionPlaceId: openedPlace.id, ...values },
+              })
+            }
+            remove={() =>
+              deletePlaceFn({ data: { collectionPlaceId: openedPlace.id } })
+            }
+            setStatus={(input) => setPlaceStatusFn({ data: input })}
+            readStatus={readStatusOf(openedPlace.id)}
+            onStatusSaved={(status) => statusSaved(openedPlace, status)}
+            onSaved={() => router.invalidate()}
+            onRemoved={() => {
+              const at = visible.findIndex((row) => row.id === openedPlace.id)
+              const next = visible[at + 1] ?? visible[at - 1]
+              removal.current = {
+                removedId: openedPlace.id,
+                nextId: next?.id ?? null,
+              }
+              closeSurfaces()
+              void router.invalidate()
+            }}
+            onClose={closeSurfaces}
+            onAnnounce={announce}
+            onBusyChange={setSurfaceBusy}
+            onDirtyChange={setSurfaceDirty}
+            reread={() => router.invalidate()}
+            returnFocus={returnFocus}
+          />
+        )}
+        {adding || openedPlace !== undefined ? (
+          <CollectionExitGuard
+            collectionId={collectionId}
+            expiresAt={shell.session.expiresAt}
+            dirty={surfaceDirty}
+            busy={surfaceBusy}
+            onDiscard={closeSurfaces}
+            returnFocus={returnFocus}
           />
         ) : null}
       </AppSections>

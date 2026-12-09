@@ -1408,8 +1408,7 @@ const messages = {
   'collections.page.owner': '所有者：{name}',
   'collections.page.ownerLeft': '所有者：元メンバー',
   'collections.empty.title': 'まだ場所が保存されていません',
-  'collections.empty.body':
-    '地図、別の旅行、おすすめから場所を保存すると、このコレクションに追加されます。',
+  'collections.empty.body': '自分で場所を追加してください。',
   'collections.filtered.title': 'このフィルターに合うものはありません',
   'collections.filtered.body':
     '別のステータスを選ぶか、絞り込みに使っているラベルを解除してください。',
@@ -1494,6 +1493,74 @@ const messages = {
   'collections.edit.nameRequired': 'コレクションに名前を付けてください。',
   'collections.edit.nameTooLong': { other: '名前の最大文字数：{count}' },
   'collections.edit.currentColour': '現在の色',
+  'collections.discard.title': '変更を破棄しますか？',
+  'collections.discard.confirm': '破棄',
+  'collections.discard.keep': '編集を続ける',
+  'collections.add.button': '場所を追加',
+  'collections.add.title': '場所を追加',
+  'collections.add.name': '名前',
+  'collections.add.city': '市区町村',
+  'collections.add.country': '国',
+  'collections.add.address': '住所',
+  'collections.add.website': 'ウェブサイト',
+  'collections.add.phone': '電話',
+  'collections.add.notes': 'メモ',
+  'collections.add.price': '価格',
+  'collections.add.currency': '通貨',
+  'collections.add.position': '位置（任意）',
+  'collections.add.position.hint':
+    '地図から位置を貼り付けると、両方の欄に入力されます。',
+  'collections.add.latitude': '緯度',
+  'collections.add.longitude': '経度',
+  'collections.add.position.pair':
+    '緯度と経度の両方を入力するか、両方とも空にしてください。',
+  'collections.add.name.required': '名前を入力してください。',
+  'collections.add.name.tooLong': {
+    other: '{count}文字以内で入力してください。',
+  },
+  'collections.add.price.invalid': '有効な価格を入力してください。',
+  'collections.add.currency.required': 'この価格の通貨を選んでください。',
+  'collections.add.website.invalid':
+    'https://で始まるウェブアドレスを入力してください。',
+  'collections.add.latitude.range': '緯度は-90から90の間で入力してください。',
+  'collections.add.longitude.range':
+    '経度は-180から180の間で入力してください。',
+  'collections.add.save': '場所を保存',
+  'collections.add.saved': '{name}をこのコレクションに追加しました。',
+  'collections.add.failed':
+    'この場所を保存できませんでした。入力内容はそのまま残っています。',
+  'collections.add.unconfirmed':
+    'この場所が保存されたか確認できませんでした。もう一度追加する前にコレクションを確認してください。',
+  'collections.sheet.close': '閉じる',
+  'collections.sheet.edit': '編集',
+  'collections.sheet.cancelEdit': '編集をキャンセル',
+  'collections.sheet.remove': '場所を削除',
+  'collections.sheet.removeHint':
+    '場所を削除できるのは{owner}または管理者だけです。',
+  'collections.sheet.removeHintAdminOnly':
+    '場所を削除できるのは管理者だけです。',
+  'collections.sheet.save': '変更を保存',
+  'collections.sheet.notes': 'メモ',
+  'collections.sheet.noNotes': 'メモはまだありません',
+  'collections.sheet.phone': '電話',
+  'collections.sheet.website': 'ウェブサイト',
+  'collections.sheet.savedBy': '{name}が保存',
+  'collections.sheet.provenance': '{trip}（{month}）から保存',
+  'collections.sheet.provenance.noDate': '{trip}から保存',
+  'collections.sheet.provenance.unknown': '旅行から保存',
+  'collections.sheet.saved': '変更を保存しました。',
+  'collections.sheet.failed':
+    '変更を保存できませんでした。入力内容はそのまま残っています。',
+  'collections.sheet.unconfirmed':
+    '変更が保存されたか確認できませんでした。もう一度試す前に場所を確認してください。',
+  'collections.sheet.removeConfirm':
+    '{name}をこのコレクションから削除しますか？この操作は元に戻せません。',
+  'collections.sheet.removeConfirmButton': '削除',
+  'collections.sheet.removed': '{name}をこのコレクションから削除しました。',
+  'collections.sheet.removeFailed':
+    'この場所を削除できませんでした。何も変更されていません。',
+  'collections.sheet.removeUnconfirmed':
+    'この場所が削除されたか確認できませんでした。コレクションを確認してください。',
   'collections.delete.title': '{name}を削除しますか？',
   'collections.delete.loading': 'コレクションの内容を読み込み中',
   'collections.delete.loadErrorTitle': 'コレクションを確認できませんでした',

@@ -7,9 +7,16 @@ import { SHARING_CHOICES } from '#/lib/collections/sharing'
 import { COLLECTION_PLACE_STATUSES } from '#/server/db/schema'
 import {
   colourSchema,
+  countryCodeSchema,
+  currencySchema,
   idSchema,
+  latitudeSchema,
   longTextSchema,
+  longitudeSchema,
+  minorAmountSchema,
+  shortTextSchema,
   titleSchema,
+  urlSchema,
 } from '#/server/repos/validation'
 
 export const updateCollectionSchema = z.strictObject({
@@ -57,3 +64,68 @@ export const setPlaceLabelsSchema = z.strictObject({
   collectionPlaceId: idSchema,
   labelIds: z.array(idSchema).max(MAX_LABELS_PER_PLACE),
 })
+
+/**
+ * What a hand-added or hand-edited place may carry. `source`, `externalId`, `sortOrder`, `status`,
+ * `savedBy` and the image are not here, so provenance and ordering cannot be forged from the client:
+ * the schemas are strict. A blank string clears an optional text field.
+ */
+const blankOr = <T extends z.ZodType>(schema: T) =>
+  z.union([z.literal(''), schema])
+
+const placeFields = {
+  city: shortTextSchema,
+  countryCode: blankOr(countryCodeSchema),
+  address: shortTextSchema,
+  website: blankOr(urlSchema),
+  phone: shortTextSchema,
+  notes: longTextSchema,
+  priceMinor: minorAmountSchema.nullable(),
+  currency: blankOr(currencySchema),
+  lat: latitudeSchema.nullable(),
+  lng: longitudeSchema.nullable(),
+}
+
+interface PlaceDraft {
+  readonly priceMinor?: number | null
+  readonly currency?: string
+  readonly lat?: number | null
+  readonly lng?: number | null
+}
+
+/** The position is both or neither, and a price needs the currency it is in. */
+function placeConsistency(value: PlaceDraft, ctx: z.RefinementCtx) {
+  if ((value.lat == null) !== (value.lng == null)) {
+    ctx.addIssue({
+      code: 'custom',
+      message: 'Give both latitude and longitude, or neither.',
+      path: [value.lat == null ? 'lat' : 'lng'],
+    })
+  }
+  if (
+    value.priceMinor != null &&
+    (value.currency === undefined || value.currency === '')
+  ) {
+    ctx.addIssue({
+      code: 'custom',
+      message: 'Choose the currency of the price.',
+      path: ['currency'],
+    })
+  }
+}
+
+export const addPlaceSchema = z
+  .strictObject({
+    collectionId: idSchema,
+    name: titleSchema,
+    ...z.object(placeFields).partial().shape,
+  })
+  .superRefine(placeConsistency)
+export const updatePlaceSchema = z
+  .strictObject({
+    collectionPlaceId: idSchema,
+    name: titleSchema.optional(),
+    ...z.object(placeFields).partial().shape,
+  })
+  .superRefine(placeConsistency)
+export const deletePlaceSchema = z.strictObject({ collectionPlaceId: idSchema })

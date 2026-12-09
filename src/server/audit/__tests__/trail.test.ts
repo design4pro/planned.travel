@@ -395,6 +395,7 @@ describe('trail', () => {
       'trip_invite.updated',
       'trip.member_joined',
       'collection.sharing_changed',
+      'collection.places_removed',
       'collection.deleted',
     ])
     // The rule is imported, never re-declared — docs/ACCESS.md §4.2, and the guard in

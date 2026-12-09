@@ -1510,8 +1510,7 @@ const messages = {
   'collections.page.owner': 'Κάτοχος: {name}',
   'collections.page.ownerLeft': 'Κάτοχος: πρώην μέλος',
   'collections.empty.title': 'Δεν υπάρχουν αποθηκευμένα μέρη ακόμη',
-  'collections.empty.body':
-    'Αποθηκεύστε ένα μέρος από τον χάρτη, άλλο ταξίδι ή μια πρόταση για να προστεθεί στη συλλογή.',
+  'collections.empty.body': 'Προσθέστε μόνοι σας μια τοποθεσία.',
   'collections.filtered.title': 'Τίποτα δεν ταιριάζει σε αυτό το φίλτρο',
   'collections.filtered.body':
     'Επιλέξτε άλλη κατάσταση ή καταργήστε τις ετικέτες με τις οποίες φιλτράρετε.',
@@ -1609,6 +1608,77 @@ const messages = {
     other: 'Μέγιστο μήκος ονόματος σε χαρακτήρες: {count}',
   },
   'collections.edit.currentColour': 'Τρέχον χρώμα',
+  'collections.discard.title': 'Να απορριφθούν οι αλλαγές;',
+  'collections.discard.confirm': 'Απόρριψη',
+  'collections.discard.keep': 'Συνέχεια επεξεργασίας',
+  'collections.add.button': 'Προσθήκη τοποθεσίας',
+  'collections.add.title': 'Προσθήκη τοποθεσίας',
+  'collections.add.name': 'Όνομα',
+  'collections.add.city': 'Πόλη',
+  'collections.add.country': 'Χώρα',
+  'collections.add.address': 'Διεύθυνση',
+  'collections.add.website': 'Ιστότοπος',
+  'collections.add.phone': 'Τηλέφωνο',
+  'collections.add.notes': 'Σημειώσεις',
+  'collections.add.price': 'Τιμή',
+  'collections.add.currency': 'Νόμισμα',
+  'collections.add.position': 'Θέση (προαιρετικά)',
+  'collections.add.position.hint':
+    'Επικολλήστε μια θέση από έναν χάρτη: συμπληρώνονται και τα δύο πεδία.',
+  'collections.add.latitude': 'Γεωγραφικό πλάτος',
+  'collections.add.longitude': 'Γεωγραφικό μήκος',
+  'collections.add.position.pair':
+    'Εισαγάγετε και το γεωγραφικό πλάτος και το μήκος ή αφήστε και τα δύο κενά.',
+  'collections.add.name.required': 'Εισαγάγετε ένα όνομα.',
+  'collections.add.name.tooLong': {
+    one: 'Χρησιμοποιήστε το πολύ {count} χαρακτήρες.',
+    other: 'Χρησιμοποιήστε το πολύ {count} χαρακτήρες.',
+  },
+  'collections.add.price.invalid': 'Εισαγάγετε έγκυρη τιμή.',
+  'collections.add.currency.required': 'Επιλέξτε νόμισμα για αυτή την τιμή.',
+  'collections.add.website.invalid':
+    'Εισαγάγετε διεύθυνση ιστού που ξεκινά με https://.',
+  'collections.add.latitude.range':
+    'Το γεωγραφικό πλάτος πρέπει να είναι από -90 έως 90.',
+  'collections.add.longitude.range':
+    'Το γεωγραφικό μήκος πρέπει να είναι από -180 έως 180.',
+  'collections.add.save': 'Αποθήκευση τοποθεσίας',
+  'collections.add.saved': 'Η τοποθεσία {name} προστέθηκε σε αυτή τη συλλογή.',
+  'collections.add.failed':
+    'Δεν ήταν δυνατή η αποθήκευση αυτής της τοποθεσίας. Τα στοιχεία σας παραμένουν εδώ.',
+  'collections.add.unconfirmed':
+    'Δεν ήταν δυνατό να επιβεβαιωθεί ότι η τοποθεσία αποθηκεύτηκε. Ελέγξτε τη συλλογή πριν την προσθέσετε ξανά.',
+  'collections.sheet.close': 'Κλείσιμο',
+  'collections.sheet.edit': 'Επεξεργασία',
+  'collections.sheet.cancelEdit': 'Ακύρωση επεξεργασίας',
+  'collections.sheet.remove': 'Αφαίρεση τοποθεσίας',
+  'collections.sheet.removeHint':
+    'Μόνο ο/η {owner} ή ένας διαχειριστής μπορεί να αφαιρέσει τοποθεσίες.',
+  'collections.sheet.removeHintAdminOnly':
+    'Μόνο ένας διαχειριστής μπορεί να αφαιρέσει τοποθεσίες.',
+  'collections.sheet.save': 'Αποθήκευση αλλαγών',
+  'collections.sheet.notes': 'Σημειώσεις',
+  'collections.sheet.noNotes': 'Δεν υπάρχουν σημειώσεις ακόμη',
+  'collections.sheet.phone': 'Τηλέφωνο',
+  'collections.sheet.website': 'Ιστότοπος',
+  'collections.sheet.savedBy': 'Αποθηκεύτηκε από {name}',
+  'collections.sheet.provenance': 'Αποθηκεύτηκε από {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Αποθηκεύτηκε από {trip}',
+  'collections.sheet.provenance.unknown': 'Αποθηκεύτηκε από ένα ταξίδι',
+  'collections.sheet.saved': 'Οι αλλαγές αποθηκεύτηκαν.',
+  'collections.sheet.failed':
+    'Δεν ήταν δυνατή η αποθήκευση των αλλαγών. Τα στοιχεία σας παραμένουν εδώ.',
+  'collections.sheet.unconfirmed':
+    'Δεν ήταν δυνατό να επιβεβαιωθεί ότι οι αλλαγές αποθηκεύτηκαν. Ελέγξτε την τοποθεσία πριν προσπαθήσετε ξανά.',
+  'collections.sheet.removeConfirm':
+    'Να αφαιρεθεί η τοποθεσία {name} από αυτή τη συλλογή; Δεν μπορεί να αναιρεθεί.',
+  'collections.sheet.removeConfirmButton': 'Αφαίρεση',
+  'collections.sheet.removed':
+    'Η τοποθεσία {name} αφαιρέθηκε από αυτή τη συλλογή.',
+  'collections.sheet.removeFailed':
+    'Δεν ήταν δυνατή η αφαίρεση αυτής της τοποθεσίας. Δεν άλλαξε τίποτα.',
+  'collections.sheet.removeUnconfirmed':
+    'Δεν ήταν δυνατό να επιβεβαιωθεί ότι η τοποθεσία αφαιρέθηκε. Ελέγξτε τη συλλογή.',
   'collections.delete.title': 'Διαγραφή του {name};',
   'collections.delete.loading': 'Φόρτωση περιεχομένου συλλογής',
   'collections.delete.loadErrorTitle':

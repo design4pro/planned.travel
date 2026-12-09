@@ -1546,8 +1546,7 @@ const messages = {
   'collections.page.owner': 'Propietario: {name}',
   'collections.page.ownerLeft': 'Propietario: un antiguo miembro',
   'collections.empty.title': 'Todavía no hay lugares guardados',
-  'collections.empty.body':
-    'Guarda un lugar del mapa, de otro viaje o de una recomendación para añadirlo a esta colección.',
+  'collections.empty.body': 'Añade un lugar tú mismo.',
   'collections.filtered.title': 'Nada coincide con ese filtro',
   'collections.filtered.body':
     'Prueba otro estado o quita las etiquetas por las que estás filtrando.',
@@ -1654,6 +1653,75 @@ const messages = {
     other: 'Longitud máxima del nombre en caracteres: {count}',
   },
   'collections.edit.currentColour': 'Color actual',
+  'collections.discard.title': '¿Descartar los cambios?',
+  'collections.discard.confirm': 'Descartar',
+  'collections.discard.keep': 'Seguir editando',
+  'collections.add.button': 'Añadir un lugar',
+  'collections.add.title': 'Añadir un lugar',
+  'collections.add.name': 'Nombre',
+  'collections.add.city': 'Ciudad',
+  'collections.add.country': 'País',
+  'collections.add.address': 'Dirección',
+  'collections.add.website': 'Sitio web',
+  'collections.add.phone': 'Teléfono',
+  'collections.add.notes': 'Notas',
+  'collections.add.price': 'Precio',
+  'collections.add.currency': 'Moneda',
+  'collections.add.position': 'Posición (opcional)',
+  'collections.add.position.hint':
+    'Pega una posición de un mapa: se rellenan los dos campos.',
+  'collections.add.latitude': 'Latitud',
+  'collections.add.longitude': 'Longitud',
+  'collections.add.position.pair':
+    'Introduce la latitud y la longitud, o deja ambas vacías.',
+  'collections.add.name.required': 'Introduce un nombre.',
+  'collections.add.name.tooLong': {
+    one: 'Usa {count} caracteres o menos.',
+    many: 'Usa {count} caracteres o menos.',
+    other: 'Usa {count} caracteres o menos.',
+  },
+  'collections.add.price.invalid': 'Introduce un precio válido.',
+  'collections.add.currency.required': 'Elige una moneda para este precio.',
+  'collections.add.website.invalid':
+    'Introduce una dirección web que empiece por https://.',
+  'collections.add.latitude.range': 'La latitud debe estar entre -90 y 90.',
+  'collections.add.longitude.range': 'La longitud debe estar entre -180 y 180.',
+  'collections.add.save': 'Guardar lugar',
+  'collections.add.saved': '{name} se ha añadido a esta colección.',
+  'collections.add.failed':
+    'No hemos podido guardar este lugar. Tus datos siguen aquí.',
+  'collections.add.unconfirmed':
+    'No hemos podido confirmar que este lugar se guardó. Revisa la colección antes de volver a añadirlo.',
+  'collections.sheet.close': 'Cerrar',
+  'collections.sheet.edit': 'Editar',
+  'collections.sheet.cancelEdit': 'Cancelar la edición',
+  'collections.sheet.remove': 'Quitar lugar',
+  'collections.sheet.removeHint':
+    'Solo {owner} o un administrador puede quitar lugares.',
+  'collections.sheet.removeHintAdminOnly':
+    'Solo un administrador puede quitar lugares.',
+  'collections.sheet.save': 'Guardar cambios',
+  'collections.sheet.notes': 'Notas',
+  'collections.sheet.noNotes': 'Aún no hay notas',
+  'collections.sheet.phone': 'Teléfono',
+  'collections.sheet.website': 'Sitio web',
+  'collections.sheet.savedBy': 'Guardado por {name}',
+  'collections.sheet.provenance': 'Guardado desde {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Guardado desde {trip}',
+  'collections.sheet.provenance.unknown': 'Guardado desde un viaje',
+  'collections.sheet.saved': 'Cambios guardados.',
+  'collections.sheet.failed':
+    'No hemos podido guardar tus cambios. Tus datos siguen aquí.',
+  'collections.sheet.unconfirmed':
+    'No hemos podido confirmar que tus cambios se guardaron. Revisa el lugar antes de volver a intentarlo.',
+  'collections.sheet.removeConfirm':
+    '¿Quitar {name} de esta colección? No se puede deshacer.',
+  'collections.sheet.removeConfirmButton': 'Quitar',
+  'collections.sheet.removed': '{name} se ha quitado de esta colección.',
+  'collections.sheet.removeFailed':
+    'No hemos podido quitar este lugar. No se ha cambiado nada.',
+  'collections.sheet.removeUnconfirmed':
+    'No hemos podido confirmar que este lugar se quitó. Revisa la colección.',
   'collections.delete.title': '¿Eliminar {name}?',
   'collections.delete.loading': 'Cargando el contenido de la colección',
   'collections.delete.loadErrorTitle': 'No se pudo comprobar la colección',
