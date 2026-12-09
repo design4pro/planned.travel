@@ -227,6 +227,9 @@ const messages = {
   'notification.expense.settled.body': 'Il saldo di {tripTitle} è pagato.',
   'notification.list.assigned.title': '{actorName} ti ha assegnato una voce',
   'notification.list.assigned.body': '{title}, su {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} ti ha chiesto di preparare {categoryName}',
+  'notification.list.category_assigned.body': 'In {listName} per {tripTitle}.',
   'notification.collab.message.title': '{actorName} ha scritto in {tripTitle}',
   'notification.collab.message.body': '«{preview}»',
   'notification.collab.poll.title': 'C’è un sondaggio aperto su {tripTitle}',

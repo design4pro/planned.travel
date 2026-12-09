@@ -171,6 +171,9 @@ const messages = {
   'notification.expense.settled.body': '{tripTitle}裡的餘額已經付清。',
   'notification.list.assigned.title': '{actorName}指派了一項給你',
   'notification.list.assigned.body': '{tripTitle}裡的{title}。',
+  'notification.list.category_assigned.title':
+    '{actorName}請你打包{categoryName}',
+  'notification.list.category_assigned.body': '在{tripTitle}的{listName}中。',
   'notification.collab.message.title': '{actorName}在{tripTitle}裡留了話',
   /**
    * The body is entirely a quotation of somebody else's message, and Taiwan

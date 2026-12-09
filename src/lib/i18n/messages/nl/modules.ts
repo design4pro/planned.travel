@@ -490,6 +490,40 @@ const messages = {
     'Die volgorde is niet opgeslagen. De groepen staan zoals ze stonden.',
   'lists.group.toast.reorderFailedBody': 'Probeer het zo nog eens.',
   'lists.group.toggle': 'Items in {name}',
+  'lists.starter.action': 'Startset toevoegen',
+  'lists.starter.preview': {
+    one: 'Documenten, kleding, toiletspullen, technologie en gezondheid. Items om mee te beginnen: {count}.',
+    other:
+      'Documenten, kleding, toiletspullen, technologie en gezondheid. Items om mee te beginnen: {count}.',
+  },
+  'lists.starter.toast': 'Startset toegevoegd',
+  'lists.starter.failed':
+    'De startset is niet toegevoegd. Er is niets veranderd.',
+  'lists.starter.group.documents': 'Documenten',
+  'lists.starter.group.clothing': 'Kleding',
+  'lists.starter.group.toiletries': 'Toiletspullen',
+  'lists.starter.group.tech': 'Technologie',
+  'lists.starter.group.health': 'Gezondheid',
+  'lists.starter.item.passport': 'Paspoort of ID-kaart',
+  'lists.starter.item.insurance': 'Reisverzekering',
+  'lists.starter.item.tickets': 'Tickets en boekingen',
+  'lists.starter.item.cards': 'Bankpassen en contant geld',
+  'lists.starter.item.tshirts': 'T-shirts',
+  'lists.starter.item.underwear': 'Ondergoed en sokken',
+  'lists.starter.item.jacket': 'Jas',
+  'lists.starter.item.shoes': 'Gemakkelijke schoenen',
+  'lists.starter.item.toothbrush': 'Tandenborstel en tandpasta',
+  'lists.starter.item.shampoo': 'Shampoo en zeep',
+  'lists.starter.item.deodorant': 'Deodorant',
+  'lists.starter.item.sunscreen': 'Zonnebrandcrème',
+  'lists.starter.item.charger': 'Telefoonlader',
+  'lists.starter.item.powerbank': 'Powerbank',
+  'lists.starter.item.adapter': 'Stekkeradapter',
+  'lists.starter.item.headphones': 'Koptelefoon',
+  'lists.starter.item.medication': 'Medicijnen op recept',
+  'lists.starter.item.firstAid': 'EHBO-set',
+  'lists.starter.item.painkillers': 'Pijnstillers',
+  'lists.starter.item.sanitizer': 'Handgel',
   'lists.group.remove.title': '‘{name}’ verwijderen?',
   'lists.group.remove.confirm': 'Groep verwijderen',
   'lists.group.remove.body': {
@@ -510,7 +544,15 @@ const messages = {
   'lists.group.legacy.action': 'Maak er groepen van',
   'lists.group.legacy.actionAria': 'Maak groepen van de kopjes in {list}',
   'lists.group.legacy.done':
-    'Nu kun je ze hernoemen, verwijderen, inklappen en items ertussen verplaatsen.',
+    'Nu kun je ze hernoemen, verwijderen, inklappen, items ertussen verplaatsen en aangeven wie ze inpakt.',
+  'lists.group.people.title': 'Wie pakt het in',
+  'lists.group.people.done': 'Klaar',
+  'lists.group.peopleAria': 'Kies wie {name} inpakt, nu: {people}',
+  'lists.group.peopleNone': 'Nog niemand',
+  'lists.group.toast.peopleSaved': 'Opgeslagen wie {name} inpakt',
+  'lists.group.toast.peopleFailed':
+    'Wie het inpakt is niet opgeslagen. Er is niets veranderd.',
+  'lists.group.toast.peopleFailedBody': 'Probeer het zo nog eens.',
   'lists.group.legacy.ceiling':
     'Samen met de groepen die er al zijn, zouden deze de limiet van {max} groepen overschrijden.',
   'lists.group.legacy.failed':
@@ -1452,8 +1494,7 @@ const messages = {
   'collections.page.owner': 'Eigenaar: {name}',
   'collections.page.ownerLeft': 'Eigenaar: een voormalig lid',
   'collections.empty.title': 'Hier zijn nog geen plaatsen opgeslagen',
-  'collections.empty.body':
-    'Sla een plaats op vanaf de kaart, uit een andere reis of uit een aanbeveling om die aan deze verzameling toe te voegen.',
+  'collections.empty.body': 'Voeg zelf een plaats toe.',
   'collections.filtered.title': 'Niets past bij dit filter',
   'collections.filtered.body':
     'Kies een andere status of verwijder de labels waarop je filtert.',
@@ -1461,6 +1502,31 @@ const messages = {
   'collections.filtered.showing': {
     one: 'Zichtbare opgeslagen plaatsen: {count}',
     other: 'Zichtbare opgeslagen plaatsen: {count}',
+  },
+  'collections.map.label': 'Kaart van de plaatsen in deze verzameling',
+  'collections.map.toggle': 'Kaart',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Positie toevoegen aan {name}',
+  'collections.map.openFailed': 'We konden deze plaats niet openen.',
+  'collections.list.showMore': 'Meer tonen',
+  'collections.list.loading': 'Meer plaatsen laden',
+  'collections.list.retry': 'Opnieuw proberen',
+  'collections.list.loadFailed': 'We konden geen extra plaatsen laden.',
+  'collections.map.empty': {
+    one: 'Plaatsen nog zonder positie: {count}',
+    other: 'Plaatsen nog zonder positie: {count}',
+  },
+  'collections.map.partial': {
+    one: 'Plaatsen die niet op de kaart staan: {count}',
+    other: 'Plaatsen die niet op de kaart staan: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Eerste getoonde pins: {count}',
+    other: 'Eerste getoonde pins: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Extra geladen plaatsen: {count}',
+    other: 'Extra geladen plaatsen: {count}',
   },
   'collections.filters.statusGroup': 'Filteren op status',
   'collections.labels.filterGroup': 'Filteren op label',
@@ -1551,6 +1617,76 @@ const messages = {
     other: 'Maximale naamlengte in tekens: {count}',
   },
   'collections.edit.currentColour': 'Huidige kleur',
+  'collections.discard.title': 'Wijzigingen negeren?',
+  'collections.discard.confirm': 'Negeren',
+  'collections.discard.keep': 'Verder bewerken',
+  'collections.add.button': 'Plaats toevoegen',
+  'collections.add.title': 'Plaats toevoegen',
+  'collections.add.name': 'Naam',
+  'collections.add.city': 'Stad',
+  'collections.add.country': 'Land',
+  'collections.add.address': 'Adres',
+  'collections.add.website': 'Website',
+  'collections.add.phone': 'Telefoon',
+  'collections.add.notes': 'Notities',
+  'collections.add.price': 'Prijs',
+  'collections.add.currency': 'Valuta',
+  'collections.add.position': 'Positie (optioneel)',
+  'collections.add.position.hint':
+    'Plak een positie uit een kaart: beide velden worden ingevuld.',
+  'collections.add.latitude': 'Breedtegraad',
+  'collections.add.longitude': 'Lengtegraad',
+  'collections.add.position.pair':
+    'Vul zowel breedtegraad als lengtegraad in, of laat beide leeg.',
+  'collections.add.name.required': 'Vul een naam in.',
+  'collections.add.name.tooLong': {
+    one: 'Gebruik maximaal {count} tekens.',
+    other: 'Gebruik maximaal {count} tekens.',
+  },
+  'collections.add.price.invalid': 'Vul een geldige prijs in.',
+  'collections.add.currency.required': 'Kies een valuta voor deze prijs.',
+  'collections.add.website.invalid':
+    'Vul een webadres in dat met https:// begint.',
+  'collections.add.latitude.range':
+    'De breedtegraad moet tussen -90 en 90 liggen.',
+  'collections.add.longitude.range':
+    'De lengtegraad moet tussen -180 en 180 liggen.',
+  'collections.add.save': 'Plaats opslaan',
+  'collections.add.saved': '{name} is aan deze collectie toegevoegd.',
+  'collections.add.failed':
+    'We konden deze plaats niet opslaan. Je invoer staat er nog.',
+  'collections.add.unconfirmed':
+    'We konden niet bevestigen dat deze plaats is opgeslagen. Controleer de collectie voordat je hem opnieuw toevoegt.',
+  'collections.sheet.close': 'Sluiten',
+  'collections.sheet.edit': 'Bewerken',
+  'collections.sheet.cancelEdit': 'Bewerken annuleren',
+  'collections.sheet.remove': 'Plaats verwijderen',
+  'collections.sheet.removeHint':
+    'Alleen {owner} of een beheerder kan plaatsen verwijderen.',
+  'collections.sheet.removeHintAdminOnly':
+    'Alleen een beheerder kan plaatsen verwijderen.',
+  'collections.sheet.save': 'Wijzigingen opslaan',
+  'collections.sheet.notes': 'Notities',
+  'collections.sheet.noNotes': 'Nog geen notities',
+  'collections.sheet.phone': 'Telefoon',
+  'collections.sheet.website': 'Website',
+  'collections.sheet.savedBy': 'Opgeslagen door {name}',
+  'collections.sheet.provenance': 'Opgeslagen vanuit {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Opgeslagen vanuit {trip}',
+  'collections.sheet.provenance.unknown': 'Opgeslagen vanuit een reis',
+  'collections.sheet.saved': 'Wijzigingen opgeslagen.',
+  'collections.sheet.failed':
+    'We konden je wijzigingen niet opslaan. Je invoer staat er nog.',
+  'collections.sheet.unconfirmed':
+    'We konden niet bevestigen dat je wijzigingen zijn opgeslagen. Controleer de plaats voordat je het opnieuw probeert.',
+  'collections.sheet.removeConfirm':
+    '{name} uit deze collectie verwijderen? Dit kan niet ongedaan worden gemaakt.',
+  'collections.sheet.removeConfirmButton': 'Verwijderen',
+  'collections.sheet.removed': '{name} is uit deze collectie verwijderd.',
+  'collections.sheet.removeFailed':
+    'We konden deze plaats niet verwijderen. Er is niets gewijzigd.',
+  'collections.sheet.removeUnconfirmed':
+    'We konden niet bevestigen dat deze plaats is verwijderd. Controleer de collectie.',
   'collections.delete.title': '{name} verwijderen?',
   'collections.delete.loading': 'Inhoud van de verzameling laden',
   'collections.delete.loadErrorTitle':

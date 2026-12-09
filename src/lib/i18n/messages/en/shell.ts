@@ -286,6 +286,9 @@ const messages = {
     'The balance on {tripTitle} has been paid.',
   'notification.list.assigned.title': '{actorName} assigned you an item',
   'notification.list.assigned.body': '{title} on {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} asked you to pack {categoryName}',
+  'notification.list.category_assigned.body': 'On {listName} for {tripTitle}.',
   'notification.collab.message.title': '{actorName} wrote in {tripTitle}',
   'notification.collab.message.body': '{preview}',
   'notification.collab.poll.title': 'A poll is open on {tripTitle}',

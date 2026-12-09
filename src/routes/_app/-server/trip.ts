@@ -24,6 +24,7 @@ import {
   listTripDays,
   listTripExpenses,
   listTripFiles,
+  listCategoryAssignees,
   listTripCategories,
   listTripListsWithProgress,
   listTripMembers,
@@ -349,6 +350,8 @@ export interface ListItemRow {
 export interface ListCategoryRow {
   readonly id: string
   readonly name: string
+  /** Who the group is for: people who are still on the trip. */
+  readonly assigneeUserIds: ReadonlyArray<string>
 }
 
 export interface ListCard {
@@ -383,9 +386,10 @@ export const loadTripLists = createServerFn({ method: 'GET' })
     const trip = await nullWhenMissing(() => requireTrip(scope, data.tripId))
     if (trip === null) return ABSENT
 
-    const [progress, categories, people, role] = await Promise.all([
+    const [progress, categories, assignees, people, role] = await Promise.all([
       listTripListsWithProgress(scope, trip.id),
       listTripCategories(scope, trip.id),
+      listCategoryAssignees(scope, trip.id),
       loadPeople(trip.id, scope),
       tripRoleFor(scope, trip.id, scope.ctx.userId),
     ])
@@ -406,7 +410,11 @@ export const loadTripLists = createServerFn({ method: 'GET' })
       weightGrams: list.weightGrams,
       categories: categories
         .filter((group) => group.listId === list.id)
-        .map(({ id, name }) => ({ id, name })),
+        .map(({ id, name }) => ({
+          id,
+          name,
+          assigneeUserIds: assignees.get(id) ?? [],
+        })),
       items: (items[index] ?? []).map((item) => ({
         id: item.id,
         name: item.name,

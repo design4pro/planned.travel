@@ -75,6 +75,7 @@ export const AUDIT_ACTIONS = {
   TRIP_MEMBER_JOINED: 'trip.member_joined',
   // Ids, counts and enum values only: an admin reads the trail and cannot read a private collection.
   COLLECTION_SHARING_CHANGED: 'collection.sharing_changed',
+  COLLECTION_PLACES_REMOVED: 'collection.places_removed',
   COLLECTION_DELETED: 'collection.deleted',
 } as const
 

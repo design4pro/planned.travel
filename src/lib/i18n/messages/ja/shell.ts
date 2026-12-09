@@ -185,6 +185,9 @@ const messages = {
   'notification.list.assigned.title':
     '{actorName}さんがあなたに項目を割り当てました',
   'notification.list.assigned.body': '{tripTitle}の{title}。',
+  'notification.list.category_assigned.title':
+    '{actorName}さんが{categoryName}の準備をあなたに依頼しました',
+  'notification.list.category_assigned.body': '{tripTitle}の{listName}。',
   'notification.collab.message.title':
     '{actorName}さんが{tripTitle}に書き込みました',
   /**

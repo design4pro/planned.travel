@@ -233,6 +233,9 @@ const messages = {
   'notification.list.assigned.title':
     '{actorName} hat dir einen Punkt zugewiesen',
   'notification.list.assigned.body': '{title} bei {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} bittet dich, {categoryName} zu packen',
+  'notification.list.category_assigned.body': 'In {listName} für {tripTitle}.',
   'notification.collab.message.title':
     '{actorName} hat bei {tripTitle} geschrieben',
   /**

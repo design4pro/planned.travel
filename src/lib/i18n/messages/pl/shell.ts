@@ -242,6 +242,10 @@ const messages = {
     'Saldo w {tripTitle} zostało uregulowane.',
   'notification.list.assigned.title': 'Zadanie przypisane przez {actorName}',
   'notification.list.assigned.body': '{title} w {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} prosi Cię o spakowanie: {categoryName}',
+  'notification.list.category_assigned.body':
+    'Na liście {listName} dla {tripTitle}.',
   'notification.collab.message.title':
     'Nowa wiadomość od {actorName} w {tripTitle}',
   'notification.collab.message.body': '„{preview}”',

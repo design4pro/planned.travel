@@ -218,6 +218,9 @@ const messages = {
     'Det som stod ute på {tripTitle} är betalt.',
   'notification.list.assigned.title': '{actorName} har gett dig en punkt',
   'notification.list.assigned.body': '{title} på {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} har bett dig packa {categoryName}',
+  'notification.list.category_assigned.body': 'I {listName} för {tripTitle}.',
   'notification.collab.message.title': '{actorName} skrev något i {tripTitle}',
   /**
    * The reader's own words, set in Swedish quotation marks. English hands the
