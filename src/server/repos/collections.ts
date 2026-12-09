@@ -947,7 +947,7 @@ export async function collectionDeleteSummary(
   collectionId: string,
 ) {
   const collection = await requireOwnedCollection(scope, collectionId)
-  const [places, labels] = await Promise.all([
+  const [placeTotal, labels] = await Promise.all([
     collectionPlacesRepository.count(
       scope,
       eq(collectionPlaces.collectionId, collectionId),
@@ -957,7 +957,12 @@ export async function collectionDeleteSummary(
       eq(collectionLabels.collectionId, collectionId),
     ),
   ])
-  return { name: collection.name, places, labels, requiresName: places > 0 }
+  return {
+    name: collection.name,
+    places: placeTotal,
+    labels,
+    requiresName: placeTotal > 0,
+  }
 }
 
 export async function updateCollection(

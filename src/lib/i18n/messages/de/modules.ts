@@ -1512,7 +1512,82 @@ const messages = {
   'collections.page.owner': 'Eigentümer: {name}',
   'collections.page.ownerLeft': 'Eigentümer: ein ehemaliges Mitglied',
   'collections.empty.title': 'Hier sind noch keine Orte gespeichert',
-  'collections.empty.body': 'Füge selbst einen Ort hinzu.',
+  'collections.empty.body':
+    'Füge selbst einen Ort hinzu oder übernimm Orte aus einer deiner Reisen.',
+  'collections.fromTrip.button': 'Aus einer Reise hinzufügen',
+  'collections.fromTrip.title': 'Orte aus einer Reise hinzufügen',
+  'collections.fromTrip.loading': 'Wird geladen',
+  'collections.fromTrip.tripsLoadFailed':
+    'Wir konnten deine Reisen nicht laden.',
+  'collections.fromTrip.placesLoadFailed':
+    'Wir konnten die Orte dieser Reise nicht laden.',
+  'collections.fromTrip.noTrips':
+    'Du hast noch keine Reisen, aus denen du Orte hinzufügen kannst.',
+  'collections.fromTrip.tripEmpty':
+    'Diese Reise hat keine Orte zum Hinzufügen.',
+  'collections.fromTrip.back': 'Zurück zu den Reisen',
+  'collections.fromTrip.placesTitle': 'Orte in {trip}',
+  'collections.fromTrip.alreadyIn': 'Schon in dieser Sammlung',
+  'collections.fromTrip.addNone': 'Orte hinzufügen',
+  'collections.fromTrip.noneTicked':
+    'Wähle die Orte aus, die du hinzufügen möchtest.',
+  'collections.fromTrip.privateNote':
+    'Diese Reise ist nicht für deinen Arbeitsbereich freigegeben, daher werden ihre Notizen und Beschreibungen nicht mitkopiert.',
+  'collections.fromTrip.addedNone': 'Es wurden keine Orte hinzugefügt.',
+  'collections.fromTrip.failed':
+    'Wir konnten diese Orte nicht hinzufügen. Es wurde nichts hinzugefügt.',
+  'collections.fromTrip.unconfirmed':
+    'Wir konnten nicht bestätigen, dass die Orte hinzugefügt wurden. Prüfe die Sammlung, bevor du es erneut versuchst.',
+  'collections.saveTo.button': 'In andere Sammlungen speichern',
+  'collections.saveTo.title': 'In andere Sammlungen speichern',
+  'collections.saveTo.loadFailed': 'Wir konnten deine Sammlungen nicht laden.',
+  'collections.saveTo.empty':
+    'Du hast keine andere Sammlung, in der du diesen Ort speichern kannst.',
+  'collections.saveTo.alreadySaved': 'Bereits gespeichert',
+  'collections.saveTo.saveNone': 'Speichern',
+  'collections.saveTo.noneChecked':
+    'Wähle die Sammlungen aus, in denen du speichern möchtest.',
+  'collections.saveTo.failed':
+    'Wir konnten diesen Ort nicht speichern. Es wurde nichts gespeichert.',
+  'collections.saveTo.unconfirmed':
+    'Wir konnten nicht bestätigen, dass der Ort gespeichert wurde. Prüfe deine Sammlungen, bevor du es erneut versuchst.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} Ort',
+    other: '{count} Orte',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} ausgewählt, mehr kannst du nicht auf einmal hinzufügen',
+    other: '{count} ausgewählt, mehr kannst du nicht auf einmal hinzufügen',
+  },
+  'collections.fromTrip.footer': {
+    one: '{count} Ort wird hinzugefügt',
+    other: '{count} Orte werden hinzugefügt',
+  },
+  'collections.fromTrip.add': {
+    one: '{count} Ort hinzufügen',
+    other: '{count} Orte hinzufügen',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} Ort hinzugefügt.',
+    other: '{count} Orte hinzugefügt.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} war schon vorhanden.',
+    other: '{count} waren schon vorhanden.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Ein Ort kann gleichzeitig in höchstens {count} Sammlung gespeichert werden.',
+    other:
+      'Ein Ort kann gleichzeitig in höchstens {count} Sammlungen gespeichert werden.',
+  },
+  'collections.saveTo.save': {
+    one: 'In {count} Sammlung speichern',
+    other: 'In {count} Sammlungen speichern',
+  },
+  'collections.saveTo.saved': {
+    one: 'In {count} Sammlung gespeichert.',
+    other: 'In {count} Sammlungen gespeichert.',
+  },
   'collections.filtered.title': 'Zu diesem Filter passt nichts',
   'collections.filtered.body':
     'Wähle einen anderen Status oder entferne die Etiketten, nach denen du filterst.',

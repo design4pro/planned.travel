@@ -1548,7 +1548,87 @@ const messages = {
   'collections.page.owner': 'Propietari: {name}',
   'collections.page.ownerLeft': 'Propietari: un antic membre',
   'collections.empty.title': 'Encara no hi ha llocs desats',
-  'collections.empty.body': 'Afegeix un lloc tu mateix.',
+  'collections.empty.body':
+    'Afegeix un lloc tu mateix o afegeix llocs d’un dels teus viatges.',
+  'collections.fromTrip.button': 'Afegeix des d’un viatge',
+  'collections.fromTrip.title': 'Afegeix llocs des d’un viatge',
+  'collections.fromTrip.loading': 'S’està carregant',
+  'collections.fromTrip.tripsLoadFailed':
+    'No hem pogut carregar els teus viatges.',
+  'collections.fromTrip.placesLoadFailed':
+    'No hem pogut carregar els llocs d’aquest viatge.',
+  'collections.fromTrip.noTrips': 'Encara no tens viatges d’on afegir llocs.',
+  'collections.fromTrip.tripEmpty': 'Aquest viatge no té llocs per afegir.',
+  'collections.fromTrip.back': 'Torna als viatges',
+  'collections.fromTrip.placesTitle': 'Llocs a {trip}',
+  'collections.fromTrip.alreadyIn': 'Ja és en aquesta col·lecció',
+  'collections.fromTrip.addNone': 'Afegeix llocs',
+  'collections.fromTrip.noneTicked': 'Marca els llocs que vols afegir.',
+  'collections.fromTrip.privateNote':
+    'Aquest viatge no es comparteix amb el teu espai de treball, així que les notes i descripcions no es copien.',
+  'collections.fromTrip.addedNone': 'No s’ha afegit cap lloc.',
+  'collections.fromTrip.failed':
+    'No hem pogut afegir aquests llocs. No s’ha afegit res.',
+  'collections.fromTrip.unconfirmed':
+    'No hem pogut confirmar que s’hagin afegit els llocs. Revisa la col·lecció abans de tornar-ho a provar.',
+  'collections.saveTo.button': 'Desa en altres col·leccions',
+  'collections.saveTo.title': 'Desa en altres col·leccions',
+  'collections.saveTo.loadFailed':
+    'No hem pogut carregar les teves col·leccions.',
+  'collections.saveTo.empty':
+    'No tens cap altra col·lecció on desar aquest lloc.',
+  'collections.saveTo.alreadySaved': 'Ja desat',
+  'collections.saveTo.saveNone': 'Desa',
+  'collections.saveTo.noneChecked': 'Tria les col·leccions on vols desar.',
+  'collections.saveTo.failed':
+    'No hem pogut desar aquest lloc. No s’ha desat res.',
+  'collections.saveTo.unconfirmed':
+    'No hem pogut confirmar que s’hagi desat el lloc. Revisa les teves col·leccions abans de tornar-ho a provar.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} lloc',
+    many: '{count} llocs',
+    other: '{count} llocs',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} seleccionat, el màxim que pots afegir alhora',
+    many: '{count} seleccionats, el màxim que pots afegir alhora',
+    other: '{count} seleccionats, el màxim que pots afegir alhora',
+  },
+  'collections.fromTrip.footer': {
+    one: 'S’afegirà {count} lloc',
+    many: 'S’afegiran {count} llocs',
+    other: 'S’afegiran {count} llocs',
+  },
+  'collections.fromTrip.add': {
+    one: 'Afegeix {count} lloc',
+    many: 'Afegeix {count} llocs',
+    other: 'Afegeix {count} llocs',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} lloc afegit.',
+    many: '{count} llocs afegits.',
+    other: '{count} llocs afegits.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} ja hi era.',
+    many: '{count} ja hi eren.',
+    other: '{count} ja hi eren.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Un lloc es pot desar com a màxim en {count} col·lecció alhora.',
+    many: 'Un lloc es pot desar com a màxim en {count} col·leccions alhora.',
+    other: 'Un lloc es pot desar com a màxim en {count} col·leccions alhora.',
+  },
+  'collections.saveTo.save': {
+    one: 'Desa en {count} col·lecció',
+    many: 'Desa en {count} col·leccions',
+    other: 'Desa en {count} col·leccions',
+  },
+  'collections.saveTo.saved': {
+    one: 'Desat en {count} col·lecció.',
+    many: 'Desat en {count} col·leccions.',
+    other: 'Desat en {count} col·leccions.',
+  },
   'collections.filtered.title': 'Res no coincideix amb aquest filtre',
   'collections.filtered.body':
     'Prova un altre estat o treu les etiquetes per les quals filtres.',

@@ -1575,7 +1575,96 @@ const messages = {
   'collections.page.owner': 'Владелец: {name}',
   'collections.page.ownerLeft': 'Владелец: бывший участник',
   'collections.empty.title': 'Здесь пока нет сохранённых мест',
-  'collections.empty.body': 'Добавьте место самостоятельно.',
+  'collections.empty.body':
+    'Добавьте место самостоятельно или добавьте места из одной из ваших поездок.',
+  'collections.fromTrip.button': 'Добавить из поездки',
+  'collections.fromTrip.title': 'Добавить места из поездки',
+  'collections.fromTrip.loading': 'Загрузка',
+  'collections.fromTrip.tripsLoadFailed': 'Не удалось загрузить ваши поездки.',
+  'collections.fromTrip.placesLoadFailed':
+    'Не удалось загрузить места из этой поездки.',
+  'collections.fromTrip.noTrips':
+    'У вас пока нет поездок, из которых можно добавить места.',
+  'collections.fromTrip.tripEmpty': 'В этой поездке нет мест для добавления.',
+  'collections.fromTrip.back': 'Назад к поездкам',
+  'collections.fromTrip.placesTitle': 'Места в поездке «{trip}»',
+  'collections.fromTrip.alreadyIn': 'Уже в этой коллекции',
+  'collections.fromTrip.addNone': 'Добавить места',
+  'collections.fromTrip.noneTicked': 'Отметьте места, которые нужно добавить.',
+  'collections.fromTrip.privateNote':
+    'Эта поездка не открыта для вашего рабочего пространства, поэтому её заметки и описания не копируются.',
+  'collections.fromTrip.addedNone': 'Ни одно место не добавлено.',
+  'collections.fromTrip.failed':
+    'Не удалось добавить эти места. Ничего не добавлено.',
+  'collections.fromTrip.unconfirmed':
+    'Не удалось подтвердить, что места добавлены. Проверьте коллекцию, прежде чем повторять попытку.',
+  'collections.saveTo.button': 'Сохранить в другие коллекции',
+  'collections.saveTo.title': 'Сохранить в другие коллекции',
+  'collections.saveTo.loadFailed': 'Не удалось загрузить ваши коллекции.',
+  'collections.saveTo.empty':
+    'У вас нет другой коллекции, в которую можно сохранить это место.',
+  'collections.saveTo.alreadySaved': 'Уже сохранено',
+  'collections.saveTo.saveNone': 'Сохранить',
+  'collections.saveTo.noneChecked':
+    'Выберите коллекции, в которые нужно сохранить.',
+  'collections.saveTo.failed':
+    'Не удалось сохранить это место. Ничего не сохранено.',
+  'collections.saveTo.unconfirmed':
+    'Не удалось подтвердить, что место сохранено. Проверьте свои коллекции, прежде чем повторять попытку.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} место',
+    few: '{count} места',
+    many: '{count} мест',
+    other: '{count} места',
+  },
+  'collections.fromTrip.capped': {
+    one: 'Выбрано: {count}, больше за один раз добавить нельзя',
+    few: 'Выбрано: {count}, больше за один раз добавить нельзя',
+    many: 'Выбрано: {count}, больше за один раз добавить нельзя',
+    other: 'Выбрано: {count}, больше за один раз добавить нельзя',
+  },
+  'collections.fromTrip.footer': {
+    one: 'Будет добавлено {count} место',
+    few: 'Будет добавлено {count} места',
+    many: 'Будет добавлено {count} мест',
+    other: 'Будет добавлено {count} места',
+  },
+  'collections.fromTrip.add': {
+    one: 'Добавить {count} место',
+    few: 'Добавить {count} места',
+    many: 'Добавить {count} мест',
+    other: 'Добавить {count} места',
+  },
+  'collections.fromTrip.added': {
+    one: 'Добавлено {count} место.',
+    few: 'Добавлено {count} места.',
+    many: 'Добавлено {count} мест.',
+    other: 'Добавлено {count} места.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} уже было в коллекции.',
+    few: '{count} уже были в коллекции.',
+    many: '{count} уже было в коллекции.',
+    other: '{count} уже было в коллекции.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Место можно сохранить сразу не более чем в {count} коллекцию.',
+    few: 'Место можно сохранить сразу не более чем в {count} коллекции.',
+    many: 'Место можно сохранить сразу не более чем в {count} коллекций.',
+    other: 'Место можно сохранить сразу не более чем в {count} коллекции.',
+  },
+  'collections.saveTo.save': {
+    one: 'Сохранить в {count} коллекцию',
+    few: 'Сохранить в {count} коллекции',
+    many: 'Сохранить в {count} коллекций',
+    other: 'Сохранить в {count} коллекции',
+  },
+  'collections.saveTo.saved': {
+    one: 'Сохранено в {count} коллекцию.',
+    few: 'Сохранено в {count} коллекции.',
+    many: 'Сохранено в {count} коллекций.',
+    other: 'Сохранено в {count} коллекции.',
+  },
   'collections.filtered.title': 'Под этот фильтр ничего не подходит',
   'collections.filtered.body':
     'Выберите другой статус или уберите метки, по которым фильтруете.',

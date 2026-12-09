@@ -1473,7 +1473,76 @@ const messages = {
   'collections.page.owner': 'Ägare: {name}',
   'collections.page.ownerLeft': 'Ägare: en tidigare medlem',
   'collections.empty.title': 'Inga sparade platser här ännu',
-  'collections.empty.body': 'Lägg till en plats själv.',
+  'collections.empty.body':
+    'Lägg till en plats själv eller lägg till platser från en av dina resor.',
+  'collections.fromTrip.button': 'Lägg till från en resa',
+  'collections.fromTrip.title': 'Lägg till platser från en resa',
+  'collections.fromTrip.loading': 'Laddar',
+  'collections.fromTrip.tripsLoadFailed': 'Vi kunde inte läsa in dina resor.',
+  'collections.fromTrip.placesLoadFailed':
+    'Vi kunde inte läsa in platserna i den här resan.',
+  'collections.fromTrip.noTrips':
+    'Du har inga resor att lägga till platser från än.',
+  'collections.fromTrip.tripEmpty':
+    'Den här resan har inga platser att lägga till.',
+  'collections.fromTrip.back': 'Tillbaka till resor',
+  'collections.fromTrip.placesTitle': 'Platser i {trip}',
+  'collections.fromTrip.alreadyIn': 'Finns redan i den här samlingen',
+  'collections.fromTrip.addNone': 'Lägg till platser',
+  'collections.fromTrip.noneTicked': 'Markera platserna du vill lägga till.',
+  'collections.fromTrip.privateNote':
+    'Den här resan delas inte med din arbetsyta, så anteckningar och beskrivningar följer inte med i kopiorna.',
+  'collections.fromTrip.addedNone': 'Inga platser lades till.',
+  'collections.fromTrip.failed':
+    'Vi kunde inte lägga till platserna. Inget lades till.',
+  'collections.fromTrip.unconfirmed':
+    'Vi kunde inte bekräfta att platserna lades till. Kontrollera samlingen innan du försöker igen.',
+  'collections.saveTo.button': 'Spara i andra samlingar',
+  'collections.saveTo.title': 'Spara i andra samlingar',
+  'collections.saveTo.loadFailed': 'Vi kunde inte läsa in dina samlingar.',
+  'collections.saveTo.empty': 'Du har ingen annan samling att spara platsen i.',
+  'collections.saveTo.alreadySaved': 'Redan sparad',
+  'collections.saveTo.saveNone': 'Spara',
+  'collections.saveTo.noneChecked': 'Välj samlingarna du vill spara i.',
+  'collections.saveTo.failed': 'Vi kunde inte spara platsen. Inget sparades.',
+  'collections.saveTo.unconfirmed':
+    'Vi kunde inte bekräfta att platsen sparades. Kontrollera dina samlingar innan du försöker igen.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} plats',
+    other: '{count} platser',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} valda, det mesta du kan lägga till på en gång',
+    other: '{count} valda, det mesta du kan lägga till på en gång',
+  },
+  'collections.fromTrip.footer': {
+    one: '{count} plats läggs till',
+    other: '{count} platser läggs till',
+  },
+  'collections.fromTrip.add': {
+    one: 'Lägg till {count} plats',
+    other: 'Lägg till {count} platser',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} plats tillagd.',
+    other: '{count} platser tillagda.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} fanns redan.',
+    other: '{count} fanns redan.',
+  },
+  'collections.saveTo.cap': {
+    one: 'En plats kan sparas i högst {count} samling åt gången.',
+    other: 'En plats kan sparas i högst {count} samlingar åt gången.',
+  },
+  'collections.saveTo.save': {
+    one: 'Spara i {count} samling',
+    other: 'Spara i {count} samlingar',
+  },
+  'collections.saveTo.saved': {
+    one: 'Sparad i {count} samling.',
+    other: 'Sparad i {count} samlingar.',
+  },
   'collections.filtered.title': 'Inget matchar det filtret',
   'collections.filtered.body':
     'Välj en annan status eller ta bort etiketterna du filtrerar på.',

@@ -1494,7 +1494,80 @@ const messages = {
   'collections.page.owner': 'Eigenaar: {name}',
   'collections.page.ownerLeft': 'Eigenaar: een voormalig lid',
   'collections.empty.title': 'Hier zijn nog geen plaatsen opgeslagen',
-  'collections.empty.body': 'Voeg zelf een plaats toe.',
+  'collections.empty.body':
+    'Voeg zelf een plaats toe, of voeg plaatsen toe uit een van je reizen.',
+  'collections.fromTrip.button': 'Toevoegen vanuit een reis',
+  'collections.fromTrip.title': 'Plaatsen toevoegen vanuit een reis',
+  'collections.fromTrip.loading': 'Laden',
+  'collections.fromTrip.tripsLoadFailed': 'We konden je reizen niet laden.',
+  'collections.fromTrip.placesLoadFailed':
+    'We konden de plaatsen van deze reis niet laden.',
+  'collections.fromTrip.noTrips':
+    'Je hebt nog geen reizen om plaatsen uit toe te voegen.',
+  'collections.fromTrip.tripEmpty':
+    'Deze reis heeft geen plaatsen om toe te voegen.',
+  'collections.fromTrip.back': 'Terug naar reizen',
+  'collections.fromTrip.placesTitle': 'Plaatsen in {trip}',
+  'collections.fromTrip.alreadyIn': 'Al in deze verzameling',
+  'collections.fromTrip.addNone': 'Plaatsen toevoegen',
+  'collections.fromTrip.noneTicked':
+    'Vink de plaatsen aan die je wilt toevoegen.',
+  'collections.fromTrip.privateNote':
+    'Deze reis is niet gedeeld met je werkruimte, dus de notities en beschrijvingen worden niet meegekopieerd.',
+  'collections.fromTrip.addedNone': 'Er zijn geen plaatsen toegevoegd.',
+  'collections.fromTrip.failed':
+    'We konden die plaatsen niet toevoegen. Er is niets toegevoegd.',
+  'collections.fromTrip.unconfirmed':
+    'We konden niet bevestigen dat de plaatsen zijn toegevoegd. Controleer de verzameling voordat je het opnieuw probeert.',
+  'collections.saveTo.button': 'Opslaan in andere verzamelingen',
+  'collections.saveTo.title': 'Opslaan in andere verzamelingen',
+  'collections.saveTo.loadFailed': 'We konden je verzamelingen niet laden.',
+  'collections.saveTo.empty':
+    'Je hebt geen andere verzameling om deze plaats in op te slaan.',
+  'collections.saveTo.alreadySaved': 'Al opgeslagen',
+  'collections.saveTo.saveNone': 'Opslaan',
+  'collections.saveTo.noneChecked': 'Kies de verzamelingen om in op te slaan.',
+  'collections.saveTo.failed':
+    'We konden deze plaats niet opslaan. Er is niets opgeslagen.',
+  'collections.saveTo.unconfirmed':
+    'We konden niet bevestigen dat de plaats is opgeslagen. Controleer je verzamelingen voordat je het opnieuw probeert.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} plaats',
+    other: '{count} plaatsen',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} geselecteerd, meer kun je niet in één keer toevoegen',
+    other: '{count} geselecteerd, meer kun je niet in één keer toevoegen',
+  },
+  'collections.fromTrip.footer': {
+    one: '{count} plaats wordt toegevoegd',
+    other: '{count} plaatsen worden toegevoegd',
+  },
+  'collections.fromTrip.add': {
+    one: '{count} plaats toevoegen',
+    other: '{count} plaatsen toevoegen',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} plaats toegevoegd.',
+    other: '{count} plaatsen toegevoegd.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} stond er al in.',
+    other: '{count} stonden er al in.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Een plaats kan in hooguit {count} verzameling tegelijk worden opgeslagen.',
+    other:
+      'Een plaats kan in hooguit {count} verzamelingen tegelijk worden opgeslagen.',
+  },
+  'collections.saveTo.save': {
+    one: 'Opslaan in {count} verzameling',
+    other: 'Opslaan in {count} verzamelingen',
+  },
+  'collections.saveTo.saved': {
+    one: 'Opgeslagen in {count} verzameling.',
+    other: 'Opgeslagen in {count} verzamelingen.',
+  },
   'collections.filtered.title': 'Niets past bij dit filter',
   'collections.filtered.body':
     'Kies een andere status of verwijder de labels waarop je filtert.',

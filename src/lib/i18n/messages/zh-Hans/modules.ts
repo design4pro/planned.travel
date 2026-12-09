@@ -1318,7 +1318,62 @@ const messages = {
   'collections.page.owner': '所有者：{name}',
   'collections.page.ownerLeft': '所有者：前成员',
   'collections.empty.title': '尚未保存地点',
-  'collections.empty.body': '自己添加一个地点。',
+  'collections.empty.body': '自己添加一个地点，或从你的某次行程中添加地点。',
+  'collections.fromTrip.button': '从行程添加',
+  'collections.fromTrip.title': '从行程添加地点',
+  'collections.fromTrip.loading': '正在加载',
+  'collections.fromTrip.tripsLoadFailed': '无法加载你的行程。',
+  'collections.fromTrip.placesLoadFailed': '无法加载此行程中的地点。',
+  'collections.fromTrip.noTrips': '你还没有可以从中添加地点的行程。',
+  'collections.fromTrip.tripEmpty': '此行程没有可添加的地点。',
+  'collections.fromTrip.back': '返回行程',
+  'collections.fromTrip.placesTitle': '{trip}中的地点',
+  'collections.fromTrip.alreadyIn': '已在此收藏集中',
+  'collections.fromTrip.addNone': '添加地点',
+  'collections.fromTrip.noneTicked': '勾选要添加的地点。',
+  'collections.fromTrip.privateNote':
+    '此行程未与你的工作区共享，因此其备注和描述不会被复制。',
+  'collections.fromTrip.addedNone': '没有添加任何地点。',
+  'collections.fromTrip.failed': '无法添加这些地点。没有添加任何内容。',
+  'collections.fromTrip.unconfirmed':
+    '无法确认地点是否已添加。请先检查收藏集，再重试。',
+  'collections.saveTo.button': '保存到其他收藏集',
+  'collections.saveTo.title': '保存到其他收藏集',
+  'collections.saveTo.loadFailed': '无法加载你的收藏集。',
+  'collections.saveTo.empty': '你没有其他收藏集可以保存此地点。',
+  'collections.saveTo.alreadySaved': '已保存',
+  'collections.saveTo.saveNone': '保存',
+  'collections.saveTo.noneChecked': '选择要保存到的收藏集。',
+  'collections.saveTo.failed': '无法保存此地点。没有保存任何内容。',
+  'collections.saveTo.unconfirmed':
+    '无法确认地点是否已保存。请先检查你的收藏集，再重试。',
+  'collections.fromTrip.tripPlaces': {
+    other: '{count} 个地点',
+  },
+  'collections.fromTrip.capped': {
+    other: '已选择 {count} 个，这是一次最多可添加的数量',
+  },
+  'collections.fromTrip.footer': {
+    other: '将添加 {count} 个地点',
+  },
+  'collections.fromTrip.add': {
+    other: '添加 {count} 个地点',
+  },
+  'collections.fromTrip.added': {
+    other: '已添加 {count} 个地点。',
+  },
+  'collections.fromTrip.alreadyThere': {
+    other: '其中 {count} 个已在其中。',
+  },
+  'collections.saveTo.cap': {
+    other: '一个地点一次最多可保存到 {count} 个收藏集。',
+  },
+  'collections.saveTo.save': {
+    other: '保存到 {count} 个收藏集',
+  },
+  'collections.saveTo.saved': {
+    other: '已保存到 {count} 个收藏集。',
+  },
   'collections.filtered.title': '没有符合该筛选的内容',
   'collections.filtered.body': '请选择其他状态，或清除用于筛选的标签。',
   'collections.filtered.reset': '重置筛选',

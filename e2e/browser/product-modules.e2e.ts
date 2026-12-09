@@ -1247,6 +1247,83 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
   )
 
   test(
+    '1134 - adds places from a trip, then saves one to another collection',
+    { timeout: 120_000 },
+    async ({ page }) => {
+      const routeCase: RouteCase = {
+        name: 'collection-from-trip',
+        path: '/collections',
+        ready: 'main',
+      }
+      const watched = watchConsole(page, routeCase)
+      await visit(page, routeCase, 'light')
+      await page.locator('main a[href^="/collections/"]').first().click()
+      await expect(
+        page.getByRole('button', { name: /^Actions for / }),
+      ).toBeVisible()
+      const detailPath = new URL(page.url()).pathname
+      const activeIsBody = () =>
+        page.evaluate(() => document.activeElement === document.body)
+      const status = (text: string | RegExp) =>
+        page.getByRole('status').filter({ hasText: text })
+
+      await page.locator('[data-part="collection-add-from-trip"]').click()
+      const dialog = page.getByRole('dialog')
+      const trips = dialog.locator('[data-part="from-trip-trips"] button')
+      await expect(trips.first()).toBeVisible()
+      // A trip with no places is listed but cannot be chosen; take the first that can.
+      const trip = dialog
+        .locator(
+          '[data-part="from-trip-trips"] button:not([aria-disabled="true"])',
+        )
+        .first()
+      await trip.click()
+      await expect(
+        dialog.getByRole('heading', { name: /^Places in / }),
+      ).toBeFocused()
+      const boxes = dialog.locator(
+        '[data-part="from-trip-place"] [role="checkbox"]:not([aria-disabled="true"])',
+      )
+      // Everything may already be here from an earlier run: then there is nothing to add.
+      if ((await boxes.count()) === 0) {
+        await page.keyboard.press('Escape')
+        await expect(dialog).toHaveCount(0)
+        expect(await activeIsBody()).toBe(false)
+        expect(watched().fatal).toEqual([])
+        return
+      }
+      await boxes.first().click()
+      const add = dialog.locator('[data-part="from-trip-add"]')
+      await expect(add).toHaveText(/Add 1 place/)
+      await add.click()
+      await expect(dialog).toHaveCount(0)
+      await expect(status(/1 place added\./)).toHaveCount(1)
+      expect(await activeIsBody()).toBe(false)
+
+      // Save a card to another collection from its sheet.
+      await page.locator('[data-part="collection-place-open"]').first().click()
+      const sheet = page.locator('[data-part="place-sheet"]')
+      await expect(sheet).toBeVisible()
+      await sheet.locator('[data-part="place-save-to"]').click()
+      const choices = sheet.locator(
+        '[data-part="save-to-collection"] [role="checkbox"]:not([aria-disabled="true"])',
+      )
+      await expect(sheet.locator('[data-part="save-to-panel"]')).toBeVisible()
+      if ((await choices.count()) > 0) {
+        await choices.first().click()
+        await sheet.locator('[data-part="save-to-submit"]').click()
+        await expect(status(/Saved to 1 collection\./)).toHaveCount(1)
+        expect(await activeIsBody()).toBe(false)
+      }
+      await page.keyboard.press('Escape')
+      await expect(sheet).toHaveCount(0)
+      expect(await activeIsBody()).toBe(false)
+      await page.goto(detailPath)
+      expect(watched().fatal).toEqual([])
+    },
+  )
+
+  test(
     '1132 - the owner stops sharing a collection and shares it again',
     { timeout: 60_000 },
     async ({ page }) => {

@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { CollectionActions } from '#/components/collections/collection-actions'
 import { AddPlaceDialog } from '#/components/collections/add-place-dialog'
+import { FromTripDialog } from '#/components/collections/from-trip-dialog'
 import { CollectionAudience } from '#/components/collections/collection-audience'
 import { selectedLabelIds } from '#/components/collections/filters'
 import { CollectionMap } from '#/components/collections/collection-map'
@@ -19,6 +20,7 @@ import {
 } from '#/components/collections/status-copy'
 import type { PlaceStatus } from '#/components/collections/status-copy'
 import {
+  addFromTripFn,
   addPlaceFn,
   collectionDeleteSummaryFn,
   deletePlaceFn,
@@ -34,6 +36,10 @@ import {
   setCollectionSharingFn,
   loadCollectionPlacesFn,
   loadPlaceFn,
+  loadPlaceListsFn,
+  loadTripOptionsFn,
+  loadTripPlacesFn,
+  savePlaceToCollectionsFn,
 } from '../-server/collections'
 import { Bookmark, ChevronLeft, ExternalLink, MapPin, Tag } from 'lucide-react'
 import { z } from 'zod'
@@ -118,6 +124,7 @@ function CollectionPage() {
   >(null)
   const [managing, setManaging] = useState(false)
   const [adding, setAdding] = useState(false)
+  const [addingFromTrip, setAddingFromTrip] = useState(false)
   const [openId, setOpenId] = useState<string | null>(null)
   // A place just added, until the screen's data carries it.
   const [justAdded, setJustAdded] = useState<SavedPlaceRow | null>(null)
@@ -149,6 +156,7 @@ function CollectionPage() {
   const focusAfterLoad = useRef<string | null>(null)
   const showMore = useRef<HTMLButtonElement>(null)
   const addButton = useRef<HTMLButtonElement>(null)
+  const fromTripButton = useRef<HTMLButtonElement>(null)
   const returnTarget = useRef<HTMLElement | null>(null)
   const removal = useRef<{ removedId: string; nextId: string | null } | null>(
     null,
@@ -304,6 +312,11 @@ function CollectionPage() {
     setAdding(true)
   }
 
+  function openFromTrip(opener: HTMLElement | null) {
+    returnTarget.current = opener
+    setAddingFromTrip(true)
+  }
+
   function openPlace(id: string, opener: HTMLElement | null) {
     returnTarget.current = opener
     setStartInEdit(false)
@@ -395,6 +408,7 @@ function CollectionPage() {
 
   function closeSurfaces() {
     setAdding(false)
+    setAddingFromTrip(false)
     setOpenId(null)
     setJustAdded(null)
     setSurfaceDirty(false)
@@ -472,6 +486,16 @@ function CollectionPage() {
                 onClick={() => openAdd(addButton.current)}
               >
                 {t('modules.collections.add.button')}
+              </Button>
+              <Button
+                ref={fromTripButton}
+                size="sm"
+                shape="pill"
+                variant="secondary"
+                data-part="collection-add-from-trip"
+                onClick={() => openFromTrip(fromTripButton.current)}
+              >
+                {t('modules.collections.fromTrip.button')}
               </Button>
               <CollectionActions
                 key={JSON.stringify([
@@ -680,14 +704,24 @@ function CollectionPage() {
                   }
                   action={
                     placeTotal === 0 ? (
-                      <Button
-                        variant="primary"
-                        shape="pill"
-                        data-part="collection-add-place-empty"
-                        onClick={(event) => openAdd(event.currentTarget)}
-                      >
-                        {t('modules.collections.add.button')}
-                      </Button>
+                      <div className="flex flex-wrap justify-center gap-2">
+                        <Button
+                          variant="primary"
+                          shape="pill"
+                          data-part="collection-add-place-empty"
+                          onClick={(event) => openAdd(event.currentTarget)}
+                        >
+                          {t('modules.collections.add.button')}
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          shape="pill"
+                          data-part="collection-add-from-trip-empty"
+                          onClick={(event) => openFromTrip(event.currentTarget)}
+                        >
+                          {t('modules.collections.fromTrip.button')}
+                        </Button>
+                      </div>
                     ) : (
                       <Button asChild variant="primary" shape="pill">
                         <Link
@@ -971,6 +1005,25 @@ function CollectionPage() {
             returnFocus={returnFocus}
           />
         ) : null}
+        {addingFromTrip ? (
+          <FromTripDialog
+            sharing={sharingOf(data.collection.visibility)}
+            loadTrips={() => loadTripOptionsFn({ data: {} })}
+            loadPlaces={({ tripId }) =>
+              loadTripPlacesFn({ data: { tripId, collectionId } })
+            }
+            add={({ tripId, placeIds }) =>
+              addFromTripFn({ data: { collectionId, tripId, placeIds } })
+            }
+            onAdded={() => router.invalidate()}
+            onAnnounce={announce}
+            onClose={closeSurfaces}
+            onBusyChange={setSurfaceBusy}
+            onDirtyChange={setSurfaceDirty}
+            reread={() => router.invalidate()}
+            returnFocus={returnFocus}
+          />
+        ) : null}
         {openedPlace === undefined ? null : (
           <PlaceSheet
             key={openedPlace.id}
@@ -1012,9 +1065,20 @@ function CollectionPage() {
             reread={() => router.invalidate()}
             returnFocus={returnFocus}
             startInEdit={startInEdit}
+            saveTo={{
+              load: () =>
+                loadPlaceListsFn({
+                  data: { collectionPlaceId: openedPlace.id },
+                }),
+              save: (collectionIds) =>
+                savePlaceToCollectionsFn({
+                  data: { collectionPlaceId: openedPlace.id, collectionIds },
+                }),
+              onSaved: () => router.invalidate(),
+            }}
           />
         )}
-        {adding || openedPlace !== undefined ? (
+        {adding || addingFromTrip || openedPlace !== undefined ? (
           <CollectionExitGuard
             collectionId={collectionId}
             expiresAt={shell.session.expiresAt}

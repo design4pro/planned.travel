@@ -1546,7 +1546,87 @@ const messages = {
   'collections.page.owner': 'Propietario: {name}',
   'collections.page.ownerLeft': 'Propietario: un antiguo miembro',
   'collections.empty.title': 'Todavía no hay lugares guardados',
-  'collections.empty.body': 'Añade un lugar tú mismo.',
+  'collections.empty.body':
+    'Añade un lugar tú mismo o añade lugares de uno de tus viajes.',
+  'collections.fromTrip.button': 'Añadir desde un viaje',
+  'collections.fromTrip.title': 'Añadir lugares desde un viaje',
+  'collections.fromTrip.loading': 'Cargando',
+  'collections.fromTrip.tripsLoadFailed': 'No hemos podido cargar tus viajes.',
+  'collections.fromTrip.placesLoadFailed':
+    'No hemos podido cargar los lugares de este viaje.',
+  'collections.fromTrip.noTrips':
+    'Todavía no tienes viajes de los que añadir lugares.',
+  'collections.fromTrip.tripEmpty': 'Este viaje no tiene lugares que añadir.',
+  'collections.fromTrip.back': 'Volver a los viajes',
+  'collections.fromTrip.placesTitle': 'Lugares en {trip}',
+  'collections.fromTrip.alreadyIn': 'Ya está en esta colección',
+  'collections.fromTrip.addNone': 'Añadir lugares',
+  'collections.fromTrip.noneTicked': 'Marca los lugares que quieras añadir.',
+  'collections.fromTrip.privateNote':
+    'Este viaje no está compartido con tu espacio de trabajo, así que sus notas y descripciones no se copian.',
+  'collections.fromTrip.addedNone': 'No se ha añadido ningún lugar.',
+  'collections.fromTrip.failed':
+    'No hemos podido añadir esos lugares. No se ha añadido nada.',
+  'collections.fromTrip.unconfirmed':
+    'No hemos podido confirmar que se añadieran los lugares. Revisa la colección antes de volver a intentarlo.',
+  'collections.saveTo.button': 'Guardar en otras colecciones',
+  'collections.saveTo.title': 'Guardar en otras colecciones',
+  'collections.saveTo.loadFailed': 'No hemos podido cargar tus colecciones.',
+  'collections.saveTo.empty':
+    'No tienes otra colección donde guardar este lugar.',
+  'collections.saveTo.alreadySaved': 'Ya guardado',
+  'collections.saveTo.saveNone': 'Guardar',
+  'collections.saveTo.noneChecked': 'Elige las colecciones donde guardar.',
+  'collections.saveTo.failed':
+    'No hemos podido guardar este lugar. No se ha guardado nada.',
+  'collections.saveTo.unconfirmed':
+    'No hemos podido confirmar que se guardara el lugar. Revisa tus colecciones antes de volver a intentarlo.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} lugar',
+    many: '{count} lugares',
+    other: '{count} lugares',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} seleccionado, el máximo que puedes añadir de una vez',
+    many: '{count} seleccionados, el máximo que puedes añadir de una vez',
+    other: '{count} seleccionados, el máximo que puedes añadir de una vez',
+  },
+  'collections.fromTrip.footer': {
+    one: 'Se añadirá {count} lugar',
+    many: 'Se añadirán {count} lugares',
+    other: 'Se añadirán {count} lugares',
+  },
+  'collections.fromTrip.add': {
+    one: 'Añadir {count} lugar',
+    many: 'Añadir {count} lugares',
+    other: 'Añadir {count} lugares',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} lugar añadido.',
+    many: '{count} lugares añadidos.',
+    other: '{count} lugares añadidos.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} ya estaba.',
+    many: '{count} ya estaban.',
+    other: '{count} ya estaban.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Un lugar se puede guardar como máximo en {count} colección a la vez.',
+    many: 'Un lugar se puede guardar como máximo en {count} colecciones a la vez.',
+    other:
+      'Un lugar se puede guardar como máximo en {count} colecciones a la vez.',
+  },
+  'collections.saveTo.save': {
+    one: 'Guardar en {count} colección',
+    many: 'Guardar en {count} colecciones',
+    other: 'Guardar en {count} colecciones',
+  },
+  'collections.saveTo.saved': {
+    one: 'Guardado en {count} colección.',
+    many: 'Guardado en {count} colecciones.',
+    other: 'Guardado en {count} colecciones.',
+  },
   'collections.filtered.title': 'Nada coincide con ese filtro',
   'collections.filtered.body':
     'Prueba otro estado o quita las etiquetas por las que estás filtrando.',

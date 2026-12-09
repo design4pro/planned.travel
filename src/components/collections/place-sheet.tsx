@@ -35,6 +35,8 @@ import {
   placeWriteFailure,
 } from './place-write'
 import type { PlaceWriteFailure } from './place-write'
+import { SaveToCollectionPanel } from './save-to-collection'
+import type { PlaceListChoice, SaveOutcome } from './save-to-collection'
 
 export interface SheetPlace {
   readonly id: string
@@ -82,6 +84,7 @@ export function PlaceSheet({
   reread,
   returnFocus,
   startInEdit = false,
+  saveTo,
 }: {
   place: SheetPlace
   labels: ReadonlyArray<{ id: string; name: string; colour: string }>
@@ -106,6 +109,12 @@ export function PlaceSheet({
   returnFocus: () => void
   /** Opens on the edit view: the way to give an unmapped place a position. */
   startInEdit?: boolean
+  /** Saving this place to other collections; left out, the sheet does not offer it. */
+  saveTo?: {
+    load: () => Promise<{ collections: ReadonlyArray<PlaceListChoice> }>
+    save: (collectionIds: Array<string>) => Promise<SaveOutcome>
+    onSaved: (outcome: SaveOutcome) => unknown
+  }
 }) {
   const t = useTranslate()
   const locale = useLocale()
@@ -119,6 +128,8 @@ export function PlaceSheet({
   const [failure, setFailure] = useState<PlaceWriteFailure | null>(null)
   const [asking, setAsking] = useState<'close' | 'cancel' | null>(null)
   const [removing, setRemoving] = useState(false)
+  const [savingTo, setSavingTo] = useState(false)
+  const saveToButton = useRef<HTMLButtonElement>(null)
   const lock = useRef(false)
   const alive = useRef(true)
   const nameField = useRef<HTMLInputElement>(null)
@@ -413,6 +424,21 @@ export function PlaceSheet({
                     ))}
                   </ul>
                 )}
+                {saveTo === undefined || !savingTo ? null : (
+                  <SaveToCollectionPanel
+                    load={saveTo.load}
+                    onSave={saveTo.save}
+                    onSaved={(outcome) => {
+                      setSavingTo(false)
+                      queueMicrotask(() => saveToButton.current?.focus())
+                      void Promise.resolve(saveTo.onSaved(outcome)).catch(
+                        () => undefined,
+                      )
+                    }}
+                    onAnnounce={onAnnounce}
+                    reread={reread}
+                  />
+                )}
                 <div className="space-y-1 text-caption text-ink-3">
                   {savedByName === null ? null : (
                     <p>
@@ -445,6 +471,18 @@ export function PlaceSheet({
                           owner: ownerName,
                         })}
                   </p>
+                )}
+                {saveTo === undefined ? null : (
+                  <Button
+                    ref={saveToButton}
+                    type="button"
+                    variant="secondary"
+                    aria-expanded={savingTo}
+                    data-part="place-save-to"
+                    onClick={() => setSavingTo((open) => !open)}
+                  >
+                    {t('modules.collections.saveTo.button')}
+                  </Button>
                 )}
                 <Button
                   ref={editButton}

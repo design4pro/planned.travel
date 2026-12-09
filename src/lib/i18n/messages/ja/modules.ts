@@ -1408,7 +1408,67 @@ const messages = {
   'collections.page.owner': '所有者：{name}',
   'collections.page.ownerLeft': '所有者：元メンバー',
   'collections.empty.title': 'まだ場所が保存されていません',
-  'collections.empty.body': '自分で場所を追加してください。',
+  'collections.empty.body':
+    '自分で場所を追加するか、旅行から場所を追加してください。',
+  'collections.fromTrip.button': '旅行から追加',
+  'collections.fromTrip.title': '旅行から場所を追加',
+  'collections.fromTrip.loading': '読み込み中',
+  'collections.fromTrip.tripsLoadFailed': '旅行を読み込めませんでした。',
+  'collections.fromTrip.placesLoadFailed':
+    'この旅行の場所を読み込めませんでした。',
+  'collections.fromTrip.noTrips': '場所を追加できる旅行がまだありません。',
+  'collections.fromTrip.tripEmpty': 'この旅行には追加できる場所がありません。',
+  'collections.fromTrip.back': '旅行に戻る',
+  'collections.fromTrip.placesTitle': '{trip}の場所',
+  'collections.fromTrip.alreadyIn': 'すでにこのコレクションにあります',
+  'collections.fromTrip.addNone': '場所を追加',
+  'collections.fromTrip.noneTicked': '追加する場所にチェックを入れてください。',
+  'collections.fromTrip.privateNote':
+    'この旅行はワークスペースと共有されていないため、メモと説明はコピーされません。',
+  'collections.fromTrip.addedNone': '追加された場所はありません。',
+  'collections.fromTrip.failed':
+    'これらの場所を追加できませんでした。何も追加されていません。',
+  'collections.fromTrip.unconfirmed':
+    '場所が追加されたか確認できませんでした。もう一度試す前に、コレクションを確認してください。',
+  'collections.saveTo.button': 'ほかのコレクションに保存',
+  'collections.saveTo.title': 'ほかのコレクションに保存',
+  'collections.saveTo.loadFailed': 'コレクションを読み込めませんでした。',
+  'collections.saveTo.empty':
+    'この場所を保存できるほかのコレクションがありません。',
+  'collections.saveTo.alreadySaved': '保存済み',
+  'collections.saveTo.saveNone': '保存',
+  'collections.saveTo.noneChecked': '保存先のコレクションを選んでください。',
+  'collections.saveTo.failed':
+    'この場所を保存できませんでした。何も保存されていません。',
+  'collections.saveTo.unconfirmed':
+    '場所が保存されたか確認できませんでした。もう一度試す前に、コレクションを確認してください。',
+  'collections.fromTrip.tripPlaces': {
+    other: '{count}か所',
+  },
+  'collections.fromTrip.capped': {
+    other: '{count}か所を選択中です。一度に追加できるのはここまでです',
+  },
+  'collections.fromTrip.footer': {
+    other: '{count}か所が追加されます',
+  },
+  'collections.fromTrip.add': {
+    other: '{count}か所を追加',
+  },
+  'collections.fromTrip.added': {
+    other: '{count}か所を追加しました。',
+  },
+  'collections.fromTrip.alreadyThere': {
+    other: '{count}か所はすでにありました。',
+  },
+  'collections.saveTo.cap': {
+    other: '1つの場所を一度に保存できるのは、最大{count}件のコレクションです。',
+  },
+  'collections.saveTo.save': {
+    other: '{count}件のコレクションに保存',
+  },
+  'collections.saveTo.saved': {
+    other: '{count}件のコレクションに保存しました。',
+  },
   'collections.filtered.title': 'このフィルターに合うものはありません',
   'collections.filtered.body':
     '別のステータスを選ぶか、絞り込みに使っているラベルを解除してください。',

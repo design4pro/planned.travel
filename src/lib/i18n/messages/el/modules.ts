@@ -1510,7 +1510,84 @@ const messages = {
   'collections.page.owner': 'Κάτοχος: {name}',
   'collections.page.ownerLeft': 'Κάτοχος: πρώην μέλος',
   'collections.empty.title': 'Δεν υπάρχουν αποθηκευμένα μέρη ακόμη',
-  'collections.empty.body': 'Προσθέστε μόνοι σας μια τοποθεσία.',
+  'collections.empty.body':
+    'Προσθέστε μόνοι σας μια τοποθεσία ή προσθέστε τοποθεσίες από ένα από τα ταξίδια σας.',
+  'collections.fromTrip.button': 'Προσθήκη από ταξίδι',
+  'collections.fromTrip.title': 'Προσθήκη τοποθεσιών από ταξίδι',
+  'collections.fromTrip.loading': 'Φόρτωση',
+  'collections.fromTrip.tripsLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των ταξιδιών σας.',
+  'collections.fromTrip.placesLoadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των τοποθεσιών αυτού του ταξιδιού.',
+  'collections.fromTrip.noTrips':
+    'Δεν έχετε ακόμη ταξίδια από τα οποία να προσθέσετε τοποθεσίες.',
+  'collections.fromTrip.tripEmpty':
+    'Αυτό το ταξίδι δεν έχει τοποθεσίες για προσθήκη.',
+  'collections.fromTrip.back': 'Πίσω στα ταξίδια',
+  'collections.fromTrip.placesTitle': 'Τοποθεσίες στο {trip}',
+  'collections.fromTrip.alreadyIn': 'Ήδη σε αυτή τη συλλογή',
+  'collections.fromTrip.addNone': 'Προσθήκη τοποθεσιών',
+  'collections.fromTrip.noneTicked':
+    'Επιλέξτε τις τοποθεσίες που θέλετε να προσθέσετε.',
+  'collections.fromTrip.privateNote':
+    'Αυτό το ταξίδι δεν είναι κοινόχρηστο με τον χώρο εργασίας σας, επομένως οι σημειώσεις και οι περιγραφές του δεν αντιγράφονται.',
+  'collections.fromTrip.addedNone': 'Δεν προστέθηκε καμία τοποθεσία.',
+  'collections.fromTrip.failed':
+    'Δεν ήταν δυνατή η προσθήκη αυτών των τοποθεσιών. Δεν προστέθηκε τίποτα.',
+  'collections.fromTrip.unconfirmed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της προσθήκης των τοποθεσιών. Ελέγξτε τη συλλογή πριν δοκιμάσετε ξανά.',
+  'collections.saveTo.button': 'Αποθήκευση σε άλλες συλλογές',
+  'collections.saveTo.title': 'Αποθήκευση σε άλλες συλλογές',
+  'collections.saveTo.loadFailed':
+    'Δεν ήταν δυνατή η φόρτωση των συλλογών σας.',
+  'collections.saveTo.empty':
+    'Δεν έχετε άλλη συλλογή όπου να αποθηκεύσετε αυτή την τοποθεσία.',
+  'collections.saveTo.alreadySaved': 'Ήδη αποθηκευμένο',
+  'collections.saveTo.saveNone': 'Αποθήκευση',
+  'collections.saveTo.noneChecked':
+    'Επιλέξτε τις συλλογές στις οποίες θα γίνει η αποθήκευση.',
+  'collections.saveTo.failed':
+    'Δεν ήταν δυνατή η αποθήκευση αυτής της τοποθεσίας. Δεν αποθηκεύτηκε τίποτα.',
+  'collections.saveTo.unconfirmed':
+    'Δεν ήταν δυνατή η επιβεβαίωση της αποθήκευσης της τοποθεσίας. Ελέγξτε τις συλλογές σας πριν δοκιμάσετε ξανά.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} μέρος',
+    other: '{count} μέρη',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} επιλεγμένα, το μέγιστο που μπορείτε να προσθέσετε ταυτόχρονα',
+    other:
+      '{count} επιλεγμένα, το μέγιστο που μπορείτε να προσθέσετε ταυτόχρονα',
+  },
+  'collections.fromTrip.footer': {
+    one: 'Θα προστεθεί {count} μέρος',
+    other: 'Θα προστεθούν {count} μέρη',
+  },
+  'collections.fromTrip.add': {
+    one: 'Προσθήκη {count} μέρους',
+    other: 'Προσθήκη {count} μερών',
+  },
+  'collections.fromTrip.added': {
+    one: 'Προστέθηκε {count} μέρος.',
+    other: 'Προστέθηκαν {count} μέρη.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} υπήρχε ήδη.',
+    other: '{count} υπήρχαν ήδη.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Ένα μέρος μπορεί να αποθηκευτεί το πολύ σε {count} συλλογή ταυτόχρονα.',
+    other:
+      'Ένα μέρος μπορεί να αποθηκευτεί το πολύ σε {count} συλλογές ταυτόχρονα.',
+  },
+  'collections.saveTo.save': {
+    one: 'Αποθήκευση σε {count} συλλογή',
+    other: 'Αποθήκευση σε {count} συλλογές',
+  },
+  'collections.saveTo.saved': {
+    one: 'Αποθηκεύτηκε σε {count} συλλογή.',
+    other: 'Αποθηκεύτηκε σε {count} συλλογές.',
+  },
   'collections.filtered.title': 'Τίποτα δεν ταιριάζει σε αυτό το φίλτρο',
   'collections.filtered.body':
     'Επιλέξτε άλλη κατάσταση ή καταργήστε τις ετικέτες με τις οποίες φιλτράρετε.',

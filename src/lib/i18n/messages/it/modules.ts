@@ -1553,7 +1553,90 @@ const messages = {
   'collections.page.owner': 'Proprietario: {name}',
   'collections.page.ownerLeft': 'Proprietario: un ex membro',
   'collections.empty.title': 'Nessun luogo salvato per ora',
-  'collections.empty.body': 'Aggiungi un luogo tu stesso.',
+  'collections.empty.body':
+    'Aggiungi un luogo tu stesso o aggiungi luoghi da uno dei tuoi viaggi.',
+  'collections.fromTrip.button': 'Aggiungi da un viaggio',
+  'collections.fromTrip.title': 'Aggiungi luoghi da un viaggio',
+  'collections.fromTrip.loading': 'Caricamento',
+  'collections.fromTrip.tripsLoadFailed':
+    'Non siamo riusciti a caricare i tuoi viaggi.',
+  'collections.fromTrip.placesLoadFailed':
+    'Non siamo riusciti a caricare i luoghi di questo viaggio.',
+  'collections.fromTrip.noTrips':
+    'Non hai ancora viaggi da cui aggiungere luoghi.',
+  'collections.fromTrip.tripEmpty':
+    'Questo viaggio non ha luoghi da aggiungere.',
+  'collections.fromTrip.back': 'Torna ai viaggi',
+  'collections.fromTrip.placesTitle': 'Luoghi in {trip}',
+  'collections.fromTrip.alreadyIn': 'Già in questa raccolta',
+  'collections.fromTrip.addNone': 'Aggiungi luoghi',
+  'collections.fromTrip.noneTicked': 'Seleziona i luoghi da aggiungere.',
+  'collections.fromTrip.privateNote':
+    'Questo viaggio non è condiviso con il tuo spazio di lavoro, quindi note e descrizioni non vengono copiate.',
+  'collections.fromTrip.addedNone': 'Nessun luogo è stato aggiunto.',
+  'collections.fromTrip.failed':
+    'Non siamo riusciti ad aggiungere quei luoghi. Non è stato aggiunto nulla.',
+  'collections.fromTrip.unconfirmed':
+    'Non siamo riusciti a confermare l’aggiunta dei luoghi. Controlla la raccolta prima di riprovare.',
+  'collections.saveTo.button': 'Salva in altre raccolte',
+  'collections.saveTo.title': 'Salva in altre raccolte',
+  'collections.saveTo.loadFailed':
+    'Non siamo riusciti a caricare le tue raccolte.',
+  'collections.saveTo.empty':
+    'Non hai un’altra raccolta in cui salvare questo luogo.',
+  'collections.saveTo.alreadySaved': 'Già salvato',
+  'collections.saveTo.saveNone': 'Salva',
+  'collections.saveTo.noneChecked': 'Scegli le raccolte in cui salvare.',
+  'collections.saveTo.failed':
+    'Non siamo riusciti a salvare questo luogo. Non è stato salvato nulla.',
+  'collections.saveTo.unconfirmed':
+    'Non siamo riusciti a confermare il salvataggio del luogo. Controlla le tue raccolte prima di riprovare.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} luogo',
+    many: '{count} luoghi',
+    other: '{count} luoghi',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} selezionato, il massimo che puoi aggiungere in una volta',
+    many: '{count} selezionati, il massimo che puoi aggiungere in una volta',
+    other: '{count} selezionati, il massimo che puoi aggiungere in una volta',
+  },
+  'collections.fromTrip.footer': {
+    one: '{count} luogo verrà aggiunto',
+    many: '{count} luoghi verranno aggiunti',
+    other: '{count} luoghi verranno aggiunti',
+  },
+  'collections.fromTrip.add': {
+    one: 'Aggiungi {count} luogo',
+    many: 'Aggiungi {count} luoghi',
+    other: 'Aggiungi {count} luoghi',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} luogo aggiunto.',
+    many: '{count} luoghi aggiunti.',
+    other: '{count} luoghi aggiunti.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} era già presente.',
+    many: '{count} erano già presenti.',
+    other: '{count} erano già presenti.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Un luogo può essere salvato al massimo in {count} raccolta alla volta.',
+    many: 'Un luogo può essere salvato al massimo in {count} raccolte alla volta.',
+    other:
+      'Un luogo può essere salvato al massimo in {count} raccolte alla volta.',
+  },
+  'collections.saveTo.save': {
+    one: 'Salva in {count} raccolta',
+    many: 'Salva in {count} raccolte',
+    other: 'Salva in {count} raccolte',
+  },
+  'collections.saveTo.saved': {
+    one: 'Salvato in {count} raccolta.',
+    many: 'Salvato in {count} raccolte.',
+    other: 'Salvato in {count} raccolte.',
+  },
   'collections.filtered.title': 'Niente corrisponde a questo filtro',
   'collections.filtered.body':
     'Prova un altro stato o rimuovi le etichette con cui stai filtrando.',

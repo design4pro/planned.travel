@@ -1412,7 +1412,70 @@ const messages = {
   'collections.page.owner': 'Chủ sở hữu: {name}',
   'collections.page.ownerLeft': 'Chủ sở hữu: một thành viên cũ',
   'collections.empty.title': 'Chưa có địa điểm nào được lưu',
-  'collections.empty.body': 'Tự thêm một địa điểm.',
+  'collections.empty.body':
+    'Tự thêm một địa điểm, hoặc thêm địa điểm từ một chuyến đi của bạn.',
+  'collections.fromTrip.button': 'Thêm từ một chuyến đi',
+  'collections.fromTrip.title': 'Thêm địa điểm từ một chuyến đi',
+  'collections.fromTrip.loading': 'Đang tải',
+  'collections.fromTrip.tripsLoadFailed':
+    'Không thể tải các chuyến đi của bạn.',
+  'collections.fromTrip.placesLoadFailed':
+    'Không thể tải các địa điểm trong chuyến đi này.',
+  'collections.fromTrip.noTrips': 'Bạn chưa có chuyến đi nào để thêm địa điểm.',
+  'collections.fromTrip.tripEmpty':
+    'Chuyến đi này không có địa điểm nào để thêm.',
+  'collections.fromTrip.back': 'Quay lại các chuyến đi',
+  'collections.fromTrip.placesTitle': 'Địa điểm trong {trip}',
+  'collections.fromTrip.alreadyIn': 'Đã có trong bộ sưu tập này',
+  'collections.fromTrip.addNone': 'Thêm địa điểm',
+  'collections.fromTrip.noneTicked': 'Đánh dấu các địa điểm muốn thêm.',
+  'collections.fromTrip.privateNote':
+    'Chuyến đi này không được chia sẻ với không gian làm việc của bạn nên ghi chú và mô tả của nó không được sao chép.',
+  'collections.fromTrip.addedNone': 'Không có địa điểm nào được thêm.',
+  'collections.fromTrip.failed':
+    'Không thể thêm các địa điểm này. Chưa có gì được thêm.',
+  'collections.fromTrip.unconfirmed':
+    'Không thể xác nhận các địa điểm đã được thêm. Hãy kiểm tra bộ sưu tập trước khi thử lại.',
+  'collections.saveTo.button': 'Lưu vào bộ sưu tập khác',
+  'collections.saveTo.title': 'Lưu vào bộ sưu tập khác',
+  'collections.saveTo.loadFailed': 'Không thể tải các bộ sưu tập của bạn.',
+  'collections.saveTo.empty':
+    'Bạn không có bộ sưu tập nào khác để lưu địa điểm này.',
+  'collections.saveTo.alreadySaved': 'Đã lưu',
+  'collections.saveTo.saveNone': 'Lưu',
+  'collections.saveTo.noneChecked': 'Chọn các bộ sưu tập để lưu vào.',
+  'collections.saveTo.failed':
+    'Không thể lưu địa điểm này. Chưa có gì được lưu.',
+  'collections.saveTo.unconfirmed':
+    'Không thể xác nhận địa điểm đã được lưu. Hãy kiểm tra các bộ sưu tập của bạn trước khi thử lại.',
+  'collections.fromTrip.tripPlaces': {
+    other: '{count} địa điểm',
+  },
+  'collections.fromTrip.capped': {
+    other: 'Đã chọn {count}, là số tối đa có thể thêm cùng lúc',
+  },
+  'collections.fromTrip.footer': {
+    other: '{count} địa điểm sẽ được thêm',
+  },
+  'collections.fromTrip.add': {
+    other: 'Thêm {count} địa điểm',
+  },
+  'collections.fromTrip.added': {
+    other: 'Đã thêm {count} địa điểm.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    other: '{count} địa điểm đã có sẵn.',
+  },
+  'collections.saveTo.cap': {
+    other:
+      'Một địa điểm có thể được lưu vào tối đa {count} bộ sưu tập cùng lúc.',
+  },
+  'collections.saveTo.save': {
+    other: 'Lưu vào {count} bộ sưu tập',
+  },
+  'collections.saveTo.saved': {
+    other: 'Đã lưu vào {count} bộ sưu tập.',
+  },
   'collections.filtered.title': 'Không có gì khớp với bộ lọc đó',
   'collections.filtered.body':
     'Thử trạng thái khác hoặc bỏ các nhãn bạn đang dùng để lọc.',
