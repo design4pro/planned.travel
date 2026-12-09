@@ -787,6 +787,18 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Maradok',
   'twoFactor.codes.leave.go': 'Kilépés',
   'twoFactor.on.title': 'A kétlépcsős hitelesítés be van kapcsolva',
+  'twoFactor.codes.remaining': {
+    one: '{value} tartalékkód maradt',
+    other: '{value} tartalékkód maradt',
+  },
+  'twoFactor.codes.none':
+    'Nincs több tartalékkódod. Hozz létre új készletet, amíg használhatod a hitelesítő alkalmazásodat.',
+  'twoFactor.codes.failed':
+    'Nem tudtuk ellenőrizni a tartalékkódjaidat. Próbáld újra.',
+  'twoFactor.codes.checking': 'Tartalékkódok ellenőrzése',
+  'twoFactor.codes.generate': 'Új tartalékkódok létrehozása',
+  'twoFactor.codes.stale':
+    'Jelentkezz be újra, hogy lásd, hány tartalékkódod maradt.',
   'twoFactor.on.badge': 'Bekapcsolva',
   'twoFactor.on.body':
     'E-mailes és jelszavas bejelentkezéskor kódot kérünk az alkalmazásból, kivéve, ha megbízol ebben a böngészőben. A Google-, Apple- vagy hozzáférési kulcsos bejelentkezés nem kér kódot.',

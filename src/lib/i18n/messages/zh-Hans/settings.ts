@@ -659,6 +659,15 @@ const messages = {
   'twoFactor.codes.leave.stay': '留在此页',
   'twoFactor.codes.leave.go': '离开',
   'twoFactor.on.title': '双重身份验证已启用',
+  'twoFactor.codes.remaining': {
+    other: '还剩 {value} 个备用码',
+  },
+  'twoFactor.codes.none':
+    '你已经没有备用码了。趁还能使用验证器应用，生成一组新的备用码。',
+  'twoFactor.codes.failed': '我们无法检查你的备用码。请重试。',
+  'twoFactor.codes.checking': '正在检查你的备用码',
+  'twoFactor.codes.generate': '生成新的备用码',
+  'twoFactor.codes.stale': '请重新登录，查看你还剩多少个备用码。',
   'twoFactor.on.badge': '已启用',
   'twoFactor.on.body':
     '使用邮箱和密码登录时，我们会要求输入身份验证应用的验证码，除非你选择信任此浏览器。通过 Google、Apple 或通行密钥登录不需要验证码。',

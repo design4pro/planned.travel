@@ -663,6 +663,15 @@ const messages = {
   'twoFactor.codes.leave.stay': '留在此頁',
   'twoFactor.codes.leave.go': '離開',
   'twoFactor.on.title': '雙重身分驗證已啟用',
+  'twoFactor.codes.remaining': {
+    other: '還剩 {value} 個備用碼',
+  },
+  'twoFactor.codes.none':
+    '你已經沒有備用碼了。趁還能使用驗證器應用程式，產生一組新的備用碼。',
+  'twoFactor.codes.failed': '我們無法檢查你的備用碼。請再試一次。',
+  'twoFactor.codes.checking': '正在檢查你的備用碼',
+  'twoFactor.codes.generate': '產生新的備用碼',
+  'twoFactor.codes.stale': '請重新登入，查看你還剩幾個備用碼。',
   'twoFactor.on.badge': '已啟用',
   'twoFactor.on.body':
     '使用電子郵件和密碼登入時，我們會要求輸入身分驗證應用程式的驗證碼，除非你選擇信任此瀏覽器。透過 Google、Apple 或通行金鑰登入不需要驗證碼。',

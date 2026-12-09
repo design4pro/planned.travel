@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => ({
   getSession: vi.fn(),
   signOut: vi.fn(),
   availability: vi.fn(),
+  count: vi.fn(),
   register: vi.fn(),
   prepare: vi.fn(),
   commit: vi.fn(),
@@ -33,6 +34,7 @@ vi.mock('#/lib/auth/client', async (load) => ({
     signOut: mocks.signOut,
   },
   factorAvailability: mocks.availability,
+  backupCodeCount: mocks.count,
   registerFactorOperation: mocks.register,
   prepareFactor: mocks.prepare,
   commitFactorOperation: mocks.commit,
@@ -101,6 +103,7 @@ beforeEach(() => {
     data: { user: { twoFactorEnabled: true } },
   })
   mocks.availability.mockResolvedValue({ available: true, recovery: null })
+  mocks.count.mockResolvedValue(10)
   mocks.register.mockImplementation((operation: string, intent: string) =>
     Promise.resolve({ ...registration, operation, intent }),
   )
@@ -768,4 +771,116 @@ it('uses receipt recovery for an explicit post-commit unknown outcome', async ()
   expect(mocks.status).toHaveBeenCalledWith('operation')
   expect(mocks.commit).toHaveBeenCalledOnce()
   expect(mocks.register).toHaveBeenCalledOnce()
+})
+
+describe('remaining backup codes', () => {
+  it('shows a stable loading placeholder, then the pluralised count politely', async () => {
+    let resolve: (value: number) => void = () => undefined
+    mocks.count.mockReturnValue(
+      new Promise<number>((done) => {
+        resolve = done
+      }),
+    )
+    render(page(true))
+    const busy = () =>
+      screen
+        .getAllByRole('status')
+        .find((element) => element.getAttribute('aria-busy') === 'true')
+    await waitFor(() => expect(busy()).toBeDefined())
+    const live = busy()
+    expect(live?.textContent).toBe('Checking your backup codes')
+    await act(async () => resolve(10))
+    expect(await screen.findByText('10 backup codes remaining')).toBeTruthy()
+    expect(live?.getAttribute('aria-busy')).toBe('false')
+    expect(mocks.count).toHaveBeenCalledOnce()
+  })
+
+  it('uses the singular form for one code', async () => {
+    mocks.count.mockResolvedValue(1)
+    render(page(true))
+    expect(await screen.findByText('1 backup code remaining')).toBeTruthy()
+  })
+
+  it('offers the possession-gated replacement from the real zero state', async () => {
+    mocks.count.mockResolvedValue(0)
+    render(page(true))
+    expect(
+      await screen.findByText(Settings['twoFactor.codes.none']),
+    ).toBeTruthy()
+    const user = userEvent.setup()
+    await user.click(
+      screen.getByRole('button', { name: 'Generate new backup codes' }),
+    )
+    await user.type(screen.getByLabelText('Your password'), 'my-password')
+    await user.type(screen.getByLabelText('Code from the app'), '123456')
+    mocks.commit.mockResolvedValue({
+      ...committed,
+      operation: 'backup',
+    })
+    await user.click(screen.getByRole('button', { name: 'Replace' }))
+    await waitFor(() =>
+      expect(mocks.commit).toHaveBeenCalledWith(
+        expect.objectContaining({ operation: 'backup' }),
+        expect.objectContaining({
+          password: 'my-password',
+          proof: { kind: 'totp', code: '123456' },
+        }),
+      ),
+    )
+  })
+
+  it('shows a retryable failure and never reads it as zero', async () => {
+    mocks.count.mockRejectedValueOnce(failure('FACTOR_UNAVAILABLE', 503))
+    render(page(true))
+    expect(
+      await screen.findByText(Settings['twoFactor.codes.failed']),
+    ).toBeTruthy()
+    expect(screen.queryByText(Settings['twoFactor.codes.none'])).toBeNull()
+    mocks.count.mockResolvedValueOnce(4)
+    await userEvent
+      .setup()
+      .click(screen.getByRole('button', { name: 'Try again' }))
+    expect(await screen.findByText('4 backup codes remaining')).toBeTruthy()
+    expect(screen.queryByText(Settings['twoFactor.codes.failed'])).toBeNull()
+  })
+
+  it('clears the count and offers sign-in again when freshness has expired, without retrying', async () => {
+    mocks.count.mockRejectedValue(failure('FACTOR_FRESH_SESSION_REQUIRED', 403))
+    mocks.signOut.mockResolvedValue({ error: null })
+    render(page(true))
+    expect(
+      await screen.findByText(Settings['twoFactor.codes.stale']),
+    ).toBeTruthy()
+    expect(screen.queryByText(/backup codes? remaining/)).toBeNull()
+    expect(screen.queryByText(Settings['twoFactor.codes.none'])).toBeNull()
+    expect(
+      screen.queryByRole('button', { name: 'Replace backup codes' }),
+    ).toBeNull()
+    await userEvent
+      .setup()
+      .click(screen.getByRole('button', { name: 'Sign in' }))
+    await waitFor(() => expect(mocks.signOut).toHaveBeenCalledOnce())
+    expect(mocks.count).toHaveBeenCalledOnce()
+  })
+
+  it('clears the count once a quiet re-read finds freshness expired', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    mocks.count.mockResolvedValueOnce(7)
+    render(page(true))
+    expect(await screen.findByText('7 backup codes remaining')).toBeTruthy()
+    mocks.count.mockRejectedValue(failure('FACTOR_FRESH_SESSION_REQUIRED', 403))
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(30000)
+    })
+    expect(
+      await screen.findByText(Settings['twoFactor.codes.stale']),
+    ).toBeTruthy()
+    expect(screen.queryByText('7 backup codes remaining')).toBeNull()
+  })
+
+  it('never asks for the count while two-factor is off', async () => {
+    render(page(false))
+    await screen.findByLabelText('Your password')
+    expect(mocks.count).not.toHaveBeenCalled()
+  })
 })

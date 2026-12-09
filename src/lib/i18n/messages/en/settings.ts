@@ -858,6 +858,17 @@ const messages = {
   'twoFactor.codes.leave.stay': 'Stay here',
   'twoFactor.codes.leave.go': 'Leave',
   'twoFactor.on.title': 'Two-factor is on',
+  'twoFactor.codes.remaining': {
+    one: '{value} backup code remaining',
+    other: '{value} backup codes remaining',
+  },
+  'twoFactor.codes.none':
+    'You have no backup codes left. Generate a new set while you can use your authenticator.',
+  'twoFactor.codes.failed': "We couldn't check your backup codes. Try again.",
+  'twoFactor.codes.checking': 'Checking your backup codes',
+  'twoFactor.codes.generate': 'Generate new backup codes',
+  'twoFactor.codes.stale':
+    'Sign in again to see how many backup codes you have left.',
   'twoFactor.on.badge': 'On',
   'twoFactor.on.body':
     'We ask for a code from your authenticator app when you sign in with your email and password, unless you chose to trust that browser. Signing in with Google, Apple or a passkey does not ask for one.',

@@ -1506,3 +1506,164 @@ describe('native proof races against factor commits', () => {
     },
   )
 })
+
+async function countRead(cookie: string, query = '') {
+  return getAuth().handler(
+    new Request(
+      `${BASE_URL}/api/auth/account-security/backup-code-count${query}`,
+      {
+        headers: { cookie, 'cf-connecting-ip': `192.0.2.${++fixture.ip}` },
+      },
+    ),
+  )
+}
+async function storeCodes(userId: string, data: string) {
+  database.sqlite
+    .prepare('update two_factor set backup_codes = ? where user_id = ?')
+    .run(
+      await symmetricEncrypt({
+        key: (await getAuth().$context).secretConfig,
+        data,
+      }),
+      userId,
+    )
+}
+
+describe('remaining backup-code count at the real auth handler', () => {
+  it('returns only the integer for the fresh signed-in account, never cached', async () => {
+    const person = await enroll('count-self@planned.travel')
+    const other = await enroll('count-other@planned.travel')
+    await storeCodes(other.userId, JSON.stringify(['one', 'two', 'three']))
+    await activate()
+    const response = await countRead(person.cookie)
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('no-store')
+    const text = await response.text()
+    expect(JSON.parse(text)).toEqual({ remaining: 10 })
+    for (const code of await backupFor(person.userId))
+      expect(text.includes(code)).toBe(false)
+    expect(await (await countRead(other.cookie)).json()).toEqual({
+      remaining: 3,
+    })
+  })
+
+  it('reports zero for a genuinely empty set and for a person without the factor', async () => {
+    const person = await enroll('count-empty@planned.travel')
+    const plain = await signup('count-plain@planned.travel')
+    await storeCodes(person.userId, '[]')
+    await activate()
+    expect(await (await countRead(person.cookie)).json()).toEqual({
+      remaining: 0,
+    })
+    expect(await (await countRead(plain.cookie)).json()).toEqual({
+      remaining: 0,
+    })
+  })
+
+  it('refuses anonymous, stale and impersonated sessions before reading secrets', async () => {
+    const person = await enroll('count-refused@planned.travel')
+    await activate()
+    expect((await countRead('')).status).toBe(401)
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 300001 })
+    let stale: Response
+    try {
+      stale = await countRead(person.cookie)
+    } finally {
+      vi.useRealTimers()
+    }
+    expect(stale.status).toBe(403)
+    expect(await stale.json()).toMatchObject({
+      code: 'FACTOR_FRESH_SESSION_REQUIRED',
+    })
+    expect(stale.headers.get('cache-control')).toBe('no-store')
+    database.sqlite
+      .prepare(
+        'update session set created_at = ?, impersonated_by = ? where user_id = ?',
+      )
+      .run(Date.now(), 'fixture-operator', person.userId)
+    for (const [key, value] of kv.store) {
+      const blob = JSON.parse(value) as { session?: Record<string, unknown> }
+      if (!blob.session) continue
+      blob.session.impersonatedBy = 'fixture-operator'
+      kv.store.set(key, JSON.stringify(blob))
+    }
+    const impersonated = await countRead(person.cookie)
+    expect(impersonated.status).toBe(403)
+    expect(await impersonated.text()).not.toMatch(/remaining/)
+  })
+
+  it('refuses the password-challenge cookie that has not completed the factor', async () => {
+    const person = await enroll('count-challenge@planned.travel')
+    await activate()
+    const challenge = await post('/sign-in/email', {
+      email: 'count-challenge@planned.travel',
+      password: PASSWORD,
+    })
+    expect(
+      ((await challenge.json()) as { twoFactorRedirect?: boolean })
+        .twoFactorRedirect,
+    ).toBe(true)
+    const response = await countRead(cookies(challenge))
+    expect(response.status).toBe(401)
+    expect(await response.text()).not.toMatch(/remaining/)
+    expect(person.userId).toBeTruthy()
+  })
+
+  it('rejects a supplied account selector instead of reading it', async () => {
+    const person = await enroll('count-selector@planned.travel')
+    const other = await enroll('count-victim@planned.travel')
+    await storeCodes(other.userId, JSON.stringify(['one']))
+    await activate()
+    for (const query of [
+      `?userId=${other.userId}`,
+      `?user_id=${other.userId}`,
+      '?remaining=1',
+    ]) {
+      const response = await countRead(person.cookie, query)
+      expect(response.status).toBe(400)
+      expect(await response.text()).not.toMatch(/"remaining"/)
+    }
+  })
+
+  it('fails rather than inventing zero for unreadable or malformed storage, without leaking it', async () => {
+    const person = await enroll('count-malformed@planned.travel')
+    await activate()
+    const plaintext = 'private-fixture-codes-not-an-array'
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    try {
+      await storeCodes(person.userId, plaintext)
+      const malformed = await countRead(person.cookie)
+      expect(malformed.status).toBe(503)
+      expect((await malformed.text()).includes(plaintext)).toBe(false)
+      await storeCodes(person.userId, JSON.stringify(Array(11).fill('x')))
+      expect((await countRead(person.cookie)).status).toBe(503)
+      database.sqlite
+        .prepare('update two_factor set backup_codes = ? where user_id = ?')
+        .run('not-encrypted-material', person.userId)
+      const unreadable = await countRead(person.cookie)
+      expect(unreadable.status).toBe(503)
+      expect(await unreadable.text()).not.toMatch(/remaining|not-encrypted/)
+      expect(JSON.stringify(error.mock.calls).includes(plaintext)).toBe(false)
+    } finally {
+      error.mockRestore()
+    }
+  })
+
+  it('fails rather than reading zero when the factor flag has no verified factor', async () => {
+    const person = await enroll('count-inconsistent@planned.travel')
+    await activate()
+    database.sqlite
+      .prepare('update two_factor set verified = 0 where user_id = ?')
+      .run(person.userId)
+    const response = await countRead(person.cookie)
+    expect(response.status).toBe(503)
+    expect(await response.text()).not.toMatch(/remaining/)
+  })
+
+  it('is closed before the account-security cutover', async () => {
+    const person = await enroll('count-dormant@planned.travel')
+    const response = await countRead(person.cookie)
+    expect(response.status).toBe(403)
+    expect(await response.text()).not.toMatch(/remaining/)
+  })
+})

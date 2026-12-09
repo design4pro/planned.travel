@@ -742,6 +742,17 @@ const messages = {
   'twoFactor.codes.leave.stay': 'このページに留まる',
   'twoFactor.codes.leave.go': '離れる',
   'twoFactor.on.title': '二要素認証は有効です',
+  'twoFactor.codes.remaining': {
+    other: 'バックアップコードの残り：{value}個',
+  },
+  'twoFactor.codes.none':
+    'バックアップコードが残っていません。認証アプリを使えるうちに、新しいコードを作成してください。',
+  'twoFactor.codes.failed':
+    'バックアップコードを確認できませんでした。もう一度お試しください。',
+  'twoFactor.codes.checking': 'バックアップコードを確認しています',
+  'twoFactor.codes.generate': '新しいバックアップコードを作成',
+  'twoFactor.codes.stale':
+    'バックアップコードの残り数を見るには、もう一度ログインしてください。',
   'twoFactor.on.badge': '有効',
   'twoFactor.on.body':
     'メールアドレスとパスワードでログインする際、信頼済みブラウザを除き認証アプリのコードが必要です。Google、Apple、パスキーでのログインでは不要です。',
