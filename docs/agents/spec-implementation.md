@@ -47,6 +47,37 @@ can supply, say so once and carry on with whatever is not blocked. The "Still th
 list above is the only place to stop and ask; the developer states those decisions in their own
 words, so do not prompt for them either, and act when they have.
 
+## End-of-turn status
+
+Once a spec is written in GitHub and broken into tickets (the grill, spec and tickets skills), everything
+after that is autonomous: implement, verify, push, open the pull request, fix CI and conflicts, merge into
+`develop`, tick every checkbox as its item lands, and close each ticket when it is done. The developer
+steps in only for the "Still the developer's call" list.
+
+The app's suggested next step is not the source of truth; the status is. Any time you stop, whether
+you are done, waiting, blocked or interrupted, end the final message with a short block that says
+where the GitHub work stands, then the status line as the very last line:
+
+```text
+Work: #<ticket> (spec #<parent>) - <still in progress | merged and closed | blocked>
+Stage: <where in implement / verify / PR / CI / merge / close it is>
+Left: <what remains, or "nothing">
+
+🟧 Status: <one word>. Next: <short next step>.
+```
+
+Examples of the last line:
+
+- `🟧 Status: Finished. Next: Nothing in this task.`
+- `🟧 Status: Working. Next: Auto-merge lands #2048, then close #2046.`
+- `🟧 Status: Stopped. Next: Decide whether to promote develop to main.`
+- `🟧 Status: Finished. Next: Continue in fresh session.`
+- `🟧 Status: Interrupted. Next: Say continue to restore the process.`
+
+The line is one word of status and a short next step, with nothing after it. The next step names work
+you will do yourself unless the status is Stopped on a developer's-call decision. When no GitHub
+ticket is involved, drop the `Work` block and keep the line.
+
 ## Keeping the issue current
 
 - Tick a checkbox (`- [ ]` to `- [x]`) as soon as that item is implemented, verified and pushed.
