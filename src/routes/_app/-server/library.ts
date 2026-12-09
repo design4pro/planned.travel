@@ -5,7 +5,10 @@
 import { hasVisibleCharacter } from '#/lib/workspace-name'
 import { createServerFn } from '@tanstack/react-start'
 import { COLLECTION_PLACE_STATUSES } from '#/server/db/schema'
-import { canManageCollection } from '#/server/repos/collections'
+import {
+  canManageCollection,
+  listCollectionPlaceProvenance,
+} from '#/server/repos/collections'
 import { z } from 'zod'
 
 import {
@@ -41,6 +44,8 @@ import { ABSENT } from '#/lib/absence'
 import { nullWhenMissing } from '#/server/fns/-lib/absence'
 import { appScope } from './context'
 import { createCollectionSchema } from './library-wire'
+import { savedPlaceRow } from './collection-rows'
+import type { SavedPlaceRow } from './collection-rows'
 import { currentYear, isoOf, isoOfRequired, todayIso } from '#/server/serialise'
 
 import type { OrAbsent } from '#/lib/absence'
@@ -782,22 +787,7 @@ export const loadCollections = createServerFn({ method: 'GET' }).handler(
   },
 )
 
-export interface SavedPlaceRow {
-  readonly id: string
-  readonly name: string
-  readonly description: string | null
-  readonly city: string | null
-  readonly address: string | null
-  readonly countryCode: string | null
-  readonly status: (typeof COLLECTION_PLACE_STATUSES)[number]
-  readonly priceMinor: number | null
-  readonly currency: string | null
-  readonly website: string | null
-  readonly imageUrl: string | null
-  readonly labelIds: ReadonlyArray<string>
-  readonly savedBy: string
-  readonly createdAt: string
-}
+export type { SavedPlaceRow }
 
 export interface CollectionDetailPayload {
   readonly canManage: boolean
@@ -832,10 +822,13 @@ export const loadCollectionDetail = createServerFn({ method: 'GET' })
       listUserProfiles(scope, [collection.ownerUserId]),
     ])
 
-    const people = await peopleFor(
-      scope,
-      places.map((row) => row.savedBy),
-    )
+    const [people, provenance] = await Promise.all([
+      peopleFor(
+        scope,
+        places.map((row) => row.savedBy),
+      ),
+      listCollectionPlaceProvenance(scope, places),
+    ])
 
     return {
       found: true,
@@ -864,22 +857,9 @@ export const loadCollectionDetail = createServerFn({ method: 'GET' })
         status,
         value: places.filter((row) => row.status === status).length,
       })),
-      places: places.map((row) => ({
-        id: row.id,
-        name: row.name,
-        description: row.description,
-        city: row.city,
-        address: row.address,
-        countryCode: row.countryCode,
-        status: z.enum(COLLECTION_PLACE_STATUSES).parse(row.status),
-        priceMinor: row.priceMinor,
-        currency: row.currency,
-        website: row.website,
-        imageUrl: row.imageUrl,
-        labelIds: row.labelIds,
-        savedBy: row.savedBy,
-        createdAt: isoOfRequired(row.createdAt),
-      })),
+      places: places.map((row) =>
+        savedPlaceRow(row, provenance.get(row.id) ?? null),
+      ),
     }
   })
 

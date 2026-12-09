@@ -1441,8 +1441,7 @@ const messages = {
   'collections.page.owner': 'Pemilik: {name}',
   'collections.page.ownerLeft': 'Pemilik: mantan anggota',
   'collections.empty.title': 'Belum ada tempat tersimpan',
-  'collections.empty.body':
-    'Simpan tempat dari peta, perjalanan lain, atau rekomendasi untuk menambahkannya ke koleksi ini.',
+  'collections.empty.body': 'Tambahkan tempat sendiri.',
   'collections.filtered.title': 'Tidak ada yang cocok dengan filter itu',
   'collections.filtered.body':
     'Coba status lain atau hapus label yang Anda gunakan untuk memfilter.',
@@ -1531,6 +1530,73 @@ const messages = {
     other: 'Panjang nama maksimum dalam karakter: {count}',
   },
   'collections.edit.currentColour': 'Warna saat ini',
+  'collections.discard.title': 'Buang perubahan Anda?',
+  'collections.discard.confirm': 'Buang',
+  'collections.discard.keep': 'Lanjutkan mengedit',
+  'collections.add.button': 'Tambah tempat',
+  'collections.add.title': 'Tambah tempat',
+  'collections.add.name': 'Nama',
+  'collections.add.city': 'Kota',
+  'collections.add.country': 'Negara',
+  'collections.add.address': 'Alamat',
+  'collections.add.website': 'Situs web',
+  'collections.add.phone': 'Telepon',
+  'collections.add.notes': 'Catatan',
+  'collections.add.price': 'Harga',
+  'collections.add.currency': 'Mata uang',
+  'collections.add.position': 'Posisi (opsional)',
+  'collections.add.position.hint':
+    'Tempel posisi dari peta: kedua kolom terisi otomatis.',
+  'collections.add.latitude': 'Lintang',
+  'collections.add.longitude': 'Bujur',
+  'collections.add.position.pair':
+    'Masukkan lintang dan bujur, atau kosongkan keduanya.',
+  'collections.add.name.required': 'Masukkan nama.',
+  'collections.add.name.tooLong': {
+    other: 'Gunakan paling banyak {count} karakter.',
+  },
+  'collections.add.price.invalid': 'Masukkan harga yang valid.',
+  'collections.add.currency.required': 'Pilih mata uang untuk harga ini.',
+  'collections.add.website.invalid':
+    'Masukkan alamat web yang diawali https://.',
+  'collections.add.latitude.range': 'Lintang harus antara -90 dan 90.',
+  'collections.add.longitude.range': 'Bujur harus antara -180 dan 180.',
+  'collections.add.save': 'Simpan tempat',
+  'collections.add.saved': '{name} ditambahkan ke koleksi ini.',
+  'collections.add.failed':
+    'Kami tidak dapat menyimpan tempat ini. Isian Anda masih ada.',
+  'collections.add.unconfirmed':
+    'Kami tidak dapat memastikan tempat ini tersimpan. Periksa koleksi sebelum menambahkannya lagi.',
+  'collections.sheet.close': 'Tutup',
+  'collections.sheet.edit': 'Edit',
+  'collections.sheet.cancelEdit': 'Batalkan pengeditan',
+  'collections.sheet.remove': 'Hapus tempat',
+  'collections.sheet.removeHint':
+    'Hanya {owner} atau admin yang dapat menghapus tempat.',
+  'collections.sheet.removeHintAdminOnly':
+    'Hanya admin yang dapat menghapus tempat.',
+  'collections.sheet.save': 'Simpan perubahan',
+  'collections.sheet.notes': 'Catatan',
+  'collections.sheet.noNotes': 'Belum ada catatan',
+  'collections.sheet.phone': 'Telepon',
+  'collections.sheet.website': 'Situs web',
+  'collections.sheet.savedBy': 'Disimpan oleh {name}',
+  'collections.sheet.provenance': 'Disimpan dari {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Disimpan dari {trip}',
+  'collections.sheet.provenance.unknown': 'Disimpan dari sebuah perjalanan',
+  'collections.sheet.saved': 'Perubahan disimpan.',
+  'collections.sheet.failed':
+    'Kami tidak dapat menyimpan perubahan Anda. Isian Anda masih ada.',
+  'collections.sheet.unconfirmed':
+    'Kami tidak dapat memastikan perubahan Anda tersimpan. Periksa tempat ini sebelum mencoba lagi.',
+  'collections.sheet.removeConfirm':
+    'Hapus {name} dari koleksi ini? Tindakan ini tidak dapat dibatalkan.',
+  'collections.sheet.removeConfirmButton': 'Hapus',
+  'collections.sheet.removed': '{name} dihapus dari koleksi ini.',
+  'collections.sheet.removeFailed':
+    'Kami tidak dapat menghapus tempat ini. Tidak ada yang berubah.',
+  'collections.sheet.removeUnconfirmed':
+    'Kami tidak dapat memastikan tempat ini terhapus. Periksa koleksi.',
   'collections.delete.title': 'Hapus {name}?',
   'collections.delete.loading': 'Memuat isi koleksi',
   'collections.delete.loadErrorTitle': 'Tidak dapat memeriksa koleksi',

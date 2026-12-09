@@ -44,6 +44,7 @@ import {
   collectionPlaceLabels,
   collectionPlaces,
   collections,
+  trips,
 } from '#/server/db/schema'
 import {
   allOf,
@@ -63,6 +64,8 @@ import {
   hasAtLeastRole,
 } from './context'
 import { placesRepository } from './places'
+import { assertSavedPlaceQuota } from './saved-places'
+import { readableTrips } from './trips'
 import {
   colourSchema,
   countryCodeSchema,
@@ -401,17 +404,26 @@ export async function listCollectionPlaces(
   input: ListCollectionPlacesInput,
 ): Promise<Array<CollectionPlace>> {
   const options = listCollectionPlacesInput.parse(input)
-  let labelFilter: Array<string> | undefined
-
-  if (options.labelIds && options.labelIds.length > 0) {
-    const links = await collectionPlaceLabelsAccess.findMany(scope, {
-      where: inArray(collectionPlaceLabels.labelId, [...options.labelIds]),
-    })
-    labelFilter = links.map((row) => row.collectionPlaceId)
-    if (labelFilter.length === 0) {
-      return []
-    }
-  }
+  // A subquery, not the matching ids lifted into an `IN`: a label on 100 places must not bind 100.
+  const labelFilter =
+    options.labelIds && options.labelIds.length > 0
+      ? exists(
+          scope.db
+            .select({ present: sql`1` })
+            .from(collectionPlaceLabels)
+            .where(
+              tenantFilter(
+                scope,
+                collectionPlaceLabels,
+                eq(
+                  collectionPlaceLabels.collectionPlaceId,
+                  collectionPlaces.id,
+                ),
+                inArray(collectionPlaceLabels.labelId, [...options.labelIds]),
+              ),
+            ),
+        )
+      : undefined
 
   const needle = options.search
     ? `%${options.search.toLowerCase()}%`
@@ -431,7 +443,7 @@ export async function listCollectionPlaces(
             like(collectionPlaces.address, needle),
           )
         : undefined,
-      labelFilter ? inArray(collectionPlaces.id, labelFilter) : undefined,
+      labelFilter,
     ),
     orderBy: [asc(collectionPlaces.sortOrder), desc(collectionPlaces.id)],
   })
@@ -463,12 +475,14 @@ export async function listCollectionPlacesWithLabels(
   if (rows.length === 0) {
     return []
   }
-  const links = await collectionPlaceLabelsAccess.findMany(scope, {
-    where: inArray(
-      collectionPlaceLabels.collectionPlaceId,
-      rows.map((row) => row.id),
-    ),
-  })
+  const links: Array<{ collectionPlaceId: string; labelId: string }> = []
+  for (const ids of chunked(rows.map((row) => row.id))) {
+    links.push(
+      ...(await collectionPlaceLabelsAccess.findMany(scope, {
+        where: inArray(collectionPlaceLabels.collectionPlaceId, ids),
+      })),
+    )
+  }
   const byPlace = new Map<string, Array<string>>()
   for (const link of links) {
     const bucket = byPlace.get(link.collectionPlaceId)
@@ -479,6 +493,88 @@ export async function listCollectionPlacesWithLabels(
     }
   }
   return rows.map((row) => ({ ...row, labelIds: byPlace.get(row.id) ?? [] }))
+}
+
+/** One saved place the caller may read, with its label ids; `null` for anything else. */
+export async function getCollectionPlace(
+  scope: TenantScope,
+  collectionPlaceId: string,
+): Promise<CollectionPlaceWithLabels | null> {
+  const place = await collectionPlacesRepository.findOne(
+    scope,
+    readablePlace(scope, collectionPlaceId),
+  )
+  if (!place) {
+    return null
+  }
+  const links = await collectionPlaceLabelsAccess.findMany(scope, {
+    where: eq(collectionPlaceLabels.collectionPlaceId, place.id),
+  })
+  return { ...place, labelIds: links.map((link) => link.labelId) }
+}
+
+/** The most ids one `IN` list carries: the tenant and readable predicates bind their own parameters too. */
+const READ_CHUNK = 80
+
+function chunked<T>(
+  items: ReadonlyArray<T>,
+  size = READ_CHUNK,
+): Array<Array<T>> {
+  const chunks: Array<Array<T>> = []
+  for (let index = 0; index < items.length; index += size) {
+    chunks.push(items.slice(index, index + size))
+  }
+  return chunks
+}
+
+/** Where a saved place came from, as far as the caller may be told. */
+export interface CollectionPlaceProvenance {
+  /** `null` when the trip is gone or the caller cannot read it: a private trip's name stays private. */
+  readonly tripName: string | null
+  readonly tripStartDate: string | null
+}
+
+/**
+ * The provenance of saved places, by id. A place that was not saved from a trip has `null`; one that
+ * was has the trip's name and start date only when the caller may read that trip
+ * ({@link readableTrips}), and `{ tripName: null, tripStartDate: null }` otherwise (a deleted trip
+ * clears `source_trip_id`, and `source` still says the place came from a trip).
+ */
+export async function listCollectionPlaceProvenance(
+  scope: TenantScope,
+  rows: ReadonlyArray<Pick<CollectionPlace, 'id' | 'source' | 'sourceTripId'>>,
+): Promise<Map<string, CollectionPlaceProvenance | null>> {
+  const tripIds = [
+    ...new Set(
+      rows.flatMap((row) =>
+        row.sourceTripId === null ? [] : [row.sourceTripId],
+      ),
+    ),
+  ]
+  const known = new Map<string, CollectionPlaceProvenance>()
+  for (const ids of chunked(tripIds, 40)) {
+    const found = await readableTrips(scope).findMany({
+      where: inArray(trips.id, ids),
+    })
+    for (const trip of found) {
+      known.set(trip.id, {
+        tripName: trip.title,
+        tripStartDate: trip.startDate ?? null,
+      })
+    }
+  }
+  const unknown: CollectionPlaceProvenance = {
+    tripName: null,
+    tripStartDate: null,
+  }
+  return new Map(
+    rows.map((row) => {
+      if (row.sourceTripId === null) {
+        return [row.id, row.source === 'collection' ? unknown : null]
+      }
+      return [row.id, known.get(row.sourceTripId) ?? unknown]
+    }),
+  )
 }
 
 /* -------------------------------------------------------------------------------------------------
@@ -696,6 +792,8 @@ export async function addCollectionPlace(
   if (values.categoryId) {
     await categoriesRepository.requireById(scope, values.categoryId)
   }
+  // Once, before the write: the number a saved place counts against is one for trips and collections.
+  await assertSavedPlaceQuota(scope, 1)
   return collectionPlacesRepository.insert(scope, {
     ...values,
     savedBy: scope.ctx.userId,
@@ -737,6 +835,7 @@ export async function saveTripPlaceToCollection(
     scope,
     idSchema.parse(input.placeId),
   )
+  await assertSavedPlaceQuota(scope, 1)
 
   return collectionPlacesRepository.insert(scope, {
     collectionId: collection.id,
@@ -805,6 +904,15 @@ export async function deleteCollectionPlace(
   scope: TenantScope,
   collectionPlaceId: string,
 ): Promise<void> {
+  const place = await collectionPlacesRepository.findOne(
+    scope,
+    readablePlace(scope, collectionPlaceId),
+  )
+  if (!place) {
+    throw new NotFoundError('collection place', collectionPlaceId)
+  }
+  // The guard lives here, so no caller can skip it: the owner or an admin removes, nobody else.
+  await requireOwnedCollection(scope, place.collectionId)
   const removed = await collectionPlacesRepository.removeWhere(
     scope,
     readablePlace(scope, collectionPlaceId),

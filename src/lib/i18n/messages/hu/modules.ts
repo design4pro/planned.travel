@@ -1488,8 +1488,7 @@ const messages = {
   'collections.page.owner': 'Tulajdonos: {name}',
   'collections.page.ownerLeft': 'Tulajdonos: egy korábbi tag',
   'collections.empty.title': 'Még nincsenek mentett helyek',
-  'collections.empty.body':
-    'Ments el egy helyet a térképről, egy másik utazásból vagy egy ajánlásból a gyűjteményhez.',
+  'collections.empty.body': 'Adj hozzá egy helyet magad.',
   'collections.filtered.title': 'Erre a szűrőre semmi nem illik',
   'collections.filtered.body':
     'Válassz másik állapotot, vagy töröld azokat a címkéket, amelyekre szűrsz.',
@@ -1587,6 +1586,77 @@ const messages = {
     other: 'A név maximális hossza karakterben: {count}',
   },
   'collections.edit.currentColour': 'Jelenlegi szín',
+  'collections.discard.title': 'Elveted a módosításokat?',
+  'collections.discard.confirm': 'Elvetés',
+  'collections.discard.keep': 'Szerkesztés folytatása',
+  'collections.add.button': 'Hely hozzáadása',
+  'collections.add.title': 'Hely hozzáadása',
+  'collections.add.name': 'Név',
+  'collections.add.city': 'Város',
+  'collections.add.country': 'Ország',
+  'collections.add.address': 'Cím',
+  'collections.add.website': 'Weboldal',
+  'collections.add.phone': 'Telefon',
+  'collections.add.notes': 'Jegyzetek',
+  'collections.add.price': 'Ár',
+  'collections.add.currency': 'Pénznem',
+  'collections.add.position': 'Pozíció (nem kötelező)',
+  'collections.add.position.hint':
+    'Illessz be egy pozíciót egy térképről: mindkét mező kitöltődik.',
+  'collections.add.latitude': 'Szélesség',
+  'collections.add.longitude': 'Hosszúság',
+  'collections.add.position.pair':
+    'Add meg a szélességet és a hosszúságot is, vagy hagyd mindkettőt üresen.',
+  'collections.add.name.required': 'Adj meg egy nevet.',
+  'collections.add.name.tooLong': {
+    one: 'Legfeljebb {count} karaktert használj.',
+    other: 'Legfeljebb {count} karaktert használj.',
+  },
+  'collections.add.price.invalid': 'Adj meg érvényes árat.',
+  'collections.add.currency.required': 'Válassz pénznemet ehhez az árhoz.',
+  'collections.add.website.invalid':
+    'Olyan webcímet adj meg, amely https://-sel kezdődik.',
+  'collections.add.latitude.range':
+    'A szélességnek -90 és 90 között kell lennie.',
+  'collections.add.longitude.range':
+    'A hosszúságnak -180 és 180 között kell lennie.',
+  'collections.add.save': 'Hely mentése',
+  'collections.add.saved': 'A(z) {name} bekerült ebbe a gyűjteménybe.',
+  'collections.add.failed':
+    'Nem sikerült elmenteni ezt a helyet. A megadott adatok megmaradtak.',
+  'collections.add.unconfirmed':
+    'Nem tudtuk megerősíteni, hogy a hely elmentődött. Ellenőrizd a gyűjteményt, mielőtt újra hozzáadod.',
+  'collections.sheet.close': 'Bezárás',
+  'collections.sheet.edit': 'Szerkesztés',
+  'collections.sheet.cancelEdit': 'Szerkesztés megszakítása',
+  'collections.sheet.remove': 'Hely eltávolítása',
+  'collections.sheet.removeHint':
+    'Csak {owner} vagy egy adminisztrátor távolíthat el helyeket.',
+  'collections.sheet.removeHintAdminOnly':
+    'Csak adminisztrátor távolíthat el helyeket.',
+  'collections.sheet.save': 'Módosítások mentése',
+  'collections.sheet.notes': 'Jegyzetek',
+  'collections.sheet.noNotes': 'Még nincs jegyzet',
+  'collections.sheet.phone': 'Telefon',
+  'collections.sheet.website': 'Weboldal',
+  'collections.sheet.savedBy': 'Mentette: {name}',
+  'collections.sheet.provenance': 'Mentve innen: {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Mentve innen: {trip}',
+  'collections.sheet.provenance.unknown': 'Egy útról mentve',
+  'collections.sheet.saved': 'A módosítások mentve.',
+  'collections.sheet.failed':
+    'Nem sikerült elmenteni a módosításokat. A megadott adatok megmaradtak.',
+  'collections.sheet.unconfirmed':
+    'Nem tudtuk megerősíteni, hogy a módosítások elmentődtek. Ellenőrizd a helyet, mielőtt újra próbálkozol.',
+  'collections.sheet.removeConfirm':
+    'Eltávolítod a(z) {name} helyet ebből a gyűjteményből? Ez nem vonható vissza.',
+  'collections.sheet.removeConfirmButton': 'Eltávolítás',
+  'collections.sheet.removed':
+    'A(z) {name} el lett távolítva ebből a gyűjteményből.',
+  'collections.sheet.removeFailed':
+    'Nem sikerült eltávolítani ezt a helyet. Semmi sem változott.',
+  'collections.sheet.removeUnconfirmed':
+    'Nem tudtuk megerősíteni, hogy a hely el lett távolítva. Ellenőrizd a gyűjteményt.',
   'collections.delete.title': 'Törlöd ezt: {name}?',
   'collections.delete.loading': 'A gyűjtemény tartalmának betöltése',
   'collections.delete.loadErrorTitle': 'A gyűjtemény nem ellenőrizhető',

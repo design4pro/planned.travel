@@ -1394,8 +1394,7 @@ const messages = {
   'collections.page.owner': '소유자: {name}',
   'collections.page.ownerLeft': '소유자: 이전 멤버',
   'collections.empty.title': '아직 저장한 장소가 없습니다',
-  'collections.empty.body':
-    '지도, 다른 여행 또는 추천에서 장소를 저장하면 이 컬렉션에 추가됩니다.',
+  'collections.empty.body': '직접 장소를 추가해 보세요.',
   'collections.filtered.title': '이 필터에 맞는 것이 없습니다',
   'collections.filtered.body':
     '다른 상태를 선택하거나 필터링 중인 라벨을 해제하세요.',
@@ -1480,6 +1479,73 @@ const messages = {
   'collections.edit.nameRequired': '컬렉션 이름을 입력하세요.',
   'collections.edit.nameTooLong': { other: '이름의 최대 글자 수: {count}' },
   'collections.edit.currentColour': '현재 색상',
+  'collections.discard.title': '변경 사항을 버릴까요?',
+  'collections.discard.confirm': '버리기',
+  'collections.discard.keep': '계속 편집',
+  'collections.add.button': '장소 추가',
+  'collections.add.title': '장소 추가',
+  'collections.add.name': '이름',
+  'collections.add.city': '도시',
+  'collections.add.country': '국가',
+  'collections.add.address': '주소',
+  'collections.add.website': '웹사이트',
+  'collections.add.phone': '전화번호',
+  'collections.add.notes': '메모',
+  'collections.add.price': '가격',
+  'collections.add.currency': '통화',
+  'collections.add.position': '위치(선택)',
+  'collections.add.position.hint':
+    '지도에서 위치를 붙여넣으면 두 입력란이 모두 채워집니다.',
+  'collections.add.latitude': '위도',
+  'collections.add.longitude': '경도',
+  'collections.add.position.pair':
+    '위도와 경도를 모두 입력하거나 둘 다 비워 두세요.',
+  'collections.add.name.required': '이름을 입력하세요.',
+  'collections.add.name.tooLong': {
+    other: '{count}자 이하로 입력하세요.',
+  },
+  'collections.add.price.invalid': '올바른 가격을 입력하세요.',
+  'collections.add.currency.required': '이 가격의 통화를 선택하세요.',
+  'collections.add.website.invalid':
+    'https://로 시작하는 웹 주소를 입력하세요.',
+  'collections.add.latitude.range': '위도는 -90에서 90 사이여야 합니다.',
+  'collections.add.longitude.range': '경도는 -180에서 180 사이여야 합니다.',
+  'collections.add.save': '장소 저장',
+  'collections.add.saved': '{name}을(를) 이 컬렉션에 추가했습니다.',
+  'collections.add.failed':
+    '이 장소를 저장하지 못했습니다. 입력한 내용은 그대로 남아 있습니다.',
+  'collections.add.unconfirmed':
+    '이 장소가 저장되었는지 확인하지 못했습니다. 다시 추가하기 전에 컬렉션을 확인하세요.',
+  'collections.sheet.close': '닫기',
+  'collections.sheet.edit': '편집',
+  'collections.sheet.cancelEdit': '편집 취소',
+  'collections.sheet.remove': '장소 삭제',
+  'collections.sheet.removeHint':
+    '{owner} 또는 관리자만 장소를 삭제할 수 있습니다.',
+  'collections.sheet.removeHintAdminOnly':
+    '관리자만 장소를 삭제할 수 있습니다.',
+  'collections.sheet.save': '변경 사항 저장',
+  'collections.sheet.notes': '메모',
+  'collections.sheet.noNotes': '아직 메모가 없습니다',
+  'collections.sheet.phone': '전화번호',
+  'collections.sheet.website': '웹사이트',
+  'collections.sheet.savedBy': '{name}님이 저장함',
+  'collections.sheet.provenance': '{trip}에서 저장함, {month}',
+  'collections.sheet.provenance.noDate': '{trip}에서 저장함',
+  'collections.sheet.provenance.unknown': '여행에서 저장함',
+  'collections.sheet.saved': '변경 사항을 저장했습니다.',
+  'collections.sheet.failed':
+    '변경 사항을 저장하지 못했습니다. 입력한 내용은 그대로 남아 있습니다.',
+  'collections.sheet.unconfirmed':
+    '변경 사항이 저장되었는지 확인하지 못했습니다. 다시 시도하기 전에 장소를 확인하세요.',
+  'collections.sheet.removeConfirm':
+    '이 컬렉션에서 {name}을(를) 삭제할까요? 되돌릴 수 없습니다.',
+  'collections.sheet.removeConfirmButton': '삭제',
+  'collections.sheet.removed': '이 컬렉션에서 {name}을(를) 삭제했습니다.',
+  'collections.sheet.removeFailed':
+    '이 장소를 삭제하지 못했습니다. 변경된 내용은 없습니다.',
+  'collections.sheet.removeUnconfirmed':
+    '이 장소가 삭제되었는지 확인하지 못했습니다. 컬렉션을 확인하세요.',
   'collections.delete.title': '{name}을(를) 삭제할까요?',
   'collections.delete.loading': '컬렉션 내용 불러오는 중',
   'collections.delete.loadErrorTitle': '컬렉션을 확인하지 못했습니다',

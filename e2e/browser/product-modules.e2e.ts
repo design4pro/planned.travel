@@ -1147,6 +1147,96 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
   )
 
   test(
+    '1133 - adds a place by hand, reads it in its sheet and removes it',
+    { timeout: 90_000 },
+    async ({ page }) => {
+      const routeCase: RouteCase = {
+        name: 'collection-add-place',
+        path: '/collections',
+        ready: 'main',
+      }
+      const watched = watchConsole(page, routeCase)
+      await visit(page, routeCase, 'light')
+      await page.locator('main a[href^="/collections/"]').first().click()
+      await expect(
+        page.getByRole('button', { name: /^Actions for / }),
+      ).toBeVisible()
+      const detailPath = new URL(page.url()).pathname
+      const name = `e2e by hand ${Date.now()}`
+      const activeIsBody = () =>
+        page.evaluate(() => document.activeElement === document.body)
+
+      const add = page.locator('[data-part="collection-add-place"]')
+      await add.click()
+      const dialog = page.getByRole('dialog')
+      await expect(dialog.getByRole('textbox', { name: /^Name/ })).toBeFocused()
+      // An empty name is named, not swallowed.
+      await dialog.getByRole('button', { name: 'Save place' }).click()
+      await expect(dialog.getByText('Enter a name.')).toBeVisible()
+      await dialog.getByRole('textbox', { name: /^Name/ }).fill(name)
+      await dialog.getByRole('textbox', { name: 'City' }).fill('Kyoto')
+      // A pasted position fills both halves.
+      await dialog.getByRole('textbox', { name: 'Latitude' }).fill('35.0116')
+      await dialog.getByRole('textbox', { name: 'Longitude' }).fill('135.7681')
+      await dialog.getByRole('button', { name: 'Save place' }).click()
+
+      // The dialog closes and the new place's sheet opens.
+      const sheet = page.locator('[data-part="place-sheet"]')
+      await expect(sheet).toBeVisible()
+      await expect(sheet.getByRole('heading', { name })).toBeVisible()
+      await expect(
+        page
+          .getByRole('status')
+          .filter({ hasText: `${name} added to this collection.` }),
+      ).toHaveCount(1)
+      expect(await activeIsBody()).toBe(false)
+
+      try {
+        await page.keyboard.press('Escape')
+        await expect(sheet).toHaveCount(0)
+        expect(await activeIsBody()).toBe(false)
+
+        // The card's name opens the same sheet.
+        const open = page
+          .locator('[data-part="collection-place-open"]')
+          .filter({ hasText: name })
+        await open.click()
+        await expect(sheet).toBeVisible()
+        await sheet.getByRole('button', { name: 'Remove place' }).click()
+        await page
+          .getByRole('dialog')
+          .getByRole('button', { name: 'Remove', exact: true })
+          .click()
+        await expect(sheet).toHaveCount(0)
+        await expect(open).toHaveCount(0)
+        expect(await activeIsBody()).toBe(false)
+      } finally {
+        await page.goto(detailPath)
+        await settle(page, {
+          name: 'collection-detail',
+          path: detailPath,
+          ready: 'main',
+        })
+        const leftover = page
+          .locator('[data-part="collection-place-open"]')
+          .filter({ hasText: name })
+        if ((await leftover.count()) > 0) {
+          await leftover.click()
+          await page
+            .locator('[data-part="place-sheet"]')
+            .getByRole('button', { name: 'Remove place' })
+            .click()
+          await page
+            .getByRole('dialog')
+            .getByRole('button', { name: 'Remove', exact: true })
+            .click()
+        }
+      }
+      expect(watched().fatal).toEqual([])
+    },
+  )
+
+  test(
     '1132 - the owner stops sharing a collection and shares it again',
     { timeout: 60_000 },
     async ({ page }) => {

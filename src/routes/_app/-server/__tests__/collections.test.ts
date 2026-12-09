@@ -489,3 +489,175 @@ describe('sharing and the audit trail (#1132)', () => {
     expect(auditRows()).toEqual([])
   })
 })
+
+describe('adding, editing and removing a place by hand (#1133)', () => {
+  const placeAudit = () =>
+    harness.sqlite
+      .prepare(
+        "SELECT entity_id, metadata FROM audit_log WHERE action = 'collection.places_removed' ORDER BY id",
+      )
+      .all() as unknown as Array<{ entity_id: string; metadata: string }>
+  const valid = { collectionId: 'collection', name: 'Cafe' }
+
+  it.each([
+    'source',
+    'externalId',
+    'sortOrder',
+    'savedBy',
+    'status',
+    'imageUrl',
+  ])('refuses a forged %s on add and update', (field) => {
+    expect(
+      boundary.addPlaceSchema.safeParse({ ...valid, [field]: 'forged' })
+        .success,
+    ).toBe(false)
+    expect(
+      boundary.updatePlaceSchema.safeParse({
+        collectionPlaceId: 'place',
+        [field]: 'forged',
+      }).success,
+    ).toBe(false)
+  })
+
+  it('requires a name and a position given as a pair', () => {
+    expect(
+      boundary.addPlaceSchema.safeParse({ ...valid, name: '  ' }).success,
+    ).toBe(false)
+    expect(
+      boundary.addPlaceSchema.safeParse({ ...valid, lat: 35.01 }).success,
+    ).toBe(false)
+    expect(
+      boundary.addPlaceSchema.safeParse({ ...valid, lng: 135.7 }).success,
+    ).toBe(false)
+    expect(
+      boundary.addPlaceSchema.safeParse({ ...valid, lat: 35.01, lng: 135.7 })
+        .success,
+    ).toBe(true)
+    expect(
+      boundary.addPlaceSchema.safeParse({ ...valid, lat: 91, lng: 0 }).success,
+    ).toBe(false)
+    expect(
+      boundary.updatePlaceSchema.safeParse({ collectionPlaceId: 'p', lat: 1 })
+        .success,
+    ).toBe(false)
+    expect(
+      boundary.updatePlaceSchema.safeParse({
+        collectionPlaceId: 'p',
+        lat: null,
+        lng: null,
+      }).success,
+    ).toBe(true)
+  })
+
+  it('refuses a price without a currency', () => {
+    expect(
+      boundary.addPlaceSchema.safeParse({ ...valid, priceMinor: 1200 }).success,
+    ).toBe(false)
+    expect(
+      boundary.addPlaceSchema.safeParse({
+        ...valid,
+        priceMinor: 1200,
+        currency: 'EUR',
+      }).success,
+    ).toBe(true)
+  })
+
+  it('adds a place and returns the created row, with the fields the sheet reads', async () => {
+    const collection = await createCollection(tenant.scope, { name: 'Someday' })
+    const row = await boundary.addPlaceResult({
+      collectionId: collection.id,
+      name: 'Cafe',
+      city: 'Kyoto',
+      countryCode: 'JP',
+      website: 'https://example.com',
+      phone: '+81 75 000 000',
+      notes: 'Ask for the back room',
+      priceMinor: 1250,
+      currency: 'JPY',
+      lat: 35.01,
+      lng: 135.76,
+    })
+    expect(row).toMatchObject({
+      name: 'Cafe',
+      city: 'Kyoto',
+      countryCode: 'JP',
+      phone: '+81 75 000 000',
+      notes: 'Ask for the back room',
+      priceMinor: 1250,
+      currency: 'JPY',
+      lat: 35.01,
+      lng: 135.76,
+      status: 'idea',
+      labelIds: [],
+      provenance: null,
+    })
+    expect(row.id).toEqual(expect.any(String))
+  })
+
+  it('clears an optional field with a blank string on update', async () => {
+    const collection = await createCollection(tenant.scope, { name: 'Someday' })
+    const added = await boundary.addPlaceResult({
+      collectionId: collection.id,
+      name: 'Cafe',
+      city: 'Kyoto',
+      lat: 35,
+      lng: 135,
+    })
+    const updated = await boundary.updatePlaceResult({
+      collectionPlaceId: added.id,
+      name: 'Cafe Two',
+      city: '',
+      lat: null,
+      lng: null,
+    })
+    expect(updated).toMatchObject({
+      name: 'Cafe Two',
+      city: null,
+      lat: null,
+      lng: null,
+    })
+  })
+
+  it('refuses a write at the places ceiling with the quota error', async () => {
+    const { upsertSubscription } = await import('#/server/repos/billing')
+    await upsertSubscription(tenant.scope, {
+      plan: 'business',
+      status: 'active',
+      quotaOverrides: { places: 1 },
+    })
+    const collection = await createCollection(tenant.scope, { name: 'Someday' })
+    await boundary.addPlaceResult({ collectionId: collection.id, name: 'One' })
+    await expect(
+      boundary.addPlaceResult({ collectionId: collection.id, name: 'Two' }),
+    ).rejects.toMatchObject({ name: 'QuotaExceededError' })
+  })
+
+  it('removes a place for the owner, writing one entry with the count and no name', async () => {
+    const collection = await createCollection(tenant.scope, {
+      name: 'Secret name',
+    })
+    const added = await boundary.addPlaceResult({
+      collectionId: collection.id,
+      name: 'Secret cafe',
+    })
+    await boundary.deletePlaceResult({ collectionPlaceId: added.id })
+    const rows = placeAudit()
+    expect(rows).toHaveLength(1)
+    expect(rows[0]?.entity_id).toBe(collection.id)
+    expect(JSON.parse(rows[0]?.metadata ?? '')).toEqual({ count: 1 })
+    expect(JSON.stringify(rows)).not.toContain('Secret')
+  })
+
+  it('refuses a plain member and records nothing', async () => {
+    const collection = await createCollection(tenant.scope, { name: 'Someday' })
+    const added = await boundary.addPlaceResult({
+      collectionId: collection.id,
+      name: 'Cafe',
+    })
+    stubs.scope = tenant.scopeFor(await tenant.addUser('Member'), 'member')
+    await expect(
+      boundary.deletePlaceResult({ collectionPlaceId: added.id }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    expect(placeAudit()).toEqual([])
+  })
+})

@@ -1575,8 +1575,7 @@ const messages = {
   'collections.page.owner': 'Владелец: {name}',
   'collections.page.ownerLeft': 'Владелец: бывший участник',
   'collections.empty.title': 'Здесь пока нет сохранённых мест',
-  'collections.empty.body':
-    'Сохраните место с карты, из другой поездки или из рекомендации, чтобы добавить его в коллекцию.',
+  'collections.empty.body': 'Добавьте место самостоятельно.',
   'collections.filtered.title': 'Под этот фильтр ничего не подходит',
   'collections.filtered.body':
     'Выберите другой статус или уберите метки, по которым фильтруете.',
@@ -1692,6 +1691,76 @@ const messages = {
     other: 'Максимальная длина названия в символах: {count}',
   },
   'collections.edit.currentColour': 'Текущий цвет',
+  'collections.discard.title': 'Отменить изменения?',
+  'collections.discard.confirm': 'Отменить изменения',
+  'collections.discard.keep': 'Продолжить редактирование',
+  'collections.add.button': 'Добавить место',
+  'collections.add.title': 'Добавить место',
+  'collections.add.name': 'Название',
+  'collections.add.city': 'Город',
+  'collections.add.country': 'Страна',
+  'collections.add.address': 'Адрес',
+  'collections.add.website': 'Сайт',
+  'collections.add.phone': 'Телефон',
+  'collections.add.notes': 'Заметки',
+  'collections.add.price': 'Цена',
+  'collections.add.currency': 'Валюта',
+  'collections.add.position': 'Координаты (необязательно)',
+  'collections.add.position.hint':
+    'Вставьте координаты с карты: оба поля заполнятся.',
+  'collections.add.latitude': 'Широта',
+  'collections.add.longitude': 'Долгота',
+  'collections.add.position.pair':
+    'Укажите и широту, и долготу или оставьте оба поля пустыми.',
+  'collections.add.name.required': 'Введите название.',
+  'collections.add.name.tooLong': {
+    one: 'Используйте не более {count} символов.',
+    few: 'Используйте не более {count} символов.',
+    many: 'Используйте не более {count} символов.',
+    other: 'Используйте не более {count} символов.',
+  },
+  'collections.add.price.invalid': 'Введите корректную цену.',
+  'collections.add.currency.required': 'Выберите валюту для этой цены.',
+  'collections.add.website.invalid':
+    'Введите адрес сайта, начинающийся с https://.',
+  'collections.add.latitude.range': 'Широта должна быть от -90 до 90.',
+  'collections.add.longitude.range': 'Долгота должна быть от -180 до 180.',
+  'collections.add.save': 'Сохранить место',
+  'collections.add.saved': 'Место «{name}» добавлено в эту коллекцию.',
+  'collections.add.failed':
+    'Не удалось сохранить это место. Введённые данные сохранены в форме.',
+  'collections.add.unconfirmed':
+    'Не удалось подтвердить, что место сохранено. Проверьте коллекцию, прежде чем добавлять его снова.',
+  'collections.sheet.close': 'Закрыть',
+  'collections.sheet.edit': 'Изменить',
+  'collections.sheet.cancelEdit': 'Отменить редактирование',
+  'collections.sheet.remove': 'Удалить место',
+  'collections.sheet.removeHint':
+    'Удалять места могут только {owner} и администраторы.',
+  'collections.sheet.removeHintAdminOnly':
+    'Удалять места могут только администраторы.',
+  'collections.sheet.save': 'Сохранить изменения',
+  'collections.sheet.notes': 'Заметки',
+  'collections.sheet.noNotes': 'Заметок пока нет',
+  'collections.sheet.phone': 'Телефон',
+  'collections.sheet.website': 'Сайт',
+  'collections.sheet.savedBy': 'Сохранил(а): {name}',
+  'collections.sheet.provenance': 'Сохранено из поездки «{trip}», {month}',
+  'collections.sheet.provenance.noDate': 'Сохранено из поездки «{trip}»',
+  'collections.sheet.provenance.unknown': 'Сохранено из поездки',
+  'collections.sheet.saved': 'Изменения сохранены.',
+  'collections.sheet.failed':
+    'Не удалось сохранить изменения. Введённые данные сохранены в форме.',
+  'collections.sheet.unconfirmed':
+    'Не удалось подтвердить, что изменения сохранены. Проверьте место, прежде чем пробовать снова.',
+  'collections.sheet.removeConfirm':
+    'Удалить «{name}» из этой коллекции? Это действие нельзя отменить.',
+  'collections.sheet.removeConfirmButton': 'Удалить',
+  'collections.sheet.removed': 'Место «{name}» удалено из этой коллекции.',
+  'collections.sheet.removeFailed':
+    'Не удалось удалить это место. Ничего не изменилось.',
+  'collections.sheet.removeUnconfirmed':
+    'Не удалось подтвердить, что место удалено. Проверьте коллекцию.',
   'collections.delete.title': 'Удалить {name}?',
   'collections.delete.loading': 'Загрузка содержимого коллекции',
   'collections.delete.loadErrorTitle': 'Не удалось проверить коллекцию',

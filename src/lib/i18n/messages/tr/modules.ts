@@ -1468,8 +1468,7 @@ const messages = {
   'collections.page.owner': 'Sahibi: {name}',
   'collections.page.ownerLeft': 'Sahibi: eski bir üye',
   'collections.empty.title': 'Henüz kaydedilmiş yer yok',
-  'collections.empty.body':
-    'Haritadan, başka bir geziden veya bir öneriden bir yer kaydederek bu koleksiyona ekleyin.',
+  'collections.empty.body': 'Kendiniz bir yer ekleyin.',
   'collections.filtered.title': 'Bu filtreye uyan bir şey yok',
   'collections.filtered.body':
     'Başka bir durum seçin veya filtrelediğiniz etiketleri kaldırın.',
@@ -1567,6 +1566,73 @@ const messages = {
     other: 'Adın en fazla karakter sayısı: {count}',
   },
   'collections.edit.currentColour': 'Geçerli renk',
+  'collections.discard.title': 'Değişiklikler silinsin mi?',
+  'collections.discard.confirm': 'Sil',
+  'collections.discard.keep': 'Düzenlemeye devam et',
+  'collections.add.button': 'Yer ekle',
+  'collections.add.title': 'Yer ekle',
+  'collections.add.name': 'Ad',
+  'collections.add.city': 'Şehir',
+  'collections.add.country': 'Ülke',
+  'collections.add.address': 'Adres',
+  'collections.add.website': 'Web sitesi',
+  'collections.add.phone': 'Telefon',
+  'collections.add.notes': 'Notlar',
+  'collections.add.price': 'Fiyat',
+  'collections.add.currency': 'Para birimi',
+  'collections.add.position': 'Konum (isteğe bağlı)',
+  'collections.add.position.hint':
+    'Bir haritadan konum yapıştırın: iki alan da dolar.',
+  'collections.add.latitude': 'Enlem',
+  'collections.add.longitude': 'Boylam',
+  'collections.add.position.pair':
+    'Hem enlemi hem boylamı girin ya da ikisini de boş bırakın.',
+  'collections.add.name.required': 'Bir ad girin.',
+  'collections.add.name.tooLong': {
+    one: 'En fazla {count} karakter kullanın.',
+    other: 'En fazla {count} karakter kullanın.',
+  },
+  'collections.add.price.invalid': 'Geçerli bir fiyat girin.',
+  'collections.add.currency.required': 'Bu fiyat için bir para birimi seçin.',
+  'collections.add.website.invalid':
+    'https:// ile başlayan bir web adresi girin.',
+  'collections.add.latitude.range': 'Enlem -90 ile 90 arasında olmalıdır.',
+  'collections.add.longitude.range': 'Boylam -180 ile 180 arasında olmalıdır.',
+  'collections.add.save': 'Yeri kaydet',
+  'collections.add.saved': '{name} bu koleksiyona eklendi.',
+  'collections.add.failed': 'Bu yer kaydedilemedi. Girdikleriniz hâlâ burada.',
+  'collections.add.unconfirmed':
+    'Bu yerin kaydedildiği doğrulanamadı. Yeniden eklemeden önce koleksiyonu kontrol edin.',
+  'collections.sheet.close': 'Kapat',
+  'collections.sheet.edit': 'Düzenle',
+  'collections.sheet.cancelEdit': 'Düzenlemeyi iptal et',
+  'collections.sheet.remove': 'Yeri kaldır',
+  'collections.sheet.removeHint':
+    'Yalnızca {owner} veya bir yönetici yerleri kaldırabilir.',
+  'collections.sheet.removeHintAdminOnly':
+    'Yalnızca bir yönetici yerleri kaldırabilir.',
+  'collections.sheet.save': 'Değişiklikleri kaydet',
+  'collections.sheet.notes': 'Notlar',
+  'collections.sheet.noNotes': 'Henüz not yok',
+  'collections.sheet.phone': 'Telefon',
+  'collections.sheet.website': 'Web sitesi',
+  'collections.sheet.savedBy': 'Kaydeden: {name}',
+  'collections.sheet.provenance': 'Kaynak: {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Kaynak: {trip}',
+  'collections.sheet.provenance.unknown': 'Bir geziden kaydedildi',
+  'collections.sheet.saved': 'Değişiklikler kaydedildi.',
+  'collections.sheet.failed':
+    'Değişiklikleriniz kaydedilemedi. Girdikleriniz hâlâ burada.',
+  'collections.sheet.unconfirmed':
+    'Değişikliklerinizin kaydedildiği doğrulanamadı. Yeniden denemeden önce yeri kontrol edin.',
+  'collections.sheet.removeConfirm':
+    '{name} bu koleksiyondan kaldırılsın mı? Bu işlem geri alınamaz.',
+  'collections.sheet.removeConfirmButton': 'Kaldır',
+  'collections.sheet.removed': '{name} bu koleksiyondan kaldırıldı.',
+  'collections.sheet.removeFailed':
+    'Bu yer kaldırılamadı. Hiçbir şey değişmedi.',
+  'collections.sheet.removeUnconfirmed':
+    'Bu yerin kaldırıldığı doğrulanamadı. Koleksiyonu kontrol edin.',
   'collections.delete.title': '{name} silinsin mi?',
   'collections.delete.loading': 'Koleksiyonun içeriği yükleniyor',
   'collections.delete.loadErrorTitle': 'Koleksiyon kontrol edilemedi',

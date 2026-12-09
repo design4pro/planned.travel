@@ -1512,8 +1512,7 @@ const messages = {
   'collections.page.owner': 'Eigentümer: {name}',
   'collections.page.ownerLeft': 'Eigentümer: ein ehemaliges Mitglied',
   'collections.empty.title': 'Hier sind noch keine Orte gespeichert',
-  'collections.empty.body':
-    'Speichere einen Ort von der Karte, aus einer anderen Reise oder aus einer Empfehlung in dieser Sammlung.',
+  'collections.empty.body': 'Füge selbst einen Ort hinzu.',
   'collections.filtered.title': 'Zu diesem Filter passt nichts',
   'collections.filtered.body':
     'Wähle einen anderen Status oder entferne die Etiketten, nach denen du filterst.',
@@ -1612,6 +1611,75 @@ const messages = {
     other: 'Maximale Namenslänge in Zeichen: {count}',
   },
   'collections.edit.currentColour': 'Aktuelle Farbe',
+  'collections.discard.title': 'Änderungen verwerfen?',
+  'collections.discard.confirm': 'Verwerfen',
+  'collections.discard.keep': 'Weiter bearbeiten',
+  'collections.add.button': 'Ort hinzufügen',
+  'collections.add.title': 'Ort hinzufügen',
+  'collections.add.name': 'Name',
+  'collections.add.city': 'Stadt',
+  'collections.add.country': 'Land',
+  'collections.add.address': 'Adresse',
+  'collections.add.website': 'Website',
+  'collections.add.phone': 'Telefon',
+  'collections.add.notes': 'Notizen',
+  'collections.add.price': 'Preis',
+  'collections.add.currency': 'Währung',
+  'collections.add.position': 'Position (optional)',
+  'collections.add.position.hint':
+    'Position aus einer Karte einfügen: Beide Felder werden ausgefüllt.',
+  'collections.add.latitude': 'Breitengrad',
+  'collections.add.longitude': 'Längengrad',
+  'collections.add.position.pair':
+    'Gib Breiten- und Längengrad an oder lass beide leer.',
+  'collections.add.name.required': 'Gib einen Namen ein.',
+  'collections.add.name.tooLong': {
+    one: 'Verwende höchstens {count} Zeichen.',
+    other: 'Verwende höchstens {count} Zeichen.',
+  },
+  'collections.add.price.invalid': 'Gib einen gültigen Preis ein.',
+  'collections.add.currency.required': 'Wähle eine Währung für diesen Preis.',
+  'collections.add.website.invalid':
+    'Gib eine Webadresse ein, die mit https:// beginnt.',
+  'collections.add.latitude.range':
+    'Der Breitengrad muss zwischen -90 und 90 liegen.',
+  'collections.add.longitude.range':
+    'Der Längengrad muss zwischen -180 und 180 liegen.',
+  'collections.add.save': 'Ort speichern',
+  'collections.add.saved': '{name} wurde zu dieser Sammlung hinzugefügt.',
+  'collections.add.failed':
+    'Wir konnten diesen Ort nicht speichern. Deine Eingaben sind noch da.',
+  'collections.add.unconfirmed':
+    'Wir konnten nicht bestätigen, dass dieser Ort gespeichert wurde. Prüfe die Sammlung, bevor du ihn erneut hinzufügst.',
+  'collections.sheet.close': 'Schließen',
+  'collections.sheet.edit': 'Bearbeiten',
+  'collections.sheet.cancelEdit': 'Bearbeiten abbrechen',
+  'collections.sheet.remove': 'Ort entfernen',
+  'collections.sheet.removeHint':
+    'Nur {owner} oder ein Admin kann Orte entfernen.',
+  'collections.sheet.removeHintAdminOnly': 'Nur ein Admin kann Orte entfernen.',
+  'collections.sheet.save': 'Änderungen speichern',
+  'collections.sheet.notes': 'Notizen',
+  'collections.sheet.noNotes': 'Noch keine Notizen',
+  'collections.sheet.phone': 'Telefon',
+  'collections.sheet.website': 'Website',
+  'collections.sheet.savedBy': 'Gespeichert von {name}',
+  'collections.sheet.provenance': 'Gespeichert aus {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Gespeichert aus {trip}',
+  'collections.sheet.provenance.unknown': 'Aus einer Reise gespeichert',
+  'collections.sheet.saved': 'Änderungen gespeichert.',
+  'collections.sheet.failed':
+    'Wir konnten deine Änderungen nicht speichern. Deine Eingaben sind noch da.',
+  'collections.sheet.unconfirmed':
+    'Wir konnten nicht bestätigen, dass deine Änderungen gespeichert wurden. Prüfe den Ort, bevor du es erneut versuchst.',
+  'collections.sheet.removeConfirm':
+    '{name} aus dieser Sammlung entfernen? Das lässt sich nicht rückgängig machen.',
+  'collections.sheet.removeConfirmButton': 'Entfernen',
+  'collections.sheet.removed': '{name} wurde aus dieser Sammlung entfernt.',
+  'collections.sheet.removeFailed':
+    'Wir konnten diesen Ort nicht entfernen. Es wurde nichts geändert.',
+  'collections.sheet.removeUnconfirmed':
+    'Wir konnten nicht bestätigen, dass dieser Ort entfernt wurde. Prüfe die Sammlung.',
   'collections.delete.title': '{name} löschen?',
   'collections.delete.loading': 'Inhalt der Sammlung wird geladen',
   'collections.delete.loadErrorTitle': 'Sammlung konnte nicht geprüft werden',

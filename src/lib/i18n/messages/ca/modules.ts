@@ -1548,8 +1548,7 @@ const messages = {
   'collections.page.owner': 'Propietari: {name}',
   'collections.page.ownerLeft': 'Propietari: un antic membre',
   'collections.empty.title': 'Encara no hi ha llocs desats',
-  'collections.empty.body':
-    'Desa un lloc del mapa, d’un altre viatge o d’una recomanació per afegir-lo a aquesta col·lecció.',
+  'collections.empty.body': 'Afegeix un lloc tu mateix.',
   'collections.filtered.title': 'Res no coincideix amb aquest filtre',
   'collections.filtered.body':
     'Prova un altre estat o treu les etiquetes per les quals filtres.',
@@ -1656,6 +1655,75 @@ const messages = {
     other: 'Longitud màxima del nom en caràcters: {count}',
   },
   'collections.edit.currentColour': 'Color actual',
+  'collections.discard.title': 'Voleu descartar els canvis?',
+  'collections.discard.confirm': 'Descarta',
+  'collections.discard.keep': 'Continua editant',
+  'collections.add.button': 'Afegeix un lloc',
+  'collections.add.title': 'Afegeix un lloc',
+  'collections.add.name': 'Nom',
+  'collections.add.city': 'Ciutat',
+  'collections.add.country': 'País',
+  'collections.add.address': 'Adreça',
+  'collections.add.website': 'Lloc web',
+  'collections.add.phone': 'Telèfon',
+  'collections.add.notes': 'Notes',
+  'collections.add.price': 'Preu',
+  'collections.add.currency': 'Moneda',
+  'collections.add.position': 'Posició (opcional)',
+  'collections.add.position.hint':
+    'Enganxa una posició d’un mapa: s’ompliran els dos camps.',
+  'collections.add.latitude': 'Latitud',
+  'collections.add.longitude': 'Longitud',
+  'collections.add.position.pair':
+    'Introdueix la latitud i la longitud, o deixa buits els dos camps.',
+  'collections.add.name.required': 'Introdueix un nom.',
+  'collections.add.name.tooLong': {
+    one: 'Fes servir {count} caràcters o menys.',
+    many: 'Fes servir {count} caràcters o menys.',
+    other: 'Fes servir {count} caràcters o menys.',
+  },
+  'collections.add.price.invalid': 'Introdueix un preu vàlid.',
+  'collections.add.currency.required': 'Tria una moneda per a aquest preu.',
+  'collections.add.website.invalid':
+    'Introdueix una adreça web que comenci per https://.',
+  'collections.add.latitude.range': 'La latitud ha d’estar entre -90 i 90.',
+  'collections.add.longitude.range': 'La longitud ha d’estar entre -180 i 180.',
+  'collections.add.save': 'Desa el lloc',
+  'collections.add.saved': '{name} s’ha afegit a aquesta col·lecció.',
+  'collections.add.failed':
+    'No hem pogut desar aquest lloc. Les teves dades encara hi són.',
+  'collections.add.unconfirmed':
+    'No hem pogut confirmar que aquest lloc s’ha desat. Revisa la col·lecció abans d’afegir-lo de nou.',
+  'collections.sheet.close': 'Tanca',
+  'collections.sheet.edit': 'Edita',
+  'collections.sheet.cancelEdit': 'Cancel·la l’edició',
+  'collections.sheet.remove': 'Treu el lloc',
+  'collections.sheet.removeHint':
+    'Només {owner} o un administrador pot treure llocs.',
+  'collections.sheet.removeHintAdminOnly':
+    'Només un administrador pot treure llocs.',
+  'collections.sheet.save': 'Desa els canvis',
+  'collections.sheet.notes': 'Notes',
+  'collections.sheet.noNotes': 'Encara no hi ha notes',
+  'collections.sheet.phone': 'Telèfon',
+  'collections.sheet.website': 'Lloc web',
+  'collections.sheet.savedBy': 'Desat per {name}',
+  'collections.sheet.provenance': 'Desat des de {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Desat des de {trip}',
+  'collections.sheet.provenance.unknown': 'Desat des d’un viatge',
+  'collections.sheet.saved': 'Canvis desats.',
+  'collections.sheet.failed':
+    'No hem pogut desar els teus canvis. Les teves dades encara hi són.',
+  'collections.sheet.unconfirmed':
+    'No hem pogut confirmar que els teus canvis s’han desat. Revisa el lloc abans de tornar-ho a provar.',
+  'collections.sheet.removeConfirm':
+    'Voleu treure {name} d’aquesta col·lecció? No es pot desfer.',
+  'collections.sheet.removeConfirmButton': 'Treu',
+  'collections.sheet.removed': '{name} s’ha tret d’aquesta col·lecció.',
+  'collections.sheet.removeFailed':
+    'No hem pogut treure aquest lloc. No s’ha canviat res.',
+  'collections.sheet.removeUnconfirmed':
+    'No hem pogut confirmar que aquest lloc s’ha tret. Revisa la col·lecció.',
   'collections.delete.title': 'Vols suprimir {name}?',
   'collections.delete.loading':
     'S’està carregant el contingut de la col·lecció',

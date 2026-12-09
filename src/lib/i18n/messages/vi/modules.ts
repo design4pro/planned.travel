@@ -1412,8 +1412,7 @@ const messages = {
   'collections.page.owner': 'Chủ sở hữu: {name}',
   'collections.page.ownerLeft': 'Chủ sở hữu: một thành viên cũ',
   'collections.empty.title': 'Chưa có địa điểm nào được lưu',
-  'collections.empty.body':
-    'Lưu địa điểm từ bản đồ, chuyến đi khác hoặc đề xuất để thêm vào bộ sưu tập này.',
+  'collections.empty.body': 'Tự thêm một địa điểm.',
   'collections.filtered.title': 'Không có gì khớp với bộ lọc đó',
   'collections.filtered.body':
     'Thử trạng thái khác hoặc bỏ các nhãn bạn đang dùng để lọc.',
@@ -1501,6 +1500,74 @@ const messages = {
     other: 'Độ dài tên tối đa tính bằng ký tự: {count}',
   },
   'collections.edit.currentColour': 'Màu hiện tại',
+  'collections.discard.title': 'Hủy các thay đổi?',
+  'collections.discard.confirm': 'Hủy thay đổi',
+  'collections.discard.keep': 'Tiếp tục chỉnh sửa',
+  'collections.add.button': 'Thêm địa điểm',
+  'collections.add.title': 'Thêm địa điểm',
+  'collections.add.name': 'Tên',
+  'collections.add.city': 'Thành phố',
+  'collections.add.country': 'Quốc gia',
+  'collections.add.address': 'Địa chỉ',
+  'collections.add.website': 'Trang web',
+  'collections.add.phone': 'Điện thoại',
+  'collections.add.notes': 'Ghi chú',
+  'collections.add.price': 'Giá',
+  'collections.add.currency': 'Tiền tệ',
+  'collections.add.position': 'Vị trí (không bắt buộc)',
+  'collections.add.position.hint':
+    'Dán vị trí từ bản đồ: cả hai ô sẽ được điền.',
+  'collections.add.latitude': 'Vĩ độ',
+  'collections.add.longitude': 'Kinh độ',
+  'collections.add.position.pair':
+    'Nhập cả vĩ độ và kinh độ, hoặc để trống cả hai.',
+  'collections.add.name.required': 'Nhập tên.',
+  'collections.add.name.tooLong': {
+    other: 'Dùng tối đa {count} ký tự.',
+  },
+  'collections.add.price.invalid': 'Nhập giá hợp lệ.',
+  'collections.add.currency.required': 'Chọn đơn vị tiền tệ cho giá này.',
+  'collections.add.website.invalid': 'Nhập địa chỉ web bắt đầu bằng https://.',
+  'collections.add.latitude.range':
+    'Vĩ độ phải nằm trong khoảng từ -90 đến 90.',
+  'collections.add.longitude.range':
+    'Kinh độ phải nằm trong khoảng từ -180 đến 180.',
+  'collections.add.save': 'Lưu địa điểm',
+  'collections.add.saved': 'Đã thêm {name} vào bộ sưu tập này.',
+  'collections.add.failed':
+    'Chúng tôi không thể lưu địa điểm này. Nội dung bạn nhập vẫn còn.',
+  'collections.add.unconfirmed':
+    'Chúng tôi không thể xác nhận địa điểm đã được lưu. Hãy kiểm tra bộ sưu tập trước khi thêm lại.',
+  'collections.sheet.close': 'Đóng',
+  'collections.sheet.edit': 'Chỉnh sửa',
+  'collections.sheet.cancelEdit': 'Hủy chỉnh sửa',
+  'collections.sheet.remove': 'Xóa địa điểm',
+  'collections.sheet.removeHint':
+    'Chỉ {owner} hoặc quản trị viên mới có thể xóa địa điểm.',
+  'collections.sheet.removeHintAdminOnly':
+    'Chỉ quản trị viên mới có thể xóa địa điểm.',
+  'collections.sheet.save': 'Lưu thay đổi',
+  'collections.sheet.notes': 'Ghi chú',
+  'collections.sheet.noNotes': 'Chưa có ghi chú',
+  'collections.sheet.phone': 'Điện thoại',
+  'collections.sheet.website': 'Trang web',
+  'collections.sheet.savedBy': 'Được lưu bởi {name}',
+  'collections.sheet.provenance': 'Lưu từ {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Lưu từ {trip}',
+  'collections.sheet.provenance.unknown': 'Lưu từ một chuyến đi',
+  'collections.sheet.saved': 'Đã lưu thay đổi.',
+  'collections.sheet.failed':
+    'Chúng tôi không thể lưu thay đổi của bạn. Nội dung bạn nhập vẫn còn.',
+  'collections.sheet.unconfirmed':
+    'Chúng tôi không thể xác nhận thay đổi đã được lưu. Hãy kiểm tra địa điểm trước khi thử lại.',
+  'collections.sheet.removeConfirm':
+    'Xóa {name} khỏi bộ sưu tập này? Không thể hoàn tác.',
+  'collections.sheet.removeConfirmButton': 'Xóa',
+  'collections.sheet.removed': 'Đã xóa {name} khỏi bộ sưu tập này.',
+  'collections.sheet.removeFailed':
+    'Chúng tôi không thể xóa địa điểm này. Không có gì thay đổi.',
+  'collections.sheet.removeUnconfirmed':
+    'Chúng tôi không thể xác nhận địa điểm đã bị xóa. Hãy kiểm tra bộ sưu tập.',
   'collections.delete.title': 'Xóa {name}?',
   'collections.delete.loading': 'Đang tải nội dung bộ sưu tập',
   'collections.delete.loadErrorTitle': 'Không thể kiểm tra bộ sưu tập',
