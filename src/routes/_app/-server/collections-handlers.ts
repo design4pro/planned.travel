@@ -20,6 +20,11 @@ import {
   deleteCollectionConfirmed,
   setCollectionPlaceStatus,
   updateCollection,
+  copyPlacesToCollections,
+  listPlaceLists,
+  listTripOptions,
+  listTripPlacesForSaving,
+  saveTripPlacesToCollection,
 } from '#/server/repos/collections'
 import { appScope } from './context'
 import {
@@ -37,6 +42,11 @@ import {
   deletePlaceSchema,
   loadCollectionPlacesSchema,
   placeIdSchema,
+  loadTripOptionsSchema,
+  loadTripPlacesSchema,
+  addFromTripSchema,
+  loadPlaceListsSchema,
+  savePlaceToCollectionsSchema,
 } from './collections-wire'
 import { readCollectionPage, readCollectionPlace } from './collection-page'
 import { savedPlaceRow } from './collection-rows'
@@ -288,4 +298,41 @@ export async function loadCollectionPlacesResult(
 export async function loadPlaceResult(input: z.infer<typeof placeIdSchema>) {
   const { collectionPlaceId } = placeIdSchema.parse(input)
   return readCollectionPlace(await appScope(), collectionPlaceId)
+}
+
+export async function loadTripOptionsResult(
+  input: z.infer<typeof loadTripOptionsSchema>,
+) {
+  loadTripOptionsSchema.parse(input)
+  return { trips: await listTripOptions(await appScope()) }
+}
+export async function loadTripPlacesResult(
+  input: z.infer<typeof loadTripPlacesSchema>,
+) {
+  return listTripPlacesForSaving(
+    await appScope(),
+    loadTripPlacesSchema.parse(input),
+  )
+}
+export async function addFromTripResult(
+  input: z.infer<typeof addFromTripSchema>,
+) {
+  const values = addFromTripSchema.parse(input)
+  return saveTripPlacesToCollection(await appScope(), values)
+}
+export async function loadPlaceListsResult(
+  input: z.infer<typeof loadPlaceListsSchema>,
+) {
+  const { collectionPlaceId } = loadPlaceListsSchema.parse(input)
+  return listPlaceLists(await appScope(), collectionPlaceId)
+}
+export async function savePlaceToCollectionsResult(
+  input: z.infer<typeof savePlaceToCollectionsSchema>,
+) {
+  const { collectionPlaceId, collectionIds } =
+    savePlaceToCollectionsSchema.parse(input)
+  return copyPlacesToCollections(await appScope(), {
+    fromIds: [collectionPlaceId],
+    toCollectionIds: collectionIds,
+  })
 }
