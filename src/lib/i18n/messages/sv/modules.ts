@@ -425,6 +425,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Välj ett annat namn, eller behåll båda genom att spara den här som “{suggested}”.',
   'lists.template.save.conflict.copy': 'Spara som “{suggested}”',
+  'lists.template.save.replace.action': 'Ersätt den',
+  'lists.template.save.replace.title': 'Ersätta ”{name}”?',
+  'lists.template.save.replace.body':
+    'Mallen ersätts med den här listan för alla i din arbetsyta. Listor som redan skapats från den ändras inte. Det går inte att ångra.',
+  'lists.template.save.replace.confirm': 'Ersätt mall',
+  'lists.template.save.replace.busy': 'Ersätter mallen',
   'lists.template.save.limit.templates':
     'Din arbetsyta rymmer högst {max} mallar. Ta bort en du inte längre använder och spara sedan den här.',
   'lists.template.save.limit.items':

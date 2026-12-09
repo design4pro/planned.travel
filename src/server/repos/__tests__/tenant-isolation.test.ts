@@ -226,6 +226,7 @@ import {
   MAX_TEMPLATES_PER_WORKSPACE,
   listTemplateItems,
   listTemplates,
+  replaceTemplate,
   packingItemsRepository,
   packingListsRepository,
   packingTemplateItemsRepository,
@@ -8159,6 +8160,32 @@ describe('tenant isolation', () => {
       await createTemplate(alpha.tenant.scope, { name: 'Alpha still saves' })
 
       expect((await listTemplates(alpha.tenant.scope)).length).toBe(before + 1)
+    })
+
+    it('does not find another workspace’s template to replace, leaving its rows', async () => {
+      const items = (
+        await listTemplateItems(beta.tenant.scope, beta.templateId)
+      ).length
+      const before = (await listTemplates(alpha.tenant.scope)).length
+
+      const error = await captureError(() =>
+        replaceTemplate(alpha.tenant.scope, beta.templateId, {
+          name: 'Alpha replacement',
+          items: [{ name: 'Only item' }],
+        }),
+      )
+
+      expect(error).toBeInstanceOf(NotFoundError)
+      expect(
+        await packingTemplatesRepository.findById(
+          beta.tenant.scope,
+          beta.templateId,
+        ),
+      ).not.toBeNull()
+      expect(
+        (await listTemplateItems(beta.tenant.scope, beta.templateId)).length,
+      ).toBe(items)
+      expect((await listTemplates(alpha.tenant.scope)).length).toBe(before)
     })
 
     it('does not find another workspace’s template to delete, leaving its rows', async () => {

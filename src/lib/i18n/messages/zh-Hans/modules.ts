@@ -394,6 +394,12 @@ const messages = {
   'lists.template.save.conflict.body':
     '请换一个名称，或另存为“{suggested}”，两者都保留。',
   'lists.template.save.conflict.copy': '另存为“{suggested}”',
+  'lists.template.save.replace.action': '替换',
+  'lists.template.save.replace.title': '要替换“{name}”吗？',
+  'lists.template.save.replace.body':
+    '工作区中的所有人将看到该模板被此清单替换。已用它创建的清单不受影响。此操作无法撤销。',
+  'lists.template.save.replace.confirm': '替换模板',
+  'lists.template.save.replace.busy': '正在替换模板',
   'lists.template.save.limit.templates':
     '工作区最多保留 {max} 个模板。请先删除一个不再使用的模板，再保存这一个。',
   'lists.template.save.limit.items':

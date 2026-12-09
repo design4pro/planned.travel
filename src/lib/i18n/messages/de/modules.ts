@@ -435,6 +435,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Wähle einen anderen Namen oder behalte beide, indem du diese als „{suggested}“ speicherst.',
   'lists.template.save.conflict.copy': 'Als „{suggested}“ speichern',
+  'lists.template.save.replace.action': 'Ersetzen',
+  'lists.template.save.replace.title': '„{name}“ ersetzen?',
+  'lists.template.save.replace.body':
+    'Die Vorlage wird für alle in deinem Arbeitsbereich durch diese Liste ersetzt. Bereits daraus erstellte Listen bleiben unverändert. Das lässt sich nicht rückgängig machen.',
+  'lists.template.save.replace.confirm': 'Vorlage ersetzen',
+  'lists.template.save.replace.busy': 'Vorlage wird ersetzt',
   'lists.template.save.limit.templates':
     'Dein Arbeitsbereich behält höchstens {max} Vorlagen. Lösche eine, die du nicht mehr brauchst, und speichere dann diese.',
   'lists.template.save.limit.items':

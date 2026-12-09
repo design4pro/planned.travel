@@ -441,6 +441,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Wybierz inną nazwę albo zachowaj oba, zapisując ten jako „{suggested}”.',
   'lists.template.save.conflict.copy': 'Zapisz jako „{suggested}”',
+  'lists.template.save.replace.action': 'Zastąp go',
+  'lists.template.save.replace.title': 'Zastąpić „{name}”?',
+  'lists.template.save.replace.body':
+    'Szablon zostanie zastąpiony tą listą dla wszystkich w Twojej przestrzeni. Listy już z niego utworzone pozostaną bez zmian. Tego nie można cofnąć.',
+  'lists.template.save.replace.confirm': 'Zastąp szablon',
+  'lists.template.save.replace.busy': 'Zastępowanie szablonu',
   'lists.template.save.limit.templates':
     'Twoja przestrzeń przechowuje najwyżej {max} szablonów. Usuń jeden, którego już nie używasz, a potem zapisz ten.',
   'lists.template.save.limit.items':

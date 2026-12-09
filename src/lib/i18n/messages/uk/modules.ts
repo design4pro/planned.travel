@@ -436,6 +436,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Виберіть іншу назву або залиште обидва, зберігши цей як «{suggested}».',
   'lists.template.save.conflict.copy': 'Зберегти як «{suggested}»',
+  'lists.template.save.replace.action': 'Замінити',
+  'lists.template.save.replace.title': 'Замінити «{name}»?',
+  'lists.template.save.replace.body':
+    'Шаблон буде замінено цим списком для всіх у вашому робочому просторі. Списки, уже створені з нього, не зміняться. Це неможливо скасувати.',
+  'lists.template.save.replace.confirm': 'Замінити шаблон',
+  'lists.template.save.replace.busy': 'Шаблон замінюється',
   'lists.template.save.limit.templates':
     'У вашому просторі зберігається не більше {max} шаблонів. Видаліть непотрібний шаблон, а потім збережіть цей.',
   'lists.template.save.limit.items':

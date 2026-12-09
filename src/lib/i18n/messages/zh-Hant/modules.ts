@@ -394,6 +394,12 @@ const messages = {
   'lists.template.save.conflict.body':
     '請換一個名稱，或另存為「{suggested}」，兩者都保留。',
   'lists.template.save.conflict.copy': '另存為「{suggested}」',
+  'lists.template.save.replace.action': '取代',
+  'lists.template.save.replace.title': '要取代「{name}」嗎？',
+  'lists.template.save.replace.body':
+    '工作區中的所有人將看到此範本被這份清單取代。已用它建立的清單不受影響。此動作無法復原。',
+  'lists.template.save.replace.confirm': '取代範本',
+  'lists.template.save.replace.busy': '正在取代範本',
   'lists.template.save.limit.templates':
     '工作區最多保留 {max} 個範本。請先刪除一個不再使用的範本，再儲存這一個。',
   'lists.template.save.limit.items':

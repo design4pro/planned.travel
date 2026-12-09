@@ -555,6 +555,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Choose another name, or keep both by saving this one as “{suggested}”.',
   'lists.template.save.conflict.copy': 'Save as “{suggested}”',
+  'lists.template.save.replace.action': 'Replace it',
+  'lists.template.save.replace.title': 'Replace “{name}”?',
+  'lists.template.save.replace.body':
+    'The template is swapped for this list for everyone in your workspace. Lists already made from it are untouched. This cannot be undone.',
+  'lists.template.save.replace.confirm': 'Replace template',
+  'lists.template.save.replace.busy': 'Replacing the template',
   'lists.template.save.limit.templates':
     'Your workspace keeps at most {max} templates. Delete one you no longer use, then save this one.',
   'lists.template.save.limit.items':

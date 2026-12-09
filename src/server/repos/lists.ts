@@ -1126,27 +1126,55 @@ export async function createTemplate(
   scope: TenantScope,
   input: CreateTemplateInput,
 ): Promise<PackingTemplate> {
+  return writeTemplate(scope, input, null)
+}
+
+/**
+ * The one writer behind {@link createTemplate} and {@link replaceTemplate}. With `replacedId` the
+ * old template's delete is the first statement of the same batch, so the count does not change and
+ * a failing statement rolls the delete back with the rest; the item cascade removes the old items.
+ * The delete is scoped to the workspace like every raw statement here.
+ */
+async function writeTemplate(
+  scope: TenantScope,
+  input: CreateTemplateInput,
+  replacedId: string | null,
+): Promise<PackingTemplate> {
   if ((input.items?.length ?? 0) > MAX_TEMPLATE_ITEMS) {
     throw new TemplateLimitError('items', MAX_TEMPLATE_ITEMS)
   }
   const { items, ...values } = createTemplateInput.parse(input)
   if (
+    replacedId === null &&
     (await packingTemplatesRepository.count(scope)) >=
-    MAX_TEMPLATES_PER_WORKSPACE
+      MAX_TEMPLATES_PER_WORKSPACE
   ) {
     throw new TemplateLimitError('templates', MAX_TEMPLATES_PER_WORKSPACE)
   }
   const organizationId = scope.ctx.organizationId
   const templateId = newId()
 
-  const statements: Array<BatchStatement> = [
+  const statements: Array<BatchStatement> = []
+  if (replacedId !== null) {
+    statements.push(
+      scope.db
+        .delete(packingTemplates)
+        .where(
+          and(
+            eq(packingTemplates.id, replacedId),
+            eq(packingTemplates.organizationId, organizationId),
+          ),
+        ),
+    )
+  }
+  statements.push(
     scope.db.insert(packingTemplates).values({
       ...values,
       id: templateId,
       organizationId,
       createdBy: scope.ctx.userId,
     }),
-  ]
+  )
   const rows = (items ?? []).map((item, index) => ({
     ...item,
     templateId,
@@ -1176,6 +1204,15 @@ export async function deleteTemplate(
   scope: TenantScope,
   templateId: string,
 ): Promise<void> {
+  await requireTemplateRemovable(scope, templateId)
+  await packingTemplatesRepository.requireRemove(scope, templateId)
+}
+
+/** The author rule shared by delete and replace: a member touches only what they saved. */
+async function requireTemplateRemovable(
+  scope: TenantScope,
+  templateId: string,
+): Promise<PackingTemplate> {
   const template = await packingTemplatesRepository.requireById(
     scope,
     templateId,
@@ -1186,7 +1223,22 @@ export async function deleteTemplate(
       'admin',
     ])
   }
-  await packingTemplatesRepository.requireRemove(scope, templateId)
+  return template
+}
+
+/**
+ * Swaps a template for a new one in one batch: the old template is deleted and the new template and
+ * its chunked items written, so the workspace never holds neither. The delete rule applies (author,
+ * admin or owner, else `ForbiddenError`; a foreign or missing id is `NotFoundError`); the template
+ * ceiling does not, since the count is unchanged, but the item ceiling does.
+ */
+export async function replaceTemplate(
+  scope: TenantScope,
+  templateId: string,
+  input: CreateTemplateInput,
+): Promise<PackingTemplate> {
+  await requireTemplateRemovable(scope, templateId)
+  return writeTemplate(scope, input, templateId)
 }
 
 export interface AppliedTemplate {
@@ -1286,17 +1338,16 @@ export async function applyTemplateToTrip(
   }
 }
 
-/** Turns an existing trip list into a reusable template. */
-export async function createTemplateFromList(
+async function templateInputFromList(
   scope: TenantScope,
   listId: string,
   name?: string,
-): Promise<PackingTemplate> {
+): Promise<CreateTemplateInput> {
   const list = await packingListsRepository.requireById(scope, listId)
   const items = await listItems(scope, listId)
   const groups = await listPackingCategories(scope, listId)
   const groupNames = new Map(groups.map((group) => [group.id, group.name]))
-  return createTemplate(scope, {
+  return {
     name: name ? titleSchema.parse(name) : list.name,
     kind: listKindSchema.catch('packing').parse(list.kind),
     icon: list.icon,
@@ -1309,7 +1360,30 @@ export async function createTemplateFromList(
       quantity: item.quantity,
       sortOrder: index,
     })),
-  })
+  }
+}
+
+/** Turns an existing trip list into a reusable template. */
+export async function createTemplateFromList(
+  scope: TenantScope,
+  listId: string,
+  name?: string,
+): Promise<PackingTemplate> {
+  return createTemplate(scope, await templateInputFromList(scope, listId, name))
+}
+
+/** Replaces a template with a trip list, atomically: see {@link replaceTemplate}. */
+export async function replaceTemplateFromList(
+  scope: TenantScope,
+  templateId: string,
+  listId: string,
+  name?: string,
+): Promise<PackingTemplate> {
+  return replaceTemplate(
+    scope,
+    templateId,
+    await templateInputFromList(scope, listId, name),
+  )
 }
 
 /* -------------------------------------------------------------------------------------------------

@@ -435,6 +435,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Zvolte jiný název, nebo si nechte obě a uložte tuto jako „{suggested}“.',
   'lists.template.save.conflict.copy': 'Uložit jako „{suggested}“',
+  'lists.template.save.replace.action': 'Nahradit ji',
+  'lists.template.save.replace.title': 'Nahradit „{name}“?',
+  'lists.template.save.replace.body':
+    'Šablona se pro všechny ve vašem pracovním prostoru nahradí tímto seznamem. Seznamy z ní již vytvořené zůstanou beze změny. Nelze to vrátit zpět.',
+  'lists.template.save.replace.confirm': 'Nahradit šablonu',
+  'lists.template.save.replace.busy': 'Šablona se nahrazuje',
   'lists.template.save.limit.templates':
     'Váš prostor uchovává nejvýše {max} šablon. Smažte jednu, kterou už nepoužíváte, a poté uložte tuto.',
   'lists.template.save.limit.items':

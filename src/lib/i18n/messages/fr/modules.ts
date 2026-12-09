@@ -442,6 +442,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Choisissez un autre nom, ou gardez les deux en l’enregistrant sous « {suggested} ».',
   'lists.template.save.conflict.copy': 'Enregistrer sous « {suggested} »',
+  'lists.template.save.replace.action': 'La remplacer',
+  'lists.template.save.replace.title': 'Remplacer « {name} » ?',
+  'lists.template.save.replace.body':
+    'Le modèle est remplacé par cette liste pour tout le monde dans votre espace de travail. Les listes déjà créées à partir de lui ne changent pas. Cette action est irréversible.',
+  'lists.template.save.replace.confirm': 'Remplacer le modèle',
+  'lists.template.save.replace.busy': 'Remplacement du modèle',
   'lists.template.save.limit.templates':
     'Votre espace garde au plus {max} modèles. Supprimez-en un que vous n’utilisez plus, puis enregistrez celui-ci.',
   'lists.template.save.limit.items':

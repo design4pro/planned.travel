@@ -418,6 +418,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Chọn tên khác, hoặc giữ cả hai bằng cách lưu mẫu này với tên “{suggested}”.',
   'lists.template.save.conflict.copy': 'Lưu với tên “{suggested}”',
+  'lists.template.save.replace.action': 'Thay thế',
+  'lists.template.save.replace.title': 'Thay thế “{name}”?',
+  'lists.template.save.replace.body':
+    'Mẫu sẽ được thay bằng danh sách này cho mọi người trong không gian làm việc của bạn. Các danh sách đã tạo từ mẫu không thay đổi. Không thể hoàn tác.',
+  'lists.template.save.replace.confirm': 'Thay thế mẫu',
+  'lists.template.save.replace.busy': 'Đang thay thế mẫu',
   'lists.template.save.limit.templates':
     'Không gian của bạn giữ tối đa {max} mẫu. Hãy xóa một mẫu bạn không dùng nữa, rồi lưu mẫu này.',
   'lists.template.save.limit.items':

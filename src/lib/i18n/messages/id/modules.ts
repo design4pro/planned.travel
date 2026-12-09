@@ -423,6 +423,12 @@ const messages = {
   'lists.template.save.conflict.body':
     'Pilih nama lain, atau simpan keduanya dengan menyimpan ini sebagai “{suggested}”.',
   'lists.template.save.conflict.copy': 'Simpan sebagai “{suggested}”',
+  'lists.template.save.replace.action': 'Ganti',
+  'lists.template.save.replace.title': 'Ganti “{name}”?',
+  'lists.template.save.replace.body':
+    'Templat diganti dengan daftar ini untuk semua orang di ruang kerja Anda. Daftar yang sudah dibuat darinya tidak berubah. Tindakan ini tidak dapat dibatalkan.',
+  'lists.template.save.replace.confirm': 'Ganti templat',
+  'lists.template.save.replace.busy': 'Mengganti templat',
   'lists.template.save.limit.templates':
     'Ruang kerja Anda menyimpan paling banyak {max} templat. Hapus satu yang tidak lagi Anda gunakan, lalu simpan yang ini.',
   'lists.template.save.limit.items':
