@@ -456,7 +456,7 @@ export function FileLibrary({
           event.currentTarget.focus({ preventScroll: true })
           setPreviewing(file)
         }}
-        className="min-h-11 min-w-0 flex-1 rounded-sm text-start outline-none focus-visible:ring-2 focus-visible:ring-brand"
+        className="min-h-11 min-w-0 flex-1 cursor-pointer rounded-sm text-start outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
         <span
           dir="auto"
@@ -846,7 +846,7 @@ export function FileLibrary({
               return (
                 <li
                   key={file.id}
-                  className="group flex min-w-0 items-start gap-3 p-4"
+                  className="group flex min-w-0 items-start gap-3 p-4 transition-colors hover:bg-hover"
                 >
                   <Icon
                     aria-hidden
@@ -897,7 +897,7 @@ export function FileLibrary({
               {visible.map((file) => {
                 const Icon = iconFor(file.kind)
                 return (
-                  <TableRow key={file.id} className="group">
+                  <TableRow key={file.id} className="group hover:bg-hover">
                     <TableCell truncate>
                       <span className="flex min-w-0 items-center gap-2.5">
                         <Icon
