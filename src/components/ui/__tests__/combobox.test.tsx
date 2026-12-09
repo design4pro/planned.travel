@@ -135,7 +135,89 @@ describe('Combobox', () => {
     await user.click(screen.getByRole('button', { name: 'Destination' }))
     await user.type(screen.getByRole('combobox'), 'zzz')
     expect(screen.getByText('No places found')).not.toBeNull()
-    expect(screen.queryByRole('listbox')).toBeNull()
+  })
+
+  it('keeps the listbox the input points at when nothing matches', async () => {
+    const user = userEvent.setup()
+    render(<Combobox options={options} ariaLabel="Destination" />)
+    await user.click(screen.getByRole('button', { name: 'Destination' }))
+    const search = screen.getByRole('combobox')
+    const status = screen.getByRole('status')
+    await user.type(search, 'zzz')
+
+    const listbox = document.getElementById(
+      search.getAttribute('aria-controls') ?? '',
+    )
+    expect(listbox?.getAttribute('role')).toBe('listbox')
+    expect(listbox?.children).toHaveLength(0)
+    expect(search.hasAttribute('aria-activedescendant')).toBe(false)
+    // The region was mounted before its text changed, so the change is spoken.
+    expect(screen.getByRole('status')).toBe(status)
+    expect(status.getAttribute('aria-live')).toBe('polite')
+    expect(status.textContent).toBe('No matches')
+  })
+
+  it('keeps the listbox busy and announces the search while loading', async () => {
+    const user = userEvent.setup()
+    render(<Combobox options={[]} loading ariaLabel="Destination" />)
+    await user.click(screen.getByRole('button', { name: 'Destination' }))
+    const search = screen.getByRole('combobox')
+    const listbox = document.getElementById(
+      search.getAttribute('aria-controls') ?? '',
+    )
+    expect(listbox?.getAttribute('aria-busy')).toBe('true')
+    expect(screen.getByRole('status').textContent).not.toBe('')
+  })
+
+  it('leaves the status line empty while options are listed', async () => {
+    const user = userEvent.setup()
+    render(<Combobox options={options} ariaLabel="Destination" />)
+    await user.click(screen.getByRole('button', { name: 'Destination' }))
+    expect(screen.getByRole('status').textContent).toBe('')
+  })
+
+  it.each([
+    ['lukasz', 'Łukasz'],
+    ['LUKASZ', 'Łukasz'],
+    ['łukasz', 'Łukasz'],
+    ['Łukasz', 'Łukasz'],
+    ['jose', 'José'],
+    ['strasse', 'Straße'],
+    ['i', 'İlker'],
+  ])('finds %s among the names as %s', async (query, label) => {
+    const user = userEvent.setup()
+    render(
+      <Combobox
+        options={[
+          { value: 'a', label: 'Łukasz' },
+          { value: 'b', label: 'José' },
+          { value: 'c', label: 'Straße' },
+          { value: 'd', label: 'İlker' },
+        ]}
+        ariaLabel="Person"
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: 'Person' }))
+    await user.type(screen.getByRole('combobox'), query)
+    expect(
+      screen.getAllByRole('option').map((option) => option.textContent),
+    ).toContain(label)
+  })
+
+  it('folds diacritics in the description too, and still rejects strangers', async () => {
+    const user = userEvent.setup()
+    render(
+      <Combobox
+        options={[{ value: 'a', label: 'Ana', description: 'Kraków' }]}
+        ariaLabel="Person"
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: 'Person' }))
+    await user.type(screen.getByRole('combobox'), 'krakow')
+    expect(screen.getAllByRole('option')).toHaveLength(1)
+    await user.clear(screen.getByRole('combobox'))
+    await user.type(screen.getByRole('combobox'), 'zzz')
+    expect(screen.queryAllByRole('option')).toHaveLength(0)
   })
 
   it('respects a controlled value', async () => {
