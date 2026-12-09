@@ -782,31 +782,34 @@ function CollectionPage() {
                           </p>
                         )}
 
-                        {place.labelIds.length === 0 ? null : (
-                          <ul className="flex flex-wrap gap-1.5">
-                            {place.labelIds.map((labelId) => {
-                              const label = data.labels.find(
-                                (row) => row.id === labelId,
-                              )
-                              if (label === undefined) {
-                                return null
-                              }
-                              return (
-                                <li
-                                  key={labelId}
-                                  className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-2 py-0.5 text-caption text-ink-2"
-                                >
-                                  <span
-                                    aria-hidden
-                                    className="size-2 rounded-full"
-                                    style={{ backgroundColor: label.colour }}
-                                  />
-                                  {label.name}
-                                </li>
-                              )
-                            })}
-                          </ul>
-                        )}
+                        {/* One chip line is held for the labels, so a card does not grow, and push the rows below it, when its first label is saved. */}
+                        <div className="min-h-6">
+                          {place.labelIds.length === 0 ? null : (
+                            <ul className="flex flex-wrap gap-1.5">
+                              {place.labelIds.map((labelId) => {
+                                const label = data.labels.find(
+                                  (row) => row.id === labelId,
+                                )
+                                if (label === undefined) {
+                                  return null
+                                }
+                                return (
+                                  <li
+                                    key={labelId}
+                                    className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-2 py-0.5 text-caption text-ink-2"
+                                  >
+                                    <span
+                                      aria-hidden
+                                      className="size-2 rounded-full"
+                                      style={{ backgroundColor: label.colour }}
+                                    />
+                                    {label.name}
+                                  </li>
+                                )
+                              })}
+                            </ul>
+                          )}
+                        </div>
 
                         <div className="relative z-10 mt-auto pt-2">
                           <PlaceLabelsPicker
