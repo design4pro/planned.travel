@@ -216,9 +216,10 @@ slices that matter.
   fenced ones, are untouched. The deletion driver uses `checkWorkspaceDeletionBilling`:
   the local mirror and all validated Polar pages must permit deletion, with the same blocking-status
   vocabulary as the atomic SQL guard. `unpaid` is non-blocking; unreadable provider state refuses.
-- **Transactional email** → ten React Email templates in `src/server/email/templates/`, rendered
-  by `renderEmailBody()` (`src/server/email/render.ts`) into `{ html, text }`, described by
-  `src/server/auth/email.ts`, and POSTed to the Resend-compatible endpoint by
+- **Transactional email** → eleven React Email templates in `src/server/email/templates/`, rendered
+  by `renderEmailBody()` (`src/server/email/render.ts`) into `{ html, text }`, ten of them
+  described by `src/server/auth/email.ts` and `workspace-deleted` by
+  `src/server/workspace-deletion/delivery.ts`, and POSTed to the Resend-compatible endpoint by
   `src/server/queue/handlers/email.ts` with a provider-side idempotency key. The renderer is
   behind a dynamic `import()` because its workerd build statically pulls ~540 kB of
   `prettier/standalone`, `prettier/plugins/html` and `html-to-text`, and this module is reachable

@@ -176,14 +176,14 @@ Sześć itemów, własność rysowana tak, żeby pliki, które muszą się zgadz
 właściciela, a testy należały do właściciela kodu, który testują. Poniżej to, co faktycznie
 wylądowało - plan zamieniony na opis stanu.
 
-| #   | Item                  | Co jest na dysku                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| --- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | katalog produktów     | `src/lib/plans.ts` rozwiązuje cztery identyfikatory z `VITE_POLAR_PRODUCT_SOLO_MONTHLY`, `…_SOLO_YEARLY`, `…_CREW_MONTHLY`, `…_CREW_YEARLY`; `PlanPrice.priceId` → `productId`, `PRICE_IDS` → `PRODUCT_IDS`, `planForPriceId` → `planForProductId`. Oba workflow'y CI i `.dev.vars.example` niosą ten sam zestaw i żaden inny. Pierwsze testy, jakie ten plik kiedykolwiek miał.                                                                                           |
-| 2   | klient REST           | `src/server/billing/polar.ts` - cienki `fetch` (base URL wg `POLAR_SERVER`, `Authorization: Bearer`, retry, timeout) plus weryfikacja podpisu Standard Webhooks na WebCrypto. Brak sekretu → `BillingConfigError` z dokładną komendą `wrangler secret put`. Zero `@polar-sh/sdk`.                                                                                                                                                                                          |
-| 3   | rdzeń zakupowy        | `checkout.ts` (`POST /v1/checkouts/`, `POST /v1/customer-sessions/`, `PATCH /v1/subscriptions/{id}`), `types.ts`, `mapping.ts` - statusy Polara na `SUBSCRIPTION_STATUSES` jeden do jednego, krotka ośmiu wartości nietknięta.                                                                                                                                                                                                                                             |
-| 4   | webhook               | `src/routes/api/polar/webhook.ts` (trasa przeniesiona, `routeTree.gen.ts` **regenerowany**), `src/server/billing/webhook.ts` - podpis → claim `webhook-id` w KV → jeden mały zapis do D1 → unieważnienie klucza planu → reszta na `TASKS`.                                                                                                                                                                                                                                 |
-| 5   | React Email           | **dziewięć** szablonów w `src/server/email/templates/`, nie cztery: pięć istniejących maili konta przepisanych na komponenty (`verify-email`, `reset-password`, `email-changed`, `delete-account`, `organization-invitation`) plus cztery billingowe (`subscription-confirmed`, `plan-changed`, `payment-failed`, `pack-purchased`). Każdy ma wersję tekstową, wyprowadzaną z HTML-a przez `toPlainText()`, więc URL nie może istnieć w jednej wersji i zniknąć z drugiej. |
-| 6   | powierzchnie widoczne | `billing.tsx`, `pricing.tsx`, `terms.tsx` - poprawka Merchant-of-Record i alert `?plan=changed`, który rozróżnia zmianę natychmiastową od zaplanowanej na koniec okresu.                                                                                                                                                                                                                                                                                                   |
+| #   | Item                  | Co jest na dysku                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| --- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | katalog produktów     | `src/lib/plans.ts` rozwiązuje cztery identyfikatory z `VITE_POLAR_PRODUCT_SOLO_MONTHLY`, `…_SOLO_YEARLY`, `…_CREW_MONTHLY`, `…_CREW_YEARLY`; `PlanPrice.priceId` → `productId`, `PRICE_IDS` → `PRODUCT_IDS`, `planForPriceId` → `planForProductId`. Oba workflow'y CI i `.dev.vars.example` niosą ten sam zestaw i żaden inny. Pierwsze testy, jakie ten plik kiedykolwiek miał.                                                                                                                                                        |
+| 2   | klient REST           | `src/server/billing/polar.ts` - cienki `fetch` (base URL wg `POLAR_SERVER`, `Authorization: Bearer`, retry, timeout) plus weryfikacja podpisu Standard Webhooks na WebCrypto. Brak sekretu → `BillingConfigError` z dokładną komendą `wrangler secret put`. Zero `@polar-sh/sdk`.                                                                                                                                                                                                                                                       |
+| 3   | rdzeń zakupowy        | `checkout.ts` (`POST /v1/checkouts/`, `POST /v1/customer-sessions/`, `PATCH /v1/subscriptions/{id}`), `types.ts`, `mapping.ts` - statusy Polara na `SUBSCRIPTION_STATUSES` jeden do jednego, krotka ośmiu wartości nietknięta.                                                                                                                                                                                                                                                                                                          |
+| 4   | webhook               | `src/routes/api/polar/webhook.ts` (trasa przeniesiona, `routeTree.gen.ts` **regenerowany**), `src/server/billing/webhook.ts` - podpis → claim `webhook-id` w KV → jeden mały zapis do D1 → unieważnienie klucza planu → reszta na `TASKS`.                                                                                                                                                                                                                                                                                              |
+| 5   | React Email           | Faza A zostawiła **dziewięć** szablonów w `src/server/email/templates/`, nie cztery (dzisiejszy inwentarz: §Maile transakcyjne): pięć istniejących maili konta przepisanych na komponenty (`verify-email`, `reset-password`, `email-changed`, `delete-account`, `organization-invitation`) plus cztery billingowe (`subscription-confirmed`, `plan-changed`, `payment-failed`, `pack-purchased`). Każdy ma wersję tekstową, wyprowadzaną z HTML-a przez `toPlainText()`, więc URL nie może istnieć w jednej wersji i zniknąć z drugiej. |
+| 6   | powierzchnie widoczne | `billing.tsx`, `pricing.tsx`, `terms.tsx` - poprawka Merchant-of-Record i alert `?plan=changed`, który rozróżnia zmianę natychmiastową od zaplanowanej na koniec okresu.                                                                                                                                                                                                                                                                                                                                                                |
 
 **Cztery rzeczy, których pierwotny plan nie przewidział, a które kosztowały rundy.** Wszystkie
 cztery są teraz zapisane jako reguła w `docs/SPEC.md` §8 („jedno pojęcie, jeden właściciel"),
@@ -331,17 +331,31 @@ Transport był podłączony przed Fazą A i nie ruszał się:
 autoryzując się sekretem `EMAIL_API_KEY`. Brak sekretu to `TaskConfigurationError` z dokładną
 komendą, nie cicha porażka.
 
-Faza A zainstalowała React Email (wyjątek wyżej) i przepisała bodies na komponenty. Na dysku jest
-**dziewięć** szablonów w `src/server/email/templates/`: pięć kont
-(`verify-email`, `reset-password`, `email-changed`, `delete-account`,
-`organization-invitation`) i cztery billingowe (`subscription-confirmed`, `plan-changed`,
-`payment-failed`, `pack-purchased`). Każdy ma wersję tekstową wyprowadzoną z HTML-a przez
-`toPlainText()`, więc URL nie może istnieć w jednej wersji i zniknąć z drugiej.
+Faza A zainstalowała React Email (wyjątek wyżej) i przepisała bodies na komponenty. Dziś na dysku
+jest **jedenaście** szablonów w `src/server/email/templates/`. Dziesięć z nich obsługuje jedenaście
+rodzajów wiadomości `TransactionalEmailMessage` (`src/server/auth/email.ts`): sześć dotyczy konta
+(`verify-email`, `reset-password`, `email-changed`, `delete-account`, `organization-invitation`,
+`passkey-changed` - wspólny dla dodania i usunięcia klucza dostępu), a cztery billingu
+(`subscription-confirmed`, `plan-changed`, `payment-failed`, `pack-purchased`). Jedenasty,
+`workspace-deleted`, idzie osobną ścieżką: `src/server/workspace-deletion/delivery.ts` renderuje go
+i sam wrzuca do kolejki, z pominięciem `queueAuthEmail()`. Każdy mail ma wersję tekstową
+wyprowadzoną z HTML-a przez `toPlainText()`, więc URL nie może istnieć w jednej wersji i zniknąć
+z drugiej.
+
+`queueAuthEmail()` ma w kodzie produkcyjnym sześć wywołań, które wysyłają pięć rodzajów wiadomości:
+
+- `src/server/auth/index.ts` - trzy hooki Better Auth: `sendResetPassword`
+  (`auth.reset-password`), `sendVerificationEmail` (`auth.verify-email`) i `sendInvitationEmail`
+  (`auth.organization-invitation`);
+- `src/server/auth/passkey/plugin.ts` - udana rejestracja klucza dostępu (`auth.passkey-added`)
+  i jego faktyczne usunięcie (`auth.passkey-removed`);
+- `src/server/fns/workspace-invitations.ts` - adapter `send`, przez który idzie utworzenie
+  i ponowne wysłanie zaproszenia (`auth.organization-invitation`).
 
 Dwa długi tej ścieżki są zapisane w `docs/SPEC.md` §3 jako **F1** i **F2** i nie należą do tego
-dokumentu: render leci inline na ścieżce żądania zamiast w handlerze kolejki, a sześć z dziewięciu
-szablonów nie ma miejsca wysyłki - `queueAuthEmail()` ma trzy wywołania, wszystkie w
-`src/server/auth/index.ts`.
+dokumentu. **F1**: `queueAuthEmail()` renderuje przed wrzuceniem do kolejki, czyli na ścieżce
+żądania zamiast w handlerze kolejki. **F2**: sześć z jedenastu rodzajów wiadomości nie ma miejsca
+wysyłki - `auth.email-changed`, `auth.delete-account` i cztery `billing.*`.
 
 ---
 
