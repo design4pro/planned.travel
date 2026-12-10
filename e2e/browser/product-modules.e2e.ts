@@ -13,6 +13,15 @@ import { settle } from '../helpers/settle.ts'
 const test = browserTest()
 
 /**
+ * Polls, because a closing dialog returns focus from a timer after it has left the DOM, so one read
+ * can still find `<body>`. Focus that stays there fails at the assertion timeout.
+ */
+const expectFocusOffBody = (page: Page) =>
+  expect
+    .poll(() => page.evaluate(() => document.activeElement === document.body))
+    .toBe(false)
+
+/**
  * `08-S1` - a traveller sets their own allowance on the leave planner (plan stage 08-S1, ticket
  * 08-S1a).
  *
@@ -1173,8 +1182,6 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       ).toBeVisible()
       const detailPath = new URL(page.url()).pathname
       const name = `e2e by hand ${Date.now()}`
-      const activeIsBody = () =>
-        page.evaluate(() => document.activeElement === document.body)
 
       const add = page.locator('[data-part="collection-add-place"]')
       await add.click()
@@ -1199,12 +1206,12 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           .getByRole('status')
           .filter({ hasText: `${name} added to this collection.` }),
       ).toHaveCount(1)
-      expect(await activeIsBody()).toBe(false)
+      await expectFocusOffBody(page)
 
       try {
         await page.keyboard.press('Escape')
         await expect(sheet).toHaveCount(0)
-        expect(await activeIsBody()).toBe(false)
+        await expectFocusOffBody(page)
 
         // The card's name opens the same sheet.
         const open = page
@@ -1219,7 +1226,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           .click()
         await expect(sheet).toHaveCount(0)
         await expect(open).toHaveCount(0)
-        expect(await activeIsBody()).toBe(false)
+        await expectFocusOffBody(page)
       } finally {
         await page.goto(detailPath)
         await settleDetail(page, {
@@ -1262,8 +1269,6 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         page.getByRole('button', { name: /^Actions for / }),
       ).toBeVisible()
       const detailPath = new URL(page.url()).pathname
-      const activeIsBody = () =>
-        page.evaluate(() => document.activeElement === document.body)
       const status = (text: string | RegExp) =>
         page.getByRole('status').filter({ hasText: text })
 
@@ -1288,7 +1293,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       if ((await boxes.count()) === 0) {
         await page.keyboard.press('Escape')
         await expect(dialog).toHaveCount(0)
-        expect(await activeIsBody()).toBe(false)
+        await expectFocusOffBody(page)
         expect(watched().fatal).toEqual([])
         return
       }
@@ -1298,7 +1303,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       await add.click()
       await expect(dialog).toHaveCount(0)
       await expect(status(/1 place added\./)).toHaveCount(1)
-      expect(await activeIsBody()).toBe(false)
+      await expectFocusOffBody(page)
 
       // Save a card to another collection from its sheet.
       await page.locator('[data-part="collection-place-open"]').first().click()
@@ -1313,11 +1318,11 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         await choices.first().click()
         await sheet.locator('[data-part="save-to-submit"]').click()
         await expect(status(/Saved to 1 collection\./)).toHaveCount(1)
-        expect(await activeIsBody()).toBe(false)
+        await expectFocusOffBody(page)
       }
       await page.keyboard.press('Escape')
       await expect(sheet).toHaveCount(0)
-      expect(await activeIsBody()).toBe(false)
+      await expectFocusOffBody(page)
       await page.goto(detailPath)
       expect(watched().fatal).toEqual([])
     },
@@ -1338,8 +1343,6 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       await expect(
         page.getByRole('button', { name: /^Actions for / }),
       ).toBeVisible()
-      const activeIsBody = () =>
-        page.evaluate(() => document.activeElement === document.body)
       const status = (text: string | RegExp) =>
         page.getByRole('status').filter({ hasText: text })
       const boxes = page.locator('[data-part="collection-place-select"]')
@@ -1357,7 +1360,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       await expect(
         bar.locator('[data-part="collection-bulk-count"]'),
       ).toHaveText(/^2 selected/)
-      expect(await activeIsBody()).toBe(false)
+      await expectFocusOffBody(page)
 
       await bar.locator('[data-part="collection-bulk-copy"]').click()
       const choices = page.locator(
@@ -1368,7 +1371,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         await choices.first().click()
         await page.locator('[data-part="save-to-submit"]').click()
         await expect(status(/collection/)).not.toHaveCount(0)
-        expect(await activeIsBody()).toBe(false)
+        await expectFocusOffBody(page)
       } else {
         await page.keyboard.press('Escape')
       }
@@ -1376,7 +1379,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       // Clearing leaves the keyboard on a card's checkbox, not on the page body.
       await bar.locator('[data-part="collection-bulk-clear"]').click()
       await expect(bar).toHaveCount(0)
-      expect(await activeIsBody()).toBe(false)
+      await expectFocusOffBody(page)
       expect(watched().fatal, 'the console must be clean').toEqual([])
     },
   )
