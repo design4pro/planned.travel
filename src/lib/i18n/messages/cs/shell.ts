@@ -201,6 +201,14 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Je čas zkontrolovat seznam věcí a rezervace.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} bude smazána za {days} den',
+    few: '{tripTitle} bude smazána za {days} dny',
+    many: '{tripTitle} bude smazána za {days} dne',
+    other: '{tripTitle} bude smazána za {days} dní',
+  },
+  'notification.trip.deletion_due.body':
+    'V archivu je už rok. Pokud si ji chcete nechat, obnovte ji.',
   'notification.trip.copied.title': '{tripTitle} je připravená',
   'notification.trip.copied.body': {
     one: 'Přeneseno: {days} den',

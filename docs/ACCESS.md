@@ -362,9 +362,9 @@ session-less path in this codebase is already built, and named the same way:
   other module imports them, the way §2.6's drift test asserts its own list.
 
 SPEC §5 FU-3 now names this bounded `…Unscoped` shape; SQL remains in repos, and the
-closed catalog list was unchanged by FU-3 (ADR 0041). It now has exactly four members:
-global tables, reminder discovery, the erasure catalog (ids-only discovery and system-actor cleanup, ADR 0043) and tenant audit retention
-discovery (§4.5); both discovery reads return ids only.
+closed catalog list was unchanged by FU-3 (ADR 0041). It now has exactly five members:
+global tables, reminder discovery, the erasure catalog (ids-only discovery and system-actor cleanup, ADR 0043), tenant audit retention
+discovery (§4.5) and archived trip retention discovery (ADR 0055); the retention discovery reads return ids only.
 
 **A `curator` may not issue or revoke MCP tokens - admin-only.** Token authority uses the
 existing statements in §1.1, not a separate token resource:

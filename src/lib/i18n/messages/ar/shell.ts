@@ -209,6 +209,16 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'حان وقت مراجعة قائمة الحزم والحجوزات.',
+  'notification.trip.deletion_due.title': {
+    zero: 'ستُحذف {tripTitle} خلال {days} يوم',
+    one: 'ستُحذف {tripTitle} خلال يوم واحد',
+    two: 'ستُحذف {tripTitle} خلال يومين',
+    few: 'ستُحذف {tripTitle} خلال {days} أيام',
+    many: 'ستُحذف {tripTitle} خلال {days} يومًا',
+    other: 'ستُحذف {tripTitle} خلال {days} يوم',
+  },
+  'notification.trip.deletion_due.body':
+    'مضى عام على أرشفتها. استعدها للاحتفاظ بها.',
   'notification.trip.copied.title': '{tripTitle} جاهزة',
   'notification.trip.copied.body': {
     zero: 'لم ينتقل أي يوم',

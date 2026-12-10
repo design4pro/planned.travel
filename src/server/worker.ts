@@ -34,6 +34,7 @@ import {
 import { sweepScheduledAccountSecurity } from './auth/account-security-scheduled'
 import { sweepGalleryPreviews } from './community/expiry'
 import { sweepReminders } from './queue/reminders'
+import { sweepArchivedTrips } from './queue/trip-retention'
 import { createWorkspaceDeletionRuntime } from './workspace-deletion/runtime'
 import { callProvider } from './metering/outbound'
 import { pruneCompletedWorkspaceDeletions } from './workspace-deletion/ledger'
@@ -97,8 +98,9 @@ function taskEnv(env: Cloudflare.Env): TaskBindings {
 /**
  * The three expressions `wrangler.jsonc` registers, and there are exactly three on production
  * (docs/DEPLOY.md §11). The weekly retention slot now carries the 400-day `platform_audit_log`
- * and tenant `audit_log` prunes, the usage rollup, completed workspace deletion records and
- * dead-letter, trip export and orphan upload retention. Backup retention still emits a warning.
+ * and tenant `audit_log` prunes, the usage rollup, completed workspace deletion records,
+ * dead-letter, trip export and orphan upload retention, and archived trip retention. Backup
+ * retention still emits a warning.
  */
 const REMINDER_CRON = '*/15 * * * *'
 const BACKUP_CRON = '0 3 * * *'
@@ -225,6 +227,7 @@ export default Sentry.withSentry((env: Cloudflare.Env) => sentryOptions(env), {
             }),
             pruneWeeklyObjects('exports', retention),
             pruneWeeklyObjects('trips', retention),
+            sweepArchivedTrips(db, bindings, logger, controller.scheduledTime),
           ])
           // Only the first rejection is rethrown, so each one is logged first: a second job that
           // failed in the same slot would otherwise leave no trace.

@@ -957,7 +957,8 @@ is looking rather than in a consumer they cannot see.
   statement, before the insert and before any child row, copying `createTrip`'s call at
   `src/server/repos/trips.ts:315`. Usage is a live `COUNT(*)`, never `usage_records`. Since #810 that
   count leaves out a stranded trip, one nobody remaining in the workspace can read (GLOSSARY.md). Since #813 it
-  also leaves out archived trips (`isArchived = true`), which are capped separately at 10 per account. The metric is a
+  also leaves out archived trips (`isArchived = true`), which are capped separately at 10 per account and deleted 12 months after archiving, behind a
+  30-day notice (ADR 0055). The metric is a
   catalogue metric resolved by `resolveLimits()` in `src/server/billing/limits.ts:227` and is
   deliberately absent from `PLAN_QUOTAS`; nothing is added to either.
 - **`places`.** A copy also duplicates the source's place inventory, which is metered. `startTripCopy`

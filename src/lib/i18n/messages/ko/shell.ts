@@ -155,6 +155,11 @@ const messages = {
     other: '{tripTitle} 출발까지 {days}일',
   },
   'notification.trip.starting_soon.body': '준비물 목록과 예약을 확인할 때예요.',
+  'notification.trip.deletion_due.title': {
+    other: '{tripTitle} 삭제까지 {days}일',
+  },
+  'notification.trip.deletion_due.body':
+    '보관한 지 1년이 지났어요. 남기려면 복원하세요.',
   'notification.trip.copied.title': '{tripTitle} 준비 완료',
   'notification.trip.copied.body': {
     other: '{days}일이 넘어왔습니다',

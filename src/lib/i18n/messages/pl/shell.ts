@@ -207,6 +207,14 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Czas sprawdzić listę rzeczy i rezerwacje.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} zostanie usunięty za {days} dzień',
+    few: '{tripTitle} zostanie usunięty za {days} dni',
+    many: '{tripTitle} zostanie usunięty za {days} dni',
+    other: '{tripTitle} zostanie usunięty za {days} dnia',
+  },
+  'notification.trip.deletion_due.body':
+    'Od roku jest w archiwum. Przywróć wyjazd, aby go zachować.',
   'notification.trip.copied.title': '{tripTitle} jest gotowy',
   'notification.trip.copied.body': {
     one: 'Przeniesiony {days} dzień',

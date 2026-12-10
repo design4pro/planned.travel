@@ -189,6 +189,12 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Dags att gå igenom packlistan och bokningarna.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} raderas om {days} dag',
+    other: '{tripTitle} raderas om {days} dagar',
+  },
+  'notification.trip.deletion_due.body':
+    'Resan har legat i arkivet i ett år. Återställ den om du vill behålla den.',
   'notification.trip.copied.title': '{tripTitle} är klar',
   'notification.trip.copied.body': {
     one: 'Med följde {days} dag',

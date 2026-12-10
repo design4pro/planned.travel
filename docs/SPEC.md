@@ -364,7 +364,7 @@ Every domain row is scoped by `organization_id`. A user belongs to one or more o
 through `member`. **Every** query goes through a scoped repository in `src/server/repos/**`
 that takes an explicit tenant context — never a raw `db.select()` from a route or component.
 Tenant isolation is enforced in the repository layer and covered by tests. The bounded
-`…Unscoped` shape below, four closed catalog members, identity-table provisioning, bounded account-auth capability and seven-table content/release repositories (§6, ADR 0051) are the explicit exceptions to the tenant-context argument.
+`…Unscoped` shape below, five closed catalog members, identity-table provisioning, bounded account-auth capability and seven-table content/release repositories (§6, ADR 0051) are the explicit exceptions to the tenant-context argument.
 
 Erasure repository primitives use `createErasureScope` (`server/erasure/scope.ts`), the single
 factory for the reserved `system:erasure` owner actor. It binds one organization and no session;
@@ -436,12 +436,14 @@ test lists the importers and fails on a third. The decision is made once, by `ap
 #### Global-catalogue carve-out
 
 "Every domain row is scoped by `organization_id`" and "every query goes through a scoped
-repository" have a carve-out with exactly four members, and this section states all four. The
+repository" have a carve-out with exactly five members, and this section states all five. The
 first is a set of tables, excepted from both rules and stated immediately below. The second is a
 single query over rows that do carry an `organization_id`, excepted from the repository rule alone
 and admitted by amendment at the end of this section. The third is the erasure catalog: ids-only discovery and narrowly named system-actor cleanup
 primitives, admitted by amendments below.
 The fourth discovers only organisation ids for the weekly tenant audit retention sweep.
+The fifth discovers only organisation and trip ids for the weekly archived trip retention sweep
+(ADR 0055).
 
 Thirteen tables are platform content or recovery state rather than tenant data:
 
@@ -729,7 +731,16 @@ query capacity for sibling jobs. `created_at` is the only retention criterion, n
 written, and `drained: false` is logged at error level. The catalog module-graph guard forbids
 reaching repositories from discovery. `TENANT_AUDIT_RETENTION_DAYS = 400` is owner confirms.
 
-Four members, and that list is closed as firmly as the thirteen names are. A fifth exception —
+The fifth member is `catalog/trip-retention.ts` (ADR 0055), reached only from
+`queue/trip-retention.ts` in the same weekly cron. Its two discovery queries return organisation
+and trip ids only, are filtered on the 12-month archive cutoff and the 30-day notice cutoff, are
+read-only and bounded (10 trips each per run). The notice runs under a `TenantScope` built from a
+member of the trip, as a reminder does; the delete runs under role `member` and the reserved
+placeholder `system:trip-retention` through `repos/trip-retention.ts`, whose every statement repeats
+the retention predicate, so a restored trip is kept. A trip with no member left in the workspace is
+never scheduled: nothing is deleted without a notice.
+
+Five members, and that list is closed as firmly as the thirteen names are. A sixth exception —
 another cross-tenant read, another module handed a plain `Database`, other than an `…Unscoped`
 repos function of the FU-3 shape above — is an amendment to this section, not something a builder
 takes on the way past.
@@ -897,7 +908,7 @@ Rules:
 - All SQL lives in `server/repos`, normally through the tenant-scoped base repository; the closed account-auth boundary above and FU-3
   permits the bounded `…Unscoped` shape above with a plain `Database`; the fifth exception admits only the seven-table content/release boundary (ADR 0051). Routes call server functions; server functions call repos.
 - The account-auth repository is the fourth exception (ADR 0049), and the bounded content/release repositories are the fifth (ADR 0051). The original three remain closed: the bounded `…Unscoped` shape above, `server/catalog`
-  and the identity-table access of the auth provisioning module. §5 states `server/catalog` as a closed list of four. The
+  and the identity-table access of the auth provisioning module. §5 states `server/catalog` as a closed list of five. The
   first member is thirteen global tables: eleven carry no `organization_id`, while
   `provider_usage` and `workspace_deletions` carry attribution only, so none of them can pass through the tenant
   repository, and every path that mutates or serves that platform content is guarded instead by an
@@ -915,7 +926,9 @@ Rules:
   Deletes use a member `TenantScope` with the reserved `system:tenant-audit-retention` placeholder,
   through `repos/audit.ts`, by `created_at` alone: 400 days, 200 ids per batch, at most 250 batches
   shared across the run (200 in the shared weekly invocation), no self-audit, error on
-  `drained: false`. Four, and closed; a fifth one changes
+  `drained: false`. The fifth is `catalog/trip-retention.ts` (ADR 0055): a session-less, ids-only,
+  cutoff-filtered, read-only, bounded discovery read called only by `queue/trip-retention.ts`, with
+  every other read and write going through a `TenantScope`. Five, and closed; a sixth one changes
   this contract.
 - The third stated exception is `src/server/auth/provisioning.ts` (workspace creation and sign-up
   provisioning). It reads `user` and reads and writes `organization` and `member`, all Better Auth

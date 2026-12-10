@@ -195,6 +195,12 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Ideje átnézni a csomaglistát és a foglalásokat.',
+  'notification.trip.deletion_due.title': {
+    one: '{days} nap múlva töröljük: {tripTitle}',
+    other: '{days} nap múlva töröljük: {tripTitle}',
+  },
+  'notification.trip.deletion_due.body':
+    'Egy éve van az archívumban. Ha meg szeretnéd tartani, állítsd vissza.',
   'notification.trip.copied.title': 'A(z) {tripTitle} kész',
   'notification.trip.copied.body': {
     one: 'Átkerült {days} nap',

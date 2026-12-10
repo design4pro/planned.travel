@@ -35,16 +35,10 @@
 
 import { drizzle } from 'drizzle-orm/d1'
 
-import { isOrganizationRole } from '#/server/auth/tenant'
 import { listDueTripReminders, reminderDueAt } from '#/server/catalog/reminders'
 import { dispatch } from '#/server/notifications/dispatch'
 import { serializeError } from '#/server/observability'
-import {
-  createScope,
-  getMembership,
-  listTripMembers,
-  requireTrip,
-} from '#/server/repos'
+import { requireTrip } from '#/server/repos'
 
 import type {
   DueTripReminder,
@@ -53,7 +47,7 @@ import type {
 import type { Database } from '#/server/db/types'
 import type { DispatchDeps } from '#/server/notifications/dispatch'
 import type { Logger } from '#/server/observability'
-import type { TenantScope } from '#/server/repos'
+import { scopeForTrip } from './trip-scope'
 import type { TaskBindings } from './types'
 
 /* -------------------------------------------------------------------------------------------------
@@ -207,63 +201,6 @@ async function markReminded(
       },
     )
   }
-}
-
-/* -------------------------------------------------------------------------------------------------
- * The scope
- * ---------------------------------------------------------------------------------------------- */
-
-/**
- * The user a probe read acts as before a real member is known.
- *
- * The one fabricated value in this path, and what bounds it is that both reads made through the
- * probe — `listTripMembers` and `getMembership` — are `tenantFilter()`-bound on `organization_id`
- * and compare no user id at all, so the probe can see exactly the rows the organization already
- * owns and nothing that depends on who is asking. The scope every subsequent read runs under is
- * built from a member the probe found, at the role that member actually holds. It is never used to
- * write.
- */
-const PROBE_USER_ID = 'system'
-
-/**
- * The tenant scope one due trip's reminder runs under, or `null` when nobody can receive it.
- *
- * Owner first, then any member, because a reminder should be attributed to the person who owns the
- * trip when there is one — and because "any member" is the only honest fallback for a trip whose
- * owner has since left the workspace. `getMembership` is the least-privilege read there is: a
- * tenant-filtered `findOne` that asserts no role, so the probe can only ever see the row that
- * decides the real one. A trip member with no workspace membership is skipped rather than trusted.
- */
-async function scopeForTrip(
-  db: Database,
-  due: DueTripReminder,
-): Promise<TenantScope | null> {
-  const probe = createScope(db, {
-    userId: PROBE_USER_ID,
-    organizationId: due.organizationId,
-    role: 'member',
-    impersonatedBy: null,
-  })
-
-  const members = await listTripMembers(probe, due.tripId)
-  const candidates = [
-    ...members.filter((row) => row.role === 'owner'),
-    ...members.filter((row) => row.role !== 'owner'),
-  ]
-
-  for (const candidate of candidates) {
-    const membership = await getMembership(probe, candidate.userId)
-    if (membership === null) continue
-    return createScope(db, {
-      userId: candidate.userId,
-      organizationId: due.organizationId,
-      // An unrecognised value in the column resolves to the least privilege, never to
-      // "unset, therefore permissive".
-      role: isOrganizationRole(membership.role) ? membership.role : 'member',
-      impersonatedBy: null,
-    })
-  }
-  return null
 }
 
 /* -------------------------------------------------------------------------------------------------

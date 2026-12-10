@@ -196,6 +196,12 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Tijd om de paklijst en de boekingen na te lopen.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} wordt over {days} dag verwijderd',
+    other: '{tripTitle} wordt over {days} dagen verwijderd',
+  },
+  'notification.trip.deletion_due.body':
+    'De reis staat al een jaar in het archief. Zet hem terug om hem te bewaren.',
   'notification.trip.copied.title': '{tripTitle} is klaar',
   'notification.trip.copied.body': {
     one: 'Meegekomen: {days} dag',

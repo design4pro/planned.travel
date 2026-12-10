@@ -195,6 +195,12 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Valiz listesine ve rezervasyonlara bakma vakti.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} {days} gün sonra silinecek',
+    other: '{tripTitle} {days} gün sonra silinecek',
+  },
+  'notification.trip.deletion_due.body':
+    'Bir yıldır arşivde. Saklamak için geri yükleyin.',
   'notification.trip.copied.title': '{tripTitle} hazır',
   'notification.trip.copied.body': {
     one: '{days} gün geldi',

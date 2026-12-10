@@ -159,6 +159,11 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     '持ち物リストと予約を確かめるころあいです。',
+  'notification.trip.deletion_due.title': {
+    other: '{tripTitle}はあと{days}日で削除されます',
+  },
+  'notification.trip.deletion_due.body':
+    'アーカイブしてから1年がたちました。残すには復元してください。',
   'notification.trip.copied.title': '{tripTitle} の準備ができました',
   'notification.trip.copied.body': {
     other: '{days} 日分を引き継ぎました',
