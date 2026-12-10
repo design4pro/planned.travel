@@ -579,6 +579,20 @@ const messages = {
     'That template was not deleted. Check your connection and try again.',
   'lists.template.delete.forbidden':
     'Only the person who saved it, or a workspace admin, can delete this template.',
+  'lists.template.rename.label': 'Rename “{name}”',
+  'lists.template.rename.title': 'Rename template',
+  'lists.template.rename.body':
+    'Everyone in your workspace sees the new name. What is in the template stays as it is.',
+  'lists.template.rename.submit': 'Rename template',
+  'lists.template.rename.saving': 'Renaming the template',
+  'lists.template.rename.done': 'Renamed to “{name}”.',
+  'lists.template.rename.conflict':
+    'Your workspace already has a template called “{name}”. Choose another name.',
+  'lists.template.rename.toastFailed': 'The template was not renamed',
+  'lists.template.rename.failed':
+    'The template was not renamed. Check your connection and try again.',
+  'lists.template.rename.forbidden':
+    'Only the person who saved it, or a workspace admin, can rename this template.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Unassigned',

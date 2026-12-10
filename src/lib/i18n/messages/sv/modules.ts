@@ -449,6 +449,20 @@ const messages = {
     'Den mallen togs inte bort. Kontrollera anslutningen och försök igen.',
   'lists.template.delete.forbidden':
     'Bara den som sparade mallen, eller en administratör för arbetsytan, kan ta bort den.',
+  'lists.template.rename.label': 'Byt namn på “{name}”',
+  'lists.template.rename.title': 'Byt namn på mallen',
+  'lists.template.rename.body':
+    'Alla i din arbetsyta ser det nya namnet. Innehållet i mallen ändras inte.',
+  'lists.template.rename.submit': 'Byt namn',
+  'lists.template.rename.saving': 'Byter namn på mallen',
+  'lists.template.rename.done': 'Namnet ändrades till “{name}”.',
+  'lists.template.rename.conflict':
+    'Din arbetsyta har redan en mall som heter “{name}”. Välj ett annat namn.',
+  'lists.template.rename.toastFailed': 'Mallen bytte inte namn',
+  'lists.template.rename.failed':
+    'Mallen bytte inte namn. Kontrollera anslutningen och försök igen.',
+  'lists.template.rename.forbidden':
+    'Bara den som sparade mallen, eller en administratör för arbetsytan, kan byta namn på den.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Ingen tilldelad',

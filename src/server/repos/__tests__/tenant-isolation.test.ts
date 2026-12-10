@@ -226,6 +226,7 @@ import {
   MAX_TEMPLATES_PER_WORKSPACE,
   listTemplateItems,
   listTemplates,
+  renameTemplate,
   replaceTemplate,
   packingItemsRepository,
   packingListsRepository,
@@ -241,6 +242,7 @@ import {
   membersRepository,
   updateOrganization,
 } from '../members'
+import { renameListTemplate } from '../../fns/list-template-writes'
 import {
   filterEnabledRecipients,
   listForEntity,
@@ -8230,6 +8232,35 @@ describe('tenant isolation', () => {
         (await listTemplateItems(beta.tenant.scope, beta.templateId)).length,
       ).toBe(items)
       expect((await listTemplates(alpha.tenant.scope)).length).toBe(before)
+    })
+
+    it('does not find another workspace’s template to rename, leaving it unchanged', async () => {
+      const before = await listTemplates(beta.tenant.scope)
+
+      for (const rename of [
+        () => renameTemplate(alpha.tenant.scope, beta.templateId, 'Taken over'),
+        () =>
+          renameListTemplate(alpha.tenant.scope, {
+            templateId: beta.templateId,
+            name: 'Taken over',
+          }),
+      ]) {
+        expect(await captureError(rename)).toBeInstanceOf(NotFoundError)
+      }
+
+      expect(await listTemplates(beta.tenant.scope)).toEqual(before)
+    })
+
+    it('does not treat another workspace’s template name as a clash', async () => {
+      await createTemplate(beta.tenant.scope, { name: 'Shared words' })
+      const mine = await createTemplate(alpha.tenant.scope, { name: 'Mine' })
+
+      expect(
+        await renameListTemplate(alpha.tenant.scope, {
+          templateId: mine.id,
+          name: 'Shared words',
+        }),
+      ).toMatchObject({ status: 'renamed' })
     })
 
     it('does not find another workspace’s template to delete, leaving its rows', async () => {

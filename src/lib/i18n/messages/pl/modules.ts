@@ -467,6 +467,20 @@ const messages = {
     'Ten szablon nie został usunięty. Sprawdź połączenie i spróbuj ponownie.',
   'lists.template.delete.forbidden':
     'Ten szablon może usunąć tylko osoba, która go zapisała, lub administrator przestrzeni.',
+  'lists.template.rename.label': 'Zmień nazwę „{name}”',
+  'lists.template.rename.title': 'Zmień nazwę szablonu',
+  'lists.template.rename.body':
+    'Nową nazwę zobaczą wszyscy w Twojej przestrzeni. Zawartość szablonu się nie zmieni.',
+  'lists.template.rename.submit': 'Zmień nazwę',
+  'lists.template.rename.saving': 'Zmienianie nazwy szablonu',
+  'lists.template.rename.done': 'Zmieniono nazwę na „{name}”.',
+  'lists.template.rename.conflict':
+    'Twoja przestrzeń ma już szablon o nazwie „{name}”. Wybierz inną nazwę.',
+  'lists.template.rename.toastFailed': 'Nazwa szablonu nie została zmieniona',
+  'lists.template.rename.failed':
+    'Nazwa szablonu nie została zmieniona. Sprawdź połączenie i spróbuj ponownie.',
+  'lists.template.rename.forbidden':
+    'Nazwę tego szablonu może zmienić tylko osoba, która go zapisała, lub administrator przestrzeni.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Bez przypisania',

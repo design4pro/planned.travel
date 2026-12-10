@@ -18,12 +18,18 @@ import { namespaceCatalogue } from '#/lib/i18n/__tests__/namespace-translate'
 import Modules from '#/lib/i18n/messages/en/modules'
 import Shell from '#/lib/i18n/messages/en/shell'
 import Ui from '#/lib/i18n/messages/en/ui'
-import { deleteListTemplateFn } from '#/server/fns/list-templates'
+import {
+  deleteListTemplateFn,
+  renameListTemplateFn,
+} from '#/server/fns/list-templates'
 import { applyListTemplateFn, loadListTemplatesFn } from '#/server/fns/lists'
 import { TemplateDialog } from '../list-dialogs'
 
 import type { Catalogue } from '#/lib/i18n'
-import type { DeleteTemplateResult } from '#/server/fns/list-templates'
+import type {
+  DeleteTemplateResult,
+  RenameTemplateResult,
+} from '#/server/fns/list-templates'
 import type { ListTemplateOption } from '#/server/fns/lists'
 
 const EN: Catalogue = {
@@ -35,6 +41,7 @@ const EN: Catalogue = {
 vi.mock('#/server/fns/list-templates', () => ({
   saveListAsTemplateFn: vi.fn(),
   deleteListTemplateFn: vi.fn(),
+  renameListTemplateFn: vi.fn(),
 }))
 vi.mock('#/server/fns/lists', () => ({
   loadListTemplatesFn: vi.fn(),
@@ -51,6 +58,7 @@ vi.mock('@tanstack/react-router', () => ({
 
 const load = vi.mocked(loadListTemplatesFn)
 const remove = vi.mocked(deleteListTemplateFn)
+const rename = vi.mocked(renameListTemplateFn)
 const apply = vi.mocked(applyListTemplateFn)
 
 function option(
@@ -90,6 +98,7 @@ afterEach(() => {
   cleanup()
   load.mockReset()
   remove.mockReset()
+  rename.mockReset()
   apply.mockReset()
   invalidate.mockReset()
   vi.restoreAllMocks()
@@ -399,6 +408,190 @@ describe('the capture', () => {
     await screen.findByRole('dialog', { name: 'Delete “Alpha”?' })
     fireEvent.click(confirmButton())
     await waitFor(() => expect(status().textContent).toBe('Deleted “Alpha”.'))
+
+    expect(consoleError).not.toHaveBeenCalled()
+    expect(consoleWarn).not.toHaveBeenCalled()
+  })
+})
+
+const renameButton = (name: string) =>
+  screen.getByRole<HTMLButtonElement>('button', { name: `Rename “${name}”` })
+
+const nameField = () =>
+  screen.getByRole<HTMLInputElement>('textbox', { name: /Template name/u })
+
+const submitRename = () =>
+  screen.getByRole<HTMLButtonElement>('button', { name: 'Rename template' })
+
+const renameDialog = () =>
+  screen.queryByRole('dialog', { name: 'Rename template' })
+
+async function openRename(name: string) {
+  fireEvent.click(renameButton(name))
+  await screen.findByRole('dialog', { name: 'Rename template' })
+}
+
+function typeName(value: string) {
+  fireEvent.change(nameField(), { target: { value } })
+}
+
+const renamed = (templateId: string, name: string): RenameTemplateResult => ({
+  status: 'renamed',
+  templateId,
+  name,
+})
+
+describe('the library’s Rename button', () => {
+  it('is drawn exactly where Delete is, beside the select button, never inside it', async () => {
+    await openLibrary([ALPHA, option('t-b', 'Beta', { canDelete: false })])
+
+    const button = renameButton('Alpha')
+    expect(screen.queryByRole('button', { name: 'Rename “Beta”' })).toBeNull()
+    expect(button.closest('li')).toBe(selectButton('Alpha').closest('li'))
+    expect(selectButton('Alpha').contains(button)).toBe(false)
+    expect(button.getAttribute('data-part')).toBe('template-rename')
+  })
+
+  it('opens a dialog with the name prefilled and focused', async () => {
+    await openLibrary([ALPHA, BETA])
+
+    await openRename('Beta')
+
+    expect(nameField().value).toBe('Beta')
+    await waitFor(() => expect(document.activeElement).toBe(nameField()))
+  })
+})
+
+describe('renaming', () => {
+  it.each([
+    ['empty', ''],
+    ['blank', '   '],
+    ['over 120 characters', 'x'.repeat(121)],
+  ])('does not submit a name that is %s', async (_, value) => {
+    await openLibrary([ALPHA])
+    await openRename('Alpha')
+
+    typeName(value)
+
+    expect(submitRename().disabled).toBe(true)
+    fireEvent.submit(nameField().closest('form') as HTMLFormElement)
+    expect(rename).not.toHaveBeenCalled()
+    expect(nameField().getAttribute('maxlength')).toBe('120')
+  })
+
+  it('shows the new name in place, then moves focus to the row’s Rename button and announces it', async () => {
+    await openLibrary([ALPHA, BETA])
+    rename.mockResolvedValueOnce(renamed('t-a', 'Zulu'))
+    // The re-read never answers: the new name must not wait for it.
+    load.mockReturnValueOnce(new Promise(() => {}))
+    await openRename('Alpha')
+
+    typeName('  Zulu  ')
+    fireEvent.click(submitRename())
+
+    await waitFor(() => expect(renameDialog()).toBeNull())
+    expect(rename).toHaveBeenCalledWith({
+      data: { templateId: 't-a', name: 'Zulu' },
+    })
+    await waitFor(() =>
+      expect(document.activeElement).toBe(renameButton('Zulu')),
+    )
+    expect(status().textContent).toBe('Renamed to “Zulu”.')
+    expect(document.querySelector('[aria-busy="true"]')).toBeNull()
+    expect(load).toHaveBeenCalledTimes(2)
+    // In the order the server will answer with, so the re-read moves nothing.
+    expect(
+      [...document.querySelectorAll('li > button[aria-pressed]')].map((node) =>
+        node.getAttribute('data-template-id'),
+      ),
+    ).toEqual(['t-b', 't-a'])
+    expect(success).not.toHaveBeenCalled()
+    expect(invalidate).not.toHaveBeenCalled()
+  })
+
+  it('keeps focus on the Rename button once the re-read has answered', async () => {
+    await openLibrary([ALPHA, BETA])
+    rename.mockResolvedValueOnce(renamed('t-a', 'Zulu'))
+    load.mockResolvedValueOnce([BETA, { ...ALPHA, name: 'Zulu' }])
+    await openRename('Alpha')
+
+    typeName('Zulu')
+    fireEvent.click(submitRename())
+
+    await waitFor(() => expect(status().textContent).toBe('Renamed to “Zulu”.'))
+    expect(document.activeElement).toBe(renameButton('Zulu'))
+  })
+
+  it('keeps the dialog open on a taken name and says so, until the name is edited', async () => {
+    await openLibrary([ALPHA, BETA])
+    rename.mockResolvedValueOnce({ status: 'conflict', name: 'beta' })
+    await openRename('Alpha')
+
+    typeName('beta')
+    fireEvent.click(submitRename())
+
+    const alert = await screen.findByRole('alert')
+    expect(alert.textContent).toContain(
+      'Your workspace already has a template called “beta”',
+    )
+    expect(nameField().getAttribute('aria-invalid')).toBe('true')
+    expect(document.activeElement).toBe(nameField())
+
+    typeName('beta 2')
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('words a refusal in its own copy', async () => {
+    await openLibrary([ALPHA])
+    rename.mockResolvedValueOnce({ status: 'forbidden' })
+    await openRename('Alpha')
+
+    typeName('Zulu')
+    fireEvent.click(submitRename())
+
+    expect((await screen.findByRole('alert')).textContent).toContain(
+      'Only the person who saved it, or a workspace admin, can rename this template.',
+    )
+    expect(renameDialog()).not.toBeNull()
+  })
+
+  it('shows the dedicated copy for a thrown failure', async () => {
+    await openLibrary([ALPHA])
+    rename.mockRejectedValueOnce(new Error('boom'))
+    await openRename('Alpha')
+
+    typeName('Zulu')
+    fireEvent.click(submitRename())
+
+    expect((await screen.findByRole('alert')).textContent).toContain(
+      'The template was not renamed.',
+    )
+    expect(failure).toHaveBeenCalledTimes(1)
+  })
+
+  it('cancelling renames nothing, announces nothing and returns focus', async () => {
+    await openLibrary([ALPHA])
+    await openRename('Alpha')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+
+    await waitFor(() => expect(renameDialog()).toBeNull())
+    await waitFor(() =>
+      expect(document.activeElement).toBe(renameButton('Alpha')),
+    )
+    expect(rename).not.toHaveBeenCalled()
+    expect(status().textContent).toBe('')
+  })
+
+  it('reports no console error or warning', async () => {
+    await openLibrary([ALPHA])
+    rename.mockResolvedValueOnce(renamed('t-a', 'Zulu'))
+    load.mockResolvedValueOnce([{ ...ALPHA, name: 'Zulu' }])
+    await openRename('Alpha')
+
+    typeName('Zulu')
+    fireEvent.click(submitRename())
+    await waitFor(() => expect(status().textContent).toBe('Renamed to “Zulu”.'))
 
     expect(consoleError).not.toHaveBeenCalled()
     expect(consoleWarn).not.toHaveBeenCalled()

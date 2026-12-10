@@ -465,6 +465,20 @@ const messages = {
     'Quel modello non è stato eliminato. Controlla la connessione e riprova.',
   'lists.template.delete.forbidden':
     'Solo chi lo ha salvato, o un amministratore dello spazio, può eliminare questo modello.',
+  'lists.template.rename.label': 'Rinomina «{name}»',
+  'lists.template.rename.title': 'Rinomina modello',
+  'lists.template.rename.body':
+    'Tutti nel tuo spazio vedranno il nuovo nome. Il contenuto del modello non cambia.',
+  'lists.template.rename.submit': 'Rinomina modello',
+  'lists.template.rename.saving': 'Ridenominazione del modello',
+  'lists.template.rename.done': 'Rinominato in «{name}».',
+  'lists.template.rename.conflict':
+    'Il tuo spazio ha già un modello chiamato «{name}». Scegli un altro nome.',
+  'lists.template.rename.toastFailed': 'Il modello non è stato rinominato',
+  'lists.template.rename.failed':
+    'Il modello non è stato rinominato. Controlla la connessione e riprova.',
+  'lists.template.rename.forbidden':
+    'Solo chi lo ha salvato, o un amministratore dello spazio, può rinominare questo modello.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Non assegnato',

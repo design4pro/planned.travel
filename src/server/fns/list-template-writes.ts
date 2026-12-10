@@ -24,6 +24,7 @@ import {
   isUniqueConstraintViolation,
   listTemplates,
   listTripLists,
+  renameTemplate,
   replaceTemplateFromList,
   requireTrip,
 } from '#/server/repos'
@@ -34,12 +35,13 @@ import type { TenantScope } from '#/server/repos'
 export const TEMPLATE_NAME_MAX = 120
 
 const rowId = z.string().trim().min(1).max(64)
+const templateName = z.string().trim().min(1).max(TEMPLATE_NAME_MAX)
 
 export const saveTemplateInput = z
   .strictObject({
     tripId: rowId,
     listId: rowId,
-    name: z.string().trim().min(1).max(TEMPLATE_NAME_MAX),
+    name: templateName,
     mode: z.enum(['new', 'copy', 'replace']).default('new'),
     /** The template to swap out; required by, and only meaningful for, `replace`. */
     replaceTemplateId: rowId.optional(),
@@ -216,10 +218,65 @@ export async function deleteListTemplate(
   return { status: 'deleted', templateId }
 }
 
+export const renameTemplateInput = z.strictObject({
+  templateId: rowId,
+  name: templateName,
+})
+export type RenameTemplateInput = z.input<typeof renameTemplateInput>
+
+export type RenameTemplateResult =
+  | {
+      readonly status: 'renamed'
+      readonly templateId: string
+      readonly name: string
+    }
+  | { readonly status: 'conflict'; readonly name: string }
+  | { readonly status: 'forbidden' }
+
+/**
+ * Renames a template under the save's clash rule: another template of the workspace holding the
+ * name, in any case, is a conflict with nothing written, and so is losing the unique index to a
+ * concurrent rename. The template's own name never clashes, so its case can be corrected. A missing
+ * or foreign id is not found.
+ */
+export async function renameListTemplate(
+  scope: TenantScope,
+  input: RenameTemplateInput,
+): Promise<RenameTemplateResult> {
+  const { templateId, name } = renameTemplateInput.parse(input)
+  const rows = await listTemplates(scope)
+  const template = rows.find((row) => row.id === templateId)
+  if (template === undefined) {
+    throw new NotFoundError('list template', templateId)
+  }
+  // Before the clash, so someone who may not rename it learns that, not which names are taken.
+  if (!canDeleteTemplate(scope, template)) {
+    return { status: 'forbidden' }
+  }
+  if (
+    rows.some((row) => row.id !== templateId && fold(row.name) === fold(name))
+  ) {
+    return { status: 'conflict', name }
+  }
+  try {
+    const renamed = await renameTemplate(scope, templateId, name)
+    return { status: 'renamed', templateId, name: renamed.name }
+  } catch (error) {
+    if (error instanceof ForbiddenError) {
+      return { status: 'forbidden' }
+    }
+    if (isUniqueConstraintViolation(error)) {
+      return { status: 'conflict', name }
+    }
+    throw error
+  }
+}
+
 /**
  * Whether the reader may delete a template: its author, or a workspace admin or owner. The same rule
- * as `deleteTemplate`'s, so the library offers Delete only where the repository would allow it; the
- * repository's refusal is the rule and a hidden button a courtesy.
+ * as `deleteTemplate`'s and `renameTemplate`'s, so the library offers Delete and Rename only where
+ * the repository would allow them; the repository's refusal is the rule and a hidden button a
+ * courtesy.
  */
 export function canDeleteTemplate(
   scope: TenantScope,

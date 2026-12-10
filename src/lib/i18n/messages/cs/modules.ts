@@ -461,6 +461,20 @@ const messages = {
     'Tato šablona nebyla smazána. Zkontrolujte připojení a zkuste to znovu.',
   'lists.template.delete.forbidden':
     'Tuto šablonu může smazat jen ten, kdo ji uložil, nebo správce prostoru.',
+  'lists.template.rename.label': 'Přejmenovat „{name}“',
+  'lists.template.rename.title': 'Přejmenovat šablonu',
+  'lists.template.rename.body':
+    'Nový název uvidí všichni ve vašem prostoru. Obsah šablony zůstane beze změny.',
+  'lists.template.rename.submit': 'Přejmenovat šablonu',
+  'lists.template.rename.saving': 'Přejmenovávání šablony',
+  'lists.template.rename.done': 'Přejmenováno na „{name}“.',
+  'lists.template.rename.conflict':
+    'Váš prostor už má šablonu s názvem „{name}“. Zvolte jiný název.',
+  'lists.template.rename.toastFailed': 'Šablona nebyla přejmenována',
+  'lists.template.rename.failed':
+    'Šablona nebyla přejmenována. Zkontrolujte připojení a zkuste to znovu.',
+  'lists.template.rename.forbidden':
+    'Tuto šablonu může přejmenovat jen ten, kdo ji uložil, nebo správce prostoru.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Bez přiřazení',

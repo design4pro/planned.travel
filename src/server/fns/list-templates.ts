@@ -8,16 +8,19 @@ import { appScope } from './context'
 import {
   deleteListTemplate,
   deleteTemplateInput,
+  renameListTemplate,
+  renameTemplateInput,
   saveListAsTemplate,
   saveTemplateInput,
 } from './list-template-writes'
 
 import type {
   DeleteTemplateResult,
+  RenameTemplateResult,
   SaveTemplateResult,
 } from './list-template-writes'
 
-export type { DeleteTemplateResult, SaveTemplateResult }
+export type { DeleteTemplateResult, RenameTemplateResult, SaveTemplateResult }
 
 export const saveListAsTemplateFn = createServerFn({ method: 'POST' })
   .validator(saveTemplateInput)
@@ -31,4 +34,11 @@ export const deleteListTemplateFn = createServerFn({ method: 'POST' })
   .handler(async ({ data }): Promise<DeleteTemplateResult> => {
     const scope = await appScope()
     return deleteListTemplate(scope, data)
+  })
+
+export const renameListTemplateFn = createServerFn({ method: 'POST' })
+  .validator(renameTemplateInput)
+  .handler(async ({ data }): Promise<RenameTemplateResult> => {
+    const scope = await appScope()
+    return renameListTemplate(scope, data)
   })

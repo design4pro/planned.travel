@@ -467,6 +467,20 @@ const messages = {
     'Ce modèle n’a pas été supprimé. Vérifiez votre connexion et réessayez.',
   'lists.template.delete.forbidden':
     'Seule la personne qui l’a enregistré, ou un administrateur de l’espace, peut supprimer ce modèle.',
+  'lists.template.rename.label': 'Renommer « {name} »',
+  'lists.template.rename.title': 'Renommer le modèle',
+  'lists.template.rename.body':
+    'Tout le monde dans votre espace verra le nouveau nom. Le contenu du modèle ne change pas.',
+  'lists.template.rename.submit': 'Renommer le modèle',
+  'lists.template.rename.saving': 'Renommage du modèle',
+  'lists.template.rename.done': 'Renommé en « {name} ».',
+  'lists.template.rename.conflict':
+    'Votre espace a déjà un modèle nommé « {name} ». Choisissez un autre nom.',
+  'lists.template.rename.toastFailed': 'Le modèle n’a pas été renommé',
+  'lists.template.rename.failed':
+    'Le modèle n’a pas été renommé. Vérifiez votre connexion et réessayez.',
+  'lists.template.rename.forbidden':
+    'Seule la personne qui l’a enregistré, ou un administrateur de l’espace, peut renommer ce modèle.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Non attribué',

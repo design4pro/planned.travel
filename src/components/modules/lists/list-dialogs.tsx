@@ -9,7 +9,7 @@
  */
 import { hasVisibleCharacter } from '#/lib/workspace-name'
 import { useEffect, useId, useRef, useState } from 'react'
-import { Layers, Sparkles, Trash2 } from 'lucide-react'
+import { Layers, Pencil, Sparkles, Trash2 } from 'lucide-react'
 
 import {
   Alert,
@@ -42,6 +42,7 @@ import {
 } from '#/server/fns/lists'
 import { deleteListTemplateFn } from '#/server/fns/list-templates'
 import { SwatchPicker } from '../shared/swatch-picker'
+import { RenameTemplateDialog } from './rename-template-dialog'
 import {
   ConfirmDialog,
   NOT_SET,
@@ -593,6 +594,12 @@ export function TemplateDialog({
   } | null>(null)
   // The row whose Delete opened the confirmation: where focus returns unless the row is gone.
   const deleteTrigger = useRef<string | null>(null)
+  // The row being renamed; it stays set while the rename dialog closes.
+  const [renaming, setRenaming] = useState<ListTemplateOption | null>(null)
+  const [renameOpen, setRenameOpen] = useState(false)
+  // The stored new name, read once the dialog has closed; `null` when it was cancelled.
+  const renamedTo = useRef<string | null>(null)
+  const renameButtons = useRef(new Map<string, HTMLButtonElement>())
   const templatesRef = useRef<ReadonlyArray<ListTemplateOption> | null>(null)
   const selectButtons = useRef(new Map<string, HTMLButtonElement>())
   const deleteButtons = useRef(new Map<string, HTMLButtonElement>())
@@ -614,6 +621,9 @@ export function TemplateDialog({
     setStatus('')
     setConfirming(null)
     outcome.current = null
+    setRenameOpen(false)
+    setRenaming(null)
+    renamedTo.current = null
 
     loadListTemplatesFn({ data: { tripId } })
       .then((rows) => {
@@ -692,8 +702,11 @@ export function TemplateDialog({
         : current,
     )
     setConfirming(null)
+    reread()
+  }
 
-    // Re-read in place: never the skeleton, and a failed re-read shows no load error.
+  // Re-read in place: never the skeleton, and a failed re-read shows no load error.
+  function reread(): void {
     loadListTemplatesFn({ data: { tripId } })
       .then((fresh) => {
         setTemplates(fresh)
@@ -704,6 +717,32 @@ export function TemplateDialog({
         )
       })
       .catch(() => undefined)
+  }
+
+  // The row takes its new name at once, in the order the re-read will answer with, so nothing
+  // moves under the focus afterwards.
+  function renamed(id: string, name: string): void {
+    renamedTo.current = name
+    setTemplates((rows) =>
+      rows === null
+        ? null
+        : rows
+            .map((row) => (row.id === id ? { ...row, name } : row))
+            .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)),
+    )
+    reread()
+  }
+
+  // The rename dialog has fully closed: only now is focus moved and anything announced.
+  function onRenameClosed(): void {
+    const name = renamedTo.current
+    renamedTo.current = null
+    if (renaming !== null) {
+      renameButtons.current.get(renaming.id)?.focus()
+    }
+    if (name !== null) {
+      setStatus(t('modules.lists.template.rename.done', { name }))
+    }
   }
 
   // The confirmation has fully closed: only now is anything announced and focus moved.
@@ -854,6 +893,31 @@ export function TemplateDialog({
                         </span>
                       )}
                     </button>
+                    {/* Rename and Delete follow one rule: the author, an admin or the owner. */}
+                    {template.canDelete ? (
+                      <IconButton
+                        data-part="template-rename"
+                        data-template-id={template.id}
+                        variant="ghost"
+                        size="sm"
+                        label={t('modules.lists.template.rename.label', {
+                          name: template.name,
+                        })}
+                        icon={<Pencil aria-hidden />}
+                        ref={(node: HTMLButtonElement | null) => {
+                          if (node === null) {
+                            renameButtons.current.delete(template.id)
+                          } else {
+                            renameButtons.current.set(template.id, node)
+                          }
+                        }}
+                        onClick={() => {
+                          clearNotices()
+                          setRenaming(template)
+                          setRenameOpen(true)
+                        }}
+                      />
+                    ) : null}
                     {template.canDelete ? (
                       <IconButton
                         data-part="template-delete"
@@ -908,6 +972,18 @@ export function TemplateDialog({
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <RenameTemplateDialog
+        template={renaming}
+        open={renameOpen}
+        onOpenChange={setRenameOpen}
+        onRenamed={(name) => {
+          if (renaming !== null) {
+            renamed(renaming.id, name)
+          }
+        }}
+        onClosed={onRenameClosed}
+      />
 
       <ConfirmDialog
         request={

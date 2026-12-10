@@ -444,6 +444,20 @@ const messages = {
     'Templat itu tidak dihapus. Periksa koneksi Anda dan coba lagi.',
   'lists.template.delete.forbidden':
     'Hanya orang yang menyimpannya, atau admin ruang kerja, yang dapat menghapus templat ini.',
+  'lists.template.rename.label': 'Ganti nama “{name}”',
+  'lists.template.rename.title': 'Ganti nama templat',
+  'lists.template.rename.body':
+    'Semua orang di ruang kerja Anda akan melihat nama baru. Isi templat tidak berubah.',
+  'lists.template.rename.submit': 'Ganti nama templat',
+  'lists.template.rename.saving': 'Mengganti nama templat',
+  'lists.template.rename.done': 'Nama diganti menjadi “{name}”.',
+  'lists.template.rename.conflict':
+    'Ruang kerja Anda sudah punya templat bernama “{name}”. Pilih nama lain.',
+  'lists.template.rename.toastFailed': 'Nama templat tidak diganti',
+  'lists.template.rename.failed':
+    'Nama templat tidak diganti. Periksa koneksi Anda dan coba lagi.',
+  'lists.template.rename.forbidden':
+    'Hanya orang yang menyimpannya, atau admin ruang kerja, yang dapat mengganti nama templat ini.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Belum ada penanggung jawab',

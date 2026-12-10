@@ -455,6 +455,20 @@ const messages = {
     'Αυτό το πρότυπο δεν διαγράφηκε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.',
   'lists.template.delete.forbidden':
     'Μόνο το άτομο που το αποθήκευσε ή ένας διαχειριστής του χώρου εργασίας μπορεί να διαγράψει αυτό το πρότυπο.',
+  'lists.template.rename.label': 'Μετονομασία του «{name}»',
+  'lists.template.rename.title': 'Μετονομασία προτύπου',
+  'lists.template.rename.body':
+    'Όλοι στον χώρο εργασίας σας θα βλέπουν το νέο όνομα. Το περιεχόμενο του προτύπου μένει ως έχει.',
+  'lists.template.rename.submit': 'Μετονομασία προτύπου',
+  'lists.template.rename.saving': 'Μετονομασία του προτύπου',
+  'lists.template.rename.done': 'Μετονομάστηκε σε «{name}».',
+  'lists.template.rename.conflict':
+    'Ο χώρος εργασίας σας έχει ήδη πρότυπο με όνομα «{name}». Επιλέξτε άλλο όνομα.',
+  'lists.template.rename.toastFailed': 'Το πρότυπο δεν μετονομάστηκε',
+  'lists.template.rename.failed':
+    'Το πρότυπο δεν μετονομάστηκε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.',
+  'lists.template.rename.forbidden':
+    'Μόνο το άτομο που το αποθήκευσε ή ένας διαχειριστής του χώρου εργασίας μπορεί να μετονομάσει αυτό το πρότυπο.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Χωρίς ανάθεση',

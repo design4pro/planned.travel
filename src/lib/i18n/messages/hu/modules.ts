@@ -453,6 +453,20 @@ const messages = {
     'A sablon törlése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.',
   'lists.template.delete.forbidden':
     'Ezt a sablont csak az törölheti, aki mentette, vagy a munkaterület rendszergazdája.',
+  'lists.template.rename.label': 'A(z) „{name}” átnevezése',
+  'lists.template.rename.title': 'Sablon átnevezése',
+  'lists.template.rename.body':
+    'A munkaterületen mindenki az új nevet látja. A sablon tartalma nem változik.',
+  'lists.template.rename.submit': 'Sablon átnevezése',
+  'lists.template.rename.saving': 'Sablon átnevezése folyamatban',
+  'lists.template.rename.done': 'Új név: „{name}”.',
+  'lists.template.rename.conflict':
+    'A munkaterületeden már van „{name}” nevű sablon. Válassz másik nevet.',
+  'lists.template.rename.toastFailed': 'A sablon átnevezése nem sikerült',
+  'lists.template.rename.failed':
+    'A sablon átnevezése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.',
+  'lists.template.rename.forbidden':
+    'Ezt a sablont csak az nevezheti át, aki mentette, vagy a munkaterület rendszergazdája.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Nincs hozzárendelve',

@@ -461,6 +461,20 @@ const messages = {
     'Esse modelo não foi excluído. Verifique sua conexão e tente novamente.',
   'lists.template.delete.forbidden':
     'Somente quem o salvou, ou um administrador do espaço, pode excluir este modelo.',
+  'lists.template.rename.label': 'Renomear “{name}”',
+  'lists.template.rename.title': 'Renomear modelo',
+  'lists.template.rename.body':
+    'Todos no seu espaço verão o novo nome. O conteúdo do modelo continua igual.',
+  'lists.template.rename.submit': 'Renomear modelo',
+  'lists.template.rename.saving': 'Renomeando o modelo',
+  'lists.template.rename.done': 'Renomeado para “{name}”.',
+  'lists.template.rename.conflict':
+    'Seu espaço já tem um modelo chamado “{name}”. Escolha outro nome.',
+  'lists.template.rename.toastFailed': 'O modelo não foi renomeado',
+  'lists.template.rename.failed':
+    'O modelo não foi renomeado. Verifique sua conexão e tente novamente.',
+  'lists.template.rename.forbidden':
+    'Somente quem o salvou, ou um administrador do espaço, pode renomear este modelo.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Sem responsável',

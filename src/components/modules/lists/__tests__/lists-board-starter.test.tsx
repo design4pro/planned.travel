@@ -57,6 +57,7 @@ vi.mock('#/server/fns/lists', () => ({
 vi.mock('#/server/fns/list-templates', () => ({
   saveListAsTemplateFn: vi.fn(),
   deleteListTemplateFn: vi.fn(),
+  renameListTemplateFn: vi.fn(),
 }))
 vi.mock('@tanstack/react-router', () => ({
   useRouter: () => ({ invalidate: vi.fn() }),

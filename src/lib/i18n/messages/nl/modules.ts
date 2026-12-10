@@ -452,6 +452,20 @@ const messages = {
     'Dat sjabloon is niet verwijderd. Controleer je verbinding en probeer het opnieuw.',
   'lists.template.delete.forbidden':
     'Alleen wie het heeft opgeslagen, of een beheerder van de werkruimte, kan dit sjabloon verwijderen.',
+  'lists.template.rename.label': 'Naam van “{name}” wijzigen',
+  'lists.template.rename.title': 'Sjabloon hernoemen',
+  'lists.template.rename.body':
+    'Iedereen in je werkruimte ziet de nieuwe naam. De inhoud van het sjabloon blijft zoals die is.',
+  'lists.template.rename.submit': 'Sjabloon hernoemen',
+  'lists.template.rename.saving': 'Sjabloon hernoemen…',
+  'lists.template.rename.done': 'Hernoemd naar “{name}”.',
+  'lists.template.rename.conflict':
+    'Je werkruimte heeft al een sjabloon met de naam “{name}”. Kies een andere naam.',
+  'lists.template.rename.toastFailed': 'Het sjabloon is niet hernoemd',
+  'lists.template.rename.failed':
+    'Het sjabloon is niet hernoemd. Controleer je verbinding en probeer het opnieuw.',
+  'lists.template.rename.forbidden':
+    'Alleen wie het heeft opgeslagen, of een beheerder van de werkruimte, kan dit sjabloon hernoemen.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Niet toegewezen',

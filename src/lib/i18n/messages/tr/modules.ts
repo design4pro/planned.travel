@@ -447,6 +447,20 @@ const messages = {
     'Bu şablon silinmedi. Bağlantınızı kontrol edip yeniden deneyin.',
   'lists.template.delete.forbidden':
     'Bu şablonu yalnızca kaydeden kişi veya çalışma alanı yöneticisi silebilir.',
+  'lists.template.rename.label': '“{name}” öğesini yeniden adlandır',
+  'lists.template.rename.title': 'Şablonu yeniden adlandır',
+  'lists.template.rename.body':
+    'Çalışma alanınızdaki herkes yeni adı görür. Şablonun içeriği aynı kalır.',
+  'lists.template.rename.submit': 'Şablonu yeniden adlandır',
+  'lists.template.rename.saving': 'Şablon yeniden adlandırılıyor',
+  'lists.template.rename.done': 'Yeni ad: “{name}”.',
+  'lists.template.rename.conflict':
+    'Çalışma alanınızda “{name}” adlı bir şablon zaten var. Başka bir ad seçin.',
+  'lists.template.rename.toastFailed': 'Şablon yeniden adlandırılmadı',
+  'lists.template.rename.failed':
+    'Şablon yeniden adlandırılmadı. Bağlantınızı kontrol edip yeniden deneyin.',
+  'lists.template.rename.forbidden':
+    'Bu şablonu yalnızca kaydeden kişi veya çalışma alanı yöneticisi yeniden adlandırabilir.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Atanmamış',
