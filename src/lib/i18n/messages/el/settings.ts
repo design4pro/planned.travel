@@ -912,6 +912,81 @@ const messages = {
   'taxonomy.colourInvalid': 'Εισαγάγετε δεκαεξαδικό χρώμα, όπως #3b82f6.',
   'taxonomy.categoryRemoved':
     'Αυτή η κατηγορία αφαιρέθηκε. Επιλέξτε άλλη ή αφήστε τον τόπο χωρίς κατηγορία.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Οδηγός',
+  'help.eyebrow': 'Οδηγός',
+  'help.title': 'Πώς να χρησιμοποιείτε το planned.travel',
+  'help.description': 'Πώς συνδέονται οι οθόνες μεταξύ τους, με απλά λόγια.',
+  'help.search.label': 'Βρείτε ένα άρθρο από τον τίτλο του',
+  'help.search.placeholder': 'Αναζήτηση με τίτλο',
+  'help.search.count': {
+    one: '{count} άρθρο',
+    other: '{count} άρθρα',
+  },
+  'help.search.clear': 'Απαλοιφή αναζήτησης',
+  'help.empty.title': 'Δεν βρέθηκε κάτι σχετικό',
+  'help.empty.body':
+    'Δοκιμάστε μια πιο σύντομη λέξη ή απαλείψτε την αναζήτηση για να δείτε όλα τα άρθρα.',
+  'help.contents': 'Περιεχόμενα',
+  'help.contents.label': 'Περιεχόμενα του οδηγού',
+  'help.next': 'Επόμενο: {title}',
+  'help.anchor.copy': 'Αντιγραφή συνδέσμου προς την ενότητα {section}',
+  'help.anchor.copied': 'Ο σύνδεσμος αντιγράφηκε',
+  'help.anchor.failed':
+    'Δεν ήταν δυνατή η αντιγραφή του συνδέσμου. Η γραμμή διευθύνσεων δείχνει πλέον σε αυτήν την ενότητα.',
+  'help.notFound.title': 'Αυτό το άρθρο δεν υπάρχει',
+  'help.notFound.body':
+    'Ο σύνδεσμος μπορεί να είναι παλιός ή λανθασμένος. Η τρέχουσα λίστα βρίσκεται στον οδηγό.',
+  'help.notFound.back': 'Πίσω στον οδηγό',
+  'help.error': 'Ο οδηγός δεν φορτώθηκε',
+  'help.article.getting-started.title': 'Τα πρώτα βήματα',
+  'help.article.getting-started.summary':
+    'Ο χώρος εργασίας σας, το πρώτο σας ταξίδι και πού βρίσκεται το καθετί.',
+  'help.article.getting-started.intro':
+    'Το planned.travel κρατά ένα ταξίδι σε ένα μέρος: τις ημέρες, τις κρατήσεις, τις αποσκευές και τα χρήματα.',
+  'help.article.getting-started.workspace.heading':
+    'Ο χώρος εργασίας και τα ταξίδια σας',
+  'help.article.getting-started.workspace.body':
+    'Ό,τι σχεδιάζετε βρίσκεται σε έναν χώρο εργασίας, και κάθε ταξίδι ανήκει σε έναν ακριβώς. Ένα νέο ταξίδι είναι ιδιωτικό για τα μέλη του μέχρι να αλλάξει η ορατότητά του.',
+  'help.article.getting-started.workspace.switch':
+    'Εργάζεστε σε έναν χώρο εργασίας κάθε φορά. Το μενού λογαριασμού εμφανίζει όσους ανήκετε, ώστε να αλλάζετε μεταξύ τους ή να δημιουργήσετε νέο.',
+  'help.article.getting-started.trip.heading': 'Ξεκινώντας ένα ταξίδι',
+  'help.article.getting-started.trip.open.title': 'Ανοίξτε τα ταξίδια σας',
+  'help.article.getting-started.trip.open.detail':
+    'Επιλέξτε «Τα ταξίδια μου» στην πλοήγηση και μετά «Όλα τα ταξίδια». Αν δεν έχετε ακόμη ταξίδια, η πρώτη οθόνη σας προτείνει να ξεκινήσετε ένα.',
+  'help.article.getting-started.trip.new.title': 'Επιλέξτε «Νέο ταξίδι»',
+  'help.article.getting-started.trip.new.detail':
+    'Δώστε ένα όνομα στο ταξίδι. Δεν χρειάζεται τίποτε άλλο: ο προορισμός, οι ημερομηνίες και το νόμισμα προϋπολογισμού μπορούν να περιμένουν.',
+  'help.article.getting-started.trip.create.title': 'Δημιουργήστε το ταξίδι',
+  'help.article.getting-started.trip.create.detail':
+    'Επιλέξτε «Δημιουργία ταξιδιού». Αν βάλατε ημερομηνίες, από αυτές φτιάχνεται το πρόγραμμα ημέρα προς ημέρα.',
+  'help.article.getting-started.trip.undated.title':
+    'Δεν έχετε ακόμη ημερομηνίες;',
+  'help.article.getting-started.trip.undated.body':
+    'Και ένα ταξίδι χωρίς ημερομηνίες έχει αριθμημένες ημέρες, οπότε μπορείτε να αρχίσετε τον σχεδιασμό πριν κλείσετε οτιδήποτε.',
+  'help.article.getting-started.around.heading': 'Πώς να προσανατολιστείτε',
+  'help.article.getting-started.around.body':
+    'Τέσσερις ενότητες βρίσκονται πάντα στην πλοήγηση, στο πάνω μέρος μιας πλατιάς οθόνης και στο κάτω μέρος ενός κινητού:',
+  'help.article.getting-started.around.trips':
+    'Τα ταξίδια μου: τι έρχεται και κάθε ταξίδι που σχεδιάζετε.',
+  'help.article.getting-started.around.vacay':
+    'Άδειες: οι ημέρες που λείπετε, δίπλα στις ημέρες όλων των άλλων.',
+  'help.article.getting-started.around.atlas':
+    'Άτλαντας: ένας χάρτης με τις χώρες όπου έχετε πάει.',
+  'help.article.getting-started.around.journey':
+    'Χρονικό: ένα ταξιδιωτικό ημερολόγιο από τα ταξίδια σας.',
+  'help.article.getting-started.around.tabs':
+    'Μέσα σε ένα ταξίδι, οι καρτέλες είναι Πρόγραμμα, Μετακινήσεις, Κρατήσεις, Λίστες, Κόστη, Αρχεία και Ομάδα.',
+  'help.article.getting-started.around.menu':
+    'Το μενού λογαριασμού, πίσω από τη φωτογραφία σας, περιέχει τις «Ρυθμίσεις», το «Πλάνο και χρεώσεις» και αυτόν τον οδηγό.',
+  'help.article.getting-started.next.heading': 'Πού να πάτε μετά',
+  'help.article.getting-started.next.trips.label': 'Τα ταξίδια σας',
+  'help.article.getting-started.next.trips.description':
+    'Δείτε όλα τα ταξίδια ή ξεκινήστε ένα νέο.',
+  'help.article.getting-started.next.settings.label': 'Ρυθμίσεις',
+  'help.article.getting-started.next.settings.description':
+    'Το προφίλ σας, η γλώσσα, η εμφάνιση και οι ειδοποιήσεις.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

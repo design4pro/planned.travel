@@ -757,6 +757,73 @@ const messages = {
   'taxonomy.colourInvalid': '請輸入十六進位色彩，例如#3b82f6。',
   'taxonomy.categoryRemoved':
     '此分類已刪除。請選擇其他分類或將地點保持未分類。',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': '使用手冊',
+  'help.eyebrow': '使用手冊',
+  'help.title': '如何使用 planned.travel',
+  'help.description': '用簡單的話說明各個畫面如何搭配。',
+  'help.search.label': '依標題尋找文章',
+  'help.search.placeholder': '依標題搜尋',
+  'help.search.count': { other: '{count} 篇文章' },
+  'help.search.clear': '清除搜尋',
+  'help.empty.title': '沒有符合的內容',
+  'help.empty.body': '換個更短的詞試試，或清除搜尋查看所有文章。',
+  'help.contents': '目錄',
+  'help.contents.label': '使用手冊目錄',
+  'help.next': '下一篇：{title}',
+  'help.anchor.copy': '複製「{section}」的連結',
+  'help.anchor.copied': '已複製連結',
+  'help.anchor.failed': '沒能複製連結。網址列現在指向這一節。',
+  'help.notFound.title': '這篇文章不存在',
+  'help.notFound.body': '連結可能已過時或打錯了。使用手冊裡有最新的文章清單。',
+  'help.notFound.back': '返回使用手冊',
+  'help.error': '使用手冊沒能載入',
+  'help.article.getting-started.title': '新手上路',
+  'help.article.getting-started.summary':
+    '你的工作區、第一趟行程，以及各項功能在哪裡。',
+  'help.article.getting-started.intro':
+    'planned.travel 把一趟行程集中在一處：日程、訂位、行李和開銷。',
+  'help.article.getting-started.workspace.heading': '你的工作區和行程',
+  'help.article.getting-started.workspace.body':
+    '你規劃的一切都放在工作區裡，每趟行程只屬於一個工作區。新行程在變更能見範圍之前，只有行程成員看得到。',
+  'help.article.getting-started.workspace.switch':
+    '你一次在一個工作區裡操作。帳號選單列出你加入的工作區，你可以在它們之間切換，或建立新的。',
+  'help.article.getting-started.trip.heading': '開始一趟行程',
+  'help.article.getting-started.trip.open.title': '打開你的行程',
+  'help.article.getting-started.trip.open.detail':
+    '在導覽列選擇「我的行程」，再選擇「全部行程」。如果你還沒有行程，第一個畫面會引導你開始一趟。',
+  'help.article.getting-started.trip.new.title': '選擇「新增行程」',
+  'help.article.getting-started.trip.new.detail':
+    '幫行程取個名字。只需要這一項：目的地、日期和預算貨幣都可以之後再填。',
+  'help.article.getting-started.trip.create.title': '建立行程',
+  'help.article.getting-started.trip.create.detail':
+    '選擇「建立行程」。如果填了日期，系統會依此產生逐日的規劃。',
+  'help.article.getting-started.trip.undated.title': '還沒決定日期？',
+  'help.article.getting-started.trip.undated.body':
+    '沒有日期的行程一樣有依序編號的天數，所以不必先預訂任何東西就能開始規劃。',
+  'help.article.getting-started.around.heading': '熟悉介面',
+  'help.article.getting-started.around.body':
+    '導覽列一直有四個區塊，寬螢幕時在上方，手機上在下方：',
+  'help.article.getting-started.around.trips':
+    '我的行程：即將出發的行程，以及你正在規劃的所有行程。',
+  'help.article.getting-started.around.vacay':
+    '休假：你不在的日子，和其他人的日子對照著看。',
+  'help.article.getting-started.around.atlas':
+    '世界地圖：標出你去過的國家和地區。',
+  'help.article.getting-started.around.journey':
+    '旅行日誌：根據你的行程做成的旅行紀錄。',
+  'help.article.getting-started.around.tabs':
+    '進入行程後，有這些分頁：規劃、交通、訂位、清單、花費、檔案和協作。',
+  'help.article.getting-started.around.menu':
+    '點頭像打開帳號選單，裡面有「設定」、「方案與帳務」和這本使用手冊。',
+  'help.article.getting-started.next.heading': '接下來看什麼',
+  'help.article.getting-started.next.trips.label': '你的行程',
+  'help.article.getting-started.next.trips.description':
+    '查看所有行程，或開始一趟新的。',
+  'help.article.getting-started.next.settings.label': '設定',
+  'help.article.getting-started.next.settings.description':
+    '你的個人檔案、語言、外觀和通知。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

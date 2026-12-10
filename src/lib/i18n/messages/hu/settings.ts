@@ -903,6 +903,82 @@ const messages = {
   'taxonomy.colourInvalid': 'Adj meg egy hexadecimális színt, például #3b82f6.',
   'taxonomy.categoryRemoved':
     'Ezt a kategóriát eltávolították. Válassz másikat, vagy hagyd a helyet kategória nélkül.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Kézikönyv',
+  'help.eyebrow': 'Kézikönyv',
+  'help.title': 'A planned.travel használata',
+  'help.description':
+    'Hogyan kapcsolódnak egymáshoz a képernyők, egyszerű szavakkal.',
+  'help.search.label': 'Cikk keresése cím alapján',
+  'help.search.placeholder': 'Keresés cím szerint',
+  'help.search.count': {
+    one: '{count} cikk',
+    other: '{count} cikk',
+  },
+  'help.search.clear': 'Keresés törlése',
+  'help.empty.title': 'Nincs találat',
+  'help.empty.body':
+    'Próbálkozz rövidebb szóval, vagy töröld a keresést, hogy minden cikket láss.',
+  'help.contents': 'Tartalom',
+  'help.contents.label': 'A kézikönyv tartalma',
+  'help.next': 'Következő: {title}',
+  'help.anchor.copy': 'Hivatkozás másolása ehhez: {section}',
+  'help.anchor.copied': 'Hivatkozás másolva',
+  'help.anchor.failed':
+    'A hivatkozást nem sikerült másolni. A címsor most erre a szakaszra mutat.',
+  'help.notFound.title': 'Ez a cikk nem létezik',
+  'help.notFound.body':
+    'A hivatkozás lehet régi vagy elgépelt. Az aktuális lista a kézikönyvben található.',
+  'help.notFound.back': 'Vissza a kézikönyvhöz',
+  'help.error': 'A kézikönyv nem töltődött be',
+  'help.article.getting-started.title': 'Első lépések',
+  'help.article.getting-started.summary':
+    'A munkaterületed, az első utazásod és hogy mit hol találsz.',
+  'help.article.getting-started.intro':
+    'A planned.travel egy helyen tartja az utazást: a napokat, a foglalásokat, a csomagolást és a pénzt.',
+  'help.article.getting-started.workspace.heading':
+    'A munkaterületed és az utazásaid',
+  'help.article.getting-started.workspace.body':
+    'Minden, amit tervezel, egy munkaterületen van, és minden utazás pontosan egyhez tartozik. Egy új utazást csak a tagjai látnak, amíg a láthatóságát meg nem változtatják.',
+  'help.article.getting-started.workspace.switch':
+    'Egyszerre egy munkaterületen dolgozol. A fiókmenü felsorolja azokat, amelyeknek tagja vagy, így válthatsz közöttük, vagy létrehozhatsz egy újat.',
+  'help.article.getting-started.trip.heading': 'Utazás indítása',
+  'help.article.getting-started.trip.open.title': 'Nyisd meg az utazásaidat',
+  'help.article.getting-started.trip.open.detail':
+    'Válaszd a navigációban az Utazásaim, majd az Összes utazás lehetőséget. Ha még nincs utazásod, az első képernyő felajánlja, hogy indíts egyet.',
+  'help.article.getting-started.trip.new.title':
+    'Válaszd az Új utazás lehetőséget',
+  'help.article.getting-started.trip.new.detail':
+    'Adj nevet az utazásnak. Ennyi elég: az úti cél, a dátumok és a költségvetés pénzneme ráér.',
+  'help.article.getting-started.trip.create.title': 'Hozd létre az utazást',
+  'help.article.getting-started.trip.create.detail':
+    'Válaszd az Utazás létrehozása gombot. Ha megadtál dátumokat, ezekből épül fel a napokra bontott terv.',
+  'help.article.getting-started.trip.undated.title': 'Még nincsenek dátumok?',
+  'help.article.getting-started.trip.undated.body':
+    'A dátum nélküli utazásnak is vannak számozott napjai, így már azelőtt tervezhetsz, hogy bármit lefoglalnál.',
+  'help.article.getting-started.around.heading': 'Eligazodás',
+  'help.article.getting-started.around.body':
+    'Négy szakasz mindig ott van a navigációban: széles képernyőn felül, telefonon alul:',
+  'help.article.getting-started.around.trips':
+    'Utazásaim: ami hamarosan következik, és minden utazás, amelyet tervezel.',
+  'help.article.getting-started.around.vacay':
+    'Szabadság: a napok, amikor távol vagy, mindenki más napjai mellett.',
+  'help.article.getting-started.around.atlas':
+    'Atlasz: térkép azokról az országokról, ahol már jártál.',
+  'help.article.getting-started.around.journey':
+    'Napló: az utazásaidból készülő útinapló.',
+  'help.article.getting-started.around.tabs':
+    'Egy utazáson belül ezek a fülek vannak: Terv, Közlekedés, Foglalás, Listák, Költségek, Fájlok és Csapat.',
+  'help.article.getting-started.around.menu':
+    'A profilképed mögötti fiókmenüben találod a Beállítások, valamint a Csomag és számlázás menüpontot, és ezt a kézikönyvet.',
+  'help.article.getting-started.next.heading': 'Merre tovább',
+  'help.article.getting-started.next.trips.label': 'Az utazásaid',
+  'help.article.getting-started.next.trips.description':
+    'Nézd meg az összes utazást, vagy indíts újat.',
+  'help.article.getting-started.next.settings.label': 'Beállítások',
+  'help.article.getting-started.next.settings.description':
+    'A profilod, a nyelv, a megjelenés és az értesítések.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -897,6 +897,77 @@ const messages = {
   'taxonomy.colourInvalid': 'Ange en hexadecimal färg, till exempel #3b82f6.',
   'taxonomy.categoryRemoved':
     'Den här kategorin har tagits bort. Välj en annan eller lämna platsen utan kategori.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Handbok',
+  'help.eyebrow': 'Handbok',
+  'help.title': 'Så använder du planned.travel',
+  'help.description': 'Hur skärmarna hänger ihop, enkelt förklarat.',
+  'help.search.label': 'Hitta en artikel efter rubrik',
+  'help.search.placeholder': 'Sök på rubrik',
+  'help.search.count': { one: '{count} artikel', other: '{count} artiklar' },
+  'help.search.clear': 'Rensa sökningen',
+  'help.empty.title': 'Inget matchar',
+  'help.empty.body':
+    'Prova ett kortare ord eller rensa sökningen för att se alla artiklar.',
+  'help.contents': 'Innehåll',
+  'help.contents.label': 'Handbokens innehåll',
+  'help.next': 'Nästa: {title}',
+  'help.anchor.copy': 'Kopiera länken till {section}',
+  'help.anchor.copied': 'Länken kopierades',
+  'help.anchor.failed':
+    'Länken kunde inte kopieras. Adressfältet pekar nu på det här avsnittet.',
+  'help.notFound.title': 'Artikeln finns inte',
+  'help.notFound.body':
+    'Länken kan vara gammal eller felskriven. Den aktuella listan finns i handboken.',
+  'help.notFound.back': 'Tillbaka till handboken',
+  'help.error': 'Handboken lästes inte in',
+  'help.article.getting-started.title': 'Kom igång',
+  'help.article.getting-started.summary':
+    'Din arbetsyta, din första resa och var allt finns.',
+  'help.article.getting-started.intro':
+    'planned.travel samlar en resa på ett ställe: dagarna, bokningarna, packningen och pengarna.',
+  'help.article.getting-started.workspace.heading':
+    'Din arbetsyta och dina resor',
+  'help.article.getting-started.workspace.body':
+    'Allt du planerar finns i en arbetsyta, och varje resa hör till exakt en. En ny resa är privat för sina deltagare tills synligheten ändras.',
+  'help.article.getting-started.workspace.switch':
+    'Du arbetar i en arbetsyta åt gången. Kontomenyn visar dem du är med i, så att du kan växla mellan dem eller skapa en ny.',
+  'help.article.getting-started.trip.heading': 'Börja en resa',
+  'help.article.getting-started.trip.open.title': 'Öppna dina resor',
+  'help.article.getting-started.trip.open.detail':
+    'Välj Mina resor i navigeringen och sedan Alla resor. Om du inte har några resor ännu kan du starta en direkt från den första skärmen.',
+  'help.article.getting-started.trip.new.title': 'Välj Ny resa',
+  'help.article.getting-started.trip.new.detail':
+    'Ge resan ett namn. Mer behövs inte: resmål, datum och budgetvaluta kan vänta.',
+  'help.article.getting-started.trip.create.title': 'Skapa resan',
+  'help.article.getting-started.trip.create.detail':
+    'Välj Skapa resa. Om du har angett datum byggs resans dagsplan utifrån dem.',
+  'help.article.getting-started.trip.undated.title': 'Inga datum ännu?',
+  'help.article.getting-started.trip.undated.body':
+    'En resa utan datum har ändå numrerade dagar, så du kan börja planera innan du bokar något.',
+  'help.article.getting-started.around.heading': 'Hitta rätt',
+  'help.article.getting-started.around.body':
+    'Fyra avsnitt finns alltid i navigeringen, överst på en bred skärm och längst ned på en telefon:',
+  'help.article.getting-started.around.trips':
+    'Mina resor: det som närmar sig och alla resor du planerar.',
+  'help.article.getting-started.around.vacay':
+    'Semester: dagarna du är borta, jämförda med alla andras.',
+  'help.article.getting-started.around.atlas':
+    'Världskarta: en karta över länderna du har besökt.',
+  'help.article.getting-started.around.journey':
+    'Dagbok: en resedagbok skapad från dina resor.',
+  'help.article.getting-started.around.tabs':
+    'Inne i en resa finns flikarna Dagsplan, Transporter, Boka, Listor, Kostnader, Filer och Samarbete.',
+  'help.article.getting-started.around.menu':
+    'Kontomenyn, bakom din bild, innehåller Inställningar, Abonnemang och betalning och den här handboken.',
+  'help.article.getting-started.next.heading': 'Gå vidare',
+  'help.article.getting-started.next.trips.label': 'Dina resor',
+  'help.article.getting-started.next.trips.description':
+    'Se alla resor eller starta en ny.',
+  'help.article.getting-started.next.settings.label': 'Inställningar',
+  'help.article.getting-started.next.settings.description':
+    'Din profil, språk, utseende och aviseringar.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

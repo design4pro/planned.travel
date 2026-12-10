@@ -921,6 +921,82 @@ const messages = {
   'taxonomy.colourInvalid': 'Introdueix un color hexadecimal, com ara #3b82f6.',
   'taxonomy.categoryRemoved':
     'Aquesta categoria s’ha suprimit. Tria’n una altra o deixa el lloc sense categoria.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Guia',
+  'help.eyebrow': 'Guia',
+  'help.title': 'Com fer servir planned.travel',
+  'help.description':
+    'Com encaixen les pantalles, explicat amb paraules senzilles.',
+  'help.search.label': 'Cerca un article pel títol',
+  'help.search.placeholder': 'Cerca per títol',
+  'help.search.count': {
+    one: '{count} article trobat',
+    many: '{count} d’articles trobats',
+    other: '{count} articles trobats',
+  },
+  'help.search.clear': 'Esborra la cerca',
+  'help.empty.title': 'No hi ha res que hi coincideixi',
+  'help.empty.body':
+    'Prova una paraula més curta o esborra la cerca per veure tots els articles.',
+  'help.contents': 'Contingut',
+  'help.contents.label': 'Contingut de la guia',
+  'help.next': 'Següent: {title}',
+  'help.anchor.copy': 'Copia l’enllaç a {section}',
+  'help.anchor.copied': 'Enllaç copiat',
+  'help.anchor.failed':
+    'No s’ha pogut copiar l’enllaç. La barra d’adreces ara apunta a aquesta secció.',
+  'help.notFound.title': 'Aquest article no existeix',
+  'help.notFound.body':
+    'Pot ser que l’enllaç sigui antic o estigui mal escrit. A la guia hi ha la llista actual.',
+  'help.notFound.back': 'Torna a la guia',
+  'help.error': 'No s’ha pogut carregar la guia',
+  'help.article.getting-started.title': 'Primers passos',
+  'help.article.getting-started.summary':
+    'El teu espai, el teu primer viatge i on és cada cosa.',
+  'help.article.getting-started.intro':
+    'planned.travel reuneix un viatge en un sol lloc: els dies, les reserves, l’equipatge i els diners.',
+  'help.article.getting-started.workspace.heading':
+    'El teu espai i els teus viatges',
+  'help.article.getting-started.workspace.body':
+    'Tot el que planifiques viu en un espai, i cada viatge pertany exactament a un. Un viatge nou és privat per als seus membres fins que se’n canvia la visibilitat.',
+  'help.article.getting-started.workspace.switch':
+    'Treballes en un espai cada vegada. El menú del compte mostra els espais on ets, perquè puguis canviar d’un a l’altre o crear-ne un altre.',
+  'help.article.getting-started.trip.heading': 'Començar un viatge',
+  'help.article.getting-started.trip.open.title': 'Obre els teus viatges',
+  'help.article.getting-started.trip.open.detail':
+    'Tria Els meus viatges a la navegació i després Tots els viatges. Si encara no tens cap viatge, la primera pantalla t’ofereix començar-ne un.',
+  'help.article.getting-started.trip.new.title': 'Tria Viatge nou',
+  'help.article.getting-started.trip.new.detail':
+    'Posa un nom al viatge. No cal res més: la destinació, les dates i la moneda del pressupost poden esperar.',
+  'help.article.getting-started.trip.create.title': 'Crea el viatge',
+  'help.article.getting-started.trip.create.detail':
+    'Tria Crea el viatge. Si has introduït dates, serveixen per crear l’itinerari dia a dia.',
+  'help.article.getting-started.trip.undated.title': 'Encara no tens dates?',
+  'help.article.getting-started.trip.undated.body':
+    'Un viatge sense dates també té dies numerats, així que pots començar a planificar abans de reservar res.',
+  'help.article.getting-started.around.heading': 'Com orientar-te',
+  'help.article.getting-started.around.body':
+    'A la navegació sempre hi ha quatre seccions, a dalt en una pantalla ampla i a baix en un telèfon:',
+  'help.article.getting-started.around.trips':
+    'Els meus viatges: el que s’acosta i tots els viatges que estàs planificant.',
+  'help.article.getting-started.around.vacay':
+    'Vacances: els dies que ets fora, al costat dels de tothom.',
+  'help.article.getting-started.around.atlas':
+    'Mapa del món: un mapa dels països on has estat.',
+  'help.article.getting-started.around.journey':
+    'Diari: un diari de viatge fet a partir dels teus viatges.',
+  'help.article.getting-started.around.tabs':
+    'Dins d’un viatge, les pestanyes són Itinerari, Trajectes, Reserves, Llistes, Despeses, Fitxers i Grup.',
+  'help.article.getting-started.around.menu':
+    'El menú del compte, darrere la teva foto, conté Configuració, Pla i facturació i aquesta guia.',
+  'help.article.getting-started.next.heading': 'On pots anar ara',
+  'help.article.getting-started.next.trips.label': 'Els teus viatges',
+  'help.article.getting-started.next.trips.description':
+    'Consulta tots els viatges o comença’n un de nou.',
+  'help.article.getting-started.next.settings.label': 'Configuració',
+  'help.article.getting-started.next.settings.description':
+    'El teu perfil, l’idioma, l’aparença i les notificacions.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

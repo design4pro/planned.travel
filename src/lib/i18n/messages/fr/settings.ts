@@ -926,6 +926,81 @@ const messages = {
     'Saisissez une couleur hexadécimale, par exemple #3b82f6.',
   'taxonomy.categoryRemoved':
     'Cette catégorie a été supprimée. Choisissez-en une autre ou laissez le lieu sans catégorie.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Guide',
+  'help.eyebrow': 'Guide',
+  'help.title': 'Utiliser planned.travel',
+  'help.description': 'Comment les écrans s’articulent, expliqué simplement.',
+  'help.search.label': 'Trouver un article par son titre',
+  'help.search.placeholder': 'Rechercher par titre',
+  'help.search.count': {
+    one: '{count} article trouvé',
+    many: '{count} d’articles trouvés',
+    other: '{count} articles trouvés',
+  },
+  'help.search.clear': 'Effacer la recherche',
+  'help.empty.title': 'Aucun résultat',
+  'help.empty.body':
+    'Essayez un mot plus court ou effacez la recherche pour voir tous les articles.',
+  'help.contents': 'Sommaire',
+  'help.contents.label': 'Sommaire du guide',
+  'help.next': 'Suivant : {title}',
+  'help.anchor.copy': 'Copier le lien vers {section}',
+  'help.anchor.copied': 'Lien copié',
+  'help.anchor.failed':
+    'Impossible de copier le lien. La barre d’adresse pointe maintenant vers cette section.',
+  'help.notFound.title': 'Cet article n’existe pas',
+  'help.notFound.body':
+    'Le lien est peut-être ancien ou mal saisi. La liste à jour se trouve dans le guide.',
+  'help.notFound.back': 'Retour au guide',
+  'help.error': 'Le guide ne s’est pas chargé',
+  'help.article.getting-started.title': 'Premiers pas',
+  'help.article.getting-started.summary':
+    'Votre espace, votre premier voyage et où tout se trouve.',
+  'help.article.getting-started.intro':
+    'planned.travel réunit un voyage au même endroit : les jours, les réservations, les bagages et l’argent.',
+  'help.article.getting-started.workspace.heading':
+    'Votre espace et vos voyages',
+  'help.article.getting-started.workspace.body':
+    'Tout ce que vous préparez se trouve dans un espace, et chaque voyage appartient à un seul d’entre eux. Un nouveau voyage reste privé, réservé à ses membres, tant que sa visibilité n’est pas modifiée.',
+  'help.article.getting-started.workspace.switch':
+    'Vous travaillez dans un espace à la fois. Le menu du compte liste ceux dont vous faites partie, pour passer de l’un à l’autre ou en créer un.',
+  'help.article.getting-started.trip.heading': 'Commencer un voyage',
+  'help.article.getting-started.trip.open.title': 'Ouvrez vos voyages',
+  'help.article.getting-started.trip.open.detail':
+    'Choisissez Mes voyages dans la navigation, puis Tous les voyages. Si vous n’avez pas encore de voyage, le premier écran vous propose d’en commencer un.',
+  'help.article.getting-started.trip.new.title': 'Choisissez Nouveau voyage',
+  'help.article.getting-started.trip.new.detail':
+    'Donnez un nom au voyage. C’est tout ce qu’il faut : la destination, les dates et la devise du budget peuvent attendre.',
+  'help.article.getting-started.trip.create.title': 'Créez le voyage',
+  'help.article.getting-started.trip.create.detail':
+    'Choisissez Créer le voyage. Si vous avez saisi des dates, elles servent à construire son programme jour par jour.',
+  'help.article.getting-started.trip.undated.title': 'Pas encore de dates ?',
+  'help.article.getting-started.trip.undated.body':
+    'Un voyage sans dates a quand même des jours numérotés : vous pouvez commencer à le préparer avant de réserver quoi que ce soit.',
+  'help.article.getting-started.around.heading': 'Se repérer',
+  'help.article.getting-started.around.body':
+    'Quatre sections sont toujours présentes dans la navigation, en haut d’un grand écran et en bas d’un téléphone :',
+  'help.article.getting-started.around.trips':
+    'Mes voyages : ce qui approche et tous les voyages que vous préparez.',
+  'help.article.getting-started.around.vacay':
+    'Vacances : les jours où vous êtes absent, à côté de ceux des autres.',
+  'help.article.getting-started.around.atlas':
+    'Carte du monde : une carte des pays où vous êtes allé.',
+  'help.article.getting-started.around.journey':
+    'Journal : un carnet de voyage composé à partir de vos voyages.',
+  'help.article.getting-started.around.tabs':
+    'Dans un voyage, les onglets sont Programme, Trajets, Réservations, Listes, Dépenses, Fichiers et Groupe.',
+  'help.article.getting-started.around.menu':
+    'Le menu du compte, derrière votre photo, contient Réglages, Formule et facturation et ce guide.',
+  'help.article.getting-started.next.heading': 'Et ensuite',
+  'help.article.getting-started.next.trips.label': 'Vos voyages',
+  'help.article.getting-started.next.trips.description':
+    'Voir tous les voyages ou en commencer un nouveau.',
+  'help.article.getting-started.next.settings.label': 'Réglages',
+  'help.article.getting-started.next.settings.description':
+    'Votre profil, la langue, l’apparence et les notifications.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

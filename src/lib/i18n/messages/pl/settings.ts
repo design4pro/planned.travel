@@ -934,6 +934,82 @@ const messages = {
   'taxonomy.colourInvalid': 'Wpisz kolor szesnastkowy, np. #3b82f6.',
   'taxonomy.categoryRemoved':
     'Ta kategoria została usunięta. Wybierz inną lub pozostaw miejsce bez kategorii.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Poradnik',
+  'help.eyebrow': 'Poradnik',
+  'help.title': 'Jak korzystać z planned.travel',
+  'help.description': 'Jak łączą się ze sobą ekrany, prostymi słowami.',
+  'help.search.label': 'Znajdź artykuł po tytule',
+  'help.search.placeholder': 'Szukaj po tytule',
+  'help.search.count': {
+    one: '{count} artykuł',
+    few: '{count} artykuły',
+    many: '{count} artykułów',
+    other: '{count} artykułu',
+  },
+  'help.search.clear': 'Wyczyść wyszukiwanie',
+  'help.empty.title': 'Nic nie pasuje',
+  'help.empty.body':
+    'Spróbuj krótszego słowa albo wyczyść wyszukiwanie, aby zobaczyć wszystkie artykuły.',
+  'help.contents': 'Spis treści',
+  'help.contents.label': 'Spis treści poradnika',
+  'help.next': 'Dalej: {title}',
+  'help.anchor.copy': 'Kopiuj link do sekcji {section}',
+  'help.anchor.copied': 'Skopiowano link',
+  'help.anchor.failed':
+    'Nie udało się skopiować linku. Pasek adresu wskazuje teraz tę sekcję.',
+  'help.notFound.title': 'Nie ma takiego artykułu',
+  'help.notFound.body':
+    'Link może być stary albo błędnie wpisany. Aktualna lista jest w poradniku.',
+  'help.notFound.back': 'Wróć do poradnika',
+  'help.error': 'Nie udało się wczytać poradnika',
+  'help.article.getting-started.title': 'Pierwsze kroki',
+  'help.article.getting-started.summary':
+    'Twoja przestrzeń, pierwszy wyjazd i gdzie co znaleźć.',
+  'help.article.getting-started.intro':
+    'planned.travel trzyma cały wyjazd w jednym miejscu: dni, rezerwacje, pakowanie i pieniądze.',
+  'help.article.getting-started.workspace.heading':
+    'Twoja przestrzeń i wyjazdy',
+  'help.article.getting-started.workspace.body':
+    'Wszystko, co planujesz, znajduje się w przestrzeni, a każdy wyjazd należy do dokładnie jednej. Nowy wyjazd widzą tylko jego członkowie, dopóki nie zmieni się jego widoczności.',
+  'help.article.getting-started.workspace.switch':
+    'Pracujesz w jednej przestrzeni naraz. Menu konta pokazuje te, do których należysz, więc możesz się między nimi przełączać albo utworzyć kolejną.',
+  'help.article.getting-started.trip.heading': 'Rozpoczynanie wyjazdu',
+  'help.article.getting-started.trip.open.title': 'Otwórz swoje wyjazdy',
+  'help.article.getting-started.trip.open.detail':
+    'Wybierz w nawigacji Moje wyjazdy, a potem Wszystkie wyjazdy. Jeśli nie masz jeszcze wyjazdów, pierwszy ekran zaproponuje rozpoczęcie.',
+  'help.article.getting-started.trip.new.title': 'Wybierz Nowy wyjazd',
+  'help.article.getting-started.trip.new.detail':
+    'Nadaj wyjazdowi nazwę. To wystarczy: cel, daty i waluta budżetu mogą poczekać.',
+  'help.article.getting-started.trip.create.title': 'Utwórz wyjazd',
+  'help.article.getting-started.trip.create.detail':
+    'Wybierz Utwórz wyjazd. Jeśli podasz daty, na ich podstawie powstanie plan dzień po dniu.',
+  'help.article.getting-started.trip.undated.title': 'Nie masz jeszcze dat?',
+  'help.article.getting-started.trip.undated.body':
+    'Wyjazd bez dat i tak ma ponumerowane dni, więc możesz zacząć planować, zanim cokolwiek zarezerwujesz.',
+  'help.article.getting-started.around.heading': 'Jak się poruszać',
+  'help.article.getting-started.around.body':
+    'Cztery sekcje są zawsze w nawigacji: na szerokim ekranie u góry, a na telefonie na dole:',
+  'help.article.getting-started.around.trips':
+    'Moje wyjazdy: to, co przed tobą, i wszystkie wyjazdy, które planujesz.',
+  'help.article.getting-started.around.vacay':
+    'Urlopy: dni, kiedy cię nie ma, zestawione z dniami innych osób.',
+  'help.article.getting-started.around.atlas':
+    'Mapa świata: mapa krajów, w których udało ci się być.',
+  'help.article.getting-started.around.journey':
+    'Dziennik: dziennik podróży tworzony z twoich wyjazdów.',
+  'help.article.getting-started.around.tabs':
+    'Wewnątrz wyjazdu są karty Plan dnia, Transport, Rezerwacje, Listy, Koszty, Pliki i Współpraca.',
+  'help.article.getting-started.around.menu':
+    'Menu konta, pod twoim zdjęciem, zawiera Ustawienia, Plan i płatności oraz ten poradnik.',
+  'help.article.getting-started.next.heading': 'Co dalej',
+  'help.article.getting-started.next.trips.label': 'Twoje wyjazdy',
+  'help.article.getting-started.next.trips.description':
+    'Zobacz wszystkie wyjazdy albo zacznij nowy.',
+  'help.article.getting-started.next.settings.label': 'Ustawienia',
+  'help.article.getting-started.next.settings.description':
+    'Twój profil, język, wygląd i powiadomienia.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

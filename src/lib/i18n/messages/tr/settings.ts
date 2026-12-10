@@ -891,6 +891,77 @@ const messages = {
   'taxonomy.colourInvalid': '#3b82f6 gibi onaltılık bir renk girin.',
   'taxonomy.categoryRemoved':
     'Bu kategori kaldırıldı. Başka bir kategori seçin veya yeri kategorisiz bırakın.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'El kitabı',
+  'help.eyebrow': 'El kitabı',
+  'help.title': 'planned.travel kullanımı',
+  'help.description': 'Ekranların birbirine nasıl bağlandığı, sade bir dille.',
+  'help.search.label': 'Başlığa göre makale bul',
+  'help.search.placeholder': 'Başlığa göre ara',
+  'help.search.count': { one: '{count} makale', other: '{count} makale' },
+  'help.search.clear': 'Aramayı temizle',
+  'help.empty.title': 'Eşleşen bir şey yok',
+  'help.empty.body':
+    'Daha kısa bir sözcük deneyin veya tüm makaleleri görmek için aramayı temizleyin.',
+  'help.contents': 'İçindekiler',
+  'help.contents.label': 'El kitabının içindekiler listesi',
+  'help.next': 'Sıradaki: {title}',
+  'help.anchor.copy': '{section} bölümünün bağlantısını kopyala',
+  'help.anchor.copied': 'Bağlantı kopyalandı',
+  'help.anchor.failed':
+    'Bağlantı kopyalanamadı. Adres çubuğu artık bu bölümü gösteriyor.',
+  'help.notFound.title': 'Böyle bir makale yok',
+  'help.notFound.body':
+    'Bağlantı eski veya yanlış yazılmış olabilir. Güncel liste el kitabında.',
+  'help.notFound.back': 'El kitabına dön',
+  'help.error': 'El kitabı yüklenemedi',
+  'help.article.getting-started.title': 'Başlarken',
+  'help.article.getting-started.summary':
+    'Çalışma alanınız, ilk geziniz ve her şeyin yeri.',
+  'help.article.getting-started.intro':
+    'planned.travel bir geziyi tek yerde tutar: günler, rezervasyonlar, bavul hazırlığı ve para.',
+  'help.article.getting-started.workspace.heading':
+    'Çalışma alanınız ve gezileriniz',
+  'help.article.getting-started.workspace.body':
+    'Planladığınız her şey bir çalışma alanında durur ve her gezi yalnızca bir alana aittir. Yeni bir gezi, görünürlüğü değiştirilene kadar yalnızca üyelerine açıktır.',
+  'help.article.getting-started.workspace.switch':
+    'Aynı anda tek bir çalışma alanında çalışırsınız. Hesap menüsü üyesi olduklarınızı listeler; aralarında geçiş yapabilir veya yenisini oluşturabilirsiniz.',
+  'help.article.getting-started.trip.heading': 'Gezi başlatma',
+  'help.article.getting-started.trip.open.title': 'Gezilerinizi açın',
+  'help.article.getting-started.trip.open.detail':
+    'Gezinme çubuğunda Gezilerim’i, ardından Tüm geziler’i seçin. Henüz geziniz yoksa ilk ekran bir gezi başlatmanızı önerir.',
+  'help.article.getting-started.trip.new.title': 'Yeni gezi’yi seçin',
+  'help.article.getting-started.trip.new.detail':
+    'Geziye bir ad verin. Gereken yalnızca bu: varış yeri, tarihler ve bütçe para birimi sonraya kalabilir.',
+  'help.article.getting-started.trip.create.title': 'Geziyi oluşturun',
+  'help.article.getting-started.trip.create.detail':
+    'Gezi oluştur’u seçin. Tarih girdiyseniz gün gün program bu tarihlere göre hazırlanır.',
+  'help.article.getting-started.trip.undated.title': 'Henüz tarih yok mu?',
+  'help.article.getting-started.trip.undated.body':
+    'Tarihsiz bir gezide de numaralı günler vardır, böylece hiçbir şey ayırtmadan planlamaya başlayabilirsiniz.',
+  'help.article.getting-started.around.heading': 'Yolunuzu bulma',
+  'help.article.getting-started.around.body':
+    'Dört bölüm gezinme çubuğunda her zaman bulunur; geniş ekranda üstte, telefonda altta:',
+  'help.article.getting-started.around.trips':
+    'Gezilerim: yaklaşanlar ve planladığınız tüm geziler.',
+  'help.article.getting-started.around.vacay':
+    'Tatil: uzakta olduğunuz günler, herkesinkilerle yan yana.',
+  'help.article.getting-started.around.atlas':
+    'Dünya haritası: gittiğiniz ülkelerin haritası.',
+  'help.article.getting-started.around.journey':
+    'Günlük: gezilerinizden oluşan bir seyahat günlüğü.',
+  'help.article.getting-started.around.tabs':
+    'Bir gezinin içindeki sekmeler: Program, Ulaşım, Rezervasyon, Listeler, Masraflar, Dosyalar ve Ekip.',
+  'help.article.getting-started.around.menu':
+    'Resminize tıklayınca açılan hesap menüsünde Ayarlar, Paket ve ödeme ile bu el kitabı bulunur.',
+  'help.article.getting-started.next.heading': 'Sırada ne var',
+  'help.article.getting-started.next.trips.label': 'Gezileriniz',
+  'help.article.getting-started.next.trips.description':
+    'Tüm gezileri görün veya yeni bir tane başlatın.',
+  'help.article.getting-started.next.settings.label': 'Ayarlar',
+  'help.article.getting-started.next.settings.description':
+    'Profiliniz, dil, görünüm ve bildirimler.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

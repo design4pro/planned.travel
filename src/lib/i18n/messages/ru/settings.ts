@@ -930,6 +930,82 @@ const messages = {
   'taxonomy.colourInvalid': 'Введите шестнадцатеричный цвет, например #3b82f6.',
   'taxonomy.categoryRemoved':
     'Эта категория удалена. Выберите другую или оставьте место без категории.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Справочник',
+  'help.eyebrow': 'Справочник',
+  'help.title': 'Как пользоваться planned.travel',
+  'help.description': 'Простыми словами о том, как экраны связаны между собой.',
+  'help.search.label': 'Найти статью по названию',
+  'help.search.placeholder': 'Поиск по названию',
+  'help.search.count': {
+    one: '{count} статья',
+    few: '{count} статьи',
+    many: '{count} статей',
+    other: '{count} статьи',
+  },
+  'help.search.clear': 'Очистить поиск',
+  'help.empty.title': 'Ничего не нашлось',
+  'help.empty.body':
+    'Попробуйте слово покороче или очистите поиск, чтобы увидеть все статьи.',
+  'help.contents': 'Содержание',
+  'help.contents.label': 'Содержание справочника',
+  'help.next': 'Далее: {title}',
+  'help.anchor.copy': 'Скопировать ссылку на раздел «{section}»',
+  'help.anchor.copied': 'Ссылка скопирована',
+  'help.anchor.failed':
+    'Не удалось скопировать ссылку. Адресная строка теперь указывает на этот раздел.',
+  'help.notFound.title': 'Такой статьи нет',
+  'help.notFound.body':
+    'Возможно, ссылка устарела или в ней опечатка. Актуальный список есть в справочнике.',
+  'help.notFound.back': 'Назад в справочник',
+  'help.error': 'Справочник не загрузился',
+  'help.article.getting-started.title': 'Первые шаги',
+  'help.article.getting-started.summary':
+    'Ваше пространство, первая поездка и где что находится.',
+  'help.article.getting-started.intro':
+    'planned.travel хранит всю поездку в одном месте: дни, брони, сборы и деньги.',
+  'help.article.getting-started.workspace.heading':
+    'Ваше пространство и поездки',
+  'help.article.getting-started.workspace.body':
+    'Всё, что вы планируете, находится в пространстве, и каждая поездка принадлежит только одному. Новую поездку видят только её участники, пока вы не измените видимость.',
+  'help.article.getting-started.workspace.switch':
+    'Вы работаете в одном пространстве за раз. В меню аккаунта перечислены все ваши пространства: между ними можно переключаться или создать новое.',
+  'help.article.getting-started.trip.heading': 'Как начать поездку',
+  'help.article.getting-started.trip.open.title': 'Откройте свои поездки',
+  'help.article.getting-started.trip.open.detail':
+    'Выберите «Мои поездки» в навигации, затем «Все поездки». Если поездок ещё нет, первый экран предложит начать первую.',
+  'help.article.getting-started.trip.new.title': 'Нажмите «Новая поездка»',
+  'help.article.getting-started.trip.new.detail':
+    'Дайте поездке название. Больше ничего не требуется: направление, даты и валюту бюджета можно указать позже.',
+  'help.article.getting-started.trip.create.title': 'Создайте поездку',
+  'help.article.getting-started.trip.create.detail':
+    'Нажмите «Создать поездку». Если вы указали даты, по ним составится план по дням.',
+  'help.article.getting-started.trip.undated.title': 'Дат пока нет?',
+  'help.article.getting-started.trip.undated.body':
+    'В поездке без дат всё равно есть пронумерованные дни, так что планировать можно ещё до того, как вы что-то забронируете.',
+  'help.article.getting-started.around.heading': 'Где что находится',
+  'help.article.getting-started.around.body':
+    'Четыре раздела всегда есть в навигации: на широком экране сверху, на телефоне снизу:',
+  'help.article.getting-started.around.trips':
+    'Мои поездки: ближайшие планы и все поездки, которые вы готовите.',
+  'help.article.getting-started.around.vacay':
+    'Отпуска: дни вашего отсутствия рядом с днями остальных.',
+  'help.article.getting-started.around.atlas':
+    'Атлас: карта стран, где вы побывали.',
+  'help.article.getting-started.around.journey':
+    'Дневник: путевые записи, составленные из ваших поездок.',
+  'help.article.getting-started.around.tabs':
+    'Внутри поездки есть вкладки «План», «Транспорт», «Брони», «Списки», «Расходы», «Файлы» и «Общение».',
+  'help.article.getting-started.around.menu':
+    'В меню аккаунта, которое открывается по вашему фото, находятся «Настройки», «Тариф и оплата» и этот справочник.',
+  'help.article.getting-started.next.heading': 'Куда дальше',
+  'help.article.getting-started.next.trips.label': 'Ваши поездки',
+  'help.article.getting-started.next.trips.description':
+    'Посмотрите все поездки или начните новую.',
+  'help.article.getting-started.next.settings.label': 'Настройки',
+  'help.article.getting-started.next.settings.description':
+    'Ваш профиль, язык, оформление и уведомления.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

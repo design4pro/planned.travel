@@ -886,6 +886,80 @@ const messages = {
   'taxonomy.colourInvalid': 'Masukkan warna heksadesimal, misalnya #3b82f6.',
   'taxonomy.categoryRemoved':
     'Kategori ini telah dihapus. Pilih kategori lain atau biarkan tempat tanpa kategori.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Buku panduan',
+  'help.eyebrow': 'Buku panduan',
+  'help.title': 'Menggunakan planned.travel',
+  'help.description':
+    'Bagaimana layar-layarnya saling terhubung, dengan bahasa sederhana.',
+  'help.search.label': 'Cari artikel menurut judul',
+  'help.search.placeholder': 'Cari menurut judul',
+  'help.search.count': {
+    other: '{count} artikel',
+  },
+  'help.search.clear': 'Hapus pencarian',
+  'help.empty.title': 'Tidak ada yang cocok',
+  'help.empty.body':
+    'Coba kata yang lebih pendek, atau hapus pencarian untuk melihat semua artikel.',
+  'help.contents': 'Daftar isi',
+  'help.contents.label': 'Daftar isi buku panduan',
+  'help.next': 'Berikutnya: {title}',
+  'help.anchor.copy': 'Salin tautan ke {section}',
+  'help.anchor.copied': 'Tautan disalin',
+  'help.anchor.failed':
+    'Tautan tidak dapat disalin. Bilah alamat sekarang mengarah ke bagian ini.',
+  'help.notFound.title': 'Artikel itu tidak ada',
+  'help.notFound.body':
+    'Tautannya mungkin sudah lama atau salah ketik. Daftar terbaru ada di buku panduan.',
+  'help.notFound.back': 'Kembali ke buku panduan',
+  'help.error': 'Buku panduan tidak berhasil dimuat',
+  'help.article.getting-started.title': 'Memulai',
+  'help.article.getting-started.summary':
+    'Ruang kerja Anda, perjalanan pertama Anda, dan letak semuanya.',
+  'help.article.getting-started.intro':
+    'planned.travel menyimpan perjalanan di satu tempat: hari-harinya, reservasi, barang bawaan, dan uangnya.',
+  'help.article.getting-started.workspace.heading':
+    'Ruang kerja dan perjalanan Anda',
+  'help.article.getting-started.workspace.body':
+    'Semua yang Anda rencanakan berada di ruang kerja, dan setiap perjalanan milik tepat satu ruang kerja. Perjalanan baru hanya terlihat oleh anggotanya sampai visibilitasnya diubah.',
+  'help.article.getting-started.workspace.switch':
+    'Anda bekerja di satu ruang kerja pada satu waktu. Menu akun mencantumkan ruang kerja yang Anda ikuti, jadi Anda bisa berpindah di antaranya atau membuat yang baru.',
+  'help.article.getting-started.trip.heading': 'Memulai perjalanan',
+  'help.article.getting-started.trip.open.title': 'Buka perjalanan Anda',
+  'help.article.getting-started.trip.open.detail':
+    'Pilih Perjalanan saya di navigasi, lalu Semua perjalanan. Jika Anda belum punya perjalanan, layar pertama menawarkan untuk memulainya.',
+  'help.article.getting-started.trip.new.title': 'Pilih Perjalanan baru',
+  'help.article.getting-started.trip.new.detail':
+    'Beri nama perjalanan. Hanya itu yang diperlukan: tujuan, tanggal, dan mata uang anggaran bisa menyusul.',
+  'help.article.getting-started.trip.create.title': 'Buat perjalanannya',
+  'help.article.getting-started.trip.create.detail':
+    'Pilih Buat perjalanan. Jika Anda mengisi tanggal, rencana per harinya disusun dari tanggal tersebut.',
+  'help.article.getting-started.trip.undated.title': 'Belum ada tanggal?',
+  'help.article.getting-started.trip.undated.body':
+    'Perjalanan tanpa tanggal tetap memiliki hari bernomor, jadi Anda bisa mulai merencanakan sebelum memesan apa pun.',
+  'help.article.getting-started.around.heading': 'Mengenal tata letak',
+  'help.article.getting-started.around.body':
+    'Empat bagian selalu ada di navigasi, di bagian atas pada layar lebar dan di bagian bawah pada ponsel:',
+  'help.article.getting-started.around.trips':
+    'Perjalanan saya: apa yang akan datang dan setiap perjalanan yang sedang Anda rencanakan.',
+  'help.article.getting-started.around.vacay':
+    'Liburan: hari-hari saat Anda pergi, disandingkan dengan hari orang lain.',
+  'help.article.getting-started.around.atlas':
+    'Peta dunia: peta negara-negara yang pernah Anda kunjungi.',
+  'help.article.getting-started.around.journey':
+    'Jurnal: catatan perjalanan yang disusun dari perjalanan Anda.',
+  'help.article.getting-started.around.tabs':
+    'Di dalam perjalanan, tabnya adalah Rencana, Transportasi, Pesan, Daftar, Biaya, Berkas, dan Bersama.',
+  'help.article.getting-started.around.menu':
+    'Menu akun, di balik foto Anda, berisi Pengaturan, Paket dan tagihan, serta buku panduan ini.',
+  'help.article.getting-started.next.heading': 'Langkah selanjutnya',
+  'help.article.getting-started.next.trips.label': 'Perjalanan Anda',
+  'help.article.getting-started.next.trips.description':
+    'Lihat semua perjalanan, atau mulai yang baru.',
+  'help.article.getting-started.next.settings.label': 'Pengaturan',
+  'help.article.getting-started.next.settings.description':
+    'Profil, bahasa, tampilan, dan notifikasi Anda.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

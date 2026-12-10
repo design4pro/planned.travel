@@ -921,6 +921,80 @@ const messages = {
   'taxonomy.colourInvalid': 'Gib eine Hex-Farbe ein, etwa #3b82f6.',
   'taxonomy.categoryRemoved':
     'Diese Kategorie wurde entfernt. Wähle eine andere oder lasse den Ort ohne Kategorie.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Handbuch',
+  'help.eyebrow': 'Handbuch',
+  'help.title': 'So nutzt du planned.travel',
+  'help.description': 'Wie die Ansichten zusammenhängen, einfach erklärt.',
+  'help.search.label': 'Artikel nach Titel finden',
+  'help.search.placeholder': 'Nach Titel suchen',
+  'help.search.count': {
+    one: '{count} Artikel gefunden',
+    other: '{count} Artikel gefunden',
+  },
+  'help.search.clear': 'Suche löschen',
+  'help.empty.title': 'Dazu passt nichts',
+  'help.empty.body':
+    'Versuch es mit einem kürzeren Wort oder lösche die Suche, um alle Artikel zu sehen.',
+  'help.contents': 'Inhalt',
+  'help.contents.label': 'Inhalt des Handbuchs',
+  'help.next': 'Weiter: {title}',
+  'help.anchor.copy': 'Link zu {section} kopieren',
+  'help.anchor.copied': 'Link kopiert',
+  'help.anchor.failed':
+    'Der Link konnte nicht kopiert werden. Die Adresszeile zeigt jetzt auf diesen Abschnitt.',
+  'help.notFound.title': 'Diesen Artikel gibt es nicht',
+  'help.notFound.body':
+    'Der Link ist vielleicht veraltet oder falsch geschrieben. Im Handbuch steht die aktuelle Liste.',
+  'help.notFound.back': 'Zurück zum Handbuch',
+  'help.error': 'Das Handbuch wurde nicht geladen',
+  'help.article.getting-started.title': 'Erste Schritte',
+  'help.article.getting-started.summary':
+    'Dein Arbeitsbereich, deine erste Reise und wo du alles findest.',
+  'help.article.getting-started.intro':
+    'planned.travel hält eine Reise an einem Ort zusammen: die Tage, die Reservierungen, das Gepäck und das Geld.',
+  'help.article.getting-started.workspace.heading':
+    'Dein Arbeitsbereich und deine Reisen',
+  'help.article.getting-started.workspace.body':
+    'Alles, was du planst, liegt in einem Arbeitsbereich, und jede Reise gehört zu genau einem. Eine neue Reise ist nur für ihre Mitglieder sichtbar, bis die Sichtbarkeit geändert wird.',
+  'help.article.getting-started.workspace.switch':
+    'Du arbeitest immer in einem Arbeitsbereich. Das Kontomenü listet alle auf, zu denen du gehörst, damit du zwischen ihnen wechseln oder einen neuen anlegen kannst.',
+  'help.article.getting-started.trip.heading': 'Eine Reise beginnen',
+  'help.article.getting-started.trip.open.title': 'Öffne deine Reisen',
+  'help.article.getting-started.trip.open.detail':
+    'Wähle in der Navigation Meine Reisen und dann Alle Reisen. Wenn du noch keine Reise hast, bietet dir der erste Bildschirm an, eine zu beginnen.',
+  'help.article.getting-started.trip.new.title': 'Wähle Neue Reise',
+  'help.article.getting-started.trip.new.detail':
+    'Gib der Reise einen Namen. Mehr braucht es nicht: Ziel, Daten und Budgetwährung können warten.',
+  'help.article.getting-started.trip.create.title': 'Lege die Reise an',
+  'help.article.getting-started.trip.create.detail':
+    'Wähle Reise anlegen. Wenn du Daten eingegeben hast, entsteht daraus der Ablauf Tag für Tag.',
+  'help.article.getting-started.trip.undated.title': 'Noch keine Daten?',
+  'help.article.getting-started.trip.undated.body':
+    'Auch eine Reise ohne Daten hat nummerierte Tage, sodass du planen kannst, bevor du etwas buchst.',
+  'help.article.getting-started.around.heading': 'Dich zurechtfinden',
+  'help.article.getting-started.around.body':
+    'Vier Bereiche sind immer in der Navigation, auf einem breiten Bildschirm oben und auf dem Telefon unten:',
+  'help.article.getting-started.around.trips':
+    'Meine Reisen: was als Nächstes ansteht und jede Reise, die du planst.',
+  'help.article.getting-started.around.vacay':
+    'Urlaub: die Tage, an denen du weg bist, neben denen aller anderen.',
+  'help.article.getting-started.around.atlas':
+    'Weltkarte: eine Karte der Länder, in denen du warst.',
+  'help.article.getting-started.around.journey':
+    'Tagebuch: ein Reisetagebuch aus deinen Reisen.',
+  'help.article.getting-started.around.tabs':
+    'Innerhalb einer Reise gibt es die Tabs Ablauf, Transfers, Buchen, Listen, Kosten, Dateien und Austausch.',
+  'help.article.getting-started.around.menu':
+    'Im Kontomenü hinter deinem Bild findest du Einstellungen, Tarif und Abrechnung und dieses Handbuch.',
+  'help.article.getting-started.next.heading': 'Wie es weitergeht',
+  'help.article.getting-started.next.trips.label': 'Deine Reisen',
+  'help.article.getting-started.next.trips.description':
+    'Sieh dir alle Reisen an oder beginne eine neue.',
+  'help.article.getting-started.next.settings.label': 'Einstellungen',
+  'help.article.getting-started.next.settings.description':
+    'Dein Profil, Sprache, Darstellung und Benachrichtigungen.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

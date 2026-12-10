@@ -890,6 +890,82 @@ const messages = {
   'taxonomy.colourInvalid': 'أدخل لونًا سداسيًا عشريًا، مثل #3b82f6.',
   'taxonomy.categoryRemoved':
     'تمت إزالة هذه الفئة. اختر فئة أخرى أو اترك المكان بلا فئة.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'الدليل',
+  'help.eyebrow': 'الدليل',
+  'help.title': 'استخدام planned.travel',
+  'help.description': 'كيف ترتبط الشاشات ببعضها، بكلمات بسيطة.',
+  'help.search.label': 'ابحث عن مقالة بعنوانها',
+  'help.search.placeholder': 'ابحث بالعنوان',
+  'help.search.count': {
+    zero: 'لا مقالات ({count})',
+    one: 'مقالة واحدة ({count})',
+    two: 'مقالتان ({count})',
+    few: '{count} مقالات',
+    many: '{count} مقالة',
+    other: '{count} مقالة',
+  },
+  'help.search.clear': 'مسح البحث',
+  'help.empty.title': 'لا شيء يطابق ذلك',
+  'help.empty.body': 'جرّب كلمة أقصر، أو امسح البحث لعرض كل المقالات.',
+  'help.contents': 'المحتويات',
+  'help.contents.label': 'محتويات الدليل',
+  'help.next': 'التالي: {title}',
+  'help.anchor.copy': 'انسخ رابط {section}',
+  'help.anchor.copied': 'نُسخ الرابط',
+  'help.anchor.failed':
+    'تعذّر نسخ الرابط. شريط العنوان يشير الآن إلى هذا القسم.',
+  'help.notFound.title': 'هذه المقالة غير موجودة',
+  'help.notFound.body':
+    'ربما يكون الرابط قديمًا أو مكتوبًا بشكل خاطئ. تجد القائمة الحالية في الدليل.',
+  'help.notFound.back': 'العودة إلى الدليل',
+  'help.error': 'لم يتم تحميل الدليل',
+  'help.article.getting-started.title': 'البداية',
+  'help.article.getting-started.summary':
+    'مساحة عملك ورحلتك الأولى ومكان كل شيء.',
+  'help.article.getting-started.intro':
+    'يجمع planned.travel رحلتك في مكان واحد: الأيام والحجوزات والأمتعة والمال.',
+  'help.article.getting-started.workspace.heading': 'مساحة عملك ورحلاتك',
+  'help.article.getting-started.workspace.body':
+    'كل ما تخطط له يوجد في مساحة عمل، وكل رحلة تتبع مساحة عمل واحدة بالضبط. تبقى الرحلة الجديدة خاصة بأعضائها إلى أن يُغيَّر مستوى ظهورها.',
+  'help.article.getting-started.workspace.switch':
+    'تعمل في مساحة عمل واحدة في كل مرة. تعرض قائمة الحساب المساحات التي تنتمي إليها، فيمكنك التبديل بينها أو إنشاء أخرى.',
+  'help.article.getting-started.trip.heading': 'بدء رحلة',
+  'help.article.getting-started.trip.open.title': 'افتح رحلاتك',
+  'help.article.getting-started.trip.open.detail':
+    'اختر «رحلاتي» في شريط التنقل، ثم «كل الرحلات». إذا لم تكن لديك رحلات بعد، فستعرض عليك الشاشة الأولى أن تبدأ واحدة.',
+  'help.article.getting-started.trip.new.title': 'اختر «رحلة جديدة»',
+  'help.article.getting-started.trip.new.detail':
+    'أعطِ الرحلة اسمًا. هذا كل ما تحتاج إليه: الوجهة والتواريخ وعملة الميزانية يمكن أن تنتظر.',
+  'help.article.getting-started.trip.create.title': 'أنشئ الرحلة',
+  'help.article.getting-started.trip.create.detail':
+    'اختر «أنشئ الرحلة». إذا أدخلت تواريخ، فستُبنى منها خطة الرحلة يومًا بيوم.',
+  'help.article.getting-started.trip.undated.title': 'لا تواريخ بعد؟',
+  'help.article.getting-started.trip.undated.body':
+    'الرحلة التي بلا تواريخ لها مع ذلك أيام مرقّمة، فيمكنك بدء التخطيط قبل أن تحجز أي شيء.',
+  'help.article.getting-started.around.heading': 'التنقل في التطبيق',
+  'help.article.getting-started.around.body':
+    'أربعة أقسام تظهر دائمًا في شريط التنقل، أعلى الشاشة العريضة وأسفل شاشة الهاتف:',
+  'help.article.getting-started.around.trips':
+    'رحلاتي: ما هو قادم وكل رحلة تخطط لها.',
+  'help.article.getting-started.around.vacay':
+    'الإجازات: الأيام التي تغيب فيها، مقارنةً بأيام غياب الآخرين.',
+  'help.article.getting-started.around.atlas':
+    'الأطلس: خريطة للبلدان التي زرتها.',
+  'help.article.getting-started.around.journey':
+    'اليوميات: دفتر سفر يُصنع من رحلاتك.',
+  'help.article.getting-started.around.tabs':
+    'داخل الرحلة، علامات التبويب هي: الخطة والتنقلات والحجز والقوائم والتكاليف والملفات والتعاون.',
+  'help.article.getting-started.around.menu':
+    'قائمة الحساب، خلف صورتك، تضم «الإعدادات» و«الخطة والفواتير» وهذا الدليل.',
+  'help.article.getting-started.next.heading': 'إلى أين بعد ذلك',
+  'help.article.getting-started.next.trips.label': 'رحلاتك',
+  'help.article.getting-started.next.trips.description':
+    'اعرض كل الرحلات، أو ابدأ رحلة جديدة.',
+  'help.article.getting-started.next.settings.label': 'الإعدادات',
+  'help.article.getting-started.next.settings.description':
+    'ملفك الشخصي واللغة والمظهر والإشعارات.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
