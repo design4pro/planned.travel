@@ -28,22 +28,18 @@ import {
   Skeleton,
 } from '#/components/ui'
 import { useTranslate } from '#/lib/i18n'
+import { STARTING_ROLES, TRIP_ROLE_COPY } from '#/lib/people-roles'
 import { loadWorkspaceRoster } from '../-server/roster'
 
 import type { ComboboxOption } from '#/components/ui'
+import type { StartingRole } from '#/lib/people-roles'
 import type { RosterPerson } from '../-server/roster'
-import type { ChosenPerson, StartingRole } from './trip-people-add'
+import type { ChosenPerson } from './trip-people-add'
 
 type RosterState =
   | { readonly status: 'loading' }
   | { readonly status: 'ready'; readonly people: Array<RosterPerson> }
   | { readonly status: 'failed' }
-
-const ROLE_COPY = {
-  editor: 'trips.people.role.editor',
-  viewer: 'trips.people.role.viewer',
-} as const satisfies Record<StartingRole, string>
-const STARTING_ROLES: ReadonlyArray<StartingRole> = ['editor', 'viewer']
 
 function useRoster(): [RosterState, () => void] {
   const [state, setState] = useState<RosterState>({ status: 'loading' })
@@ -178,7 +174,7 @@ function Picker({
   )
   const roleOptions = STARTING_ROLES.map((role) => ({
     value: role,
-    label: t(ROLE_COPY[role]),
+    label: t(TRIP_ROLE_COPY[role]),
   }))
 
   function pick(ids: Array<string>): void {
