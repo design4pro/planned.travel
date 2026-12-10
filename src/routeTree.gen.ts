@@ -22,6 +22,7 @@ import { Route as AppAdminRouteRouteImport } from './routes/_app/admin/route'
 import { Route as AppAtlasRouteImport } from './routes/_app/atlas'
 import { Route as AppConsoleRouteRouteImport } from './routes/_app/console/route'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as AppHelpRouteRouteImport } from './routes/_app/help/route'
 import { Route as AppNotificationsRouteImport } from './routes/_app/notifications'
 import { Route as AppPasskeysRouteImport } from './routes/_app/passkeys'
 import { Route as AppSettingsRouteRouteImport } from './routes/_app/settings/route'
@@ -40,6 +41,8 @@ import { Route as AppConsoleIndexRouteImport } from './routes/_app/console/index
 import { Route as AppConsoleProvidersRouteImport } from './routes/_app/console/providers'
 import { Route as AppConsoleSandcastleRouteImport } from './routes/_app/console/sandcastle'
 import { Route as AppConsoleUsersRouteImport } from './routes/_app/console/users'
+import { Route as AppHelpIndexRouteImport } from './routes/_app/help/index'
+import { Route as AppHelpSlugRouteImport } from './routes/_app/help/$slug'
 import { Route as AppJourneyIndexRouteImport } from './routes/_app/journey/index'
 import { Route as AppJourneyJourneyIdRouteImport } from './routes/_app/journey/$journeyId'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index'
@@ -139,6 +142,11 @@ const AppDashboardRoute = AppDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppHelpRouteRoute = AppHelpRouteRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppNotificationsRoute = AppNotificationsRouteImport.update({
   id: '/notifications',
   path: '/notifications',
@@ -231,6 +239,16 @@ const AppConsoleUsersRoute = AppConsoleUsersRouteImport.update({
   id: '/users',
   path: '/users',
   getParentRoute: () => AppConsoleRouteRoute,
+} as any)
+const AppHelpIndexRoute = AppHelpIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppHelpRouteRoute,
+} as any)
+const AppHelpSlugRoute = AppHelpSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => AppHelpRouteRoute,
 } as any)
 const AppJourneyIndexRoute = AppJourneyIndexRouteImport.update({
   id: '/journey/',
@@ -410,6 +428,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/admin': typeof AppAdminRouteRouteWithChildren
   '/console': typeof AppConsoleRouteRouteWithChildren
+  '/help': typeof AppHelpRouteRouteWithChildren
   '/settings': typeof AppSettingsRouteRouteWithChildren
   '/forgot-password': typeof authForgotPasswordRoute
   '/login': typeof authLoginRoute
@@ -434,6 +453,7 @@ export interface FileRoutesByFullPath {
   '/console/providers': typeof AppConsoleProvidersRoute
   '/console/sandcastle': typeof AppConsoleSandcastleRoute
   '/console/users': typeof AppConsoleUsersRouteWithChildren
+  '/help/$slug': typeof AppHelpSlugRoute
   '/journey/$journeyId': typeof AppJourneyJourneyIdRoute
   '/settings/appearance': typeof AppSettingsAppearanceRoute
   '/settings/billing': typeof AppSettingsBillingRoute
@@ -455,6 +475,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AppAdminIndexRoute
   '/collections/': typeof AppCollectionsIndexRoute
   '/console/': typeof AppConsoleIndexRoute
+  '/help/': typeof AppHelpIndexRoute
   '/journey/': typeof AppJourneyIndexRoute
   '/settings/': typeof AppSettingsIndexRoute
   '/trips/': typeof AppTripsIndexRoute
@@ -495,6 +516,7 @@ export interface FileRoutesByTo {
   '/collections/$collectionId': typeof AppCollectionsCollectionIdRoute
   '/console/providers': typeof AppConsoleProvidersRoute
   '/console/sandcastle': typeof AppConsoleSandcastleRoute
+  '/help/$slug': typeof AppHelpSlugRoute
   '/journey/$journeyId': typeof AppJourneyJourneyIdRoute
   '/settings/appearance': typeof AppSettingsAppearanceRoute
   '/settings/billing': typeof AppSettingsBillingRoute
@@ -516,6 +538,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AppAdminIndexRoute
   '/collections': typeof AppCollectionsIndexRoute
   '/console': typeof AppConsoleIndexRoute
+  '/help': typeof AppHelpIndexRoute
   '/journey': typeof AppJourneyIndexRoute
   '/settings': typeof AppSettingsIndexRoute
   '/trips': typeof AppTripsIndexRoute
@@ -539,6 +562,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/_app/admin': typeof AppAdminRouteRouteWithChildren
   '/_app/console': typeof AppConsoleRouteRouteWithChildren
+  '/_app/help': typeof AppHelpRouteRouteWithChildren
   '/_app/settings': typeof AppSettingsRouteRouteWithChildren
   '/(auth)/forgot-password': typeof authForgotPasswordRoute
   '/(auth)/login': typeof authLoginRoute
@@ -563,6 +587,7 @@ export interface FileRoutesById {
   '/_app/console/providers': typeof AppConsoleProvidersRoute
   '/_app/console/sandcastle': typeof AppConsoleSandcastleRoute
   '/_app/console/users': typeof AppConsoleUsersRouteWithChildren
+  '/_app/help/$slug': typeof AppHelpSlugRoute
   '/_app/journey/$journeyId': typeof AppJourneyJourneyIdRoute
   '/_app/settings/appearance': typeof AppSettingsAppearanceRoute
   '/_app/settings/billing': typeof AppSettingsBillingRoute
@@ -584,6 +609,7 @@ export interface FileRoutesById {
   '/_app/admin/': typeof AppAdminIndexRoute
   '/_app/collections/': typeof AppCollectionsIndexRoute
   '/_app/console/': typeof AppConsoleIndexRoute
+  '/_app/help/': typeof AppHelpIndexRoute
   '/_app/journey/': typeof AppJourneyIndexRoute
   '/_app/settings/': typeof AppSettingsIndexRoute
   '/_app/trips/': typeof AppTripsIndexRoute
@@ -607,6 +633,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/admin'
     | '/console'
+    | '/help'
     | '/settings'
     | '/forgot-password'
     | '/login'
@@ -631,6 +658,7 @@ export interface FileRouteTypes {
     | '/console/providers'
     | '/console/sandcastle'
     | '/console/users'
+    | '/help/$slug'
     | '/journey/$journeyId'
     | '/settings/appearance'
     | '/settings/billing'
@@ -652,6 +680,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/collections/'
     | '/console/'
+    | '/help/'
     | '/journey/'
     | '/settings/'
     | '/trips/'
@@ -692,6 +721,7 @@ export interface FileRouteTypes {
     | '/collections/$collectionId'
     | '/console/providers'
     | '/console/sandcastle'
+    | '/help/$slug'
     | '/journey/$journeyId'
     | '/settings/appearance'
     | '/settings/billing'
@@ -713,6 +743,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/collections'
     | '/console'
+    | '/help'
     | '/journey'
     | '/settings'
     | '/trips'
@@ -735,6 +766,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/_app/admin'
     | '/_app/console'
+    | '/_app/help'
     | '/_app/settings'
     | '/(auth)/forgot-password'
     | '/(auth)/login'
@@ -759,6 +791,7 @@ export interface FileRouteTypes {
     | '/_app/console/providers'
     | '/_app/console/sandcastle'
     | '/_app/console/users'
+    | '/_app/help/$slug'
     | '/_app/journey/$journeyId'
     | '/_app/settings/appearance'
     | '/_app/settings/billing'
@@ -780,6 +813,7 @@ export interface FileRouteTypes {
     | '/_app/admin/'
     | '/_app/collections/'
     | '/_app/console/'
+    | '/_app/help/'
     | '/_app/journey/'
     | '/_app/settings/'
     | '/_app/trips/'
@@ -916,6 +950,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDashboardRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/help': {
+      id: '/_app/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof AppHelpRouteRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_app/notifications': {
       id: '/_app/notifications'
       path: '/notifications'
@@ -1041,6 +1082,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/console/users'
       preLoaderRoute: typeof AppConsoleUsersRouteImport
       parentRoute: typeof AppConsoleRouteRoute
+    }
+    '/_app/help/': {
+      id: '/_app/help/'
+      path: '/'
+      fullPath: '/help/'
+      preLoaderRoute: typeof AppHelpIndexRouteImport
+      parentRoute: typeof AppHelpRouteRoute
+    }
+    '/_app/help/$slug': {
+      id: '/_app/help/$slug'
+      path: '/$slug'
+      fullPath: '/help/$slug'
+      preLoaderRoute: typeof AppHelpSlugRouteImport
+      parentRoute: typeof AppHelpRouteRoute
     }
     '/_app/journey/': {
       id: '/_app/journey/'
@@ -1331,6 +1386,20 @@ const AppConsoleRouteRouteWithChildren = AppConsoleRouteRoute._addFileChildren(
   AppConsoleRouteRouteChildren,
 )
 
+interface AppHelpRouteRouteChildren {
+  AppHelpSlugRoute: typeof AppHelpSlugRoute
+  AppHelpIndexRoute: typeof AppHelpIndexRoute
+}
+
+const AppHelpRouteRouteChildren: AppHelpRouteRouteChildren = {
+  AppHelpSlugRoute: AppHelpSlugRoute,
+  AppHelpIndexRoute: AppHelpIndexRoute,
+}
+
+const AppHelpRouteRouteWithChildren = AppHelpRouteRoute._addFileChildren(
+  AppHelpRouteRouteChildren,
+)
+
 interface AppSettingsRouteRouteChildren {
   AppSettingsAppearanceRoute: typeof AppSettingsAppearanceRoute
   AppSettingsBillingRoute: typeof AppSettingsBillingRoute
@@ -1390,6 +1459,7 @@ const AppTripsTripIdRouteRouteWithChildren =
 interface AppRouteRouteChildren {
   AppAdminRouteRoute: typeof AppAdminRouteRouteWithChildren
   AppConsoleRouteRoute: typeof AppConsoleRouteRouteWithChildren
+  AppHelpRouteRoute: typeof AppHelpRouteRouteWithChildren
   AppSettingsRouteRoute: typeof AppSettingsRouteRouteWithChildren
   AppAtlasRoute: typeof AppAtlasRoute
   AppDashboardRoute: typeof AppDashboardRoute
@@ -1407,6 +1477,7 @@ interface AppRouteRouteChildren {
 const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppAdminRouteRoute: AppAdminRouteRouteWithChildren,
   AppConsoleRouteRoute: AppConsoleRouteRouteWithChildren,
+  AppHelpRouteRoute: AppHelpRouteRouteWithChildren,
   AppSettingsRouteRoute: AppSettingsRouteRouteWithChildren,
   AppAtlasRoute: AppAtlasRoute,
   AppDashboardRoute: AppDashboardRoute,

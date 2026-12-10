@@ -858,6 +858,79 @@ const messages = {
   'taxonomy.colourInvalid': '#3b82f6のような16進数の色を入力してください。',
   'taxonomy.categoryRemoved':
     'このカテゴリは削除されました。別のカテゴリを選ぶか、場所を未分類のままにしてください。',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'ハンドブック',
+  'help.eyebrow': 'ハンドブック',
+  'help.title': 'planned.travelの使い方',
+  'help.description': '各画面のつながりを、わかりやすい言葉で説明します。',
+  'help.search.label': 'タイトルで記事を探す',
+  'help.search.placeholder': 'タイトルで検索',
+  'help.search.count': {
+    other: '{count}件の記事',
+  },
+  'help.search.clear': '検索をクリア',
+  'help.empty.title': '一致する記事はありません',
+  'help.empty.body':
+    '短い言葉で試すか、検索をクリアしてすべての記事を表示してください。',
+  'help.contents': '目次',
+  'help.contents.label': 'ハンドブックの目次',
+  'help.next': '次へ: {title}',
+  'help.anchor.copy': '「{section}」へのリンクをコピー',
+  'help.anchor.copied': 'リンクをコピーしました',
+  'help.anchor.failed':
+    'リンクをコピーできませんでした。アドレスバーはこのセクションを指すようになりました。',
+  'help.notFound.title': 'その記事は存在しません',
+  'help.notFound.body':
+    'リンクが古いか、入力に誤りがある可能性があります。最新の一覧はハンドブックにあります。',
+  'help.notFound.back': 'ハンドブックに戻る',
+  'help.error': 'ハンドブックを読み込めませんでした',
+  'help.article.getting-started.title': 'はじめに',
+  'help.article.getting-started.summary':
+    'ワークスペース、最初の旅行、そしてどこに何があるか。',
+  'help.article.getting-started.intro':
+    'planned.travelは、日程、予約、荷造り、お金といった旅のすべてを一か所にまとめます。',
+  'help.article.getting-started.workspace.heading': 'ワークスペースと旅行',
+  'help.article.getting-started.workspace.body':
+    '計画するものはすべてワークスペースにあり、どの旅行も必ず1つのワークスペースに属します。新しい旅行は、公開範囲を変更するまで、その旅行のメンバーだけが見られます。',
+  'help.article.getting-started.workspace.switch':
+    '作業できるワークスペースは一度に1つです。アカウントメニューに参加中のワークスペースが並ぶので、切り替えたり、新しく作成したりできます。',
+  'help.article.getting-started.trip.heading': '旅行を始める',
+  'help.article.getting-started.trip.open.title': '旅行の一覧を開く',
+  'help.article.getting-started.trip.open.detail':
+    'ナビゲーションで「マイ旅行」を選び、次に「すべての旅」を選びます。まだ旅行がなければ、最初の画面から始められます。',
+  'help.article.getting-started.trip.new.title': '「新しい旅」を選ぶ',
+  'help.article.getting-started.trip.new.detail':
+    '旅行に名前を付けます。必要なのはそれだけです。行き先、日付、予算の通貨はあとで決められます。',
+  'help.article.getting-started.trip.create.title': '旅行を作成する',
+  'help.article.getting-started.trip.create.detail':
+    '「旅行を作成」を選びます。日付を入力した場合は、それをもとに日ごとのプランが作られます。',
+  'help.article.getting-started.trip.undated.title':
+    '日付がまだ決まっていない場合',
+  'help.article.getting-started.trip.undated.body':
+    '日付のない旅行にも番号付きの日があるので、何かを予約する前から計画を始められます。',
+  'help.article.getting-started.around.heading': '画面の見かた',
+  'help.article.getting-started.around.body':
+    'ナビゲーションには常に4つのセクションがあります。広い画面では上部、スマートフォンでは下部に表示されます。',
+  'help.article.getting-started.around.trips':
+    'マイ旅行: これからの予定と、計画中のすべての旅行。',
+  'help.article.getting-started.around.vacay':
+    '休暇: あなたが不在の日を、ほかの人の予定と並べて確認できます。',
+  'help.article.getting-started.around.atlas':
+    'アトラス: これまでに訪れた国の地図。',
+  'help.article.getting-started.around.journey':
+    '旅の記録: あなたの旅行から作られる旅日記。',
+  'help.article.getting-started.around.tabs':
+    '旅行の中のタブは、「プラン」「移動」「予約」「リスト」「費用」「ファイル」「コラボ」です。',
+  'help.article.getting-started.around.menu':
+    'プロフィール画像から開くアカウントメニューには、「設定」「プランと請求」、そしてこのハンドブックがあります。',
+  'help.article.getting-started.next.heading': '次に見る場所',
+  'help.article.getting-started.next.trips.label': 'あなたの旅行',
+  'help.article.getting-started.next.trips.description':
+    'すべての旅行を見たり、新しく始めたりできます。',
+  'help.article.getting-started.next.settings.label': '設定',
+  'help.article.getting-started.next.settings.description':
+    'プロフィール、言語、表示、通知。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

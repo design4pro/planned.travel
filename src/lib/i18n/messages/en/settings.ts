@@ -970,6 +970,80 @@ const messages = {
   'taxonomy.colourInvalid': 'Enter a hex color, such as #3b82f6.',
   'taxonomy.categoryRemoved':
     'This category was removed. Choose another category or leave the place uncategorized.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Handbook',
+  'help.eyebrow': 'Handbook',
+  'help.title': 'Using planned.travel',
+  'help.description': 'How the screens fit together, in plain words.',
+  'help.search.label': 'Find an article by title',
+  'help.search.placeholder': 'Search by title',
+  'help.search.count': {
+    one: '{count} article',
+    other: '{count} articles',
+  },
+  'help.search.clear': 'Clear search',
+  'help.empty.title': 'Nothing matches that',
+  'help.empty.body':
+    'Try a shorter word, or clear the search to see every article.',
+  'help.contents': 'Contents',
+  'help.contents.label': 'Handbook contents',
+  'help.next': 'Next: {title}',
+  'help.anchor.copy': 'Copy link to {section}',
+  'help.anchor.copied': 'Link copied',
+  'help.anchor.failed':
+    'The link could not be copied. The address bar now points at this section.',
+  'help.notFound.title': 'That article does not exist',
+  'help.notFound.body':
+    'The link may be old or mistyped. The handbook has the current list.',
+  'help.notFound.back': 'Back to the handbook',
+  'help.error': 'The handbook did not load',
+  'help.article.getting-started.title': 'Getting started',
+  'help.article.getting-started.summary':
+    'Your workspace, your first trip and where everything is.',
+  'help.article.getting-started.intro':
+    'planned.travel keeps a trip in one place: the days, the reservations, the packing and the money.',
+  'help.article.getting-started.workspace.heading':
+    'Your workspace and your trips',
+  'help.article.getting-started.workspace.body':
+    'Everything you plan lives in a workspace, and each trip belongs to exactly one. A new trip is private to its members until its visibility is changed.',
+  'help.article.getting-started.workspace.switch':
+    'You work in one workspace at a time. The account menu lists the ones you belong to, so you can switch between them or create another.',
+  'help.article.getting-started.trip.heading': 'Starting a trip',
+  'help.article.getting-started.trip.open.title': 'Open your trips',
+  'help.article.getting-started.trip.open.detail':
+    'Choose My trips in the navigation, then All trips. If you have no trips yet, the first screen offers to start one.',
+  'help.article.getting-started.trip.new.title': 'Choose New trip',
+  'help.article.getting-started.trip.new.detail':
+    'Give the trip a name. That is all it needs: the destination, dates and budget currency can wait.',
+  'help.article.getting-started.trip.create.title': 'Create the trip',
+  'help.article.getting-started.trip.create.detail':
+    'Choose Create trip. If you entered dates, they build its day-by-day plan.',
+  'help.article.getting-started.trip.undated.title': 'No dates yet?',
+  'help.article.getting-started.trip.undated.body':
+    'A trip without dates still has numbered days, so you can start planning before you book anything.',
+  'help.article.getting-started.around.heading': 'Finding your way around',
+  'help.article.getting-started.around.body':
+    'Four sections are always in the navigation, along the top of a wide screen and along the foot of a phone:',
+  'help.article.getting-started.around.trips':
+    'My trips: what is coming up and every trip you are planning.',
+  'help.article.getting-started.around.vacay':
+    'Vacay: the days you are away, set against everyone else’s.',
+  'help.article.getting-started.around.atlas':
+    'Atlas: a map of the countries you have been to.',
+  'help.article.getting-started.around.journey':
+    'Journey: a travel journal made from your trips.',
+  'help.article.getting-started.around.tabs':
+    'Inside a trip, the tabs are Plan, Transports, Book, Lists, Costs, Files and Collab.',
+  'help.article.getting-started.around.menu':
+    'The account menu, behind your picture, holds Settings, Plan and billing, and this handbook.',
+  'help.article.getting-started.next.heading': 'Where to go next',
+  'help.article.getting-started.next.trips.label': 'Your trips',
+  'help.article.getting-started.next.trips.description':
+    'See every trip, or start a new one.',
+  'help.article.getting-started.next.settings.label': 'Settings',
+  'help.article.getting-started.next.settings.description':
+    'Your profile, language, appearance and notifications.',
 } as const satisfies NamespaceMessages
 
 export default messages

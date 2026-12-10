@@ -921,6 +921,81 @@ const messages = {
   'taxonomy.colourInvalid': 'Введіть шістнадцятковий колір, наприклад #3b82f6.',
   'taxonomy.categoryRemoved':
     'Цю категорію видалено. Виберіть іншу або залиште місце без категорії.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Довідник',
+  'help.eyebrow': 'Довідник',
+  'help.title': 'Як користуватися planned.travel',
+  'help.description': 'Простими словами про те, як екрани пов’язані між собою.',
+  'help.search.label': 'Знайти статтю за назвою',
+  'help.search.placeholder': 'Пошук за назвою',
+  'help.search.count': {
+    one: '{count} стаття',
+    few: '{count} статті',
+    many: '{count} статей',
+    other: '{count} статті',
+  },
+  'help.search.clear': 'Очистити пошук',
+  'help.empty.title': 'Нічого не знайдено',
+  'help.empty.body':
+    'Спробуйте коротше слово або очистіть пошук, щоб побачити всі статті.',
+  'help.contents': 'Зміст',
+  'help.contents.label': 'Зміст довідника',
+  'help.next': 'Далі: {title}',
+  'help.anchor.copy': 'Скопіювати посилання на розділ «{section}»',
+  'help.anchor.copied': 'Посилання скопійовано',
+  'help.anchor.failed':
+    'Не вдалося скопіювати посилання. Адресний рядок тепер вказує на цей розділ.',
+  'help.notFound.title': 'Такої статті немає',
+  'help.notFound.body':
+    'Можливо, посилання застаріле або з помилкою. Актуальний список є в довіднику.',
+  'help.notFound.back': 'Назад до довідника',
+  'help.error': 'Довідник не завантажився',
+  'help.article.getting-started.title': 'Перші кроки',
+  'help.article.getting-started.summary':
+    'Ваш простір, перша поїздка і де що знайти.',
+  'help.article.getting-started.intro':
+    'planned.travel тримає всю поїздку в одному місці: дні, броні, пакування та гроші.',
+  'help.article.getting-started.workspace.heading': 'Ваш простір і поїздки',
+  'help.article.getting-started.workspace.body':
+    'Усе, що ви плануєте, міститься в просторі, і кожна поїздка належить лише одному. Нову поїздку бачать тільки її учасники, доки не змінено видимість.',
+  'help.article.getting-started.workspace.switch':
+    'Ви працюєте в одному просторі за раз. У меню акаунта є список ваших просторів: між ними можна перемикатися або створити новий.',
+  'help.article.getting-started.trip.heading': 'Як почати поїздку',
+  'help.article.getting-started.trip.open.title': 'Відкрийте свої поїздки',
+  'help.article.getting-started.trip.open.detail':
+    'Виберіть «Мої поїздки» в навігації, а потім «Усі поїздки». Якщо поїздок ще немає, перший екран запропонує почати.',
+  'help.article.getting-started.trip.new.title': 'Виберіть «Нова поїздка»',
+  'help.article.getting-started.trip.new.detail':
+    'Дайте поїздці назву. Цього достатньо: напрямок, дати й валюту бюджету можна додати пізніше.',
+  'help.article.getting-started.trip.create.title': 'Створіть поїздку',
+  'help.article.getting-started.trip.create.detail':
+    'Виберіть «Створити поїздку». Якщо ви вказали дати, за ними буде складено план по днях.',
+  'help.article.getting-started.trip.undated.title': 'Ще немає дат?',
+  'help.article.getting-started.trip.undated.body':
+    'Поїздка без дат усе одно має пронумеровані дні, тож планувати можна ще до будь-яких бронювань.',
+  'help.article.getting-started.around.heading': 'Де що знайти',
+  'help.article.getting-started.around.body':
+    'Чотири розділи завжди є в навігації: на широкому екрані вгорі, на телефоні внизу:',
+  'help.article.getting-started.around.trips':
+    'Мої поїздки: найближчі плани та всі поїздки, які ви готуєте.',
+  'help.article.getting-started.around.vacay':
+    'Відпустки: дні вашої відсутності поруч із днями інших.',
+  'help.article.getting-started.around.atlas':
+    'Атлас: карта країн, де ви побували.',
+  'help.article.getting-started.around.journey':
+    'Щоденник: подорожні записи, складені з ваших поїздок.',
+  'help.article.getting-started.around.tabs':
+    'Усередині поїздки є вкладки «План», «Транспорт», «Броні», «Списки», «Витрати», «Файли» та «Обговорення».',
+  'help.article.getting-started.around.menu':
+    'У меню акаунта, яке відкривається з вашого фото, є «Налаштування», «Тариф і оплата» та цей довідник.',
+  'help.article.getting-started.next.heading': 'Куди далі',
+  'help.article.getting-started.next.trips.label': 'Ваші поїздки',
+  'help.article.getting-started.next.trips.description':
+    'Перегляньте всі поїздки або почніть нову.',
+  'help.article.getting-started.next.settings.label': 'Налаштування',
+  'help.article.getting-started.next.settings.description':
+    'Ваш профіль, мова, вигляд і сповіщення.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

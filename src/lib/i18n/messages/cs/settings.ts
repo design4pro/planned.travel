@@ -912,6 +912,81 @@ const messages = {
   'taxonomy.colourInvalid': 'Zadejte hexadecimální barvu, například #3b82f6.',
   'taxonomy.categoryRemoved':
     'Tato kategorie byla odstraněna. Vyberte jinou nebo ponechte místo bez kategorie.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Příručka',
+  'help.eyebrow': 'Příručka',
+  'help.title': 'Jak používat planned.travel',
+  'help.description': 'Jak spolu obrazovky souvisejí, jednoduše vysvětleno.',
+  'help.search.label': 'Najít článek podle názvu',
+  'help.search.placeholder': 'Hledat podle názvu',
+  'help.search.count': {
+    one: '{count} článek',
+    few: '{count} články',
+    many: '{count} článku',
+    other: '{count} článků',
+  },
+  'help.search.clear': 'Vymazat hledání',
+  'help.empty.title': 'Nic tomu neodpovídá',
+  'help.empty.body':
+    'Zkuste kratší slovo, nebo vymažte hledání a zobrazte všechny články.',
+  'help.contents': 'Obsah',
+  'help.contents.label': 'Obsah příručky',
+  'help.next': 'Další: {title}',
+  'help.anchor.copy': 'Kopírovat odkaz na sekci {section}',
+  'help.anchor.copied': 'Odkaz zkopírován',
+  'help.anchor.failed':
+    'Odkaz se nepodařilo zkopírovat. Adresní řádek nyní ukazuje na tuto sekci.',
+  'help.notFound.title': 'Takový článek neexistuje',
+  'help.notFound.body':
+    'Odkaz může být starý nebo chybně napsaný. Aktuální seznam najdete v příručce.',
+  'help.notFound.back': 'Zpět do příručky',
+  'help.error': 'Příručku se nepodařilo načíst',
+  'help.article.getting-started.title': 'Začínáme',
+  'help.article.getting-started.summary':
+    'Váš prostor, vaše první cesta a kde co najdete.',
+  'help.article.getting-started.intro':
+    'planned.travel drží celou cestu na jednom místě: dny, rezervace, balení i peníze.',
+  'help.article.getting-started.workspace.heading': 'Váš prostor a vaše cesty',
+  'help.article.getting-started.workspace.body':
+    'Všechno, co plánujete, je v nějakém prostoru a každá cesta patří právě do jednoho. Nová cesta je soukromá pro své členy, dokud se nezmění její viditelnost.',
+  'help.article.getting-started.workspace.switch':
+    'Vždy pracujete v jednom prostoru. V nabídce účtu jsou ty, do kterých patříte, takže mezi nimi můžete přepínat nebo vytvořit další.',
+  'help.article.getting-started.trip.heading': 'Jak začít cestu',
+  'help.article.getting-started.trip.open.title': 'Otevřete své cesty',
+  'help.article.getting-started.trip.open.detail':
+    'V navigaci zvolte Moje cesty a potom Všechny cesty. Pokud zatím žádnou cestu nemáte, první obrazovka vám nabídne ji založit.',
+  'help.article.getting-started.trip.new.title': 'Zvolte Nová cesta',
+  'help.article.getting-started.trip.new.detail':
+    'Pojmenujte cestu. Víc není potřeba: cíl, termín i měna rozpočtu mohou počkat.',
+  'help.article.getting-started.trip.create.title': 'Vytvořte cestu',
+  'help.article.getting-started.trip.create.detail':
+    'Zvolte Vytvořit cestu. Pokud jste zadali data, sestaví se z nich plán den po dni.',
+  'help.article.getting-started.trip.undated.title': 'Ještě nemáte termín?',
+  'help.article.getting-started.trip.undated.body':
+    'I cesta bez dat má očíslované dny, takže můžete začít plánovat dřív, než cokoli zarezervujete.',
+  'help.article.getting-started.around.heading': 'Jak se vyznat',
+  'help.article.getting-started.around.body':
+    'V navigaci jsou vždy čtyři sekce, na široké obrazovce nahoře a na telefonu dole:',
+  'help.article.getting-started.around.trips':
+    'Moje cesty: co vás čeká a všechny cesty, které plánujete.',
+  'help.article.getting-started.around.vacay':
+    'Dovolená: dny, kdy jste pryč, v porovnání se všemi ostatními.',
+  'help.article.getting-started.around.atlas':
+    'Mapa světa: mapa zemí, které jste navštívili.',
+  'help.article.getting-started.around.journey':
+    'Deník: cestovní deník sestavený z vašich cest.',
+  'help.article.getting-started.around.tabs':
+    'Uvnitř cesty najdete karty Plán, Doprava, Rezervace, Seznamy, Náklady, Soubory a Spolupráce.',
+  'help.article.getting-started.around.menu':
+    'V nabídce účtu pod vaším obrázkem najdete Nastavení, Tarif a platby a tuto příručku.',
+  'help.article.getting-started.next.heading': 'Kam dál',
+  'help.article.getting-started.next.trips.label': 'Vaše cesty',
+  'help.article.getting-started.next.trips.description':
+    'Prohlédněte si všechny cesty, nebo začněte novou.',
+  'help.article.getting-started.next.settings.label': 'Nastavení',
+  'help.article.getting-started.next.settings.description':
+    'Váš profil, jazyk, vzhled a oznámení.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

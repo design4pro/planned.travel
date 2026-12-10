@@ -888,6 +888,78 @@ const messages = {
   'taxonomy.colourInvalid': 'Nhập màu thập lục phân, chẳng hạn #3b82f6.',
   'taxonomy.categoryRemoved':
     'Danh mục này đã bị xóa. Chọn danh mục khác hoặc để địa điểm chưa phân loại.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Cẩm nang',
+  'help.eyebrow': 'Cẩm nang',
+  'help.title': 'Cách dùng planned.travel',
+  'help.description':
+    'Các màn hình liên kết với nhau ra sao, giải thích dễ hiểu.',
+  'help.search.label': 'Tìm bài viết theo tiêu đề',
+  'help.search.placeholder': 'Tìm theo tiêu đề',
+  'help.search.count': { other: '{count} bài viết' },
+  'help.search.clear': 'Xóa tìm kiếm',
+  'help.empty.title': 'Không có kết quả phù hợp',
+  'help.empty.body':
+    'Thử một từ ngắn hơn, hoặc xóa tìm kiếm để xem mọi bài viết.',
+  'help.contents': 'Mục lục',
+  'help.contents.label': 'Mục lục cẩm nang',
+  'help.next': 'Tiếp theo: {title}',
+  'help.anchor.copy': 'Sao chép liên kết đến mục {section}',
+  'help.anchor.copied': 'Đã sao chép liên kết',
+  'help.anchor.failed':
+    'Không sao chép được liên kết. Thanh địa chỉ hiện đã trỏ đến mục này.',
+  'help.notFound.title': 'Bài viết đó không tồn tại',
+  'help.notFound.body':
+    'Liên kết có thể đã cũ hoặc gõ sai. Cẩm nang có danh sách mới nhất.',
+  'help.notFound.back': 'Quay lại cẩm nang',
+  'help.error': 'Chưa tải được cẩm nang',
+  'help.article.getting-started.title': 'Bắt đầu',
+  'help.article.getting-started.summary':
+    'Không gian làm việc, chuyến đi đầu tiên và vị trí của mọi thứ.',
+  'help.article.getting-started.intro':
+    'planned.travel gom cả chuyến đi vào một nơi: các ngày, đặt chỗ, hành lý và tiền bạc.',
+  'help.article.getting-started.workspace.heading':
+    'Không gian làm việc và chuyến đi của bạn',
+  'help.article.getting-started.workspace.body':
+    'Mọi thứ bạn lên kế hoạch đều nằm trong một không gian làm việc, và mỗi chuyến đi chỉ thuộc về đúng một không gian. Chuyến đi mới chỉ hiển thị với thành viên của nó cho đến khi chế độ hiển thị được thay đổi.',
+  'help.article.getting-started.workspace.switch':
+    'Mỗi lúc bạn làm việc trong một không gian. Menu tài khoản liệt kê các không gian bạn tham gia, để bạn chuyển qua lại hoặc tạo thêm.',
+  'help.article.getting-started.trip.heading': 'Bắt đầu một chuyến đi',
+  'help.article.getting-started.trip.open.title': 'Mở các chuyến đi của bạn',
+  'help.article.getting-started.trip.open.detail':
+    'Chọn Chuyến đi của tôi trên thanh điều hướng, rồi chọn Tất cả chuyến đi. Nếu bạn chưa có chuyến nào, màn hình đầu tiên sẽ gợi ý tạo một chuyến.',
+  'help.article.getting-started.trip.new.title': 'Chọn Chuyến đi mới',
+  'help.article.getting-started.trip.new.detail':
+    'Đặt tên cho chuyến đi. Chỉ cần vậy thôi: điểm đến, ngày và tiền tệ của ngân sách có thể để sau.',
+  'help.article.getting-started.trip.create.title': 'Tạo chuyến đi',
+  'help.article.getting-started.trip.create.detail':
+    'Chọn Tạo chuyến đi. Nếu bạn đã nhập ngày, lịch trình từng ngày sẽ được dựng theo đó.',
+  'help.article.getting-started.trip.undated.title': 'Chưa có ngày?',
+  'help.article.getting-started.trip.undated.body':
+    'Chuyến đi chưa có ngày vẫn có các ngày được đánh số, nên bạn có thể lên kế hoạch trước khi đặt bất cứ thứ gì.',
+  'help.article.getting-started.around.heading': 'Làm quen với giao diện',
+  'help.article.getting-started.around.body':
+    'Bốn mục luôn có trên thanh điều hướng, nằm ở đầu màn hình rộng và ở cuối màn hình điện thoại:',
+  'help.article.getting-started.around.trips':
+    'Chuyến đi của tôi: những gì sắp tới và mọi chuyến đi bạn đang lên kế hoạch.',
+  'help.article.getting-started.around.vacay':
+    'Kỳ nghỉ: những ngày bạn đi vắng, đặt cạnh ngày của mọi người.',
+  'help.article.getting-started.around.atlas':
+    'Bản đồ thế giới: bản đồ các quốc gia bạn đã đến.',
+  'help.article.getting-started.around.journey':
+    'Nhật ký: nhật ký du lịch tạo từ các chuyến đi của bạn.',
+  'help.article.getting-started.around.tabs':
+    'Bên trong một chuyến đi có các thẻ Lịch trình, Di chuyển, Đặt chỗ, Danh sách, Chi phí, Tệp và Cùng nhau.',
+  'help.article.getting-started.around.menu':
+    'Menu tài khoản, mở từ ảnh của bạn, chứa Cài đặt, Gói và thanh toán và cẩm nang này.',
+  'help.article.getting-started.next.heading': 'Xem tiếp',
+  'help.article.getting-started.next.trips.label': 'Chuyến đi của bạn',
+  'help.article.getting-started.next.trips.description':
+    'Xem mọi chuyến đi, hoặc bắt đầu chuyến mới.',
+  'help.article.getting-started.next.settings.label': 'Cài đặt',
+  'help.article.getting-started.next.settings.description':
+    'Hồ sơ, ngôn ngữ, giao diện và thông báo của bạn.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

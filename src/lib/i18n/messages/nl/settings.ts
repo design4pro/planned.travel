@@ -915,6 +915,80 @@ const messages = {
   'taxonomy.colourInvalid': 'Voer een hexadecimale kleur in, zoals #3b82f6.',
   'taxonomy.categoryRemoved':
     'Deze categorie is verwijderd. Kies een andere of laat de plaats zonder categorie.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Handboek',
+  'help.eyebrow': 'Handboek',
+  'help.title': 'planned.travel gebruiken',
+  'help.description': 'Hoe de schermen samenhangen, in gewone woorden.',
+  'help.search.label': 'Zoek een artikel op titel',
+  'help.search.placeholder': 'Zoeken op titel',
+  'help.search.count': {
+    one: '{count} artikel',
+    other: '{count} artikelen',
+  },
+  'help.search.clear': 'Zoekopdracht wissen',
+  'help.empty.title': 'Niets gevonden',
+  'help.empty.body':
+    'Probeer een korter woord, of wis de zoekopdracht om alle artikelen te zien.',
+  'help.contents': 'Inhoud',
+  'help.contents.label': 'Inhoud van het handboek',
+  'help.next': 'Volgende: {title}',
+  'help.anchor.copy': 'Link naar {section} kopiëren',
+  'help.anchor.copied': 'Link gekopieerd',
+  'help.anchor.failed':
+    'De link kon niet worden gekopieerd. De adresbalk verwijst nu naar dit onderdeel.',
+  'help.notFound.title': 'Dat artikel bestaat niet',
+  'help.notFound.body':
+    'De link is misschien oud of verkeerd getypt. In het handboek staat de actuele lijst.',
+  'help.notFound.back': 'Terug naar het handboek',
+  'help.error': 'Het handboek is niet geladen',
+  'help.article.getting-started.title': 'Aan de slag',
+  'help.article.getting-started.summary':
+    'Je werkruimte, je eerste reis en waar je alles vindt.',
+  'help.article.getting-started.intro':
+    'planned.travel houdt een reis op één plek bij: de dagen, de reserveringen, het inpakken en het geld.',
+  'help.article.getting-started.workspace.heading':
+    'Je werkruimte en je reizen',
+  'help.article.getting-started.workspace.body':
+    'Alles wat je plant, staat in een werkruimte, en elke reis hoort bij precies één werkruimte. Een nieuwe reis is alleen zichtbaar voor de leden ervan totdat de zichtbaarheid wordt gewijzigd.',
+  'help.article.getting-started.workspace.switch':
+    'Je werkt in één werkruimte tegelijk. In het accountmenu staan de werkruimtes waar je bij hoort, zodat je kunt wisselen of een nieuwe kunt maken.',
+  'help.article.getting-started.trip.heading': 'Een reis beginnen',
+  'help.article.getting-started.trip.open.title': 'Open je reizen',
+  'help.article.getting-started.trip.open.detail':
+    'Kies Mijn reizen in de navigatie en daarna Alle reizen. Heb je nog geen reizen, dan stelt het eerste scherm voor er een te beginnen.',
+  'help.article.getting-started.trip.new.title': 'Kies Nieuwe reis',
+  'help.article.getting-started.trip.new.detail':
+    'Geef de reis een naam. Meer is niet nodig: de bestemming, de data en de valuta van het budget kunnen wachten.',
+  'help.article.getting-started.trip.create.title': 'Maak de reis aan',
+  'help.article.getting-started.trip.create.detail':
+    'Kies Reis aanmaken. Als je data hebt ingevuld, wordt daarmee de planning per dag opgebouwd.',
+  'help.article.getting-started.trip.undated.title': 'Nog geen data?',
+  'help.article.getting-started.trip.undated.body':
+    'Een reis zonder data heeft toch genummerde dagen, zodat je kunt gaan plannen voordat je iets boekt.',
+  'help.article.getting-started.around.heading': 'De weg vinden',
+  'help.article.getting-started.around.body':
+    'Vier onderdelen staan altijd in de navigatie, bovenaan op een breed scherm en onderaan op een telefoon:',
+  'help.article.getting-started.around.trips':
+    'Mijn reizen: wat eraan komt en elke reis die je aan het plannen bent.',
+  'help.article.getting-started.around.vacay':
+    'Vakantie: de dagen dat je weg bent, naast die van alle anderen.',
+  'help.article.getting-started.around.atlas':
+    'Wereldkaart: een kaart van de landen waar je bent geweest.',
+  'help.article.getting-started.around.journey':
+    'Dagboek: een reisdagboek dat uit je reizen wordt opgebouwd.',
+  'help.article.getting-started.around.tabs':
+    'Binnen een reis zijn de tabbladen Dagplan, Vervoer, Boeken, Lijsten, Kosten, Bestanden en Overleg.',
+  'help.article.getting-started.around.menu':
+    'Het accountmenu, achter je foto, bevat Instellingen, Abonnement en facturen, en dit handboek.',
+  'help.article.getting-started.next.heading': 'Waar je nu heen kunt',
+  'help.article.getting-started.next.trips.label': 'Je reizen',
+  'help.article.getting-started.next.trips.description':
+    'Bekijk al je reizen of begin een nieuwe.',
+  'help.article.getting-started.next.settings.label': 'Instellingen',
+  'help.article.getting-started.next.settings.description':
+    'Je profiel, taal, weergave en meldingen.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
