@@ -538,6 +538,8 @@ const messages = {
   'plan.picking.stop': 'このピンの配置を終了',
   'plan.pinsHint':
     'ピンは所属する日に紐づきます。行をドラッグして移動できます。',
+  'plan.route.direct': '直線距離 {distance}',
+  'plan.route.road': '{time}、道のり {distance}',
   'plan.mapLabel': '{trip} の地図',
   'plan.workspace.resizeItinerary': '旅程の幅を変更',
   'plan.workspace.resizePlaces': '場所パネルの幅を変更',

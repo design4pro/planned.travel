@@ -10,6 +10,7 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ZodError } from 'zod'
+import { routingCacheKey } from '#/server/routing/route'
 import { and, eq } from 'drizzle-orm'
 import { member } from '#/server/db/auth-schema'
 import { AUDIT_ACTIONS, trail } from '#/server/audit/trail'
@@ -8776,5 +8777,23 @@ describe('visited region records across workspaces', () => {
     } finally {
       db.close()
     }
+  })
+})
+
+describe('the routing cache', () => {
+  it('keys a routed answer to one member of one workspace', () => {
+    const query = {
+      mode: 'car',
+      from: [10, 50],
+      to: [10.1, 50.1],
+    } as const
+    const owners = [
+      { organizationId: 'org-a', userId: 'user-1' },
+      { organizationId: 'org-b', userId: 'user-1' },
+      { organizationId: 'org-a', userId: 'user-2' },
+    ]
+    const keys = owners.map((owner) => routingCacheKey(owner, query))
+    expect(new Set(keys).size).toBe(owners.length)
+    expect(keys[0]).toContain(':org-a:user-1:')
   })
 })

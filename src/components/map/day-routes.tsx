@@ -16,6 +16,7 @@ export const ROUTE_SOURCE_ID = 'trip-routes'
 export const ROUTE_LAYER_IDS = {
   casing: 'trip-route-casing',
   line: 'trip-route-line',
+  road: 'trip-route-road',
 } as const
 
 /** How far a day drops back when another day is the one being read. */
@@ -51,7 +52,7 @@ export interface DayRoutesProps {
  * legible as it crosses a park, a river and a motorway inside one block. And it is
  * dashed rather than solid because these are straight lines between stops — we
  * have no routing engine, and a solid line would claim we know which street it
- * takes.
+ * takes. A leg that was routed does know, so it is solid.
  *
  * The style epoch in the dependency lists is load-bearing: a theme switch replaces
  * the whole style document, which silently drops every runtime-added source, so
@@ -83,6 +84,9 @@ export function DayRoutes({
       map.addSource(ROUTE_SOURCE_ID, {
         type: 'geojson',
         data: collectionRef.current,
+        // A GeoJSON source simplifies by default, and a routed line is drawn as returned
+        // (HERE Platform Terms §6.4 c).
+        tolerance: 0,
       })
     }
 
@@ -116,6 +120,7 @@ export function DayRoutes({
           id: ROUTE_LAYER_IDS.line,
           type: 'line',
           source: ROUTE_SOURCE_ID,
+          filter: ['!', ['has', 'road']],
           layout: { 'line-cap': 'round', 'line-join': 'round' },
           paint: {
             'line-color': palette.route.line,
@@ -128,11 +133,33 @@ export function DayRoutes({
       )
     }
 
+    if (map.getLayer(ROUTE_LAYER_IDS.road) === undefined) {
+      map.addLayer(
+        {
+          id: ROUTE_LAYER_IDS.road,
+          type: 'line',
+          source: ROUTE_SOURCE_ID,
+          filter: ['has', 'road'],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: {
+            'line-color': palette.route.line,
+            'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.8, 14, 3],
+            'line-opacity': LINE_OPACITY,
+          },
+        },
+        before,
+      )
+    }
+
     return () => {
       // A style swap has already removed them, so every step is guarded: cleanup
       // must never throw mid-swap. The source goes last, after the layers that
       // reference it.
-      for (const id of [ROUTE_LAYER_IDS.line, ROUTE_LAYER_IDS.casing]) {
+      for (const id of [
+        ROUTE_LAYER_IDS.road,
+        ROUTE_LAYER_IDS.line,
+        ROUTE_LAYER_IDS.casing,
+      ]) {
         if (map.getLayer(id) !== undefined) map.removeLayer(id)
       }
       if (map.getSource(ROUTE_SOURCE_ID) !== undefined) {
@@ -172,6 +199,11 @@ export function DayRoutes({
       ROUTE_LAYER_IDS.casing,
       'line-opacity',
       emphasis(CASING_OPACITY),
+    )
+    map.setPaintProperty(
+      ROUTE_LAYER_IDS.road,
+      'line-opacity',
+      emphasis(LINE_OPACITY),
     )
     map.setPaintProperty(
       ROUTE_LAYER_IDS.line,
