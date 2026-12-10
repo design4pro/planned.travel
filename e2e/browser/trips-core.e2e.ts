@@ -2165,6 +2165,9 @@ test.describe('01-S8c — Initial members on trip creation', () => {
    * Creates a trip with two of the workspace's people - the first as an editor, the second as a
    * viewer - and reads both back on the trip's People screen. This one saves, because the claim is
    * the write; the trip is deleted at the end.
+   *
+   * Precondition: the demo workspace seeds at least two colleagues. With fewer the test skips and
+   * says how many it found.
    */
   test(
     'a trip created with an editor and a viewer lists both on its People screen',
@@ -2189,9 +2192,22 @@ test.describe('01-S8c — Initial members on trip creation', () => {
       await dialog.getByLabel(/Trip name/).fill(title)
 
       const picker = dialog.getByRole('button', { name: 'People', exact: true })
-      await picker.click()
+      // A workspace with nobody else has a line of text where the picker would be.
+      const nobodyElse = dialog.getByText(
+        'You are the only person in this workspace so far.',
+      )
+      await expect(picker.or(nobodyElse)).toBeVisible()
       const options = page.getByRole('option')
-      await expect(options.nth(1)).toBeVisible()
+      let colleagues = 0
+      if (await picker.isVisible()) {
+        await picker.click()
+        await expect(options.first()).toBeVisible()
+        colleagues = await options.count()
+      }
+      test.skip(
+        colleagues < 2,
+        `the workspace has fewer than two colleagues (found ${colleagues})`,
+      )
       const label = '[data-part="option-label"]'
       const editor = await options.nth(0).locator(label).innerText()
       const viewer = await options.nth(1).locator(label).innerText()

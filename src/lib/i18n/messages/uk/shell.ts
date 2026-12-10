@@ -647,7 +647,7 @@ const messages = {
     'Не вдалося підтвердити додавання: {name}. Перевірте на екрані «Учасники», чи додавання відбулося.',
   'newTrip.peopleContinue': 'Продовжити',
   'newTrip.peopleRetry': 'Повторити',
-  'newTrip.coverRetryOnly': 'Повторити з обкладинкою',
+  'newTrip.coverRetryOnly': 'Повторити лише обкладинку',
   'newTrip.peopleOpen': 'Відкрити «Учасники»',
   'newTrip.createdBodyPeople': 'Перевірте на екрані «Учасники», кого додано.',
   'newTrip.peopleAdding': 'Додавання учасників · {done} з {total}',

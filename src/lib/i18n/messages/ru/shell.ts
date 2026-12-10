@@ -655,7 +655,7 @@ const messages = {
     'Не удалось подтвердить добавление: {name}. Проверьте на экране «Участники», добавлен ли человек.',
   'newTrip.peopleContinue': 'Продолжить',
   'newTrip.peopleRetry': 'Повторить',
-  'newTrip.coverRetryOnly': 'Повторить с обложкой',
+  'newTrip.coverRetryOnly': 'Повторить только обложку',
   'newTrip.peopleOpen': 'Открыть «Участники»',
   'newTrip.createdBodyPeople': 'Проверьте на экране «Участники», кто добавлен.',
   'newTrip.peopleAdding': 'Добавление участников · {done} из {total}',
