@@ -588,7 +588,7 @@ const messages = {
     'Det gick inte att bekräfta {name}. Kolla under Personer om personen lades till.',
   'newTrip.peopleContinue': 'Fortsätt',
   'newTrip.peopleRetry': 'Försök igen',
-  'newTrip.coverRetryOnly': 'Försök med omslaget igen',
+  'newTrip.coverRetryOnly': 'Försök igen med bara omslaget',
   'newTrip.peopleOpen': 'Öppna Personer',
   'newTrip.createdBodyPeople':
     'Kontrollera under Personer vilka som lades till.',

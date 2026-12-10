@@ -636,7 +636,7 @@ const messages = {
     'Přidání osoby {name} se nepodařilo potvrdit. Zkontrolujte na obrazovce Lidé, zda se přidala.',
   'newTrip.peopleContinue': 'Pokračovat',
   'newTrip.peopleRetry': 'Zkusit znovu',
-  'newTrip.coverRetryOnly': 'Zkusit znovu s titulním obrázkem',
+  'newTrip.coverRetryOnly': 'Zkusit znovu jen titulní obrázek',
   'newTrip.peopleOpen': 'Otevřít Lidé',
   'newTrip.createdBodyPeople':
     'Na obrazovce Lidé zkontrolujte, kdo byl přidán.',

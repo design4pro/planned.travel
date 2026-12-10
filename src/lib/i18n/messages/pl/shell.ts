@@ -654,7 +654,7 @@ const messages = {
     'Nie udało się potwierdzić dodania: {name}. Sprawdź w Osobach, czy się udało.',
   'newTrip.peopleContinue': 'Dalej',
   'newTrip.peopleRetry': 'Spróbuj ponownie',
-  'newTrip.coverRetryOnly': 'Spróbuj ponownie z okładką',
+  'newTrip.coverRetryOnly': 'Ponów tylko okładkę',
   'newTrip.peopleOpen': 'Otwórz Osoby',
   'newTrip.createdBodyPeople': 'Sprawdź na ekranie Osoby, kogo dodano.',
   'newTrip.peopleAdding': 'Dodawanie osób · {done} z {total}',
