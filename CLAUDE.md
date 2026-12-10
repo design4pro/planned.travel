@@ -57,14 +57,13 @@ Multi-tenant SaaS travel planner on Cloudflare Workers (TanStack Start + React 1
 </important>
 
 <important if="you are asked to implement a spec issue or one of its tickets">
-- Follow `docs/agents/spec-implementation.md`: run it to an open PR without asking before launching subagents or sessions, and tick the issue's checkboxes as each item lands.
-- Never ask for confirmation of a recommended next step (QA, follow-up tickets, ticking or closing the issue, local environment changes): do it and report. You also merge your own PRs into `develop` once CI is green and fix CI, conflicts and review comments without being told. Only the developer's-call list in that file stops you.
-- Every final message ends with the status block and the exact last line `🟧 Status: <one word>. Next: <short next step>.` (format in that file); the ticket's checkboxes are ticked as items land and the ticket is closed when done.
+- Follow `docs/agents/spec-implementation.md` from first edit to closed ticket without asking for confirmation, including merging your own PR into `develop`. Only its developer's-call list stops you.
+- Every final message ends with its status block, last line exactly `🟧 Status: <one word>. Next: <short next step>.`
 </important>
 
 <important if="a task's acceptance criteria cannot be met because of a separate defect, flake or missing piece">
-- Do not stop at "blocked by #N": take on the blocking task in the same run, as its own issue and its own PR into `develop`, then resume the original. File the blocker first if it has no issue.
-- Stop and ask only for what `docs/agents/spec-implementation.md` reserves to the developer (merging, promotion, production, new dependencies, product decisions).
+- Do not stop at "blocked by #N": take the blocker on in the same run, as its own issue (file one if missing) and its own PR into `develop`, then resume the original.
+- Stop and ask only for the developer's-call list in `docs/agents/spec-implementation.md`: promotion to `main`, deleting data or writing to production, new dependencies, product decisions.
 </important>
 
 <important if="you are changing PRs or issues, labels, or running gh commands">
