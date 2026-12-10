@@ -15,7 +15,13 @@ import {
 import { QuotaExceededError } from '../context'
 import { createPlace, placesMeter } from '../places'
 import { assertSavedPlaceQuota, countSavedPlaces } from '../saved-places'
-import { createTrip, updateTrip } from '../trips'
+import {
+  copyTripContents,
+  createTrip,
+  listTrips,
+  startTripCopy,
+  updateTrip,
+} from '../trips'
 import { createHarness } from './harness'
 import type { Harness, SeededTenant } from './harness'
 
@@ -126,6 +132,57 @@ describe('the saved-place count and quota', () => {
       }),
     ).rejects.toBeInstanceOf(QuotaExceededError)
     expect(await countSavedPlaces(tenant.scope)).toBe(1)
+  })
+})
+
+describe('the trip writers count places in collections too', () => {
+  async function seedTripAndCollection(tripPlaces: number) {
+    const trip = await createTrip(tenant.scope, { title: 'Kyoto' })
+    for (let index = 0; index < tripPlaces; index += 1) {
+      await createPlace(tenant.scope, {
+        tripId: trip.id,
+        name: `Temple ${index}`,
+      })
+    }
+    const collection = await createCollection(tenant.scope, { name: 'Someday' })
+    return { tripId: trip.id, collectionId: collection.id }
+  }
+
+  it('refuses an itinerary place when collections and trips together fill the ceiling', async () => {
+    const { tripId, collectionId } = await seedTripAndCollection(1)
+    await addCollectionPlace(tenant.scope, { collectionId, name: 'Cafe' })
+    await ceiling(tenant, 2)
+
+    await expect(
+      createPlace(tenant.scope, { tripId, name: 'More' }),
+    ).rejects.toBeInstanceOf(QuotaExceededError)
+    expect(await countSavedPlaces(tenant.scope)).toBe(2)
+  })
+
+  it('refuses to start a trip copy that would not fit, and mints no trip', async () => {
+    const { tripId, collectionId } = await seedTripAndCollection(2)
+    await addCollectionPlace(tenant.scope, { collectionId, name: 'Cafe' })
+    await ceiling(tenant, 4)
+
+    await expect(
+      startTripCopy(tenant.scope, tripId, { title: 'Copy' }),
+    ).rejects.toBeInstanceOf(QuotaExceededError)
+    expect(await listTrips(tenant.scope)).toHaveLength(1)
+    expect(await countSavedPlaces(tenant.scope)).toBe(3)
+  })
+
+  it('refuses the copy’s places when a collection filled the room after it started', async () => {
+    const { tripId, collectionId } = await seedTripAndCollection(2)
+    await ceiling(tenant, 4)
+    const targetId = await startTripCopy(tenant.scope, tripId, {
+      title: 'Copy',
+    })
+    await addCollectionPlace(tenant.scope, { collectionId, name: 'Cafe' })
+
+    await expect(
+      copyTripContents(tenant.scope, tripId, targetId),
+    ).rejects.toBeInstanceOf(QuotaExceededError)
+    expect(await countSavedPlaces(tenant.scope)).toBe(3)
   })
 })
 

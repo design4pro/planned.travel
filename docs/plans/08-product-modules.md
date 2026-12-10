@@ -3015,15 +3015,9 @@ case is added to `src/server/billing/__tests__/limits.test.ts`.** `collections` 
 the lists themselves, asserted at `src/server/repos/collections.ts:300`, and this stage does not
 change it.
 
-**One asymmetry, stated rather than hidden**, of the same shape as the storage one in `08-S7`: after
-this stage, a **collection** write counts both tables and an **itinerary** write still counts only
-`places`, because `src/server/repos/places.ts:269` passes `placesRepository.count(scope)` alone.
-Making it symmetric is a one-line change in `src/server/repos/places.ts`, which
-`02-places-and-maps.md` claims for `02-S6` in **wave 4** — a later wave than this stage, so reaching
-into it here would clobber a plan that has not run yet. The requirement is recorded here for `02-S6`
-to absorb. The asymmetry is safe in the direction that matters — no tenant can
-exceed the published number by saving into collections — and it is named so that nobody later reads
-the two call sites as a contradiction.
+**One count everywhere.** Collection writes, `createPlace` and both trip-copy preflights all assert
+through `assertSavedPlaceQuota` (`src/server/repos/saved-places.ts`), so a place in a trip and a
+place in a collection spend the same `places` ceiling.
 
 Entitlement: saved collections have **no key in `MODULE_KEYS`** (`src/lib/plans.ts:126-139`), so
 there is nothing to gate and none is invented. `08-S10` states that measurement once for the plan.

@@ -337,6 +337,7 @@ import {
   updateTrip,
   updateTripMember,
 } from '../trips'
+import { countSavedPlaces } from '../saved-places'
 import {
   TripGuestMergeTargetError,
   createTripGuest,
@@ -2420,6 +2421,49 @@ describe('tenant isolation', () => {
       expect(error).toBeInstanceOf(QuotaExceededError)
       expect(await tripsRepository.count(free.scope)).toBe(2)
       expect(await tripsRepository.count(alpha.tenant.scope)).toBe(1)
+    })
+
+    it('counts each tenant’s own collections and trips against its own places ceiling', async () => {
+      const full = await harness.seedTenant('places-full')
+      const roomy = await harness.seedTenant('places-roomy')
+      const seeded = []
+      for (const [tenant, ceiling] of [
+        [full, 2],
+        [roomy, 5],
+      ] as const) {
+        const trip = await createTrip(tenant.scope, { title: 'Kyoto' })
+        await createPlace(tenant.scope, { tripId: trip.id, name: 'Temple' })
+        const collection = await createCollection(tenant.scope, {
+          name: 'Someday',
+        })
+        await addCollectionPlace(tenant.scope, {
+          collectionId: collection.id,
+          name: 'Cafe',
+        })
+        await upsertSubscription(tenant.scope, {
+          plan: 'business',
+          status: 'active',
+          quotaOverrides: { places: ceiling },
+        })
+        seeded.push({ scope: tenant.scope, tripId: trip.id })
+      }
+      const [a, b] = seeded
+
+      for (const write of [
+        () => createPlace(a!.scope, { tripId: a!.tripId, name: 'More' }),
+        () => startTripCopy(a!.scope, a!.tripId, { title: 'Copy' }),
+      ]) {
+        expect(await captureError(write)).toBeInstanceOf(QuotaExceededError)
+      }
+      expect(await countSavedPlaces(a!.scope)).toBe(2)
+      expect(await tripsRepository.count(a!.scope)).toBe(1)
+
+      await createPlace(b!.scope, { tripId: b!.tripId, name: 'More' })
+      const targetId = await startTripCopy(b!.scope, b!.tripId, {
+        title: 'Copy',
+      })
+      await copyTripContents(b!.scope, b!.tripId, targetId)
+      expect(await countSavedPlaces(b!.scope)).toBe(5)
     })
   })
 
