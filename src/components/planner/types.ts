@@ -52,6 +52,8 @@ export interface PlannerRow {
   readonly note: string | null
   /** `none` | `pending` | `confirmed` | … from `RESERVATION_STATUSES`. */
   readonly reservationStatus: string
+  /** How the traveller arrives at this stop. */
+  readonly transportMode?: string | null
   readonly lng: number | null
   readonly lat: number | null
   readonly visited: boolean

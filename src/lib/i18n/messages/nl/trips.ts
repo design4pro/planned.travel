@@ -557,6 +557,8 @@ const messages = {
   'plan.picking.stop': 'Stop met deze pin plaatsen',
   'plan.pinsHint':
     'Pins horen bij de dag waartoe ze behoren. Sleep een rij om hem te verplaatsen.',
+  'plan.route.direct': '{distance} hemelsbreed',
+  'plan.route.road': '{time}, {distance} over de weg',
   'plan.mapLabel': 'Kaart van {trip}',
   'plan.workspace.resizeItinerary': 'Reisplanbreedte aanpassen',
   'plan.workspace.resizePlaces': 'Plaatsenbreedte aanpassen',

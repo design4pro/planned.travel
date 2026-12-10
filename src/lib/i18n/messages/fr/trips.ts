@@ -578,6 +578,8 @@ const messages = {
   'plan.picking.stop': 'Arrêter de placer cette épingle',
   'plan.pinsHint':
     'Les épingles indiquent le jour auquel elles appartiennent. Faites glisser une ligne pour la déplacer.',
+  'plan.route.direct': '{distance} à vol d’oiseau',
+  'plan.route.road': '{time}, {distance} par la route',
   'plan.mapLabel': 'Carte de {trip}',
   'plan.workspace.resizeItinerary': 'Redimensionner l’itinéraire',
   'plan.workspace.resizePlaces': 'Redimensionner les lieux',

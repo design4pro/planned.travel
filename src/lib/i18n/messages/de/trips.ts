@@ -567,6 +567,8 @@ const messages = {
   'plan.picking.stop': 'Platzieren dieses Pins beenden',
   'plan.pinsHint':
     'Pins gehören zu dem Tag, dem sie zugeordnet sind. Eine Zeile ziehen, um sie zu verschieben.',
+  'plan.route.direct': '{distance} Luftlinie',
+  'plan.route.road': '{time}, {distance} über die Straße',
   'plan.mapLabel': 'Karte von {trip}',
   'plan.workspace.resizeItinerary': 'Reiseplanbreite ändern',
   'plan.workspace.resizePlaces': 'Ortebreite ändern',
