@@ -4,7 +4,7 @@
 | ------------------ | ----- |
 | **Status**         | ready |
 | **Issue**          | #2089 |
-| **Spec PR**        | none  |
+| **Spec PR**        | #2091 |
 | **Implementation** | none  |
 
 ## TLDR
