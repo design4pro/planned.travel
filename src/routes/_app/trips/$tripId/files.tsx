@@ -4,7 +4,7 @@ import type { ErrorComponentProps } from '@tanstack/react-router'
 import { z } from 'zod'
 import { requireFound } from '#/lib/absence'
 import { useLocale, useTranslate } from '#/lib/i18n'
-import { FileImage, HardDrive, Ticket } from 'lucide-react'
+import { FileDown, FileImage, HardDrive, Ticket } from 'lucide-react'
 
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
@@ -89,6 +89,9 @@ function FilesPage() {
             <>
               <Button
                 variant="secondary"
+                size="sm"
+                shape="pill"
+                icon={<FileDown aria-hidden />}
                 onClick={() => {
                   exportHeading.current?.focus({ preventScroll: true })
                   exportHeading.current?.scrollIntoView({
