@@ -501,6 +501,29 @@ const messages = {
   'providers.edit.critical': '严重阈值（%）',
   'providers.edit.thresholds.hint':
     '进度条转黄和转红的位置。告警不能高于严重。',
+
+  'nav.workspaces': '无成员的工作区',
+  'nav.workspaces.description': '里面已经没有任何人',
+  'workspaces.title': '无成员的工作区',
+  'workspaces.description':
+    '没有任何成员的工作区，是账户删除后遗留下来的。其中的行程和文件仍在存储中。',
+  'workspaces.error.title': '无法加载工作区',
+  'workspaces.empty.title': '没有无成员的工作区',
+  'workspaces.empty.body': '每个工作区都至少有一名成员。',
+  'workspaces.created': '创建于 {date}',
+  'workspaces.subscription.none': '无订阅',
+  'workspaces.more': '显示更多',
+  'workspaces.delete': '删除',
+  'workspaces.delete.label': '删除工作区 {id}',
+  'workspaces.delete.title': '要永久删除此工作区吗？',
+  'workspaces.delete.body':
+    '这会永久删除工作区 {id} 及其行程和文件。此操作无法撤销，且删除前不会导出任何内容。',
+  'workspaces.delete.confirm': '永久删除',
+  'workspaces.delete.id': '输入工作区 ID 以确认',
+  'workspaces.delete.ref': '请求编号',
+  'workspaces.delete.ref.hint':
+    '工单号或类似编号，最多 280 个字符。请勿填写姓名、电子邮件地址或其他个人数据。',
+  'workspaces.delete.started': '已开始删除。完成后该工作区将从此列表中移除。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -18,7 +18,7 @@
  */
 
 import { Link } from '@tanstack/react-router'
-import { Castle, Gauge, LayoutDashboard, Users } from 'lucide-react'
+import { Building2, Castle, Gauge, LayoutDashboard, Users } from 'lucide-react'
 
 import { cn } from '#/lib/cn'
 import { useTranslate } from '#/lib/i18n'
@@ -30,7 +30,11 @@ import type { LucideIcon } from 'lucide-react'
 /** `to` is a param-free literal from the router's own path union. */
 interface ConsoleSectionLink {
   readonly to:
-    '/console' | '/console/users' | '/console/sandcastle' | '/console/providers'
+    | '/console'
+    | '/console/users'
+    | '/console/sandcastle'
+    | '/console/providers'
+    | '/console/workspaces'
   readonly labelKey: MessageKey
   readonly descriptionKey: MessageKey
   readonly icon: LucideIcon
@@ -77,6 +81,13 @@ const SECTIONS: ReadonlyArray<ConsoleSectionLink> = [
     descriptionKey: 'console.nav.providers.description',
     icon: Gauge,
     needs: 'canSeeProviders',
+  },
+  {
+    to: '/console/workspaces',
+    labelKey: 'console.nav.workspaces',
+    descriptionKey: 'console.nav.workspaces.description',
+    icon: Building2,
+    needs: 'canSeeWorkspaces',
   },
 ]
 

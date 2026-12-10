@@ -545,6 +545,31 @@ const messages = {
   'providers.edit.critical': 'Alarm di (%)',
   'providers.edit.thresholds.hint':
     'Tempat meter berubah kuning lalu merah. Peringatan tidak boleh di atas alarm.',
+
+  'nav.workspaces': 'Ruang kerja tanpa anggota',
+  'nav.workspaces.description': 'Tidak ada siapa pun lagi',
+  'workspaces.title': 'Ruang kerja tanpa anggota',
+  'workspaces.description':
+    'Ruang kerja yang tidak dimiliki siapa pun, tertinggal dari akun yang dihapus. Perjalanan dan berkasnya masih tersimpan.',
+  'workspaces.error.title': 'Ruang kerja tidak dapat dimuat',
+  'workspaces.empty.title': 'Tidak ada ruang kerja tanpa anggota',
+  'workspaces.empty.body':
+    'Setiap ruang kerja memiliki setidaknya satu anggota.',
+  'workspaces.created': 'Dibuat {date}',
+  'workspaces.subscription.none': 'Tanpa langganan',
+  'workspaces.more': 'Tampilkan lainnya',
+  'workspaces.delete': 'Hapus',
+  'workspaces.delete.label': 'Hapus ruang kerja {id}',
+  'workspaces.delete.title': 'Hapus ruang kerja ini secara permanen?',
+  'workspaces.delete.body':
+    'Ini menghapus secara permanen ruang kerja {id} beserta perjalanan dan berkasnya. Tidak dapat dibatalkan, dan tidak ada yang diekspor lebih dulu.',
+  'workspaces.delete.confirm': 'Hapus permanen',
+  'workspaces.delete.id': 'Ketik ID ruang kerja untuk mengonfirmasi',
+  'workspaces.delete.ref': 'Referensi permintaan',
+  'workspaces.delete.ref.hint':
+    'Nomor tiket atau sejenisnya, maksimal 280 karakter. Tanpa nama, alamat email, atau data pribadi lainnya.',
+  'workspaces.delete.started':
+    'Penghapusan dimulai. Ruang kerja akan hilang dari daftar ini setelah selesai.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

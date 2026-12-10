@@ -41,6 +41,7 @@ import { Route as AppConsoleIndexRouteImport } from './routes/_app/console/index
 import { Route as AppConsoleProvidersRouteImport } from './routes/_app/console/providers'
 import { Route as AppConsoleSandcastleRouteImport } from './routes/_app/console/sandcastle'
 import { Route as AppConsoleUsersRouteImport } from './routes/_app/console/users'
+import { Route as AppConsoleWorkspacesRouteImport } from './routes/_app/console/workspaces'
 import { Route as AppHelpIndexRouteImport } from './routes/_app/help/index'
 import { Route as AppHelpSlugRouteImport } from './routes/_app/help/$slug'
 import { Route as AppJourneyIndexRouteImport } from './routes/_app/journey/index'
@@ -238,6 +239,11 @@ const AppConsoleSandcastleRoute = AppConsoleSandcastleRouteImport.update({
 const AppConsoleUsersRoute = AppConsoleUsersRouteImport.update({
   id: '/users',
   path: '/users',
+  getParentRoute: () => AppConsoleRouteRoute,
+} as any)
+const AppConsoleWorkspacesRoute = AppConsoleWorkspacesRouteImport.update({
+  id: '/workspaces',
+  path: '/workspaces',
   getParentRoute: () => AppConsoleRouteRoute,
 } as any)
 const AppHelpIndexRoute = AppHelpIndexRouteImport.update({
@@ -453,6 +459,7 @@ export interface FileRoutesByFullPath {
   '/console/providers': typeof AppConsoleProvidersRoute
   '/console/sandcastle': typeof AppConsoleSandcastleRoute
   '/console/users': typeof AppConsoleUsersRouteWithChildren
+  '/console/workspaces': typeof AppConsoleWorkspacesRoute
   '/help/$slug': typeof AppHelpSlugRoute
   '/journey/$journeyId': typeof AppJourneyJourneyIdRoute
   '/settings/appearance': typeof AppSettingsAppearanceRoute
@@ -516,6 +523,7 @@ export interface FileRoutesByTo {
   '/collections/$collectionId': typeof AppCollectionsCollectionIdRoute
   '/console/providers': typeof AppConsoleProvidersRoute
   '/console/sandcastle': typeof AppConsoleSandcastleRoute
+  '/console/workspaces': typeof AppConsoleWorkspacesRoute
   '/help/$slug': typeof AppHelpSlugRoute
   '/journey/$journeyId': typeof AppJourneyJourneyIdRoute
   '/settings/appearance': typeof AppSettingsAppearanceRoute
@@ -587,6 +595,7 @@ export interface FileRoutesById {
   '/_app/console/providers': typeof AppConsoleProvidersRoute
   '/_app/console/sandcastle': typeof AppConsoleSandcastleRoute
   '/_app/console/users': typeof AppConsoleUsersRouteWithChildren
+  '/_app/console/workspaces': typeof AppConsoleWorkspacesRoute
   '/_app/help/$slug': typeof AppHelpSlugRoute
   '/_app/journey/$journeyId': typeof AppJourneyJourneyIdRoute
   '/_app/settings/appearance': typeof AppSettingsAppearanceRoute
@@ -658,6 +667,7 @@ export interface FileRouteTypes {
     | '/console/providers'
     | '/console/sandcastle'
     | '/console/users'
+    | '/console/workspaces'
     | '/help/$slug'
     | '/journey/$journeyId'
     | '/settings/appearance'
@@ -721,6 +731,7 @@ export interface FileRouteTypes {
     | '/collections/$collectionId'
     | '/console/providers'
     | '/console/sandcastle'
+    | '/console/workspaces'
     | '/help/$slug'
     | '/journey/$journeyId'
     | '/settings/appearance'
@@ -791,6 +802,7 @@ export interface FileRouteTypes {
     | '/_app/console/providers'
     | '/_app/console/sandcastle'
     | '/_app/console/users'
+    | '/_app/console/workspaces'
     | '/_app/help/$slug'
     | '/_app/journey/$journeyId'
     | '/_app/settings/appearance'
@@ -1083,6 +1095,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConsoleUsersRouteImport
       parentRoute: typeof AppConsoleRouteRoute
     }
+    '/_app/console/workspaces': {
+      id: '/_app/console/workspaces'
+      path: '/workspaces'
+      fullPath: '/console/workspaces'
+      preLoaderRoute: typeof AppConsoleWorkspacesRouteImport
+      parentRoute: typeof AppConsoleRouteRoute
+    }
     '/_app/help/': {
       id: '/_app/help/'
       path: '/'
@@ -1372,6 +1391,7 @@ interface AppConsoleRouteRouteChildren {
   AppConsoleProvidersRoute: typeof AppConsoleProvidersRoute
   AppConsoleSandcastleRoute: typeof AppConsoleSandcastleRoute
   AppConsoleUsersRoute: typeof AppConsoleUsersRouteWithChildren
+  AppConsoleWorkspacesRoute: typeof AppConsoleWorkspacesRoute
   AppConsoleIndexRoute: typeof AppConsoleIndexRoute
 }
 
@@ -1379,6 +1399,7 @@ const AppConsoleRouteRouteChildren: AppConsoleRouteRouteChildren = {
   AppConsoleProvidersRoute: AppConsoleProvidersRoute,
   AppConsoleSandcastleRoute: AppConsoleSandcastleRoute,
   AppConsoleUsersRoute: AppConsoleUsersRouteWithChildren,
+  AppConsoleWorkspacesRoute: AppConsoleWorkspacesRoute,
   AppConsoleIndexRoute: AppConsoleIndexRoute,
 }
 

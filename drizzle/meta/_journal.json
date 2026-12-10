@@ -239,6 +239,13 @@
       "when": 1796379772455,
       "tag": "0033_wooden_black_crow",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "6",
+      "when": 1796893209206,
+      "tag": "0034_elite_captain_flint",
+      "breakpoints": true
     }
   ]
 }

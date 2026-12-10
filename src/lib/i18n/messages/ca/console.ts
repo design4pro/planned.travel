@@ -557,6 +557,33 @@ const messages = {
   'providers.edit.critical': 'Alarma al (%)',
   'providers.edit.thresholds.hint':
     'On l’indicador es torna ambre i vermell. L’avís no pot ser per sobre de l’alarma.',
+
+  'nav.workspaces': 'Espais de treball sense membres',
+  'nav.workspaces.description': 'No hi queda ningú',
+  'workspaces.title': 'Espais de treball sense membres',
+  'workspaces.description':
+    'Espais de treball que no pertanyen a ningú, deixats per comptes suprimits. Els seus viatges i fitxers encara s’emmagatzemen.',
+  'workspaces.error.title': 'No s’han pogut carregar els espais de treball',
+  'workspaces.empty.title': 'No hi ha cap espai de treball sense membres',
+  'workspaces.empty.body':
+    'Tots els espais de treball tenen almenys un membre.',
+  'workspaces.created': 'Creat el {date}',
+  'workspaces.subscription.none': 'Sense subscripció',
+  'workspaces.more': 'Mostra’n més',
+  'workspaces.delete': 'Suprimeix',
+  'workspaces.delete.label': 'Suprimeix l’espai de treball {id}',
+  'workspaces.delete.title':
+    'Vols suprimir definitivament aquest espai de treball?',
+  'workspaces.delete.body':
+    'Això suprimeix definitivament l’espai de treball {id} amb els seus viatges i fitxers. No es pot desfer i no s’exporta res abans.',
+  'workspaces.delete.confirm': 'Suprimeix definitivament',
+  'workspaces.delete.id':
+    'Escriu l’identificador de l’espai de treball per confirmar',
+  'workspaces.delete.ref': 'Referència de la sol·licitud',
+  'workspaces.delete.ref.hint':
+    'Un número de tiquet o similar, de fins a 280 caràcters. Sense noms, adreces electròniques ni altres dades personals.',
+  'workspaces.delete.started':
+    'La supressió ha començat. L’espai de treball desapareixerà d’aquesta llista quan acabi.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

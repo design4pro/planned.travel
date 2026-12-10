@@ -554,6 +554,30 @@ const messages = {
   'providers.edit.critical': 'Alarm bei (%)',
   'providers.edit.thresholds.hint':
     'Wo die Anzeige gelb und rot wird. Die Warnung darf nicht über dem Alarm liegen.',
+
+  'nav.workspaces': 'Workspaces ohne Mitglieder',
+  'nav.workspaces.description': 'Niemand gehört mehr dazu',
+  'workspaces.title': 'Workspaces ohne Mitglieder',
+  'workspaces.description':
+    'Workspaces, denen niemand angehört, übrig geblieben von gelöschten Konten. Ihre Reisen und Dateien sind weiterhin gespeichert.',
+  'workspaces.error.title': 'Die Workspaces konnten nicht geladen werden',
+  'workspaces.empty.title': 'Keine Workspaces ohne Mitglieder',
+  'workspaces.empty.body': 'Jeder Workspace hat mindestens ein Mitglied.',
+  'workspaces.created': 'Erstellt am {date}',
+  'workspaces.subscription.none': 'Kein Abonnement',
+  'workspaces.more': 'Mehr anzeigen',
+  'workspaces.delete': 'Löschen',
+  'workspaces.delete.label': 'Workspace {id} löschen',
+  'workspaces.delete.title': 'Diesen Workspace endgültig löschen?',
+  'workspaces.delete.body':
+    'Der Workspace {id} wird mit seinen Reisen und Dateien endgültig gelöscht. Das lässt sich nicht rückgängig machen, und vorher wird nichts exportiert.',
+  'workspaces.delete.confirm': 'Endgültig löschen',
+  'workspaces.delete.id': 'Zur Bestätigung die Workspace-ID eingeben',
+  'workspaces.delete.ref': 'Vorgangsreferenz',
+  'workspaces.delete.ref.hint':
+    'Eine Ticketnummer oder Ähnliches, höchstens 280 Zeichen. Keine Namen, E-Mail-Adressen oder anderen personenbezogenen Daten.',
+  'workspaces.delete.started':
+    'Die Löschung hat begonnen. Sobald sie abgeschlossen ist, verschwindet der Workspace aus dieser Liste.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

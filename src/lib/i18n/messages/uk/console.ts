@@ -560,6 +560,32 @@ const messages = {
   'providers.edit.critical': 'Тривога при (%)',
   'providers.edit.thresholds.hint':
     'Де індикатор стає жовтим і червоним. Попередження не може бути вище тривоги.',
+
+  'nav.workspaces': 'Простори без учасників',
+  'nav.workspaces.description': 'У них нікого не залишилося',
+  'workspaces.title': 'Робочі простори без учасників',
+  'workspaces.description':
+    'Робочі простори, до яких ніхто не належить: вони залишилися після видалених облікових записів. Їхні подорожі та файли досі зберігаються.',
+  'workspaces.error.title': 'Не вдалося завантажити робочі простори',
+  'workspaces.empty.title': 'Немає робочих просторів без учасників',
+  'workspaces.empty.body':
+    'У кожному робочому просторі є принаймні один учасник.',
+  'workspaces.created': 'Створено {date}',
+  'workspaces.subscription.none': 'Без підписки',
+  'workspaces.more': 'Показати ще',
+  'workspaces.delete': 'Видалити',
+  'workspaces.delete.label': 'Видалити робочий простір {id}',
+  'workspaces.delete.title': 'Видалити цей робочий простір назавжди?',
+  'workspaces.delete.body':
+    'Робочий простір {id} буде назавжди видалено разом із подорожами та файлами. Це не можна скасувати, і нічого не експортується заздалегідь.',
+  'workspaces.delete.confirm': 'Видалити назавжди',
+  'workspaces.delete.id':
+    'Введіть ідентифікатор робочого простору для підтвердження',
+  'workspaces.delete.ref': 'Номер звернення',
+  'workspaces.delete.ref.hint':
+    'Номер заявки чи подібне позначення, не більше 280 символів. Без імен, адрес електронної пошти та інших персональних даних.',
+  'workspaces.delete.started':
+    'Видалення почалося. Простір зникне зі списку, коли воно завершиться.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
