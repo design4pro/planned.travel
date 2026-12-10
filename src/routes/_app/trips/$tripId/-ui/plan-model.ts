@@ -44,6 +44,15 @@ import type {
   PlanBoardPlace,
   PlanBoardStay,
 } from '../-server/plan'
+import {
+  daySegments,
+  drawsRoadLine,
+  segmentsSignature,
+} from '#/lib/map/segments'
+import { distanceMetres } from '#/lib/map/routes'
+import type { LngLat } from '#/lib/map/bounds'
+import type { RouteDay } from '#/lib/map/routes'
+import type { DayRouting, RoutedSegment } from '#/lib/map/segments'
 
 /** Minutes into the compact `2h 30m` the rails use. */
 export function formatDuration(minutes: number | null): string | null {
@@ -375,5 +384,69 @@ export function routeDaysOf(days: ReadonlyArray<PlannerDay>): Array<{
           : [],
       ),
     })),
+  )
+}
+
+/** One segment of the open day as its pill draws it. */
+export interface SegmentPill {
+  readonly key: string
+  /** Where the pill sits: halfway along the road, or halfway between the stops. */
+  readonly at: LngLat
+  /** The great-circle distance: always claimed, routed or not. */
+  readonly directMetres: number
+  /** What HERE answered, when it did and the day is still in the order it was asked about. */
+  readonly routed: RoutedSegment | null
+}
+
+/**
+ * The open day's segments, each with its routed answer when one still applies. An answer for another
+ * day, or for an order the day no longer has, applies to none of them.
+ */
+export function segmentPillsOf(
+  day: PlannerDay,
+  routing: DayRouting | null,
+): Array<SegmentPill> {
+  const segments = daySegments(
+    dayStopStretches(day.items) as ReadonlyArray<ReadonlyArray<PlannerRow>>,
+  )
+  const current =
+    routing !== null &&
+    routing.dayId === day.dayId &&
+    routing.signature === segmentsSignature(segments)
+  const routed = new Map(
+    current ? routing.segments.map((entry) => [entry.key, entry]) : [],
+  )
+  return segments.map((segment) => {
+    const answer = routed.get(segment.key) ?? null
+    const along =
+      answer !== null && drawsRoadLine(answer.mode) ? answer.geometry : null
+    return {
+      key: segment.key,
+      at: along?.[Math.floor(along.length / 2)] ?? [
+        (segment.from[0] + segment.to[0]) / 2,
+        (segment.from[1] + segment.to[1]) / 2,
+      ],
+      directMetres: distanceMetres(segment.from, segment.to),
+      routed: answer,
+    }
+  })
+}
+
+/** The map's stretches, with the open day's road legs attached to its own. */
+export function withRoadLines(
+  stretches: ReturnType<typeof routeDaysOf>,
+  dayNumber: number | null,
+  pills: ReadonlyArray<SegmentPill>,
+): ReadonlyArray<RouteDay> {
+  const roads = new Map(
+    pills.flatMap(({ key, routed }) =>
+      routed !== null && drawsRoadLine(routed.mode)
+        ? [[key, routed.geometry] as const]
+        : [],
+    ),
+  )
+  if (roads.size === 0) return stretches
+  return stretches.map((stretch) =>
+    stretch.dayNumber === dayNumber ? { ...stretch, roads } : stretch,
   )
 }

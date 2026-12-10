@@ -13,6 +13,7 @@
  */
 
 import { isValidLngLat } from './bounds'
+import { segmentKey } from './segments'
 
 import type { LngLat } from './bounds'
 
@@ -22,6 +23,11 @@ export interface RouteDay {
   readonly dayNumber: number
   /** Stop coordinates, already in visiting order. */
   readonly points: ReadonlyArray<LngLat>
+  /**
+   * Road geometry, by segment key, for the legs that have one. Such a leg is drawn as returned,
+   * in a feature of its own, instead of the straight line between its stops.
+   */
+  readonly roads?: ReadonlyMap<string, ReadonlyArray<LngLat>>
 }
 
 export interface RouteFeature {
@@ -35,6 +41,8 @@ export interface RouteFeature {
     readonly day: number
     /** Legs in this day's line — one fewer than its stops. */
     readonly legs: number
+    /** Present on a leg that follows the road. */
+    readonly road?: true
   }
 }
 
@@ -86,13 +94,37 @@ export function routeCollection(
   for (const day of [...days].sort((a, b) => a.dayNumber - b.dayNumber)) {
     const coordinates = withoutRepeats(day.points)
     if (coordinates.length < 2) continue
-    features.push({
-      type: 'Feature',
-      // Several stretches can share a Day, but MapLibre feature ids must be unique.
-      id: features.length,
-      geometry: { type: 'LineString', coordinates },
-      properties: { day: day.dayNumber, legs: coordinates.length - 1 },
-    })
+
+    const push = (line: Array<[number, number]>, road: boolean): void => {
+      if (line.length < 2) return
+      features.push({
+        type: 'Feature',
+        // Several stretches can share a Day, but MapLibre feature ids must be unique.
+        id: features.length,
+        geometry: { type: 'LineString', coordinates: line },
+        properties: road
+          ? { day: day.dayNumber, legs: 1, road: true }
+          : { day: day.dayNumber, legs: line.length - 1 },
+      })
+    }
+
+    // The straight run so far, cut wherever a leg has a road of its own.
+    let straight: Array<[number, number]> = [coordinates[0]]
+    for (let index = 1; index < coordinates.length; index += 1) {
+      const to = coordinates[index]
+      const road = day.roads?.get(segmentKey(coordinates[index - 1], to))
+      if (road === undefined) {
+        straight.push(to)
+        continue
+      }
+      push(straight, false)
+      push(
+        road.map(([lng, lat]) => [lng, lat]),
+        true,
+      )
+      straight = [to]
+    }
+    push(straight, false)
   }
 
   return { type: 'FeatureCollection', features }

@@ -558,6 +558,8 @@ const messages = {
   'plan.picking.stop': 'Ennek a jelölőnek az elhelyezésének leállítása',
   'plan.pinsHint':
     'A jelölők azt a napot mutatják, amelyhez tartoznak. Húzzon egy sort az áthelyezéshez.',
+  'plan.route.direct': '{distance} légvonalban',
+  'plan.route.road': '{time}, {distance} közúton',
   'plan.mapLabel': '{trip} térképe',
   'plan.workspace.resizeItinerary': 'Útiterv átméretezése',
   'plan.workspace.resizePlaces': 'Helyek átméretezése',

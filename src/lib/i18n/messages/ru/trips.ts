@@ -581,6 +581,8 @@ const messages = {
   'plan.picking.stop': 'Прекратить постановку этой метки',
   'plan.pinsHint':
     'Метки относятся к тому дню, к которому принадлежат. Перетащите строку, чтобы переместить её.',
+  'plan.route.direct': '{distance} по прямой',
+  'plan.route.road': '{time}, {distance} по дороге',
   'plan.mapLabel': 'Карта: {trip}',
   'plan.workspace.resizeItinerary': 'Изменить ширину маршрута',
   'plan.workspace.resizePlaces': 'Изменить ширину мест',

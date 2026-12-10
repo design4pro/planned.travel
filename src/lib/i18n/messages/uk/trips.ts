@@ -579,6 +579,8 @@ const messages = {
   'plan.picking.stop': 'Припинити постановку цієї мітки',
   'plan.pinsHint':
     'Мітки належать до дня, до якого прив’язані. Перетягніть рядок, щоб перемістити його.',
+  'plan.route.direct': '{distance} по прямій',
+  'plan.route.road': '{time}, {distance} дорогою',
   'plan.mapLabel': 'Карта: {trip}',
   'plan.workspace.resizeItinerary': 'Змінити ширину маршруту',
   'plan.workspace.resizePlaces': 'Змінити ширину місць',

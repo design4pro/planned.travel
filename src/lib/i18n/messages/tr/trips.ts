@@ -548,6 +548,8 @@ const messages = {
   'plan.picking.stop': 'Bu iğneyi yerleştirmeyi durdur',
   'plan.pinsHint':
     'İğneler ait oldukları güne bağlıdır. Taşımak için bir satırı sürükleyin.',
+  'plan.route.direct': 'kuş uçuşu {distance}',
+  'plan.route.road': '{time}, karayoluyla {distance}',
   'plan.mapLabel': '{trip} haritası',
   'plan.workspace.resizeItinerary': 'Gezi planını yeniden boyutlandır',
   'plan.workspace.resizePlaces': 'Yerleri yeniden boyutlandır',

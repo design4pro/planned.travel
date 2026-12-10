@@ -1896,9 +1896,13 @@ pnpm exec wrangler r2 object get planned-travel-files/backups/LATEST_KEY --file 
 ### 13.1 The `here` ceiling for connection search
 
 This section is about **connection search**, the public-transit lookup bought from HERE (ADR 0011,
-`HERE_API_KEY` in §6). It says nothing about road routing (ADR 0019), which is a different call
-site: do not read a promise about routing into it. If road routing is ever built on the `here`
-slug, the ceiling below would count and refuse it too, and this section needs a second look.
+`HERE_API_KEY` in §6). Road routing (ADR 0019) is a second call site on the same `here` slug, so
+the ceiling below counts and refuses both together: size the number for the sum.
+
+**Turning road routing on.** No new secret: enable the Routing API on the HERE project that already
+holds `HERE_API_KEY`, after reading the Base Plan terms that apply to it. Every plan's
+`routing_requests_per_month` allowance is 0 in `PLAN_RATE_CEILINGS`, so no routed call is made
+until those figures are agreed and changed in code; the day map shows straight-line distances.
 
 Two layers decide whether a search reaches HERE, and an operator sets only one of them.
 
