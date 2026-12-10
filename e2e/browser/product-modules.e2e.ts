@@ -1579,6 +1579,13 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           await expect(manage).toBeFocused()
         }
 
+        // Later than the 500 ms in which a shift is excused as the answer to input.
+        await page.route('**/_serverFn/**', async (route) => {
+          if (route.request().method() === 'POST')
+            await new Promise((resolve) => setTimeout(resolve, 900))
+          await route.fallback()
+        })
+
         try {
           await manage.click()
           await expect(dialog).toBeVisible()
@@ -1614,6 +1621,8 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
             await expect(
               dialog.getByRole('button', { name: `Rename ${to}`, exact: true }),
             ).toBeFocused()
+            // The row is redrawn at once; the dialog refuses to close until the write settles.
+            await expect(dialog.getByRole('status')).toHaveText('Label saved')
           }
           await page.keyboard.press('Escape')
           await expect(manage).toBeFocused()

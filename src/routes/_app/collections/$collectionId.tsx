@@ -13,6 +13,8 @@ import { CollectionExitGuard } from '#/components/collections/collection-exit-gu
 import { PlaceSheet } from '#/components/collections/place-sheet'
 import { BulkBar } from '#/components/collections/bulk-bar'
 import { LabelManager } from '#/components/collections/label-manager'
+import { previewLabels } from '#/components/collections/label-preview'
+import type { LabelPreview } from '#/components/collections/label-preview'
 import { PlaceLabelsPicker } from '#/components/collections/place-labels-picker'
 import { StatusPicker } from '#/components/collections/status-picker'
 import {
@@ -138,6 +140,7 @@ function CollectionPage() {
     | null
   >(null)
   const [managing, setManaging] = useState(false)
+  const [labelPreview, setLabelPreview] = useState<LabelPreview | null>(null)
   const [adding, setAdding] = useState(false)
   const [addingFromTrip, setAddingFromTrip] = useState(false)
   const [openId, setOpenId] = useState<string | null>(null)
@@ -192,6 +195,8 @@ function CollectionPage() {
   const { collectionId } = Route.useParams()
 
   const knownLabelIds = data.labels.map((label) => label.id)
+  // What the screen draws: the stored labels, plus the change the manager is still writing.
+  const labels = previewLabels(data.labels, labelPreview)
   const selected = selectedLabelIds(search.labels, knownLabelIds)
 
   // The loader's first page, then whatever "Show more" appended since this data arrived. A new
@@ -638,7 +643,7 @@ function CollectionPage() {
                   </button>
                 ))}
               </div>
-              {data.labels.length === 0 ? null : (
+              {labels.length === 0 ? null : (
                 <>
                   <span
                     aria-hidden
@@ -649,7 +654,7 @@ function CollectionPage() {
                     aria-label={t('modules.collections.labels.filterGroup')}
                     className="flex items-center gap-2"
                   >
-                    {data.labels.map((label) => {
+                    {labels.map((label) => {
                       const on = selected.includes(label.id)
                       return (
                         <button
@@ -901,7 +906,7 @@ function CollectionPage() {
                           {place.labelIds.length === 0 ? null : (
                             <ul className="flex flex-wrap gap-1.5">
                               {place.labelIds.map((labelId) => {
-                                const label = data.labels.find(
+                                const label = labels.find(
                                   (row) => row.id === labelId,
                                 )
                                 if (label === undefined) {
@@ -928,7 +933,7 @@ function CollectionPage() {
                         <div className="relative z-10 mt-auto pt-2">
                           <PlaceLabelsPicker
                             place={place}
-                            labels={data.labels}
+                            labels={labels}
                             setLabels={(input) =>
                               setPlaceLabelsFn({ data: input })
                             }
@@ -1020,7 +1025,7 @@ function CollectionPage() {
           <BulkBar
             count={chosen.length}
             canManage={data.canManage}
-            labels={data.labels}
+            labels={labels}
             setStatus={(status) =>
               setPlacesStatusFn({
                 data: { collectionPlaceIds: chosen, status },
@@ -1094,7 +1099,7 @@ function CollectionPage() {
             <div className="flex items-center gap-3">
               <span className="text-caption tabular-nums text-ink-3">
                 {t('modules.collections.labels.count', {
-                  count: data.labels.length,
+                  count: labels.length,
                 })}
               </span>
               <Button
@@ -1108,9 +1113,9 @@ function CollectionPage() {
               </Button>
             </div>
           </div>
-          {data.labels.length === 0 ? null : (
+          {labels.length === 0 ? null : (
             <ul className="mt-3 flex flex-wrap gap-2">
-              {data.labels.map((label) => (
+              {labels.map((label) => (
                 <li
                   key={label.id}
                   className="inline-flex min-w-0 items-center gap-2 rounded-full bg-surface-2 px-3 py-1 text-caption text-ink-2"
@@ -1139,6 +1144,7 @@ function CollectionPage() {
             update={(input) => updateLabelFn({ data: input })}
             remove={(input) => deleteLabelFn({ data: input })}
             onChanged={() => router.invalidate()}
+            onPreview={setLabelPreview}
             onClose={() => setManaging(false)}
             returnFocus={() => returnTo.current?.focus()}
           />
