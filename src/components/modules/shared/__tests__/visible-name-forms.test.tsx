@@ -34,6 +34,7 @@ vi.mock('#/server/fns/files', () => ({ updateTripFileFn: vi.fn() }))
 vi.mock('#/server/fns/list-templates', () => ({
   saveListAsTemplateFn: vi.fn(),
   deleteListTemplateFn: vi.fn(),
+  renameListTemplateFn: vi.fn(),
 }))
 
 const messages = {

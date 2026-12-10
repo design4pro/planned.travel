@@ -430,6 +430,20 @@ const messages = {
     '해당 템플릿이 삭제되지 않았습니다. 연결을 확인하고 다시 시도해 주세요.',
   'lists.template.delete.forbidden':
     '이 템플릿은 저장한 사람이나 워크스페이스 관리자만 삭제할 수 있습니다.',
+  'lists.template.rename.label': '“{name}” 이름 바꾸기',
+  'lists.template.rename.title': '템플릿 이름 바꾸기',
+  'lists.template.rename.body':
+    '워크스페이스의 모든 사람에게 새 이름이 표시됩니다. 템플릿 내용은 그대로입니다.',
+  'lists.template.rename.submit': '이름 바꾸기',
+  'lists.template.rename.saving': '템플릿 이름을 바꾸는 중',
+  'lists.template.rename.done': '이름을 “{name}”(으)로 바꿨습니다.',
+  'lists.template.rename.conflict':
+    '워크스페이스에 “{name}”(이)라는 템플릿이 이미 있습니다. 다른 이름을 선택해 주세요.',
+  'lists.template.rename.toastFailed': '템플릿 이름이 바뀌지 않았습니다',
+  'lists.template.rename.failed':
+    '템플릿 이름이 바뀌지 않았습니다. 연결을 확인하고 다시 시도해 주세요.',
+  'lists.template.rename.forbidden':
+    '이 템플릿의 이름은 저장한 사람이나 워크스페이스 관리자만 바꿀 수 있습니다.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': '담당 없음',

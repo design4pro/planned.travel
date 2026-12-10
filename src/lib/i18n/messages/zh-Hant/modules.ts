@@ -414,6 +414,19 @@ const messages = {
   'lists.template.delete.failed': '該範本未刪除。請檢查網路連線後再試一次。',
   'lists.template.delete.forbidden':
     '只有儲存該範本的人或工作區管理員可以刪除。',
+  'lists.template.rename.label': '重新命名「{name}」',
+  'lists.template.rename.title': '重新命名範本',
+  'lists.template.rename.body':
+    '工作區中的所有人都會看到新名稱。範本內容維持不變。',
+  'lists.template.rename.submit': '重新命名範本',
+  'lists.template.rename.saving': '正在重新命名範本',
+  'lists.template.rename.done': '已重新命名為「{name}」。',
+  'lists.template.rename.conflict':
+    '工作區中已有名為「{name}」的範本。請換一個名稱。',
+  'lists.template.rename.toastFailed': '範本未重新命名',
+  'lists.template.rename.failed': '範本未重新命名。請檢查網路連線後再試一次。',
+  'lists.template.rename.forbidden':
+    '只有儲存該範本的人或工作區管理員可以重新命名。',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': '沒有指定人',

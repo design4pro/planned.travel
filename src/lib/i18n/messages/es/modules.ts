@@ -463,6 +463,20 @@ const messages = {
     'Esa plantilla no se eliminó. Comprueba tu conexión e inténtalo de nuevo.',
   'lists.template.delete.forbidden':
     'Solo quien la guardó, o un administrador del espacio, puede eliminar esta plantilla.',
+  'lists.template.rename.label': 'Cambiar el nombre de «{name}»',
+  'lists.template.rename.title': 'Cambiar el nombre de la plantilla',
+  'lists.template.rename.body':
+    'Todos en tu espacio verán el nombre nuevo. El contenido de la plantilla no cambia.',
+  'lists.template.rename.submit': 'Cambiar nombre',
+  'lists.template.rename.saving': 'Cambiando el nombre de la plantilla',
+  'lists.template.rename.done': 'Ahora se llama «{name}».',
+  'lists.template.rename.conflict':
+    'Tu espacio ya tiene una plantilla llamada «{name}». Elige otro nombre.',
+  'lists.template.rename.toastFailed': 'No se cambió el nombre de la plantilla',
+  'lists.template.rename.failed':
+    'No se cambió el nombre de la plantilla. Comprueba tu conexión e inténtalo de nuevo.',
+  'lists.template.rename.forbidden':
+    'Solo quien la guardó, o un administrador del espacio, puede cambiar el nombre de esta plantilla.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Sin asignar',

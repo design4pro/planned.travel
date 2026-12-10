@@ -23,6 +23,7 @@ import {
   listPackingCategories,
   listTemplateItems,
   listTemplates,
+  renameTemplate,
   replaceTemplate,
   MAX_TEMPLATES_PER_WORKSPACE,
   MAX_TEMPLATE_ITEMS,
@@ -604,5 +605,85 @@ describe('replacing a template', () => {
     expect(await listTemplateItems(tenant.scope, next.id)).toHaveLength(
       MAX_TEMPLATE_ITEMS,
     )
+  })
+})
+
+describe('renaming a template', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+  let authorId: string
+  let otherId: string
+  let adminId: string
+
+  beforeEach(async () => {
+    harness = await createHarness()
+    tenant = await harness.seedTenant('rename')
+    authorId = await tenant.addUser('The author')
+    otherId = await tenant.addUser('Another member')
+    adminId = await tenant.addUser('An admin', 'admin')
+  })
+
+  const author = () => tenant.scopeFor(authorId, 'member')
+  const saveBeach = () =>
+    createTemplate(author(), { name: 'Beach', items: itemsNamed(3) })
+
+  it('changes the name and nothing else, for the author', async () => {
+    const template = await saveBeach()
+    const items = await listTemplateItems(tenant.scope, template.id)
+
+    const renamed = await renameTemplate(author(), template.id, '  Coast  ')
+
+    expect(renamed).toEqual({
+      ...template,
+      name: 'Coast',
+      updatedAt: renamed.updatedAt,
+    })
+    expect(await listTemplates(tenant.scope)).toEqual([renamed])
+    expect(await listTemplateItems(tenant.scope, template.id)).toEqual(items)
+  })
+
+  it.each([
+    ['a workspace admin', () => tenant.scopeFor(adminId, 'admin')],
+    ['the workspace owner', () => tenant.scope],
+  ])('lets %s rename another traveller’s template', async (_, scope) => {
+    const template = await saveBeach()
+
+    await renameTemplate(scope(), template.id, 'Coast')
+
+    expect((await listTemplates(tenant.scope))[0]?.name).toBe('Coast')
+  })
+
+  it('refuses a member renaming another’s template, leaving the row', async () => {
+    const template = await saveBeach()
+
+    const error = await captureError(() =>
+      renameTemplate(
+        tenant.scopeFor(otherId, 'member'),
+        template.id,
+        'Taken over',
+      ),
+    )
+
+    expect(error).toBeInstanceOf(ForbiddenError)
+    expect(await listTemplates(tenant.scope)).toEqual([template])
+  })
+
+  it.each(['', '   ', 'x'.repeat(121)])(
+    'refuses the name %j, leaving the row',
+    async (name) => {
+      const template = await saveBeach()
+
+      await captureError(() => renameTemplate(author(), template.id, name))
+
+      expect(await listTemplates(tenant.scope)).toEqual([template])
+    },
+  )
+
+  it('does not find a template that is not there', async () => {
+    const error = await captureError(() =>
+      renameTemplate(tenant.scope, 'no-such-template', 'Coast'),
+    )
+
+    expect(error).toBeInstanceOf(NotFoundError)
   })
 })

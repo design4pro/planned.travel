@@ -1204,12 +1204,32 @@ export async function deleteTemplate(
   scope: TenantScope,
   templateId: string,
 ): Promise<void> {
-  await requireTemplateRemovable(scope, templateId)
+  await requireTemplateAuthority(scope, templateId)
   await packingTemplatesRepository.requireRemove(scope, templateId)
 }
 
-/** The author rule shared by delete and replace: a member touches only what they saved. */
-async function requireTemplateRemovable(
+/** The longest name a rename accepts: the ceiling Save holds names to. */
+const renamedTemplateName = titleSchema.pipe(z.string().max(120))
+
+/**
+ * Renames a template, and only that: items and visibility are untouched. The delete rule applies
+ * (author, admin or owner, else `ForbiddenError`; a foreign or missing id is `NotFoundError`). A
+ * name another template of the workspace holds exactly is refused by the unique index.
+ */
+export async function renameTemplate(
+  scope: TenantScope,
+  templateId: string,
+  name: string,
+): Promise<PackingTemplate> {
+  const parsed = renamedTemplateName.parse(name)
+  await requireTemplateAuthority(scope, templateId)
+  return packingTemplatesRepository.requireUpdate(scope, templateId, {
+    name: parsed,
+  })
+}
+
+/** The author rule shared by delete, replace and rename: a member touches only what they saved. */
+async function requireTemplateAuthority(
   scope: TenantScope,
   templateId: string,
 ): Promise<PackingTemplate> {
@@ -1218,7 +1238,7 @@ async function requireTemplateRemovable(
     templateId,
   )
   if (scope.ctx.role === 'member' && template.createdBy !== scope.ctx.userId) {
-    throw new ForbiddenError('delete another traveller’s template', [
+    throw new ForbiddenError('change another traveller’s template', [
       'owner',
       'admin',
     ])
@@ -1237,7 +1257,7 @@ export async function replaceTemplate(
   templateId: string,
   input: CreateTemplateInput,
 ): Promise<PackingTemplate> {
-  await requireTemplateRemovable(scope, templateId)
+  await requireTemplateAuthority(scope, templateId)
   return writeTemplate(scope, input, templateId)
 }
 

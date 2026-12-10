@@ -434,6 +434,21 @@ const messages = {
     'このテンプレートを削除できませんでした。接続を確認して、もう一度お試しください。',
   'lists.template.delete.forbidden':
     'このテンプレートを削除できるのは、保存した本人かワークスペースの管理者だけです。',
+  'lists.template.rename.label': '「{name}」の名前を変更',
+  'lists.template.rename.title': 'テンプレートの名前を変更',
+  'lists.template.rename.body':
+    '新しい名前はワークスペースの全員に表示されます。テンプレートの内容は変わりません。',
+  'lists.template.rename.submit': '名前を変更',
+  'lists.template.rename.saving': 'テンプレートの名前を変更しています',
+  'lists.template.rename.done': '名前を「{name}」に変更しました。',
+  'lists.template.rename.conflict':
+    'ワークスペースには「{name}」という名前のテンプレートがすでにあります。別の名前を選んでください。',
+  'lists.template.rename.toastFailed':
+    'テンプレートの名前を変更できませんでした',
+  'lists.template.rename.failed':
+    'テンプレートの名前を変更できませんでした。接続を確認して、もう一度お試しください。',
+  'lists.template.rename.forbidden':
+    'このテンプレートの名前を変更できるのは、保存した本人かワークスペースの管理者だけです。',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': '担当なし',

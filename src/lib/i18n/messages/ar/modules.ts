@@ -468,6 +468,20 @@ const messages = {
     'لم يُحذف هذا القالب. تحقّق من اتصالك وحاول مرة أخرى.',
   'lists.template.delete.forbidden':
     'لا يستطيع حذف هذا القالب إلا من حفظه أو مسؤول في مساحة العمل.',
+  'lists.template.rename.label': 'إعادة تسمية «{name}»',
+  'lists.template.rename.title': 'إعادة تسمية القالب',
+  'lists.template.rename.body':
+    'يرى كل من في مساحة عملك الاسم الجديد. ويبقى محتوى القالب كما هو.',
+  'lists.template.rename.submit': 'إعادة تسمية القالب',
+  'lists.template.rename.saving': 'جارٍ إعادة تسمية القالب',
+  'lists.template.rename.done': 'تغيّر الاسم إلى «{name}».',
+  'lists.template.rename.conflict':
+    'لدى مساحة عملك بالفعل قالب باسم «{name}». اختر اسمًا آخر.',
+  'lists.template.rename.toastFailed': 'لم تتغيّر تسمية القالب',
+  'lists.template.rename.failed':
+    'لم تتغيّر تسمية القالب. تحقّق من اتصالك وحاول مرة أخرى.',
+  'lists.template.rename.forbidden':
+    'لا يستطيع إعادة تسمية هذا القالب إلا من حفظه أو مسؤول في مساحة العمل.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'غير مُسند',

@@ -31,6 +31,8 @@ import {
   canDeleteTemplate,
   deleteListTemplate,
   deleteTemplateInput,
+  renameListTemplate,
+  renameTemplateInput,
   saveListAsTemplate,
   saveTemplateInput,
 } from '../list-template-writes'
@@ -603,5 +605,87 @@ describe('replacing a template whose name is taken', () => {
         mode: 'replace',
       }).success,
     ).toBe(false)
+  })
+})
+
+describe('renaming a template', () => {
+  let templateId: string
+
+  beforeEach(async () => {
+    templateId = (await createTemplate(editor, { name: 'Ski kit' })).id
+    await createTemplate(owner, { name: 'Beach' })
+  })
+
+  it('renames, trimmed, and says so', async () => {
+    expect(
+      await renameListTemplate(editor, { templateId, name: '  Snow  ' }),
+    ).toEqual({ status: 'renamed', templateId, name: 'Snow' })
+    expect(await names(owner)).toEqual(['Beach', 'Snow'])
+  })
+
+  it.each(['ski kit', 'SKI KIT', 'Ski kit'])(
+    'lets a template keep its own name as %j',
+    async (name) => {
+      expect(await renameListTemplate(editor, { templateId, name })).toEqual({
+        status: 'renamed',
+        templateId,
+        name,
+      })
+    },
+  )
+
+  it.each(['Beach', '  bEaCh  '])(
+    'answers a conflict for the taken name %j, writing nothing',
+    async (name) => {
+      expect(await renameListTemplate(editor, { templateId, name })).toEqual({
+        status: 'conflict',
+        name: name.trim(),
+      })
+      expect(await names(owner)).toEqual(['Beach', 'Ski kit'])
+    },
+  )
+
+  it('turns a concurrent rename to the same name into a conflict', async () => {
+    const other = (await createTemplate(owner, { name: 'City' })).id
+
+    const results = await Promise.all([
+      renameListTemplate(owner, { templateId, name: 'Snow' }),
+      renameListTemplate(owner, { templateId: other, name: 'Snow' }),
+    ])
+
+    expect(results.map((result) => result.status).sort()).toEqual([
+      'conflict',
+      'renamed',
+    ])
+    expect((await names(owner)).filter((name) => name === 'Snow')).toHaveLength(
+      1,
+    )
+  })
+
+  it('answers forbidden to a member renaming another’s template', async () => {
+    expect(
+      await renameListTemplate(member, { templateId, name: 'Taken over' }),
+    ).toEqual({ status: 'forbidden' })
+    expect(await names(owner)).toEqual(['Beach', 'Ski kit'])
+  })
+
+  it('does not find a template that has been deleted', async () => {
+    await deleteTemplate(owner, templateId)
+
+    const error = await captureError(() =>
+      renameListTemplate(owner, { templateId, name: 'Snow' }),
+    )
+
+    expect(error).toBeInstanceOf(NotFoundError)
+  })
+
+  it('refuses an empty or over-long name, and any other field', () => {
+    for (const input of [
+      { templateId, name: '   ' },
+      { templateId, name: 'x'.repeat(121) },
+      { templateId, name: 'Fine', isShared: false },
+    ]) {
+      expect(renameTemplateInput.safeParse(input).success).toBe(false)
+    }
   })
 })

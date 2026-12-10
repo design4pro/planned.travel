@@ -439,6 +439,20 @@ const messages = {
     'Mẫu đó chưa được xóa. Hãy kiểm tra kết nối và thử lại.',
   'lists.template.delete.forbidden':
     'Chỉ người đã lưu mẫu, hoặc quản trị viên không gian, mới xóa được mẫu này.',
+  'lists.template.rename.label': 'Đổi tên “{name}”',
+  'lists.template.rename.title': 'Đổi tên mẫu',
+  'lists.template.rename.body':
+    'Mọi người trong không gian của bạn sẽ thấy tên mới. Nội dung của mẫu vẫn giữ nguyên.',
+  'lists.template.rename.submit': 'Đổi tên mẫu',
+  'lists.template.rename.saving': 'Đang đổi tên mẫu',
+  'lists.template.rename.done': 'Đã đổi tên thành “{name}”.',
+  'lists.template.rename.conflict':
+    'Không gian của bạn đã có một mẫu tên “{name}”. Hãy chọn tên khác.',
+  'lists.template.rename.toastFailed': 'Mẫu chưa được đổi tên',
+  'lists.template.rename.failed':
+    'Mẫu chưa được đổi tên. Hãy kiểm tra kết nối và thử lại.',
+  'lists.template.rename.forbidden':
+    'Chỉ người đã lưu mẫu, hoặc quản trị viên không gian, mới đổi tên được mẫu này.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Chưa giao ai',

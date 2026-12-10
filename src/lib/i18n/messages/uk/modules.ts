@@ -462,6 +462,20 @@ const messages = {
     'Цей шаблон не видалено. Перевірте з’єднання й повторіть спробу.',
   'lists.template.delete.forbidden':
     'Видалити цей шаблон може лише той, хто його зберіг, або адміністратор простору.',
+  'lists.template.rename.label': 'Перейменувати «{name}»',
+  'lists.template.rename.title': 'Перейменувати шаблон',
+  'lists.template.rename.body':
+    'Нову назву побачать усі у вашому просторі. Вміст шаблону не зміниться.',
+  'lists.template.rename.submit': 'Перейменувати шаблон',
+  'lists.template.rename.saving': 'Шаблон перейменовується',
+  'lists.template.rename.done': 'Нова назва: «{name}».',
+  'lists.template.rename.conflict':
+    'У вашому просторі вже є шаблон «{name}». Виберіть іншу назву.',
+  'lists.template.rename.toastFailed': 'Шаблон не перейменовано',
+  'lists.template.rename.failed':
+    'Шаблон не перейменовано. Перевірте з’єднання й повторіть спробу.',
+  'lists.template.rename.forbidden':
+    'Перейменувати цей шаблон може лише той, хто його зберіг, або адміністратор простору.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Без призначення',

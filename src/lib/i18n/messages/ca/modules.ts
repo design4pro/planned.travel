@@ -464,6 +464,20 @@ const messages = {
     'Aquesta plantilla no s’ha eliminat. Comprova la connexió i torna-ho a provar.',
   'lists.template.delete.forbidden':
     'Només la persona que la va desar, o un administrador de l’espai, pot eliminar aquesta plantilla.',
+  'lists.template.rename.label': 'Canvia el nom de «{name}»',
+  'lists.template.rename.title': 'Canvia el nom de la plantilla',
+  'lists.template.rename.body':
+    'Tothom del teu espai veurà el nom nou. El contingut de la plantilla no canvia.',
+  'lists.template.rename.submit': 'Canvia el nom',
+  'lists.template.rename.saving': 'S’està canviant el nom de la plantilla',
+  'lists.template.rename.done': 'Ara es diu «{name}».',
+  'lists.template.rename.conflict':
+    'El teu espai ja té una plantilla anomenada «{name}». Tria un altre nom.',
+  'lists.template.rename.toastFailed': 'No s’ha canviat el nom de la plantilla',
+  'lists.template.rename.failed':
+    'No s’ha canviat el nom de la plantilla. Comprova la connexió i torna-ho a provar.',
+  'lists.template.rename.forbidden':
+    'Només la persona que la va desar, o un administrador de l’espai, pot canviar el nom d’aquesta plantilla.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Sense assignar',

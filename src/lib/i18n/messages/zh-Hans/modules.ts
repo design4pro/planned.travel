@@ -414,6 +414,19 @@ const messages = {
   'lists.template.delete.failed': '该模板未删除。请检查网络连接后重试。',
   'lists.template.delete.forbidden':
     '只有保存该模板的人或工作区管理员可以删除它。',
+  'lists.template.rename.label': '重命名“{name}”',
+  'lists.template.rename.title': '重命名模板',
+  'lists.template.rename.body':
+    '工作区里的所有人都会看到新名称。模板内容保持不变。',
+  'lists.template.rename.submit': '重命名模板',
+  'lists.template.rename.saving': '正在重命名模板',
+  'lists.template.rename.done': '已重命名为“{name}”。',
+  'lists.template.rename.conflict':
+    '工作区里已有名为“{name}”的模板。请换一个名称。',
+  'lists.template.rename.toastFailed': '模板未重命名',
+  'lists.template.rename.failed': '模板未重命名。请检查网络连接后重试。',
+  'lists.template.rename.forbidden':
+    '只有保存该模板的人或工作区管理员可以重命名它。',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': '没有指定人',

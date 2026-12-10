@@ -459,6 +459,20 @@ const messages = {
     'Diese Vorlage wurde nicht gelöscht. Prüfe deine Verbindung und versuche es erneut.',
   'lists.template.delete.forbidden':
     'Nur wer die Vorlage gespeichert hat oder ein Administrator des Arbeitsbereichs kann sie löschen.',
+  'lists.template.rename.label': '„{name}“ umbenennen',
+  'lists.template.rename.title': 'Vorlage umbenennen',
+  'lists.template.rename.body':
+    'Alle in deinem Arbeitsbereich sehen den neuen Namen. Der Inhalt der Vorlage bleibt unverändert.',
+  'lists.template.rename.submit': 'Vorlage umbenennen',
+  'lists.template.rename.saving': 'Vorlage wird umbenannt',
+  'lists.template.rename.done': 'In „{name}“ umbenannt.',
+  'lists.template.rename.conflict':
+    'Dein Arbeitsbereich hat bereits eine Vorlage namens „{name}“. Wähle einen anderen Namen.',
+  'lists.template.rename.toastFailed': 'Die Vorlage wurde nicht umbenannt',
+  'lists.template.rename.failed':
+    'Die Vorlage wurde nicht umbenannt. Prüfe deine Verbindung und versuche es erneut.',
+  'lists.template.rename.forbidden':
+    'Nur wer die Vorlage gespeichert hat oder ein Administrator des Arbeitsbereichs kann sie umbenennen.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Nicht zugewiesen',
