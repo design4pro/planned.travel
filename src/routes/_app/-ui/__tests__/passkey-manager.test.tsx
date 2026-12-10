@@ -1036,7 +1036,10 @@ describe('naming a passkey', () => {
 
       finish(renamed('pk_1', 'Work phone2'))
       await screen.findByText('Work phone2')
-      expect(document.activeElement).toBe(renameButton('Work phone2'))
+      // Focus returns after the row has rendered, not with it.
+      await waitFor(() =>
+        expect(document.activeElement).toBe(renameButton('Work phone2')),
+      )
     })
 
     it('saves a changed name on a blur and leaves focus where the person moved it', async () => {
