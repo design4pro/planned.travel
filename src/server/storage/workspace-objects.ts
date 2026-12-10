@@ -62,6 +62,25 @@ export async function sweepWorkspaceObjects(
   }
 }
 
+/** How many objects the workspace holds, read-only; bounded to twenty pages of a thousand. */
+export async function countWorkspaceObjects(
+  store: Pick<PrefixStore, 'list'>,
+  organizationId: string,
+): Promise<number> {
+  let count = 0
+  let pages = 0
+  for (const prefix of workspaceObjectPrefixes(organizationId)) {
+    let cursor: string | undefined
+    do {
+      const page = await store.list({ prefix, cursor, limit: 1000 })
+      count += page.objects.length
+      cursor = page.truncated ? page.cursor : undefined
+      pages += 1
+    } while (cursor !== undefined && pages < 20)
+  }
+  return count
+}
+
 /** One workspace-wide budget, including journey photos without retaining their rows. */
 export async function drainWorkspaceObjects(
   store: PrefixStore,

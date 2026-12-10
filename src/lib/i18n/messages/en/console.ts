@@ -554,6 +554,30 @@ const messages = {
   'providers.edit.critical': 'Alarm at (%)',
   'providers.edit.thresholds.hint':
     'Where the meter turns amber and red. Warn must not be above alarm.',
+
+  'nav.workspaces': 'Memberless workspaces',
+  'nav.workspaces.description': 'Left with nobody in them',
+  'workspaces.title': 'Memberless workspaces',
+  'workspaces.description':
+    'Workspaces nobody belongs to, left behind by deleted accounts. Their trips and files are still stored.',
+  'workspaces.error.title': 'The workspaces could not be loaded',
+  'workspaces.empty.title': 'No memberless workspaces',
+  'workspaces.empty.body': 'Every workspace has at least one member.',
+  'workspaces.created': 'Created {date}',
+  'workspaces.subscription.none': 'No subscription',
+  'workspaces.more': 'Show more',
+  'workspaces.delete': 'Delete',
+  'workspaces.delete.label': 'Delete workspace {id}',
+  'workspaces.delete.title': 'Delete this workspace permanently?',
+  'workspaces.delete.body':
+    'This permanently deletes workspace {id} together with its trips and files. It cannot be undone, and nothing is exported first.',
+  'workspaces.delete.confirm': 'Delete permanently',
+  'workspaces.delete.id': 'Type the workspace id to confirm',
+  'workspaces.delete.ref': 'Request reference',
+  'workspaces.delete.ref.hint':
+    'A ticket number or similar, up to 280 characters. No names, email addresses or other personal data.',
+  'workspaces.delete.started':
+    'Deletion started. The workspace leaves this list once it is done.',
 } as const satisfies NamespaceMessages
 
 export default messages

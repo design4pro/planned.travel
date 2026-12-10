@@ -555,6 +555,31 @@ const messages = {
   'providers.edit.critical': 'Συναγερμός στο (%)',
   'providers.edit.thresholds.hint':
     'Πού η ένδειξη γίνεται πορτοκαλί και κόκκινη. Η προειδοποίηση δεν πρέπει να ξεπερνά τον συναγερμό.',
+
+  'nav.workspaces': 'Χώροι εργασίας χωρίς μέλη',
+  'nav.workspaces.description': 'Δεν έμεινε κανείς σε αυτούς',
+  'workspaces.title': 'Χώροι εργασίας χωρίς μέλη',
+  'workspaces.description':
+    'Χώροι εργασίας στους οποίους δεν ανήκει κανείς, κατάλοιπα διαγραμμένων λογαριασμών. Τα ταξίδια και τα αρχεία τους παραμένουν αποθηκευμένα.',
+  'workspaces.error.title': 'Δεν ήταν δυνατή η φόρτωση των χώρων εργασίας',
+  'workspaces.empty.title': 'Δεν υπάρχουν χώροι εργασίας χωρίς μέλη',
+  'workspaces.empty.body': 'Κάθε χώρος εργασίας έχει τουλάχιστον ένα μέλος.',
+  'workspaces.created': 'Δημιουργήθηκε στις {date}',
+  'workspaces.subscription.none': 'Χωρίς συνδρομή',
+  'workspaces.more': 'Εμφάνιση περισσότερων',
+  'workspaces.delete': 'Διαγραφή',
+  'workspaces.delete.label': 'Διαγραφή του χώρου εργασίας {id}',
+  'workspaces.delete.title': 'Να διαγραφεί οριστικά αυτός ο χώρος εργασίας;',
+  'workspaces.delete.body':
+    'Ο χώρος εργασίας {id} θα διαγραφεί οριστικά μαζί με τα ταξίδια και τα αρχεία του. Η ενέργεια δεν αναιρείται και δεν γίνεται πρώτα καμία εξαγωγή.',
+  'workspaces.delete.confirm': 'Οριστική διαγραφή',
+  'workspaces.delete.id':
+    'Πληκτρολογήστε το αναγνωριστικό του χώρου εργασίας για επιβεβαίωση',
+  'workspaces.delete.ref': 'Αναφορά αιτήματος',
+  'workspaces.delete.ref.hint':
+    'Ένας αριθμός δελτίου ή κάτι παρόμοιο, έως 280 χαρακτήρες. Χωρίς ονόματα, διευθύνσεις email ή άλλα προσωπικά δεδομένα.',
+  'workspaces.delete.started':
+    'Η διαγραφή ξεκίνησε. Ο χώρος εργασίας θα φύγει από τη λίστα μόλις ολοκληρωθεί.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

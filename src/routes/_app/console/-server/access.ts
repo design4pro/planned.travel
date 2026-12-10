@@ -59,6 +59,9 @@ export interface ConsoleAccess {
    * each actually needs rather than by the stronger of the two.
    */
   readonly canConfigureProviders: boolean
+  /** Memberless workspaces — `admin` only (§2.3d). */
+  readonly canSeeWorkspaces: boolean
+  readonly canDeleteWorkspaces: boolean
 }
 
 export type ConsoleAccessResult =
@@ -114,6 +117,8 @@ export const loadConsoleAccess = createServerFn({ method: 'GET' }).handler(
         canSeeRuns: permits(session, { sandcastle: ['read'] }),
         canSeeProviders: permits(session, { provider: ['read'] }),
         canConfigureProviders: permits(session, { provider: ['configure'] }),
+        canSeeWorkspaces: permits(session, { workspace: ['list'] }),
+        canDeleteWorkspaces: permits(session, { workspace: ['delete'] }),
       },
     }
   },

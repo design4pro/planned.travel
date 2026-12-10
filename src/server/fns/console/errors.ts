@@ -91,6 +91,16 @@ export type ConsoleRefusalCode =
    * be given.
    */
   | 'provider-not-blockable'
+  /** The workspace-deletion release latch is closed in this deployment. */
+  | 'workspace-deletion-inactive'
+  /** Not memberless any more: someone belongs to it. */
+  | 'workspace-has-members'
+  /** A pending, unexpired invitation could add a member part-way through a deletion. */
+  | 'workspace-invited'
+  /** A live paid subscription blocks deletion; nothing here cancels or refunds it. */
+  | 'workspace-live-subscription'
+  /** A deletion this screen did not record already holds the workspace. */
+  | 'workspace-already-deleting'
 
 /**
  * A console action refusing its target.

@@ -551,6 +551,31 @@ const messages = {
   'providers.edit.critical': 'Riasztás (%)',
   'providers.edit.thresholds.hint':
     'Hol vált a mérő borostyánra és pirosra. A figyelmeztetés nem lehet a riasztás fölött.',
+
+  'nav.workspaces': 'Tag nélküli munkaterületek',
+  'nav.workspaces.description': 'Senki sem maradt bennük',
+  'workspaces.title': 'Tag nélküli munkaterületek',
+  'workspaces.description':
+    'Olyan munkaterületek, amelyekhez senki sem tartozik; törölt fiókok után maradtak. Az utazásaik és fájljaik továbbra is tárolva vannak.',
+  'workspaces.error.title': 'A munkaterületeket nem sikerült betölteni',
+  'workspaces.empty.title': 'Nincs tag nélküli munkaterület',
+  'workspaces.empty.body': 'Minden munkaterületnek van legalább egy tagja.',
+  'workspaces.created': 'Létrehozva: {date}',
+  'workspaces.subscription.none': 'Nincs előfizetés',
+  'workspaces.more': 'Továbbiak megjelenítése',
+  'workspaces.delete': 'Törlés',
+  'workspaces.delete.label': 'A(z) {id} munkaterület törlése',
+  'workspaces.delete.title': 'Véglegesen törli ezt a munkaterületet?',
+  'workspaces.delete.body':
+    'Ez véglegesen törli a(z) {id} munkaterületet az utazásaival és fájljaival együtt. Nem vonható vissza, és előtte semmi sem kerül exportálásra.',
+  'workspaces.delete.confirm': 'Végleges törlés',
+  'workspaces.delete.id':
+    'A megerősítéshez írja be a munkaterület azonosítóját',
+  'workspaces.delete.ref': 'Kérelem hivatkozása',
+  'workspaces.delete.ref.hint':
+    'Jegyszám vagy hasonló, legfeljebb 280 karakter. Ne adjon meg nevet, e-mail-címet vagy más személyes adatot.',
+  'workspaces.delete.started':
+    'A törlés elindult. A munkaterület akkor kerül le a listáról, amikor befejeződött.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

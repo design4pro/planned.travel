@@ -551,6 +551,30 @@ const messages = {
   'providers.edit.critical': 'Alarme em (%)',
   'providers.edit.thresholds.hint':
     'Onde o medidor fica âmbar e vermelho. O aviso não pode passar do alarme.',
+
+  'nav.workspaces': 'Espaços de trabalho sem membros',
+  'nav.workspaces.description': 'Não sobrou ninguém neles',
+  'workspaces.title': 'Espaços de trabalho sem membros',
+  'workspaces.description':
+    'Espaços de trabalho aos quais ninguém pertence, deixados por contas excluídas. As viagens e os arquivos continuam armazenados.',
+  'workspaces.error.title': 'Não foi possível carregar os espaços de trabalho',
+  'workspaces.empty.title': 'Nenhum espaço de trabalho sem membros',
+  'workspaces.empty.body': 'Todo espaço de trabalho tem pelo menos um membro.',
+  'workspaces.created': 'Criado em {date}',
+  'workspaces.subscription.none': 'Sem assinatura',
+  'workspaces.more': 'Mostrar mais',
+  'workspaces.delete': 'Excluir',
+  'workspaces.delete.label': 'Excluir o espaço de trabalho {id}',
+  'workspaces.delete.title': 'Excluir permanentemente este espaço de trabalho?',
+  'workspaces.delete.body':
+    'Isso exclui permanentemente o espaço de trabalho {id} com suas viagens e arquivos. Não é possível desfazer, e nada é exportado antes.',
+  'workspaces.delete.confirm': 'Excluir permanentemente',
+  'workspaces.delete.id': 'Digite o ID do espaço de trabalho para confirmar',
+  'workspaces.delete.ref': 'Referência da solicitação',
+  'workspaces.delete.ref.hint':
+    'Um número de chamado ou algo semelhante, com até 280 caracteres. Sem nomes, endereços de e-mail ou outros dados pessoais.',
+  'workspaces.delete.started':
+    'A exclusão começou. O espaço de trabalho sai desta lista quando terminar.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

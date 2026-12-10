@@ -543,6 +543,30 @@ const messages = {
   'providers.edit.critical': 'Larma vid (%)',
   'providers.edit.thresholds.hint':
     'Där mätaren blir gul och röd. Varningen får inte ligga över larmet.',
+
+  'nav.workspaces': 'Arbetsytor utan medlemmar',
+  'nav.workspaces.description': 'Ingen finns kvar i dem',
+  'workspaces.title': 'Arbetsytor utan medlemmar',
+  'workspaces.description':
+    'Arbetsytor som ingen tillhör, kvar efter raderade konton. Deras resor och filer lagras fortfarande.',
+  'workspaces.error.title': 'Arbetsytorna kunde inte läsas in',
+  'workspaces.empty.title': 'Inga arbetsytor utan medlemmar',
+  'workspaces.empty.body': 'Varje arbetsyta har minst en medlem.',
+  'workspaces.created': 'Skapad {date}',
+  'workspaces.subscription.none': 'Ingen prenumeration',
+  'workspaces.more': 'Visa fler',
+  'workspaces.delete': 'Radera',
+  'workspaces.delete.label': 'Radera arbetsytan {id}',
+  'workspaces.delete.title': 'Radera den här arbetsytan permanent?',
+  'workspaces.delete.body':
+    'Arbetsytan {id} raderas permanent tillsammans med dess resor och filer. Det går inte att ångra och inget exporteras först.',
+  'workspaces.delete.confirm': 'Radera permanent',
+  'workspaces.delete.id': 'Skriv arbetsytans id för att bekräfta',
+  'workspaces.delete.ref': 'Ärendereferens',
+  'workspaces.delete.ref.hint':
+    'Ett ärendenummer eller liknande, högst 280 tecken. Inga namn, e-postadresser eller andra personuppgifter.',
+  'workspaces.delete.started':
+    'Raderingen har startat. Arbetsytan försvinner från listan när den är klar.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

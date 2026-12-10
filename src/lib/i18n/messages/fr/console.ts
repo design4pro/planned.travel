@@ -564,6 +564,32 @@ const messages = {
   'providers.edit.critical': 'Alerter à (%)',
   'providers.edit.thresholds.hint':
     'Où la jauge passe à l’ambre puis au rouge. L’avertissement ne doit pas dépasser l’alerte.',
+
+  'nav.workspaces': 'Espaces de travail sans membres',
+  'nav.workspaces.description': 'Il n’y reste personne',
+  'workspaces.title': 'Espaces de travail sans membres',
+  'workspaces.description':
+    'Des espaces de travail auxquels personne n’appartient, laissés par des comptes supprimés. Leurs voyages et fichiers sont toujours stockés.',
+  'workspaces.error.title': 'Impossible de charger les espaces de travail',
+  'workspaces.empty.title': 'Aucun espace de travail sans membres',
+  'workspaces.empty.body':
+    'Chaque espace de travail compte au moins un membre.',
+  'workspaces.created': 'Créé le {date}',
+  'workspaces.subscription.none': 'Aucun abonnement',
+  'workspaces.more': 'Afficher plus',
+  'workspaces.delete': 'Supprimer',
+  'workspaces.delete.label': 'Supprimer l’espace de travail {id}',
+  'workspaces.delete.title': 'Supprimer définitivement cet espace de travail ?',
+  'workspaces.delete.body':
+    'L’espace de travail {id} sera définitivement supprimé avec ses voyages et ses fichiers. Cette action est irréversible et rien n’est exporté au préalable.',
+  'workspaces.delete.confirm': 'Supprimer définitivement',
+  'workspaces.delete.id':
+    'Saisissez l’identifiant de l’espace de travail pour confirmer',
+  'workspaces.delete.ref': 'Référence de la demande',
+  'workspaces.delete.ref.hint':
+    'Un numéro de ticket ou équivalent, 280 caractères au plus. Ni noms, ni adresses e-mail, ni autres données personnelles.',
+  'workspaces.delete.started':
+    'La suppression a commencé. L’espace de travail quittera cette liste une fois qu’elle sera terminée.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

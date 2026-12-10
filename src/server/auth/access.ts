@@ -23,7 +23,7 @@ import { createAccessControl } from 'better-auth/plugins/access'
 import { defaultStatements } from 'better-auth/plugins/admin/access'
 
 /**
- * Nine resources, twenty-nine statements, closed (docs/ACCESS.md §1.1). A tenth resource or a
+ * Ten resources, thirty-one statements, closed (docs/ACCESS.md §1.1). An eleventh resource or a
  * new action on an existing one is an amendment to that document and to the grid in its §2, in the
  * same commit — not a line added here on the way past.
  *
@@ -49,13 +49,14 @@ export const statement = {
   sandcastle: ['read'],
   provider: ['read', 'configure'],
   release: ['review', 'publish'],
+  workspace: ['list', 'delete'],
 } as const
 
 export const ac = createAccessControl(statement)
 
 export type PlatformStatement = typeof statement
 
-/** One of the nine resource names in {@link statement}. */
+/** One of the ten resource names in {@link statement}. */
 export type PlatformResource = keyof PlatformStatement
 
 /**
@@ -101,6 +102,7 @@ export const adminRole = ac.newRole({
   sandcastle: ['read'],
   provider: ['read', 'configure'],
   release: ['review', 'publish'],
+  workspace: ['list', 'delete'],
 })
 
 /**
@@ -120,9 +122,10 @@ export const curatorRole = ac.newRole({
   sandcastle: [],
   provider: [],
   release: [],
+  workspace: [],
 })
 
-/** Everyone else, which is nearly everyone. No platform surface at all — all twenty-nine denied. */
+/** Everyone else, which is nearly everyone. No platform surface at all — all thirty-one denied. */
 export const userRole = ac.newRole({
   user: [],
   session: [],
@@ -133,6 +136,7 @@ export const userRole = ac.newRole({
   sandcastle: [],
   provider: [],
   release: [],
+  workspace: [],
 })
 
 /**

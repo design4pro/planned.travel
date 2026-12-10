@@ -2597,6 +2597,11 @@ without supported locale require explicit repair before delivery; no language is
 No production deployment or activation has been performed by this implementation. See ADR 0048
 and BACKWARD_COMPATIBILITY.md for the delivery and rollback contract.
 
+The console's deletion of a memberless workspace (#1062) sits behind the same latch: the list works,
+the delete answers `workspace-deletion-inactive`. Apply the additive `request_ref` migration first.
+An operator row must only be consumed by a Worker that reads that column, so the consumer deployed
+before the latch opens has to include this change.
+
 ## Release history import and editorial review
 
 The authenticated `/settings/releases` reader accepts only verified evidence whose stored

@@ -544,6 +544,31 @@ const messages = {
   'providers.edit.critical': 'Báo động ở (%)',
   'providers.edit.thresholds.hint':
     'Nơi thước đo chuyển vàng rồi đỏ. Cảnh báo không được cao hơn báo động.',
+
+  'nav.workspaces': 'Không gian làm việc không có thành viên',
+  'nav.workspaces.description': 'Không còn ai bên trong',
+  'workspaces.title': 'Không gian làm việc không có thành viên',
+  'workspaces.description':
+    'Các không gian làm việc không thuộc về ai, còn lại sau khi tài khoản bị xóa. Chuyến đi và tệp của chúng vẫn được lưu.',
+  'workspaces.error.title': 'Không thể tải các không gian làm việc',
+  'workspaces.empty.title': 'Không có không gian làm việc nào thiếu thành viên',
+  'workspaces.empty.body':
+    'Mỗi không gian làm việc đều có ít nhất một thành viên.',
+  'workspaces.created': 'Tạo ngày {date}',
+  'workspaces.subscription.none': 'Không có gói đăng ký',
+  'workspaces.more': 'Hiện thêm',
+  'workspaces.delete': 'Xóa',
+  'workspaces.delete.label': 'Xóa không gian làm việc {id}',
+  'workspaces.delete.title': 'Xóa vĩnh viễn không gian làm việc này?',
+  'workspaces.delete.body':
+    'Thao tác này xóa vĩnh viễn không gian làm việc {id} cùng các chuyến đi và tệp. Không thể hoàn tác và không có gì được xuất trước.',
+  'workspaces.delete.confirm': 'Xóa vĩnh viễn',
+  'workspaces.delete.id': 'Nhập ID không gian làm việc để xác nhận',
+  'workspaces.delete.ref': 'Mã tham chiếu yêu cầu',
+  'workspaces.delete.ref.hint':
+    'Số phiếu hỗ trợ hoặc tương tự, tối đa 280 ký tự. Không ghi tên, địa chỉ email hay dữ liệu cá nhân khác.',
+  'workspaces.delete.started':
+    'Đã bắt đầu xóa. Không gian làm việc sẽ rời danh sách này khi hoàn tất.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
