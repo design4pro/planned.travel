@@ -1582,7 +1582,6 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         try {
           await manage.click()
           await expect(dialog).toBeVisible()
-          await watchShifts()
           const field = dialog
             .getByRole('textbox', { name: 'Label name' })
             .last()
@@ -1618,9 +1617,20 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           await page.keyboard.press('Escape')
           await expect(manage).toBeFocused()
 
+          // The manager is not measured: creating or renaming a label resizes its list, and a
+          // write that answers over 500ms after the keypress counts that as a shift (#2081).
+          // Assigning must move nothing, so every write is held past that window.
+          const holdWrites = '**/_serverFn/**'
+          await page.route(holdWrites, async (route) => {
+            if (route.request().method() === 'POST')
+              await new Promise((done) => setTimeout(done, 700))
+            await route.fallback()
+          })
+          await watchShifts()
           await assign(places[0]!, names[0]!, true)
           await assign(places[1]!, names[1]!, true)
           expect(await shifts(), await shiftSources()).toBe(0)
+          await page.unroute(holdWrites)
 
           const filter = page.getByRole('group', { name: 'Filter by label' })
           for (const name of names) {
