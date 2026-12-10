@@ -10,6 +10,7 @@ import { z } from 'zod'
 
 import { DEFAULT_LOCALE } from '#/lib/i18n/locales'
 import { resolveLocaleTag } from '#/lib/i18n/negotiate'
+import { canInviteToWorkspace } from '#/lib/people-roles'
 // The catalogue module rather than the `#/lib/map` barrel, which would drag `style.ts`, `world.ts`
 // and the bundled world geometry into the server graph for one string array.
 import { BASEMAP_IDS } from '#/lib/map/basemap'
@@ -502,7 +503,7 @@ export const loadOrganizationSettings = createServerFn({
     plan: quotas.planId,
     viewerRole: scope.ctx.role,
     viewerUserId: scope.ctx.userId,
-    canAdminister: scope.ctx.role === 'owner' || scope.ctx.role === 'admin',
+    canAdminister: canInviteToWorkspace(scope.ctx.role),
     seats: { used: seatsUsed, limit: quotas.limits.members },
     organization: {
       id: organization.id,
