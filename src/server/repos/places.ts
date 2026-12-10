@@ -27,9 +27,8 @@ import {
   tags,
 } from '#/server/db/schema'
 import { UNLIMITED } from '#/server/db/types'
-import { countSavedPlaces } from './saved-places'
+import { assertSavedPlaceQuota, countSavedPlaces } from './saved-places'
 import {
-  assertQuota,
   createTenantRepository,
   createTenantTableAccess,
   resolveQuotas,
@@ -380,7 +379,7 @@ export async function createPlace(
   if (values.categoryId) {
     await categoriesRepository.requireById(scope, values.categoryId)
   }
-  await assertQuota(scope, 'places', await placesRepository.count(scope))
+  await assertSavedPlaceQuota(scope, 1)
   return placesRepository.insert(scope, {
     ...values,
     sortOrder:

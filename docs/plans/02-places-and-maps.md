@@ -1418,9 +1418,9 @@ response is discarded.
   catalogue metric — `src/server/db/types.ts:43` (free 150), `:50` (starter 1,500), `:57` (pro
   20,000) and `:64` (unlimited). It is deliberately absent from `CATALOGUE_METRICS`, so nothing here
   restates a tier number.
-- Call site: `assertQuota(scope, 'places', await placesRepository.count(scope))` at
-  `src/server/repos/places.ts:269`, inside `createPlace`, **before** the insert. This stage adds no
-  second call site and introduces no path that reaches the table without passing it — which is the
+- Call site: `assertSavedPlaceQuota(scope, 1)` (`src/server/repos/saved-places.ts`, which counts
+  places in trips and in collections together) inside `createPlace`, **before** the insert. This
+  stage adds no second call site and introduces no path that reaches the table without passing it — which is the
   entire reason the drop reuses `createPlanPlaceFn` instead of getting its own server function.
 - No R2 object is written, so the object-first ordering does not apply.
 
@@ -1887,7 +1887,7 @@ wrong.**
   `:64` — and resolved through `resolveLimits()` in `src/server/billing/limits.ts` like every other
   ceiling. No metric is added, so no case is needed in
   `src/server/billing/__tests__/limits.test.ts` and no foundations stage is required.
-- Call site: `assertQuota(scope, 'places', currentCount + drafts.length - 1)` inside the new
+- Call site: `assertSavedPlaceQuota(scope, drafts.length)` inside the new
   `createPlaces` in `src/server/repos/places.ts`, **before** `runBatch`, so the whole import is
   refused as a unit rather than truncated. The existing per-row call at `src/server/repos/places.ts:269`
   inside `createPlace` is untouched and stays the single-create path.

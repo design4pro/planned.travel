@@ -76,7 +76,8 @@ import {
   syncTripDays,
 } from './days'
 import { dayAssignmentsRepository } from './itinerary'
-import { placeTagsAccess, placesRepository } from './places'
+import { countTripPlaces, placeTagsAccess, placesRepository } from './places'
+import { assertSavedPlaceQuota } from './saved-places'
 import {
   colourSchema,
   countryCodeSchema,
@@ -1302,9 +1303,9 @@ const startTripCopyInput = z
  * and they own it.
  *
  * Both quotas are asserted here, before any insert, so a refusal lands where the reader is looking
- * rather than in a consumer they cannot see. `places` is asserted against the live tenant count
- * **plus the source's**: asserting current usage alone would admit a copy that crosses the ceiling
- * on its four-hundredth row, hours later.
+ * rather than in a consumer they cannot see. `places` is asserted against the live saved-place
+ * count, trips and collections together, **plus the source's**: asserting current usage alone would
+ * admit a copy that crosses the ceiling on its four-hundredth row, hours later.
  *
  * The fields the target inherits are `destination`, `summary`, `currency` and `country_codes` and
  * no others (spec Q5). `visibility` resets to the column's `private` and the reminder offset to its
@@ -1322,12 +1323,7 @@ export async function startTripCopy(
   const source = await requireTrip(scope, tripId)
 
   await assertQuota(scope, 'trips', await countTripsAgainstPlan(scope))
-  await assertQuota(
-    scope,
-    'places',
-    await placesRepository.count(scope),
-    await placesRepository.count(scope, eq(places.tripId, tripId)),
-  )
+  await assertSavedPlaceQuota(scope, await countTripPlaces(scope, tripId))
 
   const slug = await reserveTripSlug(scope, values.title)
   const trip = await mintTrip(scope, {
@@ -1613,12 +1609,7 @@ async function copyPlaces(
     records,
     (chunk) => placesRepository.insertMany(scope, chunk),
     async (rowsInChunk) => {
-      await assertQuota(
-        scope,
-        'places',
-        await placesRepository.count(scope),
-        rowsInChunk,
-      )
+      await assertSavedPlaceQuota(scope, rowsInChunk)
     },
   )
 

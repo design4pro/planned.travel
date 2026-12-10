@@ -963,9 +963,10 @@ is looking rather than in a consumer they cannot see.
 - **`places`.** A copy also duplicates the source's place inventory, which is metered. `startTripCopy`
   reads the source's place count — one indexed `COUNT(*)` through `placesRepository.count`, because
   `places` leads `places_org_trip_idx` with `organization_id` — and calls
-  `assertQuota(scope, 'places', <live tenant count> + <source count>)` **before** it inserts the trip
-  row. The projection is the point: asserting the current usage alone would admit a copy that crosses
-  the ceiling on its four-hundredth row, inside a consumer, hours after the reader was told it worked.
+  `assertSavedPlaceQuota(scope, <source count>)` (`src/server/repos/saved-places.ts`, which counts
+  places in trips and in collections together) **before** it inserts the trip row. The projection is
+  the point: asserting the current usage alone would admit a copy that crosses the ceiling on its
+  four-hundredth row, inside a consumer, hours after the reader was told it worked.
   `places` is a `PLAN_QUOTAS` metric (`src/server/db/types.ts:43`) already resolved for `createPlace`
   (`src/server/repos/places.ts:269`).
 - **The handler asserts again, and the second assertion is not redundant.** Between the enqueue and
