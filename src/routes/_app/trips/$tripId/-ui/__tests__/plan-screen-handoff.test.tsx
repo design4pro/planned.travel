@@ -26,6 +26,7 @@ vi.mock('#/components/modules/book', () => ({ BookingDialog: () => null }))
 vi.mock('../../-server/plan', () => ({}))
 vi.mock('../../-server/day-notes', () => ({}))
 vi.mock('../../-server/plan-transports', () => ({}))
+vi.mock('../use-day-routing', () => ({ useDayRouting: () => null }))
 vi.mock('../use-trip-weather', () => ({
   useTripWeather: () => ({ viewOf: () => null, unit: 'celsius' }),
 }))

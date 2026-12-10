@@ -123,6 +123,7 @@ export const RATE_METRICS = [
   'extraction_calls_per_month',
   'geocode_lookups_per_month',
   'weather_lookups_per_month',
+  'routing_requests_per_month',
 ] as const
 export type RateMetric = (typeof RATE_METRICS)[number]
 
@@ -181,7 +182,13 @@ export type RateMetric = (typeof RATE_METRICS)[number]
  * (`src/lib/plans.ts:246,254`), and a zero would refuse every open of a screen the pricing
  * page sells.
  *
- * All four are far below the point where the bill for one workspace is worth noticing,
+ * `routing_requests_per_month` - one road route between two stops, bought from HERE
+ * (`docs/adr/0019-here-for-road-routing.md`, `src/server/routing/`). **Zero on every plan until the
+ * maintainer agrees the figures and the monthly spend they allow**: the ADR forbids any routed call
+ * before that, and zero is the plan boundary the proxy refuses at before it touches anything. The day
+ * map is on Free, so Free's agreed figure is not expected to stay zero.
+ *
+ * The other four are far below the point where the bill for one workspace is worth noticing,
  * and a workspace that reaches one is asking for a conversation, which is what a ceiling
  * is for.
  */
@@ -193,18 +200,21 @@ export const PLAN_RATE_CEILINGS: {
     extraction_calls_per_month: 0,
     geocode_lookups_per_month: 200,
     weather_lookups_per_month: 300,
+    routing_requests_per_month: 0,
   },
   solo: {
     transit_searches_per_month: 250,
     extraction_calls_per_month: 100,
     geocode_lookups_per_month: 2_000,
     weather_lookups_per_month: 3_000,
+    routing_requests_per_month: 0,
   },
   crew: {
     transit_searches_per_month: 1_000,
     extraction_calls_per_month: 400,
     geocode_lookups_per_month: 8_000,
     weather_lookups_per_month: 12_000,
+    routing_requests_per_month: 0,
   },
 }
 

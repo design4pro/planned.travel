@@ -229,3 +229,23 @@ describe('emphasisFor', () => {
     expect(emphasisFor(state, 'pa')).toBe('selected')
   })
 })
+
+describe('the opened day', () => {
+  it('is never changed by hovering, only by a click', () => {
+    const hovered = run([{ type: 'hover-in', placeId: 'pb', dayId: 'd2' }])
+    expect(hovered.openedDayId).toBeNull()
+    const opened = run([
+      { type: 'focus-day', dayId: 'd1' },
+      { type: 'hover-in', placeId: 'pb', dayId: 'd2' },
+    ])
+    expect(opened.openedDayId).toBe('d1')
+  })
+
+  it('opens when a day already read by hovering is clicked', () => {
+    const state = run([
+      { type: 'hover-in', placeId: 'pb', dayId: 'd2' },
+      { type: 'focus-day', dayId: 'd2' },
+    ])
+    expect(state.openedDayId).toBe('d2')
+  })
+})

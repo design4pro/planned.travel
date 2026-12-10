@@ -573,6 +573,8 @@ const messages = {
   'plan.picking.stop': 'Smetti di posizionare questo segnaposto',
   'plan.pinsHint':
     'I segnaposto indicano il giorno a cui appartengono. Trascina una riga per spostarla.',
+  'plan.route.direct': '{distance} in linea d’aria',
+  'plan.route.road': '{time}, {distance} su strada',
   'plan.mapLabel': 'Mappa di {trip}',
   'plan.workspace.resizeItinerary': 'Ridimensiona l’itinerario',
   'plan.workspace.resizePlaces': 'Ridimensiona i luoghi',

@@ -565,6 +565,8 @@ const messages = {
   'plan.picking.stop': 'Διακοπή τοποθέτησης αυτής της πινέζας',
   'plan.pinsHint':
     'Οι πινέζες ανήκουν στην ημέρα στην οποία ανήκουν. Σύρετε μια γραμμή για να τη μετακινήσετε.',
+  'plan.route.direct': '{distance} σε ευθεία',
+  'plan.route.road': '{time}, {distance} οδικώς',
   'plan.mapLabel': 'Χάρτης του {trip}',
   'plan.workspace.resizeItinerary': 'Αλλαγή πλάτους προγράμματος',
   'plan.workspace.resizePlaces': 'Αλλαγή πλάτους τοποθεσιών',

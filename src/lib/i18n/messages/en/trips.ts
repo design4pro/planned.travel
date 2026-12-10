@@ -764,6 +764,8 @@ const messages = {
   'plan.picking.lead': 'Tap the map to place',
   'plan.picking.stop': 'Stop placing this pin',
   'plan.pinsHint': 'Pins carry the day they belong to. Drag a row to move it.',
+  'plan.route.direct': '{distance} direct',
+  'plan.route.road': '{time}, {distance} by road',
   'plan.mapLabel': 'Map of {trip}',
   'plan.workspace.resizeItinerary': 'Resize itinerary',
   'plan.workspace.resizePlaces': 'Resize places',

@@ -696,6 +696,13 @@ file and ~575 a user; a cheaper quantised model roughly halves it. Geoapify's co
 figure because ADR 0013 records only the **first** paid tier — a million lookups a month needs
 a larger one, and its price is a number to fetch before it is needed, not to guess here.
 
+**HERE routing (ADR 0019) is a fourth call and has no row yet, because it cannot be made yet:**
+the `routing_requests_per_month` allowance is 0 on every plan until the maintainer agrees the
+figures and the spend. When it opens, one opened day costs up to one request per segment (25 at
+most), per member. Its rate is unmeasured, and its cached column must assume no sharing between
+members and, until the caching headers of a live Routing v8 response are recorded, no caching at
+all. The ledger counts it under the same `here` slug as transit, as `routing.calculate`.
+
 What that table says, and it is the reason this section exists:
 
 - **Below about a thousand users the outbound bill is still nothing**, exactly like the

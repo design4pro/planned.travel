@@ -48,6 +48,7 @@ import {
   MapCanvas,
   MapControls,
   PlaceMarkers,
+  RoutePill,
   useArchiveCoverage,
   useMapInstance,
 } from '#/components/map'
@@ -87,10 +88,13 @@ import {
 } from './plan-actions'
 import {
   filterRows,
+  formatDuration,
   formatMetres,
   mapCategories,
   mapPlacesOf,
   routeDaysOf,
+  segmentPillsOf,
+  withRoadLines,
 } from './plan-model'
 import { planBoard } from './plan-board'
 import { DayDetail } from './day-detail'
@@ -100,6 +104,7 @@ import { plannerDetailReducer } from './planner-detail-state'
 import { useDayDetailBookings } from './use-day-detail-bookings'
 import { scheduleRun } from './plan-transport-model'
 import { planMoveOutcome, refusalCopy, reorderPayload } from './plan-move'
+import { useDayRouting } from './use-day-routing'
 import {
   createPlanPlaceFn,
   deletePlanPlaceFn,
@@ -554,6 +559,23 @@ export function PlanScreen({
     )
   }, [model.days, selection.dayId])
 
+  // Counts this reader's own landed moves: each one asks for the open day's road times again.
+  // Somebody else's move arriving live does not (ADR 0019).
+  const [ownMoves, setOwnMoves] = React.useState(0)
+  const { openedDayId } = selection
+  const dayRouting = useDayRouting(payload.tripId, openedDayId, ownMoves)
+  const openedDay = model.days.find((entry) => entry.dayId === openedDayId)
+  const segmentPills = React.useMemo(
+    () =>
+      openedDay === undefined ? [] : segmentPillsOf(openedDay, dayRouting),
+    [openedDay, dayRouting],
+  )
+  const routedOnScreen = segmentPills.some((pill) => pill.routed !== null)
+  const drawnRoutes = React.useMemo(
+    () => withRoadLines(routeDays, openedDay?.dayNumber ?? null, segmentPills),
+    [routeDays, openedDay, segmentPills],
+  )
+
   const placeOfItem = React.useCallback(
     (itemId: string) => model.rowsByItem.get(itemId)?.placeId ?? null,
     [model.rowsByItem],
@@ -763,6 +785,9 @@ export function PlanScreen({
             await router.invalidate()
           } catch {
             // The write committed; a failed refresh must not undo it or report a save failure.
+          }
+          if (outcome.change.kind !== 'rank-ideas') {
+            setOwnMoves((count) => count + 1)
           }
         })
         .catch(async (cause: unknown) => {
@@ -1127,6 +1152,8 @@ export function PlanScreen({
         readonly success?: string
         readonly closeOnLanded?: boolean
         readonly refreshCategoriesOnFailure?: boolean
+        /** The write can move, add or remove a stop, so road times are asked for again. */
+        readonly reroute?: boolean
       },
     ): Promise<boolean> => {
       // A refused write re-read `editable`; a form that outlived the permission must not write with it.
@@ -1140,6 +1167,7 @@ export function PlanScreen({
       try {
         await work()
         await router.invalidate()
+        if (options.reroute === true) setOwnMoves((count) => count + 1)
         if (options.success !== undefined) toast.success(options.success)
         if (options.closeOnLanded === true && stillOwned()) closeDialog()
         return true
@@ -1213,10 +1241,15 @@ export function PlanScreen({
               : t('trips.plan.place.toast.updated'),
           closeOnLanded: true,
           refreshCategoriesOnFailure: values.categoryId !== '',
+          // A new place or a moved pin changes the day's segments; a rename or a rating does not.
+          reroute:
+            editing === null ||
+            placeById.get(editing)?.lat !== values.lat ||
+            placeById.get(editing)?.lng !== values.lng,
         },
       )
     },
-    [dialog, payload.tripId, runWrite, t],
+    [dialog, payload.tripId, placeById, runWrite, t],
   )
 
   const submitTiming = React.useCallback(
@@ -1241,6 +1274,8 @@ export function PlanScreen({
           fallback: t('trips.plan.stop.error.saveTimes'),
           success: t('trips.plan.stop.toast.timesSaved'),
           closeOnLanded: true,
+          // A new start time can reorder the day; notes and a reservation status cannot.
+          reroute: values.startTime !== dialog.draft.startTime,
         },
       )
     },
@@ -1258,6 +1293,7 @@ export function PlanScreen({
         fallback: t('trips.plan.place.error.delete'),
         success: t('trips.plan.place.toast.deleted'),
         closeOnLanded: true,
+        reroute: true,
       },
     ).then((landed) => {
       // The place is gone whether or not its dialog still is.
@@ -1400,6 +1436,7 @@ export function PlanScreen({
         {
           fallback: t('trips.plan.pin.error.move'),
           success: t('trips.plan.pin.toast.moved', { name: place.name }),
+          reroute: true,
         },
       ).then((landed) => {
         if (landed) {
@@ -1758,7 +1795,31 @@ export function PlanScreen({
             }
           />
 
-          <DayRoutes days={routeDays} activeDay={activeDayNumber} />
+          <DayRoutes days={drawnRoutes} activeDay={activeDayNumber} />
+
+          {segmentPills.map((pill) => (
+            <RoutePill
+              key={pill.key}
+              at={pill.at}
+              direct={t('trips.plan.route.direct', {
+                distance: formatMetres(pill.directMetres),
+              })}
+              road={
+                pill.routed === null
+                  ? null
+                  : t('trips.plan.route.road', {
+                      time:
+                        formatDuration(
+                          Math.max(
+                            1,
+                            Math.round(pill.routed.durationSeconds / 60),
+                          ),
+                        ) ?? '',
+                      distance: formatMetres(pill.routed.distanceMetres),
+                    })
+              }
+            />
+          ))}
 
           <PlaceMarkers
             places={mapPlaces}
@@ -1812,6 +1873,7 @@ export function PlanScreen({
               the product's own type, at a size that can actually be read — and
               lifted clear of the mobile action bar rather than hidden under it. */}
           <MapAttribution
+            routed={routedOnScreen}
             className={cn(
               'end-auto start-1/2 -translate-x-1/2 rtl:translate-x-1/2',
               detail.kind === 'day'
