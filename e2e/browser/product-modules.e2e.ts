@@ -1199,12 +1199,12 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           .getByRole('status')
           .filter({ hasText: `${name} added to this collection.` }),
       ).toHaveCount(1)
-      expect(await activeIsBody()).toBe(false)
+      await expect.poll(activeIsBody).toBe(false)
 
       try {
         await page.keyboard.press('Escape')
         await expect(sheet).toHaveCount(0)
-        expect(await activeIsBody()).toBe(false)
+        await expect.poll(activeIsBody).toBe(false)
 
         // The card's name opens the same sheet.
         const open = page
@@ -1219,7 +1219,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           .click()
         await expect(sheet).toHaveCount(0)
         await expect(open).toHaveCount(0)
-        expect(await activeIsBody()).toBe(false)
+        await expect.poll(activeIsBody).toBe(false)
       } finally {
         await page.goto(detailPath)
         await settleDetail(page, {
@@ -1288,7 +1288,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       if ((await boxes.count()) === 0) {
         await page.keyboard.press('Escape')
         await expect(dialog).toHaveCount(0)
-        expect(await activeIsBody()).toBe(false)
+        await expect.poll(activeIsBody).toBe(false)
         expect(watched().fatal).toEqual([])
         return
       }
@@ -1298,7 +1298,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       await add.click()
       await expect(dialog).toHaveCount(0)
       await expect(status(/1 place added\./)).toHaveCount(1)
-      expect(await activeIsBody()).toBe(false)
+      await expect.poll(activeIsBody).toBe(false)
 
       // Save a card to another collection from its sheet.
       await page.locator('[data-part="collection-place-open"]').first().click()
@@ -1313,11 +1313,11 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         await choices.first().click()
         await sheet.locator('[data-part="save-to-submit"]').click()
         await expect(status(/Saved to 1 collection\./)).toHaveCount(1)
-        expect(await activeIsBody()).toBe(false)
+        await expect.poll(activeIsBody).toBe(false)
       }
       await page.keyboard.press('Escape')
       await expect(sheet).toHaveCount(0)
-      expect(await activeIsBody()).toBe(false)
+      await expect.poll(activeIsBody).toBe(false)
       await page.goto(detailPath)
       expect(watched().fatal).toEqual([])
     },
@@ -1357,7 +1357,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       await expect(
         bar.locator('[data-part="collection-bulk-count"]'),
       ).toHaveText(/^2 selected/)
-      expect(await activeIsBody()).toBe(false)
+      await expect.poll(activeIsBody).toBe(false)
 
       await bar.locator('[data-part="collection-bulk-copy"]').click()
       const choices = page.locator(
@@ -1368,7 +1368,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         await choices.first().click()
         await page.locator('[data-part="save-to-submit"]').click()
         await expect(status(/collection/)).not.toHaveCount(0)
-        expect(await activeIsBody()).toBe(false)
+        await expect.poll(activeIsBody).toBe(false)
       } else {
         await page.keyboard.press('Escape')
       }
@@ -1376,7 +1376,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       // Clearing leaves the keyboard on a card's checkbox, not on the page body.
       await bar.locator('[data-part="collection-bulk-clear"]').click()
       await expect(bar).toHaveCount(0)
-      expect(await activeIsBody()).toBe(false)
+      await expect.poll(activeIsBody).toBe(false)
       expect(watched().fatal, 'the console must be clean').toEqual([])
     },
   )
