@@ -503,6 +503,14 @@ const messages = {
   'newTrip.peopleContinue': '계속',
   'newTrip.peopleRetry': '다시 시도',
   'newTrip.coverRetryOnly': '커버 다시 시도',
+  'newTrip.peopleOpen': '참여자 열기',
+  'newTrip.createdBodyPeople': '참여자 화면에서 누가 추가되었는지 확인하세요.',
+  'newTrip.peopleAdding': '참여자 추가 중 · {done}/{total}',
+  'newTrip.peopleAddingOne': '참여자 추가 중',
+  'newTrip.peopleAddingStarted': {
+    other: '{count}명을 추가하는 중',
+  },
+  'newTrip.peopleAddingDone': '참여자 추가를 마쳤습니다',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': '{title} 작업',

@@ -478,6 +478,14 @@ const messages = {
   'newTrip.peopleContinue': '繼續',
   'newTrip.peopleRetry': '重試',
   'newTrip.coverRetryOnly': '重試封面',
+  'newTrip.peopleOpen': '開啟「成員」',
+  'newTrip.createdBodyPeople': '請在「成員」頁面查看已加入的人員。',
+  'newTrip.peopleAdding': '正在加入成員 · {done}/{total}',
+  'newTrip.peopleAddingOne': '正在加入成員',
+  'newTrip.peopleAddingStarted': {
+    other: '正在加入 {count} 位成員',
+  },
+  'newTrip.peopleAddingDone': '成員加入完畢',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': '{title} 的操作',

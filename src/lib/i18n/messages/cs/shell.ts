@@ -637,6 +637,18 @@ const messages = {
   'newTrip.peopleContinue': 'Pokračovat',
   'newTrip.peopleRetry': 'Zkusit znovu',
   'newTrip.coverRetryOnly': 'Zkusit znovu s titulním obrázkem',
+  'newTrip.peopleOpen': 'Otevřít Lidé',
+  'newTrip.createdBodyPeople':
+    'Na obrazovce Lidé zkontrolujte, kdo byl přidán.',
+  'newTrip.peopleAdding': 'Přidávání lidí · {done} z {total}',
+  'newTrip.peopleAddingOne': 'Přidávání lidí',
+  'newTrip.peopleAddingStarted': {
+    one: 'Přidává se {count} člověk',
+    few: 'Přidávají se {count} lidé',
+    many: 'Přidává se {count} člověka',
+    other: 'Přidává se {count} lidí',
+  },
+  'newTrip.peopleAddingDone': 'Přidávání lidí je dokončeno',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Akce pro {title}',

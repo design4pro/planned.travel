@@ -609,6 +609,16 @@ const messages = {
   'newTrip.peopleContinue': 'Tovább',
   'newTrip.peopleRetry': 'Próbáld újra',
   'newTrip.coverRetryOnly': 'A borító újrapróbálása',
+  'newTrip.peopleOpen': 'Emberek megnyitása',
+  'newTrip.createdBodyPeople':
+    'Az Emberek képernyőn ellenőrizd, ki lett hozzáadva.',
+  'newTrip.peopleAdding': 'Emberek hozzáadása · {done} / {total}',
+  'newTrip.peopleAddingOne': 'Emberek hozzáadása',
+  'newTrip.peopleAddingStarted': {
+    one: '{count} ember hozzáadása',
+    other: '{count} ember hozzáadása',
+  },
+  'newTrip.peopleAddingDone': 'Az emberek hozzáadása befejeződött',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Műveletek: {title}',

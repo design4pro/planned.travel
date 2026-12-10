@@ -21,6 +21,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  Spinner,
 } from '#/components/ui'
 import { messageOf } from '#/components/modules/shared'
 import { useLocale, useTranslate } from '#/lib/i18n'
@@ -88,6 +89,11 @@ export function NewTripDialog({
   const [error, setError] = useState<string | null>(null)
   const [coverProgress, setCoverProgress] = useState<number | null>(null)
   const [people, setPeople] = useState<Array<ChosenPerson>>([])
+  const [adding, setAdding] = useState<{ done: number; total: number } | null>(
+    null,
+  )
+  // Said at the start and the end of the add loop only: every step would interrupt the reader.
+  const [addingStatus, setAddingStatus] = useState('')
   const [notice, setNotice] = useState<TripNotice | null>(null)
   const noticeRef = useRef<HTMLDivElement>(null)
   // The form is replaced by the notice, so focus would otherwise fall to the dialog root.
@@ -116,6 +122,8 @@ export function NewTripDialog({
     setPeople([])
     setNotice(null)
     setCoverProgress(null)
+    setAdding(null)
+    setAddingStatus('')
   }
 
   /** Opens the trip: its plan, or its People screen when somebody still has to be added there. */
@@ -130,7 +138,9 @@ export function NewTripDialog({
     setOpen(false)
     reset()
     toast.success(t('shell.newTrip.created'), {
-      description: t('shell.newTrip.createdBody'),
+      description: toPeople
+        ? t('shell.newTrip.createdBodyPeople')
+        : t('shell.newTrip.createdBody'),
     })
     await navigate(
       toPeople
@@ -201,7 +211,17 @@ export function NewTripDialog({
         data: tripFormPayload(form, { creating: true, owner: true }),
       })
       // Never throws: a person who cannot be added must not reach the create-failure path below.
-      const notAdded = await addPeople(tripId, people)
+      const notAdded = await addPeople(tripId, people, (done, total) => {
+        setAdding({ done, total })
+        if (done === 0) {
+          setAddingStatus(
+            t('shell.newTrip.peopleAddingStarted', { count: total }),
+          )
+        } else if (done === total) {
+          setAddingStatus(t('shell.newTrip.peopleAddingDone'))
+        }
+      })
+      setAdding(null)
       if (form.cover === null) {
         await conclude({ tripId, people: notAdded, cover: null })
       } else {
@@ -212,6 +232,20 @@ export function NewTripDialog({
     } finally {
       setAction(null)
     }
+  }
+
+  function addingLabel({ done, total }: { done: number; total: number }) {
+    return total === 1
+      ? t('shell.newTrip.peopleAddingOne')
+      : t('shell.newTrip.peopleAdding', { done, total })
+  }
+
+  /** The primary button of the notice names where it goes. */
+  function proceedLabel({ cover, people: notAdded }: TripNotice): string {
+    if (notAdded.length > 0) return t('shell.newTrip.peopleOpen')
+    return cover === null
+      ? t('shell.newTrip.peopleContinue')
+      : t('shell.newTrip.coverContinue')
   }
 
   async function retryCover(): Promise<void> {
@@ -342,6 +376,9 @@ export function NewTripDialog({
               </Alert>
             )}
           </form>
+          <div aria-live="polite" aria-atomic="true" className="sr-only">
+            {addingStatus}
+          </div>
         </DialogBody>
 
         {notice === null ? (
@@ -366,14 +403,21 @@ export function NewTripDialog({
               variant="primary"
               shape="pill"
               disabled={!form.canSave}
-              loading={action === 'create'}
+              // A loading button hides its label, and the count has to be seen.
+              loading={action === 'create' && adding === null}
+              aria-busy={action === 'create' || undefined}
+              icon={
+                adding === null ? undefined : <Spinner size="sm" label={null} />
+              }
               loadingLabel={
                 coverProgress === null
                   ? t('shell.newTrip.creating')
                   : t('shell.newTrip.coverUploading')
               }
             >
-              {t('shell.newTrip.submit')}
+              {adding === null
+                ? t('shell.newTrip.submit')
+                : addingLabel(adding)}
             </Button>
           </DialogFooter>
         ) : (
@@ -406,11 +450,7 @@ export function NewTripDialog({
               shape="pill"
               disabled={saving}
               loading={action === 'continue'}
-              loadingLabel={
-                notice.cover !== null && notice.people.length === 0
-                  ? t('shell.newTrip.coverContinue')
-                  : t('shell.newTrip.peopleContinue')
-              }
+              loadingLabel={proceedLabel(notice)}
               onClick={() => {
                 setAction('continue')
                 void finish(notice.tripId, notice.people.length > 0).finally(
@@ -420,9 +460,7 @@ export function NewTripDialog({
                 )
               }}
             >
-              {notice.cover !== null && notice.people.length === 0
-                ? t('shell.newTrip.coverContinue')
-                : t('shell.newTrip.peopleContinue')}
+              {proceedLabel(notice)}
             </Button>
           </DialogFooter>
         )}

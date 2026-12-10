@@ -648,6 +648,17 @@ const messages = {
   'newTrip.peopleContinue': 'Продолжить',
   'newTrip.peopleRetry': 'Повторить',
   'newTrip.coverRetryOnly': 'Повторить с обложкой',
+  'newTrip.peopleOpen': 'Открыть «Участники»',
+  'newTrip.createdBodyPeople': 'Проверьте на экране «Участники», кто добавлен.',
+  'newTrip.peopleAdding': 'Добавление участников · {done} из {total}',
+  'newTrip.peopleAddingOne': 'Добавление участников',
+  'newTrip.peopleAddingStarted': {
+    one: 'Добавляется {count} участник',
+    few: 'Добавляются {count} участника',
+    many: 'Добавляется {count} участников',
+    other: 'Добавляется {count} участника',
+  },
+  'newTrip.peopleAddingDone': 'Добавление участников завершено',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Действия для «{title}»',

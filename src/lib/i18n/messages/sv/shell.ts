@@ -589,6 +589,16 @@ const messages = {
   'newTrip.peopleContinue': 'Fortsätt',
   'newTrip.peopleRetry': 'Försök igen',
   'newTrip.coverRetryOnly': 'Försök med omslaget igen',
+  'newTrip.peopleOpen': 'Öppna Personer',
+  'newTrip.createdBodyPeople':
+    'Kontrollera under Personer vilka som lades till.',
+  'newTrip.peopleAdding': 'Lägger till personer · {done} av {total}',
+  'newTrip.peopleAddingOne': 'Lägger till personer',
+  'newTrip.peopleAddingStarted': {
+    one: 'Lägger till {count} person',
+    other: 'Lägger till {count} personer',
+  },
+  'newTrip.peopleAddingDone': 'Klart med att lägga till personer',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Åtgärder för {title}',

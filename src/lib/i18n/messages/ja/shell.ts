@@ -517,6 +517,15 @@ const messages = {
   'newTrip.peopleContinue': '続ける',
   'newTrip.peopleRetry': 'もう一度試す',
   'newTrip.coverRetryOnly': 'カバーをもう一度試す',
+  'newTrip.peopleOpen': 'メンバーを開く',
+  'newTrip.createdBodyPeople':
+    '追加されたメンバーは「メンバー」画面で確認してください。',
+  'newTrip.peopleAdding': 'メンバーを追加中 · {done}/{total}',
+  'newTrip.peopleAddingOne': 'メンバーを追加中',
+  'newTrip.peopleAddingStarted': {
+    other: '{count}人を追加しています',
+  },
+  'newTrip.peopleAddingDone': 'メンバーの追加が完了しました',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': '{title} の操作',

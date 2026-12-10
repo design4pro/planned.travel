@@ -624,6 +624,17 @@ const messages = {
   'newTrip.peopleContinue': 'Continuar',
   'newTrip.peopleRetry': 'Reintentar',
   'newTrip.coverRetryOnly': 'Reintentar la portada',
+  'newTrip.peopleOpen': 'Abrir Personas',
+  'newTrip.createdBodyPeople':
+    'Comprueba en la pantalla Personas a quién se añadió.',
+  'newTrip.peopleAdding': 'Añadiendo personas · {done} de {total}',
+  'newTrip.peopleAddingOne': 'Añadiendo personas',
+  'newTrip.peopleAddingStarted': {
+    one: 'Añadiendo {count} persona',
+    many: 'Añadiendo {count} de personas',
+    other: 'Añadiendo {count} personas',
+  },
+  'newTrip.peopleAddingDone': 'Se terminó de añadir personas',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Acciones para {title}',

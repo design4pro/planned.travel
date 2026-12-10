@@ -34,6 +34,9 @@ const shell = vi.hoisted(() => ({
   role: 'owner' as 'owner' | 'admin' | 'member',
 }))
 const roster = vi.hoisted(() => ({ load: vi.fn(), add: vi.fn() }))
+const success = vi.hoisted(() => vi.fn())
+
+vi.mock('sonner', () => ({ toast: { success } }))
 
 vi.mock('../../-server/trip-lifecycle', () => ({
   createTripFn: server.create,
@@ -70,6 +73,7 @@ beforeEach(() => {
   roster.load.mockResolvedValue([])
   roster.add.mockReset()
   navigation.navigate.mockReset()
+  success.mockReset()
 })
 afterEach(cleanup)
 
@@ -351,7 +355,7 @@ describe('NewTripDialog', () => {
       expect(roster.load).toHaveBeenCalledOnce()
     })
 
-    it('announces three skeleton rows while the roster loads', async () => {
+    it('announces one skeleton block while the roster loads', async () => {
       roster.load.mockReturnValue(new Promise(() => {}))
       await openAndName()
 
@@ -359,7 +363,7 @@ describe('NewTripDialog', () => {
         name: 'Loading the people in your workspace',
       })
       expect(loading.getAttribute('aria-busy')).toBe('true')
-      expect(loading.querySelectorAll('[aria-hidden="true"]')).toHaveLength(3)
+      expect(loading.querySelectorAll('[aria-hidden="true"]')).toHaveLength(1)
     })
 
     it('lists the roster and gives each chosen person a role that starts as editor', async () => {
@@ -408,6 +412,9 @@ describe('NewTripDialog', () => {
           params: { tripId: 'trip-7' },
         })
       })
+      expect(success).toHaveBeenCalledWith('Trip created', {
+        description: 'Start dropping places on the map.',
+      })
       expect(server.create).toHaveBeenCalledOnce()
       expect(roster.add.mock.calls).toEqual([
         [{ data: { tripId: 'trip-7', userId: 'u-ana', role: 'editor' } }],
@@ -418,6 +425,57 @@ describe('NewTripDialog', () => {
       )
       // Members are not part of the trip's own payload.
       expect(JSON.stringify(server.create.mock.calls[0])).not.toContain('u-ana')
+    })
+
+    it('shows how far the add loop has got, and announces only its start and end', async () => {
+      const answers: Array<(value: unknown) => void> = []
+      roster.add.mockImplementation(
+        () => new Promise((resolve) => answers.push(resolve)),
+      )
+      const user = await openAndName()
+      await choose(user, 'Ana Souza', 'Ben Okafor')
+      await user.click(screen.getByRole('button', { name: 'Create trip' }))
+
+      const button = await screen.findByRole('button', {
+        name: 'Adding people · 0 of 2',
+      })
+      expect(button.getAttribute('aria-busy')).toBe('true')
+      expect(button.hasAttribute('disabled')).toBe(true)
+      const status = screen.getByText('Adding 2 people')
+      expect(status.getAttribute('aria-live')).toBe('polite')
+
+      await act(async () => answers[0]({ ok: true }))
+      expect(
+        screen.getByRole('button', { name: 'Adding people · 1 of 2' }),
+      ).toBeTruthy()
+      expect(status.textContent).toBe('Adding 2 people')
+
+      router.invalidate.mockReturnValue(new Promise(() => {}))
+      await act(async () => answers[1]({ ok: true }))
+      expect(status.textContent).toBe('Finished adding people')
+    })
+
+    it('names a single person without a count', async () => {
+      roster.add.mockReturnValue(new Promise(() => {}))
+      const user = await openAndName()
+      await choose(user, 'Ana Souza')
+      await user.click(screen.getByRole('button', { name: 'Create trip' }))
+
+      expect(
+        await screen.findByRole('button', { name: 'Adding people' }),
+      ).toBeTruthy()
+      expect(screen.getByText('Adding 1 person')).toBeTruthy()
+    })
+
+    it('puts an avatar beside each name in the picker, initials when there is no photo', async () => {
+      const user = await openAndName()
+      await user.click(await screen.findByRole('button', { name: 'People' }))
+
+      const option = await screen.findByRole('option', { name: 'Ana Souza' })
+      const media = option.querySelector('[aria-hidden="true"]')
+      expect(media?.querySelector('[aria-hidden="true"]')?.textContent).toBe(
+        'A',
+      )
     })
 
     it('does not call the people write when nobody was chosen', async () => {
@@ -469,7 +527,8 @@ describe('NewTripDialog', () => {
       expect(server.create).toHaveBeenCalledOnce()
       expect(navigation.navigate).not.toHaveBeenCalled()
 
-      await user.click(screen.getByRole('button', { name: 'Continue' }))
+      expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull()
+      await user.click(screen.getByRole('button', { name: 'Open People' }))
 
       await waitFor(() => {
         expect(navigation.navigate).toHaveBeenCalledWith({
@@ -478,6 +537,9 @@ describe('NewTripDialog', () => {
         })
       })
       expect(server.create).toHaveBeenCalledOnce()
+      expect(success).toHaveBeenCalledWith('Trip created', {
+        description: 'Check who was added on the People screen.',
+      })
     })
 
     it('puts the people and the cover in one notice, and keeps the people after a successful retry', async () => {
@@ -536,7 +598,7 @@ describe('NewTripDialog', () => {
       await choose(user, 'Cy Lindqvist')
       await user.click(screen.getByRole('button', { name: 'Create trip' }))
 
-      const proceed = await screen.findByRole('button', { name: 'Continue' })
+      const proceed = await screen.findByRole('button', { name: 'Open People' })
       await user.click(proceed)
       await user.click(proceed)
 
