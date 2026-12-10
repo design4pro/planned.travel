@@ -1,6 +1,7 @@
 import { expect, browserTest } from '../driver/test'
 import type { Locator, Page } from '@playwright/test'
 import { WORLD_CENTRE } from '#/lib/atlas/layout'
+import { readShifts, recordShifts } from '../helpers/layout-shift.ts'
 import {
   ATLAS,
   SEEDED_TRIPS,
@@ -582,33 +583,6 @@ function unique(
   const seen = new Map<string, readonly [number, number]>()
   for (const point of points) seen.set(point.join(','), point)
   return [...seen.values()]
-}
-
-type ShiftLog = { __layoutShifts?: Array<string> }
-
-/** Start recording every layout shift no input caused, from this moment on. */
-async function recordShifts(page: Page): Promise<void> {
-  await page.evaluate(() => {
-    const log = window as unknown as ShiftLog
-    log.__layoutShifts = []
-    new PerformanceObserver((list) => {
-      for (const entry of list.getEntries() as Array<
-        PerformanceEntry & { value: number; hadRecentInput: boolean }
-      >) {
-        if (!entry.hadRecentInput) {
-          log.__layoutShifts?.push(
-            `${entry.value.toFixed(4)} at ${entry.startTime.toFixed(0)}ms`,
-          )
-        }
-      }
-    }).observe({ type: 'layout-shift' })
-  })
-}
-
-async function readShifts(page: Page): Promise<Array<string>> {
-  return page.evaluate(
-    () => (window as unknown as ShiftLog).__layoutShifts ?? [],
-  )
 }
 
 test.finish()

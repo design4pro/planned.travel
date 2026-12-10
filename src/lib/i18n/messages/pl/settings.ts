@@ -1010,6 +1010,62 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Ustawienia',
   'help.article.getting-started.next.settings.description':
     'Twój profil, język, wygląd i powiadomienia.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Planowanie wyjazdu dzień po dniu',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Dodawaj miejsca, przypisuj im dni i trzymaj obok nich notatki oraz przejazdy.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Karta Plan dnia pokazuje wyjazd dzień po dniu, obok mapy i panelu z zebranymi przez ciebie miejscami.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Dni i przystanki',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Każdy dzień to jedna lista w kolejności, w jakiej go spędzisz: przystanki, notatki i przejazdy. Przystanek to miejsce przypisane do któregoś dnia.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Miejsce bez dnia czeka w panelu Miejsca, dopóki go nie przypiszesz.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Kto może zmieniać plan',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Plan mogą zmieniać właściciel wyjazdu i osoby z prawem edycji. Pozostali mogą go tylko czytać, a zarchiwizowany wyjazd jest tylko do odczytu.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Dodawanie miejsca',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Wybierz Dodaj miejsce',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Otworzy się formularz nowego miejsca.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Nadaj mu nazwę',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Na początek wystarczy nazwa. Położenie możesz ustawić później.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Wybierz dzień albo zostaw bez planu',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Z wybranym dniem miejsce staje się przystankiem tego dnia. Bez niego zostaje w panelu Miejsca.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Aby zacząć od mapy, otwórz menu obok przycisku Dodaj miejsce, wybierz Umieść na mapie i wskaż punkt.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Przenoszenie między dniami',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Przeciągnij przystanek lub notatkę za uchwyt, aby zmienić kolejność albo przenieść je na inny dzień. W menu przystanku znajdziesz też opcje Przenieś do innego dnia i Przenieś do niezaplanowanych.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Miejsce może wystąpić w danym dniu tylko raz, a notatka zawsze należy do któregoś dnia.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Gdy fokus jest na uchwycie zmiany kolejności: podnieś element, przesuń go strzałkami, a potem naciśnij ponownie, aby go upuścić. Escape przywraca go na miejsce.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Przystanki z godziną',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Jeśli nowe położenie jest sprzeczne z godziną elementu, najpierw zapytamy. Przeniesienie usuwa godzinę.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Notatki',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Wybierz przy danym dniu Dodaj notatkę, aby zapisać coś, co nie jest miejscem, na przykład przypomnienie o odbiorze biletów.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'W planie dnia widać jedną linijkę notatki. Możesz dodać dłuższy opis, godzinę i ikonę.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Rezerwacje i transport w planie dnia',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Wybierz dzień, aby zobaczyć razem jego noclegi, notatki i rezerwacje. Możesz stamtąd dodać nocleg.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Przejazdy dodane na karcie Transport pojawiają się w dniach, w których się odbywają. Dzień przejazdu wynika z jego dat, więc zmieniaj je na tej karcie.',
+  'help.article.getting-started.next.planning.label':
+    'Planowanie wyjazdu dzień po dniu',
+  'help.article.getting-started.next.planning.description':
+    'Dodawaj miejsca, układaj dni i rób notatki.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

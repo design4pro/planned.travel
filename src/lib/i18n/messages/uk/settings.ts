@@ -996,6 +996,60 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Налаштування',
   'help.article.getting-started.next.settings.description':
     'Ваш профіль, мова, вигляд і сповіщення.',
+  'help.article.planning-a-trip-day-by-day.title': 'Планування поїздки по днях',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Додавайте місця, призначайте їм день і тримайте поруч нотатки та переїзди.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Вкладка «План» показує поїздку день за днем, поруч із мапою та панеллю зібраних вами місць.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Дні та зупинки',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'У кожному дні є один список у тому порядку, в якому ви його проходитимете: зупинки, нотатки й переїзди. Зупинка — це місце, яке ви поставили на певний день.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Місце без дня чекає на панелі «Місця», доки ви не призначите йому день.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Хто може змінювати план',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Змінювати його можуть власник поїздки та редактори. Усі інші можуть лише читати, а архівована поїздка доступна тільки для читання.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Як додати місце',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Виберіть «Додати місце»',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Відкриється форма нового місця.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Дайте назву',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Для початку достатньо назви. Розташування можна вказати пізніше.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Виберіть день або залиште незапланованим',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Якщо вибрати день, місце стане зупинкою цього дня. Без дня воно залишиться на панелі «Місця».',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Щоб натомість почати з мапи, відкрийте меню поруч із кнопкою «Додати місце», виберіть «Поставити на мапу» та вкажіть точку.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Переміщення між днями',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Перетягніть зупинку або нотатку за маркер, щоб змінити порядок чи перенести на інший день. У меню зупинки також є пункти «Перемістити на інший день» і «Повернути до незапланованих».',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Місце може бути в одному дні лише один раз, а нотатка завжди належить до певного дня.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Коли маркер переміщення у фокусі: візьміть елемент, пересувайте його клавішами зі стрілками, а тоді натисніть ще раз, щоб відпустити. Escape поверне його на місце.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title': 'Зупинки з часом',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Якщо нова позиція суперечить часу елемента, спершу з’явиться запит. Переміщення прибирає час.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Нотатки',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Виберіть «Додати нотатку» в потрібному дні для всього, що не є місцем, — наприклад, щоб нагадати собі забрати квитки.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'У дні видно один рядок нотатки. Можна додати докладніший опис, час і значок.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Броні й транспорт у плані дня',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Виберіть день, щоб побачити разом його проживання, нотатки та броні. Звідти ж можна додати проживання.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Переїзди, додані на вкладці «Транспорт», з’являються в ті дні, коли вони відбуваються. День переїзду визначається його датами, тож змінюйте їх на тій вкладці.',
+  'help.article.getting-started.next.planning.label':
+    'Планування поїздки по днях',
+  'help.article.getting-started.next.planning.description':
+    'Додавайте місця, впорядковуйте дні та зберігайте нотатки.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

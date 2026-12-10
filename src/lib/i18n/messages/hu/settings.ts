@@ -979,6 +979,62 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Beállítások',
   'help.article.getting-started.next.settings.description':
     'A profilod, a nyelv, a megjelenés és az értesítések.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Utazás tervezése napról napra',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Adj hozzá helyeket, oszd be őket napokra, és tartsd mellettük a jegyzeteket és az utakat.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Egy utazás Terv füle napról napra mutatja az utat, mellette egy térképpel és az összegyűjtött helyek paneljével.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Napok és megállók',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Minden napnak egy listája van, abban a sorrendben, ahogyan haladni fogsz: megállók, jegyzetek és utak. A megálló egy olyan hely, amelyet betettél valamelyik napra.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'A nap nélküli hely a Helyek panelen vár, amíg napot nem adsz neki.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Ki módosíthatja a tervet',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Az utazás tulajdonosa és szerkesztői módosíthatják. Mindenki más csak olvashatja, az archivált utazás pedig csak olvasható.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Hely hozzáadása',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Válaszd a Hely hozzáadása gombot',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Megnyílik az új hely űrlapja.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Adj nevet neki',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Kezdésnek elég egy név. A helyzetét később is megadhatod.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Válassz napot, vagy hagyd tervezetlenül',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Ha napot adsz meg, megálló lesz belőle azon a napon. Nap nélkül a Helyek panelen marad.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Ha inkább a térképről indulnál, nyisd meg a Hely hozzáadása gomb melletti menüt, válaszd az Elhelyezés a térképen lehetőséget, és jelöld ki a pontot.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Áthelyezés a napok között',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Húzd a megállót vagy a jegyzetet a fogantyújánál fogva, ha át szeretnéd rendezni, vagy másik napra vinnéd. A megálló menüjében az Áthelyezés másik napra és a Vissza a tervezetlenek közé lehetőség is megtalálható.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Egy hely egy napon csak egyszer szerepelhet, a jegyzet pedig mindig tartozik valamelyik naphoz.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Ha az átrendező fogantyún van a fókusz: vedd fel az elemet, mozgasd a nyílbillentyűkkel, majd nyomd meg újra a letételhez. Az Escape visszateszi a helyére.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Időponttal rendelkező megállók',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Ha az új hely ellentmond az elemen lévő időpontnak, előbb megkérdezünk. Az áthelyezés törli az időpontot.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Jegyzetek',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Egy napnál válaszd a Jegyzet hozzáadása lehetőséget mindenhez, ami nem hely, például egy emlékeztetőhöz, hogy vedd át a jegyeket.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'A nap a jegyzet egyetlen sorát mutatja. Hosszabb részleteket, időpontot és ikont is hozzáadhatsz.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Foglalások és közlekedés a napon belül',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Válassz ki egy napot, hogy együtt lásd a szállásait, jegyzeteit és foglalásait. Szállást is hozzáadhatsz onnan.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'A Közlekedés fülön hozzáadott utak azokon a napokon jelennek meg, amikor megtörténnek. Az út napja a dátumaiból következik, ezért azokat azon a fülön módosítsd.',
+  'help.article.getting-started.next.planning.label':
+    'Utazás tervezése napról napra',
+  'help.article.getting-started.next.planning.description':
+    'Adj hozzá helyeket, rendezd a napjaidat, és vezess jegyzeteket.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

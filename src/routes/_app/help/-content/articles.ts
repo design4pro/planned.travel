@@ -100,6 +100,13 @@ export const ARTICLES: ReadonlyArray<HelpArticle> = [
       },
       {
         kind: 'link',
+        to: { article: 'planning-a-trip-day-by-day' },
+        label: 'settings.help.article.getting-started.next.planning.label',
+        description:
+          'settings.help.article.getting-started.next.planning.description',
+      },
+      {
+        kind: 'link',
         to: '/trips',
         label: 'settings.help.article.getting-started.next.trips.label',
         description:
@@ -111,6 +118,126 @@ export const ARTICLES: ReadonlyArray<HelpArticle> = [
         label: 'settings.help.article.getting-started.next.settings.label',
         description:
           'settings.help.article.getting-started.next.settings.description',
+      },
+    ],
+  },
+  {
+    slug: 'planning-a-trip-day-by-day',
+    title: 'settings.help.article.planning-a-trip-day-by-day.title',
+    summary: 'settings.help.article.planning-a-trip-day-by-day.summary',
+    blocks: [
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.planning-a-trip-day-by-day.intro',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.planning-a-trip-day-by-day.days.heading',
+        anchor: 'days-and-stops',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.planning-a-trip-day-by-day.days.body',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.planning-a-trip-day-by-day.days.waiting',
+      },
+      {
+        kind: 'callout',
+        tone: 'info',
+        title:
+          'settings.help.article.planning-a-trip-day-by-day.days.roles.title',
+        text: 'settings.help.article.planning-a-trip-day-by-day.days.roles.body',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.planning-a-trip-day-by-day.add.heading',
+        anchor: 'adding-a-place',
+      },
+      {
+        kind: 'steps',
+        items: [
+          {
+            title:
+              'settings.help.article.planning-a-trip-day-by-day.add.open.title',
+            detail:
+              'settings.help.article.planning-a-trip-day-by-day.add.open.detail',
+          },
+          {
+            title:
+              'settings.help.article.planning-a-trip-day-by-day.add.name.title',
+            detail:
+              'settings.help.article.planning-a-trip-day-by-day.add.name.detail',
+          },
+          {
+            title:
+              'settings.help.article.planning-a-trip-day-by-day.add.day.title',
+            detail:
+              'settings.help.article.planning-a-trip-day-by-day.add.day.detail',
+          },
+        ],
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.planning-a-trip-day-by-day.add.map',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.planning-a-trip-day-by-day.move.heading',
+        anchor: 'moving-things-between-days',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.planning-a-trip-day-by-day.move.drag',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.planning-a-trip-day-by-day.move.once',
+      },
+      {
+        kind: 'shortcut',
+        keys: ['Space'],
+        description:
+          'settings.help.article.planning-a-trip-day-by-day.move.keys',
+      },
+      {
+        kind: 'callout',
+        tone: 'warning',
+        title:
+          'settings.help.article.planning-a-trip-day-by-day.move.timed.title',
+        text: 'settings.help.article.planning-a-trip-day-by-day.move.timed.body',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.planning-a-trip-day-by-day.notes.heading',
+        anchor: 'notes',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.planning-a-trip-day-by-day.notes.body',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.planning-a-trip-day-by-day.notes.fields',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.planning-a-trip-day-by-day.bookings.heading',
+        anchor: 'reservations-and-transport-in-the-day',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.planning-a-trip-day-by-day.bookings.detail',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.planning-a-trip-day-by-day.bookings.transport',
       },
     ],
   },

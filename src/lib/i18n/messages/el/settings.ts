@@ -987,6 +987,61 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Ρυθμίσεις',
   'help.article.getting-started.next.settings.description':
     'Το προφίλ σας, η γλώσσα, η εμφάνιση και οι ειδοποιήσεις.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Σχεδιασμός ταξιδιού ημέρα προς ημέρα',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Προσθέστε τοποθεσίες, δώστε τους μια ημέρα και κρατήστε δίπλα τους σημειώσεις και μετακινήσεις.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Η καρτέλα «Πρόγραμμα» ενός ταξιδιού το παρουσιάζει ημέρα προς ημέρα, δίπλα σε έναν χάρτη και έναν πίνακα με τις τοποθεσίες που έχετε συγκεντρώσει.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Ημέρες και στάσεις',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Κάθε ημέρα έχει μία λίστα με τη σειρά που θα ακολουθήσετε: στάσεις, σημειώσεις και μετακινήσεις. Στάση είναι μια τοποθεσία που έχετε βάλει σε μια ημέρα.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Μια τοποθεσία χωρίς ημέρα περιμένει στον πίνακα «Τοποθεσίες» μέχρι να της δώσετε μία.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Ποιος μπορεί να αλλάξει το πρόγραμμα',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Ο ιδιοκτήτης του ταξιδιού και οι συντάκτες μπορούν να το αλλάξουν. Όλοι οι άλλοι μπορούν να το διαβάσουν, ενώ ένα αρχειοθετημένο ταξίδι είναι μόνο για ανάγνωση.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Προσθήκη τοποθεσίας',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Επιλέξτε «Προσθήκη τοποθεσίας»',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Ανοίγει μια φόρμα για τη νέα τοποθεσία.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Δώστε της όνομα',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Ένα όνομα αρκεί για αρχή. Τη θέση της μπορείτε να την ορίσετε αργότερα.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Διαλέξτε ημέρα ή αφήστε τη χωρίς προγραμματισμό',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Με ημέρα, γίνεται στάση σε αυτήν. Χωρίς ημέρα, μένει στον πίνακα «Τοποθεσίες».',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Για να ξεκινήσετε από τον χάρτη, ανοίξτε το μενού δίπλα στην «Προσθήκη τοποθεσίας», επιλέξτε «Τοποθέτηση στον χάρτη» και διαλέξτε το σημείο.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Μετακίνηση στοιχείων μεταξύ ημερών',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Σύρετε μια στάση ή μια σημείωση από τη λαβή της για να αλλάξετε τη σειρά της ή να τη μεταφέρετε σε άλλη ημέρα. Το μενού μιας στάσης προσφέρει επίσης τις επιλογές «Μετακίνηση σε άλλη ημέρα» και «Επιστροφή στα μη προγραμματισμένα».',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Μια τοποθεσία μπορεί να εμφανίζεται μόνο μία φορά σε μια ημέρα, και μια σημείωση ανήκει πάντα σε κάποια ημέρα.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Με την εστίαση σε μια λαβή αναδιάταξης: σηκώστε το στοιχείο, μετακινήστε το με τα πλήκτρα βέλους και πατήστε ξανά για να το αφήσετε. Το Escape το επαναφέρει στη θέση του.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title': 'Στάσεις με ώρα',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Αν μια νέα θέση έρχεται σε αντίθεση με την ώρα ενός στοιχείου, ερωτάστε πρώτα. Η μετακίνησή του σβήνει την ώρα.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Σημειώσεις',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Επιλέξτε «Προσθήκη σημείωσης» σε μια ημέρα για οτιδήποτε δεν είναι τοποθεσία, όπως μια υπενθύμιση να παραλάβετε τα εισιτήρια.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Στην ημέρα εμφανίζεται η μία γραμμή της σημείωσης. Μπορείτε να προσθέσετε περισσότερες λεπτομέρειες, ώρα και εικονίδιο.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Κρατήσεις και μετακινήσεις μέσα στην ημέρα',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Επιλέξτε μια ημέρα για να δείτε μαζί τις διαμονές, τις σημειώσεις και τις κρατήσεις της. Από εκεί μπορείτε να προσθέσετε διαμονή.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Οι μετακινήσεις που προσθέτετε στην καρτέλα «Μετακινήσεις» εμφανίζονται στις ημέρες που γίνονται. Η ημέρα μιας μετακίνησης προκύπτει από τις ημερομηνίες της, οπότε αλλάξτε τες σε εκείνη την καρτέλα.',
+  'help.article.getting-started.next.planning.label':
+    'Σχεδιασμός ταξιδιού ημέρα προς ημέρα',
+  'help.article.getting-started.next.planning.description':
+    'Προσθέστε τοποθεσίες, βάλτε τις ημέρες σας σε σειρά και κρατήστε σημειώσεις.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

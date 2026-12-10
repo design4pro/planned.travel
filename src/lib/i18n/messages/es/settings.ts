@@ -998,6 +998,62 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Ajustes',
   'help.article.getting-started.next.settings.description':
     'Tu perfil, el idioma, la apariencia y las notificaciones.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Planificar un viaje día a día',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Añade lugares, asígnales un día y ten a su lado las notas y los trayectos.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'La pestaña Itinerario de un viaje lo presenta día por día, junto a un mapa y un panel con los lugares que has reunido.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Días y paradas',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Cada día tiene una sola lista en el orden que vas a seguir: paradas, notas y trayectos. Una parada es un lugar que has puesto en un día.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Un lugar sin día espera en el panel Lugares hasta que le asignes uno.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Quién puede cambiar el plan',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'El propietario del viaje y quienes pueden editar pueden cambiarlo. Los demás pueden leerlo, y un viaje archivado es de solo lectura.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Añadir un lugar',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Elige Añadir un lugar',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Se abre un formulario para el lugar nuevo.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Ponle nombre',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Con un nombre basta para empezar. Puedes indicar su ubicación más tarde.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Elige un día o déjalo sin planificar',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Con un día, pasa a ser una parada de ese día. Sin día, se queda en el panel Lugares.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Si prefieres empezar desde el mapa, abre el menú que hay junto a Añadir un lugar, elige Colocarlo en el mapa y marca el punto.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Mover cosas entre días',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Arrastra una parada o una nota por su asa para reordenarla o llevarla a otro día. El menú de una parada también ofrece Mover a otro día y Devolver a sin planificar.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Un lugar solo puede aparecer una vez en un día, y una nota siempre pertenece a un día.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Con el foco en un asa para reordenar: coge el elemento, muévelo con las teclas de flecha y vuelve a pulsar para soltarlo. Escape lo devuelve a su sitio.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Paradas con hora',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Si una posición nueva contradice la hora de un elemento, antes se te pregunta. Al moverlo se borra la hora.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Notas',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Elige Añadir una nota en un día para todo lo que no sea un lugar, como un recordatorio para recoger las entradas.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'El día muestra la línea única de la nota. Puedes añadir detalles más largos, una hora y un icono.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Reservas y transporte en el día',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Selecciona un día para ver juntos sus alojamientos, notas y reservas. Desde ahí puedes añadir un alojamiento.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Los trayectos que añades en la pestaña Transportes aparecen en los días en que tienen lugar. El día de un trayecto sale de sus fechas, así que cámbialas en esa pestaña.',
+  'help.article.getting-started.next.planning.label':
+    'Planificar un viaje día a día',
+  'help.article.getting-started.next.planning.description':
+    'Añade lugares, ordena tus días y guarda notas.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

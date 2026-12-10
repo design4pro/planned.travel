@@ -993,6 +993,62 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Impostazioni',
   'help.article.getting-started.next.settings.description':
     'Profilo, lingua, aspetto e notifiche.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Pianificare un viaggio giorno per giorno',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Aggiungi luoghi, assegna loro un giorno e tieni accanto note e spostamenti.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'La scheda Programma di un viaggio lo presenta un giorno alla volta, accanto a una mappa e a un pannello con i luoghi che hai raccolto.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Giorni e tappe',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Ogni giorno contiene un unico elenco nell’ordine in cui lo seguirai: tappe, note e spostamenti. Una tappa è un luogo che hai messo in un giorno.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Un luogo senza giorno aspetta nel pannello Luoghi finché non gliene assegni uno.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Chi può modificare il programma',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Il proprietario del viaggio e chi ha il ruolo di editor possono modificarlo. Tutti gli altri possono leggerlo, e un viaggio archiviato è in sola lettura.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Aggiungere un luogo',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Scegli Aggiungi un luogo',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Si apre un modulo per il nuovo luogo.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Dagli un nome',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Per cominciare basta un nome. La posizione puoi impostarla più tardi.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Scegli un giorno o lascialo non pianificato',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Con un giorno diventa una tappa di quel giorno. Senza, resta nel pannello Luoghi.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Per partire invece dalla mappa, apri il menu accanto ad Aggiungi un luogo, scegli Posizionalo sulla mappa e indica il punto.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Spostare le cose tra i giorni',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Trascina una tappa o una nota dalla maniglia per riordinarla o spostarla in un altro giorno. Il menu di una tappa offre anche Sposta in un altro giorno e Riporta tra i non pianificati.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Un luogo può comparire una sola volta in un giorno, e una nota appartiene sempre a un giorno.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Con il focus su una maniglia di riordino: solleva l’elemento, spostalo con i tasti freccia, poi premi di nuovo per rilasciarlo. Escape lo rimette al suo posto.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Tappe con un orario',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Se una nuova posizione contraddice l’orario di un elemento, prima ti viene chiesta conferma. Spostandolo, l’orario viene cancellato.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Note',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Scegli Aggiungi una nota in un giorno per tutto ciò che non è un luogo, come un promemoria per ritirare i biglietti.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Il giorno mostra l’unica riga della nota. Puoi aggiungere dettagli più lunghi, un orario e un’icona.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Prenotazioni e spostamenti nella giornata',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Seleziona un giorno per vederne insieme alloggi, note e prenotazioni. Da lì puoi aggiungere un alloggio.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Gli spostamenti che aggiungi nella scheda Spostamenti compaiono nei giorni in cui avvengono. Il giorno di uno spostamento dipende dalle sue date, quindi modificale in quella scheda.',
+  'help.article.getting-started.next.planning.label':
+    'Pianificare un viaggio giorno per giorno',
+  'help.article.getting-started.next.planning.description':
+    'Aggiungi luoghi, ordina le giornate e tieni delle note.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

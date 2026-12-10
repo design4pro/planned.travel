@@ -968,6 +968,62 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Inställningar',
   'help.article.getting-started.next.settings.description':
     'Din profil, språk, utseende och aviseringar.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Planera en resa dag för dag',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Lägg till platser, ge dem en dag och håll anteckningar och transporter samlade intill.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Fliken Dagsplan visar resan en dag i taget, bredvid en karta och en panel med platserna du har samlat.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Dagar och stopp',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Varje dag har en enda lista i den ordning du kommer att följa den: stopp, anteckningar och transporter. Ett stopp är en plats som du har lagt på en dag.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'En plats utan dag väntar i panelen Platser tills du ger den en.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Vem som kan ändra dagsplanen',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Resans ägare och redigerare kan ändra den. Alla andra kan läsa den, och en arkiverad resa är skrivskyddad.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Lägga till en plats',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Välj Lägg till en plats',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Då öppnas ett formulär för den nya platsen.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Ge den ett namn',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Ett namn räcker för att börja. Du kan ange läget senare.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Välj en dag eller lämna den oplanerad',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Med en dag blir den ett stopp där. Utan dag ligger den kvar i panelen Platser.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Vill du i stället börja från kartan öppnar du menyn bredvid Lägg till en plats, väljer Placera den på kartan och pekar ut stället.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Flytta saker mellan dagar',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Dra ett stopp eller en anteckning i handtaget för att ändra ordningen eller flytta till en annan dag. I menyn för ett stopp finns även Flytta till en annan dag och Tillbaka till oplanerat.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'En plats kan bara förekomma en gång per dag, och en anteckning hör alltid till en dag.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'När ett flytthandtag har fokus: plocka upp objektet, flytta det med piltangenterna och tryck igen för att släppa det. Escape lägger tillbaka det.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Stopp med klockslag',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Om en ny position strider mot klockslaget på ett objekt får du en fråga först. Om du flyttar det tas klockslaget bort.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Anteckningar',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Välj Lägg till en anteckning på en dag för allt som inte är en plats, till exempel en påminnelse om att hämta biljetter.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Dagen visar anteckningens enda rad. Du kan lägga till längre detaljer, ett klockslag och en ikon.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Bokningar och transporter under dagen',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Markera en dag för att se dess boenden, anteckningar och bokningar tillsammans. Du kan lägga till ett boende därifrån.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Transporter som du lägger till på fliken Transporter visas på de dagar de sker. Vilken dag en transport hamnar på styrs av dess datum, så ändra dem på den fliken.',
+  'help.article.getting-started.next.planning.label':
+    'Planera en resa dag för dag',
+  'help.article.getting-started.next.planning.description':
+    'Lägg till platser, ordna dina dagar och spara anteckningar.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

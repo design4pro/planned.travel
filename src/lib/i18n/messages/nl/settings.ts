@@ -989,6 +989,63 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Instellingen',
   'help.article.getting-started.next.settings.description':
     'Je profiel, taal, weergave en meldingen.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Een reis dag voor dag plannen',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Voeg plekken toe, geef ze een dag en houd er notities en trajecten bij.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Het tabblad Dagplan van een reis zet de reis dag voor dag uiteen, naast een kaart en een paneel met de plekken die je hebt verzameld.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Dagen en stops',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Elke dag heeft één lijst in de volgorde die je gaat volgen: stops, notities en trajecten. Een stop is een plek die je op een dag hebt gezet.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Een plek zonder dag wacht in het paneel Plekken tot je er een dag aan geeft.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Wie de planning kan wijzigen',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'De eigenaar en de bewerkers van de reis kunnen de planning wijzigen. Alle anderen kunnen haar lezen, en een gearchiveerde reis is alleen-lezen.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Een plek toevoegen',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Kies Plek toevoegen',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Er opent een formulier voor de nieuwe plek.',
+  'help.article.planning-a-trip-day-by-day.add.name.title':
+    'Geef de plek een naam',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Een naam is genoeg om te beginnen. De locatie kun je later instellen.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Kies een dag of laat de plek ongepland',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Met een dag wordt het daar een stop. Zonder dag blijft de plek in het paneel Plekken.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Wil je liever vanaf de kaart beginnen, open dan het menu naast Plek toevoegen, kies Op de kaart plaatsen en wijs de locatie aan.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Dingen tussen dagen verplaatsen',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Sleep een stop of notitie aan de greep om de volgorde te wijzigen of om die naar een andere dag te verplaatsen. Het menu van een stop biedt ook Naar een andere dag verplaatsen en Terug naar ongepland.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Een plek kan maar één keer op een dag staan, en een notitie hoort altijd bij een dag.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Met de focus op een sleepgreep: pak het item op, verplaats het met de pijltjestoetsen en druk nogmaals om het neer te zetten. Met Escape zet je het terug.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Stops met een tijd',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Als een nieuwe positie in strijd is met de tijd van een item, vragen we het je eerst. Bij verplaatsen wordt de tijd gewist.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Notities',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Kies Notitie toevoegen bij een dag voor alles wat geen plek is, zoals een herinnering om tickets op te halen.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'De dag toont de ene regel van de notitie. Je kunt uitgebreidere details, een tijd en een pictogram toevoegen.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Reserveringen en vervoer in de dag',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Selecteer een dag om de verblijven, notities en reserveringen bij elkaar te zien. Van daaruit kun je een verblijf toevoegen.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Trajecten die je op het tabblad Vervoer toevoegt, verschijnen op de dagen waarop ze plaatsvinden. De dag van een traject volgt uit de datums, dus pas die op dat tabblad aan.',
+  'help.article.getting-started.next.planning.label':
+    'Een reis dag voor dag plannen',
+  'help.article.getting-started.next.planning.description':
+    'Voeg plekken toe, orden je dagen en houd notities bij.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

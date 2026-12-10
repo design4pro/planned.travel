@@ -995,6 +995,63 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Einstellungen',
   'help.article.getting-started.next.settings.description':
     'Dein Profil, Sprache, Darstellung und Benachrichtigungen.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Eine Reise Tag für Tag planen',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Füge Orte hinzu, gib ihnen einen Tag und behalte Notizen und Transfers gleich daneben.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Der Tab Ablauf einer Reise zeigt sie Tag für Tag, neben einer Karte und einem Bereich mit den Orten, die du gesammelt hast.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Tage und Stopps',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Jeder Tag hat eine Liste in der Reihenfolge, in der du ihn erlebst: Stopps, Notizen und Transfers. Ein Stopp ist ein Ort, den du auf einen Tag gelegt hast.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Ein Ort ohne Tag wartet im Bereich Orte, bis du ihm einen gibst.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Wer den Plan ändern kann',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Der Inhaber der Reise und die Bearbeiter können ihn ändern. Alle anderen können ihn lesen, und eine archivierte Reise ist schreibgeschützt.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Einen Ort hinzufügen',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Wähle Ort hinzufügen',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Damit öffnet sich ein Formular für den neuen Ort.',
+  'help.article.planning-a-trip-day-by-day.add.name.title':
+    'Gib ihm einen Namen',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Ein Name reicht für den Anfang. Die Position kannst du später festlegen.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Wähle einen Tag oder lass ihn ungeplant',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Mit einem Tag wird er dort zu einem Stopp. Ohne Tag bleibt er im Bereich Orte.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Wenn du lieber auf der Karte beginnst, öffne das Menü neben Ort hinzufügen, wähle Auf der Karte platzieren und markiere die Stelle.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Zwischen Tagen verschieben',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Ziehe einen Stopp oder eine Notiz am Griff, um die Reihenfolge zu ändern oder den Eintrag auf einen anderen Tag zu legen. Im Menü eines Stopps findest du auch Auf einen anderen Tag verschieben und Zurück zu ungeplant.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Ein Ort kann an einem Tag nur einmal vorkommen, und eine Notiz gehört immer zu einem Tag.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Wenn ein Griff zum Umsortieren den Fokus hat: Nimm den Eintrag auf, bewege ihn mit den Pfeiltasten und drücke erneut, um ihn abzulegen. Escape setzt ihn zurück.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Stopps mit Uhrzeit',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Widerspricht eine neue Position der Uhrzeit eines Eintrags, wirst du vorher gefragt. Beim Verschieben wird die Uhrzeit entfernt.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Notizen',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Wähle an einem Tag Notiz hinzufügen für alles, was kein Ort ist, etwa eine Erinnerung, Tickets abzuholen.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Im Tag erscheint die eine Zeile der Notiz. Du kannst ausführlichere Angaben, eine Uhrzeit und ein Symbol ergänzen.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Reservierungen und Transport im Tag',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Wähle einen Tag aus, um Übernachtungen, Notizen und Reservierungen zusammen zu sehen. Von dort aus kannst du eine Übernachtung hinzufügen.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Transfers, die du im Tab Transfers hinzufügst, erscheinen an den Tagen, an denen sie stattfinden. Der Tag eines Transfers ergibt sich aus seinen Daten, ändere sie also in diesem Tab.',
+  'help.article.getting-started.next.planning.label':
+    'Eine Reise Tag für Tag planen',
+  'help.article.getting-started.next.planning.description':
+    'Orte hinzufügen, Tage ordnen und Notizen festhalten.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -997,6 +997,62 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Configuració',
   'help.article.getting-started.next.settings.description':
     'El teu perfil, l’idioma, l’aparença i les notificacions.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Planificar un viatge dia a dia',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Afegeix llocs, assigna’ls un dia i tingues al costat les notes i els trajectes.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'La pestanya Itinerari d’un viatge el presenta dia per dia, al costat d’un mapa i d’un tauler amb els llocs que has recollit.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Dies i parades',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Cada dia té una sola llista en l’ordre que seguiràs: parades, notes i trajectes. Una parada és un lloc que has posat en un dia.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Un lloc sense dia espera al tauler Llocs fins que n’hi assignis un.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Qui pot canviar el pla',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'El propietari del viatge i qui pot editar el poden canviar. Tothom més el pot llegir, i un viatge arxivat és només de lectura.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Afegir un lloc',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Tria Afegeix un lloc',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'S’obre un formulari per al lloc nou.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Posa-hi un nom',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Amb un nom n’hi ha prou per començar. Pots indicar-ne la ubicació més endavant.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Tria un dia o deixa’l sense planificar',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Amb un dia, hi passa a ser una parada. Sense dia, es queda al tauler Llocs.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Si prefereixes començar des del mapa, obre el menú del costat d’Afegeix un lloc, tria Col·loca’l al mapa i marca el punt.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Moure coses entre dies',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Arrossega una parada o una nota per la nansa per reordenar-la o moure-la a un altre dia. El menú d’una parada també ofereix Mou a un altre dia i Torna a sense planificar.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Un lloc només pot aparèixer una vegada en un dia, i una nota sempre pertany a un dia.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Amb el focus en una nansa de reordenació: agafa l’element, mou-lo amb les tecles de fletxa i torna a prémer per deixar-lo anar. Escape el torna al seu lloc.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Parades amb hora',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Si una posició nova contradiu l’hora d’un element, primer se’t pregunta. En moure’l, s’esborra l’hora.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Notes',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Tria Afegeix una nota en un dia per a tot allò que no sigui un lloc, com ara un recordatori per recollir les entrades.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'El dia mostra la línia única de la nota. Hi pots afegir detalls més llargs, una hora i una icona.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Reserves i transport dins del dia',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Selecciona un dia per veure’n junts els allotjaments, les notes i les reserves. Des d’allà pots afegir un allotjament.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Els trajectes que afegeixes a la pestanya Trajectes apareixen als dies en què tenen lloc. El dia d’un trajecte ve de les seves dates, així que canvia-les en aquella pestanya.',
+  'help.article.getting-started.next.planning.label':
+    'Planificar un viatge dia a dia',
+  'help.article.getting-started.next.planning.description':
+    'Afegeix llocs, ordena els dies i guarda notes.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

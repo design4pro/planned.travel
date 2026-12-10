@@ -1001,6 +1001,62 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Réglages',
   'help.article.getting-started.next.settings.description':
     'Votre profil, la langue, l’apparence et les notifications.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Préparer un voyage jour par jour',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Ajoutez des lieux, donnez-leur un jour et gardez les notes et les trajets à leurs côtés.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'L’onglet Programme d’un voyage le présente jour par jour, à côté d’une carte et d’un panneau réunissant les lieux que vous avez rassemblés.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Jours et étapes',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Chaque jour contient une seule liste, dans l’ordre que vous suivrez : étapes, notes et trajets. Une étape est un lieu que vous avez placé sur un jour.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Un lieu sans jour attend dans le panneau Lieux jusqu’à ce que vous lui en donniez un.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Qui peut modifier le programme',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Le propriétaire du voyage et les éditeurs peuvent le modifier. Les autres peuvent le consulter, et un voyage archivé est en lecture seule.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Ajouter un lieu',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Choisissez Ajouter un lieu',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Un formulaire s’ouvre pour le nouveau lieu.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Donnez-lui un nom',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Un nom suffit pour commencer. Vous pourrez définir sa position plus tard.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Choisissez un jour ou laissez-le non planifié',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Avec un jour, il y devient une étape. Sans jour, il reste dans le panneau Lieux.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Pour partir plutôt de la carte, ouvrez le menu à côté d’Ajouter un lieu, choisissez Le placer sur la carte et désignez l’endroit.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Déplacer des éléments d’un jour à l’autre',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Faites glisser une étape ou une note par sa poignée pour la réorganiser ou la déplacer vers un autre jour. Le menu d’une étape propose aussi Déplacer vers un autre jour et Remettre en non planifié.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Un lieu ne peut figurer qu’une fois par jour, et une note appartient toujours à un jour.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Quand une poignée de réorganisation a le focus : saisissez l’élément, déplacez-le avec les touches fléchées, puis appuyez de nouveau pour le déposer. Escape le remet à sa place.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Étapes avec une heure',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Si une nouvelle position contredit l’heure d’un élément, on vous demande d’abord confirmation. Le déplacer efface l’heure.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Notes',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Choisissez Ajouter une note sur un jour pour tout ce qui n’est pas un lieu, par exemple un rappel pour retirer les billets.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Le jour affiche l’unique ligne de la note. Vous pouvez ajouter des détails plus longs, une heure et une icône.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Réservations et transports dans la journée',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Sélectionnez un jour pour voir ensemble ses hébergements, ses notes et ses réservations. Vous pouvez y ajouter un hébergement.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Les trajets que vous ajoutez dans l’onglet Trajets apparaissent les jours où ils ont lieu. Le jour d’un trajet découle de ses dates : modifiez-les dans cet onglet.',
+  'help.article.getting-started.next.planning.label':
+    'Préparer un voyage jour par jour',
+  'help.article.getting-started.next.planning.description':
+    'Ajoutez des lieux, ordonnez vos journées et gardez des notes.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

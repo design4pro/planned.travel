@@ -966,6 +966,59 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'الإعدادات',
   'help.article.getting-started.next.settings.description':
     'ملفك الشخصي واللغة والمظهر والإشعارات.',
+  'help.article.planning-a-trip-day-by-day.title': 'تخطيط الرحلة يومًا بيوم',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'أضف الأماكن، وحدّد لكل منها يومًا، واحتفظ بالملاحظات والتنقلات إلى جانبها.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'تعرض علامة تبويب «الخطة» في الرحلة يومًا تلو الآخر، إلى جانب خريطة ولوحة بالأماكن التي جمعتها.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'الأيام والمحطات',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'يضم كل يوم قائمة واحدة بالترتيب الذي ستتبعه: المحطات والملاحظات والتنقلات. المحطة هي مكان وضعته في يوم.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'المكان الذي ليس له يوم ينتظر في لوحة «الأماكن» حتى تحدّد له يومًا.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'من يمكنه تغيير الخطة',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'يمكن لمالك الرحلة ومحرّريها تغييرها. أما الآخرون فيمكنهم قراءتها فقط، والرحلة المؤرشفة للقراءة فقط.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'إضافة مكان',
+  'help.article.planning-a-trip-day-by-day.add.open.title': 'اختر «إضافة مكان»',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'يفتح ذلك نموذجًا للمكان الجديد.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'سمِّ المكان',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'يكفي الاسم للبدء. يمكنك تحديد موقعه لاحقًا.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'اختر يومًا، أو اتركه دون جدولة',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'إذا حدّدت يومًا صار محطة فيه، وإلا بقي في لوحة «الأماكن».',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'للبدء من الخريطة بدلًا من ذلك، افتح القائمة بجانب «إضافة مكان»، واختر «ضعه على الخريطة» ثم حدّد النقطة.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'نقل العناصر بين الأيام',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'اسحب محطة أو ملاحظة من مقبضها لإعادة ترتيبها أو نقلها إلى يوم آخر. وتتيح قائمة المحطة أيضًا «نقل إلى يوم آخر» و«إعادته إلى غير المجدولة».',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'لا يظهر المكان في اليوم الواحد إلا مرة واحدة، والملاحظة تتبع يومًا دائمًا.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'عندما يكون التركيز على مقبض إعادة الترتيب: التقط العنصر، وحرّكه بمفاتيح الأسهم، ثم اضغط مجددًا لإفلاته. ويعيده مفتاح Escape إلى مكانه.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'المحطات ذات الوقت المحدد',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'إذا تعارض الموضع الجديد مع وقت أحد العناصر، فستُسأل أولًا. ونقله يمسح الوقت.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'الملاحظات',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'اختر «إضافة ملاحظة» في أحد الأيام لأي شيء ليس مكانًا، مثل تذكير باستلام التذاكر.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'السطر الوحيد للملاحظة هو ما يظهر في اليوم. ويمكنك إضافة تفاصيل أطول ووقت وأيقونة.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'الحجوزات والتنقلات في اليوم',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'حدّد يومًا لترى إقاماته وملاحظاته وحجوزاته معًا. ويمكنك إضافة إقامة من هناك.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'تظهر التنقلات التي تضيفها في علامة تبويب «التنقلات» في الأيام التي تحدث فيها. يأتي يوم التنقل من تواريخه، لذا غيّرها في تلك العلامة.',
+  'help.article.getting-started.next.planning.label': 'تخطيط الرحلة يومًا بيوم',
+  'help.article.getting-started.next.planning.description':
+    'أضف الأماكن، ورتّب أيامك، واحتفظ بالملاحظات.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
