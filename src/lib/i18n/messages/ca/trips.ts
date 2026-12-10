@@ -570,6 +570,8 @@ const messages = {
   'plan.picking.stop': 'Atura la col·locació d’aquest punt',
   'plan.pinsHint':
     'Els punts porten el dia al qual pertanyen. Arrossega una fila per moure-la.',
+  'plan.route.direct': '{distance} en línia recta',
+  'plan.route.road': '{time}, {distance} per carretera',
   'plan.mapLabel': 'Mapa de {trip}',
   'plan.workspace.resizeItinerary': 'Canvia l’amplada de l’itinerari',
   'plan.workspace.resizePlaces': 'Canvia l’amplada dels llocs',

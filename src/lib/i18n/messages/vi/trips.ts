@@ -539,6 +539,8 @@ const messages = {
   'plan.picking.stop': 'Dừng đặt ghim này',
   'plan.pinsHint':
     'Ghim thuộc về ngày mà nó được gán. Kéo một dòng để di chuyển.',
+  'plan.route.direct': '{distance} đường chim bay',
+  'plan.route.road': '{time}, {distance} đường bộ',
   'plan.mapLabel': 'Bản đồ {trip}',
   'plan.workspace.resizeItinerary': 'Đổi chiều rộng lịch trình',
   'plan.workspace.resizePlaces': 'Đổi chiều rộng địa điểm',

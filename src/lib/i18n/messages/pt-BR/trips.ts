@@ -567,6 +567,8 @@ const messages = {
   'plan.picking.stop': 'Parar de posicionar este pino',
   'plan.pinsHint':
     'Os pinos seguem o dia ao qual pertencem. Arraste uma linha para movê-la.',
+  'plan.route.direct': '{distance} em linha reta',
+  'plan.route.road': '{time}, {distance} por estrada',
   'plan.mapLabel': 'Mapa de {trip}',
   'plan.workspace.resizeItinerary': 'Redimensionar itinerário',
   'plan.workspace.resizePlaces': 'Redimensionar lugares',
