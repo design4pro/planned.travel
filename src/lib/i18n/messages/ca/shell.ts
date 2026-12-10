@@ -199,6 +199,13 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Bon moment per repassar la llista d’equipatge i les reserves.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} s’eliminarà d’aquí a {days} dia',
+    many: '{tripTitle} s’eliminarà d’aquí a {days} dies',
+    other: '{tripTitle} s’eliminarà d’aquí a {days} dies',
+  },
+  'notification.trip.deletion_due.body':
+    'Fa un any que és a l’arxiu. Restaura el viatge per conservar-lo.',
   'notification.trip.copied.title': '{tripTitle} ja està a punt',
   'notification.trip.copied.body': {
     one: 'S’ha copiat {days} dia',

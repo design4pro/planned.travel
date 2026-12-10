@@ -148,6 +148,10 @@ const messages = {
     other: '{tripTitle}還有 {days} 天出發',
   },
   'notification.trip.starting_soon.body': '該看看行李清單和訂位了。',
+  'notification.trip.deletion_due.title': {
+    other: '{tripTitle}將在 {days} 天後刪除',
+  },
+  'notification.trip.deletion_due.body': '它已封存一年。如需保留，請還原。',
   'notification.trip.copied.title': '{tripTitle} 已就緒',
   'notification.trip.copied.body': {
     other: '已複製 {days} 天',

@@ -197,6 +197,11 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Đã đến lúc soát lại danh sách hành lý và các đặt chỗ.',
+  'notification.trip.deletion_due.title': {
+    other: '{tripTitle} sẽ bị xóa sau {days} ngày',
+  },
+  'notification.trip.deletion_due.body':
+    'Chuyến đi đã được lưu trữ một năm. Hãy khôi phục nếu muốn giữ lại.',
   'notification.trip.copied.title': '{tripTitle} đã sẵn sàng',
   'notification.trip.copied.body': {
     other: 'Đã sao sang {days} ngày',

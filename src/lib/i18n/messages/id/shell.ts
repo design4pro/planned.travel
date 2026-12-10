@@ -193,6 +193,11 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Saatnya memeriksa daftar bawaan dan pemesanannya.',
+  'notification.trip.deletion_due.title': {
+    other: '{tripTitle} akan dihapus {days} hari lagi',
+  },
+  'notification.trip.deletion_due.body':
+    'Sudah setahun diarsipkan. Pulihkan jika ingin menyimpannya.',
   'notification.trip.copied.title': '{tripTitle} sudah siap',
   'notification.trip.copied.body': {
     other: '{days} hari ikut tersalin',

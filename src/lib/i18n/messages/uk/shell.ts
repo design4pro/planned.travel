@@ -199,6 +199,14 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Час перевірити список речей і броні.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} буде видалено через {days} день',
+    few: '{tripTitle} буде видалено через {days} дні',
+    many: '{tripTitle} буде видалено через {days} днів',
+    other: '{tripTitle} буде видалено через {days} дня',
+  },
+  'notification.trip.deletion_due.body':
+    'Вона в архіві вже рік. Відновіть її, щоб зберегти.',
   'notification.trip.copied.title': '{tripTitle} готова',
   'notification.trip.copied.body': {
     one: 'Перенесено {days} день',

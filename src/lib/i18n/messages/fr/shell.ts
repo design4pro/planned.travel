@@ -194,6 +194,13 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Le moment de revoir la liste de bagages et les réservations.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} sera supprimé dans {days} jour',
+    many: '{tripTitle} sera supprimé dans {days} jours',
+    other: '{tripTitle} sera supprimé dans {days} jours',
+  },
+  'notification.trip.deletion_due.body':
+    'Ce voyage est archivé depuis un an. Restaurez-le pour le conserver.',
   'notification.trip.copied.title': '{tripTitle} est prêt',
   'notification.trip.copied.body': {
     one: 'Repris : {days} jour',

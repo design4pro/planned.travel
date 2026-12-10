@@ -238,6 +238,12 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Time to check the packing list and the bookings.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} will be deleted in {days} day',
+    other: '{tripTitle} will be deleted in {days} days',
+  },
+  'notification.trip.deletion_due.body':
+    'It has been archived for a year. Restore it to keep it.',
   'notification.trip.copied.title': '{tripTitle} is ready',
   /**
    * Counts the days, and only the days. A message carries one plural count,

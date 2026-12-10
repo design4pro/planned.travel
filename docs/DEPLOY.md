@@ -1761,6 +1761,12 @@ keeps its charge until storage succeeds and the ledger acknowledges it. File met
 unchanged. Backup retention remains unimplemented and emits a weekly warning. Production still
 has exactly three cron expressions.
 
+The weekly slot also runs archived trip retention (ADR 0055): a trip archived over 12 months ago has
+its members notified, and 30 days after that notice it is deleted, with its files, unless somebody
+restored it. Each run handles at most ten of each. Watch the `archived trip retention` log line
+(`notified`, `deleted`, `failed`). A trip archived before migration 0032 has no `archived_at` and is
+never deleted.
+
 **Use this read-back, not `wrangler deployments list`.** That command lists Worker _versions_ —
 id, author, source, deployment time — and never prints a cron expression, so it cannot tell you
 whether a schedule is registered, missing or stale. There is no `wrangler` subcommand that

@@ -202,6 +202,12 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Zeit, Packliste und Buchungen durchzugehen.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} wird in {days} Tag gelöscht',
+    other: '{tripTitle} wird in {days} Tagen gelöscht',
+  },
+  'notification.trip.deletion_due.body':
+    'Die Reise liegt seit einem Jahr im Archiv. Stelle sie wieder her, um sie zu behalten.',
   'notification.trip.copied.title': '{tripTitle} ist fertig',
   'notification.trip.copied.body': {
     one: 'Übernommen: {days} Tag',

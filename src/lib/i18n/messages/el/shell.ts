@@ -189,6 +189,12 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Ώρα να δείτε τη λίστα αποσκευών και τις κρατήσεις.',
+  'notification.trip.deletion_due.title': {
+    one: 'Το {tripTitle} θα διαγραφεί σε {days} ημέρα',
+    other: 'Το {tripTitle} θα διαγραφεί σε {days} ημέρες',
+  },
+  'notification.trip.deletion_due.body':
+    'Βρίσκεται στο αρχείο εδώ και έναν χρόνο. Επαναφέρετέ το για να το κρατήσετε.',
   'notification.trip.copied.title': 'Το {tripTitle} είναι έτοιμο',
   'notification.trip.copied.body': {
     one: 'Πέρασε {days} ημέρα',
