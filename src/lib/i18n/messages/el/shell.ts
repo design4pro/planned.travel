@@ -590,6 +590,15 @@ const messages = {
   'newTrip.peopleContinue': 'Συνέχεια',
   'newTrip.peopleRetry': 'Δοκίμασε ξανά',
   'newTrip.coverRetryOnly': 'Δοκίμασε ξανά το εξώφυλλο',
+  'newTrip.peopleOpen': 'Άνοιγμα της σελίδας Άτομα',
+  'newTrip.createdBodyPeople': 'Έλεγξε στη σελίδα Άτομα ποιοι προστέθηκαν.',
+  'newTrip.peopleAdding': 'Προσθήκη ατόμων · {done} από {total}',
+  'newTrip.peopleAddingOne': 'Προσθήκη ατόμων',
+  'newTrip.peopleAddingStarted': {
+    one: 'Προστίθεται {count} άτομο',
+    other: 'Προστίθενται {count} άτομα',
+  },
+  'newTrip.peopleAddingDone': 'Η προσθήκη ατόμων ολοκληρώθηκε',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Ενέργειες για {title}',

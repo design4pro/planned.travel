@@ -558,6 +558,15 @@ const messages = {
   'newTrip.peopleContinue': 'Lanjutkan',
   'newTrip.peopleRetry': 'Coba lagi',
   'newTrip.coverRetryOnly': 'Coba lagi sampulnya',
+  'newTrip.peopleOpen': 'Buka Orang',
+  'newTrip.createdBodyPeople':
+    'Periksa di layar Orang siapa yang sudah ditambahkan.',
+  'newTrip.peopleAdding': 'Menambahkan orang · {done} dari {total}',
+  'newTrip.peopleAddingOne': 'Menambahkan orang',
+  'newTrip.peopleAddingStarted': {
+    other: 'Menambahkan {count} orang',
+  },
+  'newTrip.peopleAddingDone': 'Selesai menambahkan orang',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Tindakan untuk {title}',

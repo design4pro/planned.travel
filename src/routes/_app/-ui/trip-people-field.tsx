@@ -5,12 +5,16 @@
  * mounted while it is shut, so the roster is read once per opening and by no loader: the trips
  * index and the app shell never carry it.
  *
- * **Four states, none of them blank.** Loading is three skeleton rows; a failed read says so, offers
+ * **Four states, none of them blank.** Loading is one skeleton the shape of the picker's trigger; a
+ * failed read says so, offers
  * a retry and leaves the trip creatable, since the People screen adds people later; a workspace with
  * nobody else is told so, with a pointer at invitations only for the roles that can send one; and
  * the picker itself. The first three share one live region that stays mounted across them, so the
  * outcome of the read is announced when it arrives. Owner is never offered: the creator is the
  * trip's owner already.
+ *
+ * **The picker's height is reserved from the first frame**, so the centred dialog does not move when
+ * the roster arrives. Only a failed read, with its retry button, may be taller.
  */
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from '@tanstack/react-router'
@@ -35,7 +39,6 @@ type RosterState =
   | { readonly status: 'ready'; readonly people: Array<RosterPerson> }
   | { readonly status: 'failed' }
 
-const SKELETON_ROWS = 3
 const ROLE_COPY = {
   editor: 'trips.people.role.editor',
   viewer: 'trips.people.role.viewer',
@@ -92,46 +95,59 @@ export function TripPeopleField({
         <span className="text-label font-medium text-ink-2">
           {t('shell.newTrip.people')}
         </span>
-        <div
-          role="status"
-          aria-busy={loading || undefined}
-          aria-label={loading ? t('shell.newTrip.peopleLoading') : undefined}
-          className="flex flex-col gap-2 text-caption text-ink-3"
-        >
-          {loading
-            ? Array.from({ length: SKELETON_ROWS }, (_, index) => (
-                <Skeleton key={index} className="h-9" />
-              ))
-            : null}
-          {failed ? <p>{t('shell.newTrip.peopleLoadError')}</p> : null}
-          {!loading && !failed ? <p>{t('shell.newTrip.peopleNone')}</p> : null}
-          {!loading && !failed && !canInvite ? (
-            <p>{t('shell.newTrip.peopleNoneMember')}</p>
-          ) : null}
+        <div className="grid">
+          {/* Takes the room of the picker's trigger and hint, in the same cell as the content. */}
+          <div
+            aria-hidden="true"
+            data-part="people-reserve"
+            className="invisible col-start-1 row-start-1 flex flex-col gap-1.5"
+          >
+            <div className="h-10" />
+            <p className="text-caption">{t('shell.newTrip.peopleHint')}</p>
+          </div>
+          <div className="col-start-1 row-start-1 flex min-w-0 flex-col gap-1.5">
+            <div
+              role="status"
+              aria-busy={loading || undefined}
+              aria-label={
+                loading ? t('shell.newTrip.peopleLoading') : undefined
+              }
+              className="flex flex-col gap-2 text-caption text-ink-3"
+            >
+              {loading ? <Skeleton className="h-10" /> : null}
+              {failed ? <p>{t('shell.newTrip.peopleLoadError')}</p> : null}
+              {!loading && !failed ? (
+                <p>{t('shell.newTrip.peopleNone')}</p>
+              ) : null}
+              {!loading && !failed && !canInvite ? (
+                <p>{t('shell.newTrip.peopleNoneMember')}</p>
+              ) : null}
+            </div>
+            {failed ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                shape="pill"
+                className="w-fit"
+                onClick={retry}
+              >
+                {t('shell.newTrip.peopleRetry')}
+              </Button>
+            ) : null}
+            {!loading && !failed && canInvite ? (
+              // A new tab: the form being filled in is on this page and a same-tab visit would drop it.
+              <Link
+                to="/settings/organization"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-fit rounded-sm text-caption font-medium text-brand underline decoration-brand/30 underline-offset-4 focus-ring hover:decoration-brand"
+              >
+                {t('shell.newTrip.peopleInvite')}
+              </Link>
+            ) : null}
+          </div>
         </div>
-        {failed ? (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            shape="pill"
-            className="w-fit"
-            onClick={retry}
-          >
-            {t('shell.newTrip.peopleRetry')}
-          </Button>
-        ) : null}
-        {!loading && !failed && canInvite ? (
-          // A new tab: the form being filled in is on this page and a same-tab visit would drop it.
-          <Link
-            to="/settings/organization"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-fit rounded-sm text-caption font-medium text-brand underline decoration-brand/30 underline-offset-4 focus-ring hover:decoration-brand"
-          >
-            {t('shell.newTrip.peopleInvite')}
-          </Link>
-        ) : null}
       </div>
     )
   }
@@ -152,7 +168,12 @@ function Picker({
 
   const options = useMemo<Array<ComboboxOption>>(
     () =>
-      people.map((person) => ({ value: person.userId, label: person.name })),
+      people.map((person) => ({
+        value: person.userId,
+        label: person.name,
+        // Tells two colleagues with one display name apart, when their photos differ.
+        media: <Avatar src={person.image} name={person.name} size="sm" />,
+      })),
     [people],
   )
   const roleOptions = STARTING_ROLES.map((role) => ({

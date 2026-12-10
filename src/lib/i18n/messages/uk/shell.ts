@@ -640,6 +640,17 @@ const messages = {
   'newTrip.peopleContinue': 'Продовжити',
   'newTrip.peopleRetry': 'Повторити',
   'newTrip.coverRetryOnly': 'Повторити з обкладинкою',
+  'newTrip.peopleOpen': 'Відкрити «Учасники»',
+  'newTrip.createdBodyPeople': 'Перевірте на екрані «Учасники», кого додано.',
+  'newTrip.peopleAdding': 'Додавання учасників · {done} з {total}',
+  'newTrip.peopleAddingOne': 'Додавання учасників',
+  'newTrip.peopleAddingStarted': {
+    one: 'Додається {count} учасник',
+    few: 'Додаються {count} учасники',
+    many: 'Додається {count} учасників',
+    other: 'Додається {count} учасника',
+  },
+  'newTrip.peopleAddingDone': 'Додавання учасників завершено',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Дії для «{title}»',

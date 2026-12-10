@@ -679,6 +679,15 @@ const messages = {
   'newTrip.peopleContinue': 'Continue',
   'newTrip.peopleRetry': 'Try again',
   'newTrip.coverRetryOnly': 'Try the cover again',
+  'newTrip.peopleOpen': 'Open People',
+  'newTrip.createdBodyPeople': 'Check who was added on the People screen.',
+  'newTrip.peopleAdding': 'Adding people · {done} of {total}',
+  'newTrip.peopleAddingOne': 'Adding people',
+  'newTrip.peopleAddingStarted': {
+    one: 'Adding {count} person',
+    other: 'Adding {count} people',
+  },
+  'newTrip.peopleAddingDone': 'Finished adding people',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Actions for {title}',

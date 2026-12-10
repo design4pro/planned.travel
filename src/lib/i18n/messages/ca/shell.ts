@@ -628,6 +628,17 @@ const messages = {
   'newTrip.peopleContinue': 'Continua',
   'newTrip.peopleRetry': 'Torna-ho a provar',
   'newTrip.coverRetryOnly': 'Torna a provar la portada',
+  'newTrip.peopleOpen': 'Obre Persones',
+  'newTrip.createdBodyPeople':
+    'Comprova a la pantalla Persones qui s’ha afegit.',
+  'newTrip.peopleAdding': 'S’estan afegint persones · {done} de {total}',
+  'newTrip.peopleAddingOne': 'S’estan afegint persones',
+  'newTrip.peopleAddingStarted': {
+    one: 'S’està afegint {count} persona',
+    many: 'S’estan afegint {count} de persones',
+    other: 'S’estan afegint {count} persones',
+  },
+  'newTrip.peopleAddingDone': 'S’ha acabat d’afegir persones',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Accions per a {title}',

@@ -675,6 +675,19 @@ const messages = {
   'newTrip.peopleContinue': 'متابعة',
   'newTrip.peopleRetry': 'حاول مرة أخرى',
   'newTrip.coverRetryOnly': 'أعد محاولة صورة الغلاف',
+  'newTrip.peopleOpen': 'فتح الأشخاص',
+  'newTrip.createdBodyPeople': 'تحقّق في شاشة الأشخاص ممّن تمت إضافته.',
+  'newTrip.peopleAdding': 'جارٍ إضافة الأشخاص · {done} من {total}',
+  'newTrip.peopleAddingOne': 'جارٍ إضافة الأشخاص',
+  'newTrip.peopleAddingStarted': {
+    zero: 'جارٍ إضافة {count} شخص',
+    one: 'جارٍ إضافة شخص واحد',
+    two: 'جارٍ إضافة شخصين',
+    few: 'جارٍ إضافة {count} أشخاص',
+    many: 'جارٍ إضافة {count} شخصًا',
+    other: 'جارٍ إضافة {count} شخص',
+  },
+  'newTrip.peopleAddingDone': 'انتهت إضافة الأشخاص',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'إجراءات {title}',

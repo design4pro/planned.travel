@@ -476,6 +476,14 @@ const messages = {
   'newTrip.peopleContinue': '继续',
   'newTrip.peopleRetry': '重试',
   'newTrip.coverRetryOnly': '重试封面',
+  'newTrip.peopleOpen': '打开“成员”',
+  'newTrip.createdBodyPeople': '请在“成员”页面查看已添加的人员。',
+  'newTrip.peopleAdding': '正在添加成员 · {done}/{total}',
+  'newTrip.peopleAddingOne': '正在添加成员',
+  'newTrip.peopleAddingStarted': {
+    other: '正在添加 {count} 位成员',
+  },
+  'newTrip.peopleAddingDone': '成员添加完毕',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': '{title} 的操作',

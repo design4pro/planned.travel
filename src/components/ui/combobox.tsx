@@ -28,6 +28,11 @@ export type ComboboxOption = {
   /** Second line in the row — an airport code, a country, a currency name. */
   description?: string
   icon?: React.ReactNode
+  /**
+   * Leading picture in the row at its own size, an avatar say; `icon` is clamped
+   * to a glyph. Decorative: the label has to name the option by itself.
+   */
+  media?: React.ReactNode
   disabled?: boolean
   /** Rows sharing a group are rendered under one uppercase heading. */
   group?: string
@@ -192,8 +197,15 @@ function Listbox({
                       {option.icon}
                     </span>
                   ) : null}
+                  {option.media ? (
+                    <span className="inline-flex shrink-0" aria-hidden="true">
+                      {option.media}
+                    </span>
+                  ) : null}
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate">{option.label}</span>
+                    <span className="block truncate" data-part="option-label">
+                      {option.label}
+                    </span>
                     {option.description ? (
                       <span className="block truncate text-caption font-normal text-ink-4">
                         {option.description}

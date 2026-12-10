@@ -607,6 +607,16 @@ const messages = {
   'newTrip.peopleContinue': 'Verder',
   'newTrip.peopleRetry': 'Opnieuw proberen',
   'newTrip.coverRetryOnly': 'Omslag opnieuw proberen',
+  'newTrip.peopleOpen': 'Personen openen',
+  'newTrip.createdBodyPeople':
+    'Controleer op het scherm Personen wie is toegevoegd.',
+  'newTrip.peopleAdding': 'Personen toevoegen · {done} van {total}',
+  'newTrip.peopleAddingOne': 'Personen toevoegen',
+  'newTrip.peopleAddingStarted': {
+    one: '{count} persoon toevoegen',
+    other: '{count} personen toevoegen',
+  },
+  'newTrip.peopleAddingDone': 'Klaar met personen toevoegen',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Acties voor {title}',

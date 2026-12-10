@@ -586,6 +586,16 @@ const messages = {
   'newTrip.peopleContinue': 'Devam',
   'newTrip.peopleRetry': 'Tekrar dene',
   'newTrip.coverRetryOnly': 'Kapağı tekrar dene',
+  'newTrip.peopleOpen': 'Kişiler’i aç',
+  'newTrip.createdBodyPeople':
+    'Kimlerin eklendiğini Kişiler ekranından kontrol edin.',
+  'newTrip.peopleAdding': 'Kişiler ekleniyor · {done}/{total}',
+  'newTrip.peopleAddingOne': 'Kişiler ekleniyor',
+  'newTrip.peopleAddingStarted': {
+    one: '{count} kişi ekleniyor',
+    other: '{count} kişi ekleniyor',
+  },
+  'newTrip.peopleAddingDone': 'Kişileri ekleme tamamlandı',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': '{title} için işlemler',

@@ -556,6 +556,15 @@ const messages = {
   'newTrip.peopleContinue': 'Tiếp tục',
   'newTrip.peopleRetry': 'Thử lại',
   'newTrip.coverRetryOnly': 'Thử lại ảnh bìa',
+  'newTrip.peopleOpen': 'Mở Người tham gia',
+  'newTrip.createdBodyPeople':
+    'Hãy kiểm tra ai đã được thêm ở màn hình Người tham gia.',
+  'newTrip.peopleAdding': 'Đang thêm người · {done}/{total}',
+  'newTrip.peopleAddingOne': 'Đang thêm người',
+  'newTrip.peopleAddingStarted': {
+    other: 'Đang thêm {count} người',
+  },
+  'newTrip.peopleAddingDone': 'Đã thêm xong người tham gia',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Thao tác cho {title}',
