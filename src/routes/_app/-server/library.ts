@@ -853,6 +853,7 @@ export const loadCollectionDetail = createServerFn({ method: 'GET' })
         id: row.id,
         name: row.name,
         colour: row.colour,
+        sortOrder: row.sortOrder,
         placeCount: labelCounts.get(row.id) ?? 0,
       })),
       collection: {
