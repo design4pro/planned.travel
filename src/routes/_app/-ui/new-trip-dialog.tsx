@@ -25,6 +25,7 @@ import {
 } from '#/components/ui'
 import { messageOf } from '#/components/modules/shared'
 import { useLocale, useTranslate } from '#/lib/i18n'
+import { canInviteToWorkspace } from '#/lib/people-roles'
 import { createTripFn } from '../-server/trip-lifecycle'
 import { attachCover, coverFailureMessage } from './trip-cover-upload'
 import {
@@ -334,7 +335,7 @@ export function NewTripDialog({
                   <TripPeopleField
                     value={people}
                     onChange={setPeople}
-                    canInvite={shell.role !== 'member'}
+                    canInvite={canInviteToWorkspace(shell.role)}
                   />
                 </fieldset>
               </>

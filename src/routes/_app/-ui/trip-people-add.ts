@@ -9,8 +9,7 @@
  */
 import { addTripMemberFn } from '../trips/$tripId/-server/people'
 
-/** A role a trip can start a person with. Never owner: that is the creator's. */
-export type StartingRole = 'editor' | 'viewer'
+import type { StartingRole } from '#/lib/people-roles'
 
 export interface ChosenPerson {
   readonly userId: string
