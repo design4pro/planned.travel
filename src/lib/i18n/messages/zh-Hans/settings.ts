@@ -751,6 +751,73 @@ const messages = {
   'taxonomy.colourInvalid': '请输入十六进制颜色，例如#3b82f6。',
   'taxonomy.categoryRemoved':
     '此分类已删除。请选择其他分类或将地点保持未分类。',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': '使用手册',
+  'help.eyebrow': '使用手册',
+  'help.title': '如何使用 planned.travel',
+  'help.description': '用简单的话说明各个页面如何配合。',
+  'help.search.label': '按标题查找文章',
+  'help.search.placeholder': '按标题搜索',
+  'help.search.count': { other: '{count} 篇文章' },
+  'help.search.clear': '清除搜索',
+  'help.empty.title': '没有匹配的内容',
+  'help.empty.body': '换个更短的词试试，或清除搜索查看全部文章。',
+  'help.contents': '目录',
+  'help.contents.label': '使用手册目录',
+  'help.next': '下一篇：{title}',
+  'help.anchor.copy': '复制“{section}”的链接',
+  'help.anchor.copied': '链接已复制',
+  'help.anchor.failed': '没能复制链接。地址栏现在指向这一节。',
+  'help.notFound.title': '这篇文章不存在',
+  'help.notFound.body': '链接可能已过期或输错了。使用手册里有最新的文章列表。',
+  'help.notFound.back': '返回使用手册',
+  'help.error': '使用手册没能加载',
+  'help.article.getting-started.title': '新手入门',
+  'help.article.getting-started.summary':
+    '你的工作区、第一次行程，以及各项功能在哪里。',
+  'help.article.getting-started.intro':
+    'planned.travel 把一次行程集中在一处：日程、预订、行李和开销。',
+  'help.article.getting-started.workspace.heading': '你的工作区和行程',
+  'help.article.getting-started.workspace.body':
+    '你规划的一切都放在工作区里，每个行程只属于一个工作区。新行程在更改可见范围之前，只有行程成员能看到。',
+  'help.article.getting-started.workspace.switch':
+    '你一次在一个工作区里操作。账号菜单列出了你加入的工作区，你可以在它们之间切换，或新建一个。',
+  'help.article.getting-started.trip.heading': '开始一次行程',
+  'help.article.getting-started.trip.open.title': '打开你的行程',
+  'help.article.getting-started.trip.open.detail':
+    '在导航中选择“我的行程”，再选择“全部行程”。如果你还没有行程，首个页面会引导你开始一个。',
+  'help.article.getting-started.trip.new.title': '选择“新建行程”',
+  'help.article.getting-started.trip.new.detail':
+    '给行程起个名字。只需要这一项：目的地、日期和预算货币都可以以后再填。',
+  'help.article.getting-started.trip.create.title': '创建行程',
+  'help.article.getting-started.trip.create.detail':
+    '选择“创建行程”。如果填了日期，系统会据此生成按天的规划。',
+  'help.article.getting-started.trip.undated.title': '还没定日期？',
+  'help.article.getting-started.trip.undated.body':
+    '没有日期的行程同样有按序号排列的天数，所以不必先预订任何东西就能开始规划。',
+  'help.article.getting-started.around.heading': '熟悉界面',
+  'help.article.getting-started.around.body':
+    '导航中始终有四个板块，宽屏时在顶部，手机上在底部：',
+  'help.article.getting-started.around.trips':
+    '我的行程：即将出发的行程，以及你正在规划的所有行程。',
+  'help.article.getting-started.around.vacay':
+    '休假：你外出的日子，与其他人的日子对照查看。',
+  'help.article.getting-started.around.atlas':
+    '世界地图：标出你去过的国家和地区。',
+  'help.article.getting-started.around.journey':
+    '旅行日志：根据你的行程生成的旅行记录。',
+  'help.article.getting-started.around.tabs':
+    '进入行程后，有这些标签页：规划、交通、预订、清单、花费、文件和协作。',
+  'help.article.getting-started.around.menu':
+    '点击头像打开账号菜单，里面有“设置”、“方案与账单”和这本使用手册。',
+  'help.article.getting-started.next.heading': '接下来看什么',
+  'help.article.getting-started.next.trips.label': '你的行程',
+  'help.article.getting-started.next.trips.description':
+    '查看所有行程，或开始一个新的。',
+  'help.article.getting-started.next.settings.label': '设置',
+  'help.article.getting-started.next.settings.description':
+    '你的个人资料、语言、外观和通知。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

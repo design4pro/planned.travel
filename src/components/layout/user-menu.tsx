@@ -3,6 +3,7 @@ import { clearBrowserSuppression } from '#/lib/mascot-suppression'
 import { useId, useRef, useState } from 'react'
 import { Link, useRouter } from '@tanstack/react-router'
 import {
+  BookOpen,
   ChevronDown,
   CreditCard,
   LogOut,
@@ -41,7 +42,7 @@ function AccountDestination({
   children,
 }: {
   disabled: boolean
-  to: '/settings' | '/settings/billing' | '/admin' | '/console'
+  to: '/settings' | '/settings/billing' | '/help' | '/admin' | '/console'
   children: ReactNode
 }) {
   return (
@@ -158,6 +159,10 @@ export function UserMenu({ session }: { session: ShellSession }) {
           >
             <CreditCard aria-hidden className="size-4 text-ink-4" />
             {t('shell.account.billing')}
+          </AccountDestination>
+          <AccountDestination disabled={switchingWorkspace} to="/help">
+            <BookOpen aria-hidden className="size-4 text-ink-4" />
+            {t('settings.help.menu')}
           </AccountDestination>
           {user.isAdmin ? (
             <AccountDestination disabled={switchingWorkspace} to="/admin">

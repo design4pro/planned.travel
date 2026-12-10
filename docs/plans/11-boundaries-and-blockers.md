@@ -366,18 +366,18 @@ with the bound stated), or **drop** (the capability is not sold).
 Each entry names the missing capability rather than a package name where the package is a choice
 rather than a fact, because naming a package invites installing it.
 
-| #   | Missing capability                          | Rows it blocks                         | Wave of the earliest | Fallback                      |
-| --- | ------------------------------------------- | -------------------------------------- | -------------------- | ----------------------------- |
-| 1   | Locale and message runtime                  | ACC-06                                 | 1                    | hand-roll a restricted subset |
-| 2   | Self-service identity-provider registration | ACC-01                                 | 1                    | drop                          |
-| 3   | Agent-protocol SDK                          | EXT-03                                 | excluded             | drop                          |
-| 4   | Offline storage and a background sync queue | ACC-08                                 | excluded             | drop                          |
-| 5   | Markdown renderer                           | TRP-09, EXT-04, COL-07, ADD-08, DOC-06 | 1                    | hand-roll a restricted subset |
-| 6   | Enrolment matrix-code encoder               | ACC-02                                 | 1                    | hand-roll a restricted subset |
-| 7   | Track and placemark file parsing            | MAP-02                                 | 2                    | hand-roll a restricted subset |
-| 8   | Mail-message parsing                        | BKG-03                                 | 4                    | hand-roll a restricted subset |
-| 9   | Document text extraction                    | BKG-03                                 | 4                    | defer                         |
-| 10  | Camera-format image decoding                | ADD-08                                 | 2                    | defer                         |
+| #   | Missing capability                          | Rows it blocks                 | Wave of the earliest | Fallback                      |
+| --- | ------------------------------------------- | ------------------------------ | -------------------- | ----------------------------- |
+| 1   | Locale and message runtime                  | ACC-06                         | 1                    | hand-roll a restricted subset |
+| 2   | Self-service identity-provider registration | ACC-01                         | 1                    | drop                          |
+| 3   | Agent-protocol SDK                          | EXT-03                         | excluded             | drop                          |
+| 4   | Offline storage and a background sync queue | ACC-08                         | excluded             | drop                          |
+| 5   | Markdown renderer                           | TRP-09, COL-07, ADD-08, DOC-06 | 1                    | hand-roll a restricted subset |
+| 6   | Enrolment matrix-code encoder               | ACC-02                         | 1                    | hand-roll a restricted subset |
+| 7   | Track and placemark file parsing            | MAP-02                         | 2                    | hand-roll a restricted subset |
+| 8   | Mail-message parsing                        | BKG-03                         | 4                    | hand-roll a restricted subset |
+| 9   | Document text extraction                    | BKG-03                         | 4                    | defer                         |
+| 10  | Camera-format image decoding                | ADD-08                         | 2                    | defer                         |
 
 #### 1. Locale and message runtime — ACC-06
 
@@ -458,7 +458,7 @@ that freeze, and the client-side database is absent outright.
 built — see the conflict-authority argument under ACC-08 in `11-S1`. ACC-07 is unaffected and stays
 in wave 1 as ordinary work.
 
-#### 5. Markdown renderer — TRP-09, EXT-04, COL-07, ADD-08, DOC-06
+#### 5. Markdown renderer — TRP-09, COL-07, ADD-08, DOC-06
 
 **Missing capability.** A CommonMark or GitHub-flavoured markdown parser, and the sanitiser that any
 such parser obliges when it passes raw HTML through. Neither is in the dependencies.
@@ -466,12 +466,14 @@ such parser obliges when it passes raw HTML through. Neither is in the dependenc
 **Verdict.** `SPEC` §3: stop and report, do not install.
 
 **Measured.** Nothing in `src/` renders markdown today; the only occurrence of the word is the
-`text/markdown` upload type in `src/server/fns/file-policy.ts`. Five rows want it: day notes
-(TRP-09, wave 1), the in-app help browser (EXT-04, wave 1), shared notes (COL-07, wave 2), journal
+`text/markdown` upload type in `src/server/fns/file-policy.ts`. Four rows want it: day notes
+(TRP-09, wave 1), shared notes (COL-07, wave 2), journal
 entries (ADD-08, wave 2) and the document export that renders those bodies (DOC-06, wave 2).
+The in-app handbook (EXT-04) is not one of them: its articles are typed blocks compiled with the app,
+so they need no renderer.
 
 **Fallback: hand-roll a restricted subset.** One implementation under `src/lib/`, owned by the
-earliest wave-1 stage that needs it and reused by the other four; a second implementation is a
+earliest wave-1 stage that needs it and reused by the other three; a second implementation is a
 defect, not a convenience. The subset: block level — paragraph, heading levels one to three,
 unordered and ordered list, fenced code, block quote, thematic break, and a simple pipe table;
 inline — emphasis, strong, code span, hard break, and a link whose scheme is checked against an

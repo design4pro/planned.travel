@@ -918,6 +918,81 @@ const messages = {
     'Inserisci un colore esadecimale, ad esempio #3b82f6.',
   'taxonomy.categoryRemoved':
     'Questa categoria è stata rimossa. Scegline un’altra o lascia il luogo senza categoria.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Manuale',
+  'help.eyebrow': 'Manuale',
+  'help.title': 'Usare planned.travel',
+  'help.description': 'Come si collegano le schermate, in parole semplici.',
+  'help.search.label': 'Trova un articolo dal titolo',
+  'help.search.placeholder': 'Cerca per titolo',
+  'help.search.count': {
+    one: '{count} articolo',
+    many: '{count} articoli',
+    other: '{count} articoli',
+  },
+  'help.search.clear': 'Cancella ricerca',
+  'help.empty.title': 'Nessun risultato',
+  'help.empty.body':
+    'Prova con una parola più corta, oppure cancella la ricerca per vedere tutti gli articoli.',
+  'help.contents': 'Indice',
+  'help.contents.label': 'Indice del manuale',
+  'help.next': 'Avanti: {title}',
+  'help.anchor.copy': 'Copia il link alla sezione {section}',
+  'help.anchor.copied': 'Link copiato',
+  'help.anchor.failed':
+    'Non è stato possibile copiare il link. La barra degli indirizzi ora punta a questa sezione.',
+  'help.notFound.title': 'Questo articolo non esiste',
+  'help.notFound.body':
+    'Il link potrebbe essere vecchio o scritto male. Il manuale ha l’elenco aggiornato.',
+  'help.notFound.back': 'Torna al manuale',
+  'help.error': 'Il manuale non si è caricato',
+  'help.article.getting-started.title': 'Primi passi',
+  'help.article.getting-started.summary':
+    'Il tuo spazio di lavoro, il primo viaggio e dove si trova ogni cosa.',
+  'help.article.getting-started.intro':
+    'planned.travel tiene un viaggio in un unico posto: le giornate, le prenotazioni, la valigia e i soldi.',
+  'help.article.getting-started.workspace.heading':
+    'Il tuo spazio di lavoro e i tuoi viaggi',
+  'help.article.getting-started.workspace.body':
+    'Tutto ciò che organizzi sta in uno spazio di lavoro, e ogni viaggio appartiene a uno solo. Un viaggio nuovo è visibile solo ai suoi membri finché non se ne cambia la visibilità.',
+  'help.article.getting-started.workspace.switch':
+    'Lavori in uno spazio di lavoro alla volta. Il menu dell’account elenca quelli di cui fai parte, così puoi passare da uno all’altro o crearne un altro.',
+  'help.article.getting-started.trip.heading': 'Cominciare un viaggio',
+  'help.article.getting-started.trip.open.title': 'Apri i tuoi viaggi',
+  'help.article.getting-started.trip.open.detail':
+    'Scegli I miei viaggi nella navigazione, poi Tutti i viaggi. Se non hai ancora viaggi, la prima schermata ti propone di cominciarne uno.',
+  'help.article.getting-started.trip.new.title': 'Scegli Nuovo viaggio',
+  'help.article.getting-started.trip.new.detail':
+    'Dai un nome al viaggio. Non serve altro: destinazione, date e valuta del budget possono aspettare.',
+  'help.article.getting-started.trip.create.title': 'Crea il viaggio',
+  'help.article.getting-started.trip.create.detail':
+    'Scegli Crea viaggio. Se hai inserito le date, da queste nasce il programma giorno per giorno.',
+  'help.article.getting-started.trip.undated.title': 'Ancora senza date?',
+  'help.article.getting-started.trip.undated.body':
+    'Un viaggio senza date ha comunque giornate numerate, quindi puoi cominciare a organizzarlo prima di prenotare qualsiasi cosa.',
+  'help.article.getting-started.around.heading': 'Orientarsi',
+  'help.article.getting-started.around.body':
+    'Quattro sezioni sono sempre nella navigazione, in alto su uno schermo largo e in basso sul telefono:',
+  'help.article.getting-started.around.trips':
+    'I miei viaggi: ciò che sta per arrivare e tutti i viaggi che stai organizzando.',
+  'help.article.getting-started.around.vacay':
+    'Vacanze: i giorni in cui sei via, a confronto con quelli di tutti gli altri.',
+  'help.article.getting-started.around.atlas':
+    'Mappa del mondo: una cartina dei Paesi in cui sei stato.',
+  'help.article.getting-started.around.journey':
+    'Diario: un diario di viaggio costruito a partire dai tuoi viaggi.',
+  'help.article.getting-started.around.tabs':
+    'Dentro un viaggio, le schede sono Programma, Spostamenti, Prenotazioni, Liste, Spese, File e Gruppo.',
+  'help.article.getting-started.around.menu':
+    'Il menu dell’account, dietro la tua foto, contiene Impostazioni, Piano e fatturazione e questo manuale.',
+  'help.article.getting-started.next.heading': 'Dove andare adesso',
+  'help.article.getting-started.next.trips.label': 'I tuoi viaggi',
+  'help.article.getting-started.next.trips.description':
+    'Guarda tutti i viaggi o cominciane uno nuovo.',
+  'help.article.getting-started.next.settings.label': 'Impostazioni',
+  'help.article.getting-started.next.settings.description':
+    'Profilo, lingua, aspetto e notifiche.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

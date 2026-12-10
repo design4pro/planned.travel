@@ -826,6 +826,78 @@ const messages = {
   'taxonomy.colourInvalid': '#3b82f6과 같은 16진수 색상을 입력하세요.',
   'taxonomy.categoryRemoved':
     '이 카테고리가 삭제되었습니다. 다른 카테고리를 선택하거나 장소를 미분류로 두세요.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': '핸드북',
+  'help.eyebrow': '핸드북',
+  'help.title': 'planned.travel 사용하기',
+  'help.description': '화면들이 어떻게 이어지는지 쉬운 말로 설명합니다.',
+  'help.search.label': '제목으로 글 찾기',
+  'help.search.placeholder': '제목으로 검색',
+  'help.search.count': {
+    other: '글 {count}개',
+  },
+  'help.search.clear': '검색 지우기',
+  'help.empty.title': '일치하는 글이 없습니다',
+  'help.empty.body':
+    '더 짧은 단어로 찾아보거나, 검색을 지워 모든 글을 확인하세요.',
+  'help.contents': '목차',
+  'help.contents.label': '핸드북 목차',
+  'help.next': '다음: {title}',
+  'help.anchor.copy': '{section} 링크 복사',
+  'help.anchor.copied': '링크를 복사했습니다',
+  'help.anchor.failed':
+    '링크를 복사하지 못했습니다. 이제 주소창이 이 섹션을 가리킵니다.',
+  'help.notFound.title': '존재하지 않는 글입니다',
+  'help.notFound.body':
+    '링크가 오래되었거나 잘못 입력되었을 수 있습니다. 최신 목록은 핸드북에 있습니다.',
+  'help.notFound.back': '핸드북으로 돌아가기',
+  'help.error': '핸드북을 불러오지 못했습니다',
+  'help.article.getting-started.title': '시작하기',
+  'help.article.getting-started.summary':
+    '워크스페이스, 첫 여행, 그리고 각 기능이 있는 곳.',
+  'help.article.getting-started.intro':
+    'planned.travel은 날짜별 일정, 예약, 짐, 돈까지 여행의 모든 것을 한곳에 모아 둡니다.',
+  'help.article.getting-started.workspace.heading': '워크스페이스와 여행',
+  'help.article.getting-started.workspace.body':
+    '계획하는 모든 것은 워크스페이스에 담기며, 각 여행은 정확히 하나의 워크스페이스에 속합니다. 새 여행은 공개 범위를 바꾸기 전까지 그 여행의 멤버만 볼 수 있습니다.',
+  'help.article.getting-started.workspace.switch':
+    '한 번에 하나의 워크스페이스에서 작업합니다. 계정 메뉴에 소속된 워크스페이스가 나열되므로, 서로 전환하거나 새로 만들 수 있습니다.',
+  'help.article.getting-started.trip.heading': '여행 시작하기',
+  'help.article.getting-started.trip.open.title': '여행 목록 열기',
+  'help.article.getting-started.trip.open.detail':
+    '내비게이션에서 ‘내 여행’을 선택한 다음 ‘전체 여행’을 선택하세요. 아직 여행이 없다면 첫 화면에서 바로 시작할 수 있습니다.',
+  'help.article.getting-started.trip.new.title': '‘새 여행’ 선택하기',
+  'help.article.getting-started.trip.new.detail':
+    '여행 이름을 정하세요. 그것만 있으면 됩니다. 목적지, 날짜, 예산 통화는 나중에 정해도 됩니다.',
+  'help.article.getting-started.trip.create.title': '여행 만들기',
+  'help.article.getting-started.trip.create.detail':
+    '‘여행 만들기’를 선택하세요. 날짜를 입력했다면 그 날짜로 하루하루의 일정이 만들어집니다.',
+  'help.article.getting-started.trip.undated.title': '아직 날짜가 없나요?',
+  'help.article.getting-started.trip.undated.body':
+    '날짜가 없는 여행에도 번호가 붙은 날이 있어, 아무것도 예약하기 전에 계획을 시작할 수 있습니다.',
+  'help.article.getting-started.around.heading': '화면 둘러보기',
+  'help.article.getting-started.around.body':
+    '내비게이션에는 항상 네 개의 섹션이 있습니다. 넓은 화면에서는 위쪽에, 휴대전화에서는 아래쪽에 표시됩니다.',
+  'help.article.getting-started.around.trips':
+    '내 여행: 다가오는 일정과 계획 중인 모든 여행.',
+  'help.article.getting-started.around.vacay':
+    '휴가: 내가 자리를 비우는 날을 다른 사람들의 일정과 비교해 보여 줍니다.',
+  'help.article.getting-started.around.atlas':
+    '아틀라스: 지금까지 다녀온 나라를 표시한 지도.',
+  'help.article.getting-started.around.journey':
+    '여행 일지: 내 여행으로 만드는 여행 기록.',
+  'help.article.getting-started.around.tabs':
+    '여행 안의 탭은 일정, 이동, 예약, 목록, 비용, 파일, 협업입니다.',
+  'help.article.getting-started.around.menu':
+    '프로필 사진을 누르면 열리는 계정 메뉴에는 ‘설정’, ‘플랜과 결제’, 그리고 이 핸드북이 있습니다.',
+  'help.article.getting-started.next.heading': '다음에 살펴볼 곳',
+  'help.article.getting-started.next.trips.label': '내 여행 목록',
+  'help.article.getting-started.next.trips.description':
+    '모든 여행을 보거나 새 여행을 시작하세요.',
+  'help.article.getting-started.next.settings.label': '설정',
+  'help.article.getting-started.next.settings.description':
+    '프로필, 언어, 화면, 알림.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
