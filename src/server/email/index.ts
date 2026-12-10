@@ -1,8 +1,10 @@
 /**
  * The transactional email templates, as React components.
  *
- * `src/server/auth/email.ts` is the only consumer: it owns the message union,
- * the subject lines and the analytics tags, and reaches in here for the bodies.
+ * `src/server/auth/email.ts` is the only consumer of this barrel: it owns the
+ * message union, the subject lines and the analytics tags, and reaches in here
+ * for the bodies. The workspace deletion mail is not re-exported here;
+ * `src/server/workspace-deletion/delivery.ts` imports it directly.
  * Nothing in this directory touches a Worker binding — product identity arrives
  * as an `EmailBrand` prop — so every template renders under plain Node in a test
  * and under the preview CLI without a running Worker.

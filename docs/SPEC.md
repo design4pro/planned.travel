@@ -113,7 +113,7 @@ Specifically:
 | Background work   | Queues + Cron Triggers                                                                                                                                                                                                                                                       |
 | Auth              | Better Auth on D1 (email+password, social, passkeys, TOTP)                                                                                                                                                                                                                   |
 | Billing           | Polar.sh (Checkout + Customer Portal + webhooks)                                                                                                                                                                                                                             |
-| Email             | Resend-compatible REST: `EMAIL_API_URL` var + `EMAIL_API_KEY` secret. Ten React Email templates in `src/server/email/templates/**`, the message contract and subject lines in `src/server/auth/email.ts`, delivery in `src/server/queue/handlers/email.ts`                   |
+| Email             | Resend-compatible REST: `EMAIL_API_URL` var + `EMAIL_API_KEY` secret. Eleven React Email templates in `src/server/email/templates/**`, the message contract and subject lines in `src/server/auth/email.ts`, delivery in `src/server/queue/handlers/email.ts`                |
 | Maps              | MapLibre GL + Protomaps `.pmtiles` from R2                                                                                                                                                                                                                                   |
 | Server state      | TanStack Query + Start server functions                                                                                                                                                                                                                                      |
 | Forms             | TanStack Form + Zod v4                                                                                                                                                                                                                                                       |
@@ -211,12 +211,16 @@ now reads `worker-configuration.d.ts` itself.
 Phase A rewrote the bodies as React components and left the transport untouched, so the pipeline
 now has three parts and one seam between each:
 
-1. **Ten templates** under `src/server/email/templates/`, one file each, all re-exported from
-   `src/server/email/index.ts`. Five carry the account lifecycle - `verify-email`,
-   `reset-password`, `email-changed`, `delete-account`, `organization-invitation` - and four are
-   phase A's billing set: `subscription-confirmed`, `plan-changed`, `payment-failed`,
-   `pack-purchased`. `passkey-changed` serves both account passkey notices (#1186). Nothing in that
-   directory touches a Worker binding; product identity arrives as an `EmailBrand` prop, which is what lets every template render under plain Node in a test.
+1. **Eleven templates** under `src/server/email/templates/`, one file each. Ten serve
+   `TransactionalEmailMessage` and are re-exported from `src/server/email/index.ts`. Five carry the
+   account lifecycle - `verify-email`, `reset-password`, `email-changed`, `delete-account`,
+   `organization-invitation` - and four are phase A's billing set: `subscription-confirmed`,
+   `plan-changed`, `payment-failed`, `pack-purchased`. `passkey-changed` serves both account
+   passkey notices (#1186). The eleventh, `workspace-deleted`, carries the workspace deletion
+   receipt and refusal notice; `src/server/workspace-deletion/delivery.ts` imports it directly,
+   renders it and enqueues it without `queueAuthEmail()`. Nothing in that directory touches a
+   Worker binding; product identity arrives as an `EmailBrand` prop, which is what lets every
+   template render under plain Node in a test.
 2. **`renderEmailBody()`** in `src/server/email/render.ts` turns one element into
    `{ html, text }`. Both halves come from `@react-email/components`, which re-exports
    `@react-email/render`'s `render()` and `toPlainText()`; nothing imports the `react-email` CLI,
@@ -229,7 +233,8 @@ now has three parts and one seam between each:
    pulls `prettier/standalone`, `prettier/plugins/html` and `html-to-text`, about 540 kB that would
    otherwise land on the cold start of every authenticated request, because this module is
    reachable from Better Auth.
-3. **`src/server/auth/email.ts`** owns the message union, the subject lines and the analytics tags,
+3. **`src/server/auth/email.ts`** owns the message union, the subject lines and the analytics tags
+   (the workspace deletion mail takes its subject from the catalogue in its own delivery module),
    and `src/server/queue/handlers/email.ts` POSTs the rendered message to the Resend-compatible
    endpoint named by `EMAIL_API_URL` using the `EMAIL_API_KEY` secret, with an idempotency key.
    The handler fails loudly when the key is unset.
@@ -961,7 +966,7 @@ Rules:
   `requirePermission` the console uses and reaches data through `server/catalog`; it never grows
   a second authorisation path or a second query layer.
 - Transactional mail is three directories, not one, and §3 describes the seams between them.
-  `server/email` holds the ten templates and `renderEmailBody()`; it touches no Worker binding
+  `server/email` holds the eleven templates and `renderEmailBody()`; it touches no Worker binding
   and takes product identity as a prop, which is what lets it render under plain Node in a test.
   `server/auth/email.ts` owns the message union, the subject lines and the analytics tags.
   `server/queue/handlers/email.ts` delivers. A template that imports a binding, or an `auth/`
