@@ -41,6 +41,8 @@ export function drawsRoadLine(mode: RoutingMode): boolean {
 export interface SegmentStop {
   readonly lat: number | null
   readonly lng: number | null
+  /** How the traveller arrives here. */
+  readonly transportMode?: string | null
 }
 
 export interface DaySegment<Stop extends SegmentStop> {
@@ -83,9 +85,17 @@ export function daySegments<Stop extends SegmentStop>(
 }
 
 export function segmentsSignature(
-  segments: ReadonlyArray<{ readonly key: string }>,
+  segments: ReadonlyArray<{
+    readonly key: string
+    readonly arrival: SegmentStop
+  }>,
 ): string {
-  return segments.map((segment) => segment.key).join('|')
+  return segments
+    .map(
+      ({ key, arrival }) =>
+        `${key}@${routingModeFor(arrival.transportMode) ?? 'none'}`,
+    )
+    .join('|')
 }
 
 /** What HERE answered for one segment, as returned. */

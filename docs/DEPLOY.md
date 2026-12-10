@@ -1903,6 +1903,9 @@ the ceiling below counts and refuses both together: size the number for the sum.
 holds `HERE_API_KEY`, after reading the Base Plan terms that apply to it. Every plan's
 `routing_requests_per_month` allowance is 0 in `PLAN_RATE_CEILINGS`, so no routed call is made
 until those figures are agreed and changed in code; the day map shows straight-line distances.
+**Before raising it**, the product terms must reference HERE's supplier notices, End User License
+Terms and Privacy Policy, and the privacy notice must name HERE as a recipient of route
+coordinates (ADR 0019, "Personal data reaching HERE").
 
 Two layers decide whether a search reaches HERE, and an operator sets only one of them.
 

@@ -149,6 +149,7 @@ function rowIndexOf(payload: PlanBoardPayload): Map<string, PlannerRow> {
         duration: formatDuration(stop.durationMinutes ?? place.durationMinutes),
         note: stop.notes,
         reservationStatus: stop.reservationStatus,
+        transportMode: stop.transportMode,
         dayNumber: day.dayNumber,
       })
     }

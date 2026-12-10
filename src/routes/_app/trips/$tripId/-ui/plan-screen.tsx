@@ -562,15 +562,18 @@ export function PlanScreen({
   // Counts this reader's own landed moves: each one asks for the open day's road times again.
   // Somebody else's move arriving live does not (ADR 0019).
   const [ownMoves, setOwnMoves] = React.useState(0)
-  const dayRouting = useDayRouting(payload.tripId, selection.dayId, ownMoves)
-  const segmentPills = React.useMemo(() => {
-    const day = model.days.find((entry) => entry.dayId === selection.dayId)
-    return day === undefined ? [] : segmentPillsOf(day, dayRouting)
-  }, [model.days, selection.dayId, dayRouting])
+  const { openedDayId } = selection
+  const dayRouting = useDayRouting(payload.tripId, openedDayId, ownMoves)
+  const openedDay = model.days.find((entry) => entry.dayId === openedDayId)
+  const segmentPills = React.useMemo(
+    () =>
+      openedDay === undefined ? [] : segmentPillsOf(openedDay, dayRouting),
+    [openedDay, dayRouting],
+  )
   const routedOnScreen = segmentPills.some((pill) => pill.routed !== null)
   const drawnRoutes = React.useMemo(
-    () => withRoadLines(routeDays, activeDayNumber, segmentPills),
-    [routeDays, activeDayNumber, segmentPills],
+    () => withRoadLines(routeDays, openedDay?.dayNumber ?? null, segmentPills),
+    [routeDays, openedDay, segmentPills],
   )
 
   const placeOfItem = React.useCallback(
@@ -1238,11 +1241,15 @@ export function PlanScreen({
               : t('trips.plan.place.toast.updated'),
           closeOnLanded: true,
           refreshCategoriesOnFailure: values.categoryId !== '',
-          reroute: true,
+          // A new place or a moved pin changes the day's segments; a rename or a rating does not.
+          reroute:
+            editing === null ||
+            placeById.get(editing)?.lat !== values.lat ||
+            placeById.get(editing)?.lng !== values.lng,
         },
       )
     },
-    [dialog, payload.tripId, runWrite, t],
+    [dialog, payload.tripId, placeById, runWrite, t],
   )
 
   const submitTiming = React.useCallback(
@@ -1267,7 +1274,8 @@ export function PlanScreen({
           fallback: t('trips.plan.stop.error.saveTimes'),
           success: t('trips.plan.stop.toast.timesSaved'),
           closeOnLanded: true,
-          reroute: true,
+          // A new start time can reorder the day; notes and a reservation status cannot.
+          reroute: values.startTime !== dialog.draft.startTime,
         },
       )
     },

@@ -7,6 +7,7 @@ import { RateCeilingError } from '#/server/metering/rate'
 import {
   ROUTING_CACHE_MAX_TTL_SECONDS,
   routeBetween,
+  routeSegments,
   routingCacheKey,
 } from '../route'
 
@@ -168,5 +169,33 @@ describe('routingCacheKey', () => {
     expect(routingCacheKey({ ...owner, userId: 'user-b' }, LISBON)).not.toBe(
       key,
     )
+  })
+})
+
+describe('a whole day at once', () => {
+  const BACK: RoutingQuery = { ...LISBON, from: LISBON.to, to: LISBON.from }
+  const WALK: RoutingQuery = { ...LISBON, mode: 'pedestrian' }
+
+  it('writes the tally once however many segments it buys', async () => {
+    const { runtime } = setup()
+    const put = vi.spyOn(runtime.counters, 'put')
+    const routes = await routeSegments(runtime, [LISBON, BACK, WALK])
+    expect(routes.every((route) => route !== null)).toBe(true)
+    expect(put).toHaveBeenCalledTimes(1)
+    expect(put.mock.calls[0][1]).toBe('3')
+  })
+
+  it('stops at the allowance and still shows what was cached further along', async () => {
+    const { runtime, route } = setup()
+    await routeBetween(runtime, WALK)
+    route.mockClear()
+    // One unit was spent on the walk, so a ceiling of two leaves one.
+    const routes = await routeSegments({ ...runtime, ceiling: 2 }, [
+      LISBON,
+      BACK,
+      WALK,
+    ])
+    expect(routes.map((entry) => entry !== null)).toEqual([true, false, true])
+    expect(route).toHaveBeenCalledTimes(1)
   })
 })

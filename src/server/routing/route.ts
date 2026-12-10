@@ -28,7 +28,12 @@ import { z } from 'zod'
 import { isInJapan } from '#/lib/geo/japan'
 import { storableLifetimeSeconds } from '#/lib/http-cache'
 import { callProvider } from '#/server/metering/outbound'
-import { RateCeilingError, spendRateUnit } from '#/server/metering/rate'
+import { ProviderBlockedError } from '#/server/metering/errors'
+import {
+  RateCeilingError,
+  spendRateUnit,
+  spendRateUnits,
+} from '#/server/metering/rate'
 
 import type { CachingHeaders } from '#/lib/http-cache'
 import type { LngLat } from '#/lib/map/bounds'
@@ -152,6 +157,16 @@ async function cached(
   }
 }
 
+function meterOf(runtime: RoutingRuntime) {
+  return {
+    metric: 'routing_requests_per_month',
+    organizationId: runtime.organizationId,
+    ceiling: runtime.ceiling,
+    now: runtime.now,
+    logger: runtime.logger,
+  } as const
+}
+
 /**
  * The road route between two points, for the member the runtime was built for.
  *
@@ -163,6 +178,9 @@ async function cached(
 export async function routeBetween(
   runtime: RoutingRuntime,
   query: RoutingQuery,
+  /** How one call is paid for; {@link routeSegments} reserves for a whole day at once. */
+  spend: () => Promise<unknown> = () =>
+    spendRateUnit(runtime.counters, meterOf(runtime)),
 ): Promise<Route> {
   if (runtime.ceiling <= 0) {
     throw new RateCeilingError('routing_requests_per_month', runtime.ceiling, 0)
@@ -196,13 +214,7 @@ export async function routeBetween(
     () => client.route(query),
     undefined,
     async () => {
-      await spendRateUnit(runtime.counters, {
-        metric: 'routing_requests_per_month',
-        organizationId: runtime.organizationId,
-        ceiling: runtime.ceiling,
-        now: runtime.now,
-        logger: runtime.logger,
-      })
+      await spend()
     },
   )
 
@@ -219,4 +231,78 @@ export async function routeBetween(
     }
   }
   return route
+}
+
+/** A refusal about this pair alone, so the next one may still be routed. */
+function isAboutThisSegment(cause: unknown): boolean {
+  return (
+    cause instanceof RoutingProviderError &&
+    (cause.reason === 'excluded-region' ||
+      cause.reason === 'unroutable' ||
+      cause.status === 400)
+  )
+}
+
+/**
+ * A day's segments at once, `null` for each one there is no routed answer for.
+ *
+ * Cached answers are read first and cost nothing, so they are kept whatever happens to the rest.
+ * The misses are paid for with **one** reservation: a key store takes about one write per key per
+ * second, so spending segment by segment would drop most of the tally. Once the allowance, the
+ * operator's gate or the provider itself refuses, nothing further is sent.
+ */
+export async function routeSegments(
+  runtime: RoutingRuntime,
+  queries: ReadonlyArray<RoutingQuery>,
+): Promise<Array<Route | null>> {
+  if (runtime.ceiling <= 0) return queries.map(() => null)
+
+  const routes = await Promise.all(
+    queries.map((query) => cached(runtime, routingCacheKey(runtime, query))),
+  )
+  const misses = routes.flatMap((route, index) =>
+    route === null ? [index] : [],
+  )
+  const wanted = misses.filter(
+    (index) =>
+      ![queries[index].from, queries[index].to].some(([lng, lat]) =>
+        isInJapan({ lat, lng }),
+      ),
+  )
+
+  let granted: Promise<number> | null = null
+  let used = 0
+  const spend = async (): Promise<void> => {
+    granted ??= spendRateUnits(
+      runtime.counters,
+      meterOf(runtime),
+      wanted.length,
+    )
+    const units = await granted
+    if (used >= units) {
+      throw new RateCeilingError(
+        'routing_requests_per_month',
+        runtime.ceiling,
+        runtime.ceiling,
+      )
+    }
+    used += 1
+  }
+
+  for (const index of wanted) {
+    try {
+      routes[index] = await routeBetween(runtime, queries[index], spend)
+    } catch (cause) {
+      if (isAboutThisSegment(cause)) continue
+      if (
+        cause instanceof RoutingProviderError ||
+        cause instanceof RateCeilingError ||
+        cause instanceof ProviderBlockedError
+      ) {
+        break
+      }
+      throw cause
+    }
+  }
+  return routes
 }

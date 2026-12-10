@@ -21,16 +21,9 @@ import {
   segmentsSignature,
 } from '#/lib/map/segments'
 import { resolveLimitsFromRow } from '#/server/billing/limits'
-import { ProviderBlockedError } from '#/server/metering/errors'
-import { RateCeilingError } from '#/server/metering/rate'
-import {
-  getSubscription,
-  listDayAssignments,
-  requireTrip,
-  requireTripDay,
-} from '#/server/repos'
+import { getSubscription, requireTrip, requireTripDay } from '#/server/repos'
 import { routingRuntime } from '#/server/routing/bindings'
-import { RoutingProviderError, routeBetween } from '#/server/routing/route'
+import { routeSegments } from '#/server/routing/route'
 import { appScope } from '../../../-server/context'
 import { planBoard } from '../-ui/plan-board'
 import { readDayNotes } from './day-notes'
@@ -72,11 +65,10 @@ export async function loadDayRouting(
   // No allowance, nothing to read the day for.
   if (ceiling <= 0) return { dayId: day.id, signature: '', segments: [] }
 
-  const [payload, notes, transports, assignments] = await Promise.all([
+  const [payload, notes, transports] = await Promise.all([
     readPlanBoard(scope, trip.id),
     readDayNotes(scope, trip.id),
     readPlanTransports(scope, trip.id),
-    listDayAssignments(scope, day.id),
   ])
   const board = planBoard(payload, notes, transports)
   const items =
@@ -87,47 +79,25 @@ export async function loadDayRouting(
   const segments = daySegments(
     dayStopStretches(items) as ReadonlyArray<ReadonlyArray<PlannerRow>>,
   )
-  const modeOf = new Map(
-    assignments.map((row) => [row.id, row.transportMode] as const),
-  )
 
   const runtime = ports.routing({
     organizationId: scope.ctx.organizationId,
     userId: scope.ctx.userId,
     ceiling,
   })
-  const routed: Array<RoutedSegment> = []
-  // One at a time: the allowance is a read-modify-write tally, which parallel spends would undercount.
-  for (const segment of segments.slice(0, DAY_ROUTING_MAX_SEGMENTS)) {
-    const mode = routingModeFor(modeOf.get(segment.arrival.assignmentId ?? ''))
-    if (mode === null) continue
-    try {
-      const route = await routeBetween(runtime, {
-        mode,
-        from: segment.from,
-        to: segment.to,
-      })
-      routed.push({ key: segment.key, mode, ...route })
-    } catch (cause) {
-      // These say something about this segment alone, so the next one may still be routed.
-      if (
-        cause instanceof RoutingProviderError &&
-        (cause.reason === 'excluded-region' || cause.reason === 'unroutable')
-      ) {
-        continue
-      }
-      // A cached segment further along is still free, but a provider that is down would cost ten
-      // seconds a segment, and a spent or blocked allowance refuses every one: stop here.
-      if (
-        cause instanceof RoutingProviderError ||
-        cause instanceof RateCeilingError ||
-        cause instanceof ProviderBlockedError
-      ) {
-        break
-      }
-      throw cause
-    }
-  }
+  const asked = segments
+    .slice(0, DAY_ROUTING_MAX_SEGMENTS)
+    .flatMap((segment) => {
+      const mode = routingModeFor(segment.arrival.transportMode)
+      return mode === null
+        ? []
+        : [{ key: segment.key, mode, from: segment.from, to: segment.to }]
+    })
+  const routes = await routeSegments(runtime, asked)
+  const routed = asked.flatMap(({ key, mode }, index): Array<RoutedSegment> => {
+    const route = routes[index]
+    return route === null ? [] : [{ key, mode, ...route }]
+  })
 
   return {
     dayId: day.id,
