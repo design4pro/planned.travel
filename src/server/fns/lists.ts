@@ -26,11 +26,10 @@ import {
   deleteList,
   deleteListCategory,
   deleteListItem,
-  listTemplateItems,
+  listTemplateSummaries,
   listTripCategories,
   listTripLists,
   NotFoundError,
-  listTemplates,
   renameListCategory,
   reorderListCategories,
   reorderListItems,
@@ -619,23 +618,17 @@ export const loadListTemplatesFn = createServerFn({ method: 'GET' })
     const scope = await appScope()
     await requireTrip(scope, data.tripId)
 
-    const templates = await listTemplates(scope)
-    const items = await Promise.all(
-      templates.map((template) => listTemplateItems(scope, template.id)),
-    )
+    const summaries = await listTemplateSummaries(scope)
 
-    return templates.map((template, index) => {
-      const rows = items[index] ?? []
-      return {
-        id: template.id,
-        name: template.name,
-        kind: template.kind,
-        description: template.description,
-        itemCount: rows.length,
-        sample: rows.slice(0, 4).map((row) => row.name),
-        canDelete: canDeleteTemplate(scope, template),
-      }
-    })
+    return summaries.map(({ template, itemCount, sample }) => ({
+      id: template.id,
+      name: template.name,
+      kind: template.kind,
+      description: template.description,
+      itemCount,
+      sample,
+      canDelete: canDeleteTemplate(scope, template),
+    }))
   })
 
 export const applyListTemplateFn = createServerFn({ method: 'POST' })

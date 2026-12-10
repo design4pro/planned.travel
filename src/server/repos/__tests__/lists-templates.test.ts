@@ -22,12 +22,14 @@ import {
   deleteTemplate,
   listPackingCategories,
   listTemplateItems,
+  listTemplateSummaries,
   listTemplates,
   renameTemplate,
   replaceTemplate,
   MAX_TEMPLATES_PER_WORKSPACE,
   MAX_TEMPLATE_ITEMS,
   TemplateLimitError,
+  packingTemplateItemsRepository,
 } from '../lists'
 import { packingItems } from '#/server/db/schema'
 import { createTrip } from '../trips'
@@ -685,5 +687,103 @@ describe('renaming a template', () => {
     )
 
     expect(error).toBeInstanceOf(NotFoundError)
+  })
+})
+
+describe('reading the template library', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+
+  beforeEach(async () => {
+    harness = await createHarness()
+    tenant = await harness.seedTenant('library')
+  })
+
+  it('reads 100 templates of 500 items in two statements, four sample rows each', async () => {
+    const items = itemsNamed(MAX_TEMPLATE_ITEMS)
+    for (let index = 0; index < MAX_TEMPLATES_PER_WORKSPACE; index++) {
+      await createTemplate(tenant.scope, {
+        name: `Template ${String(index).padStart(3, '0')}`,
+        items,
+      })
+    }
+    harness.statements.length = 0
+
+    const summaries = await listTemplateSummaries(tenant.scope)
+
+    expect(harness.statements).toHaveLength(2)
+    expect(summaries).toHaveLength(MAX_TEMPLATES_PER_WORKSPACE)
+    for (const summary of summaries) {
+      expect(summary.itemCount).toBe(MAX_TEMPLATE_ITEMS)
+      expect(summary.sample).toEqual([
+        'Item 0000',
+        'Item 0001',
+        'Item 0002',
+        'Item 0003',
+      ])
+    }
+  }, 60_000)
+
+  it('lists templates by name, each with its count and first items in list order', async () => {
+    const small = await createTemplate(tenant.scope, {
+      name: 'Zoo',
+      items: [{ name: 'Hat' }, { name: 'Water' }],
+    })
+    const empty = await createTemplate(tenant.scope, { name: 'Empty' })
+    const reordered = await createTemplate(tenant.scope, {
+      name: 'Beach',
+      items: [
+        { name: 'Fifth', sortOrder: 9 },
+        { name: 'Second', sortOrder: 2 },
+        { name: 'First', sortOrder: 1 },
+        { name: 'Fourth', sortOrder: 4 },
+        { name: 'Third', sortOrder: 3 },
+      ],
+    })
+
+    expect(await listTemplateSummaries(tenant.scope)).toEqual([
+      {
+        template: reordered,
+        itemCount: 5,
+        sample: ['First', 'Second', 'Third', 'Fourth'],
+      },
+      { template: empty, itemCount: 0, sample: [] },
+      { template: small, itemCount: 2, sample: ['Hat', 'Water'] },
+    ])
+  })
+
+  it('breaks a tie in sort order the way the item read does', async () => {
+    const template = await createTemplate(tenant.scope, {
+      name: 'Ties',
+      items: itemsNamed(6).map((item) => ({ ...item, sortOrder: 0 })),
+    })
+    const stored = await listTemplateItems(tenant.scope, template.id)
+
+    const [summary] = await listTemplateSummaries(tenant.scope)
+
+    expect(summary?.sample).toEqual(stored.slice(0, 4).map((row) => row.name))
+  })
+
+  it('reads nothing of another workspace', async () => {
+    const mine = await createTemplate(tenant.scope, {
+      name: 'Mine',
+      items: [{ name: 'Tent' }],
+    })
+    const other = await harness.seedTenant('library-other')
+    await createTemplate(other.scope, { name: 'Theirs', items: itemsNamed(7) })
+    // A foreign item row pointing at this workspace's template must not be counted or shown.
+    await packingTemplateItemsRepository.insert(other.scope, {
+      templateId: mine.id,
+      name: 'Intruder',
+      sortOrder: -1,
+    })
+
+    expect(await listTemplateSummaries(tenant.scope)).toEqual([
+      { template: mine, itemCount: 1, sample: ['Tent'] },
+    ])
+  })
+
+  it('answers an empty library', async () => {
+    expect(await listTemplateSummaries(tenant.scope)).toEqual([])
   })
 })

@@ -20,6 +20,7 @@ import {
   inArray,
   isNotNull,
   isNull,
+  lte,
   ne,
   sql,
   sum,
@@ -1102,6 +1103,67 @@ export async function listTemplates(
   return packingTemplatesRepository.findMany(scope, {
     orderBy: [asc(packingTemplates.name)],
   })
+}
+
+/** How many item names the template library shows under each template. */
+export const TEMPLATE_SAMPLE_SIZE = 4
+
+export interface TemplateSummary {
+  readonly template: PackingTemplate
+  readonly itemCount: number
+  /** The first {@link TEMPLATE_SAMPLE_SIZE} item names, in the order the template lists them. */
+  readonly sample: ReadonlyArray<string>
+}
+
+/**
+ * What the template library shows: every template by name, with its item count and first few
+ * items. Two statements however many templates there are; the database ranks the items and sends
+ * back only the sample rows, each carrying its template's total.
+ */
+export async function listTemplateSummaries(
+  scope: TenantScope,
+): Promise<Array<TemplateSummary>> {
+  const ranked = scope.db
+    .select({
+      templateId: packingTemplateItems.templateId,
+      name: packingTemplateItems.name,
+      position:
+        sql<number>`row_number() over (partition by ${packingTemplateItems.templateId} order by ${packingTemplateItems.sortOrder}, ${packingTemplateItems.id})`.as(
+          'position',
+        ),
+      total:
+        sql<number>`count(*) over (partition by ${packingTemplateItems.templateId})`.as(
+          'total',
+        ),
+    })
+    .from(packingTemplateItems)
+    .where(tenantFilter(scope, packingTemplateItems))
+    .as('ranked')
+
+  const [templates, rows] = await Promise.all([
+    listTemplates(scope),
+    scope.db
+      .select()
+      .from(ranked)
+      .where(lte(ranked.position, TEMPLATE_SAMPLE_SIZE))
+      .orderBy(asc(ranked.templateId), asc(ranked.position)),
+  ])
+
+  const byTemplate = new Map<string, { total: number; sample: Array<string> }>()
+  for (const row of rows) {
+    const entry = byTemplate.get(row.templateId)
+    if (entry) {
+      entry.sample.push(row.name)
+    } else {
+      byTemplate.set(row.templateId, { total: row.total, sample: [row.name] })
+    }
+  }
+
+  return templates.map((template) => ({
+    template,
+    itemCount: byTemplate.get(template.id)?.total ?? 0,
+    sample: byTemplate.get(template.id)?.sample ?? [],
+  }))
 }
 
 export async function listTemplateItems(
