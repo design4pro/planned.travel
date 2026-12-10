@@ -66,6 +66,10 @@ Multi-tenant SaaS travel planner on Cloudflare Workers (TanStack Start + React 1
 - Stop and ask only for the developer's-call list in `docs/agents/spec-implementation.md`: promotion to `main`, deleting data or writing to production, new dependencies, product decisions.
 </important>
 
+<important if="you are opening a pull request">
+- Base `develop`. Bind it, turn on Auto-fix and auto-merge (method `merge`), and run a merge watcher; see "Merging" and "Waiting for a merge" in `docs/agents/spec-implementation.md`.
+</important>
+
 <important if="you are changing PRs or issues, labels, or running gh commands">
 - `gh` here is below 2.82.1: use `gh api` REST for labels, titles, bodies and assignees, not `gh pr edit` / `gh issue edit`. See `docs/agents/issue-tracker.md`; labels in `docs/agents/triage-labels.md`.
 - Commits: Conventional Commits, in English. Merge only into `develop`.
