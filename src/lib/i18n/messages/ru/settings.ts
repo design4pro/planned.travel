@@ -1006,6 +1006,62 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Настройки',
   'help.article.getting-started.next.settings.description':
     'Ваш профиль, язык, оформление и уведомления.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Планирование поездки по дням',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Добавляйте места, назначайте им день и держите рядом заметки и переезды.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Вкладка «План» показывает поездку по дням, рядом с картой и панелью собранных вами мест.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Дни и остановки',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'В каждом дне один список в том порядке, в котором вы будете ему следовать: остановки, заметки и переезды. Остановка — это место, назначенное на какой-либо день.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Место без дня ждёт на панели «Места», пока вы не назначите ему день.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Кто может менять план',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Менять его могут владелец поездки и редакторы. Остальные могут только читать, а архивная поездка доступна только для чтения.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Как добавить место',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Нажмите «Добавить место»',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Откроется форма нового места.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Дайте название',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Для начала достаточно названия. Положение на карте можно указать позже.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Выберите день или оставьте без плана',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Если выбрать день, место станет остановкой в этот день. Без дня оно останется на панели «Места».',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Чтобы начать с карты, откройте меню рядом с кнопкой «Добавить место», выберите «Поставить на карту» и укажите точку.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Перемещение между днями',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Перетащите остановку или заметку за маркер, чтобы изменить порядок или перенести на другой день. В меню остановки также есть пункты «Переместить на другой день» и «Вернуть в места без плана».',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Место может встречаться в одном дне только один раз, а заметка всегда относится к какому-то дню.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Когда маркер перемещения в фокусе: возьмите элемент, двигайте его клавишами со стрелками, затем нажмите ещё раз, чтобы отпустить. Escape вернёт его на место.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Остановки со временем',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Если новое положение противоречит времени элемента, сначала появится запрос подтверждения. При перемещении время удаляется.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Заметки',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Нажмите «Добавить заметку» в нужном дне для всего, что не является местом, — например, чтобы напомнить себе забрать билеты.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'В дне отображается одна строка заметки. Можно добавить подробное описание, время и значок.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Брони и транспорт в плане дня',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Выберите день, чтобы увидеть вместе его проживание, заметки и брони. Оттуда же можно добавить проживание.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Переезды, добавленные на вкладке «Транспорт», появляются в те дни, когда они происходят. День переезда определяется его датами, поэтому меняйте их на той вкладке.',
+  'help.article.getting-started.next.planning.label':
+    'Планирование поездки по дням',
+  'help.article.getting-started.next.planning.description':
+    'Добавляйте места, выстраивайте дни и храните заметки.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

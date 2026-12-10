@@ -987,6 +987,60 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Nastavení',
   'help.article.getting-started.next.settings.description':
     'Váš profil, jazyk, vzhled a oznámení.',
+  'help.article.planning-a-trip-day-by-day.title': 'Plánování cesty den po dni',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Přidávejte místa, přiřazujte jim dny a mějte u nich poznámky i přesuny.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Karta Plán v cestě ji rozkládá den po dni, vedle mapy a panelu s místy, která jste nasbírali.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Dny a zastávky',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Každý den má jeden seznam v pořadí, v jakém ho projdete: zastávky, poznámky a přesuny. Zastávka je místo, které jste zařadili do některého dne.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Místo bez dne čeká v panelu Místa, dokud mu nějaký nepřiřadíte.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Kdo může plán měnit',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Měnit ho může vlastník cesty a ti, kdo mohou upravovat. Všichni ostatní ho mohou jen číst a archivovaná cesta je pouze pro čtení.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Přidání místa',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Zvolte Přidat místo',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Otevře se formulář pro nové místo.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Pojmenujte ho',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Na začátek stačí název. Polohu můžete nastavit později.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Vyberte den, nebo místo nechte nenaplánované',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'S vybraným dnem se z něj v tom dni stane zastávka. Bez dne zůstane v panelu Místa.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Chcete-li raději začít od mapy, otevřete nabídku vedle tlačítka Přidat místo, zvolte Umístit na mapu a vyberte bod.',
+  'help.article.planning-a-trip-day-by-day.move.heading': 'Přesouvání mezi dny',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Přetažením za úchyt změníte pořadí zastávky nebo poznámky, případně ji přesunete na jiný den. V nabídce zastávky najdete také Přesunout na jiný den a Zpět mezi nenaplánovaná.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Místo se v jednom dni může objevit jen jednou a poznámka vždy patří k některému dni.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Když je vybraný úchyt pro změnu pořadí: zvedněte položku, posuňte ji šipkami a dalším stisknutím ji pusťte. Klávesa Escape ji vrátí zpět.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Zastávky s časem',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Pokud nová pozice odporuje času u některé položky, nejprve se vás zeptáme. Přesunutím se čas vymaže.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Poznámky',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'U dne zvolte Přidat poznámku pro cokoli, co není místo, třeba pro připomínku vyzvednout vstupenky.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'V přehledu dne se zobrazuje jeden řádek poznámky. Můžete k ní doplnit delší podrobnosti, čas a ikonu.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Rezervace a doprava v rámci dne',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Vyberte den a uvidíte pohromadě jeho ubytování, poznámky a rezervace. Ubytování můžete přidat přímo odtud.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Přesuny, které přidáte na kartě Doprava, se zobrazí ve dnech, kdy se konají. Den přesunu vychází z jeho dat, takže je měňte na této kartě.',
+  'help.article.getting-started.next.planning.label':
+    'Plánování cesty den po dni',
+  'help.article.getting-started.next.planning.description':
+    'Přidávejte místa, uspořádejte si dny a pište si poznámky.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

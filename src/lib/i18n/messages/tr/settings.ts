@@ -962,6 +962,59 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Ayarlar',
   'help.article.getting-started.next.settings.description':
     'Profiliniz, dil, görünüm ve bildirimler.',
+  'help.article.planning-a-trip-day-by-day.title': 'Geziyi gün gün planlama',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Yerler ekleyin, onlara bir gün verin; notları ve yolculukları da yanlarında tutun.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Bir gezinin Program sekmesi, geziyi bir haritanın ve topladığınız yerlerin panelinin yanında gün gün gösterir.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Günler ve duraklar',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Her günde, izleyeceğiniz sırayla tek bir liste bulunur: duraklar, notlar ve yolculuklar. Durak, bir güne yerleştirdiğiniz yerdir.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Günü olmayan bir yer, siz bir gün verene kadar Yerler panelinde bekler.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Programı kimler değiştirebilir',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Gezinin sahibi ve düzenleyicileri programı değiştirebilir. Diğer herkes yalnızca okuyabilir; arşivlenmiş bir gezi ise salt okunurdur.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Yer ekleme',
+  'help.article.planning-a-trip-day-by-day.add.open.title': 'Yer ekle’yi seçin',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Yeni yer için bir form açılır.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Ad verin',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Başlamak için bir ad yeterlidir. Konumunu sonra belirleyebilirsiniz.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Bir gün seçin veya planlanmamış bırakın',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Gün seçerseniz o günde bir durak olur. Seçmezseniz Yerler panelinde kalır.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Bunun yerine haritadan başlamak için Yer ekle’nin yanındaki menüyü açın, Haritaya yerleştir’i seçin ve noktayı işaretleyin.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Öğeleri günler arasında taşıma',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Sırasını değiştirmek veya başka bir güne taşımak için bir durağı ya da notu tutamacından sürükleyin. Durağın menüsünde Başka bir güne taşı ve Planlanmamışlara geri al seçenekleri de bulunur.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Bir yer bir günde yalnızca bir kez yer alabilir; bir not ise her zaman bir güne aittir.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Sıralama tutamacı odaktayken: öğeyi alın, ok tuşlarıyla taşıyın, ardından bırakmak için tekrar basın. Escape öğeyi eski yerine döndürür.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Saati olan duraklar',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Yeni konum bir öğenin saatiyle çelişirse önce size sorulur. Öğeyi taşımak saatini siler.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Notlar',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Bilet almayı hatırlatmak gibi, bir yer olmayan her şey için bir günde Not ekle’yi seçin.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Günde notun tek satırlık metni görünür. Daha uzun ayrıntılar, bir saat ve bir simge ekleyebilirsiniz.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Gün içinde rezervasyonlar ve ulaşım',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Konaklamalarını, notlarını ve rezervasyonlarını bir arada görmek için bir gün seçin. Oradan konaklama da ekleyebilirsiniz.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Ulaşım sekmesinde eklediğiniz yolculuklar, gerçekleştikleri günlerde görünür. Bir yolculuğun günü tarihlerinden gelir; bu yüzden tarihleri o sekmeden değiştirin.',
+  'help.article.getting-started.next.planning.label': 'Geziyi gün gün planlama',
+  'help.article.getting-started.next.planning.description':
+    'Yerler ekleyin, günlerinizi sıralayın ve not tutun.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

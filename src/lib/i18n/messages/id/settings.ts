@@ -960,6 +960,62 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Pengaturan',
   'help.article.getting-started.next.settings.description':
     'Profil, bahasa, tampilan, dan notifikasi Anda.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Merencanakan perjalanan hari demi hari',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Tambahkan tempat, beri harinya, dan simpan catatan serta perjalanan di sampingnya.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Tab Rencana pada sebuah perjalanan menyajikannya satu hari demi satu hari, di samping peta dan panel berisi tempat yang sudah Anda kumpulkan.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Hari dan perhentian',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Setiap hari memuat satu daftar sesuai urutan yang akan Anda ikuti: perhentian, catatan, dan perjalanan. Perhentian adalah tempat yang sudah Anda masukkan ke suatu hari.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Tempat tanpa hari menunggu di panel Tempat sampai Anda memberinya hari.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Siapa yang bisa mengubah rencana',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Pemilik dan editor perjalanan bisa mengubahnya. Orang lain hanya bisa membacanya, dan perjalanan yang diarsipkan hanya bisa dibaca.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Menambahkan tempat',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Pilih Tambahkan tempat',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Formulir untuk tempat baru akan terbuka.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Beri nama',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Nama saja sudah cukup untuk memulai. Posisinya bisa diatur nanti.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Pilih hari, atau biarkan belum dijadwalkan',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Jika diberi hari, tempat itu menjadi perhentian di hari tersebut. Tanpa hari, ia tetap di panel Tempat.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Jika ingin memulai dari peta, buka menu di samping Tambahkan tempat, pilih Letakkan di peta, lalu pilih titiknya.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Memindahkan antarhari',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Seret perhentian atau catatan pada pegangannya untuk mengubah urutan atau memindahkannya ke hari lain. Menu perhentian juga menyediakan Pindahkan ke hari lain dan Kembali ke belum dijadwalkan.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Sebuah tempat hanya bisa muncul sekali dalam satu hari, dan catatan selalu milik suatu hari.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Saat fokus berada pada pegangan pengurutan: angkat itemnya, pindahkan dengan tombol panah, lalu tekan lagi untuk meletakkannya. Escape mengembalikannya.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Perhentian dengan waktu',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Jika posisi baru bertentangan dengan waktu pada suatu item, Anda akan ditanya dulu. Memindahkannya akan menghapus waktunya.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Catatan',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Pilih Tambahkan catatan pada suatu hari untuk apa pun yang bukan tempat, misalnya pengingat untuk mengambil tiket.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Satu baris catatan itulah yang ditampilkan pada hari tersebut. Anda bisa menambahkan rincian lebih panjang, waktu, dan ikon.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Reservasi dan transportasi dalam sehari',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Pilih suatu hari untuk melihat penginapan, catatan, dan reservasinya sekaligus. Anda bisa menambahkan penginapan dari sana.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Perjalanan yang Anda tambahkan di tab Transportasi muncul pada hari berlangsungnya. Hari sebuah perjalanan berasal dari tanggalnya, jadi ubah tanggalnya di tab tersebut.',
+  'help.article.getting-started.next.planning.label':
+    'Merencanakan perjalanan hari demi hari',
+  'help.article.getting-started.next.planning.description':
+    'Tambahkan tempat, urutkan hari Anda, dan simpan catatan.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

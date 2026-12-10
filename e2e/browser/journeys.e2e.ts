@@ -15,6 +15,7 @@ import {
   visit,
   watchConsole,
 } from '../helpers/console.ts'
+import { readShifts, recordShifts } from '../helpers/layout-shift.ts'
 import { restingCamera } from '../helpers/places-and-maps.ts'
 import { callsServerFn } from '../helpers/server-fn.ts'
 import {
@@ -424,11 +425,13 @@ test.describe('authenticated routes', () => {
           .getByRole('link', { name: 'Getting started' }),
       ).toBeFocused()
       await page.keyboard.press('Tab')
+      await page.keyboard.press('Tab')
       await expect(
         page.getByRole('link', {
           name: 'Copy link to Your workspace and your trips',
         }),
       ).toBeFocused()
+      await page.keyboard.press('Shift+Tab')
       await page.keyboard.press('Shift+Tab')
       await page.keyboard.press('Shift+Tab')
       await expect(filter).toBeFocused()
@@ -482,6 +485,43 @@ test.describe('authenticated routes', () => {
     ).toBeVisible()
     await page.getByRole('link', { name: 'Back to the handbook' }).click()
     await expect(page).toHaveURL(/\/help$/)
+  })
+
+  test('help: Next moves to the following article in the same document', async ({
+    page,
+    browserName,
+  }) => {
+    await page.goto('/help/getting-started', { waitUntil: 'networkidle' })
+    await page.evaluate(() => {
+      ;(window as unknown as { __sameDocument?: boolean }).__sameDocument = true
+    })
+    // Only Chromium publishes layout-shift entries; elsewhere the log stays empty.
+    const measured = browserName === 'chromium'
+    if (measured) await recordShifts(page)
+
+    await page
+      .getByRole('link', { name: 'Next: Planning a trip day by day' })
+      .click()
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: 'Planning a trip day by day',
+      }),
+    ).toBeVisible()
+    expect(
+      await page.evaluate(
+        () =>
+          (window as unknown as { __sameDocument?: boolean }).__sameDocument,
+      ),
+    ).toBe(true)
+
+    if (measured) {
+      // Past the window in which a shift is excused as the click's own.
+      await page.waitForTimeout(800)
+      expect(await readShifts(page), 'layout shift between articles').toEqual(
+        [],
+      )
+    }
   })
 
   /**

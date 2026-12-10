@@ -1044,6 +1044,61 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Settings',
   'help.article.getting-started.next.settings.description':
     'Your profile, language, appearance and notifications.',
+  'help.article.planning-a-trip-day-by-day.title': 'Planning a trip day by day',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Add places, give them a day, and keep notes and journeys alongside them.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'The Plan tab of a trip lays it out one day at a time, next to a map and a panel of the places you have collected.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Days and stops',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Each day holds one list in the order you will follow it: stops, notes and journeys. A stop is a place you have put on a day.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'A place without a day waits in the Places panel until you give it one.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Who can change the plan',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'The trip’s owner and editors can change it. Everyone else can read it, and an archived trip is read-only.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Adding a place',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Choose Add a place',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'It opens a form for the new place.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Name it',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'A name is enough to start. You can set its position later.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Pick a day, or leave it unplanned',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'With a day it becomes a stop there. Without one it stays in the Places panel.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'To start from the map instead, open the menu beside Add a place, choose Place it on the map and pick the spot.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Moving things between days',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Drag a stop or a note by its handle to reorder it or to move it to another day. A stop’s menu also offers Move to day and Back to unplanned.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'A place can appear only once on a day, and a note always belongs to a day.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'With a reorder handle focused: pick the item up, move it with the arrow keys, then press again to drop it. Escape puts it back.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Stops with a time',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'If a new position contradicts the time on an item, you are asked first. Moving it clears the time.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Notes',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Choose Add a note on a day for anything that is not a place, such as a reminder to collect tickets.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'The note’s one line is what the day shows. You can add longer details, a time and an icon.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Reservations and transport in the day',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Select a day to see its stays, notes and reservations together. You can add a stay from there.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Journeys you add on the Transports tab appear on the days they happen. A journey’s day comes from its dates, so change those on that tab.',
+  'help.article.getting-started.next.planning.label':
+    'Planning a trip day by day',
+  'help.article.getting-started.next.planning.description':
+    'Add places, order your days and keep notes.',
 } as const satisfies NamespaceMessages
 
 export default messages

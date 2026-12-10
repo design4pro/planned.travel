@@ -824,6 +824,56 @@ const messages = {
   'help.article.getting-started.next.settings.label': '設定',
   'help.article.getting-started.next.settings.description':
     '你的個人檔案、語言、外觀和通知。',
+  'help.article.planning-a-trip-day-by-day.title': '逐日規劃行程',
+  'help.article.planning-a-trip-day-by-day.summary':
+    '新增地點、把它們排到某一天，並將備註和交通安排放在一起。',
+  'help.article.planning-a-trip-day-by-day.intro':
+    '行程的「規劃」分頁會逐日展開整趟行程，旁邊是地圖和你收集的地點面板。',
+  'help.article.planning-a-trip-day-by-day.days.heading': '日期與停留點',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    '每一天都有一份依你遊覽順序排列的清單：停留點、備註和交通。停留點就是你排到某一天的地點。',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    '還沒有日期的地點會留在「地點」面板中，直到你為它指定一天。',
+  'help.article.planning-a-trip-day-by-day.days.roles.title': '誰可以變更規劃',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    '行程的擁有者和編輯者可以變更。其他人只能檢視，已封存的行程為唯讀。',
+  'help.article.planning-a-trip-day-by-day.add.heading': '新增地點',
+  'help.article.planning-a-trip-day-by-day.add.open.title': '選擇「新增地點」',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    '接著會開啟新地點的表單。',
+  'help.article.planning-a-trip-day-by-day.add.name.title': '輸入名稱',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    '有名稱就能開始。位置可以之後再設定。',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    '選擇日期，或先不安排',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    '選了日期，它就成為當天的一個停留點。不選則留在「地點」面板中。',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    '如果想從地圖開始，請打開「新增地點」旁邊的選單，選擇「放到地圖上」，然後點選位置。',
+  'help.article.planning-a-trip-day-by-day.move.heading': '在不同日期間移動',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    '拖曳停留點或備註的控點，即可調整順序或移到另一天。停留點的選單中還有「移到其他日期」和「移回未安排」。',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    '同一個地點在一天裡只能出現一次，備註則一定屬於某一天。',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    '當排序控點取得焦點時：先拿起項目，用方向鍵移動，再按一次放下。按 Escape 可放回原處。',
+  'help.article.planning-a-trip-day-by-day.move.timed.title': '有時間的停留點',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    '如果新位置與項目上的時間衝突，系統會先詢問你。移動後該時間會被清除。',
+  'help.article.planning-a-trip-day-by-day.notes.heading': '備註',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    '對於不是地點的事項（例如提醒自己取票），請在某一天選擇「新增備註」。',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    '當天清單顯示備註的那一行文字。你還可以加上更詳細的內容、時間和圖示。',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    '當天的訂位與交通',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    '選取某一天，即可一併查看當天的住宿、備註和訂位。你也可以在那裡新增住宿。',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    '在「交通」分頁新增的交通行程會顯示在發生的當天。它落在哪一天取決於它本身的日期，因此請在該分頁修改。',
+  'help.article.getting-started.next.planning.label': '逐日規劃行程',
+  'help.article.getting-started.next.planning.description':
+    '新增地點、安排每天的順序並記下備註。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

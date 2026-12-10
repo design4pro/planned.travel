@@ -931,6 +931,60 @@ const messages = {
   'help.article.getting-started.next.settings.label': '設定',
   'help.article.getting-started.next.settings.description':
     'プロフィール、言語、表示、通知。',
+  'help.article.planning-a-trip-day-by-day.title': '旅行を1日ずつ計画する',
+  'help.article.planning-a-trip-day-by-day.summary':
+    '場所を追加して日を割り当て、メモや移動もあわせて管理します。',
+  'help.article.planning-a-trip-day-by-day.intro':
+    '旅行の「プラン」タブでは、地図と集めた場所のパネルの横に、旅程が1日ずつ表示されます。',
+  'help.article.planning-a-trip-day-by-day.days.heading': '日と立ち寄り先',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    '各日には、立ち寄り先、メモ、移動が、たどる順に1つの一覧で並びます。立ち寄り先とは、ある日に入れた場所のことです。',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    '日が決まっていない場所は、日を割り当てるまで「場所」パネルに残ります。',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'プランを変更できる人',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    '旅行のオーナーと編集者が変更できます。ほかの人は閲覧のみで、アーカイブした旅行は読み取り専用です。',
+  'help.article.planning-a-trip-day-by-day.add.heading': '場所を追加する',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    '「場所を追加」を選ぶ',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    '新しい場所の入力フォームが開きます。',
+  'help.article.planning-a-trip-day-by-day.add.name.title': '名前を付ける',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    '最初は名前だけで十分です。位置はあとで設定できます。',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    '日を選ぶか、未計画のままにする',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    '日を選ぶと、その日の立ち寄り先になります。選ばなければ「場所」パネルに残ります。',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    '地図から始めるには、「場所を追加」の横のメニューを開き、「地図上に配置」を選んで地点を指定します。',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    '日をまたいで移動する',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    '立ち寄り先やメモは、ハンドルをドラッグして並べ替えたり、別の日へ移したりできます。立ち寄り先のメニューには「別の日へ移動」と「未計画に戻す」もあります。',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    '同じ場所は1日に1回だけ登録できます。メモは必ずいずれかの日に属します。',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    '並べ替えハンドルにフォーカスがある状態で、項目を持ち上げ、矢印キーで動かし、もう一度押すと確定します。Escapeキーで元の位置に戻ります。',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    '時刻のある立ち寄り先',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    '新しい位置が項目の時刻と矛盾する場合は、先に確認します。移動すると時刻は消えます。',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'メモ',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'チケットの受け取りのリマインダーなど、場所ではないものは、その日の「メモを追加」で登録します。',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    '日の一覧に表示されるのは、メモの1行目の短い文です。詳しい内容、時刻、アイコンも追加できます。',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    '1日の中の予約と移動',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    '日を選ぶと、その日の宿泊、メモ、予約をまとめて確認できます。そこから宿泊を追加することもできます。',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    '「移動」タブで追加した移動は、実際に行う日に表示されます。移動の日は日付で決まるため、変更はそのタブで行ってください。',
+  'help.article.getting-started.next.planning.label': '旅行を1日ずつ計画する',
+  'help.article.getting-started.next.planning.description':
+    '場所を追加し、日ごとの順番を整え、メモを残します。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

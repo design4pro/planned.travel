@@ -898,6 +898,60 @@ const messages = {
   'help.article.getting-started.next.settings.label': '설정',
   'help.article.getting-started.next.settings.description':
     '프로필, 언어, 화면, 알림.',
+  'help.article.planning-a-trip-day-by-day.title': '하루하루 여행 계획하기',
+  'help.article.planning-a-trip-day-by-day.summary':
+    '장소를 추가하고 날짜를 정한 뒤, 메모와 이동도 함께 관리하세요.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    '여행의 ‘일정’ 탭은 지도와 모아 둔 장소 패널 옆에 여행을 하루 단위로 펼쳐 보여 줍니다.',
+  'help.article.planning-a-trip-day-by-day.days.heading': '날짜와 경유지',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    '각 날짜에는 경유지, 메모, 이동이 실제로 따라갈 순서대로 하나의 목록에 담깁니다. 경유지는 특정 날짜에 넣은 장소입니다.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    '날짜가 없는 장소는 날짜를 정할 때까지 ‘장소’ 패널에서 기다립니다.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    '일정을 바꿀 수 있는 사람',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    '여행의 소유자와 편집자가 바꿀 수 있습니다. 그 밖의 사람은 읽을 수만 있으며, 보관된 여행은 읽기 전용입니다.',
+  'help.article.planning-a-trip-day-by-day.add.heading': '장소 추가하기',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    '‘장소 추가’ 선택하기',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    '새 장소를 입력하는 양식이 열립니다.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': '이름 정하기',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    '이름만 있으면 시작할 수 있습니다. 위치는 나중에 지정해도 됩니다.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    '날짜를 고르거나 미계획으로 두기',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    '날짜를 정하면 그날의 경유지가 됩니다. 정하지 않으면 ‘장소’ 패널에 남습니다.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    '지도에서 시작하려면 ‘장소 추가’ 옆의 메뉴를 열고 ‘지도에 배치’를 선택한 다음 위치를 고르세요.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    '날짜 사이에서 옮기기',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    '경유지나 메모의 핸들을 끌어 순서를 바꾸거나 다른 날로 옮기세요. 경유지 메뉴에도 ‘다른 날로 이동’과 ‘미계획으로 되돌리기’가 있습니다.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    '한 장소는 하루에 한 번만 넣을 수 있으며, 메모는 항상 특정 날짜에 속합니다.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    '순서 변경 핸들에 포커스가 있을 때 항목을 집어 화살표 키로 옮긴 다음, 다시 눌러 내려놓으세요. Escape 키를 누르면 원래 자리로 돌아갑니다.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    '시간이 있는 경유지',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    '새 위치가 항목의 시간과 맞지 않으면 먼저 확인을 요청합니다. 옮기면 시간이 지워집니다.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': '메모',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    '티켓 수령 알림처럼 장소가 아닌 것은 해당 날짜에서 ‘메모 추가’를 선택하세요.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    '날짜에는 메모의 한 줄이 표시됩니다. 더 긴 세부 내용, 시간, 아이콘을 추가할 수 있습니다.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    '하루 일정 속 예약과 이동',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    '날짜를 선택하면 그날의 숙소, 메모, 예약을 함께 볼 수 있습니다. 거기에서 숙소를 추가할 수도 있습니다.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    '‘이동’ 탭에서 추가한 이동은 해당하는 날짜에 표시됩니다. 이동의 날은 그 날짜에서 정해지므로, 날짜는 그 탭에서 바꾸세요.',
+  'help.article.getting-started.next.planning.label': '하루하루 여행 계획하기',
+  'help.article.getting-started.next.planning.description':
+    '장소를 추가하고, 날짜별 순서를 정하고, 메모를 남기세요.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

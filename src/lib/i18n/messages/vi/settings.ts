@@ -960,6 +960,62 @@ const messages = {
   'help.article.getting-started.next.settings.label': 'Cài đặt',
   'help.article.getting-started.next.settings.description':
     'Hồ sơ, ngôn ngữ, giao diện và thông báo của bạn.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Lên kế hoạch chuyến đi theo từng ngày',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Thêm địa điểm, xếp chúng vào ngày và giữ ghi chú cùng các chặng di chuyển bên cạnh.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Thẻ Lịch trình của chuyến đi trình bày từng ngày một, bên cạnh bản đồ và bảng các địa điểm bạn đã thu thập.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Ngày và điểm dừng',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Mỗi ngày có một danh sách theo đúng thứ tự bạn sẽ thực hiện: điểm dừng, ghi chú và chặng di chuyển. Điểm dừng là địa điểm bạn đã xếp vào một ngày.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Địa điểm chưa có ngày sẽ chờ trong bảng Địa điểm cho đến khi bạn chọn ngày cho nó.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Ai có thể thay đổi lịch trình',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Chủ chuyến đi và người chỉnh sửa có thể thay đổi. Những người khác chỉ có thể xem, và chuyến đi đã lưu trữ thì chỉ đọc.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Thêm địa điểm',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Chọn Thêm địa điểm',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Một biểu mẫu cho địa điểm mới sẽ mở ra.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Đặt tên',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Chỉ cần tên là đủ để bắt đầu. Bạn có thể đặt vị trí sau.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Chọn ngày, hoặc để chưa lên kế hoạch',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Nếu chọn ngày, địa điểm trở thành điểm dừng trong ngày đó. Nếu không, nó vẫn nằm trong bảng Địa điểm.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Nếu muốn bắt đầu từ bản đồ, hãy mở menu bên cạnh Thêm địa điểm, chọn Đặt lên bản đồ rồi chọn vị trí.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Di chuyển mục giữa các ngày',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Kéo điểm dừng hoặc ghi chú bằng tay cầm để sắp xếp lại hoặc chuyển sang ngày khác. Menu của điểm dừng cũng có Chuyển sang ngày khác và Đưa về chưa lên kế hoạch.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Mỗi địa điểm chỉ xuất hiện một lần trong một ngày, và ghi chú luôn thuộc về một ngày.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Khi tay cầm sắp xếp đang được chọn: nhấc mục lên, di chuyển bằng các phím mũi tên, rồi nhấn lần nữa để thả. Phím Escape đưa mục về chỗ cũ.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Điểm dừng có giờ',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Nếu vị trí mới mâu thuẫn với giờ của một mục, bạn sẽ được hỏi trước. Việc di chuyển sẽ xóa giờ đó.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Ghi chú',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Chọn Thêm ghi chú trong một ngày cho những gì không phải địa điểm, chẳng hạn lời nhắc đi lấy vé.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Ngày chỉ hiển thị một dòng của ghi chú. Bạn có thể thêm chi tiết dài hơn, giờ và biểu tượng.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Đặt chỗ và di chuyển trong ngày',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Chọn một ngày để xem chung nơi lưu trú, ghi chú và đặt chỗ của ngày đó. Bạn có thể thêm nơi lưu trú từ đó.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Các chặng bạn thêm ở thẻ Di chuyển sẽ hiện vào những ngày chúng diễn ra. Ngày của một chặng được lấy từ ngày giờ của nó, nên hãy thay đổi ở thẻ đó.',
+  'help.article.getting-started.next.planning.label':
+    'Lên kế hoạch chuyến đi theo từng ngày',
+  'help.article.getting-started.next.planning.description':
+    'Thêm địa điểm, sắp xếp các ngày và lưu ghi chú.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
