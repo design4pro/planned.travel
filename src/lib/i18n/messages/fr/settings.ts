@@ -1119,6 +1119,47 @@ const messages = {
   'help.article.getting-started.next.money.label': 'L’argent et qui doit quoi',
   'help.article.getting-started.next.money.description':
     'Notez les dépenses, répartissez-les et faites les comptes.',
+  'help.article.packing-lists.title': 'Listes de bagages',
+  'help.article.packing-lists.summary':
+    'Créez des listes de bagages et de choses à faire, cochez-les et copiez un voyage.',
+  'help.article.packing-lists.intro':
+    'Ouvrez un voyage et choisissez Listes. Vous y trouvez les listes de bagages et les choses à faire du voyage.',
+  'help.article.packing-lists.packs.heading': 'Bagages et choses à faire',
+  'help.article.packing-lists.packs.add.title': 'Choisissez Nouvelle liste',
+  'help.article.packing-lists.packs.add.detail':
+    'Le bouton se trouve en haut de l’onglet Listes.',
+  'help.article.packing-lists.packs.shape.title': 'Dites à quoi sert la liste',
+  'help.article.packing-lists.packs.shape.detail':
+    'Nommez-la et choisissez son type : Bagages, À faire, Courses ou Papiers. Sous Appartient à, gardez Tout le monde sur le voyage ou choisissez une personne.',
+  'help.article.packing-lists.packs.items.title': 'Ajoutez les éléments',
+  'help.article.packing-lists.packs.items.detail':
+    'Saisissez un élément dans le champ sous la liste et appuyez sur Enter. Le bouton à côté du champ ouvre le formulaire complet, où indiquer un poids, un groupe ou un responsable.',
+  'help.article.packing-lists.packs.groups':
+    'Choisissez Ajouter un groupe pour ranger les éléments sous des titres comme Vêtements. Une liste de bagages vide propose aussi Ajouter le kit de départ, avec des affaires courantes pour commencer.',
+  'help.article.packing-lists.packs.templates':
+    'Pour réutiliser une liste, choisissez Enregistrer comme modèle dans son menu. Tous les membres de votre espace de travail voient le modèle, et Depuis un modèle en ajoute une nouvelle liste à un voyage.',
+  'help.article.packing-lists.packs.roles.title':
+    'Qui peut modifier les listes',
+  'help.article.packing-lists.packs.roles.body':
+    'Le propriétaire et les éditeurs du voyage peuvent modifier les listes. Les autres personnes qui voient le voyage peuvent les lire. Sur un voyage archivé, personne ne peut les modifier tant qu’il n’est pas restauré.',
+  'help.article.packing-lists.ticking.heading': 'Cocher les éléments',
+  'help.article.packing-lists.ticking.body':
+    'Cochez la case d’un élément quand il est dans la valise ou fait. Toutes les personnes qui ouvrent la liste voient la même coche, et la barre de progression avance.',
+  'help.article.packing-lists.ticking.filters':
+    'Encore à faire et Terminé filtrent les éléments selon leur coche. Partagées montre les listes de tout le voyage, et Les miennes celles qui vous appartiennent.',
+  'help.article.packing-lists.ticking.all':
+    'Le menu d’une liste propose Tout cocher, Tout décocher et Réinitialiser pour le prochain voyage, qui garde les éléments et retire leurs coches.',
+  'help.article.packing-lists.copy.heading': 'Copier un voyage',
+  'help.article.packing-lists.copy.body':
+    'Dans Mes voyages, ouvrez le menu d’un voyage et choisissez Copier. Nommez la copie, fixez ses dates ou choisissez Copier sans dates, puis Copier le voyage. Toute personne qui voit un voyage peut le copier, et la copie lui appartient.',
+  'help.article.packing-lists.copy.carries':
+    'Les jours, les lieux, les notes et les listes sont repris, sauf les listes de choses à faire. Une liste copiée arrive sans rien de coché ni personne d’assigné.',
+  'help.article.packing-lists.copy.stays.title': 'Ce qui n’est pas copié',
+  'help.article.packing-lists.copy.stays.body':
+    'Les réservations, les transports, les séjours, les dépenses, les fichiers et les personnes du voyage ne sont pas copiés.',
+  'help.article.getting-started.next.packing.label': 'Listes de bagages',
+  'help.article.getting-started.next.packing.description':
+    'Faites vos bagages, cochez et copiez un voyage.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

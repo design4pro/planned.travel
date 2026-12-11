@@ -1013,6 +1013,46 @@ const messages = {
   'help.article.getting-started.next.money.label': '돈과 누가 누구에게 갚을지',
   'help.article.getting-started.next.money.description':
     '비용을 기록하고 나눠서 정산하세요.',
+  'help.article.packing-lists.title': '짐 목록',
+  'help.article.packing-lists.summary':
+    '짐 목록과 할 일을 만들고, 체크하고, 여행을 복사하세요.',
+  'help.article.packing-lists.intro':
+    '여행을 열고 ‘목록’을 선택하세요. 그 여행의 짐 목록과 할 일이 있습니다.',
+  'help.article.packing-lists.packs.heading': '짐 싸기와 할 일',
+  'help.article.packing-lists.packs.add.title': '‘새 목록’ 선택',
+  'help.article.packing-lists.packs.add.detail':
+    '버튼은 ‘목록’ 탭 위쪽에 있습니다.',
+  'help.article.packing-lists.packs.shape.title': '목록의 용도 정하기',
+  'help.article.packing-lists.packs.shape.detail':
+    '이름을 정하고 종류를 ‘짐 싸기’, ‘할 일’, ‘장보기’, ‘서류’ 중에서 고르세요. ‘소속’은 ‘여행에 함께하는 모두’로 두거나 한 사람을 선택하세요.',
+  'help.article.packing-lists.packs.items.title': '항목 추가하기',
+  'help.article.packing-lists.packs.items.detail':
+    '목록 아래 입력란에 항목을 입력하고 Enter를 누르세요. 입력란 옆의 버튼을 누르면 전체 양식이 열려 무게, 그룹, 담당자를 정할 수 있습니다.',
+  'help.article.packing-lists.packs.groups':
+    '‘그룹 추가’를 선택하면 의류 같은 제목 아래에 항목을 모을 수 있습니다. 빈 짐 목록에는 흔히 챙기는 물건이 담긴 ‘스타터 세트 추가’도 있습니다.',
+  'help.article.packing-lists.packs.templates':
+    '목록을 다시 쓰려면 목록 메뉴에서 ‘템플릿으로 저장’을 선택하세요. 워크스페이스의 모든 사람이 템플릿을 볼 수 있고, ‘템플릿에서’를 누르면 여행에 새 목록이 추가됩니다.',
+  'help.article.packing-lists.packs.roles.title': '목록을 바꿀 수 있는 사람',
+  'help.article.packing-lists.packs.roles.body':
+    '여행 소유자와 편집자가 목록을 바꿀 수 있습니다. 여행을 볼 수 있는 다른 사람은 읽기만 할 수 있습니다. 보관된 여행은 복원하기 전까지 아무도 바꿀 수 없습니다.',
+  'help.article.packing-lists.ticking.heading': '체크하기',
+  'help.article.packing-lists.ticking.body':
+    '짐을 쌌거나 일을 마쳤으면 항목 옆의 칸에 체크하세요. 목록을 여는 모든 사람에게 같은 체크가 보이고, 진행 막대도 함께 움직입니다.',
+  'help.article.packing-lists.ticking.filters':
+    '‘아직 할 일’과 ‘완료’는 체크 여부로 항목을 거릅니다. ‘공유’는 모두를 위한 목록을, ‘내 것’은 내 목록을 보여 줍니다.',
+  'help.article.packing-lists.ticking.all':
+    '목록 메뉴에는 ‘전부 체크’, ‘체크 전부 해제’, ‘다음 여행용으로 초기화’가 있습니다. 초기화하면 항목은 남고 체크만 사라집니다.',
+  'help.article.packing-lists.copy.heading': '여행 복사하기',
+  'help.article.packing-lists.copy.body':
+    '‘내 여행’에서 여행 메뉴를 열고 ‘복사’를 선택하세요. 사본의 이름을 정하고 날짜를 지정하거나 ‘날짜 없이 복사’를 선택한 다음 ‘여행 복사’를 누르세요. 여행을 볼 수 있는 사람은 누구나 복사할 수 있고, 사본은 복사한 사람의 것입니다.',
+  'help.article.packing-lists.copy.carries':
+    '날짜, 장소, 메모, 목록이 복사되며 할 일 목록은 제외됩니다. 복사된 목록은 체크된 항목과 담당자가 없는 상태입니다.',
+  'help.article.packing-lists.copy.stays.title': '복사되지 않는 것',
+  'help.article.packing-lists.copy.stays.body':
+    '예약, 교통편, 숙박, 지출, 파일, 여행 참여자는 복사되지 않습니다.',
+  'help.article.getting-started.next.packing.label': '짐 목록',
+  'help.article.getting-started.next.packing.description':
+    '짐을 싸고, 체크하고, 여행을 복사하세요.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

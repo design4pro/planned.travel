@@ -1079,6 +1079,47 @@ const messages = {
     'Uang dan siapa berutang apa',
   'help.article.getting-started.next.money.description':
     'Catat biaya, bagi, dan selesaikan utang.',
+  'help.article.packing-lists.title': 'Daftar berkemas',
+  'help.article.packing-lists.summary':
+    'Buat daftar berkemas dan daftar tugas, centang, dan salin perjalanan.',
+  'help.article.packing-lists.intro':
+    'Buka perjalanan lalu pilih Daftar. Daftar berkemas dan daftar tugas perjalanan ada di sana.',
+  'help.article.packing-lists.packs.heading': 'Berkemas dan daftar tugas',
+  'help.article.packing-lists.packs.add.title': 'Pilih Daftar baru',
+  'help.article.packing-lists.packs.add.detail':
+    'Tombolnya ada di bagian atas tab Daftar.',
+  'help.article.packing-lists.packs.shape.title': 'Tentukan kegunaan daftar',
+  'help.article.packing-lists.packs.shape.detail':
+    'Beri nama dan pilih jenisnya: Berkemas, Daftar tugas, Belanja, atau Dokumen. Di Milik, biarkan Semua orang di perjalanan atau pilih satu orang.',
+  'help.article.packing-lists.packs.items.title': 'Tambahkan isinya',
+  'help.article.packing-lists.packs.items.detail':
+    'Ketik satu item di kolom di bawah daftar lalu tekan Enter. Tombol di samping kolom membuka formulir lengkap, tempat Anda bisa mengisi berat, grup, atau penanggung jawab.',
+  'help.article.packing-lists.packs.groups':
+    'Pilih Tambah grup untuk menaruh item di bawah judul seperti Pakaian. Daftar berkemas yang kosong juga menawarkan Tambahkan set awal, berisi barang umum untuk memulai.',
+  'help.article.packing-lists.packs.templates':
+    'Untuk memakai daftar lagi, pilih Simpan sebagai templat di menunya. Semua orang di ruang kerja Anda dapat melihat templat itu, dan Dari templat menambahkan daftar baru darinya ke perjalanan.',
+  'help.article.packing-lists.packs.roles.title':
+    'Siapa yang bisa mengubah daftar',
+  'help.article.packing-lists.packs.roles.body':
+    'Pemilik dan editor perjalanan dapat mengubah daftar. Orang lain yang dapat melihat perjalanan bisa membacanya. Pada perjalanan yang diarsipkan, tak seorang pun dapat mengubahnya sampai dipulihkan.',
+  'help.article.packing-lists.ticking.heading': 'Mencentang',
+  'help.article.packing-lists.ticking.body':
+    'Centang kotak di samping item saat sudah dikemas atau selesai. Semua orang yang membuka daftar melihat centang yang sama, dan bilah kemajuan ikut bergerak.',
+  'help.article.packing-lists.ticking.filters':
+    'Masih harus dikerjakan dan Selesai menyaring item menurut centangnya. Bersama menampilkan daftar untuk semua orang di perjalanan, dan Milikku menampilkan milik Anda.',
+  'help.article.packing-lists.ticking.all':
+    'Menu daftar berisi Centang semua, Lepas semua centang, dan Setel ulang untuk perjalanan berikutnya, yang mempertahankan item dan menghapus centangnya.',
+  'help.article.packing-lists.copy.heading': 'Menyalin perjalanan',
+  'help.article.packing-lists.copy.body':
+    'Di Perjalanan saya, buka menu perjalanan lalu pilih Salin. Beri nama salinan, atur tanggalnya atau pilih Salin tanpa tanggal, lalu pilih Salin perjalanan. Siapa pun yang dapat melihat perjalanan bisa menyalinnya, dan salinan itu menjadi miliknya.',
+  'help.article.packing-lists.copy.carries':
+    'Hari, tempat, catatan, dan daftar ikut disalin, kecuali daftar tugas. Daftar salinan tiba tanpa centang dan tanpa orang yang ditugaskan.',
+  'help.article.packing-lists.copy.stays.title': 'Yang tidak ikut',
+  'help.article.packing-lists.copy.stays.body':
+    'Reservasi, transportasi, penginapan, pengeluaran, berkas, dan orang-orang di perjalanan tidak disalin.',
+  'help.article.getting-started.next.packing.label': 'Daftar berkemas',
+  'help.article.getting-started.next.packing.description':
+    'Berkemas, centang, dan salin perjalanan.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

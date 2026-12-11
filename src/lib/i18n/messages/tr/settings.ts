@@ -1079,6 +1079,48 @@ const messages = {
     'Para ve kimin kime ne borçlu olduğu',
   'help.article.getting-started.next.money.description':
     'Masrafları kaydedin, paylaştırın ve hesaplaşın.',
+  'help.article.packing-lists.title': 'Bavul listeleri',
+  'help.article.packing-lists.summary':
+    'Bavul ve yapılacaklar listeleri oluşturun, işaretleyin ve bir geziyi kopyalayın.',
+  'help.article.packing-lists.intro':
+    'Bir geziyi açıp Listeler’i seçin. Gezinin bavul ve yapılacaklar listeleri oradadır.',
+  'help.article.packing-lists.packs.heading': 'Bavul ve yapılacaklar',
+  'help.article.packing-lists.packs.add.title': 'Yeni liste’yi seçin',
+  'help.article.packing-lists.packs.add.detail':
+    'Düğme, Listeler sekmesinin üst kısmındadır.',
+  'help.article.packing-lists.packs.shape.title':
+    'Listenin ne için olduğunu belirleyin',
+  'help.article.packing-lists.packs.shape.detail':
+    'Listeye ad verin ve türünü seçin: Bavul, Yapılacaklar, Alışveriş veya Belgeler. Şuna ait alanında Yolculuktaki herkes seçeneğini bırakın ya da bir kişi seçin.',
+  'help.article.packing-lists.packs.items.title': 'Öğeleri ekleyin',
+  'help.article.packing-lists.packs.items.detail':
+    'Listenin altındaki alana bir öğe yazıp Enter’a basın. Alanın yanındaki düğme, ağırlık, grup veya sorumlu belirleyebileceğiniz tam formu açar.',
+  'help.article.packing-lists.packs.groups':
+    'Öğeleri Giysiler gibi başlıklar altında toplamak için Grup ekle’yi seçin. Boş bir bavul listesi, başlangıç için sık kullanılan eşyaları içeren Başlangıç setini ekle seçeneğini de sunar.',
+  'help.article.packing-lists.packs.templates':
+    'Bir listeyi yeniden kullanmak için menüsünden Şablon olarak kaydet’i seçin. Çalışma alanınızdaki herkes şablonu görebilir; Şablondan seçeneği ondan bir geziye yeni liste ekler.',
+  'help.article.packing-lists.packs.roles.title':
+    'Listeleri kim değiştirebilir',
+  'help.article.packing-lists.packs.roles.body':
+    'Listeleri gezinin sahibi ve düzenleyicileri değiştirebilir. Geziyi görebilen diğer kişiler okuyabilir. Arşivlenmiş bir gezide, geri yüklenene kadar kimse değiştiremez.',
+  'help.article.packing-lists.ticking.heading': 'İşaretleme',
+  'help.article.packing-lists.ticking.body':
+    'Bir öğe bavula konunca veya yapılınca yanındaki kutuyu işaretleyin. Listeyi açan herkes aynı işareti görür ve ilerleme çubuğu da ilerler.',
+  'help.article.packing-lists.ticking.filters':
+    'Hâlâ yapılacak ve Bitti, öğeleri işaretlerine göre süzer. Paylaşılan yolculuktaki herkese ait listeleri, Benim ise size ait olanları gösterir.',
+  'help.article.packing-lists.ticking.all':
+    'Bir listenin menüsünde Hepsini işaretle, Bütün işaretleri kaldır ve öğeleri koruyup işaretleri kaldıran Sıradaki yolculuk için sıfırla bulunur.',
+  'help.article.packing-lists.copy.heading': 'Gezi kopyalama',
+  'help.article.packing-lists.copy.body':
+    'Gezilerim’de bir gezinin menüsünü açıp Kopyala’yı seçin. Kopyaya ad verin, tarihlerini belirleyin veya Tarihsiz kopyala’yı seçin, ardından Geziyi kopyala’yı seçin. Bir geziyi görebilen herkes kopyalayabilir ve kopya onun olur.',
+  'help.article.packing-lists.copy.carries':
+    'Günler, yerler, notlar ve listeler aktarılır; yapılacaklar listeleri aktarılmaz. Kopyalanan listede hiçbir şey işaretli değildir ve kimse atanmamıştır.',
+  'help.article.packing-lists.copy.stays.title': 'Aktarılmayanlar',
+  'help.article.packing-lists.copy.stays.body':
+    'Rezervasyonlar, ulaşım, konaklamalar, harcamalar, dosyalar ve gezideki kişiler kopyalanmaz.',
+  'help.article.getting-started.next.packing.label': 'Bavul listeleri',
+  'help.article.getting-started.next.packing.description':
+    'Bavulunuzu hazırlayın, işaretleyin ve bir geziyi kopyalayın.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

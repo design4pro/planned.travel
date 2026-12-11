@@ -1112,6 +1112,46 @@ const messages = {
   'help.article.getting-started.next.money.label': 'Soldi e chi deve cosa',
   'help.article.getting-started.next.money.description':
     'Registra le spese, dividile e salda i conti.',
+  'help.article.packing-lists.title': 'Liste per la valigia',
+  'help.article.packing-lists.summary':
+    'Crea liste per la valigia e cose da fare, spuntale e copia un viaggio.',
+  'help.article.packing-lists.intro':
+    'Apri un viaggio e scegli Liste. Lì trovi le liste per la valigia e le cose da fare del viaggio.',
+  'help.article.packing-lists.packs.heading': 'Valigia e cose da fare',
+  'help.article.packing-lists.packs.add.title': 'Scegli Nuova lista',
+  'help.article.packing-lists.packs.add.detail':
+    'Il pulsante è in cima alla scheda Liste.',
+  'help.article.packing-lists.packs.shape.title': 'Di’ a cosa serve la lista',
+  'help.article.packing-lists.packs.shape.detail':
+    'Dalle un nome e scegli il tipo: Valigia, Da fare, Spesa o Documenti. In Appartiene a, lascia Tutti quelli in viaggio o scegli una persona.',
+  'help.article.packing-lists.packs.items.title': 'Aggiungi le voci',
+  'help.article.packing-lists.packs.items.detail':
+    'Scrivi una voce nel campo sotto la lista e premi Enter. Il pulsante accanto al campo apre il modulo completo, dove indicare un peso, un gruppo o un responsabile.',
+  'help.article.packing-lists.packs.groups':
+    'Scegli Aggiungi un gruppo per mettere le voci sotto titoli come Abbigliamento. Una lista per la valigia vuota offre anche Aggiungi il set iniziale, con le cose più comuni da cui partire.',
+  'help.article.packing-lists.packs.templates':
+    'Per riusare una lista, scegli Salva come modello nel suo menu. Tutti nel tuo spazio di lavoro vedono il modello, e Da un modello ne aggiunge una nuova lista a un viaggio.',
+  'help.article.packing-lists.packs.roles.title': 'Chi può modificare le liste',
+  'help.article.packing-lists.packs.roles.body':
+    'Il proprietario e gli editor del viaggio possono modificare le liste. Gli altri che vedono il viaggio possono leggerle. In un viaggio archiviato nessuno può modificarle finché non viene ripristinato.',
+  'help.article.packing-lists.ticking.heading': 'Spuntare le voci',
+  'help.article.packing-lists.ticking.body':
+    'Spunta la casella accanto a una voce quando è in valigia o fatta. Chiunque apra la lista vede la stessa spunta, e la barra di avanzamento si muove.',
+  'help.article.packing-lists.ticking.filters':
+    'Ancora da fare e Fatto filtrano le voci in base alla spunta. Condivise mostra le liste di tutti quelli in viaggio, Mie quelle che ti appartengono.',
+  'help.article.packing-lists.ticking.all':
+    'Il menu di una lista ha Spunta tutto, Dispunta tutto e Azzera per il prossimo viaggio, che mantiene le voci e toglie le spunte.',
+  'help.article.packing-lists.copy.heading': 'Copiare un viaggio',
+  'help.article.packing-lists.copy.body':
+    'In I miei viaggi, apri il menu di un viaggio e scegli Copia. Dai un nome alla copia, imposta le date o scegli Copia senza date, poi scegli Copia il viaggio. Chiunque veda un viaggio può copiarlo, e la copia è sua.',
+  'help.article.packing-lists.copy.carries':
+    'Vengono copiati giorni, luoghi, note e liste, tranne quelle delle cose da fare. Una lista copiata arriva senza spunte e senza persone assegnate.',
+  'help.article.packing-lists.copy.stays.title': 'Cosa non viene copiato',
+  'help.article.packing-lists.copy.stays.body':
+    'Prenotazioni, trasporti, soggiorni, spese, file e persone del viaggio non vengono copiati.',
+  'help.article.getting-started.next.packing.label': 'Liste per la valigia',
+  'help.article.getting-started.next.packing.description':
+    'Fai la valigia, spunta le voci e copia un viaggio.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

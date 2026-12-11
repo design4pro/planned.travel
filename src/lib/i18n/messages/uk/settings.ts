@@ -1112,6 +1112,46 @@ const messages = {
   'help.article.getting-started.next.money.label': 'Гроші та хто кому винен',
   'help.article.getting-started.next.money.description':
     'Записуйте витрати, діліть їх і розраховуйтеся.',
+  'help.article.packing-lists.title': 'Списки речей',
+  'help.article.packing-lists.summary':
+    'Складайте списки речей і справ, позначайте пункти та копіюйте поїздки.',
+  'help.article.packing-lists.intro':
+    'Відкрийте поїздку й виберіть «Списки». Там зібрані списки речей і справ цієї поїздки.',
+  'help.article.packing-lists.packs.heading': 'Збори та справи',
+  'help.article.packing-lists.packs.add.title': 'Виберіть «Новий список»',
+  'help.article.packing-lists.packs.add.detail':
+    'Кнопка розташована вгорі вкладки «Списки».',
+  'help.article.packing-lists.packs.shape.title': 'Визначте, для чого список',
+  'help.article.packing-lists.packs.shape.detail':
+    'Назвіть його й виберіть вид: «Збори», «Справи», «Покупки» або «Документи». У полі «Належить» залиште «Усі в поїздці» або виберіть одну людину.',
+  'help.article.packing-lists.packs.items.title': 'Додайте пункти',
+  'help.article.packing-lists.packs.items.detail':
+    'Введіть пункт у поле під списком і натисніть Enter. Кнопка поруч із полем відкриває повну форму, де можна вказати вагу, групу або відповідального.',
+  'help.article.packing-lists.packs.groups':
+    'Виберіть «Додати групу», щоб розкласти пункти під заголовками, наприклад «Одяг». У порожньому списку речей є також «Додати стартовий набір» зі звичними речами для початку.',
+  'help.article.packing-lists.packs.templates':
+    'Щоб використати список знову, виберіть у його меню «Зберегти як шаблон». Шаблон бачать усі у вашому робочому просторі, а «З шаблону» додає до поїздки новий список на його основі.',
+  'help.article.packing-lists.packs.roles.title': 'Хто може змінювати списки',
+  'help.article.packing-lists.packs.roles.body':
+    'Списки можуть змінювати власник і редактори поїздки. Інші, хто бачить поїздку, можуть їх читати. В архівній поїздці їх ніхто не може змінювати, доки її не відновлено.',
+  'help.article.packing-lists.ticking.heading': 'Позначки',
+  'help.article.packing-lists.ticking.body':
+    'Позначте пункт, коли річ спаковано або справу зроблено. Усі, хто відкриває список, бачать ту саму позначку, і смуга поступу просувається.',
+  'help.article.packing-lists.ticking.filters':
+    '«Ще залишилося» та «Готово» відбирають пункти за позначкою. «Спільні» показує списки для всіх у поїздці, а «Мої» — ті, що належать вам.',
+  'help.article.packing-lists.ticking.all':
+    'У меню списку є «Позначити все», «Зняти всі позначки» та «Скинути до наступної поїздки»: пункти залишаються, а позначки знімаються.',
+  'help.article.packing-lists.copy.heading': 'Копіювання поїздки',
+  'help.article.packing-lists.copy.body':
+    'На сторінці «Мої поїздки» відкрийте меню поїздки й виберіть «Копіювати». Назвіть копію, задайте дати або виберіть «Копіювати без дат», а тоді «Копіювати поїздку». Скопіювати поїздку може кожен, хто її бачить, і копія належить йому.',
+  'help.article.packing-lists.copy.carries':
+    'Переносяться дні, місця, нотатки та списки, крім списків справ. У скопійованому списку нічого не позначено й нікого не призначено.',
+  'help.article.packing-lists.copy.stays.title': 'Що не копіюється',
+  'help.article.packing-lists.copy.stays.body':
+    'Бронювання, транспорт, проживання, витрати, файли та учасники поїздки не копіюються.',
+  'help.article.getting-started.next.packing.label': 'Списки речей',
+  'help.article.getting-started.next.packing.description':
+    'Зберіть речі, позначайте їх і копіюйте поїздки.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

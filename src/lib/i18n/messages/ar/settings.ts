@@ -1079,6 +1079,46 @@ const messages = {
   'help.article.getting-started.next.money.label': 'المال ومن يدين لمن',
   'help.article.getting-started.next.money.description':
     'سجّل التكاليف وقسّمها وسوِّ الحسابات.',
+  'help.article.packing-lists.title': 'قوائم الحزم',
+  'help.article.packing-lists.summary':
+    'أنشئ قوائم حزم ومهام، وأشّر على ما أنجزته، وانسخ رحلة.',
+  'help.article.packing-lists.intro':
+    'افتح رحلة واختر «القوائم». ستجد هناك قوائم الحزم والمهام الخاصة بالرحلة.',
+  'help.article.packing-lists.packs.heading': 'الحزم والمهام',
+  'help.article.packing-lists.packs.add.title': 'اختر «قائمة جديدة»',
+  'help.article.packing-lists.packs.add.detail':
+    'تجد الزر أعلى تبويب «القوائم».',
+  'help.article.packing-lists.packs.shape.title': 'حدّد الغرض من القائمة',
+  'help.article.packing-lists.packs.shape.detail':
+    'سمِّ القائمة واختر نوعها: «الحزم» أو «مهام» أو «مشتريات» أو «مستندات». وتحت «تنتمي إلى»، أبقِ «كل من في الرحلة» أو اختر شخصًا واحدًا.',
+  'help.article.packing-lists.packs.items.title': 'أضف محتوياتها',
+  'help.article.packing-lists.packs.items.detail':
+    'اكتب عنصرًا في الحقل أسفل القائمة واضغط Enter. ويفتح الزر المجاور للحقل النموذج الكامل حيث يمكنك تحديد وزن أو مجموعة أو مسؤول.',
+  'help.article.packing-lists.packs.groups':
+    'اختر «إضافة مجموعة» لترتيب العناصر تحت عناوين مثل الملابس. وتعرض قائمة الحزم الفارغة أيضًا «إضافة المجموعة الأولية»، وفيها أشياء شائعة للبدء بها.',
+  'help.article.packing-lists.packs.templates':
+    'لاستخدام قائمة مرة أخرى، اختر «حفظ كقالب» من قائمة خياراتها. يمكن لكل من في مساحة العمل رؤية القالب، ويضيف «من قالب» قائمة جديدة منه إلى رحلة.',
+  'help.article.packing-lists.packs.roles.title': 'من يمكنه تغيير القوائم',
+  'help.article.packing-lists.packs.roles.body':
+    'يمكن لمالك الرحلة ومحرريها تغيير القوائم. ويمكن لغيرهم ممن يرون الرحلة قراءتها. وفي الرحلة المؤرشفة لا يمكن لأحد تغييرها حتى تُستعاد.',
+  'help.article.packing-lists.ticking.heading': 'التأشير على ما أُنجز',
+  'help.article.packing-lists.ticking.body':
+    'أشّر على المربع بجانب العنصر عند حزمه أو إنجازه. يرى كل من يفتح القائمة التأشيرة نفسها، ويتقدم شريط التقدم معها.',
+  'help.article.packing-lists.ticking.filters':
+    'يصفّي «ما زال مطلوبًا» و«منجَز» العناصر حسب تأشيرها. ويعرض «مشتركة» القوائم المخصصة لكل من في الرحلة، ويعرض «قوائمي» القوائم التي تخصك.',
+  'help.article.packing-lists.ticking.all':
+    'تحتوي قائمة خيارات كل قائمة على «تأشير الكل» و«إزالة كل التأشيرات» و«إعادة الضبط للرحلة القادمة»، وهذا الأخير يُبقي العناصر ويزيل تأشيراتها.',
+  'help.article.packing-lists.copy.heading': 'نسخ رحلة',
+  'help.article.packing-lists.copy.body':
+    'في «رحلاتي»، افتح قائمة خيارات الرحلة واختر «نسخ». سمِّ النسخة وحدّد تواريخها أو اختر «نسخ بدون تواريخ»، ثم اختر «نسخ الرحلة». يمكن لكل من يرى الرحلة نسخها، وتكون النسخة ملكًا له.',
+  'help.article.packing-lists.copy.carries':
+    'تنتقل الأيام والأماكن والملاحظات والقوائم، ما عدا قوائم المهام. وتصل القائمة المنسوخة دون أي تأشيرة ودون إسناد لأحد.',
+  'help.article.packing-lists.copy.stays.title': 'ما لا يُنسخ',
+  'help.article.packing-lists.copy.stays.body':
+    'لا تُنسخ الحجوزات ووسائل النقل والإقامات والمصروفات والملفات والأشخاص المشاركون في الرحلة.',
+  'help.article.getting-started.next.packing.label': 'قوائم الحزم',
+  'help.article.getting-started.next.packing.description':
+    'احزم أمتعتك وأشّر على ما أنجزته وانسخ رحلة.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

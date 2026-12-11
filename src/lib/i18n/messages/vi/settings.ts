@@ -1077,6 +1077,46 @@ const messages = {
   'help.article.getting-started.next.money.label': 'Tiền bạc và ai nợ ai',
   'help.article.getting-started.next.money.description':
     'Ghi chi phí, chia ra và thanh toán cho nhau.',
+  'help.article.packing-lists.title': 'Danh sách hành lý',
+  'help.article.packing-lists.summary':
+    'Lập danh sách hành lý và việc cần làm, đánh dấu và sao chép chuyến đi.',
+  'help.article.packing-lists.intro':
+    'Mở một chuyến đi và chọn Danh sách. Danh sách hành lý và việc cần làm của chuyến đi nằm ở đó.',
+  'help.article.packing-lists.packs.heading': 'Hành lý và việc cần làm',
+  'help.article.packing-lists.packs.add.title': 'Chọn Danh sách mới',
+  'help.article.packing-lists.packs.add.detail': 'Nút nằm ở đầu thẻ Danh sách.',
+  'help.article.packing-lists.packs.shape.title':
+    'Xác định danh sách dùng để làm gì',
+  'help.article.packing-lists.packs.shape.detail':
+    'Đặt tên và chọn loại: Xếp hành lý, Việc cần làm, Mua sắm hoặc Giấy tờ. Ở mục Thuộc về, giữ Mọi người trong chuyến đi hoặc chọn một người.',
+  'help.article.packing-lists.packs.items.title': 'Thêm các mục',
+  'help.article.packing-lists.packs.items.detail':
+    'Nhập một mục vào ô dưới danh sách rồi nhấn Enter. Nút cạnh ô mở biểu mẫu đầy đủ, nơi bạn đặt trọng lượng, nhóm hoặc người phụ trách.',
+  'help.article.packing-lists.packs.groups':
+    'Chọn Thêm nhóm để xếp các mục dưới những tiêu đề như Quần áo. Danh sách hành lý trống còn có Thêm bộ khởi đầu, gồm những món thường dùng để bắt đầu.',
+  'help.article.packing-lists.packs.templates':
+    'Để dùng lại một danh sách, chọn Lưu làm mẫu trong menu của nó. Mọi người trong không gian làm việc đều thấy mẫu, và Từ một mẫu thêm danh sách mới từ mẫu đó vào chuyến đi.',
+  'help.article.packing-lists.packs.roles.title': 'Ai được sửa danh sách',
+  'help.article.packing-lists.packs.roles.body':
+    'Chủ chuyến đi và người chỉnh sửa có thể sửa danh sách. Những người khác xem được chuyến đi thì đọc được. Với chuyến đi đã lưu trữ, không ai sửa được cho đến khi nó được khôi phục.',
+  'help.article.packing-lists.ticking.heading': 'Đánh dấu',
+  'help.article.packing-lists.ticking.body':
+    'Tích vào ô cạnh một mục khi đã xếp hoặc đã làm xong. Ai mở danh sách cũng thấy cùng dấu tích đó, và thanh tiến độ tăng theo.',
+  'help.article.packing-lists.ticking.filters':
+    'Vẫn còn phải làm và Xong lọc các mục theo dấu tích. Dùng chung hiện danh sách cho mọi người trong chuyến đi, còn Của tôi hiện danh sách thuộc về bạn.',
+  'help.article.packing-lists.ticking.all':
+    'Menu của danh sách có Tích hết, Bỏ tích hết và Đặt lại cho chuyến sau, giữ nguyên các mục và bỏ dấu tích.',
+  'help.article.packing-lists.copy.heading': 'Sao chép chuyến đi',
+  'help.article.packing-lists.copy.body':
+    'Ở Chuyến đi của tôi, mở menu của một chuyến đi và chọn Sao chép. Đặt tên bản sao, chọn ngày hoặc chọn Sao chép không kèm ngày, rồi chọn Sao chép chuyến đi. Ai xem được chuyến đi đều có thể sao chép, và bản sao thuộc về người đó.',
+  'help.article.packing-lists.copy.carries':
+    'Các ngày, địa điểm, ghi chú và danh sách được chép sang, trừ danh sách việc cần làm. Danh sách được sao chép không có mục nào được tích và không giao cho ai.',
+  'help.article.packing-lists.copy.stays.title': 'Những gì không được chép',
+  'help.article.packing-lists.copy.stays.body':
+    'Đặt chỗ, phương tiện, chỗ ở, chi phí, tệp và những người trong chuyến đi không được sao chép.',
+  'help.article.getting-started.next.packing.label': 'Danh sách hành lý',
+  'help.article.getting-started.next.packing.description':
+    'Xếp đồ, đánh dấu và sao chép chuyến đi.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

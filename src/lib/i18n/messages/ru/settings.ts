@@ -1124,6 +1124,47 @@ const messages = {
   'help.article.getting-started.next.money.label': 'Деньги и кто кому должен',
   'help.article.getting-started.next.money.description':
     'Записывайте расходы, делите их и рассчитывайтесь.',
+  'help.article.packing-lists.title': 'Списки вещей',
+  'help.article.packing-lists.summary':
+    'Составляйте списки вещей и дел, отмечайте пункты и копируйте поездки.',
+  'help.article.packing-lists.intro':
+    'Откройте поездку и выберите «Списки». Там находятся списки вещей и дел этой поездки.',
+  'help.article.packing-lists.packs.heading': 'Сборы и дела',
+  'help.article.packing-lists.packs.add.title': 'Выберите «Новый список»',
+  'help.article.packing-lists.packs.add.detail':
+    'Кнопка находится вверху вкладки «Списки».',
+  'help.article.packing-lists.packs.shape.title':
+    'Укажите, для чего нужен список',
+  'help.article.packing-lists.packs.shape.detail':
+    'Назовите его и выберите вид: «Сборы», «Дела», «Покупки» или «Документы». В поле «Принадлежит» оставьте «Все в поездке» или выберите одного человека.',
+  'help.article.packing-lists.packs.items.title': 'Добавьте пункты',
+  'help.article.packing-lists.packs.items.detail':
+    'Введите пункт в поле под списком и нажмите Enter. Кнопка рядом с полем открывает полную форму, где можно указать вес, группу или ответственного.',
+  'help.article.packing-lists.packs.groups':
+    'Выберите «Добавить группу», чтобы разложить пункты под заголовками, например «Одежда». В пустом списке вещей есть также «Добавить стартовый набор» с обычными вещами для начала.',
+  'help.article.packing-lists.packs.templates':
+    'Чтобы использовать список снова, выберите в его меню «Сохранить как шаблон». Шаблон видят все в вашем рабочем пространстве, а «Из шаблона» добавляет в поездку новый список на его основе.',
+  'help.article.packing-lists.packs.roles.title': 'Кто может менять списки',
+  'help.article.packing-lists.packs.roles.body':
+    'Списки могут менять владелец и редакторы поездки. Остальные, кто видит поездку, могут их читать. В архивной поездке их никто не может менять, пока она не восстановлена.',
+  'help.article.packing-lists.ticking.heading': 'Отметки',
+  'help.article.packing-lists.ticking.body':
+    'Отметьте пункт, когда вещь уложена или дело сделано. Все, кто открывает список, видят одну и ту же отметку, и полоса прогресса продвигается.',
+  'help.article.packing-lists.ticking.filters':
+    '«Ещё осталось» и «Готово» отбирают пункты по отметке. «Общие» показывает списки для всех в поездке, а «Мои» — те, что принадлежат вам.',
+  'help.article.packing-lists.ticking.all':
+    'В меню списка есть «Отметить всё», «Снять все отметки» и «Сбросить к следующей поездке»: пункты остаются, а отметки снимаются.',
+  'help.article.packing-lists.copy.heading': 'Копирование поездки',
+  'help.article.packing-lists.copy.body':
+    'На странице «Мои поездки» откройте меню поездки и выберите «Копировать». Назовите копию, задайте даты или выберите «Копировать без дат», затем «Копировать поездку». Скопировать поездку может любой, кто её видит, и копия принадлежит ему.',
+  'help.article.packing-lists.copy.carries':
+    'Переносятся дни, места, заметки и списки, кроме списков дел. В скопированном списке нет отметок и никто не назначен.',
+  'help.article.packing-lists.copy.stays.title': 'Что не копируется',
+  'help.article.packing-lists.copy.stays.body':
+    'Бронирования, транспорт, проживание, расходы, файлы и участники поездки не копируются.',
+  'help.article.getting-started.next.packing.label': 'Списки вещей',
+  'help.article.getting-started.next.packing.description':
+    'Соберите вещи, отмечайте их и копируйте поездки.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

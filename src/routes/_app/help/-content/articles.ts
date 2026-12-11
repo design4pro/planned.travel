@@ -114,6 +114,13 @@ export const ARTICLES: ReadonlyArray<HelpArticle> = [
       },
       {
         kind: 'link',
+        to: { article: 'packing-lists' },
+        label: 'settings.help.article.getting-started.next.packing.label',
+        description:
+          'settings.help.article.getting-started.next.packing.description',
+      },
+      {
+        kind: 'link',
         to: '/trips',
         label: 'settings.help.article.getting-started.next.trips.label',
         description:
@@ -373,6 +380,89 @@ export const ARTICLES: ReadonlyArray<HelpArticle> = [
       {
         kind: 'paragraph',
         text: 'settings.help.article.money-and-who-owes-what.roles.read',
+      },
+    ],
+  },
+  {
+    slug: 'packing-lists',
+    title: 'settings.help.article.packing-lists.title',
+    summary: 'settings.help.article.packing-lists.summary',
+    blocks: [
+      { kind: 'paragraph', text: 'settings.help.article.packing-lists.intro' },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.packing-lists.packs.heading',
+        anchor: 'packs-and-to-dos',
+      },
+      {
+        kind: 'steps',
+        items: [
+          {
+            title: 'settings.help.article.packing-lists.packs.add.title',
+            detail: 'settings.help.article.packing-lists.packs.add.detail',
+          },
+          {
+            title: 'settings.help.article.packing-lists.packs.shape.title',
+            detail: 'settings.help.article.packing-lists.packs.shape.detail',
+          },
+          {
+            title: 'settings.help.article.packing-lists.packs.items.title',
+            detail: 'settings.help.article.packing-lists.packs.items.detail',
+          },
+        ],
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.packing-lists.packs.groups',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.packing-lists.packs.templates',
+      },
+      {
+        kind: 'callout',
+        tone: 'info',
+        title: 'settings.help.article.packing-lists.packs.roles.title',
+        text: 'settings.help.article.packing-lists.packs.roles.body',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.packing-lists.ticking.heading',
+        anchor: 'ticking-things-off',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.packing-lists.ticking.body',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.packing-lists.ticking.filters',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.packing-lists.ticking.all',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.packing-lists.copy.heading',
+        anchor: 'copying-a-trip',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.packing-lists.copy.body',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.packing-lists.copy.carries',
+      },
+      {
+        kind: 'callout',
+        tone: 'info',
+        title: 'settings.help.article.packing-lists.copy.stays.title',
+        text: 'settings.help.article.packing-lists.copy.stays.body',
       },
     ],
   },
