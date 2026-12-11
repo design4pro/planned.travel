@@ -121,6 +121,13 @@ export const ARTICLES: ReadonlyArray<HelpArticle> = [
       },
       {
         kind: 'link',
+        to: { article: 'sharing-a-trip' },
+        label: 'settings.help.article.getting-started.next.sharing.label',
+        description:
+          'settings.help.article.getting-started.next.sharing.description',
+      },
+      {
+        kind: 'link',
         to: '/trips',
         label: 'settings.help.article.getting-started.next.trips.label',
         description:
@@ -463,6 +470,107 @@ export const ARTICLES: ReadonlyArray<HelpArticle> = [
         tone: 'info',
         title: 'settings.help.article.packing-lists.copy.stays.title',
         text: 'settings.help.article.packing-lists.copy.stays.body',
+      },
+    ],
+  },
+  {
+    slug: 'sharing-a-trip',
+    title: 'settings.help.article.sharing-a-trip.title',
+    summary: 'settings.help.article.sharing-a-trip.summary',
+    blocks: [
+      { kind: 'paragraph', text: 'settings.help.article.sharing-a-trip.intro' },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.sharing-a-trip.members.heading',
+        anchor: 'trip-members-and-their-roles',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.sharing-a-trip.members.body',
+      },
+      {
+        kind: 'list',
+        ordered: false,
+        items: [
+          'settings.help.article.sharing-a-trip.members.owner',
+          'settings.help.article.sharing-a-trip.members.editor',
+          'settings.help.article.sharing-a-trip.members.viewer',
+        ],
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.sharing-a-trip.members.add',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.sharing-a-trip.members.change',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.sharing-a-trip.members.link',
+      },
+      {
+        kind: 'callout',
+        tone: 'info',
+        title: 'settings.help.article.sharing-a-trip.members.workspace.title',
+        text: 'settings.help.article.sharing-a-trip.members.workspace.body',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.sharing-a-trip.guests.heading',
+        anchor: 'guests',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.sharing-a-trip.guests.body',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.sharing-a-trip.guests.add',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.sharing-a-trip.guests.manage',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.sharing-a-trip.visibility.heading',
+        anchor: 'who-can-see-a-trip',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.sharing-a-trip.visibility.private',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.sharing-a-trip.visibility.workspace',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.sharing-a-trip.leaving.heading',
+        anchor: 'leaving-a-trip',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.sharing-a-trip.leaving.body',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.sharing-a-trip.leaving.private',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.sharing-a-trip.leaving.costs',
+      },
+      {
+        kind: 'callout',
+        tone: 'warning',
+        title: 'settings.help.article.sharing-a-trip.leaving.owner.title',
+        text: 'settings.help.article.sharing-a-trip.leaving.owner.body',
       },
     ],
   },

@@ -1157,6 +1157,56 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'Packlisten',
   'help.article.getting-started.next.packing.description':
     'Packen, abhaken und eine Reise kopieren.',
+  'help.article.sharing-a-trip.title': 'Eine Reise teilen',
+  'help.article.sharing-a-trip.summary':
+    'Füge Personen zu einer Reise hinzu, lege fest, was sie dürfen, und wer sie sehen kann.',
+  'help.article.sharing-a-trip.intro':
+    'Über Teilen oben in einer Reise öffnest du die Seite Personen. Sie zeigt, wer dabei ist und wer die Reise finden kann.',
+  'help.article.sharing-a-trip.members.heading':
+    'Reisemitglieder und ihre Rollen',
+  'help.article.sharing-a-trip.members.body':
+    'Ein Reisemitglied ist eine Person mit Konto, die zur Reise gehört. Jedes Mitglied hat genau eine Rolle.',
+  'help.article.sharing-a-trip.members.owner':
+    'Inhaber: darf alles, was ein Bearbeiter darf, und ändert außerdem die Angaben zur Reise, archiviert oder löscht sie und verwaltet ihre Personen.',
+  'help.article.sharing-a-trip.members.editor':
+    'Bearbeiter: ändert den Plan und die Kosten und beteiligt sich an Unterhaltung, Notizen und Umfragen der Reise.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Betrachter: liest die Reise samt Kosten und Unterhaltung, ändert aber nichts.',
+  'help.article.sharing-a-trip.members.add':
+    'Um jemanden hinzuzufügen, sucht ein Inhaber unter Jemanden hinzufügen eine Person aus dem Arbeitsbereich aus, wählt bei Kommt dazu als eine Rolle und dann Zur Reise hinzufügen.',
+  'help.article.sharing-a-trip.members.change':
+    'Ein Inhaber kann die Rolle eines Mitglieds ändern oder es aus der Liste entfernen. Eine Reise kann mehrere Inhaber haben.',
+  'help.article.sharing-a-trip.members.link':
+    'Ein Inhaber kann auch einen Einladungslink erstellen. Wer zum Arbeitsbereich gehört und ihn öffnet, kann als Betrachter oder Bearbeiter beitreten, nie als Inhaber. Wird der Link ersetzt oder ausgeschaltet, funktionieren bereits verschickte Kopien nicht mehr.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Jemand außerhalb des Arbeitsbereichs',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Nur Personen aus deinem Arbeitsbereich können Reisemitglieder werden. Neue Personen lädt zuerst ein Inhaber oder Admin des Arbeitsbereichs in den Einstellungen ein.',
+  'help.article.sharing-a-trip.guests.heading': 'Gäste',
+  'help.article.sharing-a-trip.guests.body':
+    'Ein Gast ist jemand, der mitreist und kein Konto hat. Ein Gast ist nur ein Name: Er kann sich nicht anmelden und erhält keine Benachrichtigungen.',
+  'help.article.sharing-a-trip.guests.add':
+    'Dafür trägt ein Inhaber unter Reisen mit dir einen Namen ein und wählt Gast hinzufügen. Zwei Gäste einer Reise können nicht denselben Namen haben, und eine Reise fasst bis zu 50 Gäste.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Ein Inhaber kann einen Gast umbenennen oder entfernen. Tritt die Person später als Mitglied bei, kann ein Inhaber den Gast mit diesem Mitglied zusammenführen. Das lässt sich nicht rückgängig machen.',
+  'help.article.sharing-a-trip.visibility.heading': 'Wer eine Reise sehen kann',
+  'help.article.sharing-a-trip.visibility.private':
+    'Eine neue Reise ist privat: Nur ihre Mitglieder sehen sie.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Unter Wer diese Reise finden kann kann ein Inhaber Für alle im Arbeitsbereich sichtbar einschalten. Dann können alle dort die Reise öffnen und lesen, den Plan ändern aber nur Inhaber und Bearbeiter.',
+  'help.article.sharing-a-trip.leaving.heading': 'Eine Reise verlassen',
+  'help.article.sharing-a-trip.leaving.body':
+    'Jedes Mitglied kann gehen: Wähle auf der Seite Personen neben deinem Namen Diese Reise verlassen und bestätige.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Was du hinzugefügt hast, bleibt in der Reise. Eine private Reise kannst du erst wieder öffnen, wenn du erneut hinzugefügt wirst. Ist die Reise für den Arbeitsbereich sichtbar, kannst du sie weiterhin lesen.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Das Verlassen löscht deinen Anteil an den Kosten nicht: Deine Anteile bleiben, und noch nicht beglichenes Geld bleibt in den Salden.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Der letzte Inhaber',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Eine Reise behält immer mindestens einen Inhaber. Bist du der einzige, mache zuerst jemand anderen zum Inhaber.',
+  'help.article.getting-started.next.sharing.label': 'Eine Reise teilen',
+  'help.article.getting-started.next.sharing.description':
+    'Personen hinzufügen, Rollen vergeben und die Sichtbarkeit wählen.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

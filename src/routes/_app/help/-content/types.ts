@@ -13,6 +13,7 @@ export type HelpSlug =
   | 'planning-a-trip-day-by-day'
   | 'money-and-who-owes-what'
   | 'packing-lists'
+  | 'sharing-a-trip'
 
 /** Param-free screens an article may point at. */
 export type HelpRoute = '/trips' | '/settings'

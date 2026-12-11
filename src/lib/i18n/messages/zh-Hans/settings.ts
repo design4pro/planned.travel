@@ -963,6 +963,54 @@ const messages = {
   'help.article.getting-started.next.packing.label': '行李清单',
   'help.article.getting-started.next.packing.description':
     '收拾行李、勾选完成项并复制行程。',
+  'help.article.sharing-a-trip.title': '共享旅行',
+  'help.article.sharing-a-trip.summary':
+    '把成员加入旅行，决定他们能做什么，以及谁能看到这次旅行。',
+  'help.article.sharing-a-trip.intro':
+    '点击旅行顶部的“共享”会打开“成员”页面，那里会显示谁在这次旅行中、谁能找到它。',
+  'help.article.sharing-a-trip.members.heading': '旅行成员及其角色',
+  'help.article.sharing-a-trip.members.body':
+    '旅行成员是拥有账户并加入了这次旅行的人。每位成员有一个角色。',
+  'help.article.sharing-a-trip.members.owner':
+    '所有者：能做编辑者能做的一切，还可以修改旅行详情、归档或删除旅行，并管理成员。',
+  'help.article.sharing-a-trip.members.editor':
+    '编辑者：可以修改行程和费用，并参与旅行的对话、笔记和投票。',
+  'help.article.sharing-a-trip.members.viewer':
+    '查看者：可以阅读旅行，包括费用和对话，但不能做任何修改。',
+  'help.article.sharing-a-trip.members.add':
+    '要添加成员，所有者在“添加成员”中找到工作区里的人，在“加入身份”中选择角色，然后点击“添加到旅行”。',
+  'help.article.sharing-a-trip.members.change':
+    '所有者可以更改成员的角色，或将其从列表中移除。一次旅行可以有多位所有者。',
+  'help.article.sharing-a-trip.members.link':
+    '所有者还可以创建邀请链接。工作区里的人打开链接后可以作为查看者或编辑者加入，但不能作为所有者加入。更换或关闭链接后，之前发出的链接都会失效。',
+  'help.article.sharing-a-trip.members.workspace.title': '工作区以外的人',
+  'help.article.sharing-a-trip.members.workspace.body':
+    '只有工作区里的人才能成为旅行成员。新成员需要先由工作区的所有者或管理员在“设置”中邀请。',
+  'help.article.sharing-a-trip.guests.heading': '访客',
+  'help.article.sharing-a-trip.guests.body':
+    '访客是与你同行但没有账户的人。访客只是一个名字：无法登录，也不会收到通知。',
+  'help.article.sharing-a-trip.guests.add':
+    '要添加访客，所有者在“与你同行”下输入名字，然后点击“添加访客”。同一次旅行中的访客不能重名，最多可添加 50 位访客。',
+  'help.article.sharing-a-trip.guests.manage':
+    '所有者可以重命名或移除访客。如果这个人之后作为成员加入，所有者可以把访客合并到该成员。此操作无法撤销。',
+  'help.article.sharing-a-trip.visibility.heading': '谁能看到旅行',
+  'help.article.sharing-a-trip.visibility.private':
+    '新旅行是私密的：只有成员能看到。',
+  'help.article.sharing-a-trip.visibility.workspace':
+    '所有者可以在“谁能找到这次旅行”中打开“对工作区里的所有人可见”。之后工作区里的所有人都能打开并阅读这次旅行，但只有所有者和编辑者能修改行程。',
+  'help.article.sharing-a-trip.leaving.heading': '退出旅行',
+  'help.article.sharing-a-trip.leaving.body':
+    '任何成员都可以退出：在“成员”页面，点击你名字旁的“退出这次旅行”并确认。',
+  'help.article.sharing-a-trip.leaving.private':
+    '你添加的内容会保留在旅行中。除非有人重新添加你，否则你无法再打开私密旅行。如果旅行对工作区可见，你仍然可以阅读。',
+  'help.article.sharing-a-trip.leaving.costs':
+    '退出不会抹掉你在费用中的部分：你的分摊会保留，尚未结清的款项仍计入余额。',
+  'help.article.sharing-a-trip.leaving.owner.title': '最后一位所有者',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    '旅行始终至少保留一位所有者。如果只有你一位，请先让其他人成为所有者。',
+  'help.article.getting-started.next.sharing.label': '共享旅行',
+  'help.article.getting-started.next.sharing.description':
+    '添加成员、分配角色，并决定谁能看到旅行。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

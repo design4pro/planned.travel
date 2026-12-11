@@ -83,7 +83,7 @@ describe('the contents', () => {
       else fireEvent.click(clear)
       expect(input.value).toBe('')
       expect(document.activeElement).toBe(input)
-      await waitFor(() => expect(count()?.textContent).toBe('4 articles'))
+      await waitFor(() => expect(count()?.textContent).toBe('5 articles'))
     },
   )
 
