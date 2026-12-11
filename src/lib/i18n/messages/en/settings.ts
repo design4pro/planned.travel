@@ -1355,6 +1355,48 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'Keyboard shortcuts',
   'help.article.getting-started.next.shortcuts.description':
     'See which keys write, move and browse for you.',
+  'help.article.plans-and-billing.title': 'Plans and billing',
+  'help.article.plans-and-billing.summary':
+    'Read your workspace’s plan and limits, change plan, and manage payment.',
+  'help.article.plans-and-billing.intro':
+    'A plan belongs to a workspace, not to a person. Everything here is on the Billing screen in Settings.',
+  'help.article.plans-and-billing.read.heading':
+    'Reading your plan and its limits',
+  'help.article.plans-and-billing.read.body':
+    'The top of the screen names the current plan and says whether it renews or ends. Usage below it shows how much of each limit the workspace has used: members, trips, storage and places.',
+  'help.article.plans-and-billing.read.live':
+    'Usage is counted live and follows the plan in force right now. A meter says when its limit is used up, and when the plan has no limit.',
+  'help.article.plans-and-billing.read.role.title':
+    'Only owners and admins can change anything',
+  'help.article.plans-and-billing.read.role.body':
+    'If you are a member of the workspace, you can read the Billing screen but not change it.',
+  'help.article.plans-and-billing.change.heading': 'Changing plan',
+  'help.article.plans-and-billing.change.interval.title':
+    'Choose monthly or yearly',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Use the Billing interval switch above the plans.',
+  'help.article.plans-and-billing.change.members.title': 'Set the members',
+  'help.article.plans-and-billing.change.members.detail':
+    'On a plan that bills by member, pick the number of members first. It cannot be fewer than the people already in the workspace.',
+  'help.article.plans-and-billing.change.choose.title': 'Choose the plan',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Press the button on the plan you want. Depending on the change, you go to Polar to pay, or the change is applied and you come back here.',
+  'help.article.plans-and-billing.change.confirm':
+    'The screen then confirms the new plan, or says the change is scheduled and gives the date it takes effect. If it is still waiting, use Refresh.',
+  'help.article.plans-and-billing.change.code':
+    'Have a promotion code? Open “Have a promotion code?” above the plans and enter it. It applies from your next renewal.',
+  'help.article.plans-and-billing.pay.heading': 'Managing payment',
+  'help.article.plans-and-billing.pay.body':
+    'Manage billing opens the billing portal of Polar, our payment provider. Your card, billing address and receipts are managed there, and so is cancelling.',
+  'help.article.plans-and-billing.pay.none':
+    'Until a workspace has chosen a paid plan it has no billing profile, and Manage billing is switched off. Choosing a paid plan creates one.',
+  'help.article.plans-and-billing.pay.orders':
+    'Orders, further down the screen, lists the workspace’s orders, newest first.',
+  'help.article.plans-and-billing.pay.failed':
+    'If the last payment did not go through, the plan block at the top says so. Update your card in the portal.',
+  'help.article.getting-started.next.billing.label': 'Plans and billing',
+  'help.article.getting-started.next.billing.description':
+    'Read your plan and its limits, change plan and manage payment.',
 } as const satisfies NamespaceMessages
 
 export default messages

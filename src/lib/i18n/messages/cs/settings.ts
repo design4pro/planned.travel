@@ -1299,6 +1299,47 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'Klávesové zkratky',
   'help.article.getting-started.next.shortcuts.description':
     'Podívejte se, které klávesy za vás píší, přesouvají a procházejí.',
+  'help.article.plans-and-billing.title': 'Tarify a platby',
+  'help.article.plans-and-billing.summary':
+    'Přečtěte si tarif a limity pracovního prostoru, změňte tarif a spravujte platbu.',
+  'help.article.plans-and-billing.intro':
+    'Tarif patří pracovnímu prostoru, ne osobě. Vše je na obrazovce „Platby“ v Nastavení.',
+  'help.article.plans-and-billing.read.heading': 'Jak číst tarif a jeho limity',
+  'help.article.plans-and-billing.read.body':
+    'Horní část obrazovky uvádí současný tarif a zda se obnoví, nebo skončí. Pod ní využití ukazuje, kolik z každého limitu prostor spotřeboval: členů, cest, úložiště a míst.',
+  'help.article.plans-and-billing.read.live':
+    'Využití se počítá živě a řídí se tarifem, který platí právě teď. Měřič řekne, kdy je limit vyčerpán a kdy tarif limit nemá.',
+  'help.article.plans-and-billing.read.role.title':
+    'Měnit mohou jen vlastníci a správci',
+  'help.article.plans-and-billing.read.role.body':
+    'Jste-li členem pracovního prostoru, obrazovku „Platby“ si přečtete, ale nezměníte ji.',
+  'help.article.plans-and-billing.change.heading': 'Změna tarifu',
+  'help.article.plans-and-billing.change.interval.title':
+    'Zvolte měsíčně, nebo ročně',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Použijte přepínač „Fakturační období“ nad tarify.',
+  'help.article.plans-and-billing.change.members.title': 'Nastavte členy',
+  'help.article.plans-and-billing.change.members.detail':
+    'U tarifu účtovaného za člena nejdřív zvolte počet členů. Nemůže být nižší než počet lidí, kteří už v prostoru jsou.',
+  'help.article.plans-and-billing.change.choose.title': 'Zvolte tarif',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Stiskněte tlačítko u tarifu, který chcete. Podle změny přejdete k platbě do Polaru, nebo se změna použije a vrátíte se sem.',
+  'help.article.plans-and-billing.change.confirm':
+    'Obrazovka pak potvrdí nový tarif, nebo uvede, že změna je naplánovaná, a od kdy platí. Pokud ještě čeká, použijte „Obnovit“.',
+  'help.article.plans-and-billing.change.code':
+    'Máte promo kód? Otevřete „Máte promo kód?“ nad tarify a zadejte ho. Platí od dalšího obnovení.',
+  'help.article.plans-and-billing.pay.heading': 'Správa platby',
+  'help.article.plans-and-billing.pay.body':
+    '„Správa fakturace“ otevře fakturační portál Polaru, našeho poskytovatele plateb. Karta, fakturační adresa i doklady se spravují tam, stejně jako zrušení.',
+  'help.article.plans-and-billing.pay.none':
+    'Dokud prostor nezvolí placený tarif, nemá fakturační profil a „Správa fakturace“ je vypnuté. Zvolení placeného tarifu jej vytvoří.',
+  'help.article.plans-and-billing.pay.orders':
+    '„Objednávky“ níže na obrazovce uvádí objednávky prostoru, nejnovější první.',
+  'help.article.plans-and-billing.pay.failed':
+    'Pokud poslední platba neprošla, řekne to blok tarifu nahoře. Aktualizujte kartu v portálu.',
+  'help.article.getting-started.next.billing.label': 'Tarify a platby',
+  'help.article.getting-started.next.billing.description':
+    'Přečtěte si tarif a limity, změňte tarif a spravujte platbu.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

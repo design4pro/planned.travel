@@ -1277,6 +1277,48 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'Klavye kısayolları',
   'help.article.getting-started.next.shortcuts.description':
     'Hangi tuşların sizin yerinize yazdığını, taşıdığını ve gezdiğini görün.',
+  'help.article.plans-and-billing.title': 'Planlar ve faturalama',
+  'help.article.plans-and-billing.summary':
+    'Çalışma alanının planını ve sınırlarını oku, planı değiştir ve ödemeyi yönet.',
+  'help.article.plans-and-billing.intro':
+    'Bir plan bir çalışma alanına aittir, kişiye değil. Hepsi Ayarlar’daki “Ödeme” ekranındadır.',
+  'help.article.plans-and-billing.read.heading':
+    'Planını ve sınırlarını okumak',
+  'help.article.plans-and-billing.read.body':
+    'Ekranın üstü geçerli planı ve yenilenip yenilenmediğini ya da bitip bitmediğini söyler. Altındaki kullanım, çalışma alanının her sınırdan ne kadarını kullandığını gösterir: üyeler, geziler, depolama ve yerler.',
+  'help.article.plans-and-billing.read.live':
+    'Kullanım canlı sayılır ve şu an geçerli planı izler. Bir ölçer, sınırı dolduğunda ve planın sınırı olmadığında bunu söyler.',
+  'help.article.plans-and-billing.read.role.title':
+    'Yalnızca sahipler ve yöneticiler değiştirebilir',
+  'help.article.plans-and-billing.read.role.body':
+    'Çalışma alanının üyesiysen “Ödeme” ekranını okuyabilirsin ama değiştiremezsin.',
+  'help.article.plans-and-billing.change.heading': 'Plan değiştirmek',
+  'help.article.plans-and-billing.change.interval.title':
+    'Aylık ya da yıllık seç',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Planların üstündeki “Ödeme aralığı” anahtarını kullan.',
+  'help.article.plans-and-billing.change.members.title': 'Üyeleri ayarla',
+  'help.article.plans-and-billing.change.members.detail':
+    'Üye başına faturalanan bir planda önce üye sayısını seç. Çalışma alanındaki kişi sayısından az olamaz.',
+  'help.article.plans-and-billing.change.choose.title': 'Planı seç',
+  'help.article.plans-and-billing.change.choose.detail':
+    'İstediğin planın düğmesine bas. Değişikliğe göre ödemek için Polar’a gidersin ya da değişiklik uygulanır ve buraya dönersin.',
+  'help.article.plans-and-billing.change.confirm':
+    'Ekran sonra yeni planı onaylar ya da değişikliğin planlandığını ve ne zaman geçerli olacağını söyler. Hâlâ bekliyorsa “Yenile” kullan.',
+  'help.article.plans-and-billing.change.code':
+    'Promosyon kodun mu var? Planların üstündeki “Promosyon kodunuz var mı?” bölümünü aç ve gir. Bir sonraki yenilemeden itibaren geçerli olur.',
+  'help.article.plans-and-billing.pay.heading': 'Ödemeyi yönetmek',
+  'help.article.plans-and-billing.pay.body':
+    '“Faturalandırmayı yönet”, ödeme sağlayıcımız Polar’ın faturalama portalını açar. Kartını, fatura adresini ve makbuzlarını, iptali de orada yönetirsin.',
+  'help.article.plans-and-billing.pay.none':
+    'Bir çalışma alanı ücretli plan seçene kadar faturalama profili yoktur ve “Faturalandırmayı yönet” kapalıdır. Ücretli plan seçmek bir profil oluşturur.',
+  'help.article.plans-and-billing.pay.orders':
+    'Ekranın daha aşağısındaki “Siparişler”, çalışma alanının siparişlerini en yeniden başlayarak listeler.',
+  'help.article.plans-and-billing.pay.failed':
+    'Son ödeme geçmediyse üstteki plan bloğu bunu söyler. Kartını portalda güncelle.',
+  'help.article.getting-started.next.billing.label': 'Planlar ve faturalama',
+  'help.article.getting-started.next.billing.description':
+    'Planını ve sınırlarını oku, planı değiştir ve ödemeyi yönet.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1307,6 +1307,48 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'Sneltoetsen',
   'help.article.getting-started.next.shortcuts.description':
     'Zie welke toetsen voor je schrijven, verplaatsen en bladeren.',
+  'help.article.plans-and-billing.title': 'Abonnementen en betaling',
+  'help.article.plans-and-billing.summary':
+    'Lees het abonnement en de limieten van je werkruimte, wissel van abonnement en beheer de betaling.',
+  'help.article.plans-and-billing.intro':
+    'Een abonnement hoort bij een werkruimte, niet bij een persoon. Alles hier staat op het scherm ‘Facturering’ in Instellingen.',
+  'help.article.plans-and-billing.read.heading':
+    'Je abonnement en de limieten lezen',
+  'help.article.plans-and-billing.read.body':
+    'Bovenaan het scherm staat het huidige abonnement en of het wordt verlengd of eindigt. Daaronder laat het gebruik zien hoeveel van elke limiet de werkruimte heeft gebruikt: leden, reizen, opslag en plaatsen.',
+  'help.article.plans-and-billing.read.live':
+    'Het gebruik wordt live geteld en volgt het abonnement dat nu geldt. Een meter meldt wanneer de limiet op is en wanneer het abonnement geen limiet heeft.',
+  'help.article.plans-and-billing.read.role.title':
+    'Alleen eigenaren en beheerders kunnen iets wijzigen',
+  'help.article.plans-and-billing.read.role.body':
+    'Als je lid van de werkruimte bent, kun je het scherm ‘Facturering’ lezen maar niet wijzigen.',
+  'help.article.plans-and-billing.change.heading': 'Van abonnement wisselen',
+  'help.article.plans-and-billing.change.interval.title':
+    'Maandelijks of jaarlijks kiezen',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Gebruik de schakelaar ‘Facturatieritme’ boven de abonnementen.',
+  'help.article.plans-and-billing.change.members.title': 'De leden instellen',
+  'help.article.plans-and-billing.change.members.detail':
+    'Kies bij een abonnement dat per lid wordt gefactureerd eerst het aantal leden. Het mag niet lager zijn dan het aantal mensen in de werkruimte.',
+  'help.article.plans-and-billing.change.choose.title': 'Het abonnement kiezen',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Druk op de knop bij het abonnement dat je wilt. Afhankelijk van de wijziging ga je naar Polar om te betalen, of de wijziging wordt toegepast en kom je hier terug.',
+  'help.article.plans-and-billing.change.confirm':
+    'Het scherm bevestigt dan het nieuwe abonnement, of meldt dat de wijziging gepland is en wanneer die ingaat. Wacht het nog, gebruik dan ‘Vernieuwen’.',
+  'help.article.plans-and-billing.change.code':
+    'Heb je een actiecode? Open ‘Heb je een promotiecode?’ boven de abonnementen en voer hem in. Hij geldt vanaf je volgende verlenging.',
+  'help.article.plans-and-billing.pay.heading': 'De betaling beheren',
+  'help.article.plans-and-billing.pay.body':
+    '‘Facturatie beheren’ opent het factureringsportaal van Polar, onze betaalprovider. Je kaart, factuuradres en bonnen beheer je daar, en daar zeg je ook op.',
+  'help.article.plans-and-billing.pay.none':
+    'Zolang een werkruimte geen betaald abonnement heeft gekozen, is er geen factureringsprofiel en staat ‘Facturatie beheren’ uit. Een betaald abonnement kiezen maakt er een aan.',
+  'help.article.plans-and-billing.pay.orders':
+    '‘Bestellingen’, lager op het scherm, toont de bestellingen van de werkruimte, nieuwste eerst.',
+  'help.article.plans-and-billing.pay.failed':
+    'Is de laatste betaling niet gelukt, dan staat dat in het abonnementsblok bovenaan. Werk je kaart bij in het portaal.',
+  'help.article.getting-started.next.billing.label': 'Abonnementen en betaling',
+  'help.article.getting-started.next.billing.description':
+    'Lees je abonnement en de limieten, wissel van abonnement en beheer de betaling.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1113,6 +1113,45 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': '键盘快捷键',
   'help.article.getting-started.next.shortcuts.description':
     '了解哪些按键可以替你输入、移动和浏览。',
+  'help.article.plans-and-billing.title': '套餐与账单',
+  'help.article.plans-and-billing.summary':
+    '查看工作区的套餐和限额，更换套餐，并管理付款。',
+  'help.article.plans-and-billing.intro':
+    '套餐属于工作区，而不是个人。这些都在“设置”里的“账单”页面。',
+  'help.article.plans-and-billing.read.heading': '查看套餐及其限额',
+  'help.article.plans-and-billing.read.body':
+    '页面顶部写明当前套餐，以及它是续订还是到期。下方的用量显示工作区已用掉每项限额的多少：成员、行程、存储空间和地点。',
+  'help.article.plans-and-billing.read.live':
+    '用量是实时统计的，并遵循当前生效的套餐。额度用完时，以及套餐没有限额时，计量条都会说明。',
+  'help.article.plans-and-billing.read.role.title': '只有所有者和管理员能更改',
+  'help.article.plans-and-billing.read.role.body':
+    '如果你是工作区成员，可以查看“账单”页面，但不能更改。',
+  'help.article.plans-and-billing.change.heading': '更换套餐',
+  'help.article.plans-and-billing.change.interval.title': '选择按月或按年',
+  'help.article.plans-and-billing.change.interval.detail':
+    '使用套餐上方的“计费周期”开关。',
+  'help.article.plans-and-billing.change.members.title': '设置成员数',
+  'help.article.plans-and-billing.change.members.detail':
+    '按成员计费的套餐要先选成员数，不能少于工作区里已有的人数。',
+  'help.article.plans-and-billing.change.choose.title': '选择套餐',
+  'help.article.plans-and-billing.change.choose.detail':
+    '点击你想要的套餐上的按钮。视更改而定，你会前往 Polar 付款，或者更改直接生效并回到这里。',
+  'help.article.plans-and-billing.change.confirm':
+    '随后页面会确认新套餐，或说明更改已安排及生效日期。如果仍在等待，请使用“刷新”。',
+  'help.article.plans-and-billing.change.code':
+    '有优惠码？打开套餐上方的“有促销码吗？”并输入。它从下次续订起生效。',
+  'help.article.plans-and-billing.pay.heading': '管理付款',
+  'help.article.plans-and-billing.pay.body':
+    '“管理账单”会打开我们的支付服务商 Polar 的账单门户。银行卡、账单地址和收据都在那里管理，取消订阅也是。',
+  'help.article.plans-and-billing.pay.none':
+    '工作区选择付费套餐之前没有账单档案，“管理账单”处于关闭状态。选择付费套餐后会创建档案。',
+  'help.article.plans-and-billing.pay.orders':
+    '页面更下方的“订单”按从新到旧列出工作区的订单。',
+  'help.article.plans-and-billing.pay.failed':
+    '如果上一次付款没有成功，顶部的套餐区块会说明。请在门户里更新银行卡。',
+  'help.article.getting-started.next.billing.label': '套餐与账单',
+  'help.article.getting-started.next.billing.description':
+    '查看套餐和限额，更换套餐，并管理付款。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

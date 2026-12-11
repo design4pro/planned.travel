@@ -1304,6 +1304,47 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'Atalhos de teclado',
   'help.article.getting-started.next.shortcuts.description':
     'Veja quais teclas escrevem, movem e percorrem por você.',
+  'help.article.plans-and-billing.title': 'Planos e cobrança',
+  'help.article.plans-and-billing.summary':
+    'Veja o plano e os limites do seu espaço de trabalho, troque de plano e gerencie o pagamento.',
+  'help.article.plans-and-billing.intro':
+    'Um plano pertence a um espaço de trabalho, não a uma pessoa. Tudo isto fica na tela “Pagamento” das Configurações.',
+  'help.article.plans-and-billing.read.heading': 'Ver seu plano e seus limites',
+  'help.article.plans-and-billing.read.body':
+    'O topo da tela mostra o plano atual e se ele renova ou termina. Abaixo, o uso mostra quanto de cada limite o espaço já usou: membros, viagens, armazenamento e lugares.',
+  'help.article.plans-and-billing.read.live':
+    'O uso é contado ao vivo e segue o plano em vigor agora. Um medidor avisa quando o limite acaba e quando o plano não tem limite.',
+  'help.article.plans-and-billing.read.role.title':
+    'Só proprietários e administradores podem alterar',
+  'help.article.plans-and-billing.read.role.body':
+    'Se você é membro do espaço de trabalho, pode ler a tela “Pagamento”, mas não alterá-la.',
+  'help.article.plans-and-billing.change.heading': 'Trocar de plano',
+  'help.article.plans-and-billing.change.interval.title':
+    'Escolher mensal ou anual',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Use o seletor “Período de cobrança” acima dos planos.',
+  'help.article.plans-and-billing.change.members.title': 'Definir os membros',
+  'help.article.plans-and-billing.change.members.detail':
+    'Num plano cobrado por membro, escolha primeiro o número de membros. Ele não pode ser menor que as pessoas já no espaço.',
+  'help.article.plans-and-billing.change.choose.title': 'Escolher o plano',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Toque no botão do plano desejado. Conforme a mudança, você vai à Polar para pagar ou a mudança é aplicada e você volta aqui.',
+  'help.article.plans-and-billing.change.confirm':
+    'A tela então confirma o novo plano ou diz que a mudança está agendada e a data em que vale. Se ainda estiver aguardando, use “Atualizar”.',
+  'help.article.plans-and-billing.change.code':
+    'Tem um código promocional? Abra “Tem um código promocional?” acima dos planos e digite-o. Ele vale a partir da próxima renovação.',
+  'help.article.plans-and-billing.pay.heading': 'Gerenciar o pagamento',
+  'help.article.plans-and-billing.pay.body':
+    '“Gerenciar cobrança” abre o portal de cobrança da Polar, nosso provedor de pagamentos. Cartão, endereço de cobrança e recibos são gerenciados lá, e o cancelamento também.',
+  'help.article.plans-and-billing.pay.none':
+    'Enquanto um espaço não escolher um plano pago, ele não tem perfil de cobrança e “Gerenciar cobrança” fica desativado. Escolher um plano pago cria um.',
+  'help.article.plans-and-billing.pay.orders':
+    '“Pedidos”, mais abaixo na tela, lista os pedidos do espaço, do mais recente ao mais antigo.',
+  'help.article.plans-and-billing.pay.failed':
+    'Se o último pagamento não foi concluído, o bloco do plano no topo avisa. Atualize seu cartão no portal.',
+  'help.article.getting-started.next.billing.label': 'Planos e cobrança',
+  'help.article.getting-started.next.billing.description':
+    'Veja seu plano e seus limites, troque de plano e gerencie o pagamento.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1293,6 +1293,48 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'Billentyűparancsok',
   'help.article.getting-started.next.shortcuts.description':
     'Nézd meg, mely billentyűk írnak, mozgatnak és lapoznak helyetted.',
+  'help.article.plans-and-billing.title': 'Csomagok és számlázás',
+  'help.article.plans-and-billing.summary':
+    'Olvasd le a munkaterület csomagját és korlátait, válts csomagot, és kezeld a fizetést.',
+  'help.article.plans-and-billing.intro':
+    'A csomag egy munkaterülethez tartozik, nem egy személyhez. Minden a Beállítások „Számlázás” képernyőjén van.',
+  'help.article.plans-and-billing.read.heading':
+    'A csomag és a korlátok leolvasása',
+  'help.article.plans-and-billing.read.body':
+    'A képernyő teteje megnevezi a jelenlegi csomagot, és hogy megújul-e vagy lejár. Alatta a használat mutatja, hogy a munkaterület az egyes korlátokból mennyit használt: tagokat, utakat, tárhelyet és helyeket.',
+  'help.article.plans-and-billing.read.live':
+    'A használatot élőben számoljuk, és az éppen érvényes csomagot követi. A mérő jelzi, ha a korlát elfogyott, és ha a csomagnak nincs korlátja.',
+  'help.article.plans-and-billing.read.role.title':
+    'Csak tulajdonosok és adminok módosíthatnak',
+  'help.article.plans-and-billing.read.role.body':
+    'Ha a munkaterület tagja vagy, a „Számlázás” képernyőt elolvashatod, de nem módosíthatod.',
+  'help.article.plans-and-billing.change.heading': 'Csomagváltás',
+  'help.article.plans-and-billing.change.interval.title':
+    'Válassz havit vagy évit',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Használd a csomagok feletti „Számlázási időszak” kapcsolót.',
+  'help.article.plans-and-billing.change.members.title': 'A tagok beállítása',
+  'help.article.plans-and-billing.change.members.detail':
+    'A tagonként számlázott csomagnál előbb válaszd ki a tagok számát. Nem lehet kevesebb, mint ahány ember már a munkaterületen van.',
+  'help.article.plans-and-billing.change.choose.title': 'A csomag kiválasztása',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Nyomd meg a kívánt csomag gombját. A változástól függően a Polarhoz mész fizetni, vagy a változás életbe lép, és visszajössz ide.',
+  'help.article.plans-and-billing.change.confirm':
+    'A képernyő ezután megerősíti az új csomagot, vagy jelzi, hogy a váltás ütemezett, és mikortól él. Ha még vár, használd a „Frissítés” gombot.',
+  'help.article.plans-and-billing.change.code':
+    'Van promóciós kódod? Nyisd meg a „Van promóciós kódod?” részt a csomagok felett, és írd be. A következő megújulástól érvényes.',
+  'help.article.plans-and-billing.pay.heading': 'A fizetés kezelése',
+  'help.article.plans-and-billing.pay.body':
+    'A „Számlázás kezelése” megnyitja a Polar számlázási portálját, a fizetési szolgáltatónkét. A kártyát, a számlázási címet és a nyugtákat ott kezeled, a lemondást is.',
+  'help.article.plans-and-billing.pay.none':
+    'Amíg egy munkaterület nem választott fizetős csomagot, nincs számlázási profilja, és a „Számlázás kezelése” ki van kapcsolva. A fizetős csomag kiválasztása létrehozza.',
+  'help.article.plans-and-billing.pay.orders':
+    'A „Megrendelések” lejjebb a képernyőn a munkaterület rendeléseit listázza, legújabbal kezdve.',
+  'help.article.plans-and-billing.pay.failed':
+    'Ha az utolsó fizetés nem ment át, a felül lévő csomagblokk jelzi. Frissítsd a kártyádat a portálon.',
+  'help.article.getting-started.next.billing.label': 'Csomagok és számlázás',
+  'help.article.getting-started.next.billing.description':
+    'Olvasd le a csomagot és a korlátokat, válts csomagot, és kezeld a fizetést.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

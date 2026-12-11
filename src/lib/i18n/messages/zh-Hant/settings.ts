@@ -1119,6 +1119,45 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': '鍵盤快速鍵',
   'help.article.getting-started.next.shortcuts.description':
     '了解哪些按鍵可以替你輸入、移動和瀏覽。',
+  'help.article.plans-and-billing.title': '方案與帳單',
+  'help.article.plans-and-billing.summary':
+    '查看工作區的方案與上限、更換方案，並管理付款。',
+  'help.article.plans-and-billing.intro':
+    '方案屬於工作區，而不是個人。這些都在「設定」裡的「帳務」頁面。',
+  'help.article.plans-and-billing.read.heading': '查看方案及其上限',
+  'help.article.plans-and-billing.read.body':
+    '頁面頂部寫明目前的方案，以及是續訂還是到期。下方的用量顯示工作區已用掉每項上限的多少：成員、行程、儲存空間和地點。',
+  'help.article.plans-and-billing.read.live':
+    '用量是即時統計的，並依目前生效的方案計算。額度用完時，以及方案沒有上限時，計量條都會說明。',
+  'help.article.plans-and-billing.read.role.title': '只有擁有者和管理員能變更',
+  'help.article.plans-and-billing.read.role.body':
+    '如果你是工作區成員，可以查看「帳務」頁面，但不能變更。',
+  'help.article.plans-and-billing.change.heading': '更換方案',
+  'help.article.plans-and-billing.change.interval.title': '選擇按月或按年',
+  'help.article.plans-and-billing.change.interval.detail':
+    '使用方案上方的「計費週期」開關。',
+  'help.article.plans-and-billing.change.members.title': '設定成員數',
+  'help.article.plans-and-billing.change.members.detail':
+    '依成員計費的方案要先選成員數，不能少於工作區裡已有的人數。',
+  'help.article.plans-and-billing.change.choose.title': '選擇方案',
+  'help.article.plans-and-billing.change.choose.detail':
+    '按下你想要的方案上的按鈕。視變更而定，你會前往 Polar 付款，或變更直接生效並回到這裡。',
+  'help.article.plans-and-billing.change.confirm':
+    '接著頁面會確認新方案，或說明變更已排定及生效日期。如果仍在等待，請使用「重新整理」。',
+  'help.article.plans-and-billing.change.code':
+    '有優惠碼嗎？開啟方案上方的「有促銷碼嗎？」並輸入。它從下次續訂起生效。',
+  'help.article.plans-and-billing.pay.heading': '管理付款',
+  'help.article.plans-and-billing.pay.body':
+    '「管理帳單」會開啟我們的付款服務商 Polar 的帳單入口。信用卡、帳單地址和收據都在那裡管理，取消訂閱也是。',
+  'help.article.plans-and-billing.pay.none':
+    '工作區選擇付費方案之前沒有帳單檔案，「管理帳單」處於關閉狀態。選擇付費方案後會建立檔案。',
+  'help.article.plans-and-billing.pay.orders':
+    '頁面更下方的「訂單」依新到舊列出工作區的訂單。',
+  'help.article.plans-and-billing.pay.failed':
+    '如果上一次付款沒有成功，頂部的方案區塊會說明。請在入口網站更新信用卡。',
+  'help.article.getting-started.next.billing.label': '方案與帳單',
+  'help.article.getting-started.next.billing.description':
+    '查看方案與上限、更換方案，並管理付款。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1273,6 +1273,46 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'اختصارات لوحة المفاتيح',
   'help.article.getting-started.next.shortcuts.description':
     'اعرف أي المفاتيح تكتب وتنقل وتتصفح نيابةً عنك.',
+  'help.article.plans-and-billing.title': 'الباقات والفوترة',
+  'help.article.plans-and-billing.summary':
+    'اطّلع على باقة مساحة العمل وحدودها، وغيّر الباقة، وأدر الدفع.',
+  'help.article.plans-and-billing.intro':
+    'الباقة تخص مساحة العمل لا شخصًا. كل ما هنا في شاشة «الفواتير» ضمن الإعدادات.',
+  'help.article.plans-and-billing.read.heading': 'قراءة باقتك وحدودها',
+  'help.article.plans-and-billing.read.body':
+    'يذكر أعلى الشاشة الباقة الحالية وهل تتجدد أم تنتهي. وتحته يبيّن الاستخدام كم استهلكت مساحة العمل من كل حد: الأعضاء والرحلات والتخزين والأماكن.',
+  'help.article.plans-and-billing.read.live':
+    'يُحسب الاستخدام مباشرةً ويتبع الباقة السارية الآن. ويخبرك المقياس عندما ينفد حده وعندما لا يكون للباقة حد.',
+  'help.article.plans-and-billing.read.role.title':
+    'المالكون والمشرفون فقط يستطيعون التغيير',
+  'help.article.plans-and-billing.read.role.body':
+    'إن كنت عضوًا في مساحة العمل فيمكنك قراءة شاشة «الفواتير» لكن لا يمكنك تغييرها.',
+  'help.article.plans-and-billing.change.heading': 'تغيير الباقة',
+  'help.article.plans-and-billing.change.interval.title': 'اختر شهريًا أو سنويًا',
+  'help.article.plans-and-billing.change.interval.detail':
+    'استخدم مفتاح «دورة الفاتورة» فوق الباقات.',
+  'help.article.plans-and-billing.change.members.title': 'حدّد الأعضاء',
+  'help.article.plans-and-billing.change.members.detail':
+    'في الباقة التي تُحتسب لكل عضو، اختر عدد الأعضاء أولًا. ولا يمكن أن يقل عن عدد الأشخاص الموجودين في مساحة العمل.',
+  'help.article.plans-and-billing.change.choose.title': 'اختر الباقة',
+  'help.article.plans-and-billing.change.choose.detail':
+    'اضغط زر الباقة التي تريدها. بحسب التغيير، تنتقل إلى Polar للدفع، أو يُطبَّق التغيير وتعود إلى هنا.',
+  'help.article.plans-and-billing.change.confirm':
+    'ثم تؤكد الشاشة الباقة الجديدة، أو تذكر أن التغيير مجدول وتاريخ سريانه. وإن كانت ما تزال تنتظر فاستخدم «تحديث».',
+  'help.article.plans-and-billing.change.code':
+    'هل لديك رمز ترويجي؟ افتح «هل لديك رمز ترويجي؟» فوق الباقات وأدخله. يسري من التجديد التالي.',
+  'help.article.plans-and-billing.pay.heading': 'إدارة الدفع',
+  'help.article.plans-and-billing.pay.body':
+    '«إدارة الفواتير» يفتح بوابة الفوترة لدى Polar، مزوّد الدفع لدينا. تُدار هناك بطاقتك وعنوان الفوترة والإيصالات، وكذلك الإلغاء.',
+  'help.article.plans-and-billing.pay.none':
+    'ما دامت مساحة العمل لم تختر باقة مدفوعة فلا ملف فوترة لها و«إدارة الفواتير» معطّل. واختيار باقة مدفوعة ينشئ واحدًا.',
+  'help.article.plans-and-billing.pay.orders':
+    '«الطلبات»، في أسفل الشاشة، يسرد طلبات مساحة العمل بالأحدث أولًا.',
+  'help.article.plans-and-billing.pay.failed':
+    'إن لم تنجح الدفعة الأخيرة فإن كتلة الباقة في الأعلى تذكر ذلك. حدّث بطاقتك في البوابة.',
+  'help.article.getting-started.next.billing.label': 'الباقات والفوترة',
+  'help.article.getting-started.next.billing.description':
+    'اطّلع على باقتك وحدودها، وغيّر الباقة، وأدر الدفع.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

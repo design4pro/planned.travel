@@ -1286,6 +1286,47 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'Kortkommandon',
   'help.article.getting-started.next.shortcuts.description':
     'Se vilka tangenter som skriver, flyttar och bläddrar åt dig.',
+  'help.article.plans-and-billing.title': 'Abonnemang och betalning',
+  'help.article.plans-and-billing.summary':
+    'Läs arbetsytans abonnemang och gränser, byt abonnemang och hantera betalningen.',
+  'help.article.plans-and-billing.intro':
+    'Ett abonnemang hör till en arbetsyta, inte till en person. Allt här finns på skärmen ”Fakturering” i Inställningar.',
+  'help.article.plans-and-billing.read.heading':
+    'Läsa ditt abonnemang och dess gränser',
+  'help.article.plans-and-billing.read.body':
+    'Överst på skärmen står det nuvarande abonnemanget och om det förnyas eller upphör. Under det visar användningen hur mycket av varje gräns arbetsytan har använt: medlemmar, resor, lagring och platser.',
+  'help.article.plans-and-billing.read.live':
+    'Användningen räknas live och följer det abonnemang som gäller just nu. En mätare säger till när gränsen är slut och när abonnemanget saknar gräns.',
+  'help.article.plans-and-billing.read.role.title':
+    'Bara ägare och administratörer kan ändra något',
+  'help.article.plans-and-billing.read.role.body':
+    'Är du medlem i arbetsytan kan du läsa skärmen ”Fakturering” men inte ändra den.',
+  'help.article.plans-and-billing.change.heading': 'Byta abonnemang',
+  'help.article.plans-and-billing.change.interval.title': 'Välj månad eller år',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Använd omkopplaren ”Betalningsintervall” ovanför abonnemangen.',
+  'help.article.plans-and-billing.change.members.title': 'Ange medlemmarna',
+  'help.article.plans-and-billing.change.members.detail':
+    'Välj först antalet medlemmar på ett abonnemang som faktureras per medlem. Det kan inte vara färre än de som redan finns i arbetsytan.',
+  'help.article.plans-and-billing.change.choose.title': 'Välj abonnemang',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Tryck på knappen för det abonnemang du vill ha. Beroende på ändringen går du till Polar för att betala, eller så görs ändringen direkt och du kommer tillbaka hit.',
+  'help.article.plans-and-billing.change.confirm':
+    'Skärmen bekräftar sedan det nya abonnemanget, eller säger att ändringen är schemalagd och när den gäller. Väntar den fortfarande, använd ”Uppdatera”.',
+  'help.article.plans-and-billing.change.code':
+    'Har du en kampanjkod? Öppna ”Har du en kampanjkod?” ovanför abonnemangen och skriv in den. Den gäller från nästa förnyelse.',
+  'help.article.plans-and-billing.pay.heading': 'Hantera betalningen',
+  'help.article.plans-and-billing.pay.body':
+    '”Hantera faktureringen” öppnar faktureringsportalen hos Polar, vår betalleverantör. Kort, faktureringsadress och kvitton hanteras där, liksom uppsägning.',
+  'help.article.plans-and-billing.pay.none':
+    'Tills en arbetsyta har valt ett betalt abonnemang finns ingen faktureringsprofil och ”Hantera faktureringen” är avstängd. Att välja ett betalt abonnemang skapar en.',
+  'help.article.plans-and-billing.pay.orders':
+    '”Ordrar” längre ned på skärmen listar arbetsytans ordrar, nyaste först.',
+  'help.article.plans-and-billing.pay.failed':
+    'Gick den senaste betalningen inte igenom säger abonnemangsblocket överst det. Uppdatera ditt kort i portalen.',
+  'help.article.getting-started.next.billing.label': 'Abonnemang och betalning',
+  'help.article.getting-started.next.billing.description':
+    'Läs abonnemang och gränser, byt abonnemang och hantera betalningen.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

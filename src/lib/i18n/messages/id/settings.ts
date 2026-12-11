@@ -1278,6 +1278,47 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'Pintasan keyboard',
   'help.article.getting-started.next.shortcuts.description':
     'Lihat tombol mana yang menulis, memindahkan, dan menelusuri untuk Anda.',
+  'help.article.plans-and-billing.title': 'Paket dan penagihan',
+  'help.article.plans-and-billing.summary':
+    'Baca paket dan batas ruang kerja, ganti paket, dan kelola pembayaran.',
+  'help.article.plans-and-billing.intro':
+    'Paket milik ruang kerja, bukan milik seseorang. Semuanya ada di layar “Tagihan” di Pengaturan.',
+  'help.article.plans-and-billing.read.heading': 'Membaca paket dan batasnya',
+  'help.article.plans-and-billing.read.body':
+    'Bagian atas layar menyebut paket saat ini dan apakah diperpanjang atau berakhir. Di bawahnya, penggunaan menunjukkan berapa banyak tiap batas yang sudah dipakai ruang kerja: anggota, perjalanan, penyimpanan, dan tempat.',
+  'help.article.plans-and-billing.read.live':
+    'Penggunaan dihitung langsung dan mengikuti paket yang berlaku sekarang. Sebuah meter memberi tahu saat batasnya habis dan saat paket tidak punya batas.',
+  'help.article.plans-and-billing.read.role.title':
+    'Hanya pemilik dan admin yang dapat mengubah',
+  'help.article.plans-and-billing.read.role.body':
+    'Jika kamu anggota ruang kerja, kamu bisa membaca layar “Tagihan” tetapi tidak bisa mengubahnya.',
+  'help.article.plans-and-billing.change.heading': 'Mengganti paket',
+  'help.article.plans-and-billing.change.interval.title':
+    'Pilih bulanan atau tahunan',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Gunakan sakelar “Selang penagihan” di atas paket.',
+  'help.article.plans-and-billing.change.members.title': 'Tetapkan anggota',
+  'help.article.plans-and-billing.change.members.detail':
+    'Pada paket yang ditagih per anggota, pilih jumlah anggota lebih dulu. Jumlahnya tidak boleh kurang dari orang yang sudah ada di ruang kerja.',
+  'help.article.plans-and-billing.change.choose.title': 'Pilih paket',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Tekan tombol pada paket yang kamu mau. Tergantung perubahannya, kamu menuju Polar untuk membayar, atau perubahan diterapkan dan kamu kembali ke sini.',
+  'help.article.plans-and-billing.change.confirm':
+    'Layar lalu mengonfirmasi paket baru, atau menyebut perubahan dijadwalkan beserta tanggal berlakunya. Jika masih menunggu, gunakan “Segarkan”.',
+  'help.article.plans-and-billing.change.code':
+    'Punya kode promosi? Buka “Punya kode promo?” di atas paket dan masukkan. Berlaku mulai perpanjangan berikutnya.',
+  'help.article.plans-and-billing.pay.heading': 'Mengelola pembayaran',
+  'help.article.plans-and-billing.pay.body':
+    '“Kelola penagihan” membuka portal penagihan Polar, penyedia pembayaran kami. Kartu, alamat penagihan, dan tanda terima dikelola di sana, begitu juga pembatalan.',
+  'help.article.plans-and-billing.pay.none':
+    'Sebelum ruang kerja memilih paket berbayar, belum ada profil penagihan dan “Kelola penagihan” nonaktif. Memilih paket berbayar membuatnya.',
+  'help.article.plans-and-billing.pay.orders':
+    '“Pesanan”, di bagian bawah layar, mencantumkan pesanan ruang kerja, terbaru lebih dulu.',
+  'help.article.plans-and-billing.pay.failed':
+    'Jika pembayaran terakhir tidak berhasil, blok paket di atas memberi tahu. Perbarui kartumu di portal.',
+  'help.article.getting-started.next.billing.label': 'Paket dan penagihan',
+  'help.article.getting-started.next.billing.description':
+    'Baca paket dan batas, ganti paket, dan kelola pembayaran.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

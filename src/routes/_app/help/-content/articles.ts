@@ -142,6 +142,13 @@ export const ARTICLES: ReadonlyArray<HelpArticle> = [
       },
       {
         kind: 'link',
+        to: { article: 'plans-and-billing' },
+        label: 'settings.help.article.getting-started.next.billing.label',
+        description:
+          'settings.help.article.getting-started.next.billing.description',
+      },
+      {
+        kind: 'link',
         to: '/trips',
         label: 'settings.help.article.getting-started.next.trips.label',
         description:
@@ -811,6 +818,96 @@ export const ARTICLES: ReadonlyArray<HelpArticle> = [
         kind: 'shortcut',
         keys: ['Home'],
         description: 'settings.help.article.keyboard-shortcuts.map.bars.ends',
+      },
+    ],
+  },
+  {
+    slug: 'plans-and-billing',
+    title: 'settings.help.article.plans-and-billing.title',
+    summary: 'settings.help.article.plans-and-billing.summary',
+    blocks: [
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.plans-and-billing.intro',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.plans-and-billing.read.heading',
+        anchor: 'reading-your-plan-and-its-limits',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.plans-and-billing.read.body',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.plans-and-billing.read.live',
+      },
+      {
+        kind: 'callout',
+        tone: 'info',
+        title: 'settings.help.article.plans-and-billing.read.role.title',
+        text: 'settings.help.article.plans-and-billing.read.role.body',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.plans-and-billing.change.heading',
+        anchor: 'changing-plan',
+      },
+      {
+        kind: 'steps',
+        items: [
+          {
+            title:
+              'settings.help.article.plans-and-billing.change.interval.title',
+            detail:
+              'settings.help.article.plans-and-billing.change.interval.detail',
+          },
+          {
+            title:
+              'settings.help.article.plans-and-billing.change.members.title',
+            detail:
+              'settings.help.article.plans-and-billing.change.members.detail',
+          },
+          {
+            title:
+              'settings.help.article.plans-and-billing.change.choose.title',
+            detail:
+              'settings.help.article.plans-and-billing.change.choose.detail',
+          },
+        ],
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.plans-and-billing.change.confirm',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.plans-and-billing.change.code',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.plans-and-billing.pay.heading',
+        anchor: 'managing-payment',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.plans-and-billing.pay.body',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.plans-and-billing.pay.none',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.plans-and-billing.pay.orders',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.plans-and-billing.pay.failed',
       },
     ],
   },

@@ -1319,6 +1319,48 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'Raccourcis clavier',
   'help.article.getting-started.next.shortcuts.description':
     'Découvrez les touches qui écrivent, déplacent et parcourent pour vous.',
+  'help.article.plans-and-billing.title': 'Formules et facturation',
+  'help.article.plans-and-billing.summary':
+    'Lisez la formule et les limites de votre espace de travail, changez de formule et gérez le paiement.',
+  'help.article.plans-and-billing.intro':
+    'Une formule appartient à un espace de travail, pas à une personne. Tout se passe sur l’écran « Facturation » des paramètres.',
+  'help.article.plans-and-billing.read.heading':
+    'Lire sa formule et ses limites',
+  'help.article.plans-and-billing.read.body':
+    'Le haut de l’écran indique la formule actuelle et si elle se renouvelle ou prend fin. En dessous, l’utilisation montre ce que l’espace de travail a consommé de chaque limite : membres, voyages, stockage et lieux.',
+  'help.article.plans-and-billing.read.live':
+    'L’utilisation est comptée en direct et suit la formule en vigueur. Une jauge indique quand sa limite est atteinte, et quand la formule n’a pas de limite.',
+  'help.article.plans-and-billing.read.role.title':
+    'Seuls les propriétaires et les admins peuvent modifier',
+  'help.article.plans-and-billing.read.role.body':
+    'Si vous êtes membre de l’espace de travail, vous pouvez lire l’écran « Facturation » sans le modifier.',
+  'help.article.plans-and-billing.change.heading': 'Changer de formule',
+  'help.article.plans-and-billing.change.interval.title':
+    'Choisir mensuel ou annuel',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Utilisez le sélecteur « Période de facturation » au-dessus des formules.',
+  'help.article.plans-and-billing.change.members.title': 'Fixer les membres',
+  'help.article.plans-and-billing.change.members.detail':
+    'Pour une formule facturée par membre, choisissez d’abord le nombre de membres. Il ne peut pas être inférieur au nombre de personnes déjà dans l’espace de travail.',
+  'help.article.plans-and-billing.change.choose.title': 'Choisir la formule',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Appuyez sur le bouton de la formule voulue. Selon le changement, vous passez par Polar pour payer, ou le changement est appliqué et vous revenez ici.',
+  'help.article.plans-and-billing.change.confirm':
+    'L’écran confirme ensuite la nouvelle formule, ou indique que le changement est programmé avec sa date d’effet. S’il attend encore, utilisez « Actualiser ».',
+  'help.article.plans-and-billing.change.code':
+    'Un code promotionnel ? Ouvrez « Vous avez un code promo ? » au-dessus des formules et saisissez-le. Il s’applique dès votre prochain renouvellement.',
+  'help.article.plans-and-billing.pay.heading': 'Gérer le paiement',
+  'help.article.plans-and-billing.pay.body':
+    '« Gérer la facturation » ouvre le portail de facturation de Polar, notre prestataire de paiement. Votre carte, votre adresse de facturation et vos reçus s’y gèrent, tout comme la résiliation.',
+  'help.article.plans-and-billing.pay.none':
+    'Tant qu’un espace de travail n’a pas choisi de formule payante, il n’a pas de profil de facturation et « Gérer la facturation » est désactivé. Choisir une formule payante en crée un.',
+  'help.article.plans-and-billing.pay.orders':
+    '« Commandes », plus bas sur l’écran, liste les commandes de l’espace de travail, les plus récentes d’abord.',
+  'help.article.plans-and-billing.pay.failed':
+    'Si le dernier paiement n’a pas abouti, le bloc de formule en haut l’indique. Mettez votre carte à jour dans le portail.',
+  'help.article.getting-started.next.billing.label': 'Formules et facturation',
+  'help.article.getting-started.next.billing.description':
+    'Lire sa formule et ses limites, changer de formule et gérer le paiement.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1309,6 +1309,47 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'Комбінації клавіш',
   'help.article.getting-started.next.shortcuts.description':
     'Дізнайтеся, які клавіші пишуть, переносять і гортають за вас.',
+  'help.article.plans-and-billing.title': 'Тарифи та оплата',
+  'help.article.plans-and-billing.summary':
+    'Дізнайтеся тариф і ліміти робочого простору, змініть тариф і керуйте оплатою.',
+  'help.article.plans-and-billing.intro':
+    'Тариф належить робочому простору, а не людині. Усе це на екрані «Оплата» у налаштуваннях.',
+  'help.article.plans-and-billing.read.heading': 'Як читати тариф і ліміти',
+  'help.article.plans-and-billing.read.body':
+    'Угорі екрана вказано поточний тариф і те, продовжується він чи закінчується. Нижче використання показує, скільки кожного ліміту зайнято в просторі: учасників, подорожей, сховища та місць.',
+  'help.article.plans-and-billing.read.live':
+    'Використання рахується наживо й відповідає тарифу, що діє зараз. Індикатор повідомляє, коли ліміт вичерпано і коли тариф не має ліміту.',
+  'help.article.plans-and-billing.read.role.title':
+    'Змінювати можуть лише власники й адміністратори',
+  'help.article.plans-and-billing.read.role.body':
+    'Якщо ви учасник робочого простору, екран «Оплата» можна читати, але не змінювати.',
+  'help.article.plans-and-billing.change.heading': 'Зміна тарифу',
+  'help.article.plans-and-billing.change.interval.title':
+    'Оберіть місяць або рік',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Скористайтеся перемикачем «Період оплати» над тарифами.',
+  'help.article.plans-and-billing.change.members.title': 'Укажіть учасників',
+  'help.article.plans-and-billing.change.members.detail':
+    'У тарифі з оплатою за учасника спершу оберіть їхню кількість. Вона не може бути меншою за кількість людей, які вже є в просторі.',
+  'help.article.plans-and-billing.change.choose.title': 'Оберіть тариф',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Натисніть кнопку потрібного тарифу. Залежно від зміни ви перейдете до Polar для оплати або зміна застосується, і ви повернетеся сюди.',
+  'help.article.plans-and-billing.change.confirm':
+    'Далі екран підтвердить новий тариф або повідомить, що зміну заплановано, і вкаже дату набуття чинності. Якщо він ще чекає, натисніть «Оновити».',
+  'help.article.plans-and-billing.change.code':
+    'Маєте промокод? Відкрийте «Маєте промокод?» над тарифами й введіть його. Він діє з наступного продовження.',
+  'help.article.plans-and-billing.pay.heading': 'Керування оплатою',
+  'help.article.plans-and-billing.pay.body':
+    '«Керування оплатою» відкриває портал оплати Polar, нашого платіжного провайдера. Картку, платіжну адресу й квитанції там і налаштовують, і скасовують.',
+  'help.article.plans-and-billing.pay.none':
+    'Доки простір не обрав платний тариф, платіжного профілю немає, а «Керування оплатою» вимкнено. Вибір платного тарифу його створює.',
+  'help.article.plans-and-billing.pay.orders':
+    '«Замовлення» нижче на екрані перелічує замовлення простору, спершу найновіші.',
+  'help.article.plans-and-billing.pay.failed':
+    'Якщо останній платіж не пройшов, про це говорить блок тарифу вгорі. Оновіть картку на порталі.',
+  'help.article.getting-started.next.billing.label': 'Тарифи та оплата',
+  'help.article.getting-started.next.billing.description':
+    'Дізнайтеся тариф і ліміти, змініть тариф і керуйте оплатою.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

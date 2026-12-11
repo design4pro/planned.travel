@@ -1241,6 +1241,47 @@ const messages = {
     'キーボードショートカット',
   'help.article.getting-started.next.shortcuts.description':
     '入力、移動、閲覧を代わりにしてくれるキーを確認できます。',
+  'help.article.plans-and-billing.title': 'プランと請求',
+  'help.article.plans-and-billing.summary':
+    'ワークスペースのプランと上限を確認し、プランを変更し、支払いを管理します。',
+  'help.article.plans-and-billing.intro':
+    'プランは個人ではなくワークスペースに属します。すべて設定の「請求」画面にあります。',
+  'help.article.plans-and-billing.read.heading': 'プランと上限を読む',
+  'help.article.plans-and-billing.read.body':
+    '画面の上部に現在のプランと、更新されるか終了するかが表示されます。その下の使用状況に、メンバー、旅行、ストレージ、場所のそれぞれの上限のうち、ワークスペースがどれだけ使ったかが出ます。',
+  'help.article.plans-and-billing.read.live':
+    '使用状況はリアルタイムで数えられ、今有効なプランに従います。メーターは、上限を使い切ったときと、プランに上限がないときに知らせます。',
+  'help.article.plans-and-billing.read.role.title':
+    '変更できるのはオーナーと管理者だけ',
+  'help.article.plans-and-billing.read.role.body':
+    'ワークスペースのメンバーは「請求」画面を読めますが、変更はできません。',
+  'help.article.plans-and-billing.change.heading': 'プランを変更する',
+  'help.article.plans-and-billing.change.interval.title':
+    '月払いか年払いを選ぶ',
+  'help.article.plans-and-billing.change.interval.detail':
+    'プランの上にある「請求の間隔」スイッチを使います。',
+  'help.article.plans-and-billing.change.members.title': 'メンバー数を決める',
+  'help.article.plans-and-billing.change.members.detail':
+    'メンバー数に応じて請求されるプランでは、先にメンバー数を選びます。ワークスペースに既にいる人数より少なくはできません。',
+  'help.article.plans-and-billing.change.choose.title': 'プランを選ぶ',
+  'help.article.plans-and-billing.change.choose.detail':
+    '希望のプランのボタンを押します。変更によっては、支払いのためPolarに移動するか、変更がそのまま適用されてここに戻ります。',
+  'help.article.plans-and-billing.change.confirm':
+    'その後、画面が新しいプランを確認するか、変更が予約済みであることと有効になる日を知らせます。まだ待っている場合は「更新」を使います。',
+  'help.article.plans-and-billing.change.code':
+    'プロモーションコードをお持ちですか？プランの上で「プロモーションコードをお持ちですか？」を開いて入力します。次の更新から適用されます。',
+  'help.article.plans-and-billing.pay.heading': '支払いを管理する',
+  'help.article.plans-and-billing.pay.body':
+    '「請求を管理」は、決済サービスであるPolarの請求ポータルを開きます。カード、請求先住所、領収書はそこで管理し、解約もそこで行います。',
+  'help.article.plans-and-billing.pay.none':
+    'ワークスペースが有料プランを選ぶまで請求プロフィールはなく、「請求を管理」は無効です。有料プランを選ぶと作成されます。',
+  'help.article.plans-and-billing.pay.orders':
+    '画面のさらに下にある「注文」には、ワークスペースの注文が新しい順に並びます。',
+  'help.article.plans-and-billing.pay.failed':
+    '直近の支払いが通らなかった場合は、上部のプランのブロックに表示されます。ポータルでカードを更新してください。',
+  'help.article.getting-started.next.billing.label': 'プランと請求',
+  'help.article.getting-started.next.billing.description':
+    'プランと上限を確認し、プランを変更し、支払いを管理します。',
 } satisfies TranslationOf<typeof En>
 
 export default messages
