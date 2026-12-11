@@ -1015,6 +1015,70 @@ const messages = {
   'help.article.getting-started.next.planning.label': 'Geziyi gün gün planlama',
   'help.article.getting-started.next.planning.description':
     'Yerler ekleyin, günlerinizi sıralayın ve not tutun.',
+  'help.article.money-and-who-owes-what.title':
+    'Para ve kimin kime ne borçlu olduğu',
+  'help.article.money-and-who-owes-what.summary':
+    'Gezinin masraflarını kaydedin, paylaştırın ve kimin kime borçlu olduğunu görün.',
+  'help.article.money-and-who-owes-what.intro':
+    'Bir gezi açın ve Masraflar’ı seçin. Gezinin masrafları ile herkesin borcu ve alacağı orada listelenir.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Masraf kaydetme',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Masraf ekle’yi seçin',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Düğme, Masraflar sekmesinin üst kısmındadır.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Ne için olduğunu yazın',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Bir ad ve tutar girin. Kategori ve tarih de belirleyebilir, not ekleyebilirsiniz.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Kimin ödediğini seçin',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Ödeyen alanı başta Henüz kimse olarak gelir. Diğerleri ona borçlansın diye ödeyen kişiyi seçin, ardından Masraf ekle’yi seçin.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Bir masrafı kendi satırından düzenleyebilir veya silebilirsiniz. Silme işlemi geri alınamaz.',
+  'help.article.money-and-who-owes-what.split.heading': 'Paylaştırma',
+  'help.article.money-and-who-owes-what.split.body':
+    'Yeni bir masraf gezideki herkese eşit bölünür. İlgisi olmayanların işaretini kaldırın veya başka bir bölme yöntemi seçin.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Eşit olarak: dahil olan herkes aynı tutarı öder.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Tam tutar: herkesin borcunu siz yazarsınız ve tutarların toplamı genel toplamı vermelidir.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Paylar: bölüşümü ağırlıklandırırsınız; örneğin bir çifte 2, diğer herkese 1 pay.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Yüzde: herkese bir yüzde verirsiniz ve toplamları 100 olmalıdır.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Para birimleri',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Her gezinin, oluşturulurken seçilen bir bütçe para birimi vardır. Toplamlar ve bakiyeler bu para birimindedir.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Başka bir para biriminde ödediyseniz masrafta onu seçin ve hesap özetinizde bütçe para birimiyle ne kadar tuttuğunu girin. İki tutar da saklanır ve aralarındaki kur, döviz kurları değişse de değişmez. Gezide bu para birimi için zaten bir kur varsa form, değiştirebileceğiniz bir tutar önerir.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Görüntüleme para birimi, seçtiğiniz para biriminde yalnızca size görünen ikinci, yaklaşık bir tutar ekler. Kayıtlı kuru olmayan tutar Çevrilmedi olarak işaretlenir.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Bütçe para birimini değiştirme',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Bunu yalnızca gezinin sahibi Masraflar sekmesinden yapabilir. Sahip tek bir kuru onaylar; toplamlar ve bakiyeler o kurla çevrilir.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Hesaplaşma',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Hesaplaşma bölümü, herkesin ödeşmesi için kimin kime ödemesi gerektiğini önerir. Bakiyeler her kişinin durumunu gösterir.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Biri ödeme yaptığında önerinin yanındaki Hesaplaş’ı seçin, bilgileri kontrol edin ve ödemeyi kaydedin. Diğer ödemeler için Ödeme ekle’yi seçin.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Bir ödeme düzenlenemez. Yanlışsa silip yeniden kaydedin.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Para transferi yapılmaz',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Ödeme kaydetmek yalnızca bakiyeleri günceller. Parayı siz gönderirsiniz; örneğin banka havalesiyle veya nakit.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Masrafları kim değiştirebilir',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Gezinin sahipleri ve düzenleyicileri masraf ekleyebilir, düzenleyebilir, silebilir ve ödeme kaydedebilir.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'İzleyiciler ve geziye dahil olmadan onu görebilen çalışma alanı üyeleri masrafları okuyabilir ama değiştiremez. Arşivlenmiş bir gezide, geri yüklenene kadar kimse değiştiremez.',
+  'help.article.getting-started.next.money.label':
+    'Para ve kimin kime ne borçlu olduğu',
+  'help.article.getting-started.next.money.description':
+    'Masrafları kaydedin, paylaştırın ve hesaplaşın.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

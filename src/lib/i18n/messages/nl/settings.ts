@@ -1046,6 +1046,70 @@ const messages = {
     'Een reis dag voor dag plannen',
   'help.article.getting-started.next.planning.description':
     'Voeg plekken toe, orden je dagen en houd notities bij.',
+  'help.article.money-and-who-owes-what.title': 'Geld en wie wat moet betalen',
+  'help.article.money-and-who-owes-what.summary':
+    'Houd bij wat een reis kost, verdeel het en zie wie wie nog moet betalen.',
+  'help.article.money-and-who-owes-what.intro':
+    'Open een reis en kies Kosten. Daar staan de uitgaven van de reis, met wat iedereen moet betalen en nog krijgt.',
+  'help.article.money-and-who-owes-what.expense.heading':
+    'Een uitgave vastleggen',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Kies Uitgave toevoegen',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'De knop staat bovenaan het tabblad Kosten.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Zeg waar het voor was',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Geef een naam en een bedrag. Je kunt ook de categorie en de datum instellen en een notitie toevoegen.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Kies wie betaald heeft',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Betaald door staat eerst op Nog niemand. Kies wie heeft betaald, zodat de anderen die persoon iets verschuldigd zijn, en kies daarna Uitgave toevoegen.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Je kunt een uitgave in zijn rij bewerken of verwijderen. Verwijderen kan niet ongedaan worden gemaakt.',
+  'help.article.money-and-who-owes-what.split.heading': 'Verdelen',
+  'help.article.money-and-who-owes-what.split.body':
+    'Een nieuwe uitgave wordt gelijk verdeeld over iedereen op de reis. Vink uit wie er niets mee te maken heeft, of kies een andere verdeling.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Gelijk: iedereen die meedoet betaalt hetzelfde.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Exact: je typt wat iedereen moet betalen, en de bedragen moeten samen het totaal zijn.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Delen: je weegt de verdeling, bijvoorbeeld 2 delen voor een stel en 1 voor ieder ander.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Procent: je geeft iedereen een percentage, en samen moet dat 100 zijn.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Valuta',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Elke reis heeft een budgetvaluta, gekozen bij het aanmaken. Totalen en saldi staan in die valuta.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Heb je in een andere valuta betaald, kies die dan bij de uitgave en vul in wat het volgens je afschrift in de budgetvaluta was. Beide bedragen worden bewaard, en de koers ertussen verandert niet als de wisselkoersen veranderen. Heeft de reis al een koers voor die valuta, dan stelt het formulier een bedrag voor dat je kunt aanpassen.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Weergavevaluta voegt een tweede, geschat bedrag toe in een valuta die je zelf kiest, alleen voor jou. Een bedrag zonder vastgelegde koers is gemarkeerd als Niet omgerekend.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'De budgetvaluta wijzigen',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Alleen de eigenaar van de reis kan dat, op het tabblad Kosten. De eigenaar bevestigt één wisselkoers, en daarmee worden totalen en saldi omgerekend.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Afrekenen',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Afrekenen stelt voor wie wie moet betalen zodat iedereen quitte staat. Saldi laat zien hoe iedereen ervoor staat.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Heeft iemand betaald, kies dan Afrekenen naast het voorstel, controleer de gegevens en leg de betaling vast. Kies voor elke andere betaling Betaling toevoegen.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Een betaling kun je niet bewerken. Klopt ze niet, verwijder ze dan en leg ze opnieuw vast.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Er wordt geen geld overgemaakt',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Een betaling vastleggen werkt alleen de saldi bij. Het geld maak je zelf over, bijvoorbeeld per bank of contant.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Wie de kosten kan wijzigen',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Eigenaren en bewerkers van de reis kunnen uitgaven toevoegen, bewerken en verwijderen en betalingen vastleggen.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Kijkers, en leden van de werkruimte die de reis kunnen zien zonder eraan deel te nemen, kunnen de kosten lezen maar niet wijzigen. Bij een gearchiveerde reis kan niemand ze wijzigen tot ze is hersteld.',
+  'help.article.getting-started.next.money.label':
+    'Geld en wie wat moet betalen',
+  'help.article.getting-started.next.money.description':
+    'Leg kosten vast, verdeel ze en reken af.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

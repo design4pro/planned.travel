@@ -1054,6 +1054,67 @@ const messages = {
     'Planificar un viaje día a día',
   'help.article.getting-started.next.planning.description':
     'Añade lugares, ordena tus días y guarda notas.',
+  'help.article.money-and-who-owes-what.title': 'El dinero y quién debe qué',
+  'help.article.money-and-who-owes-what.summary':
+    'Anota lo que cuesta un viaje, repártelo y mira quién debe a quién.',
+  'help.article.money-and-who-owes-what.intro':
+    'Abre un viaje y elige Gastos. Ahí están los gastos del viaje, con lo que debe y lo que le deben a cada persona.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Anotar un gasto',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Elige Añadir gasto',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'El botón está en la parte superior de la pestaña Gastos.',
+  'help.article.money-and-who-owes-what.expense.what.title': 'Di para qué fue',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Ponle un nombre y un importe. También puedes indicar la categoría y la fecha, y añadir una nota.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Elige quién pagó',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Pagado por empieza en Todavía nadie. Elige a quien pagó, para que los demás le deban, y después elige Añadir gasto.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Puedes editar o eliminar un gasto desde su fila. La eliminación no se puede deshacer.',
+  'help.article.money-and-who-owes-what.split.heading': 'Repartirlo',
+  'help.article.money-and-who-owes-what.split.body':
+    'Un gasto nuevo se reparte a partes iguales entre todas las personas del viaje. Desmarca a quien no le afecte o elige otra forma de repartirlo.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'A partes iguales: todas las personas incluidas pagan lo mismo.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Exacto: escribes lo que debe cada persona, y los importes deben sumar el total.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Partes: ponderas el reparto, por ejemplo 2 partes para una pareja y 1 para cada una de las demás.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Porcentaje: das un porcentaje a cada persona, y los porcentajes deben sumar 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Monedas',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Cada viaje tiene una moneda del presupuesto, elegida al crearlo. Los totales y los saldos están en esa moneda.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Si pagaste en otra moneda, elígela en el gasto y escribe lo que supuso en la moneda del presupuesto según tu extracto. Se guardan los dos importes, y el cambio entre ellos no se mueve cuando cambian las cotizaciones. Si el viaje ya tiene un cambio para esa moneda, el formulario sugiere un importe que puedes modificar.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'La Moneda de visualización añade una segunda cifra aproximada en la moneda que elijas, solo para ti. Una cifra sin cambio registrado aparece como Sin convertir.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Cambiar la moneda del presupuesto',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Solo puede hacerlo el propietario del viaje, desde la pestaña Gastos. El propietario confirma un único cambio, y los totales y saldos se convierten con él.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Saldar cuentas',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Liquidación sugiere quién debe pagar a quién para que todos queden en paz. Saldos muestra cómo está cada persona.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Cuando alguien haya pagado, elige Liquidar junto a la sugerencia, revisa los datos y anota el pago. Para cualquier otro pago, elige Añadir pago.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Un pago no se puede editar. Si está mal, elimínalo y anótalo de nuevo.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'No se mueve dinero',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Anotar un pago solo actualiza los saldos. El dinero lo envías tú, por ejemplo por transferencia o en efectivo.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Quién puede cambiar los gastos',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Los propietarios y editores del viaje pueden añadir, editar y eliminar gastos y anotar pagos.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Los lectores, y los miembros del espacio de trabajo que ven el viaje sin formar parte de él, pueden leer los gastos pero no cambiarlos. En un viaje archivado nadie puede cambiarlos hasta que se restaure.',
+  'help.article.getting-started.next.money.label': 'El dinero y quién debe qué',
+  'help.article.getting-started.next.money.description':
+    'Anota gastos, repártelos y salda las cuentas.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1066,6 +1066,70 @@ const messages = {
     'Planowanie wyjazdu dzień po dniu',
   'help.article.getting-started.next.planning.description':
     'Dodawaj miejsca, układaj dni i rób notatki.',
+  'help.article.money-and-who-owes-what.title':
+    'Pieniądze i kto komu ile jest winien',
+  'help.article.money-and-who-owes-what.summary':
+    'Zapisuj, ile kosztuje wyjazd, dziel koszty i sprawdzaj, kto komu jest winien.',
+  'help.article.money-and-who-owes-what.intro':
+    'Otwórz wyjazd i wybierz Koszty. Znajdziesz tam wydatki wyjazdu oraz to, ile każda osoba jest winna i ile należy się jej.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Zapisywanie wydatku',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Wybierz Dodaj wydatek',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Przycisk znajduje się u góry karty Koszty.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Napisz, na co to było',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Podaj nazwę i kwotę. Możesz też ustawić kategorię i datę oraz dodać notatkę.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Wskaż, kto zapłacił',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Pole Zapłacił ma na początku wartość Jeszcze nikt. Wybierz osobę, która zapłaciła, aby pozostali byli jej winni, a potem wybierz Dodaj wydatek.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Wydatek możesz edytować lub usunąć w jego wierszu. Usunięcia nie można cofnąć.',
+  'help.article.money-and-who-owes-what.split.heading': 'Podział',
+  'help.article.money-and-who-owes-what.split.body':
+    'Nowy wydatek dzieli się po równo między wszystkich na wyjeździe. Odznacz osoby, których nie dotyczy, albo wybierz inny sposób podziału.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Po równo: każda uwzględniona osoba płaci tyle samo.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Co do kwoty: wpisujesz, ile kto jest winien, a kwoty muszą dać razem całą sumę.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Udziały: ważysz podział, na przykład 2 udziały dla pary i 1 dla każdej pozostałej osoby.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Procenty: przypisujesz każdej osobie procent, a razem musi być 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Waluty',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Każdy wyjazd ma walutę budżetu, wybraną przy jego tworzeniu. Sumy i salda są w tej walucie.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Jeśli płacisz w innej walucie, wybierz ją przy wydatku i wpisz, ile to było w walucie budżetu według wyciągu. Zachowywane są obie kwoty, a kurs między nimi nie zmienia się wraz z kursami na rynku. Jeśli wyjazd ma już kurs dla tej waluty, formularz podpowiada kwotę, którą możesz zmienić.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Waluta wyświetlania dodaje drugą, przybliżoną kwotę w wybranej walucie, widoczną tylko dla ciebie. Kwota bez zapisanego kursu ma oznaczenie Nieprzeliczone.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Zmiana waluty budżetu',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Może to zrobić tylko właściciel wyjazdu na karcie Koszty. Właściciel potwierdza jeden kurs i po nim przeliczane są sumy i salda.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Rozliczanie',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Rozliczenie podpowiada, kto komu powinien zapłacić, aby wszyscy byli kwita. Salda pokazują, jak stoi każda osoba.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Gdy ktoś zapłaci, wybierz Rozlicz przy podpowiedzi, sprawdź dane i zapisz wpłatę. Dla każdej innej wpłaty wybierz Dodaj wpłatę.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Wpłaty nie można edytować. Jeśli jest błędna, usuń ją i zapisz ponownie.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Pieniądze nie są przesyłane',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Zapisanie wpłaty tylko aktualizuje salda. Pieniądze przekazujesz samodzielnie, na przykład przelewem lub gotówką.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Kto może zmieniać koszty',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Właściciele wyjazdu i osoby z prawem edycji mogą dodawać, edytować i usuwać wydatki oraz zapisywać wpłaty.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Osoby z prawem podglądu oraz członkowie przestrzeni roboczej, którzy widzą wyjazd, ale w nim nie uczestniczą, mogą czytać koszty, ale ich nie zmieniają. W zarchiwizowanym wyjeździe nikt nie może ich zmieniać, dopóki nie zostanie przywrócony.',
+  'help.article.getting-started.next.money.label':
+    'Pieniądze i kto komu ile jest winien',
+  'help.article.getting-started.next.money.description':
+    'Zapisuj koszty, dziel je i rozliczaj się.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

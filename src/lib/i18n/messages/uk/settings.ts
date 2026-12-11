@@ -1050,6 +1050,68 @@ const messages = {
     'Планування поїздки по днях',
   'help.article.getting-started.next.planning.description':
     'Додавайте місця, впорядковуйте дні та зберігайте нотатки.',
+  'help.article.money-and-who-owes-what.title': 'Гроші та хто кому винен',
+  'help.article.money-and-who-owes-what.summary':
+    'Записуйте, скільки коштує поїздка, діліть витрати й дивіться, хто кому винен.',
+  'help.article.money-and-who-owes-what.intro':
+    'Відкрийте поїздку й виберіть «Витрати». Там перелічено витрати поїздки та скільки кожен винен і скільки винні йому.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Як записати витрату',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Виберіть «Додати витрату»',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Кнопка розташована вгорі вкладки «Витрати».',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Вкажіть, на що це',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Введіть назву та суму. Можна також задати категорію й дату та додати нотатку.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Виберіть, хто платив',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'У полі «Оплатив» спочатку стоїть «Поки ніхто». Виберіть того, хто платив, щоб інші були винні йому, а потім натисніть «Додати витрату».',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Витрату можна змінити або видалити в її рядку. Видалення не можна скасувати.',
+  'help.article.money-and-who-owes-what.split.heading': 'Як поділити',
+  'help.article.money-and-who-owes-what.split.body':
+    'Нова витрата ділиться порівну між усіма учасниками поїздки. Зніміть позначку з тих, кого вона не стосується, або виберіть інший спосіб поділу.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Порівну: усі включені платять однаково.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Точно: ви вводите, скільки винен кожен, і суми мають давати загальний підсумок.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Частки: ви задаєте вагу, наприклад 2 частки на пару та 1 на кожного з решти.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Відсотки: ви призначаєте кожному відсоток, і разом має бути 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Валюти',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Кожна поїздка має валюту бюджету, яку вибирають під час створення. Підсумки й баланси показано в ній.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Якщо ви платили в іншій валюті, виберіть її у витраті та введіть, скільки це становило у валюті бюджету за випискою. Зберігаються обидві суми, і курс між ними не змінюється разом із ринковим. Якщо в поїздці вже є курс для цієї валюти, форма запропонує суму, яку можна змінити.',
+  'help.article.money-and-who-owes-what.currency.display':
+    '«Валюта відображення» додає другу, приблизну суму у вибраній вами валюті, лише для вас. Суму без записаного курсу позначено «Не перераховано».',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Зміна валюти бюджету',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Це може зробити лише власник поїздки на вкладці «Витрати». Він підтверджує один курс, і за ним перераховуються підсумки та баланси.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Як розрахуватися',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Блок «Розрахунки» підказує, хто кому має заплатити, щоб усі були в розрахунку. «Баланси» показують стан кожного.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Коли хтось заплатив, натисніть «Розрахуватися» біля підказки, перевірте дані й запишіть платіж. Для будь-якого іншого платежу натисніть «Додати платіж».',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Платіж не можна змінити. Якщо він хибний, видаліть його й запишіть знову.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Гроші не переказуються',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Запис платежу лише оновлює баланси. Гроші ви надсилаєте самі, наприклад банківським переказом або готівкою.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Хто може змінювати витрати',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Власники поїздки та редактори можуть додавати, змінювати й видаляти витрати та записувати платежі.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Читачі, а також учасники робочого простору, які бачать поїздку, але не беруть у ній участі, можуть лише читати витрати. В архівованій поїздці ніхто не може їх змінювати, доки її не відновлять.',
+  'help.article.getting-started.next.money.label': 'Гроші та хто кому винен',
+  'help.article.getting-started.next.money.description':
+    'Записуйте витрати, діліть їх і розраховуйтеся.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

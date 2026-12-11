@@ -1016,6 +1016,69 @@ const messages = {
     'Merencanakan perjalanan hari demi hari',
   'help.article.getting-started.next.planning.description':
     'Tambahkan tempat, urutkan hari Anda, dan simpan catatan.',
+  'help.article.money-and-who-owes-what.title': 'Uang dan siapa berutang apa',
+  'help.article.money-and-who-owes-what.summary':
+    'Catat biaya perjalanan, bagi, dan lihat siapa berutang kepada siapa.',
+  'help.article.money-and-who-owes-what.intro':
+    'Buka perjalanan dan pilih Biaya. Di sana tercantum pengeluaran perjalanan, beserta utang dan piutang setiap orang.',
+  'help.article.money-and-who-owes-what.expense.heading':
+    'Mencatat pengeluaran',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Pilih Tambah pengeluaran',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Tombolnya ada di bagian atas tab Biaya.',
+  'help.article.money-and-who-owes-what.expense.what.title': 'Tulis untuk apa',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Beri nama dan jumlah. Anda juga bisa mengatur kategori dan tanggal, serta menambahkan catatan.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Pilih siapa yang membayar',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Dibayar oleh awalnya berisi Belum ada. Pilih orang yang membayar agar yang lain berutang kepadanya, lalu pilih Tambah pengeluaran.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Anda bisa mengedit atau menghapus pengeluaran dari barisnya. Penghapusan tidak bisa dibatalkan.',
+  'help.article.money-and-who-owes-what.split.heading': 'Membaginya',
+  'help.article.money-and-who-owes-what.split.body':
+    'Pengeluaran baru dibagi rata di antara semua orang dalam perjalanan. Hilangkan centang pada orang yang tidak terkait, atau pilih cara pembagian lain.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Rata: setiap orang yang disertakan membayar sama besar.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Tepat: Anda mengetik utang setiap orang, dan jumlahnya harus sama dengan total.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Bagian: Anda memberi bobot, misalnya 2 bagian untuk pasangan dan 1 untuk setiap orang lain.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Persen: Anda memberi persentase kepada setiap orang, dan totalnya harus 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Mata uang',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Setiap perjalanan punya mata uang anggaran yang dipilih saat perjalanan dibuat. Total dan saldo memakai mata uang itu.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Jika Anda membayar dalam mata uang lain, pilih di pengeluaran dan masukkan nilainya dalam mata uang anggaran sesuai rekening koran Anda. Kedua jumlah disimpan, dan kurs di antaranya tidak berubah saat kurs pasar berubah. Jika perjalanan sudah punya kurs untuk mata uang itu, formulir menyarankan jumlah yang bisa Anda ubah.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Mata uang tampilan menambahkan angka kedua, perkiraan, dalam mata uang pilihan Anda, hanya untuk Anda. Angka tanpa kurs yang tercatat ditandai Belum dikonversi.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Mengubah mata uang anggaran',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Hanya pemilik perjalanan yang bisa melakukannya, dari tab Biaya. Pemilik mengonfirmasi satu kurs, lalu total dan saldo dikonversi dengan kurs itu.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Menyelesaikan utang',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Penyelesaian menyarankan siapa membayar siapa agar semua impas. Saldo menunjukkan posisi setiap orang.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Setelah seseorang membayar, pilih Selesaikan di samping saran, periksa rinciannya, dan catat pembayarannya. Untuk pembayaran lain, pilih Tambah pembayaran.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Pembayaran tidak bisa diedit. Jika salah, hapus lalu catat lagi.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Tidak ada uang yang berpindah',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Mencatat pembayaran hanya memperbarui saldo. Anda sendiri yang mengirim uangnya, misalnya lewat transfer bank atau tunai.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Siapa yang bisa mengubah biaya',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Pemilik dan editor perjalanan bisa menambah, mengedit, dan menghapus pengeluaran serta mencatat pembayaran.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Pelihat, dan anggota ruang kerja yang bisa melihat perjalanan tanpa ikut di dalamnya, bisa membaca biaya tetapi tidak mengubahnya. Pada perjalanan yang diarsipkan, tidak ada yang bisa mengubahnya sampai dipulihkan.',
+  'help.article.getting-started.next.money.label':
+    'Uang dan siapa berutang apa',
+  'help.article.getting-started.next.money.description':
+    'Catat biaya, bagi, dan selesaikan utang.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

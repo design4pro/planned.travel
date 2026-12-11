@@ -1057,6 +1057,68 @@ const messages = {
     'Préparer un voyage jour par jour',
   'help.article.getting-started.next.planning.description':
     'Ajoutez des lieux, ordonnez vos journées et gardez des notes.',
+  'help.article.money-and-who-owes-what.title': 'L’argent et qui doit quoi',
+  'help.article.money-and-who-owes-what.summary':
+    'Notez ce que coûte un voyage, répartissez-le et voyez qui doit à qui.',
+  'help.article.money-and-who-owes-what.intro':
+    'Ouvrez un voyage et choisissez Dépenses. Les dépenses du voyage y sont listées, avec ce que chacun doit et ce qu’on lui doit.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Noter une dépense',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Choisissez Ajouter la dépense',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Le bouton se trouve en haut de l’onglet Dépenses.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Dites à quoi elle correspond',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Donnez-lui un nom et un montant. Vous pouvez aussi indiquer la catégorie et la date, et ajouter une note.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Choisissez qui a payé',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Payé par affiche d’abord Personne encore. Choisissez la personne qui a payé, pour que les autres lui doivent leur part, puis Ajouter la dépense.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Vous pouvez modifier ou supprimer une dépense depuis sa ligne. La suppression est définitive.',
+  'help.article.money-and-who-owes-what.split.heading': 'La répartir',
+  'help.article.money-and-who-owes-what.split.body':
+    'Une nouvelle dépense est répartie à parts égales entre toutes les personnes du voyage. Décochez celles qu’elle ne concerne pas, ou choisissez une autre répartition.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'À parts égales : chaque personne incluse paie la même somme.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Exact : vous saisissez ce que chacun doit, et les montants doivent atteindre le total.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Quotes-parts : vous pondérez la répartition, par exemple 2 parts pour un couple et 1 pour chacun des autres.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Pourcentage : vous attribuez un pourcentage à chacun, et le total doit faire 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Devises',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Chaque voyage a une devise du budget, choisie à sa création. Les totaux et les soldes sont dans cette devise.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Si vous avez payé dans une autre devise, choisissez-la sur la dépense et saisissez ce que cela a représenté dans la devise du budget sur votre relevé. Les deux montants sont conservés, et le taux entre eux ne bouge pas quand les cours changent. Si le voyage a déjà un taux pour cette devise, le formulaire propose un montant que vous pouvez modifier.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'La Devise d’affichage ajoute un second montant, approximatif, dans la devise de votre choix, pour vous seul. Un montant sans taux enregistré est marqué Non converti.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Changer la devise du budget',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Seul le propriétaire du voyage peut le faire, depuis l’onglet Dépenses. Il confirme un taux unique, et les totaux et les soldes sont convertis à ce taux.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Faire les comptes',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Règlement propose qui devrait payer qui pour que tout le monde soit quitte. Soldes indique où en est chacun.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Quand quelqu’un a payé, choisissez Régler à côté de la proposition, vérifiez les informations et enregistrez le paiement. Pour tout autre paiement, choisissez Ajouter un paiement.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Un paiement ne peut pas être modifié. S’il est erroné, supprimez-le et enregistrez-le de nouveau.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Aucun argent ne circule',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Enregistrer un paiement ne fait que mettre à jour les soldes. C’est vous qui envoyez l’argent, par virement ou en espèces par exemple.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Qui peut modifier les dépenses',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Les propriétaires et les éditeurs du voyage peuvent ajouter, modifier et supprimer des dépenses et enregistrer des paiements.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Les lecteurs, et les membres de l’espace de travail qui voient le voyage sans en faire partie, peuvent consulter les dépenses sans les modifier. Sur un voyage archivé, personne ne peut les modifier tant qu’il n’est pas restauré.',
+  'help.article.getting-started.next.money.label': 'L’argent et qui doit quoi',
+  'help.article.getting-started.next.money.description':
+    'Notez les dépenses, répartissez-les et faites les comptes.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

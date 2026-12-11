@@ -1062,6 +1062,68 @@ const messages = {
     'Планирование поездки по дням',
   'help.article.getting-started.next.planning.description':
     'Добавляйте места, выстраивайте дни и храните заметки.',
+  'help.article.money-and-who-owes-what.title': 'Деньги и кто кому должен',
+  'help.article.money-and-who-owes-what.summary':
+    'Записывайте, сколько стоит поездка, делите расходы и смотрите, кто кому должен.',
+  'help.article.money-and-who-owes-what.intro':
+    'Откройте поездку и выберите «Расходы». Там перечислены траты поездки и то, сколько каждый должен и сколько должны ему.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Как записать трату',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Выберите «Добавить трату»',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Кнопка находится вверху вкладки «Расходы».',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Укажите, на что это',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Введите название и сумму. Можно также задать категорию и дату и добавить заметку.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Выберите, кто платил',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'В поле «Оплатил» сначала стоит «Пока никто». Выберите того, кто платил, чтобы остальные были должны ему, затем нажмите «Добавить трату».',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Трату можно изменить или удалить в её строке. Удаление нельзя отменить.',
+  'help.article.money-and-who-owes-what.split.heading': 'Как разделить',
+  'help.article.money-and-who-owes-what.split.body':
+    'Новая трата делится поровну между всеми участниками поездки. Снимите отметку с тех, кого она не касается, или выберите другой способ деления.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Поровну: все включённые платят одинаково.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Точно: вы вводите, сколько должен каждый, и суммы должны давать общий итог.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Доли: вы задаёте вес, например 2 доли на пару и 1 на каждого из остальных.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Проценты: вы назначаете каждому процент, и в сумме должно быть 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Валюты',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'У каждой поездки есть валюта бюджета, её выбирают при создании. Итоги и балансы показаны в ней.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Если вы платили в другой валюте, выберите её в трате и введите, сколько это составило в валюте бюджета по выписке. Сохраняются обе суммы, и курс между ними не меняется вслед за рыночным. Если в поездке уже есть курс для этой валюты, форма предложит сумму, которую можно изменить.',
+  'help.article.money-and-who-owes-what.currency.display':
+    '«Валюта отображения» добавляет вторую, приблизительную сумму в выбранной вами валюте, только для вас. Сумма без записанного курса помечена «Не пересчитано».',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Смена валюты бюджета',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Это может сделать только владелец поездки на вкладке «Расходы». Он подтверждает один курс, и по нему пересчитываются итоги и балансы.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Как рассчитаться',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Блок «Расчёты» подсказывает, кто кому должен заплатить, чтобы все были в расчёте. «Балансы» показывают положение каждого.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Когда кто-то заплатил, нажмите «Рассчитаться» рядом с подсказкой, проверьте данные и запишите платёж. Для любого другого платежа нажмите «Добавить платёж».',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Платёж нельзя изменить. Если он неверен, удалите его и запишите заново.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Деньги не переводятся',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Запись платежа только обновляет балансы. Деньги вы переводите сами, например банковским переводом или наличными.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Кто может менять расходы',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Владельцы поездки и редакторы могут добавлять, изменять и удалять траты и записывать платежи.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Читатели, а также участники рабочего пространства, которые видят поездку, но не участвуют в ней, могут только читать расходы. В архивной поездке никто не может их менять, пока она не восстановлена.',
+  'help.article.getting-started.next.money.label': 'Деньги и кто кому должен',
+  'help.article.getting-started.next.money.description':
+    'Записывайте расходы, делите их и рассчитывайтесь.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

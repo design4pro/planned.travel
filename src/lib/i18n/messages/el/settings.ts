@@ -1042,6 +1042,70 @@ const messages = {
     'Σχεδιασμός ταξιδιού ημέρα προς ημέρα',
   'help.article.getting-started.next.planning.description':
     'Προσθέστε τοποθεσίες, βάλτε τις ημέρες σας σε σειρά και κρατήστε σημειώσεις.',
+  'help.article.money-and-who-owes-what.title': 'Χρήματα και ποιος χρωστάει τι',
+  'help.article.money-and-who-owes-what.summary':
+    'Καταγράψτε τι κοστίζει ένα ταξίδι, μοιράστε το και δείτε ποιος χρωστάει σε ποιον.',
+  'help.article.money-and-who-owes-what.intro':
+    'Ανοίξτε ένα ταξίδι και επιλέξτε Κόστη. Εκεί βρίσκονται τα έξοδα του ταξιδιού, με το τι χρωστάει και τι του χρωστούν στον καθένα.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Καταγραφή εξόδου',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Επιλέξτε Προσθήκη εξόδου',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Το κουμπί είναι στο πάνω μέρος της καρτέλας Κόστη.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Πείτε για τι ήταν',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Δώστε όνομα και ποσό. Μπορείτε επίσης να ορίσετε κατηγορία και ημερομηνία και να προσθέσετε σημείωση.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Επιλέξτε ποιος πλήρωσε',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Το πεδίο Πλήρωσε ξεκινά με την τιμή Κανείς ακόμη. Διαλέξτε το άτομο που πλήρωσε, ώστε να του χρωστούν οι άλλοι, και μετά επιλέξτε Προσθήκη εξόδου.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Μπορείτε να επεξεργαστείτε ή να διαγράψετε ένα έξοδο από τη γραμμή του. Η διαγραφή δεν αναιρείται.',
+  'help.article.money-and-who-owes-what.split.heading': 'Μοίρασμα',
+  'help.article.money-and-who-owes-what.split.body':
+    'Ένα νέο έξοδο μοιράζεται ισόποσα σε όλους στο ταξίδι. Ξεμαρκάρετε όποιον δεν αφορά ή διαλέξτε άλλον τρόπο μοιρασιάς.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Ισόποσα: όλοι όσοι συμπεριλαμβάνονται πληρώνουν το ίδιο.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Ακριβώς: γράφετε τι χρωστάει ο καθένας, και τα ποσά πρέπει να δίνουν το σύνολο.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Μερίδες: δίνετε βάρος στη μοιρασιά, για παράδειγμα 2 μερίδες για ένα ζευγάρι και 1 για κάθε άλλον.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Ποσοστό: δίνετε σε καθέναν ένα ποσοστό, και τα ποσοστά πρέπει να δίνουν 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Νομίσματα',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Κάθε ταξίδι έχει νόμισμα προϋπολογισμού, που επιλέγεται όταν δημιουργείται. Τα σύνολα και τα υπόλοιπα είναι σε αυτό.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Αν πληρώσατε σε άλλο νόμισμα, διαλέξτε το στο έξοδο και γράψτε πόσο ήταν στο νόμισμα προϋπολογισμού σύμφωνα με το αντίγραφο κίνησης. Κρατούνται και τα δύο ποσά, και η ισοτιμία μεταξύ τους δεν αλλάζει όταν αλλάζουν οι ισοτιμίες της αγοράς. Αν το ταξίδι έχει ήδη ισοτιμία για αυτό το νόμισμα, η φόρμα προτείνει ποσό που μπορείτε να αλλάξετε.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Το Νόμισμα εμφάνισης προσθέτει ένα δεύτερο, κατά προσέγγιση ποσό σε νόμισμα της επιλογής σας, μόνο για εσάς. Ποσό χωρίς καταγεγραμμένη ισοτιμία σημειώνεται ως Χωρίς μετατροπή.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Αλλαγή νομίσματος προϋπολογισμού',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Μόνο ο ιδιοκτήτης του ταξιδιού μπορεί να το κάνει, από την καρτέλα Κόστη. Επιβεβαιώνει μία ισοτιμία, και με αυτήν μετατρέπονται τα σύνολα και τα υπόλοιπα.',
+  'help.article.money-and-who-owes-what.settle.heading':
+    'Τακτοποίηση λογαριασμών',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Η Τακτοποίηση προτείνει ποιος πρέπει να πληρώσει ποιον ώστε να είναι όλοι πάτσι. Τα Υπόλοιπα δείχνουν πού βρίσκεται ο καθένας.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Όταν κάποιος πληρώσει, επιλέξτε Τακτοποίηση δίπλα στην πρόταση, ελέγξτε τα στοιχεία και καταγράψτε την πληρωμή. Για οποιαδήποτε άλλη πληρωμή, επιλέξτε Προσθήκη πληρωμής.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Μια πληρωμή δεν επεξεργάζεται. Αν είναι λάθος, διαγράψτε την και καταγράψτε την ξανά.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Δεν μετακινούνται χρήματα',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Η καταγραφή πληρωμής ενημερώνει μόνο τα υπόλοιπα. Τα χρήματα τα στέλνετε εσείς, για παράδειγμα με τραπεζική μεταφορά ή μετρητά.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Ποιος μπορεί να αλλάξει τα κόστη',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Οι ιδιοκτήτες και οι συντάκτες του ταξιδιού μπορούν να προσθέτουν, να επεξεργάζονται και να διαγράφουν έξοδα και να καταγράφουν πληρωμές.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Οι αναγνώστες, και τα μέλη του χώρου εργασίας που βλέπουν το ταξίδι χωρίς να συμμετέχουν, μπορούν να διαβάζουν τα κόστη αλλά όχι να τα αλλάζουν. Σε αρχειοθετημένο ταξίδι δεν μπορεί να τα αλλάξει κανείς μέχρι να επαναφερθεί.',
+  'help.article.getting-started.next.money.label':
+    'Χρήματα και ποιος χρωστάει τι',
+  'help.article.getting-started.next.money.description':
+    'Καταγράψτε κόστη, μοιράστε τα και τακτοποιηθείτε.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

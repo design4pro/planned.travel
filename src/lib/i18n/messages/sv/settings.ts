@@ -1024,6 +1024,71 @@ const messages = {
     'Planera en resa dag för dag',
   'help.article.getting-started.next.planning.description':
     'Lägg till platser, ordna dina dagar och spara anteckningar.',
+  'help.article.money-and-who-owes-what.title':
+    'Pengar och vem som är skyldig vad',
+  'help.article.money-and-who-owes-what.summary':
+    'Anteckna vad en resa kostar, dela upp det och se vem som är skyldig vem.',
+  'help.article.money-and-who-owes-what.intro':
+    'Öppna en resa och välj Kostnader. Där finns resans utgifter och vad var och en är skyldig och ska få tillbaka.',
+  'help.article.money-and-who-owes-what.expense.heading':
+    'Registrera en utgift',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Välj Lägg till utgift',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Knappen finns överst på fliken Kostnader.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Skriv vad det gällde',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Ge den ett namn och ett belopp. Du kan också ange kategori och datum och lägga till en anteckning.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Välj vem som betalade',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Betalad av står först på Ingen än. Välj den som betalade, så att de andra blir skyldiga den personen, och välj sedan Lägg till utgift.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Du kan redigera eller ta bort en utgift på dess rad. Det går inte att ångra en borttagning.',
+  'help.article.money-and-who-owes-what.split.heading': 'Dela upp den',
+  'help.article.money-and-who-owes-what.split.body':
+    'En ny utgift delas jämnt mellan alla på resan. Avmarkera den som inte berörs, eller välj ett annat sätt att dela.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Jämnt: alla som är med betalar lika mycket.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Exakt: du skriver vad var och en är skyldig, och beloppen måste bli totalsumman.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Andelar: du viktar uppdelningen, till exempel 2 andelar för ett par och 1 för var och en av de andra.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Procent: du ger var och en en procentsats, och de måste bli 100 tillsammans.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Valutor',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Varje resa har en budgetvaluta som väljs när resan skapas. Summor och saldon visas i den valutan.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Om du betalade i en annan valuta, välj den på utgiften och skriv in vad det blev i budgetvalutan enligt ditt kontoutdrag. Båda beloppen sparas, och kursen mellan dem ändras inte när växelkurserna gör det. Har resan redan en kurs för valutan föreslår formuläret ett belopp som du kan ändra.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Visningsvaluta lägger till en andra, ungefärlig siffra i en valuta du väljer, bara för dig. En siffra utan registrerad kurs markeras Inte omräknat.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Ändra budgetvaluta',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Bara resans ägare kan göra det, på fliken Kostnader. Ägaren bekräftar en växelkurs, och med den räknas summor och saldon om.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Göra upp',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Gör upp föreslår vem som bör betala vem så att alla blir kvitt. Saldon visar hur var och en ligger till.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'När någon har betalat väljer du Gör upp vid förslaget, kontrollerar uppgifterna och registrerar betalningen. För andra betalningar väljer du Lägg till betalning.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'En betalning kan inte redigeras. Är den fel tar du bort den och registrerar den igen.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Inga pengar flyttas',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Att registrera en betalning uppdaterar bara saldona. Pengarna skickar du själv, till exempel via banken eller kontant.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Vem som kan ändra kostnader',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Resans ägare och redigerare kan lägga till, redigera och ta bort utgifter och registrera betalningar.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Läsare, och medlemmar i arbetsytan som kan se resan utan att vara med på den, kan läsa kostnaderna men inte ändra dem. På en arkiverad resa kan ingen ändra dem förrän den återställs.',
+  'help.article.getting-started.next.money.label':
+    'Pengar och vem som är skyldig vad',
+  'help.article.getting-started.next.money.description':
+    'Registrera kostnader, dela dem och gör upp.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

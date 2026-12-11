@@ -874,6 +874,62 @@ const messages = {
   'help.article.getting-started.next.planning.label': '逐日規劃行程',
   'help.article.getting-started.next.planning.description':
     '新增地點、安排每天的順序並記下備註。',
+  'help.article.money-and-who-owes-what.title': '款項與誰欠誰',
+  'help.article.money-and-who-owes-what.summary':
+    '記錄行程花費、進行分攤，並查看誰欠誰多少。',
+  'help.article.money-and-who-owes-what.intro':
+    '開啟一個行程並選擇「花費」。那裡列出了行程的支出，以及每個人應付和應收的金額。',
+  'help.article.money-and-who-owes-what.expense.heading': '記錄支出',
+  'help.article.money-and-who-owes-what.expense.add.title': '選擇「新增支出」',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    '按鈕位於「花費」分頁頂端。',
+  'help.article.money-and-who-owes-what.expense.what.title': '說明用途',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    '填寫名稱和金額。你還可以設定類別和日期，並加上備註。',
+  'help.article.money-and-who-owes-what.expense.payer.title': '選擇付款人',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    '「付款人」預設為「還沒有人」。選擇實際付款的人，這樣其他人就欠此人，然後選擇「新增支出」。',
+  'help.article.money-and-who-owes-what.expense.change':
+    '可以在支出所在的列進行編輯或刪除。刪除後無法復原。',
+  'help.article.money-and-who-owes-what.split.heading': '分攤',
+  'help.article.money-and-who-owes-what.split.body':
+    '新支出預設由行程中的所有人平均分攤。取消勾選與此無關的人，或選擇其他分攤方式。',
+  'help.article.money-and-who-owes-what.split.equal':
+    '平均：所有參與者支付相同金額。',
+  'help.article.money-and-who-owes-what.split.exact':
+    '指定金額：輸入每個人應付的金額，總和必須等於總額。',
+  'help.article.money-and-who-owes-what.split.shares':
+    '份額：依權重分攤，例如情侶算 2 份，其他人各算 1 份。',
+  'help.article.money-and-who-owes-what.split.percent':
+    '百分比：為每個人指定百分比，總和必須為 100。',
+  'help.article.money-and-who-owes-what.currency.heading': '貨幣',
+  'help.article.money-and-who-owes-what.currency.budget':
+    '每個行程都有一種預算貨幣，在建立行程時選定。合計和餘額都以該貨幣顯示。',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    '如果用其他貨幣付款，請在支出中選擇該貨幣，並依帳單填寫折合成預算貨幣的金額。兩個金額都會儲存，兩者之間的匯率不會隨市場匯率變動。如果行程中已有該貨幣的匯率，表單會建議一個可修改的金額。',
+  'help.article.money-and-who-owes-what.currency.display':
+    '「顯示貨幣」會以你選擇的貨幣額外顯示一個約數，僅你可見。沒有匯率紀錄的金額會標示為「未換算」。',
+  'help.article.money-and-who-owes-what.currency.rebase.title': '變更預算貨幣',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    '只有行程擁有者可以在「花費」分頁中變更。擁有者確認一個匯率後，合計和餘額依該匯率換算。',
+  'help.article.money-and-who-owes-what.settle.heading': '結清帳款',
+  'help.article.money-and-who-owes-what.settle.body':
+    '「結算」會建議誰應付給誰，讓大家兩清。「餘額」顯示每個人的狀況。',
+  'help.article.money-and-who-owes-what.settle.record':
+    '有人付款後，選擇建議旁的「結算」，核對資料並記錄付款。其他付款請選擇「新增付款」。',
+  'help.article.money-and-who-owes-what.settle.fix':
+    '付款紀錄無法編輯。如有錯誤，請刪除後重新記錄。',
+  'help.article.money-and-who-owes-what.settle.money.title': '不會移轉款項',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    '記錄付款只會更新餘額。款項需要你自己支付，例如銀行轉帳或現金。',
+  'help.article.money-and-who-owes-what.roles.heading': '誰可以變更花費',
+  'help.article.money-and-who-owes-what.roles.write':
+    '行程的擁有者和編輯者可以新增、編輯和刪除支出，並記錄付款。',
+  'help.article.money-and-who-owes-what.roles.read':
+    '檢視者，以及能看到行程但未加入的工作區成員，只能檢視花費，不能變更。已封存的行程在還原之前任何人都無法變更。',
+  'help.article.getting-started.next.money.label': '款項與誰欠誰',
+  'help.article.getting-started.next.money.description':
+    '記錄花費、分攤並結清。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

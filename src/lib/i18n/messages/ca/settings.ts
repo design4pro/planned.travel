@@ -1053,6 +1053,68 @@ const messages = {
     'Planificar un viatge dia a dia',
   'help.article.getting-started.next.planning.description':
     'Afegeix llocs, ordena els dies i guarda notes.',
+  'help.article.money-and-who-owes-what.title': 'Els diners i qui deu què',
+  'help.article.money-and-who-owes-what.summary':
+    'Apunta què costa un viatge, reparteix-ho i mira qui deu diners a qui.',
+  'help.article.money-and-who-owes-what.intro':
+    'Obre un viatge i tria Despeses. Allà hi ha les despeses del viatge, amb el que deu i el que li deuen a cadascú.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Apuntar una despesa',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Tria Afegeix la despesa',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'El botó és a dalt de la pestanya Despeses.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Digues per a què era',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Posa-hi un nom i un import. També pots indicar la categoria i la data, i afegir una nota.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Tria qui ha pagat',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Pagat per comença a Encara ningú. Tria qui ha pagat, perquè els altres li ho deguin, i després tria Afegeix la despesa.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Pots editar o eliminar una despesa des de la seva fila. L’eliminació no es pot desfer.',
+  'help.article.money-and-who-owes-what.split.heading': 'Repartir-la',
+  'help.article.money-and-who-owes-what.split.body':
+    'Una despesa nova es reparteix a parts iguals entre tothom qui va al viatge. Desmarca qui no hi tingui res a veure o tria una altra manera de repartir-la.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'A parts iguals: tothom qui hi és inclòs paga el mateix.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Exacte: escrius què deu cadascú, i els imports han de sumar el total.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Parts: dones pes al repartiment, per exemple 2 parts per a una parella i 1 per a cadascú dels altres.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Percentatge: dones un percentatge a cadascú, i els percentatges han de sumar 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Monedes',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Cada viatge té una moneda del pressupost, triada quan es crea. Els totals i els saldos són en aquesta moneda.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Si has pagat en una altra moneda, tria-la a la despesa i escriu què ha sumat en la moneda del pressupost segons l’extracte. Es desen tots dos imports, i el canvi entre ells no es mou quan canvien les cotitzacions. Si el viatge ja té un canvi per a aquesta moneda, el formulari suggereix un import que pots modificar.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'La Moneda de visualització afegeix una segona xifra aproximada en la moneda que triïs, només per a tu. Una xifra sense cap canvi registrat queda marcada com a Sense convertir.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Canviar la moneda del pressupost',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Només ho pot fer el propietari del viatge, des de la pestanya Despeses. El propietari confirma un únic canvi, i els totals i els saldos es converteixen amb aquest canvi.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Passar comptes',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Liquidació suggereix qui ha de pagar a qui perquè tothom quedi en paus. Saldos mostra com està cadascú.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Quan algú hagi pagat, tria Liquida al costat del suggeriment, revisa les dades i apunta el pagament. Per a qualsevol altre pagament, tria Afegeix un pagament.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Un pagament no es pot editar. Si n’hi ha un d’erroni, elimina’l i torna’l a apuntar.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'No es mou cap diner',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Apuntar un pagament només actualitza els saldos. Els diners els envies tu, per exemple per transferència o en efectiu.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Qui pot canviar les despeses',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Els propietaris del viatge i qui pot editar-lo poden afegir, editar i eliminar despeses i apuntar pagaments.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Els lectors, i els membres de l’espai de treball que veuen el viatge sense ser-ne part, poden llegir les despeses però no canviar-les. En un viatge arxivat ningú no les pot canviar fins que es restauri.',
+  'help.article.getting-started.next.money.label': 'Els diners i qui deu què',
+  'help.article.getting-started.next.money.description':
+    'Apunta despeses, reparteix-les i passa comptes.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
