@@ -1199,6 +1199,55 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'Packing lists',
   'help.article.getting-started.next.packing.description':
     'Pack, tick things off and copy a trip.',
+  'help.article.sharing-a-trip.title': 'Sharing a trip',
+  'help.article.sharing-a-trip.summary':
+    'Add people to a trip, choose what they can do and decide who can see it.',
+  'help.article.sharing-a-trip.intro':
+    'Share, at the top of a trip, opens the People screen. It shows who is on the trip and who can find it.',
+  'help.article.sharing-a-trip.members.heading': 'Trip members and their roles',
+  'help.article.sharing-a-trip.members.body':
+    'A trip member is a person with an account who is on the trip. Each member has one role.',
+  'help.article.sharing-a-trip.members.owner':
+    'Owner: does everything an editor does, and also changes the trip’s details, archives or deletes it, and manages its people.',
+  'help.article.sharing-a-trip.members.editor':
+    'Editor: changes the plan and the costs, and takes part in the trip’s conversation, notes and polls.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Viewer: reads the trip, including its costs and conversation, but changes nothing.',
+  'help.article.sharing-a-trip.members.add':
+    'To add someone, an owner goes to Add somebody, finds a person in the workspace, chooses a role under They join as, then chooses Add to trip.',
+  'help.article.sharing-a-trip.members.change':
+    'An owner can change a member’s role or remove them from the list. A trip can have several owners.',
+  'help.article.sharing-a-trip.members.link':
+    'An owner can also create an Invite link. People in the workspace who open it can join as viewers or editors, never as owners. Replacing the link or switching it off stops copies already sent from working.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Someone outside the workspace',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Only people in your workspace can become trip members. An owner or admin of the workspace invites someone new in Settings first.',
+  'help.article.sharing-a-trip.guests.heading': 'Guests',
+  'help.article.sharing-a-trip.guests.body':
+    'A guest is someone travelling with you who has no account. A guest is only a name: they cannot sign in and get no notifications.',
+  'help.article.sharing-a-trip.guests.add':
+    'To add one, an owner types a name under Travelling with you, then chooses Add a guest. Two guests on a trip cannot share a name, and a trip holds up to 50 guests.',
+  'help.article.sharing-a-trip.guests.manage':
+    'An owner can rename or remove a guest. If the person later joins the trip as a member, an owner can merge the guest into that member. This cannot be undone.',
+  'help.article.sharing-a-trip.visibility.heading': 'Who can see a trip',
+  'help.article.sharing-a-trip.visibility.private':
+    'A new trip is private: only its members can see it.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Under Who can find this trip, an owner can turn on Visible to everyone in the workspace. Everyone there can then open and read the trip, but only its owners and editors can change the plan.',
+  'help.article.sharing-a-trip.leaving.heading': 'Leaving a trip',
+  'help.article.sharing-a-trip.leaving.body':
+    'Any member can leave: on the People screen, choose Leave this trip beside your name and confirm.',
+  'help.article.sharing-a-trip.leaving.private':
+    'What you added stays on the trip. You can no longer open a private trip unless you are added again. If the trip is visible to the workspace, you can still read it.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Leaving does not erase your part in the costs: your shares are kept, and money not yet settled stays in the balances.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'The last owner',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'A trip always keeps at least one owner. If you are the only one, make someone else an owner before you leave.',
+  'help.article.getting-started.next.sharing.label': 'Sharing a trip',
+  'help.article.getting-started.next.sharing.description':
+    'Add people, give them roles and choose who can see a trip.',
 } as const satisfies NamespaceMessages
 
 export default messages

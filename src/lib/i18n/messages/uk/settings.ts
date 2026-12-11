@@ -1152,6 +1152,55 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'Списки речей',
   'help.article.getting-started.next.packing.description':
     'Зберіть речі, позначайте їх і копіюйте поїздки.',
+  'help.article.sharing-a-trip.title': 'Як поділитися подорожжю',
+  'help.article.sharing-a-trip.summary':
+    'Додавайте людей до подорожі, обирайте, що їм можна, і вирішуйте, хто її бачить.',
+  'help.article.sharing-a-trip.intro':
+    'Кнопка «Поділитися» вгорі подорожі відкриває екран «Учасники». На ньому видно, хто їде і хто може знайти подорож.',
+  'help.article.sharing-a-trip.members.heading':
+    'Учасники подорожі та їхні ролі',
+  'help.article.sharing-a-trip.members.body':
+    'Учасник подорожі — це людина з обліковим записом, додана до подорожі. Кожен учасник має одну роль.',
+  'help.article.sharing-a-trip.members.owner':
+    'Власник: може все, що може редактор, а також змінює дані подорожі, архівує чи видаляє її та керує людьми.',
+  'help.article.sharing-a-trip.members.editor':
+    'Редактор: змінює план і витрати, бере участь в обговоренні, нотатках та опитуваннях подорожі.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Читач: бачить подорож, зокрема витрати й обговорення, але нічого не змінює.',
+  'help.article.sharing-a-trip.members.add':
+    'Щоб додати людину, власник у розділі «Додати людину» знаходить її у просторі, обирає роль у полі «Приєднується як» і натискає «Додати до подорожі».',
+  'help.article.sharing-a-trip.members.change':
+    'Власник може змінити роль учасника або прибрати його зі списку. У подорожі може бути кілька власників.',
+  'help.article.sharing-a-trip.members.link':
+    'Власник також може створити посилання-запрошення. Люди з простору, які його відкриють, можуть приєднатися читачами або редакторами, але не власниками. Якщо замінити чи вимкнути посилання, надіслані раніше копії перестануть працювати.',
+  'help.article.sharing-a-trip.members.workspace.title': 'Людина не з простору',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Учасниками подорожі можуть бути лише люди з вашого простору. Нову людину спершу запрошує в налаштуваннях власник або адміністратор простору.',
+  'help.article.sharing-a-trip.guests.heading': 'Гості',
+  'help.article.sharing-a-trip.guests.body':
+    'Гість — це той, хто їде з вами й не має облікового запису. Гість — лише ім’я: він не може увійти й не отримує сповіщень.',
+  'help.article.sharing-a-trip.guests.add':
+    'Щоб додати гостя, власник вводить ім’я в розділі «Подорожують із вами» й натискає «Додати гостя». Двоє гостей однієї подорожі не можуть мати однакове ім’я, а всього гостей може бути до 50.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Власник може перейменувати або прибрати гостя. Якщо ця людина згодом стане учасником, власник може об’єднати гостя з цим учасником. Скасувати це неможливо.',
+  'help.article.sharing-a-trip.visibility.heading': 'Хто бачить подорож',
+  'help.article.sharing-a-trip.visibility.private':
+    'Нова подорож приватна: її бачать лише учасники.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'У розділі «Хто може знайти цю подорож» власник може ввімкнути «Видима всім у просторі». Тоді будь-хто з простору зможе відкрити й читати подорож, але змінювати план зможуть лише власники та редактори.',
+  'help.article.sharing-a-trip.leaving.heading': 'Як покинути подорож',
+  'help.article.sharing-a-trip.leaving.body':
+    'Вийти може будь-який учасник: на екрані «Учасники» натисніть «Покинути цю подорож» біля свого імені та підтвердьте.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Усе, що ви додали, залишиться в подорожі. Приватну подорож ви не зможете відкрити, доки вас не додадуть знову. Якщо подорож видима всьому простору, читати її можна й далі.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Вихід не стирає вашу участь у витратах: ваші частки зберігаються, а нерозраховані суми залишаються в балансах.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Останній власник',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'У подорожі завжди є принаймні один власник. Якщо це лише ви, спершу зробіть власником когось іншого.',
+  'help.article.getting-started.next.sharing.label': 'Як поділитися подорожжю',
+  'help.article.getting-started.next.sharing.description':
+    'Додавайте людей, призначайте ролі та обирайте, хто бачить подорож.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

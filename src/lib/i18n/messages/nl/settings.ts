@@ -1151,6 +1151,55 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'Paklijsten',
   'help.article.getting-started.next.packing.description':
     'Pak in, vink af en kopieer een reis.',
+  'help.article.sharing-a-trip.title': 'Een reis delen',
+  'help.article.sharing-a-trip.summary':
+    'Voeg mensen toe aan een reis, kies wat ze mogen doen en bepaal wie de reis kan zien.',
+  'help.article.sharing-a-trip.intro':
+    'Delen, bovenaan een reis, opent het scherm Personen. Daar zie je wie er meegaat en wie de reis kan vinden.',
+  'help.article.sharing-a-trip.members.heading': 'Reisleden en hun rollen',
+  'help.article.sharing-a-trip.members.body':
+    'Een reislid is iemand met een account die bij de reis hoort. Elk lid heeft één rol.',
+  'help.article.sharing-a-trip.members.owner':
+    'Eigenaar: kan alles wat een bewerker kan en wijzigt ook de gegevens van de reis, archiveert of verwijdert haar en beheert de personen.',
+  'help.article.sharing-a-trip.members.editor':
+    'Bewerker: wijzigt de planning en de kosten en doet mee aan het gesprek, de notities en de peilingen van de reis.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Lezer: leest de reis, ook de kosten en het gesprek, maar wijzigt niets.',
+  'help.article.sharing-a-trip.members.add':
+    'Om iemand toe te voegen gaat een eigenaar naar Iemand toevoegen, zoekt een persoon uit de werkruimte, kiest een rol bij Doet mee als en daarna Aan de reis toevoegen.',
+  'help.article.sharing-a-trip.members.change':
+    'Een eigenaar kan de rol van een lid wijzigen of het lid uit de lijst verwijderen. Een reis kan meerdere eigenaren hebben.',
+  'help.article.sharing-a-trip.members.link':
+    'Een eigenaar kan ook een uitnodigingslink maken. Mensen uit de werkruimte die de link openen, kunnen meedoen als lezer of bewerker, nooit als eigenaar. Als de link wordt vervangen of uitgezet, werken eerder verstuurde kopieën niet meer.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Iemand buiten de werkruimte',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Alleen mensen uit je werkruimte kunnen reislid worden. Een eigenaar of beheerder van de werkruimte nodigt een nieuw persoon eerst uit bij Instellingen.',
+  'help.article.sharing-a-trip.guests.heading': 'Gasten',
+  'help.article.sharing-a-trip.guests.body':
+    'Een gast is iemand die meereist en geen account heeft. Een gast is alleen een naam: die kan niet inloggen en krijgt geen meldingen.',
+  'help.article.sharing-a-trip.guests.add':
+    'Om een gast toe te voegen typt een eigenaar een naam bij Reizen met je mee en kiest Gast toevoegen. Twee gasten van een reis kunnen niet dezelfde naam hebben, en een reis heeft plaats voor 50 gasten.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Een eigenaar kan een gast hernoemen of verwijderen. Doet die persoon later als lid mee, dan kan een eigenaar de gast samenvoegen met dat lid. Dit kan niet ongedaan worden gemaakt.',
+  'help.article.sharing-a-trip.visibility.heading': 'Wie een reis kan zien',
+  'help.article.sharing-a-trip.visibility.private':
+    'Een nieuwe reis is privé: alleen de leden zien haar.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Onder Wie deze reis kan vinden kan een eigenaar Zichtbaar voor iedereen in de werkruimte aanzetten. Dan kan iedereen daar de reis openen en lezen, maar alleen eigenaren en bewerkers kunnen de planning wijzigen.',
+  'help.article.sharing-a-trip.leaving.heading': 'Een reis verlaten',
+  'help.article.sharing-a-trip.leaving.body':
+    'Elk lid kan vertrekken: kies op het scherm Personen naast je naam Deze reis verlaten en bevestig.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Wat je hebt toegevoegd, blijft in de reis. Een privéreis kun je niet meer openen, tenzij je opnieuw wordt toegevoegd. Is de reis zichtbaar voor de werkruimte, dan kun je haar nog lezen.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Vertrekken wist je aandeel in de kosten niet: je aandelen blijven staan en niet verrekend geld blijft in de saldo’s.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'De laatste eigenaar',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Een reis houdt altijd minstens één eigenaar. Ben jij de enige, maak dan eerst iemand anders eigenaar.',
+  'help.article.getting-started.next.sharing.label': 'Een reis delen',
+  'help.article.getting-started.next.sharing.description':
+    'Voeg mensen toe, geef rollen en kies wie de reis ziet.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

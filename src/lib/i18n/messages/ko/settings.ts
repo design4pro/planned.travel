@@ -1053,6 +1053,55 @@ const messages = {
   'help.article.getting-started.next.packing.label': '짐 목록',
   'help.article.getting-started.next.packing.description':
     '짐을 싸고, 체크하고, 여행을 복사하세요.',
+  'help.article.sharing-a-trip.title': '여행 공유하기',
+  'help.article.sharing-a-trip.summary':
+    '여행에 사람을 추가하고, 할 수 있는 일과 여행을 볼 수 있는 사람을 정하세요.',
+  'help.article.sharing-a-trip.intro':
+    '여행 상단의 ‘공유’를 누르면 ‘참여자’ 화면이 열립니다. 누가 함께하는지, 누가 여행을 찾을 수 있는지 보여 줍니다.',
+  'help.article.sharing-a-trip.members.heading': '여행 멤버와 역할',
+  'help.article.sharing-a-trip.members.body':
+    '여행 멤버는 계정이 있고 여행에 참여한 사람입니다. 멤버마다 역할이 하나씩 있습니다.',
+  'help.article.sharing-a-trip.members.owner':
+    '소유자: 편집자가 하는 모든 일을 할 수 있고, 여행 정보 변경, 보관 또는 삭제, 참여자 관리도 합니다.',
+  'help.article.sharing-a-trip.members.editor':
+    '편집자: 일정과 비용을 바꾸고 여행의 대화, 메모, 투표에 참여합니다.',
+  'help.article.sharing-a-trip.members.viewer':
+    '뷰어: 비용과 대화를 포함해 여행을 읽을 수 있지만 아무것도 바꾸지 않습니다.',
+  'help.article.sharing-a-trip.members.add':
+    '사람을 추가하려면 소유자가 ‘사람 추가’에서 워크스페이스의 사람을 찾고, ‘참여 역할’에서 역할을 고른 뒤 ‘여행에 추가’를 누릅니다.',
+  'help.article.sharing-a-trip.members.change':
+    '소유자는 멤버의 역할을 바꾸거나 목록에서 내보낼 수 있습니다. 여행에는 소유자가 여러 명일 수 있습니다.',
+  'help.article.sharing-a-trip.members.link':
+    '소유자는 초대 링크를 만들 수도 있습니다. 워크스페이스에 속한 사람이 링크를 열면 뷰어나 편집자로 참여할 수 있으며, 소유자로는 참여할 수 없습니다. 링크를 교체하거나 끄면 이미 보낸 링크는 작동하지 않습니다.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    '워크스페이스 밖의 사람',
+  'help.article.sharing-a-trip.members.workspace.body':
+    '워크스페이스에 속한 사람만 여행 멤버가 될 수 있습니다. 새로운 사람은 먼저 워크스페이스 소유자나 관리자가 설정에서 초대합니다.',
+  'help.article.sharing-a-trip.guests.heading': '게스트',
+  'help.article.sharing-a-trip.guests.body':
+    '게스트는 함께 여행하지만 계정이 없는 사람입니다. 게스트는 이름만 있어 로그인할 수 없고 알림도 받지 않습니다.',
+  'help.article.sharing-a-trip.guests.add':
+    '게스트를 추가하려면 소유자가 ‘함께 여행하는 사람’에 이름을 입력하고 ‘게스트 추가’를 누릅니다. 한 여행에서 게스트 이름은 겹칠 수 없고, 게스트는 50명까지 가능합니다.',
+  'help.article.sharing-a-trip.guests.manage':
+    '소유자는 게스트 이름을 바꾸거나 게스트를 삭제할 수 있습니다. 그 사람이 나중에 멤버로 참여하면 소유자가 게스트를 그 멤버에 합칠 수 있습니다. 이 작업은 되돌릴 수 없습니다.',
+  'help.article.sharing-a-trip.visibility.heading': '여행을 볼 수 있는 사람',
+  'help.article.sharing-a-trip.visibility.private':
+    '새 여행은 비공개라서 멤버만 볼 수 있습니다.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    '소유자는 ‘이 여행을 찾을 수 있는 사람’에서 ‘워크스페이스의 모두에게 보이기’를 켤 수 있습니다. 그러면 워크스페이스의 모두가 여행을 열어 읽을 수 있지만, 일정은 소유자와 편집자만 바꿀 수 있습니다.',
+  'help.article.sharing-a-trip.leaving.heading': '여행에서 나가기',
+  'help.article.sharing-a-trip.leaving.body':
+    '멤버라면 누구나 나갈 수 있습니다. ‘참여자’ 화면에서 내 이름 옆의 ‘이 여행에서 나가기’를 선택하고 확인하세요.',
+  'help.article.sharing-a-trip.leaving.private':
+    '내가 추가한 내용은 여행에 남습니다. 비공개 여행은 다시 추가되기 전까지 열 수 없습니다. 워크스페이스에 공개된 여행이라면 계속 읽을 수 있습니다.',
+  'help.article.sharing-a-trip.leaving.costs':
+    '나가도 비용에서 내 몫은 지워지지 않습니다. 분담액은 유지되고 정산하지 않은 금액은 잔액에 남습니다.',
+  'help.article.sharing-a-trip.leaving.owner.title': '마지막 소유자',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    '여행에는 항상 소유자가 한 명 이상 있어야 합니다. 소유자가 나뿐이라면 먼저 다른 사람을 소유자로 지정하세요.',
+  'help.article.getting-started.next.sharing.label': '여행 공유하기',
+  'help.article.getting-started.next.sharing.description':
+    '사람을 추가하고 역할을 정하고 누가 볼지 선택하세요.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

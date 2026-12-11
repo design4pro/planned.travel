@@ -1152,6 +1152,56 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'Liste per la valigia',
   'help.article.getting-started.next.packing.description':
     'Fai la valigia, spunta le voci e copia un viaggio.',
+  'help.article.sharing-a-trip.title': 'Condividere un viaggio',
+  'help.article.sharing-a-trip.summary':
+    'Aggiungi persone a un viaggio, scegli cosa possono fare e decidi chi può vederlo.',
+  'help.article.sharing-a-trip.intro':
+    'Condividi, in alto in un viaggio, apre la schermata Persone. Mostra chi partecipa e chi può trovare il viaggio.',
+  'help.article.sharing-a-trip.members.heading':
+    'I membri del viaggio e i loro ruoli',
+  'help.article.sharing-a-trip.members.body':
+    'Un membro del viaggio è una persona con un account che ne fa parte. Ogni membro ha un solo ruolo.',
+  'help.article.sharing-a-trip.members.owner':
+    'Proprietario: fa tutto ciò che fa chi può modificare, e in più cambia i dati del viaggio, lo archivia o lo elimina e gestisce le persone.',
+  'help.article.sharing-a-trip.members.editor':
+    'Può modificare: cambia il programma e le spese e partecipa alla conversazione, alle note e ai sondaggi del viaggio.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Può visualizzare: legge il viaggio, spese e conversazione comprese, ma non modifica nulla.',
+  'help.article.sharing-a-trip.members.add':
+    'Per aggiungere qualcuno, un proprietario va in Aggiungi qualcuno, trova una persona dello spazio di lavoro, sceglie un ruolo in Partecipa come e poi Aggiungi al viaggio.',
+  'help.article.sharing-a-trip.members.change':
+    'Un proprietario può cambiare il ruolo di un membro o rimuoverlo dall’elenco. Un viaggio può avere più proprietari.',
+  'help.article.sharing-a-trip.members.link':
+    'Un proprietario può anche creare un link d’invito. Chi fa parte dello spazio di lavoro e lo apre può partecipare con il permesso di visualizzare o modificare, mai come proprietario. Sostituendo o disattivando il link, le copie già inviate smettono di funzionare.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Qualcuno fuori dallo spazio di lavoro',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Solo le persone del tuo spazio di lavoro possono diventare membri di un viaggio. Prima un proprietario o un amministratore dello spazio invita la nuova persona dalle Impostazioni.',
+  'help.article.sharing-a-trip.guests.heading': 'Ospiti',
+  'help.article.sharing-a-trip.guests.body':
+    'Un ospite è qualcuno che viaggia con te e non ha un account. È soltanto un nome: non può accedere e non riceve notifiche.',
+  'help.article.sharing-a-trip.guests.add':
+    'Per aggiungerlo, un proprietario scrive un nome in Viaggiano con te e sceglie Aggiungi un ospite. Due ospiti di un viaggio non possono avere lo stesso nome, e un viaggio ne accoglie fino a 50.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Un proprietario può rinominare o rimuovere un ospite. Se poi quella persona partecipa come membro, un proprietario può unire l’ospite a quel membro. L’operazione non si può annullare.',
+  'help.article.sharing-a-trip.visibility.heading': 'Chi può vedere un viaggio',
+  'help.article.sharing-a-trip.visibility.private':
+    'Un viaggio nuovo è privato: lo vedono solo i suoi membri.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'In Chi può trovare questo viaggio, un proprietario può attivare Visibile a tutti nello spazio di lavoro. Allora tutti possono aprirlo e leggerlo, ma il programma lo modificano solo i proprietari e chi può modificare.',
+  'help.article.sharing-a-trip.leaving.heading': 'Uscire da un viaggio',
+  'help.article.sharing-a-trip.leaving.body':
+    'Ogni membro può uscire: nella schermata Persone, scegli Esci da questo viaggio accanto al tuo nome e conferma.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Ciò che hai aggiunto resta nel viaggio. Non puoi più aprire un viaggio privato, a meno che non ti aggiungano di nuovo. Se il viaggio è visibile allo spazio di lavoro, puoi ancora leggerlo.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Uscire non cancella la tua parte nelle spese: le tue quote restano e il denaro non ancora saldato rimane nei saldi.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'L’ultimo proprietario',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Un viaggio mantiene sempre almeno un proprietario. Se sei l’unico, nomina prima qualcun altro.',
+  'help.article.getting-started.next.sharing.label': 'Condividere un viaggio',
+  'help.article.getting-started.next.sharing.description':
+    'Aggiungi persone, assegna ruoli e scegli chi vede il viaggio.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

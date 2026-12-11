@@ -1160,6 +1160,56 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'Listes de bagages',
   'help.article.getting-started.next.packing.description':
     'Faites vos bagages, cochez et copiez un voyage.',
+  'help.article.sharing-a-trip.title': 'Partager un voyage',
+  'help.article.sharing-a-trip.summary':
+    'Ajoutez des personnes à un voyage, choisissez ce qu’elles peuvent faire et qui peut le voir.',
+  'help.article.sharing-a-trip.intro':
+    'Partager, en haut d’un voyage, ouvre l’écran Personnes. Il montre qui participe au voyage et qui peut le trouver.',
+  'help.article.sharing-a-trip.members.heading':
+    'Les membres du voyage et leurs rôles',
+  'help.article.sharing-a-trip.members.body':
+    'Un membre du voyage est une personne avec un compte qui participe au voyage. Chaque membre a un seul rôle.',
+  'help.article.sharing-a-trip.members.owner':
+    'Propriétaire : fait tout ce que fait un éditeur, et modifie aussi les informations du voyage, l’archive ou le supprime et gère ses participants.',
+  'help.article.sharing-a-trip.members.editor':
+    'Éditeur : modifie le programme et les dépenses, et prend part à la conversation, aux notes et aux sondages du voyage.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Lecteur : consulte le voyage, y compris les dépenses et la conversation, sans rien modifier.',
+  'help.article.sharing-a-trip.members.add':
+    'Pour ajouter quelqu’un, un propriétaire va dans Ajouter quelqu’un, trouve une personne de l’espace de travail, choisit un rôle sous Rejoint en tant que, puis Ajouter au voyage.',
+  'help.article.sharing-a-trip.members.change':
+    'Un propriétaire peut changer le rôle d’un membre ou le retirer de la liste. Un voyage peut avoir plusieurs propriétaires.',
+  'help.article.sharing-a-trip.members.link':
+    'Un propriétaire peut aussi créer un lien d’invitation. Les personnes de l’espace de travail qui l’ouvrent peuvent rejoindre le voyage comme lecteurs ou éditeurs, jamais comme propriétaires. Remplacer ou désactiver le lien rend inutilisables les copies déjà envoyées.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Une personne hors de l’espace de travail',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Seules les personnes de votre espace de travail peuvent devenir membres d’un voyage. Un propriétaire ou un administrateur de l’espace doit d’abord inviter la nouvelle personne dans les paramètres.',
+  'help.article.sharing-a-trip.guests.heading': 'Les invités',
+  'help.article.sharing-a-trip.guests.body':
+    'Un invité est une personne qui voyage avec vous sans avoir de compte. Ce n’est qu’un nom : il ne peut pas se connecter et ne reçoit aucune notification.',
+  'help.article.sharing-a-trip.guests.add':
+    'Pour en ajouter un, un propriétaire saisit un nom sous Ils voyagent avec vous, puis choisit Ajouter un invité. Deux invités d’un voyage ne peuvent pas porter le même nom, et un voyage accueille jusqu’à 50 invités.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Un propriétaire peut renommer ou retirer un invité. Si la personne rejoint ensuite le voyage comme membre, un propriétaire peut fusionner l’invité avec ce membre. Cette action est irréversible.',
+  'help.article.sharing-a-trip.visibility.heading': 'Qui peut voir un voyage',
+  'help.article.sharing-a-trip.visibility.private':
+    'Un nouveau voyage est privé : seuls ses membres le voient.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Sous Qui peut trouver ce voyage, un propriétaire peut activer Visible par tout l’espace de travail. Tout le monde peut alors ouvrir et consulter le voyage, mais seuls ses propriétaires et éditeurs peuvent modifier le programme.',
+  'help.article.sharing-a-trip.leaving.heading': 'Quitter un voyage',
+  'help.article.sharing-a-trip.leaving.body':
+    'Tout membre peut partir : sur l’écran Personnes, choisissez Quitter ce voyage à côté de votre nom, puis confirmez.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Ce que vous avez ajouté reste dans le voyage. Vous ne pouvez plus ouvrir un voyage privé, sauf si l’on vous ajoute de nouveau. Si le voyage est visible par l’espace de travail, vous pouvez toujours le consulter.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Partir n’efface pas votre part des dépenses : vos parts sont conservées et les sommes non réglées restent dans les soldes.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Le dernier propriétaire',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Un voyage garde toujours au moins un propriétaire. Si vous êtes le seul, nommez d’abord un autre propriétaire.',
+  'help.article.getting-started.next.sharing.label': 'Partager un voyage',
+  'help.article.getting-started.next.sharing.description':
+    'Ajouter des personnes, donner des rôles et choisir qui voit le voyage.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1120,6 +1120,57 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'Daftar berkemas',
   'help.article.getting-started.next.packing.description':
     'Berkemas, centang, dan salin perjalanan.',
+  'help.article.sharing-a-trip.title': 'Membagikan perjalanan',
+  'help.article.sharing-a-trip.summary':
+    'Tambahkan orang ke perjalanan, pilih apa yang bisa mereka lakukan, dan tentukan siapa yang bisa melihatnya.',
+  'help.article.sharing-a-trip.intro':
+    'Bagikan, di bagian atas perjalanan, membuka layar Orang. Layar itu menunjukkan siapa yang ikut dan siapa yang bisa menemukan perjalanan.',
+  'help.article.sharing-a-trip.members.heading':
+    'Anggota perjalanan dan perannya',
+  'help.article.sharing-a-trip.members.body':
+    'Anggota perjalanan adalah orang yang memiliki akun dan ikut dalam perjalanan. Setiap anggota punya satu peran.',
+  'help.article.sharing-a-trip.members.owner':
+    'Pemilik: bisa melakukan semua yang bisa dilakukan penyunting, dan juga mengubah detail perjalanan, mengarsipkan atau menghapusnya, serta mengelola orang-orangnya.',
+  'help.article.sharing-a-trip.members.editor':
+    'Bisa mengedit: mengubah rencana dan biaya, serta ikut dalam percakapan, catatan, dan jajak pendapat perjalanan.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Bisa melihat: membaca perjalanan, termasuk biaya dan percakapannya, tetapi tidak mengubah apa pun.',
+  'help.article.sharing-a-trip.members.add':
+    'Untuk menambahkan seseorang, pemilik membuka Tambahkan orang, mencari orang di ruang kerja, memilih peran di Bergabung sebagai, lalu memilih Tambahkan ke perjalanan.',
+  'help.article.sharing-a-trip.members.change':
+    'Pemilik bisa mengubah peran anggota atau mengeluarkannya dari daftar. Satu perjalanan bisa punya beberapa pemilik.',
+  'help.article.sharing-a-trip.members.link':
+    'Pemilik juga bisa membuat tautan undangan. Orang di ruang kerja yang membukanya bisa bergabung untuk melihat atau mengedit, tidak pernah sebagai pemilik. Jika tautan diganti atau dimatikan, salinan yang sudah dikirim tidak berfungsi lagi.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Orang di luar ruang kerja',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Hanya orang di ruang kerja Anda yang bisa menjadi anggota perjalanan. Pemilik atau admin ruang kerja harus mengundang orang baru dari Pengaturan terlebih dahulu.',
+  'help.article.sharing-a-trip.guests.heading': 'Tamu',
+  'help.article.sharing-a-trip.guests.body':
+    'Tamu adalah orang yang bepergian bersama Anda dan tidak punya akun. Tamu hanya sebuah nama: ia tidak bisa masuk dan tidak menerima notifikasi.',
+  'help.article.sharing-a-trip.guests.add':
+    'Untuk menambahkannya, pemilik mengetik nama di Bepergian bersamamu, lalu memilih Tambah tamu. Dua tamu dalam satu perjalanan tidak boleh bernama sama, dan satu perjalanan menampung hingga 50 tamu.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Pemilik bisa mengganti nama atau menghapus tamu. Jika orang itu kemudian bergabung sebagai anggota, pemilik bisa menggabungkan tamu ke anggota tersebut. Tindakan ini tidak bisa dibatalkan.',
+  'help.article.sharing-a-trip.visibility.heading':
+    'Siapa yang bisa melihat perjalanan',
+  'help.article.sharing-a-trip.visibility.private':
+    'Perjalanan baru bersifat pribadi: hanya anggotanya yang bisa melihatnya.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Di Siapa yang bisa menemukan perjalanan ini, pemilik bisa menyalakan Terlihat oleh semua orang di ruang kerja. Semua orang di sana lalu bisa membuka dan membacanya, tetapi hanya pemilik dan penyunting yang bisa mengubah rencana.',
+  'help.article.sharing-a-trip.leaving.heading': 'Keluar dari perjalanan',
+  'help.article.sharing-a-trip.leaving.body':
+    'Setiap anggota bisa keluar: di layar Orang, pilih Keluar dari perjalanan ini di sebelah nama Anda, lalu konfirmasi.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Yang Anda tambahkan tetap ada di perjalanan. Anda tidak bisa lagi membuka perjalanan pribadi kecuali ditambahkan kembali. Jika perjalanan terlihat oleh ruang kerja, Anda masih bisa membacanya.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Keluar tidak menghapus bagian Anda dalam biaya: porsi Anda tetap disimpan, dan uang yang belum dilunasi tetap ada di saldo.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Pemilik terakhir',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Perjalanan selalu memiliki setidaknya satu pemilik. Jika Anda satu-satunya, jadikan orang lain pemilik terlebih dahulu.',
+  'help.article.getting-started.next.sharing.label': 'Membagikan perjalanan',
+  'help.article.getting-started.next.sharing.description':
+    'Tambahkan orang, beri peran, dan pilih siapa yang melihat perjalanan.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

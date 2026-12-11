@@ -1121,6 +1121,56 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'Bavul listeleri',
   'help.article.getting-started.next.packing.description':
     'Bavulunuzu hazırlayın, işaretleyin ve bir geziyi kopyalayın.',
+  'help.article.sharing-a-trip.title': 'Gezi paylaşma',
+  'help.article.sharing-a-trip.summary':
+    'Bir geziye kişi ekleyin, neler yapabileceklerini seçin ve geziyi kimlerin görebileceğine karar verin.',
+  'help.article.sharing-a-trip.intro':
+    'Gezinin üstündeki Paylaş, Kişiler ekranını açar. Burada gezide kimlerin olduğu ve geziyi kimlerin bulabileceği görünür.',
+  'help.article.sharing-a-trip.members.heading': 'Gezi üyeleri ve rolleri',
+  'help.article.sharing-a-trip.members.body':
+    'Gezi üyesi, geziye katılan ve hesabı olan bir kişidir. Her üyenin bir rolü vardır.',
+  'help.article.sharing-a-trip.members.owner':
+    'Sahip: düzenleyicinin yaptığı her şeyi yapar; ayrıca gezinin bilgilerini değiştirir, geziyi arşivler veya siler ve kişileri yönetir.',
+  'help.article.sharing-a-trip.members.editor':
+    'Düzenleyici: planı ve masrafları değiştirir, gezinin sohbetine, notlarına ve anketlerine katılır.',
+  'help.article.sharing-a-trip.members.viewer':
+    'İzleyici: masraflar ve sohbet dahil geziyi okur ama hiçbir şeyi değiştirmez.',
+  'help.article.sharing-a-trip.members.add':
+    'Birini eklemek için sahip, Birini ekle bölümünde çalışma alanından bir kişi bulur, Şu rolle katılır alanında rol seçer ve Geziye ekle’yi seçer.',
+  'help.article.sharing-a-trip.members.change':
+    'Sahip bir üyenin rolünü değiştirebilir veya onu listeden çıkarabilir. Bir gezinin birden çok sahibi olabilir.',
+  'help.article.sharing-a-trip.members.link':
+    'Sahip ayrıca bir davet bağlantısı oluşturabilir. Bağlantıyı açan çalışma alanı üyeleri izleyici veya düzenleyici olarak katılabilir, asla sahip olarak katılamaz. Bağlantı değiştirilir veya kapatılırsa daha önce gönderilen kopyalar çalışmaz.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Çalışma alanı dışından biri',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Yalnızca çalışma alanınızdaki kişiler gezi üyesi olabilir. Yeni bir kişiyi önce çalışma alanının sahibi veya yöneticisi Ayarlar’dan davet eder.',
+  'help.article.sharing-a-trip.guests.heading': 'Misafirler',
+  'help.article.sharing-a-trip.guests.body':
+    'Misafir, sizinle seyahat eden ama hesabı olmayan kişidir. Misafir yalnızca bir addır: oturum açamaz ve bildirim almaz.',
+  'help.article.sharing-a-trip.guests.add':
+    'Misafir eklemek için sahip, Seninle seyahat edenler bölümüne bir ad yazar ve Misafir ekle’yi seçer. Bir gezide iki misafir aynı adı taşıyamaz ve bir gezide en fazla 50 misafir olabilir.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Sahip bir misafirin adını değiştirebilir veya onu çıkarabilir. Bu kişi sonradan üye olarak katılırsa sahip, misafiri o üyeyle birleştirebilir. Bu işlem geri alınamaz.',
+  'help.article.sharing-a-trip.visibility.heading':
+    'Bir geziyi kimler görebilir',
+  'help.article.sharing-a-trip.visibility.private':
+    'Yeni bir gezi özeldir: yalnızca üyeleri görür.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Sahip, Bu geziyi kimler bulabilir bölümünde Çalışma alanındaki herkese görünür seçeneğini açabilir. O zaman alandaki herkes geziyi açıp okuyabilir, ama planı yalnızca sahipler ve düzenleyiciler değiştirebilir.',
+  'help.article.sharing-a-trip.leaving.heading': 'Geziden ayrılma',
+  'help.article.sharing-a-trip.leaving.body':
+    'Her üye ayrılabilir: Kişiler ekranında adınızın yanındaki Bu geziden ayrıl’ı seçip onaylayın.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Eklediğiniz şeyler gezide kalır. Yeniden eklenmedikçe özel bir geziyi artık açamazsınız. Gezi çalışma alanına görünürse onu okumaya devam edebilirsiniz.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Ayrılmak masraflardaki yerinizi silmez: paylarınız korunur ve henüz kapatılmamış tutarlar bakiyelerde kalır.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Son sahip',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Bir gezinin her zaman en az bir sahibi olur. Tek sahip sizseniz önce başka birini sahip yapın.',
+  'help.article.getting-started.next.sharing.label': 'Gezi paylaşma',
+  'help.article.getting-started.next.sharing.description':
+    'Kişi ekleyin, rol verin ve geziyi kimlerin göreceğini seçin.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

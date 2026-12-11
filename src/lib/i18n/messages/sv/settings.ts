@@ -1129,6 +1129,56 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'Packlistor',
   'help.article.getting-started.next.packing.description':
     'Packa, bocka av och kopiera en resa.',
+  'help.article.sharing-a-trip.title': 'Dela en resa',
+  'help.article.sharing-a-trip.summary':
+    'Lägg till personer på en resa, välj vad de får göra och bestäm vem som kan se den.',
+  'help.article.sharing-a-trip.intro':
+    'Dela, högst upp i en resa, öppnar skärmen Personer. Där ser du vilka som är med och vilka som kan hitta resan.',
+  'help.article.sharing-a-trip.members.heading':
+    'Resans medlemmar och deras roller',
+  'help.article.sharing-a-trip.members.body':
+    'En resemedlem är en person med ett konto som är med på resan. Varje medlem har en roll.',
+  'help.article.sharing-a-trip.members.owner':
+    'Ägare: kan allt som en redigerare kan, och ändrar även resans uppgifter, arkiverar eller raderar den och hanterar personerna.',
+  'help.article.sharing-a-trip.members.editor':
+    'Redigerare: ändrar planen och kostnaderna och deltar i resans konversation, anteckningar och omröstningar.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Läsare: läser resan, även kostnaderna och konversationen, men ändrar ingenting.',
+  'help.article.sharing-a-trip.members.add':
+    'För att lägga till någon går en ägare till Lägg till någon, hittar en person i arbetsytan, väljer en roll under Går med som och sedan Lägg till på resan.',
+  'help.article.sharing-a-trip.members.change':
+    'En ägare kan ändra en medlems roll eller ta bort medlemmen från listan. En resa kan ha flera ägare.',
+  'help.article.sharing-a-trip.members.link':
+    'En ägare kan också skapa en inbjudningslänk. Personer i arbetsytan som öppnar den kan gå med som läsare eller redigerare, aldrig som ägare. Om länken ersätts eller stängs av slutar redan skickade kopior att fungera.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Någon utanför arbetsytan',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Bara personer i din arbetsyta kan bli resemedlemmar. En ägare eller administratör för arbetsytan bjuder först in en ny person i Inställningar.',
+  'help.article.sharing-a-trip.guests.heading': 'Gäster',
+  'help.article.sharing-a-trip.guests.body':
+    'En gäst är någon som reser med dig och inte har något konto. En gäst är bara ett namn: gästen kan inte logga in och får inga aviseringar.',
+  'help.article.sharing-a-trip.guests.add':
+    'En ägare lägger till en gäst genom att skriva ett namn under Reser med dig och välja Lägg till gäst. Två gäster på en resa kan inte ha samma namn, och en resa rymmer upp till 50 gäster.',
+  'help.article.sharing-a-trip.guests.manage':
+    'En ägare kan byta namn på eller ta bort en gäst. Om personen senare går med som medlem kan en ägare slå ihop gästen med den medlemmen. Det går inte att ångra.',
+  'help.article.sharing-a-trip.visibility.heading': 'Vem som kan se en resa',
+  'help.article.sharing-a-trip.visibility.private':
+    'En ny resa är privat: bara medlemmarna ser den.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Under Vilka som kan hitta resan kan en ägare slå på Synlig för alla i arbetsytan. Då kan alla där öppna och läsa resan, men bara ägare och redigerare kan ändra planen.',
+  'help.article.sharing-a-trip.leaving.heading': 'Lämna en resa',
+  'help.article.sharing-a-trip.leaving.body':
+    'Alla medlemmar kan lämna: välj Lämna resan bredvid ditt namn på skärmen Personer och bekräfta.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Det du har lagt till finns kvar på resan. En privat resa kan du inte längre öppna om du inte läggs till igen. Är resan synlig för arbetsytan kan du fortfarande läsa den.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Att lämna raderar inte din del av kostnaderna: dina andelar finns kvar och pengar som inte är reglerade ligger kvar i saldona.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Den sista ägaren',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'En resa har alltid minst en ägare. Är du den enda måste du först göra någon annan till ägare.',
+  'help.article.getting-started.next.sharing.label': 'Dela en resa',
+  'help.article.getting-started.next.sharing.description':
+    'Lägg till personer, ge roller och välj vem som ser resan.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

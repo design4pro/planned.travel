@@ -1117,6 +1117,56 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'Danh sách hành lý',
   'help.article.getting-started.next.packing.description':
     'Xếp đồ, đánh dấu và sao chép chuyến đi.',
+  'help.article.sharing-a-trip.title': 'Chia sẻ chuyến đi',
+  'help.article.sharing-a-trip.summary':
+    'Thêm người vào chuyến đi, chọn việc họ được làm và quyết định ai xem được chuyến đi.',
+  'help.article.sharing-a-trip.intro':
+    'Nút Chia sẻ ở đầu chuyến đi mở màn hình Người tham gia. Màn hình này cho biết ai đang tham gia và ai tìm thấy được chuyến đi.',
+  'help.article.sharing-a-trip.members.heading':
+    'Thành viên chuyến đi và vai trò của họ',
+  'help.article.sharing-a-trip.members.body':
+    'Thành viên chuyến đi là người có tài khoản và tham gia chuyến đi. Mỗi thành viên có một vai trò.',
+  'help.article.sharing-a-trip.members.owner':
+    'Chủ sở hữu: làm được mọi việc của người chỉnh sửa, đồng thời thay đổi thông tin chuyến đi, lưu trữ hoặc xóa chuyến đi và quản lý người tham gia.',
+  'help.article.sharing-a-trip.members.editor':
+    'Người chỉnh sửa: thay đổi kế hoạch và chi phí, tham gia trò chuyện, ghi chú và bình chọn của chuyến đi.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Người xem: đọc chuyến đi, kể cả chi phí và cuộc trò chuyện, nhưng không thay đổi gì.',
+  'help.article.sharing-a-trip.members.add':
+    'Để thêm người, chủ sở hữu vào Thêm người, tìm một người trong không gian làm việc, chọn vai trò ở Tham gia với vai trò, rồi chọn Thêm vào chuyến đi.',
+  'help.article.sharing-a-trip.members.change':
+    'Chủ sở hữu có thể đổi vai trò của thành viên hoặc xóa họ khỏi danh sách. Một chuyến đi có thể có nhiều chủ sở hữu.',
+  'help.article.sharing-a-trip.members.link':
+    'Chủ sở hữu cũng có thể tạo liên kết mời. Người trong không gian làm việc mở liên kết có thể tham gia với vai trò người xem hoặc người chỉnh sửa, không bao giờ là chủ sở hữu. Khi liên kết bị thay thế hoặc tắt, các bản đã gửi sẽ không còn dùng được.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Người ngoài không gian làm việc',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Chỉ người trong không gian làm việc của bạn mới trở thành thành viên chuyến đi. Trước hết, chủ sở hữu hoặc quản trị viên của không gian mời người mới trong phần Cài đặt.',
+  'help.article.sharing-a-trip.guests.heading': 'Khách',
+  'help.article.sharing-a-trip.guests.body':
+    'Khách là người đi cùng bạn nhưng không có tài khoản. Khách chỉ là một cái tên: họ không đăng nhập được và không nhận thông báo.',
+  'help.article.sharing-a-trip.guests.add':
+    'Để thêm khách, chủ sở hữu nhập tên ở mục Đi cùng bạn rồi chọn Thêm khách. Hai khách trong một chuyến đi không được trùng tên, và mỗi chuyến đi có tối đa 50 khách.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Chủ sở hữu có thể đổi tên hoặc xóa khách. Nếu sau này người đó tham gia với tư cách thành viên, chủ sở hữu có thể gộp khách vào thành viên đó. Thao tác này không hoàn tác được.',
+  'help.article.sharing-a-trip.visibility.heading': 'Ai xem được chuyến đi',
+  'help.article.sharing-a-trip.visibility.private':
+    'Chuyến đi mới là riêng tư: chỉ thành viên mới xem được.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Ở mục Ai có thể tìm thấy chuyến đi này, chủ sở hữu có thể bật Hiển thị với mọi người trong không gian. Khi đó mọi người trong không gian đều mở và đọc được chuyến đi, nhưng chỉ chủ sở hữu và người chỉnh sửa mới đổi được kế hoạch.',
+  'help.article.sharing-a-trip.leaving.heading': 'Rời chuyến đi',
+  'help.article.sharing-a-trip.leaving.body':
+    'Thành viên nào cũng có thể rời đi: trên màn hình Người tham gia, chọn Rời chuyến đi này cạnh tên bạn rồi xác nhận.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Những gì bạn đã thêm vẫn ở lại chuyến đi. Bạn không mở được chuyến đi riêng tư nữa trừ khi được thêm lại. Nếu chuyến đi hiển thị với không gian làm việc, bạn vẫn đọc được.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Rời đi không xóa phần của bạn trong chi phí: các phần chia được giữ nguyên và tiền chưa thanh toán vẫn nằm trong số dư.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Chủ sở hữu cuối cùng',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Chuyến đi luôn có ít nhất một chủ sở hữu. Nếu bạn là người duy nhất, hãy đặt người khác làm chủ sở hữu trước.',
+  'help.article.getting-started.next.sharing.label': 'Chia sẻ chuyến đi',
+  'help.article.getting-started.next.sharing.description':
+    'Thêm người, giao vai trò và chọn ai xem được chuyến đi.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

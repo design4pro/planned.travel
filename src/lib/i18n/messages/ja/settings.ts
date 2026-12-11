@@ -1087,6 +1087,54 @@ const messages = {
   'help.article.getting-started.next.packing.label': '持ち物リスト',
   'help.article.getting-started.next.packing.description':
     '荷造りしてチェックを付け、旅行を複製します。',
+  'help.article.sharing-a-trip.title': '旅行を共有する',
+  'help.article.sharing-a-trip.summary':
+    '旅行にメンバーを追加し、できることと、旅行を見られる人を決めます。',
+  'help.article.sharing-a-trip.intro':
+    '旅行の上部にある「共有」を押すと「メンバー」画面が開きます。参加している人と、旅行を見つけられる人がわかります。',
+  'help.article.sharing-a-trip.members.heading': '旅行メンバーと役割',
+  'help.article.sharing-a-trip.members.body':
+    '旅行メンバーは、アカウントを持っていて旅行に参加している人です。メンバーにはそれぞれ役割が 1 つあります。',
+  'help.article.sharing-a-trip.members.owner':
+    'オーナー：編集者にできることはすべてできるうえ、旅行の詳細の変更、アーカイブや削除、メンバーの管理ができます。',
+  'help.article.sharing-a-trip.members.editor':
+    '編集者：プランと費用を変更でき、旅行の会話、メモ、投票に参加できます。',
+  'help.article.sharing-a-trip.members.viewer':
+    '閲覧者：費用や会話を含めて旅行を読めますが、何も変更できません。',
+  'help.article.sharing-a-trip.members.add':
+    '追加するには、オーナーが「メンバーを追加」でワークスペースの人を探し、「参加時の役割」で役割を選んで「旅行に追加」を押します。',
+  'help.article.sharing-a-trip.members.change':
+    'オーナーはメンバーの役割を変更したり、一覧から削除したりできます。オーナーは複数人にできます。',
+  'help.article.sharing-a-trip.members.link':
+    'オーナーは招待リンクを作ることもできます。リンクを開いたワークスペースの人は、閲覧者か編集者として参加できます。オーナーとして参加することはできません。リンクを置き換えるかオフにすると、送信済みのリンクは使えなくなります。',
+  'help.article.sharing-a-trip.members.workspace.title': 'ワークスペース外の人',
+  'help.article.sharing-a-trip.members.workspace.body':
+    '旅行メンバーになれるのはワークスペースの人だけです。新しい人は、先にワークスペースのオーナーか管理者が「設定」から招待します。',
+  'help.article.sharing-a-trip.guests.heading': 'ゲスト',
+  'help.article.sharing-a-trip.guests.body':
+    'ゲストは、一緒に旅するけれどアカウントを持たない人です。ゲストは名前だけの存在で、ログインできず、通知も届きません。',
+  'help.article.sharing-a-trip.guests.add':
+    '追加するには、オーナーが「一緒に旅する人」に名前を入力して「ゲストを追加」を押します。同じ旅行で同じ名前のゲストは登録できません。ゲストは 50 人までです。',
+  'help.article.sharing-a-trip.guests.manage':
+    'オーナーはゲストの名前を変更したり、削除したりできます。その人があとでメンバーとして参加した場合、オーナーはゲストをそのメンバーに統合できます。この操作は取り消せません。',
+  'help.article.sharing-a-trip.visibility.heading': '旅行を見られる人',
+  'help.article.sharing-a-trip.visibility.private':
+    '新しい旅行は非公開で、メンバーだけが見られます。',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'オーナーは「この旅行を見つけられる人」で「ワークスペースの全員に表示する」をオンにできます。するとワークスペースの全員が旅行を開いて読めますが、プランを変更できるのはオーナーと編集者だけです。',
+  'help.article.sharing-a-trip.leaving.heading': '旅行から抜ける',
+  'help.article.sharing-a-trip.leaving.body':
+    'どのメンバーも抜けられます。「メンバー」画面で自分の名前の横の「この旅行から抜ける」を選んで確定します。',
+  'help.article.sharing-a-trip.leaving.private':
+    '追加した内容は旅行に残ります。非公開の旅行は、もう一度追加されないかぎり開けません。ワークスペースに表示されている旅行なら、引き続き読めます。',
+  'help.article.sharing-a-trip.leaving.costs':
+    '抜けても費用の記録は消えません。あなたの負担分は残り、未精算の金額も残高に残ります。',
+  'help.article.sharing-a-trip.leaving.owner.title': '最後のオーナー',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    '旅行には常に少なくとも 1 人のオーナーが必要です。オーナーが自分だけの場合は、先に別の人をオーナーにしてください。',
+  'help.article.getting-started.next.sharing.label': '旅行を共有する',
+  'help.article.getting-started.next.sharing.description':
+    'メンバーを追加して役割を決め、誰が見られるかを選びます。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

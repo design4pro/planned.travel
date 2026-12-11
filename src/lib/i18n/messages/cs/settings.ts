@@ -1143,6 +1143,55 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'Balicí seznamy',
   'help.article.getting-started.next.packing.description':
     'Sbalte se, odškrtávejte a zkopírujte cestu.',
+  'help.article.sharing-a-trip.title': 'Sdílení cesty',
+  'help.article.sharing-a-trip.summary':
+    'Přidávejte lidi na cestu, určete, co smějí, a rozhodněte, kdo ji uvidí.',
+  'help.article.sharing-a-trip.intro':
+    'Tlačítko Sdílet nahoře u cesty otevře obrazovku Lidé. Ukazuje, kdo na cestu jede a kdo ji může najít.',
+  'help.article.sharing-a-trip.members.heading':
+    'Účastníci cesty a jejich role',
+  'help.article.sharing-a-trip.members.body':
+    'Účastník cesty je člověk s účtem, který k cestě patří. Každý účastník má jednu roli.',
+  'help.article.sharing-a-trip.members.owner':
+    'Vlastník: smí vše jako ten, kdo může upravovat, a navíc mění údaje o cestě, archivuje ji nebo maže a spravuje lidi.',
+  'help.article.sharing-a-trip.members.editor':
+    'Může upravovat: mění plán a výdaje a zapojuje se do konverzace, poznámek a anket cesty.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Může prohlížet: čte cestu včetně výdajů a konverzace, ale nic nemění.',
+  'help.article.sharing-a-trip.members.add':
+    'Chce-li vlastník někoho přidat, v části Přidat někoho najde člověka z prostoru, v poli Připojí se jako vybere roli a zvolí Přidat na cestu.',
+  'help.article.sharing-a-trip.members.change':
+    'Vlastník může účastníkovi změnit roli nebo ho ze seznamu odebrat. Cesta může mít více vlastníků.',
+  'help.article.sharing-a-trip.members.link':
+    'Vlastník může také vytvořit odkaz na pozvání. Lidé z prostoru, kteří ho otevřou, se mohou připojit s právem prohlížet nebo upravovat, nikdy jako vlastníci. Po nahrazení nebo vypnutí odkazu přestanou dříve odeslané kopie fungovat.',
+  'help.article.sharing-a-trip.members.workspace.title': 'Někdo mimo prostor',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Účastníky cesty mohou být jen lidé z vašeho prostoru. Nového člověka nejprve v Nastavení pozve vlastník nebo správce prostoru.',
+  'help.article.sharing-a-trip.guests.heading': 'Hosté',
+  'help.article.sharing-a-trip.guests.body':
+    'Host je někdo, kdo cestuje s vámi a nemá účet. Host je jen jméno: nemůže se přihlásit a nedostává oznámení.',
+  'help.article.sharing-a-trip.guests.add':
+    'Vlastník ho přidá tak, že v části Cestují s tebou napíše jméno a zvolí Přidat hosta. Dva hosté jedné cesty nemohou mít stejné jméno a cesta pojme až 50 hostů.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Vlastník může hosta přejmenovat nebo odebrat. Pokud se dotyčný později připojí jako účastník, vlastník může hosta s tímto účastníkem sloučit. To nelze vrátit.',
+  'help.article.sharing-a-trip.visibility.heading': 'Kdo cestu vidí',
+  'help.article.sharing-a-trip.visibility.private':
+    'Nová cesta je soukromá: vidí ji jen její účastníci.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'V části Kdo může tuto cestu najít může vlastník zapnout Viditelné pro všechny v prostoru. Pak ji každý z prostoru může otevřít a číst, ale plán mění jen vlastníci a ti, kdo mohou upravovat.',
+  'help.article.sharing-a-trip.leaving.heading': 'Opuštění cesty',
+  'help.article.sharing-a-trip.leaving.body':
+    'Odejít může každý účastník: na obrazovce Lidé zvolte u svého jména Opustit tuto cestu a potvrďte.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Co jste přidali, na cestě zůstane. Soukromou cestu už neotevřete, dokud vás někdo znovu nepřidá. Je-li cesta viditelná pro prostor, můžete ji dál číst.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Odchodem váš podíl na výdajích nezmizí: podíly zůstávají a nevyrovnané peníze jsou dál v zůstatcích.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Poslední vlastník',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Cesta má vždy aspoň jednoho vlastníka. Jste-li jediný, nejprve udělejte vlastníkem někoho dalšího.',
+  'help.article.getting-started.next.sharing.label': 'Sdílení cesty',
+  'help.article.getting-started.next.sharing.description':
+    'Přidávejte lidi, přidělujte role a určete, kdo cestu vidí.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

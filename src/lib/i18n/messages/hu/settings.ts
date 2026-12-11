@@ -1136,6 +1136,56 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'Csomagolási listák',
   'help.article.getting-started.next.packing.description':
     'Csomagoljon, pipáljon ki, és másoljon utazást.',
+  'help.article.sharing-a-trip.title': 'Utazás megosztása',
+  'help.article.sharing-a-trip.summary':
+    'Adj hozzá embereket egy utazáshoz, válaszd ki, mit tehetnek, és döntsd el, ki láthatja.',
+  'help.article.sharing-a-trip.intro':
+    'Az utazás tetején lévő Megosztás gomb az Emberek képernyőt nyitja meg. Itt látszik, ki vesz részt az utazáson, és ki találhatja meg.',
+  'help.article.sharing-a-trip.members.heading':
+    'Az utazás tagjai és szerepeik',
+  'help.article.sharing-a-trip.members.body':
+    'Az utazás tagja olyan fiókkal rendelkező személy, aki részt vesz az utazásban. Minden tagnak egy szerepe van.',
+  'help.article.sharing-a-trip.members.owner':
+    'Tulajdonos: mindent megtehet, amit a szerkesztő, és ezen felül módosítja az utazás adatait, archiválja vagy törli, és kezeli a résztvevőket.',
+  'help.article.sharing-a-trip.members.editor':
+    'Szerkesztő: módosítja a tervet és a költségeket, és részt vesz az utazás beszélgetésében, jegyzeteiben és szavazásaiban.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Megtekintő: olvashatja az utazást a költségekkel és a beszélgetéssel együtt, de semmit sem módosít.',
+  'help.article.sharing-a-trip.members.add':
+    'Valaki hozzáadásához a tulajdonos a Valaki hozzáadása részben megkeres egy személyt a munkaterületről, az Így csatlakozik mezőben szerepet választ, majd a Hozzáadás az utazáshoz gombot választja.',
+  'help.article.sharing-a-trip.members.change':
+    'A tulajdonos megváltoztathatja egy tag szerepét, vagy eltávolíthatja a listáról. Egy utazásnak több tulajdonosa is lehet.',
+  'help.article.sharing-a-trip.members.link':
+    'A tulajdonos meghívóhivatkozást is létrehozhat. A munkaterület tagjai, akik megnyitják, megtekintőként vagy szerkesztőként csatlakozhatnak, tulajdonosként soha. Ha a hivatkozást lecserélik vagy kikapcsolják, a korábban elküldött példányok nem működnek tovább.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Valaki a munkaterületen kívülről',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Az utazásnak csak a munkaterületed tagjai lehetnek tagjai. Új embert először a munkaterület tulajdonosa vagy adminisztrátora hív meg a Beállításokban.',
+  'help.article.sharing-a-trip.guests.heading': 'Vendégek',
+  'help.article.sharing-a-trip.guests.body':
+    'A vendég veled utazik, de nincs fiókja. A vendég csak egy név: nem tud bejelentkezni, és nem kap értesítéseket.',
+  'help.article.sharing-a-trip.guests.add':
+    'Vendég hozzáadásához a tulajdonos beír egy nevet a Veled utaznak részben, majd a Vendég hozzáadása gombot választja. Egy utazáson két vendégnek nem lehet ugyanaz a neve, és legfeljebb 50 vendég lehet.',
+  'help.article.sharing-a-trip.guests.manage':
+    'A tulajdonos átnevezhet vagy eltávolíthat egy vendéget. Ha az illető később tagként csatlakozik, a tulajdonos összevonhatja a vendéget ezzel a taggal. Ez nem vonható vissza.',
+  'help.article.sharing-a-trip.visibility.heading': 'Ki láthat egy utazást',
+  'help.article.sharing-a-trip.visibility.private':
+    'Az új utazás privát: csak a tagjai látják.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'A Ki találhatja meg ezt az utazást részben a tulajdonos bekapcsolhatja a Látható a munkaterület minden tagjának beállítást. Ekkor a munkaterületen bárki megnyithatja és olvashatja, de a tervet csak a tulajdonosok és a szerkesztők módosíthatják.',
+  'help.article.sharing-a-trip.leaving.heading': 'Kilépés egy utazásból',
+  'help.article.sharing-a-trip.leaving.body':
+    'Bármelyik tag kiléphet: az Emberek képernyőn a neved mellett válaszd a Kilépés az utazásból lehetőséget, és erősítsd meg.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Amit hozzáadtál, az utazásban marad. Privát utazást csak akkor nyithatsz meg újra, ha ismét hozzáadnak. Ha az utazás látható a munkaterületen, továbbra is olvashatod.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'A kilépés nem törli a részedet a költségekből: a részesedéseid megmaradnak, a rendezetlen összegek pedig az egyenlegekben maradnak.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Az utolsó tulajdonos',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Egy utazásnak mindig van legalább egy tulajdonosa. Ha te vagy az egyetlen, előbb tégy valaki mást tulajdonossá.',
+  'help.article.getting-started.next.sharing.label': 'Utazás megosztása',
+  'help.article.getting-started.next.sharing.description':
+    'Adj hozzá embereket, ossz ki szerepeket, és válaszd ki, ki látja.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

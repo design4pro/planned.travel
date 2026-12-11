@@ -1171,6 +1171,56 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'Listy pakowania',
   'help.article.getting-started.next.packing.description':
     'Spakuj się, odhaczaj i skopiuj wyjazd.',
+  'help.article.sharing-a-trip.title': 'Udostępnianie wycieczki',
+  'help.article.sharing-a-trip.summary':
+    'Dodawaj osoby do wycieczki, wybieraj, co mogą robić, i decyduj, kto ją widzi.',
+  'help.article.sharing-a-trip.intro':
+    'Przycisk Udostępnij na górze wycieczki otwiera ekran Osoby. Widać na nim, kto jedzie i kto może znaleźć wycieczkę.',
+  'help.article.sharing-a-trip.members.heading':
+    'Uczestnicy wycieczki i ich role',
+  'help.article.sharing-a-trip.members.body':
+    'Uczestnik wycieczki to osoba z kontem, która do niej należy. Każdy ma jedną rolę.',
+  'help.article.sharing-a-trip.members.owner':
+    'Właściciel: może to samo co edytor, a ponadto zmienia dane wycieczki, archiwizuje ją lub usuwa i zarządza osobami.',
+  'help.article.sharing-a-trip.members.editor':
+    'Edytor: zmienia plan i koszty oraz bierze udział w rozmowie, notatkach i ankietach wycieczki.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Obserwator: czyta wycieczkę, w tym koszty i rozmowę, ale niczego nie zmienia.',
+  'help.article.sharing-a-trip.members.add':
+    'Aby kogoś dodać, właściciel w sekcji Dodaj kogoś wyszukuje osobę z przestrzeni, wybiera rolę w polu Dołącza jako, a potem Dodaj do wycieczki.',
+  'help.article.sharing-a-trip.members.change':
+    'Właściciel może zmienić rolę uczestnika lub usunąć go z listy. Wycieczka może mieć kilku właścicieli.',
+  'help.article.sharing-a-trip.members.link':
+    'Właściciel może też utworzyć link do podróży. Osoby z przestrzeni, które go otworzą, mogą dołączyć jako obserwatorzy lub edytorzy, nigdy jako właściciele. Po zastąpieniu lub wyłączeniu linku wysłane wcześniej kopie przestają działać.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Ktoś spoza przestrzeni',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Uczestnikami wycieczki mogą być tylko osoby z twojej przestrzeni. Nową osobę najpierw zaprasza w Ustawieniach właściciel lub administrator przestrzeni.',
+  'help.article.sharing-a-trip.guests.heading': 'Goście',
+  'help.article.sharing-a-trip.guests.body':
+    'Gość to osoba, która jedzie z tobą i nie ma konta. Gość to tylko imię: nie może się zalogować i nie dostaje powiadomień.',
+  'help.article.sharing-a-trip.guests.add':
+    'Aby go dodać, właściciel wpisuje imię w sekcji Podróżują z tobą i wybiera Dodaj gościa. Dwoje gości jednej wycieczki nie może mieć tego samego imienia, a wycieczka mieści do 50 gości.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Właściciel może zmienić imię gościa lub go usunąć. Jeśli ta osoba dołączy później jako uczestnik, właściciel może połączyć gościa z tym uczestnikiem. Tego nie można cofnąć.',
+  'help.article.sharing-a-trip.visibility.heading': 'Kto widzi wycieczkę',
+  'help.article.sharing-a-trip.visibility.private':
+    'Nowa wycieczka jest prywatna: widzą ją tylko uczestnicy.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'W sekcji Kto może znaleźć tę wycieczkę właściciel może włączyć opcję Widoczna dla wszystkich w przestrzeni. Wtedy każdy z przestrzeni może ją otworzyć i przeczytać, ale plan zmieniają tylko właściciele i edytorzy.',
+  'help.article.sharing-a-trip.leaving.heading': 'Opuszczanie wycieczki',
+  'help.article.sharing-a-trip.leaving.body':
+    'Każdy uczestnik może odejść: na ekranie Osoby wybierz obok swojego imienia Opuść tę wycieczkę i potwierdź.',
+  'help.article.sharing-a-trip.leaving.private':
+    'To, co dodałeś, zostaje w wycieczce. Prywatnej wycieczki nie otworzysz, dopóki ktoś nie doda cię ponownie. Jeśli wycieczka jest widoczna dla przestrzeni, nadal możesz ją czytać.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Odejście nie usuwa twojego udziału w kosztach: twoje udziały zostają, a nierozliczone pieniądze pozostają w saldach.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Ostatni właściciel',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Wycieczka zawsze ma co najmniej jednego właściciela. Jeśli jesteś jedynym, najpierw mianuj właścicielem kogoś innego.',
+  'help.article.getting-started.next.sharing.label': 'Udostępnianie wycieczki',
+  'help.article.getting-started.next.sharing.description':
+    'Dodawaj osoby, przydzielaj role i wybieraj, kto widzi wycieczkę.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

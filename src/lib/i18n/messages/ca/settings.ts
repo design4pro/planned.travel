@@ -1156,6 +1156,56 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'Llistes d’equipatge',
   'help.article.getting-started.next.packing.description':
     'Fes la maleta, marca el que tens i copia un viatge.',
+  'help.article.sharing-a-trip.title': 'Compartir un viatge',
+  'help.article.sharing-a-trip.summary':
+    'Afegeix persones a un viatge, tria què poden fer i decideix qui el pot veure.',
+  'help.article.sharing-a-trip.intro':
+    'Comparteix, a la part superior d’un viatge, obre la pantalla Persones. Mostra qui hi va i qui pot trobar el viatge.',
+  'help.article.sharing-a-trip.members.heading':
+    'Els membres del viatge i els seus rols',
+  'help.article.sharing-a-trip.members.body':
+    'Un membre del viatge és una persona amb compte que en forma part. Cada membre té un sol rol.',
+  'help.article.sharing-a-trip.members.owner':
+    'Propietari: fa tot el que fa qui pot editar i, a més, canvia les dades del viatge, l’arxiva o l’elimina i en gestiona les persones.',
+  'help.article.sharing-a-trip.members.editor':
+    'Pot editar: canvia el pla i les despeses, i participa en la conversa, les notes i les enquestes del viatge.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Pot veure: consulta el viatge, incloses les despeses i la conversa, però no canvia res.',
+  'help.article.sharing-a-trip.members.add':
+    'Per afegir algú, un propietari va a Afegeix algú, busca una persona de l’espai de treball, tria un rol a S’hi uneix com a i després Afegeix al viatge.',
+  'help.article.sharing-a-trip.members.change':
+    'Un propietari pot canviar el rol d’un membre o treure’l de la llista. Un viatge pot tenir diversos propietaris.',
+  'help.article.sharing-a-trip.members.link':
+    'Un propietari també pot crear un enllaç d’invitació. Les persones de l’espai que l’obrin s’hi poden unir per veure o editar, mai com a propietaris. Si se substitueix o es desactiva l’enllaç, les còpies ja enviades deixen de funcionar.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Algú de fora de l’espai de treball',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Només les persones del teu espai de treball poden ser membres d’un viatge. Abans, un propietari o administrador de l’espai convida la persona nova des de la configuració.',
+  'help.article.sharing-a-trip.guests.heading': 'Convidats',
+  'help.article.sharing-a-trip.guests.body':
+    'Un convidat és algú que viatja amb tu i no té compte. És només un nom: no pot iniciar la sessió ni rep notificacions.',
+  'help.article.sharing-a-trip.guests.add':
+    'Per afegir-ne un, un propietari escriu un nom a Viatgen amb tu i tria Afegeix un convidat. Dos convidats d’un viatge no poden tenir el mateix nom, i un viatge admet fins a 50 convidats.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Un propietari pot canviar el nom d’un convidat o treure’l. Si després aquesta persona s’hi uneix com a membre, un propietari pot fusionar el convidat amb aquest membre. Això no es pot desfer.',
+  'help.article.sharing-a-trip.visibility.heading': 'Qui pot veure un viatge',
+  'help.article.sharing-a-trip.visibility.private':
+    'Un viatge nou és privat: només el veuen els seus membres.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'A Qui pot trobar aquest viatge, un propietari pot activar Visible per a tothom de l’espai. Llavors tothom de l’espai el pot obrir i llegir, però només els propietaris i qui pot editar canvien el pla.',
+  'help.article.sharing-a-trip.leaving.heading': 'Sortir d’un viatge',
+  'help.article.sharing-a-trip.leaving.body':
+    'Qualsevol membre en pot sortir: a la pantalla Persones, tria Surt d’aquest viatge al costat del teu nom i confirma-ho.',
+  'help.article.sharing-a-trip.leaving.private':
+    'El que has afegit es queda al viatge. No podràs obrir un viatge privat si no t’hi tornen a afegir. Si el viatge és visible per a l’espai de treball, encara el podràs llegir.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Sortir no esborra la teva part de les despeses: les teves parts es conserven i els diners pendents continuen als saldos.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'L’últim propietari',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Un viatge sempre conserva almenys un propietari. Si ets l’únic, fes propietari algú altre abans.',
+  'help.article.getting-started.next.sharing.label': 'Compartir un viatge',
+  'help.article.getting-started.next.sharing.description':
+    'Afegeix persones, dona rols i tria qui veu el viatge.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

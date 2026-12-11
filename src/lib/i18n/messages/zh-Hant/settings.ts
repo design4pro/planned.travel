@@ -969,6 +969,54 @@ const messages = {
   'help.article.getting-started.next.packing.label': '行李清單',
   'help.article.getting-started.next.packing.description':
     '收拾行李、勾選完成項目並複製行程。',
+  'help.article.sharing-a-trip.title': '共用旅行',
+  'help.article.sharing-a-trip.summary':
+    '把成員加入旅行，決定他們能做什麼，以及誰能看到這次旅行。',
+  'help.article.sharing-a-trip.intro':
+    '點選旅行頂端的「共用」會開啟「成員」頁面，那裡會顯示誰在這次旅行中、誰能找到它。',
+  'help.article.sharing-a-trip.members.heading': '旅行成員及其角色',
+  'help.article.sharing-a-trip.members.body':
+    '旅行成員是擁有帳號並加入這次旅行的人。每位成員有一個角色。',
+  'help.article.sharing-a-trip.members.owner':
+    '擁有者：能做編輯者能做的一切，還可以修改旅行詳情、封存或刪除旅行，並管理成員。',
+  'help.article.sharing-a-trip.members.editor':
+    '編輯者：可以修改行程和費用，並參與旅行的對話、筆記和投票。',
+  'help.article.sharing-a-trip.members.viewer':
+    '檢視者：可以閱讀旅行，包括費用和對話，但不能做任何修改。',
+  'help.article.sharing-a-trip.members.add':
+    '要新增成員，擁有者在「新增成員」中找到工作區裡的人，在「加入身分」中選擇角色，然後點選「新增到旅行」。',
+  'help.article.sharing-a-trip.members.change':
+    '擁有者可以變更成員的角色，或將其從清單中移除。一次旅行可以有多位擁有者。',
+  'help.article.sharing-a-trip.members.link':
+    '擁有者也可以建立邀請連結。工作區裡的人開啟連結後可以以檢視者或編輯者身分加入，但不能以擁有者身分加入。更換或關閉連結後，先前傳出的連結都會失效。',
+  'help.article.sharing-a-trip.members.workspace.title': '工作區以外的人',
+  'help.article.sharing-a-trip.members.workspace.body':
+    '只有工作區裡的人才能成為旅行成員。新成員需要先由工作區的擁有者或管理員在「設定」中邀請。',
+  'help.article.sharing-a-trip.guests.heading': '訪客',
+  'help.article.sharing-a-trip.guests.body':
+    '訪客是與你同行但沒有帳號的人。訪客只是一個名字：無法登入，也不會收到通知。',
+  'help.article.sharing-a-trip.guests.add':
+    '要新增訪客，擁有者在「與你同行」下輸入名字，然後點選「新增訪客」。同一次旅行中的訪客不能重名，最多可新增 50 位訪客。',
+  'help.article.sharing-a-trip.guests.manage':
+    '擁有者可以重新命名或移除訪客。如果這個人之後以成員身分加入，擁有者可以把訪客合併到該成員。此操作無法復原。',
+  'help.article.sharing-a-trip.visibility.heading': '誰能看到旅行',
+  'help.article.sharing-a-trip.visibility.private':
+    '新旅行是私人的：只有成員能看到。',
+  'help.article.sharing-a-trip.visibility.workspace':
+    '擁有者可以在「誰能找到這次旅行」中開啟「對工作區裡的所有人可見」。之後工作區裡的所有人都能開啟並閱讀這次旅行，但只有擁有者和編輯者能修改行程。',
+  'help.article.sharing-a-trip.leaving.heading': '離開旅行',
+  'help.article.sharing-a-trip.leaving.body':
+    '任何成員都可以離開：在「成員」頁面，點選你名字旁的「離開這次旅行」並確認。',
+  'help.article.sharing-a-trip.leaving.private':
+    '你新增的內容會保留在旅行中。除非有人重新把你加入，否則你無法再開啟私人旅行。如果旅行對工作區可見，你仍然可以閱讀。',
+  'help.article.sharing-a-trip.leaving.costs':
+    '離開不會抹去你在費用中的部分：你的分攤會保留，尚未結清的款項仍計入餘額。',
+  'help.article.sharing-a-trip.leaving.owner.title': '最後一位擁有者',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    '旅行一律至少保留一位擁有者。如果只有你一位，請先讓其他人成為擁有者。',
+  'help.article.getting-started.next.sharing.label': '共用旅行',
+  'help.article.getting-started.next.sharing.description':
+    '新增成員、分配角色，並決定誰能看到旅行。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

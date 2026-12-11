@@ -1119,6 +1119,55 @@ const messages = {
   'help.article.getting-started.next.packing.label': 'قوائم الحزم',
   'help.article.getting-started.next.packing.description':
     'احزم أمتعتك وأشّر على ما أنجزته وانسخ رحلة.',
+  'help.article.sharing-a-trip.title': 'مشاركة رحلة',
+  'help.article.sharing-a-trip.summary':
+    'أضف أشخاصًا إلى رحلة، وحدّد ما يمكنهم فعله ومن يمكنه رؤيتها.',
+  'help.article.sharing-a-trip.intro':
+    'يفتح زر «مشاركة» في أعلى الرحلة شاشة «الأشخاص»، وفيها ترى من في الرحلة ومن يمكنه العثور عليها.',
+  'help.article.sharing-a-trip.members.heading': 'أعضاء الرحلة وأدوارهم',
+  'help.article.sharing-a-trip.members.body':
+    'عضو الرحلة شخص لديه حساب ومنضم إلى الرحلة. ولكل عضو دور واحد.',
+  'help.article.sharing-a-trip.members.owner':
+    'المالك: يفعل كل ما يفعله المحرّر، ويغيّر كذلك تفاصيل الرحلة ويؤرشفها أو يحذفها ويدير أشخاصها.',
+  'help.article.sharing-a-trip.members.editor':
+    'المحرّر: يغيّر الخطة والتكاليف، ويشارك في محادثة الرحلة وملاحظاتها واستطلاعاتها.',
+  'help.article.sharing-a-trip.members.viewer':
+    'المشاهد: يقرأ الرحلة بما فيها تكاليفها ومحادثتها، ولا يغيّر شيئًا.',
+  'help.article.sharing-a-trip.members.add':
+    'لإضافة شخص، ينتقل المالك إلى «إضافة شخص»، ويختار شخصًا من مساحة العمل، ثم يحدّد دوره في «ينضم بصفة»، ثم يختار «إضافة إلى الرحلة».',
+  'help.article.sharing-a-trip.members.change':
+    'يستطيع المالك تغيير دور عضو أو إزالته من القائمة. ويمكن أن يكون للرحلة أكثر من مالك.',
+  'help.article.sharing-a-trip.members.link':
+    'يستطيع المالك أيضًا إنشاء رابط دعوة. ومن يفتحه من أعضاء مساحة العمل يمكنه الانضمام بصفة مشاهد أو محرّر، لا مالك. واستبدال الرابط أو إيقافه يُبطل النسخ التي أُرسلت من قبل.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'شخص من خارج مساحة العمل',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'لا يصير عضوًا في الرحلة إلا من هو في مساحة عملك. يدعو مالك مساحة العمل أو مديرها الشخص الجديد من الإعدادات أولًا.',
+  'help.article.sharing-a-trip.guests.heading': 'الضيوف',
+  'help.article.sharing-a-trip.guests.body':
+    'الضيف شخص يسافر معك وليس لديه حساب. وهو مجرد اسم: لا يمكنه تسجيل الدخول ولا تصله إشعارات.',
+  'help.article.sharing-a-trip.guests.add':
+    'لإضافة ضيف، يكتب المالك اسمه تحت «يسافرون معك» ثم يختار «إضافة ضيف». لا يمكن لضيفين في الرحلة أن يحملا الاسم نفسه، وتتسع الرحلة لما يصل إلى 50 ضيفًا.',
+  'help.article.sharing-a-trip.guests.manage':
+    'يستطيع المالك إعادة تسمية ضيف أو إزالته. وإذا انضم هذا الشخص لاحقًا بصفة عضو، يمكن للمالك دمج الضيف في ذلك العضو. ولا يمكن التراجع عن ذلك.',
+  'help.article.sharing-a-trip.visibility.heading': 'من يمكنه رؤية الرحلة',
+  'help.article.sharing-a-trip.visibility.private':
+    'الرحلة الجديدة خاصة: لا يراها إلا أعضاؤها.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'تحت «من يمكنه العثور على هذه الرحلة»، يستطيع المالك تفعيل «ظاهرة لكل من في مساحة العمل». عندئذ يمكن للجميع فيها فتح الرحلة وقراءتها، لكن لا يغيّر الخطة إلا المالكون والمحرّرون.',
+  'help.article.sharing-a-trip.leaving.heading': 'مغادرة رحلة',
+  'help.article.sharing-a-trip.leaving.body':
+    'يمكن لأي عضو المغادرة: في شاشة «الأشخاص»، اختر «مغادرة هذه الرحلة» بجانب اسمك ثم أكّد.',
+  'help.article.sharing-a-trip.leaving.private':
+    'يبقى ما أضفته في الرحلة. ولن تتمكن من فتح رحلة خاصة ما لم تُضَف إليها من جديد. أما إن كانت الرحلة ظاهرة لمساحة العمل فيمكنك الاستمرار في قراءتها.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'المغادرة لا تمحو نصيبك من التكاليف: تبقى حصصك، وتبقى المبالغ غير المسوّاة في الأرصدة.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'المالك الأخير',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'يبقى للرحلة مالك واحد على الأقل دائمًا. إن كنت المالك الوحيد، فاجعل شخصًا آخر مالكًا أولًا.',
+  'help.article.getting-started.next.sharing.label': 'مشاركة رحلة',
+  'help.article.getting-started.next.sharing.description':
+    'أضف أشخاصًا، وامنحهم أدوارًا، وحدّد من يرى الرحلة.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
