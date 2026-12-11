@@ -1248,6 +1248,67 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Sharing a trip',
   'help.article.getting-started.next.sharing.description':
     'Add people, give them roles and choose who can see a trip.',
+  'help.article.your-account-and-security.title': 'Your account and security',
+  'help.article.your-account-and-security.summary':
+    'Your profile, how the product looks and what it tells you, signing in and your workspace.',
+  'help.article.your-account-and-security.intro':
+    'Settings, in the account menu, holds the options for your account and your workspace.',
+  'help.article.your-account-and-security.profile.heading': 'Your profile',
+  'help.article.your-account-and-security.profile.body':
+    'Profile shows your name, your email address and your role in the workspace. Your name and email come from the account you sign in with.',
+  'help.article.your-account-and-security.profile.regional':
+    'Under Dates, money and units you can choose your own time zone, currency, date format, first day of the week and distance unit. Each one left on the workspace default follows the workspace. Choose Save changes to keep your choices.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Language, appearance and notifications',
+  'help.article.your-account-and-security.preferences.language':
+    'In Language, pick the language you read the product in. Your choice applies to you alone, on every device you sign in from. Follow the workspace takes you back to the workspace’s language.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'In Appearance you can:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Choose the Light, Dark or System theme. System follows your device.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Turn on Wide layout to use the full width of the app. This is saved in this browser only.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Turn on Reduce motion to tone down animations.',
+  'help.article.your-account-and-security.preferences.map':
+    'Pick a Map style for the planner and the atlas.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Turn on Hide confirmation codes until I ask to keep confirmation codes on reservations and transports masked until you click or tap one.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'In Notifications, each kind of event has its own switches, including In app and Email. They apply to you alone: turning one off changes what you are told, not what happens.',
+  'help.article.your-account-and-security.security.heading':
+    'Signing in and security',
+  'help.article.your-account-and-security.security.body':
+    'Security shows whether your email address is verified and how you sign in.',
+  'help.article.your-account-and-security.security.password':
+    'To set a new password, choose Change password, then Request a new link. You are sent a link by email that works once and expires after an hour.',
+  'help.article.your-account-and-security.security.two-factor':
+    'Two-factor authentication asks for a code from an authenticator app when you sign in with your email and password. Choose Turn on, confirm your password, add the setup key to the app and enter the code it shows.',
+  'help.article.your-account-and-security.security.passkeys':
+    'Manage passkeys is where you add, rename and remove passkeys, which let you sign in with your fingerprint, your face or a security key.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Keep your backup codes',
+  'help.article.your-account-and-security.security.backup.body':
+    'When you turn on two-factor you are given backup codes, and they are shown only then. Each one works once if you cannot use your authenticator app.',
+  'help.article.your-account-and-security.security.sessions':
+    'Sign out ends the session in the browser you are using, and other devices stay signed in. To end those, choose Sign out other devices where it is offered.',
+  'help.article.your-account-and-security.workspace.heading': 'Your workspace',
+  'help.article.your-account-and-security.workspace.body':
+    'A workspace holds its own trips, places and people. If you belong to more than one, switch between them in the account menu.',
+  'help.article.your-account-and-security.workspace.settings':
+    'Workspace, in Settings, shows the members and their roles, the seats used and the invitations still waiting. Under Shared defaults, an owner or admin of the workspace sets the currency, language, time zone, date format, first day of the week and distance unit that members start with.',
+  'help.article.your-account-and-security.workspace.invite':
+    'To invite someone, an owner or admin opens Admin in the account menu, then Members.',
+  'help.article.your-account-and-security.workspace.leave':
+    'To leave, choose Leave workspace beside your name in the list of members and confirm. You lose access to the workspace. Your account stays, and so do the workspace’s trips and cost records.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'The last owner',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'A workspace always keeps at least one owner. If you are the only one, you cannot leave it.',
+  'help.article.getting-started.next.account.label':
+    'Your account and security',
+  'help.article.getting-started.next.account.description':
+    'Set your language and theme, manage how you sign in and see your workspace.',
 } as const satisfies NamespaceMessages
 
 export default messages

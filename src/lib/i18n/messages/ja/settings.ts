@@ -1135,6 +1135,66 @@ const messages = {
   'help.article.getting-started.next.sharing.label': '旅行を共有する',
   'help.article.getting-started.next.sharing.description':
     'メンバーを追加して役割を決め、誰が見られるかを選びます。',
+  'help.article.your-account-and-security.title': 'アカウントとセキュリティ',
+  'help.article.your-account-and-security.summary':
+    'プロフィール、表示と通知、サインイン、ワークスペースについて。',
+  'help.article.your-account-and-security.intro':
+    'アカウントメニューの「設定」には、アカウントとワークスペースの設定がまとまっています。',
+  'help.article.your-account-and-security.profile.heading': 'プロフィール',
+  'help.article.your-account-and-security.profile.body':
+    '「プロフィール」には名前、メールアドレス、ワークスペースでの役割が表示されます。名前とメールアドレスは、サインインに使うアカウントのものです。',
+  'help.article.your-account-and-security.profile.regional':
+    '「日付、お金、単位」では、タイムゾーン、通貨、日付の形式、週の開始日、距離の単位を自分用に選べます。既定のままの項目はワークスペースに従います。「変更を保存」を押すと選択が保存されます。',
+  'help.article.your-account-and-security.preferences.heading':
+    '言語、表示、通知',
+  'help.article.your-account-and-security.preferences.language':
+    '「言語」で、製品を読む言語を選びます。この選択は自分だけに適用され、サインインするすべての端末で有効です。「ワークスペースに従う」を選ぶとワークスペースの言語に戻ります。',
+  'help.article.your-account-and-security.preferences.appearance':
+    '「表示」では次のことができます。',
+  'help.article.your-account-and-security.preferences.theme':
+    'テーマを「ライト」「ダーク」「システム」から選ぶ。「システム」は端末の設定に従います。',
+  'help.article.your-account-and-security.preferences.layout':
+    '「ワイドレイアウト」をオンにして、アプリの幅いっぱいを使う。この設定はこのブラウザーにのみ保存されます。',
+  'help.article.your-account-and-security.preferences.motion':
+    '「モーションを減らす」をオンにしてアニメーションを控えめにする。',
+  'help.article.your-account-and-security.preferences.map':
+    '「地図のスタイル」でプランナーと地図帳の地図を選ぶ。',
+  'help.article.your-account-and-security.preferences.codes':
+    '「確認コードは求めるまで隠す」をオンにして、予約と移動の確認コードをクリックまたはタップするまで隠す。',
+  'help.article.your-account-and-security.preferences.notifications':
+    '「通知」では、出来事の種類ごとに「アプリ内」や「メール」などのスイッチがあります。自分だけに適用され、オフにしても変わるのは届く知らせで、出来事そのものではありません。',
+  'help.article.your-account-and-security.security.heading':
+    'サインインとセキュリティ',
+  'help.article.your-account-and-security.security.body':
+    '「セキュリティ」には、メールアドレスが確認済みかどうかと、サインインの方法が表示されます。',
+  'help.article.your-account-and-security.security.password':
+    '新しいパスワードを設定するには、「パスワードを変更」を選び、続けて「新しいリンクを申し込む」を選びます。一度だけ使えて1時間で期限が切れるリンクがメールで届きます。',
+  'help.article.your-account-and-security.security.two-factor':
+    '「二段階認証」を使うと、メールアドレスとパスワードでサインインするときに認証アプリのコードが求められます。「オンにする」を選び、パスワードを確認して、セットアップキーをアプリに追加し、表示されたコードを入力します。',
+  'help.article.your-account-and-security.security.passkeys':
+    '「パスキーを管理」ではパスキーの追加、名前の変更、削除ができます。パスキーがあれば指紋、顔、セキュリティキーでサインインできます。',
+  'help.article.your-account-and-security.security.backup.title':
+    'バックアップコードを保管する',
+  'help.article.your-account-and-security.security.backup.body':
+    '二要素認証をオンにするとバックアップコードが発行され、その時にだけ表示されます。認証アプリが使えないとき、各コードを1回だけ使えます。',
+  'help.article.your-account-and-security.security.sessions':
+    '「サインアウト」は今使っているブラウザーのセッションを終了します。他の端末はサインインしたままです。それらを終了するには、表示されている場合に「他のデバイスからログアウト」を選びます。',
+  'help.article.your-account-and-security.workspace.heading': 'ワークスペース',
+  'help.article.your-account-and-security.workspace.body':
+    'ワークスペースごとに旅行、場所、メンバーがあります。複数に参加している場合は、アカウントメニューで切り替えます。',
+  'help.article.your-account-and-security.workspace.settings':
+    '「設定」の「ワークスペース」には、メンバーと役割、使用中の席数、保留中の招待が表示されます。「共有の初期値」では、ワークスペースのオーナーか管理者が、メンバーの初期値となる通貨、言語、タイムゾーン、日付の形式、週の開始日、距離の単位を設定します。',
+  'help.article.your-account-and-security.workspace.invite':
+    '招待するには、オーナーか管理者がアカウントメニューの「管理」を開き、「メンバー」を選びます。',
+  'help.article.your-account-and-security.workspace.leave':
+    '退出するには、メンバー一覧の自分の名前の横にある「ワークスペースから退出」を選んで確定します。ワークスペースにはアクセスできなくなります。アカウントは残り、ワークスペースの旅行と費用の記録も残ります。',
+  'help.article.your-account-and-security.workspace.owner.title':
+    '最後のオーナー',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'ワークスペースには常に少なくとも1人のオーナーが必要です。オーナーが自分だけの場合は退出できません。',
+  'help.article.getting-started.next.account.label': 'アカウントとセキュリティ',
+  'help.article.getting-started.next.account.description':
+    '言語とテーマの設定、サインイン方法の管理、ワークスペースの確認。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

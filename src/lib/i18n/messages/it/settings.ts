@@ -1202,6 +1202,69 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Condividere un viaggio',
   'help.article.getting-started.next.sharing.description':
     'Aggiungi persone, assegna ruoli e scegli chi vede il viaggio.',
+  'help.article.your-account-and-security.title':
+    'Il tuo account e la sicurezza',
+  'help.article.your-account-and-security.summary':
+    'Il profilo, l’aspetto e le notifiche, l’accesso e il tuo spazio di lavoro.',
+  'help.article.your-account-and-security.intro':
+    '«Impostazioni», nel menu dell’account, raccoglie le opzioni del tuo account e del tuo spazio di lavoro.',
+  'help.article.your-account-and-security.profile.heading': 'Il tuo profilo',
+  'help.article.your-account-and-security.profile.body':
+    '«Profilo» mostra il tuo nome, il tuo indirizzo e-mail e il tuo ruolo nello spazio di lavoro. Nome ed e-mail vengono dall’account con cui accedi.',
+  'help.article.your-account-and-security.profile.regional':
+    'In «Date, denaro e unità» puoi scegliere fuso orario, valuta, formato della data, primo giorno della settimana e unità di distanza. Ciò che resta sul valore predefinito segue lo spazio di lavoro. Scegli «Salva le modifiche» per mantenere le tue scelte.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Lingua, aspetto e notifiche',
+  'help.article.your-account-and-security.preferences.language':
+    'In «Lingua» scegli la lingua in cui leggi il prodotto. La scelta vale solo per te, su ogni dispositivo da cui accedi. «Segui lo spazio di lavoro» ti riporta alla lingua dello spazio di lavoro.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'In «Aspetto» puoi:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Scegliere il tema «Chiaro», «Scuro» o «Sistema». «Sistema» segue il dispositivo.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Attivare «Disposizione ampia» per usare tutta la larghezza dell’app. Viene salvato solo in questo browser.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Attivare «Riduci il movimento» per attenuare le animazioni.',
+  'help.article.your-account-and-security.preferences.map':
+    'Scegliere in «Stile della mappa» la mappa del pianificatore e dell’atlante.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Attivare «Nascondi i codici di conferma finché non li chiedo» per tenere nascosti i codici di conferma di prenotazioni e trasporti finché non ne clicchi o tocchi uno.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'In «Notifiche» ogni tipo di evento ha i suoi interruttori, tra cui «Nell’app» ed «E-mail». Valgono solo per te: disattivarne uno cambia ciò che ti viene comunicato, non ciò che succede.',
+  'help.article.your-account-and-security.security.heading':
+    'Accesso e sicurezza',
+  'help.article.your-account-and-security.security.body':
+    '«Sicurezza» mostra se il tuo indirizzo e-mail è verificato e come accedi.',
+  'help.article.your-account-and-security.security.password':
+    'Per impostare una nuova password, scegli «Cambia la password» e poi «Chiedi un link nuovo». Ricevi per e-mail un link che funziona una sola volta e scade dopo un’ora.',
+  'help.article.your-account-and-security.security.two-factor':
+    '«Verifica in due passaggi» chiede un codice da un’app di autenticazione quando accedi con e-mail e password. Scegli «Attiva ora», conferma la password, aggiungi la chiave di configurazione all’app e inserisci il codice che mostra.',
+  'help.article.your-account-and-security.security.passkeys':
+    'In «Gestisci le chiavi d’accesso» aggiungi, rinomini e rimuovi le passkey, con cui accedi usando l’impronta, il volto o una chiave di sicurezza.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Conserva i codici di backup',
+  'help.article.your-account-and-security.security.backup.body':
+    'Quando attivi la verifica in due passaggi ricevi dei codici di backup, mostrati solo in quel momento. Ognuno funziona una volta se non puoi usare l’app di autenticazione.',
+  'help.article.your-account-and-security.security.sessions':
+    '«Esci» chiude la sessione in questo browser, mentre gli altri dispositivi restano collegati. Per disconnetterli, scegli «Disconnetti gli altri dispositivi» quando è disponibile.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Il tuo spazio di lavoro',
+  'help.article.your-account-and-security.workspace.body':
+    'Uno spazio di lavoro ha i propri viaggi, luoghi e persone. Se fai parte di più spazi, passa dall’uno all’altro dal menu dell’account.',
+  'help.article.your-account-and-security.workspace.settings':
+    '«Spazio di lavoro», in «Impostazioni», mostra i membri e i loro ruoli, i posti occupati e gli inviti in sospeso. In «Valori comuni» un proprietario o amministratore dello spazio imposta valuta, lingua, fuso orario, formato della data, primo giorno della settimana e unità di distanza con cui partono i membri.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Per invitare qualcuno, un proprietario o amministratore apre «Amministrazione» nel menu dell’account e poi «Membri».',
+  'help.article.your-account-and-security.workspace.leave':
+    'Per uscire, scegli «Lascia lo spazio di lavoro» accanto al tuo nome nell’elenco dei membri e conferma. Perdi l’accesso allo spazio di lavoro. Il tuo account resta, come pure i viaggi e le registrazioni delle spese dello spazio.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'L’ultimo proprietario',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Uno spazio di lavoro mantiene sempre almeno un proprietario. Se sei l’unico, non puoi uscire.',
+  'help.article.getting-started.next.account.label':
+    'Il tuo account e la sicurezza',
+  'help.article.getting-started.next.account.description':
+    'Imposta lingua e tema, gestisci l’accesso e guarda il tuo spazio di lavoro.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

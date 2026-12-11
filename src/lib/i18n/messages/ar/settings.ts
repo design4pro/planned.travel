@@ -1168,6 +1168,66 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'مشاركة رحلة',
   'help.article.getting-started.next.sharing.description':
     'أضف أشخاصًا، وامنحهم أدوارًا، وحدّد من يرى الرحلة.',
+  'help.article.your-account-and-security.title': 'حسابك وأمانه',
+  'help.article.your-account-and-security.summary':
+    'ملفك الشخصي، والمظهر والإشعارات، وتسجيل الدخول، ومساحة عملك.',
+  'help.article.your-account-and-security.intro':
+    'تجمع «الإعدادات» في قائمة الحساب خيارات حسابك ومساحة عملك.',
+  'help.article.your-account-and-security.profile.heading': 'ملفك الشخصي',
+  'help.article.your-account-and-security.profile.body':
+    'يعرض قسم «الملف الشخصي» اسمك وبريدك الإلكتروني ودورك في مساحة العمل. يأتي الاسم والبريد من الحساب الذي تسجّل الدخول به.',
+  'help.article.your-account-and-security.profile.regional':
+    'في «التواريخ والمبالغ والوحدات» يمكنك اختيار منطقتك الزمنية وعملتك وتنسيق التاريخ وأول أيام الأسبوع ووحدة المسافة. وما تتركه على الإعداد الافتراضي يتبع مساحة العمل. اختر «حفظ التغييرات» لحفظ اختياراتك.',
+  'help.article.your-account-and-security.preferences.heading':
+    'اللغة والمظهر والإشعارات',
+  'help.article.your-account-and-security.preferences.language':
+    'في «اللغة» اختر اللغة التي تقرأ بها المنتج. ينطبق اختيارك عليك وحدك، على كل جهاز تسجّل الدخول منه. ويعيدك «اتبع مساحة العمل» إلى لغة مساحة العمل.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'في «المظهر» يمكنك:',
+  'help.article.your-account-and-security.preferences.theme':
+    'اختيار سمة «فاتح» أو «داكن» أو «النظام». وسمة «النظام» تتبع جهازك.',
+  'help.article.your-account-and-security.preferences.layout':
+    'تشغيل «تخطيط عريض» لاستخدام عرض التطبيق كاملًا. يُحفظ هذا في هذا المتصفح فقط.',
+  'help.article.your-account-and-security.preferences.motion':
+    'تشغيل «تقليل الحركة» لتخفيف الحركة.',
+  'help.article.your-account-and-security.preferences.map':
+    'اختيار خريطة المخطِّط والأطلس من «نمط الخريطة».',
+  'help.article.your-account-and-security.preferences.codes':
+    'تشغيل «إخفاء رموز التأكيد حتى أطلبها» لإبقاء رموز التأكيد في الحجوزات ووسائل النقل مخفية حتى تنقر على أحدها أو تلمسه.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'في «الإشعارات» لكل نوع من الأحداث مفاتيحه الخاصة، ومنها «في التطبيق» و«البريد». وهي تخصّك وحدك: إيقاف أحدها يغيّر ما يصلك من تنبيهات، لا ما يحدث.',
+  'help.article.your-account-and-security.security.heading':
+    'تسجيل الدخول والأمان',
+  'help.article.your-account-and-security.security.body':
+    'يبيّن قسم «الأمان» ما إذا كان بريدك الإلكتروني موثّقًا وكيف تسجّل الدخول.',
+  'help.article.your-account-and-security.security.password':
+    'لتعيين كلمة مرور جديدة اختر «تغيير كلمة المرور» ثم «اطلب رابطًا جديدًا». يصلك بالبريد رابط يعمل مرة واحدة وتنتهي صلاحيته بعد ساعة.',
+  'help.article.your-account-and-security.security.two-factor':
+    'تطلب «التحقق بخطوتين» رمزًا من تطبيق المصادقة عند تسجيل الدخول بالبريد وكلمة المرور. اختر «تفعيل»، وأكّد كلمة مرورك، وأضف مفتاح الإعداد إلى التطبيق، ثم أدخل الرمز الذي يعرضه.',
+  'help.article.your-account-and-security.security.passkeys':
+    'من «إدارة مفاتيح المرور» تضيف مفاتيح المرور وتعيد تسميتها وتزيلها، وهي تتيح لك الدخول ببصمتك أو وجهك أو مفتاح أمان.',
+  'help.article.your-account-and-security.security.backup.title':
+    'احتفظ برموز الاحتياط',
+  'help.article.your-account-and-security.security.backup.body':
+    'عند تشغيل المصادقة الثنائية تحصل على رموز احتياطية لا تُعرض إلا حينها. يعمل كل منها مرة واحدة إن تعذّر عليك استخدام تطبيق المصادقة.',
+  'help.article.your-account-and-security.security.sessions':
+    'ينهي «تسجيل الخروج» الجلسة في المتصفح الذي تستخدمه، وتبقى الأجهزة الأخرى مسجّلة الدخول. ولإنهائها اختر «تسجيل الخروج من الأجهزة الأخرى» حيثما كان متاحًا.',
+  'help.article.your-account-and-security.workspace.heading': 'مساحة عملك',
+  'help.article.your-account-and-security.workspace.body':
+    'لكل مساحة عمل رحلاتها وأماكنها وأشخاصها. إن كنت عضوًا في أكثر من واحدة فبدّل بينها من قائمة الحساب.',
+  'help.article.your-account-and-security.workspace.settings':
+    'يعرض قسم «مساحة العمل» ضمن «الإعدادات» الأعضاء وأدوارهم والمقاعد المستخدمة والدعوات المنتظرة. وفي «الإعدادات المشتركة» يحدّد مالك مساحة العمل أو مشرفها العملة واللغة والمنطقة الزمنية وتنسيق التاريخ وأول أيام الأسبوع ووحدة المسافة التي يبدأ بها الأعضاء.',
+  'help.article.your-account-and-security.workspace.invite':
+    'لدعوة شخص، يفتح المالك أو المشرف «الإدارة» من قائمة الحساب ثم «الأعضاء».',
+  'help.article.your-account-and-security.workspace.leave':
+    'للمغادرة اختر «مغادرة مساحة العمل» بجانب اسمك في قائمة الأعضاء ثم أكّد. ستفقد الوصول إلى مساحة العمل. يبقى حسابك، وتبقى رحلات المساحة وسجلات تكاليفها.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'المالك الأخير',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'تحتفظ مساحة العمل دائمًا بمالك واحد على الأقل. إن كنت المالك الوحيد فلا يمكنك مغادرتها.',
+  'help.article.getting-started.next.account.label': 'حسابك وأمانه',
+  'help.article.getting-started.next.account.description':
+    'اضبط اللغة والسمة، وأدِر طريقة دخولك، واطّلع على مساحة عملك.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1171,6 +1171,66 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Gezi paylaşma',
   'help.article.getting-started.next.sharing.description':
     'Kişi ekleyin, rol verin ve geziyi kimlerin göreceğini seçin.',
+  'help.article.your-account-and-security.title': 'Hesabınız ve güvenlik',
+  'help.article.your-account-and-security.summary':
+    'Profiliniz, görünüm ve bildirimler, oturum açma ve çalışma alanınız.',
+  'help.article.your-account-and-security.intro':
+    'Hesap menüsündeki “Ayarlar”, hesabınızın ve çalışma alanınızın seçeneklerini bir arada sunar.',
+  'help.article.your-account-and-security.profile.heading': 'Profiliniz',
+  'help.article.your-account-and-security.profile.body':
+    '“Profil” bölümü adınızı, e-posta adresinizi ve çalışma alanındaki rolünüzü gösterir. Ad ve e-posta, oturum açtığınız hesaptan gelir.',
+  'help.article.your-account-and-security.profile.regional':
+    '“Tarihler, tutarlar ve birimler” altında kendi saat diliminizi, para biriminizi, tarih biçiminizi, haftanın ilk gününü ve mesafe birimini seçebilirsiniz. Varsayılanda bıraktıklarınız çalışma alanını izler. Seçimlerinizi saklamak için “Değişiklikleri kaydet” düğmesini kullanın.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Dil, görünüm ve bildirimler',
+  'help.article.your-account-and-security.preferences.language':
+    '“Dil” bölümünde ürünü okuyacağınız dili seçin. Seçiminiz yalnızca sizin için, oturum açtığınız her cihazda geçerlidir. “Çalışma alanını izle” sizi çalışma alanının diline döndürür.',
+  'help.article.your-account-and-security.preferences.appearance':
+    '“Görünüm” bölümünde şunları yapabilirsiniz:',
+  'help.article.your-account-and-security.preferences.theme':
+    '“Açık”, “Koyu” veya “Sistem” temasını seçmek. “Sistem” cihazınızı izler.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Uygulamanın tüm genişliğini kullanmak için “Geniş düzen” seçeneğini açmak. Yalnızca bu tarayıcıda saklanır.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Animasyonları azaltmak için “Hareketi azalt” seçeneğini açmak.',
+  'help.article.your-account-and-security.preferences.map':
+    'Planlayıcı ve atlas için “Harita stili” altından harita seçmek.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Rezervasyon ve ulaşım onay kodlarını birine tıklayana veya dokunana kadar gizli tutmak için “Onay kodlarını ben isteyene kadar gizle” seçeneğini açmak.',
+  'help.article.your-account-and-security.preferences.notifications':
+    '“Bildirimler” bölümünde her olay türünün, “Uygulamada” ve “E-posta” dahil, kendi anahtarları vardır. Yalnızca sizin için geçerlidir: birini kapatmak neyin olduğunu değil, size neyin bildirildiğini değiştirir.',
+  'help.article.your-account-and-security.security.heading':
+    'Oturum açma ve güvenlik',
+  'help.article.your-account-and-security.security.body':
+    '“Güvenlik” bölümü e-posta adresinizin doğrulanıp doğrulanmadığını ve nasıl oturum açtığınızı gösterir.',
+  'help.article.your-account-and-security.security.password':
+    'Yeni parola belirlemek için “Şifreyi değiştir”, ardından “Yeni bağlantı isteyin” seçin. Bir kez çalışan ve bir saat sonra süresi dolan bir bağlantı e-postayla gönderilir.',
+  'help.article.your-account-and-security.security.two-factor':
+    '“İki adımlı doğrulama”, e-posta ve parolayla oturum açarken kimlik doğrulama uygulamasından bir kod ister. “Aç” seçin, parolanızı onaylayın, kurulum anahtarını uygulamaya ekleyin ve gösterdiği kodu girin.',
+  'help.article.your-account-and-security.security.passkeys':
+    '“Geçiş anahtarlarını yönet” bölümünde geçiş anahtarı ekler, adlandırır ve kaldırırsınız; bunlarla parmak iziniz, yüzünüz veya güvenlik anahtarıyla oturum açabilirsiniz.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Yedek kodlarınızı saklayın',
+  'help.article.your-account-and-security.security.backup.body':
+    'İki adımlı doğrulamayı açtığınızda yalnızca o anda gösterilen yedek kodlar verilir. Kimlik doğrulama uygulamanızı kullanamazsanız her biri bir kez çalışır.',
+  'help.article.your-account-and-security.security.sessions':
+    '“Çıkış yap” kullandığınız tarayıcıdaki oturumu kapatır, diğer cihazlar açık kalır. Onları da kapatmak için sunulduğunda “Diğer cihazlardan çıkış yap” seçin.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Çalışma alanınız',
+  'help.article.your-account-and-security.workspace.body':
+    'Her çalışma alanının kendi gezileri, yerleri ve kişileri vardır. Birden fazlasındaysanız hesap menüsünden aralarında geçiş yaparsınız.',
+  'help.article.your-account-and-security.workspace.settings':
+    '“Ayarlar” içindeki “Çalışma alanı” bölümü üyeleri ve rollerini, kullanılan koltukları ve bekleyen davetleri gösterir. “Ortak varsayılanlar” altında çalışma alanının sahibi veya yöneticisi, üyelerin başlayacağı para birimini, dili, saat dilimini, tarih biçimini, haftanın ilk gününü ve mesafe birimini belirler.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Birini davet etmek için sahip veya yönetici hesap menüsünden “Yönetim”, ardından “Üyeler” bölümünü açar.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Ayrılmak için üye listesinde adınızın yanındaki “Çalışma alanından ayrıl” seçeneğini kullanıp onaylayın. Çalışma alanına erişiminiz sona erer. Hesabınız ile çalışma alanının gezileri ve masraf kayıtları kalır.',
+  'help.article.your-account-and-security.workspace.owner.title': 'Son sahip',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Bir çalışma alanının her zaman en az bir sahibi olur. Tek sahip sizseniz ayrılamazsınız.',
+  'help.article.getting-started.next.account.label': 'Hesabınız ve güvenlik',
+  'help.article.getting-started.next.account.description':
+    'Dil ve temayı ayarlayın, oturum açma biçiminizi yönetin ve çalışma alanınızı görün.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

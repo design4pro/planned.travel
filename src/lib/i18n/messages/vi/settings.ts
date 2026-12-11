@@ -1167,6 +1167,69 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Chia sẻ chuyến đi',
   'help.article.getting-started.next.sharing.description':
     'Thêm người, giao vai trò và chọn ai xem được chuyến đi.',
+  'help.article.your-account-and-security.title':
+    'Tài khoản và bảo mật của bạn',
+  'help.article.your-account-and-security.summary':
+    'Hồ sơ, giao diện và thông báo, đăng nhập và không gian làm việc của bạn.',
+  'help.article.your-account-and-security.intro':
+    '“Cài đặt” trong menu tài khoản gom các tùy chọn cho tài khoản và không gian làm việc của bạn.',
+  'help.article.your-account-and-security.profile.heading': 'Hồ sơ của bạn',
+  'help.article.your-account-and-security.profile.body':
+    '“Hồ sơ” hiển thị tên, địa chỉ email và vai trò của bạn trong không gian làm việc. Tên và email lấy từ tài khoản bạn dùng để đăng nhập.',
+  'help.article.your-account-and-security.profile.regional':
+    'Trong “Ngày tháng, tiền bạc và đơn vị”, bạn có thể tự chọn múi giờ, tiền tệ, định dạng ngày, ngày đầu tuần và đơn vị khoảng cách. Mục nào để mặc định sẽ theo không gian làm việc. Chọn “Lưu thay đổi” để giữ lựa chọn của bạn.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Ngôn ngữ, giao diện và thông báo',
+  'help.article.your-account-and-security.preferences.language':
+    'Trong “Ngôn ngữ”, hãy chọn ngôn ngữ bạn dùng để đọc sản phẩm. Lựa chọn chỉ áp dụng cho bạn, trên mọi thiết bị bạn đăng nhập. “Theo không gian làm việc” đưa bạn trở lại ngôn ngữ của không gian làm việc.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'Trong “Giao diện”, bạn có thể:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Chọn giao diện “Sáng”, “Tối” hoặc “Hệ thống”. “Hệ thống” theo thiết bị của bạn.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Bật “Bố cục rộng” để dùng toàn bộ chiều rộng ứng dụng. Chỉ được lưu trên trình duyệt này.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Bật “Giảm chuyển động” để giảm hiệu ứng chuyển động.',
+  'help.article.your-account-and-security.preferences.map':
+    'Chọn bản đồ cho trình lập kế hoạch và atlas ở “Kiểu bản đồ”.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Bật “Ẩn mã xác nhận cho đến khi tôi yêu cầu” để ẩn mã xác nhận của đặt chỗ và phương tiện cho đến khi bạn bấm hoặc chạm vào một mã.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'Trong “Thông báo”, mỗi loại sự kiện có công tắc riêng, gồm “Ứng dụng” và “Thư điện tử”. Chúng chỉ áp dụng cho bạn: tắt một công tắc thay đổi điều bạn được báo, không thay đổi điều xảy ra.',
+  'help.article.your-account-and-security.security.heading':
+    'Đăng nhập và bảo mật',
+  'help.article.your-account-and-security.security.body':
+    '“Bảo mật” cho biết email của bạn đã được xác minh chưa và bạn đăng nhập bằng cách nào.',
+  'help.article.your-account-and-security.security.password':
+    'Để đặt mật khẩu mới, chọn “Đổi mật khẩu” rồi “Xin liên kết mới”. Bạn sẽ nhận qua email một liên kết chỉ dùng được một lần và hết hạn sau một giờ.',
+  'help.article.your-account-and-security.security.two-factor':
+    '“Xác thực hai bước” yêu cầu mã từ ứng dụng xác thực khi bạn đăng nhập bằng email và mật khẩu. Chọn “Bật lên”, xác nhận mật khẩu, thêm khóa thiết lập vào ứng dụng rồi nhập mã hiển thị.',
+  'help.article.your-account-and-security.security.passkeys':
+    'Tại “Quản lý khóa truy cập”, bạn thêm, đổi tên và xóa khóa truy cập, giúp đăng nhập bằng vân tay, khuôn mặt hoặc khóa bảo mật.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Giữ mã dự phòng',
+  'help.article.your-account-and-security.security.backup.body':
+    'Khi bật xác thực hai yếu tố, bạn nhận các mã dự phòng chỉ hiển thị đúng lúc đó. Mỗi mã dùng được một lần nếu bạn không dùng được ứng dụng xác thực.',
+  'help.article.your-account-and-security.security.sessions':
+    '“Đăng xuất” kết thúc phiên trên trình duyệt bạn đang dùng, các thiết bị khác vẫn đăng nhập. Để kết thúc chúng, chọn “Đăng xuất các thiết bị khác” khi tùy chọn này có sẵn.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Không gian làm việc của bạn',
+  'help.article.your-account-and-security.workspace.body':
+    'Mỗi không gian làm việc có chuyến đi, địa điểm và thành viên riêng. Nếu bạn thuộc nhiều không gian, hãy chuyển đổi trong menu tài khoản.',
+  'help.article.your-account-and-security.workspace.settings':
+    '“Không gian làm việc” trong “Cài đặt” hiển thị thành viên và vai trò, số chỗ đã dùng và lời mời đang chờ. Trong “Thiết lập chung”, chủ sở hữu hoặc quản trị viên đặt tiền tệ, ngôn ngữ, múi giờ, định dạng ngày, ngày đầu tuần và đơn vị khoảng cách ban đầu cho thành viên.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Để mời ai đó, chủ sở hữu hoặc quản trị viên mở “Quản trị” trong menu tài khoản, rồi “Thành viên”.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Để rời đi, chọn “Rời không gian làm việc” cạnh tên bạn trong danh sách thành viên rồi xác nhận. Bạn mất quyền truy cập không gian làm việc. Tài khoản của bạn vẫn còn, cũng như các chuyến đi và bản ghi chi phí của không gian.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Chủ sở hữu cuối cùng',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Không gian làm việc luôn có ít nhất một chủ sở hữu. Nếu bạn là người duy nhất, bạn không thể rời đi.',
+  'help.article.getting-started.next.account.label':
+    'Tài khoản và bảo mật của bạn',
+  'help.article.getting-started.next.account.description':
+    'Đặt ngôn ngữ và giao diện, quản lý cách đăng nhập và xem không gian làm việc.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

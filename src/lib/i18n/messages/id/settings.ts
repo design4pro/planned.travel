@@ -1171,6 +1171,67 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Membagikan perjalanan',
   'help.article.getting-started.next.sharing.description':
     'Tambahkan orang, beri peran, dan pilih siapa yang melihat perjalanan.',
+  'help.article.your-account-and-security.title': 'Akun dan keamanan Anda',
+  'help.article.your-account-and-security.summary':
+    'Profil, tampilan dan notifikasi, masuk, serta ruang kerja Anda.',
+  'help.article.your-account-and-security.intro':
+    '“Pengaturan” di menu akun memuat pilihan untuk akun dan ruang kerja Anda.',
+  'help.article.your-account-and-security.profile.heading': 'Profil Anda',
+  'help.article.your-account-and-security.profile.body':
+    '“Profil” menampilkan nama, alamat email, dan peran Anda di ruang kerja. Nama dan email berasal dari akun yang Anda pakai untuk masuk.',
+  'help.article.your-account-and-security.profile.regional':
+    'Di “Tanggal, uang dan satuan” Anda dapat memilih zona waktu, mata uang, format tanggal, hari pertama minggu, dan satuan jarak sendiri. Yang dibiarkan pada bawaan mengikuti ruang kerja. Pilih “Simpan perubahan” untuk menyimpan pilihan Anda.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Bahasa, tampilan, dan notifikasi',
+  'help.article.your-account-and-security.preferences.language':
+    'Di “Bahasa”, pilih bahasa yang Anda pakai untuk membaca produk. Pilihan ini hanya berlaku untuk Anda, di setiap perangkat tempat Anda masuk. “Ikuti ruang kerja” mengembalikan Anda ke bahasa ruang kerja.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'Di “Tampilan” Anda dapat:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Memilih tema “Terang”, “Gelap”, atau “Sistem”. “Sistem” mengikuti perangkat Anda.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Menyalakan “Tata letak lebar” untuk memakai seluruh lebar aplikasi. Hanya disimpan di peramban ini.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Menyalakan “Kurangi gerak” untuk meredam animasi.',
+  'help.article.your-account-and-security.preferences.map':
+    'Memilih peta untuk perencana dan atlas di “Gaya peta”.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Menyalakan “Sembunyikan kode konfirmasi sampai saya memintanya” agar kode konfirmasi pada reservasi dan transportasi tetap tersembunyi sampai Anda mengklik atau mengetuk salah satunya.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'Di “Notifikasi”, setiap jenis peristiwa memiliki sakelarnya sendiri, termasuk “Aplikasi” dan “Surel”. Sakelar ini hanya berlaku untuk Anda: mematikannya mengubah apa yang diberitahukan kepada Anda, bukan apa yang terjadi.',
+  'help.article.your-account-and-security.security.heading':
+    'Masuk dan keamanan',
+  'help.article.your-account-and-security.security.body':
+    '“Keamanan” menunjukkan apakah email Anda sudah diverifikasi dan bagaimana Anda masuk.',
+  'help.article.your-account-and-security.security.password':
+    'Untuk membuat kata sandi baru, pilih “Ubah kata sandi”, lalu “Minta tautan baru”. Anda dikirimi tautan lewat email yang hanya berlaku sekali dan kedaluwarsa dalam satu jam.',
+  'help.article.your-account-and-security.security.two-factor':
+    '“Autentikasi dua langkah” meminta kode dari aplikasi autentikator saat Anda masuk dengan email dan kata sandi. Pilih “Aktifkan”, konfirmasi kata sandi, tambahkan kunci penyiapan ke aplikasi, lalu masukkan kode yang ditampilkan.',
+  'help.article.your-account-and-security.security.passkeys':
+    'Di “Kelola kunci sandi” Anda menambah, mengganti nama, dan menghapus kunci sandi, sehingga bisa masuk dengan sidik jari, wajah, atau kunci keamanan.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Simpan kode cadangan Anda',
+  'help.article.your-account-and-security.security.backup.body':
+    'Saat menyalakan verifikasi dua langkah, Anda mendapat kode cadangan yang hanya ditampilkan saat itu. Setiap kode berlaku sekali jika Anda tidak bisa memakai aplikasi autentikator.',
+  'help.article.your-account-and-security.security.sessions':
+    '“Keluar” mengakhiri sesi di peramban yang Anda pakai, sementara perangkat lain tetap masuk. Untuk mengakhirinya, pilih “Keluar dari perangkat lain” bila tersedia.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Ruang kerja Anda',
+  'help.article.your-account-and-security.workspace.body':
+    'Setiap ruang kerja memiliki perjalanan, tempat, dan orangnya sendiri. Jika Anda tergabung di lebih dari satu, beralihlah lewat menu akun.',
+  'help.article.your-account-and-security.workspace.settings':
+    '“Ruang kerja” di “Pengaturan” menampilkan anggota dan perannya, kursi terpakai, dan undangan yang masih menunggu. Di “Setelan bersama”, pemilik atau admin ruang kerja menetapkan mata uang, bahasa, zona waktu, format tanggal, hari pertama minggu, dan satuan jarak awal bagi anggota.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Untuk mengundang seseorang, pemilik atau admin membuka “Administrator” di menu akun, lalu “Anggota”.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Untuk keluar, pilih “Keluar dari ruang kerja” di samping nama Anda dalam daftar anggota, lalu konfirmasi. Anda kehilangan akses ke ruang kerja. Akun Anda tetap ada, begitu juga perjalanan dan catatan biaya ruang kerja.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Pemilik terakhir',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Ruang kerja selalu memiliki setidaknya satu pemilik. Jika Anda satu-satunya, Anda tidak bisa keluar.',
+  'help.article.getting-started.next.account.label': 'Akun dan keamanan Anda',
+  'help.article.getting-started.next.account.description':
+    'Atur bahasa dan tema, kelola cara masuk, dan lihat ruang kerja Anda.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

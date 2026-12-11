@@ -1017,6 +1017,65 @@ const messages = {
   'help.article.getting-started.next.sharing.label': '共用旅行',
   'help.article.getting-started.next.sharing.description':
     '新增成員、分配角色，並決定誰能看到旅行。',
+  'help.article.your-account-and-security.title': '你的帳號與安全性',
+  'help.article.your-account-and-security.summary':
+    '個人資料、外觀與通知、登入以及你的工作區。',
+  'help.article.your-account-and-security.intro':
+    '帳號選單中的「設定」彙整了帳號與工作區的各項設定。',
+  'help.article.your-account-and-security.profile.heading': '你的個人資料',
+  'help.article.your-account-and-security.profile.body':
+    '「個人資料」顯示你的姓名、電子郵件地址以及你在工作區中的角色。姓名與電子郵件來自你用來登入的帳號。',
+  'help.article.your-account-and-security.profile.regional':
+    '在「日期、金額和單位」中，你可以自行選擇時區、貨幣、日期格式、每週第一天和距離單位。維持預設的項目會跟隨工作區。點選「儲存變更」儲存你的選擇。',
+  'help.article.your-account-and-security.preferences.heading':
+    '語言、外觀與通知',
+  'help.article.your-account-and-security.preferences.language':
+    '在「語言」中選擇你閱讀本產品所用的語言。這個選擇只對你生效，適用於你登入的每部裝置。選擇「跟隨工作區」即可恢復為工作區的語言。',
+  'help.article.your-account-and-security.preferences.appearance':
+    '在「外觀」中你可以：',
+  'help.article.your-account-and-security.preferences.theme':
+    '選擇「淺色」、「深色」或「系統」主題。「系統」會跟隨你的裝置。',
+  'help.article.your-account-and-security.preferences.layout':
+    '開啟「寬螢幕版面配置」以使用應用程式的完整寬度。此設定僅儲存在目前的瀏覽器。',
+  'help.article.your-account-and-security.preferences.motion':
+    '開啟「減少動態效果」以減少動畫效果。',
+  'help.article.your-account-and-security.preferences.map':
+    '在「地圖樣式」中為規劃器和地圖集選擇地圖。',
+  'help.article.your-account-and-security.preferences.codes':
+    '開啟「在我需要之前隱藏確認碼」，讓預訂與交通的確認碼在你點按之前保持隱藏。',
+  'help.article.your-account-and-security.preferences.notifications':
+    '在「通知」中，每類事件都有各自的開關，包括「應用程式內」和「電子郵件」。它們只對你生效：關閉某個開關改變的是你收到的通知，而不是發生的事。',
+  'help.article.your-account-and-security.security.heading': '登入與安全性',
+  'help.article.your-account-and-security.security.body':
+    '「安全性」顯示你的電子郵件是否已驗證，以及你的登入方式。',
+  'help.article.your-account-and-security.security.password':
+    '要設定新密碼，請選擇「變更密碼」，再選擇「申請新的連結」。你會收到一封郵件，其中的連結只能使用一次，一小時後失效。',
+  'help.article.your-account-and-security.security.two-factor':
+    '「兩步驗證」會在你用電子郵件和密碼登入時要求輸入驗證器應用程式中的驗證碼。點選「開啟」，確認密碼，把設定金鑰加入應用程式，然後輸入它顯示的驗證碼。',
+  'help.article.your-account-and-security.security.passkeys':
+    '在「管理密碼金鑰」中可以新增、重新命名和移除密碼金鑰，用它即可透過指紋、臉部或安全金鑰登入。',
+  'help.article.your-account-and-security.security.backup.title':
+    '妥善保存備用碼',
+  'help.article.your-account-and-security.security.backup.body':
+    '開啟兩步驟驗證時，你會取得備用碼，而且只在當下顯示。當你無法使用驗證器應用程式時，每個備用碼可使用一次。',
+  'help.article.your-account-and-security.security.sessions':
+    '「登出」會結束目前瀏覽器中的工作階段，其他裝置維持登入。要結束它們，請在提供該選項時選擇「登出其他裝置」。',
+  'help.article.your-account-and-security.workspace.heading': '你的工作區',
+  'help.article.your-account-and-security.workspace.body':
+    '每個工作區都有自己的旅行、地點和成員。如果你屬於多個工作區，可在帳號選單中切換。',
+  'help.article.your-account-and-security.workspace.settings':
+    '「設定」中的「工作區」顯示成員及其角色、已使用的席位和待處理的邀請。在「共用的預設值」中，工作區的擁有者或管理員設定成員起始使用的貨幣、語言、時區、日期格式、每週第一天和距離單位。',
+  'help.article.your-account-and-security.workspace.invite':
+    '要邀請他人，擁有者或管理員在帳號選單中開啟「管理」，再開啟「成員」。',
+  'help.article.your-account-and-security.workspace.leave':
+    '要退出，請在成員清單中點選你姓名旁的「退出工作區」並確認。你將無法再存取該工作區。你的帳號會保留，工作區的旅行和費用紀錄也會保留。',
+  'help.article.your-account-and-security.workspace.owner.title':
+    '最後一位擁有者',
+  'help.article.your-account-and-security.workspace.owner.body':
+    '工作區一律至少保留一位擁有者。如果只有你一位，你無法退出。',
+  'help.article.getting-started.next.account.label': '你的帳號與安全性',
+  'help.article.getting-started.next.account.description':
+    '設定語言和主題，管理登入方式，查看你的工作區。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

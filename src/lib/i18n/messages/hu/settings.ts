@@ -1186,6 +1186,67 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Utazás megosztása',
   'help.article.getting-started.next.sharing.description':
     'Adj hozzá embereket, ossz ki szerepeket, és válaszd ki, ki látja.',
+  'help.article.your-account-and-security.title': 'A fiókod és a biztonság',
+  'help.article.your-account-and-security.summary':
+    'A profilod, a megjelenés és az értesítések, a bejelentkezés és a munkaterületed.',
+  'help.article.your-account-and-security.intro':
+    'A fiókmenüben a(z) „Beállítások” gyűjti össze a fiókod és a munkaterületed beállításait.',
+  'help.article.your-account-and-security.profile.heading': 'A profilod',
+  'help.article.your-account-and-security.profile.body':
+    'A(z) „Profil” oldal mutatja a neved, az e-mail-címed és a szerepedet a munkaterületen. A név és az e-mail-cím abból a fiókból származik, amellyel bejelentkezel.',
+  'help.article.your-account-and-security.profile.regional':
+    'A(z) „Dátumok, összegek és mértékegységek” részben saját időzónát, pénznemet, dátumformátumot, hétkezdő napot és távolságegységet választhatsz. Ami a munkaterület alapértékén marad, azt követi. A választásod a(z) „Változtatások mentése” gombbal marad meg.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Nyelv, megjelenés és értesítések',
+  'help.article.your-account-and-security.preferences.language':
+    'A(z) „Nyelv” oldalon választhatod ki, milyen nyelven olvasod a terméket. A választás csak rád vonatkozik, minden eszközön, ahol bejelentkezel. A(z) „A munkaterületet követi” visszaállít a munkaterület nyelvére.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'A(z) „Megjelenés” oldalon a következőket teheted:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Választhatsz a(z) „Világos”, a(z) „Sötét” és a(z) „Rendszer” téma közül. A(z) „Rendszer” az eszközödet követi.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Bekapcsolhatod a(z) „Széles elrendezés” lehetőséget, hogy az alkalmazás teljes szélességét használd. Ez csak ebben a böngészőben mentődik.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Bekapcsolhatod a(z) „Kevesebb mozgás” lehetőséget az animációk visszafogásához.',
+  'help.article.your-account-and-security.preferences.map':
+    'A(z) „Térkép stílusa” alatt kiválaszthatod a tervező és az atlasz térképét.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Bekapcsolhatod a(z) „Visszaigazolási kódok elrejtése, amíg meg nem nézem őket” lehetőséget, így a foglalások és közlekedések visszaigazoló kódjai rejtve maradnak, amíg rá nem kattintasz vagy koppintasz egyre.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'A(z) „Értesítések” oldalon minden eseménytípusnak saját kapcsolói vannak, köztük a(z) „Alkalmazásban” és az „E-mail”. Csak rád vonatkoznak: egy kikapcsolása azt változtatja meg, miről értesülsz, nem azt, ami történik.',
+  'help.article.your-account-and-security.security.heading':
+    'Bejelentkezés és biztonság',
+  'help.article.your-account-and-security.security.body':
+    'A(z) „Biztonság” oldal mutatja, hogy az e-mail-címed igazolt-e, és hogyan jelentkezel be.',
+  'help.article.your-account-and-security.security.password':
+    'Új jelszóhoz válaszd a(z) „Jelszó módosítása”, majd a(z) „Új hivatkozás kérése” lehetőséget. E-mailben kapsz egy linket, amely egyszer használható és egy óra múlva lejár.',
+  'help.article.your-account-and-security.security.two-factor':
+    'A(z) „Kétfaktoros hitelesítés” e-mail-cím és jelszó használatakor egy hitelesítő alkalmazás kódját kéri. Válaszd a(z) „Bekapcsolás” gombot, erősítsd meg a jelszavad, add hozzá a beállítókulcsot az alkalmazáshoz, és írd be a megjelenő kódot.',
+  'help.article.your-account-and-security.security.passkeys':
+    'A(z) „Belépési kulcsok kezelése” alatt jelkulcsokat adhatsz hozzá, nevezhetsz át és törölhetsz; ezekkel ujjlenyomattal, arccal vagy biztonsági kulccsal jelentkezhetsz be.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Őrizd meg a tartalék kódokat',
+  'help.article.your-account-and-security.security.backup.body':
+    'A kétlépcsős azonosítás bekapcsolásakor tartalék kódokat kapsz, amelyek csak akkor jelennek meg. Mindegyik egyszer használható, ha nem éred el a hitelesítő alkalmazást.',
+  'help.article.your-account-and-security.security.sessions':
+    'A(z) „Kijelentkezés” az ebben a böngészőben futó munkamenetet zárja le, a többi eszköz bejelentkezve marad. Azokhoz válaszd a(z) „Más eszközök kijelentkeztetése” lehetőséget, ha elérhető.',
+  'help.article.your-account-and-security.workspace.heading':
+    'A munkaterületed',
+  'help.article.your-account-and-security.workspace.body':
+    'Egy munkaterületnek saját utazásai, helyei és tagjai vannak. Ha több is van, a fiókmenüben válthatsz köztük.',
+  'help.article.your-account-and-security.workspace.settings':
+    'A(z) „Beállítások” alatti „Munkaterület” oldal mutatja a tagokat és szerepüket, a foglalt helyeket és a függő meghívókat. A(z) „Közös alapértékek” részben a munkaterület tulajdonosa vagy adminisztrátora adja meg a pénznemet, nyelvet, időzónát, dátumformátumot, hétkezdő napot és távolságegységet, amellyel a tagok indulnak.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Meghíváshoz a tulajdonos vagy adminisztrátor a fiókmenüben megnyitja az „Adminisztráció”, majd a(z) „Tagok” oldalt.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Kilépéshez válaszd a taglistában a neved mellett a(z) „Munkaterület elhagyása” lehetőséget, és erősítsd meg. Elveszíted a hozzáférést a munkaterülethez. A fiókod megmarad, ahogy a munkaterület utazásai és költségbejegyzései is.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Az utolsó tulajdonos',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Egy munkaterületnek mindig van legalább egy tulajdonosa. Ha te vagy az egyetlen, nem léphetsz ki.',
+  'help.article.getting-started.next.account.label': 'A fiókod és a biztonság',
+  'help.article.getting-started.next.account.description':
+    'Állítsd be a nyelvet és a témát, kezeld a bejelentkezést, és nézd meg a munkaterületed.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

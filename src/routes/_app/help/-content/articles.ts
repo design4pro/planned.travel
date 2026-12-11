@@ -128,6 +128,13 @@ export const ARTICLES: ReadonlyArray<HelpArticle> = [
       },
       {
         kind: 'link',
+        to: { article: 'your-account-and-security' },
+        label: 'settings.help.article.getting-started.next.account.label',
+        description:
+          'settings.help.article.getting-started.next.account.description',
+      },
+      {
+        kind: 'link',
         to: '/trips',
         label: 'settings.help.article.getting-started.next.trips.label',
         description:
@@ -571,6 +578,119 @@ export const ARTICLES: ReadonlyArray<HelpArticle> = [
         tone: 'warning',
         title: 'settings.help.article.sharing-a-trip.leaving.owner.title',
         text: 'settings.help.article.sharing-a-trip.leaving.owner.body',
+      },
+    ],
+  },
+  {
+    slug: 'your-account-and-security',
+    title: 'settings.help.article.your-account-and-security.title',
+    summary: 'settings.help.article.your-account-and-security.summary',
+    blocks: [
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.your-account-and-security.intro',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.your-account-and-security.profile.heading',
+        anchor: 'your-profile',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.your-account-and-security.profile.body',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.your-account-and-security.profile.regional',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.your-account-and-security.preferences.heading',
+        anchor: 'language-appearance-and-notifications',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.your-account-and-security.preferences.language',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.your-account-and-security.preferences.appearance',
+      },
+      {
+        kind: 'list',
+        ordered: false,
+        items: [
+          'settings.help.article.your-account-and-security.preferences.theme',
+          'settings.help.article.your-account-and-security.preferences.layout',
+          'settings.help.article.your-account-and-security.preferences.motion',
+          'settings.help.article.your-account-and-security.preferences.map',
+          'settings.help.article.your-account-and-security.preferences.codes',
+        ],
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.your-account-and-security.preferences.notifications',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.your-account-and-security.security.heading',
+        anchor: 'signing-in-and-security',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.your-account-and-security.security.body',
+      },
+      {
+        kind: 'list',
+        ordered: false,
+        items: [
+          'settings.help.article.your-account-and-security.security.password',
+          'settings.help.article.your-account-and-security.security.two-factor',
+          'settings.help.article.your-account-and-security.security.passkeys',
+        ],
+      },
+      {
+        kind: 'callout',
+        tone: 'info',
+        title:
+          'settings.help.article.your-account-and-security.security.backup.title',
+        text: 'settings.help.article.your-account-and-security.security.backup.body',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.your-account-and-security.security.sessions',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.your-account-and-security.workspace.heading',
+        anchor: 'your-workspace',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.your-account-and-security.workspace.body',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.your-account-and-security.workspace.settings',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.your-account-and-security.workspace.invite',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.your-account-and-security.workspace.leave',
+      },
+      {
+        kind: 'callout',
+        tone: 'warning',
+        title:
+          'settings.help.article.your-account-and-security.workspace.owner.title',
+        text: 'settings.help.article.your-account-and-security.workspace.owner.body',
       },
     ],
   },

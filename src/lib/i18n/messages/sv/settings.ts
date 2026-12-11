@@ -1179,6 +1179,67 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Dela en resa',
   'help.article.getting-started.next.sharing.description':
     'Lägg till personer, ge roller och välj vem som ser resan.',
+  'help.article.your-account-and-security.title': 'Ditt konto och säkerheten',
+  'help.article.your-account-and-security.summary':
+    'Din profil, utseende och aviseringar, inloggning och din arbetsyta.',
+  'help.article.your-account-and-security.intro':
+    '”Inställningar” i kontomenyn samlar alternativen för ditt konto och din arbetsyta.',
+  'help.article.your-account-and-security.profile.heading': 'Din profil',
+  'help.article.your-account-and-security.profile.body':
+    '”Profil” visar ditt namn, din e-postadress och din roll i arbetsytan. Namn och e-post kommer från kontot du loggar in med.',
+  'help.article.your-account-and-security.profile.regional':
+    'Under ”Datum, pengar och enheter” kan du själv välja tidszon, valuta, datumformat, veckans första dag och avståndsenhet. Det som står kvar på arbetsytans standard följer arbetsytan. Välj ”Spara ändringarna” för att behålla dina val.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Språk, utseende och aviseringar',
+  'help.article.your-account-and-security.preferences.language':
+    'Under ”Språk” väljer du språket du läser produkten på. Valet gäller bara dig, på alla enheter där du loggar in. ”Följ arbetsytan” tar dig tillbaka till arbetsytans språk.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'Under ”Utseende” kan du:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Välja temat ”Ljust”, ”Mörkt” eller ”Automatiskt”. ”Automatiskt” följer din enhet.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Slå på ”Bred layout” för att använda appens hela bredd. Det sparas bara i den här webbläsaren.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Slå på ”Dämpa rörelse” för att dämpa animationer.',
+  'help.article.your-account-and-security.preferences.map':
+    'Välja karta för planeraren och atlasen under ”Kartstil”.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Slå på ”Dölj bekräftelsekoder tills jag ber om dem” så att bekräftelsekoder för bokningar och transporter är dolda tills du klickar eller trycker på en.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'Under ”Aviseringar” har varje typ av händelse egna reglage, bland annat ”I appen” och ”E-post”. De gäller bara dig: att stänga av ett ändrar vad du får veta, inte vad som händer.',
+  'help.article.your-account-and-security.security.heading':
+    'Inloggning och säkerhet',
+  'help.article.your-account-and-security.security.body':
+    '”Säkerhet” visar om din e-postadress är verifierad och hur du loggar in.',
+  'help.article.your-account-and-security.security.password':
+    'För ett nytt lösenord väljer du ”Byt lösenord” och sedan ”Begär en ny länk”. Du får en länk via e-post som fungerar en gång och slutar gälla efter en timme.',
+  'help.article.your-account-and-security.security.two-factor':
+    '”Tvåstegsverifiering” kräver en kod från en autentiseringsapp när du loggar in med e-post och lösenord. Välj ”Slå på”, bekräfta lösenordet, lägg till installationsnyckeln i appen och ange koden den visar.',
+  'help.article.your-account-and-security.security.passkeys':
+    'Under ”Hantera lösenordsnycklar” lägger du till, byter namn på och tar bort nycklar (passkeys), så att du kan logga in med fingeravtryck, ansikte eller säkerhetsnyckel.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Spara dina reservkoder',
+  'help.article.your-account-and-security.security.backup.body':
+    'När du slår på tvåfaktorsinloggning får du reservkoder som bara visas då. Var och en fungerar en gång om du inte kan använda autentiseringsappen.',
+  'help.article.your-account-and-security.security.sessions':
+    '”Logga ut” avslutar sessionen i den här webbläsaren, medan andra enheter förblir inloggade. Välj ”Logga ut andra enheter”, när det erbjuds, för att avsluta dem.',
+  'help.article.your-account-and-security.workspace.heading': 'Din arbetsyta',
+  'help.article.your-account-and-security.workspace.body':
+    'En arbetsyta har egna resor, platser och personer. Tillhör du flera byter du mellan dem i kontomenyn.',
+  'help.article.your-account-and-security.workspace.settings':
+    '”Arbetsyta” under ”Inställningar” visar medlemmarna och deras roller, använda platser och väntande inbjudningar. Under ”Gemensamma förval” anger en ägare eller administratör för arbetsytan den valuta, det språk, den tidszon, det datumformat, den första veckodag och den avståndsenhet som medlemmar börjar med.',
+  'help.article.your-account-and-security.workspace.invite':
+    'För att bjuda in någon öppnar en ägare eller administratör ”Administration” i kontomenyn och sedan ”Medlemmar”.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Vill du lämna väljer du ”Lämna arbetsytan” bredvid ditt namn i medlemslistan och bekräftar. Du förlorar åtkomsten till arbetsytan. Ditt konto finns kvar, liksom arbetsytans resor och utgiftsposter.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Den sista ägaren',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'En arbetsyta har alltid minst en ägare. Är du den enda kan du inte lämna den.',
+  'help.article.getting-started.next.account.label':
+    'Ditt konto och säkerheten',
+  'help.article.getting-started.next.account.description':
+    'Ställ in språk och tema, hantera inloggningen och se din arbetsyta.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

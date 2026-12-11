@@ -1207,6 +1207,69 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Eine Reise teilen',
   'help.article.getting-started.next.sharing.description':
     'Personen hinzufügen, Rollen vergeben und die Sichtbarkeit wählen.',
+  'help.article.your-account-and-security.title':
+    'Dein Konto und die Sicherheit',
+  'help.article.your-account-and-security.summary':
+    'Dein Profil, das Aussehen und die Benachrichtigungen, die Anmeldung und dein Arbeitsbereich.',
+  'help.article.your-account-and-security.intro':
+    'Unter „Einstellungen“ im Kontomenü findest du die Optionen für dein Konto und deinen Arbeitsbereich.',
+  'help.article.your-account-and-security.profile.heading': 'Dein Profil',
+  'help.article.your-account-and-security.profile.body':
+    '„Profil“ zeigt deinen Namen, deine E-Mail-Adresse und deine Rolle im Arbeitsbereich. Name und E-Mail-Adresse stammen aus dem Konto, mit dem du dich anmeldest.',
+  'help.article.your-account-and-security.profile.regional':
+    'Unter „Datum, Geld und Einheiten“ kannst du Zeitzone, Währung, Datumsformat, Wochenbeginn und Entfernungseinheit selbst wählen. Was auf der Vorgabe des Arbeitsbereichs bleibt, folgt dem Arbeitsbereich. Mit „Änderungen speichern“ behältst du deine Auswahl.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Sprache, Aussehen und Benachrichtigungen',
+  'help.article.your-account-and-security.preferences.language':
+    'Unter „Sprache“ wählst du die Sprache, in der du das Produkt liest. Die Wahl gilt nur für dich, auf jedem Gerät, auf dem du dich anmeldest. Mit „Dem Arbeitsbereich folgen“ gilt wieder die Sprache des Arbeitsbereichs.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'Unter „Darstellung“ kannst du:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Das Design „Hell“, „Dunkel“ oder „Automatisch“ wählen. „Automatisch“ folgt deinem Gerät.',
+  'help.article.your-account-and-security.preferences.layout':
+    '„Breites Layout“ einschalten, um die ganze Breite der App zu nutzen. Das wird nur in diesem Browser gespeichert.',
+  'help.article.your-account-and-security.preferences.motion':
+    '„Bewegung reduzieren“ einschalten, um Animationen zurückzunehmen.',
+  'help.article.your-account-and-security.preferences.map':
+    'Unter „Kartenstil“ die Karte für den Planer und den Atlas wählen.',
+  'help.article.your-account-and-security.preferences.codes':
+    '„Bestätigungscodes verbergen, bis ich sie sehen möchte“ einschalten, damit Bestätigungscodes bei Reservierungen und Transporten verdeckt bleiben, bis du einen anklickst oder antippst.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'Unter „Mitteilungen“ hat jede Art von Ereignis eigene Schalter, darunter „In der App“ und „E-Mail“. Sie gelten nur für dich: Ein ausgeschalteter Schalter ändert, was dir mitgeteilt wird, nicht was passiert.',
+  'help.article.your-account-and-security.security.heading':
+    'Anmeldung und Sicherheit',
+  'help.article.your-account-and-security.security.body':
+    '„Sicherheit“ zeigt, ob deine E-Mail-Adresse bestätigt ist und wie du dich anmeldest.',
+  'help.article.your-account-and-security.security.password':
+    'Für ein neues Passwort wähle „Passwort ändern“ und dann „Neuen Link anfordern“. Du erhältst per E-Mail einen Link, der nur einmal funktioniert und nach einer Stunde abläuft.',
+  'help.article.your-account-and-security.security.two-factor':
+    '„Zwei-Faktor-Anmeldung“ verlangt bei der Anmeldung mit E-Mail-Adresse und Passwort einen Code aus einer Authenticator-App. Wähle „Einschalten“, bestätige dein Passwort, füge den Einrichtungsschlüssel in der App hinzu und gib den angezeigten Code ein.',
+  'help.article.your-account-and-security.security.passkeys':
+    'Unter „Zugangsschlüssel verwalten“ fügst du Passkeys hinzu, benennst sie um und entfernst sie. Mit ihnen meldest du dich per Fingerabdruck, Gesicht oder Sicherheitsschlüssel an.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Bewahre deine Backup-Codes auf',
+  'help.article.your-account-and-security.security.backup.body':
+    'Wenn du die Zwei-Faktor-Anmeldung einschaltest, bekommst du Backup-Codes, die nur dann angezeigt werden. Jeder funktioniert einmal, falls du deine Authenticator-App nicht nutzen kannst.',
+  'help.article.your-account-and-security.security.sessions':
+    '„Abmelden“ beendet die Sitzung in diesem Browser, andere Geräte bleiben angemeldet. Um sie abzumelden, wähle „Andere Geräte abmelden“, sofern angeboten.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Dein Arbeitsbereich',
+  'help.article.your-account-and-security.workspace.body':
+    'Ein Arbeitsbereich hat eigene Reisen, Orte und Personen. Gehörst du zu mehreren, wechselst du im Kontomenü zwischen ihnen.',
+  'help.article.your-account-and-security.workspace.settings':
+    '„Arbeitsbereich“ unter „Einstellungen“ zeigt die Mitglieder und ihre Rollen, die belegten Plätze und offene Einladungen. Unter „Gemeinsame Vorgaben“ legt ein Inhaber oder Admin des Arbeitsbereichs Währung, Sprache, Zeitzone, Datumsformat, Wochenbeginn und Entfernungseinheit fest, mit denen Mitglieder starten.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Um jemanden einzuladen, öffnet ein Inhaber oder Admin im Kontomenü „Verwaltung“ und dann „Mitglieder“.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Zum Verlassen wähle in der Mitgliederliste neben deinem Namen „Arbeitsbereich verlassen“ und bestätige. Du verlierst den Zugriff auf den Arbeitsbereich. Dein Konto bleibt bestehen, ebenso die Reisen und Kosteneinträge des Arbeitsbereichs.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Der letzte Inhaber',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Ein Arbeitsbereich behält immer mindestens einen Inhaber. Bist du der einzige, kannst du ihn nicht verlassen.',
+  'help.article.getting-started.next.account.label':
+    'Dein Konto und die Sicherheit',
+  'help.article.getting-started.next.account.description':
+    'Sprache und Design einstellen, die Anmeldung verwalten und den Arbeitsbereich ansehen.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
