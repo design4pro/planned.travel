@@ -1070,6 +1070,49 @@ const messages = {
   'help.article.getting-started.next.account.label': '你的账号与安全',
   'help.article.getting-started.next.account.description':
     '设置语言和主题，管理登录方式，查看你的工作区。',
+  'help.article.keyboard-shortcuts.title': '键盘快捷键',
+  'help.article.keyboard-shortcuts.summary':
+    '在对话中输入、在规划器里移动条目、使用地图及其列表时可用的按键。',
+  'help.article.keyboard-shortcuts.intro':
+    '这些就是产品的全部键盘快捷键。没有哪个在所有地方都有效：每个只在所描述的位置起作用。',
+  'help.article.keyboard-shortcuts.conv.heading': '在对话中输入',
+  'help.article.keyboard-shortcuts.conv.body':
+    '在有鼠标或触控板的设备上，位于对话的消息框中时：',
+  'help.article.keyboard-shortcuts.conv.send': '发送消息。',
+  'help.article.keyboard-shortcuts.conv.line': '换行。',
+  'help.article.keyboard-shortcuts.conv.cancel': '在编辑消息或回复消息时取消。',
+  'help.article.keyboard-shortcuts.conv.touch':
+    '在触摸屏上，Enter 会换行。请使用发送按钮发送。',
+  'help.article.keyboard-shortcuts.planner.heading': '在规划器里移动条目',
+  'help.article.keyboard-shortcuts.planner.body':
+    '某一天的每个停留点、备注和交通都有一个排序手柄。当手柄获得焦点时：',
+  'help.article.keyboard-shortcuts.planner.lift':
+    '拿起条目，并在拿着时把它放到它所在的那一天。Enter 的作用相同。',
+  'help.article.keyboard-shortcuts.planner.move':
+    '在行程中上下移动，或在各天之间移动所拿的条目。',
+  'help.article.keyboard-shortcuts.planner.putback': '把所拿的条目放回原处。',
+  'help.article.keyboard-shortcuts.planner.escape':
+    '没有拿着任何东西时，先停止在地图上放置图钉，再清除选择。',
+  'help.article.keyboard-shortcuts.map.heading': '地图及其列表',
+  'help.article.keyboard-shortcuts.map.list':
+    '在地图集中，国家列表只占一个 Tab 停靠位。当列表中的某个国家获得焦点时：',
+  'help.article.keyboard-shortcuts.map.arrows':
+    '在列表中上下移动，每次一个国家。',
+  'help.article.keyboard-shortcuts.map.page':
+    '向上移动五个国家。Page Down 向下移动五个。',
+  'help.article.keyboard-shortcuts.map.home':
+    '前往第一个国家。End 前往最后一个。',
+  'help.article.keyboard-shortcuts.map.type':
+    '输入国家名称的开头即可跳转到该国家。',
+  'help.article.keyboard-shortcuts.map.bars':
+    '地图上方的类别筛选和地图的控件都是工具栏。当其中某个按钮获得焦点时：',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    '在按钮之间移动：沿着筛选栏，或在控件中上下移动。',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    '前往第一个按钮。End 前往最后一个。',
+  'help.article.getting-started.next.shortcuts.label': '键盘快捷键',
+  'help.article.getting-started.next.shortcuts.description':
+    '了解哪些按键可以替你输入、移动和浏览。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

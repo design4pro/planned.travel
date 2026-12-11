@@ -1258,6 +1258,52 @@ const messages = {
   'help.article.getting-started.next.account.label': 'Sua conta e a segurança',
   'help.article.getting-started.next.account.description':
     'Ajuste idioma e tema, gerencie como você entra e veja seu espaço de trabalho.',
+  'help.article.keyboard-shortcuts.title': 'Atalhos de teclado',
+  'help.article.keyboard-shortcuts.summary':
+    'As teclas que funcionam ao escrever em uma conversa, mover itens no planejador e usar o mapa e suas listas.',
+  'help.article.keyboard-shortcuts.intro':
+    'Estes são todos os atalhos de teclado do produto. Nenhum funciona em todo lugar: cada um vale só onde é descrito.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Escrever em uma conversa',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Na caixa de mensagem de uma conversa, em um dispositivo com mouse ou trackpad:',
+  'help.article.keyboard-shortcuts.conv.send': 'Envia a mensagem.',
+  'help.article.keyboard-shortcuts.conv.line': 'Adiciona uma nova linha.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Cancela enquanto você edita uma mensagem ou responde a uma.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Em uma tela sensível ao toque, Enter adiciona uma linha. Use o botão de enviar para enviar.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Mover itens no planejador',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Cada parada, nota e transporte de um dia tem uma alça de reordenação. Com uma alça em foco:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Pega o item e, enquanto ele é segurado, solta-o no dia sobre o qual ele está. Enter faz o mesmo.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Move o item segurado para cima e para baixo no roteiro e entre os dias.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Devolve o item segurado ao lugar onde estava.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Quando nada é segurado, primeiro para de posicionar um alfinete no mapa e depois limpa a seleção.',
+  'help.article.keyboard-shortcuts.map.heading': 'O mapa e suas listas',
+  'help.article.keyboard-shortcuts.map.list':
+    'No atlas, a lista de países é uma única parada para a tecla Tab. Com um país da lista em foco:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Sobe e desce pela lista, um país por vez.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Sobe cinco países. Page Down desce cinco.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Vai ao primeiro país. End vai ao último.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Digitar o começo do nome de um país leva até ele.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'O filtro de categorias acima de um mapa e os controles do mapa são barras de ferramentas. Com um botão de uma delas em foco:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Move entre os botões: ao longo do filtro, ou para cima e para baixo nos controles.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Vai ao primeiro botão. End vai ao último.',
+  'help.article.getting-started.next.shortcuts.label': 'Atalhos de teclado',
+  'help.article.getting-started.next.shortcuts.description':
+    'Veja quais teclas escrevem, movem e percorrem por você.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

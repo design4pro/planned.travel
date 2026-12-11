@@ -1195,6 +1195,52 @@ const messages = {
   'help.article.getting-started.next.account.label': 'アカウントとセキュリティ',
   'help.article.getting-started.next.account.description':
     '言語とテーマの設定、サインイン方法の管理、ワークスペースの確認。',
+  'help.article.keyboard-shortcuts.title': 'キーボードショートカット',
+  'help.article.keyboard-shortcuts.summary':
+    '会話での入力、プランナーでの項目の移動、地図とそのリストの操作で使えるキーです。',
+  'help.article.keyboard-shortcuts.intro':
+    'ここにあるのが、このプロダクトのキーボードショートカットのすべてです。どこでも使えるものはなく、それぞれ説明された場所でだけ働きます。',
+  'help.article.keyboard-shortcuts.conv.heading': '会話に書き込む',
+  'help.article.keyboard-shortcuts.conv.body':
+    'マウスまたはトラックパッドのある端末で、会話のメッセージ欄にいるとき:',
+  'help.article.keyboard-shortcuts.conv.send': 'メッセージを送信します。',
+  'help.article.keyboard-shortcuts.conv.line': '改行します。',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'メッセージの編集中や返信中に、それを取り消します。',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'タッチスクリーンでは Enter で改行します。送信するには送信ボタンを使います。',
+  'help.article.keyboard-shortcuts.planner.heading': 'プランナーで項目を動かす',
+  'help.article.keyboard-shortcuts.planner.body':
+    '1日の各スポット、メモ、移動手段には並べ替えのハンドルがあります。ハンドルにフォーカスがあるとき:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    '項目を持ち上げ、持っている間は、重なっている日にそれを置きます。Enter でも同じです。',
+  'help.article.keyboard-shortcuts.planner.move':
+    '持っている項目を、旅程の上下や日をまたいで動かします。',
+  'help.article.keyboard-shortcuts.planner.putback':
+    '持っている項目を元の場所に戻します。',
+  'help.article.keyboard-shortcuts.planner.escape':
+    '何も持っていないときは、まず地図へのピンの配置をやめ、次に選択を解除します。',
+  'help.article.keyboard-shortcuts.map.heading': '地図とそのリスト',
+  'help.article.keyboard-shortcuts.map.list':
+    'アトラスでは、国のリストは Tab キーの止まる場所が1つです。リスト内の国にフォーカスがあるとき:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'リストを1か国ずつ上下に移動します。',
+  'help.article.keyboard-shortcuts.map.page':
+    '5か国上に移動します。Page Down は5か国下に移動します。',
+  'help.article.keyboard-shortcuts.map.home':
+    '最初の国に移動します。End は最後の国に移動します。',
+  'help.article.keyboard-shortcuts.map.type':
+    '国名の最初の文字を入力すると、その国に移動します。',
+  'help.article.keyboard-shortcuts.map.bars':
+    '地図の上のカテゴリフィルターと地図のコントロールはツールバーです。そのいずれかのボタンにフォーカスがあるとき:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'ボタン間を移動します。フィルターでは横方向に、コントロールでは上下に動きます。',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    '最初のボタンに移動します。End は最後のボタンに移動します。',
+  'help.article.getting-started.next.shortcuts.label':
+    'キーボードショートカット',
+  'help.article.getting-started.next.shortcuts.description':
+    '入力、移動、閲覧を代わりにしてくれるキーを確認できます。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

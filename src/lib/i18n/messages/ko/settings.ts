@@ -1161,6 +1161,51 @@ const messages = {
   'help.article.getting-started.next.account.label': '내 계정과 보안',
   'help.article.getting-started.next.account.description':
     '언어와 테마를 정하고, 로그인 방법을 관리하고, 워크스페이스를 확인합니다.',
+  'help.article.keyboard-shortcuts.title': '키보드 단축키',
+  'help.article.keyboard-shortcuts.summary':
+    '대화에 글을 쓰거나, 플래너에서 항목을 옮기거나, 지도와 목록을 사용할 때 작동하는 키입니다.',
+  'help.article.keyboard-shortcuts.intro':
+    '이것이 제품의 모든 키보드 단축키입니다. 어디서나 작동하는 단축키는 없으며, 각각 설명된 곳에서만 적용됩니다.',
+  'help.article.keyboard-shortcuts.conv.heading': '대화에 글쓰기',
+  'help.article.keyboard-shortcuts.conv.body':
+    '마우스나 트랙패드가 있는 기기에서 대화의 메시지 입력란에 있을 때:',
+  'help.article.keyboard-shortcuts.conv.send': '메시지를 보냅니다.',
+  'help.article.keyboard-shortcuts.conv.line': '새 줄을 추가합니다.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    '메시지를 수정하거나 답장하는 중에 취소합니다.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    '터치스크린에서는 Enter가 줄을 추가합니다. 보내려면 보내기 버튼을 사용하세요.',
+  'help.article.keyboard-shortcuts.planner.heading': '플래너에서 항목 옮기기',
+  'help.article.keyboard-shortcuts.planner.body':
+    '하루의 모든 경유지, 메모, 이동 수단에는 순서 변경 핸들이 있습니다. 핸들에 포커스가 있을 때:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    '항목을 집어 들고, 들고 있는 동안에는 그 항목이 위에 놓인 날에 내려놓습니다. Enter도 같은 일을 합니다.',
+  'help.article.keyboard-shortcuts.planner.move':
+    '들고 있는 항목을 일정 위아래로, 그리고 날짜 사이로 옮깁니다.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    '들고 있는 항목을 원래 자리로 돌려놓습니다.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    '아무것도 들고 있지 않으면 먼저 지도에 핀 놓기를 멈추고, 그다음 선택을 해제합니다.',
+  'help.article.keyboard-shortcuts.map.heading': '지도와 목록',
+  'help.article.keyboard-shortcuts.map.list':
+    '아틀라스에서 국가 목록은 Tab 키가 멈추는 곳이 하나입니다. 목록의 국가에 포커스가 있을 때:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    '목록을 한 번에 한 나라씩 위아래로 이동합니다.',
+  'help.article.keyboard-shortcuts.map.page':
+    '다섯 나라 위로 이동합니다. Page Down은 다섯 나라 아래로 이동합니다.',
+  'help.article.keyboard-shortcuts.map.home':
+    '첫 번째 나라로 이동합니다. End는 마지막 나라로 이동합니다.',
+  'help.article.keyboard-shortcuts.map.type':
+    '나라 이름의 앞부분을 입력하면 그 나라로 이동합니다.',
+  'help.article.keyboard-shortcuts.map.bars':
+    '지도 위의 카테고리 필터와 지도 컨트롤은 도구 모음입니다. 그중 하나의 버튼에 포커스가 있을 때:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    '버튼 사이를 이동합니다. 필터에서는 가로로, 컨트롤에서는 위아래로 움직입니다.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    '첫 번째 버튼으로 이동합니다. End는 마지막 버튼으로 이동합니다.',
+  'help.article.getting-started.next.shortcuts.label': '키보드 단축키',
+  'help.article.getting-started.next.shortcuts.description':
+    '어떤 키가 대신 쓰고, 옮기고, 둘러보는지 확인하세요.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

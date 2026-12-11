@@ -1231,6 +1231,52 @@ const messages = {
   'help.article.getting-started.next.account.label': 'Hesabınız ve güvenlik',
   'help.article.getting-started.next.account.description':
     'Dil ve temayı ayarlayın, oturum açma biçiminizi yönetin ve çalışma alanınızı görün.',
+  'help.article.keyboard-shortcuts.title': 'Klavye kısayolları',
+  'help.article.keyboard-shortcuts.summary':
+    'Bir konuşmada yazarken, planlayıcıda öğeleri taşırken ve haritayı ile listelerini kullanırken çalışan tuşlar.',
+  'help.article.keyboard-shortcuts.intro':
+    'Ürünün tüm klavye kısayolları bunlardır. Hiçbiri her yerde çalışmaz: her biri yalnızca anlatıldığı yerde geçerlidir.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Bir konuşmada yazmak',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Bir konuşmanın mesaj kutusunda, fare veya dokunmatik yüzeyi olan bir cihazda:',
+  'help.article.keyboard-shortcuts.conv.send': 'Mesajı gönderir.',
+  'help.article.keyboard-shortcuts.conv.line': 'Yeni bir satır ekler.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Bir mesajı düzenlerken veya birine yanıt verirken iptal eder.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Dokunmatik ekranda Enter bir satır ekler. Göndermek için gönder düğmesini kullanın.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Planlayıcıda öğeleri taşımak',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Bir günün her durağı, notu ve ulaşımı bir sıralama tutamacına sahiptir. Bir tutamaç odaktayken:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Öğeyi kaldırır ve tutulduğu sürece, üzerinde bulunduğu güne bırakır. Enter aynı şeyi yapar.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Tutulan öğeyi güzergâhta yukarı ve aşağı, günler arasında taşır.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Tutulan öğeyi eski yerine koyar.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Hiçbir şey tutulmuyorken önce haritaya iğne yerleştirmeyi durdurur, sonra seçimi temizler.',
+  'help.article.keyboard-shortcuts.map.heading': 'Harita ve listeleri',
+  'help.article.keyboard-shortcuts.map.list':
+    'Atlasta ülke listesi Tab tuşu için tek bir duraktır. Listedeki bir ülke odaktayken:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Listede yukarı ve aşağı, her seferinde bir ülke ilerler.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Beş ülke yukarı gider. Page Down beş ülke aşağı gider.',
+  'help.article.keyboard-shortcuts.map.home':
+    'İlk ülkeye gider. End sonuncuya gider.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Bir ülke adının başını yazmak o ülkeye atlar.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Haritanın üstündeki kategori filtresi ve haritanın denetimleri araç çubuklarıdır. Birindeki bir düğme odaktayken:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Düğmeler arasında gezer: filtre boyunca veya denetimlerde yukarı ve aşağı.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'İlk düğmeye gider. End sonuncuya gider.',
+  'help.article.getting-started.next.shortcuts.label': 'Klavye kısayolları',
+  'help.article.getting-started.next.shortcuts.description':
+    'Hangi tuşların sizin yerinize yazdığını, taşıdığını ve gezdiğini görün.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

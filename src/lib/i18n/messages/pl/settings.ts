@@ -1284,6 +1284,52 @@ const messages = {
     'Twoje konto i bezpieczeństwo',
   'help.article.getting-started.next.account.description':
     'Ustaw język i motyw, zarządzaj logowaniem i zobacz swoją przestrzeń.',
+  'help.article.keyboard-shortcuts.title': 'Skróty klawiszowe',
+  'help.article.keyboard-shortcuts.summary':
+    'Klawisze, które działają podczas pisania w rozmowie, przesuwania elementów w planerze oraz w mapie i jej listach.',
+  'help.article.keyboard-shortcuts.intro':
+    'To wszystkie skróty klawiszowe w produkcie. Żaden nie działa wszędzie: każdy działa tylko tam, gdzie jest opisany.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Pisanie w rozmowie',
+  'help.article.keyboard-shortcuts.conv.body':
+    'W polu wiadomości w rozmowie, na urządzeniu z myszą lub gładzikiem:',
+  'help.article.keyboard-shortcuts.conv.send': 'Wysyła wiadomość.',
+  'help.article.keyboard-shortcuts.conv.line': 'Dodaje nowy wiersz.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Anuluje podczas edytowania wiadomości lub odpowiadania na nią.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Na ekranie dotykowym Enter dodaje wiersz. Aby wysłać, użyj przycisku wysyłania.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Przesuwanie elementów w planerze',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Każdy przystanek, notatka i transport w dniu ma uchwyt zmiany kolejności. Gdy uchwyt ma fokus:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Podnosi element, a gdy jest trzymany, upuszcza go w dniu, nad którym się znajduje. Enter robi to samo.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Przesuwa trzymany element w górę i w dół planu oraz między dniami.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Odkłada trzymany element tam, gdzie był.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Gdy nic nie jest trzymane, najpierw przestaje stawiać pinezkę na mapie, potem czyści zaznaczenie.',
+  'help.article.keyboard-shortcuts.map.heading': 'Mapa i jej listy',
+  'help.article.keyboard-shortcuts.map.list':
+    'W atlasie lista krajów jest jednym przystankiem dla klawisza Tab. Gdy fokus jest na kraju z listy:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Przechodzi w górę i w dół listy, po jednym kraju.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Przechodzi o pięć krajów w górę. Page Down przechodzi o pięć w dół.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Przechodzi do pierwszego kraju. End przechodzi do ostatniego.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Wpisanie początku nazwy kraju przenosi do niego.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Filtr kategorii nad mapą i przyciski sterowania mapą to paski narzędzi. Gdy fokus jest na przycisku w jednym z nich:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Przechodzi między przyciskami: wzdłuż filtra albo w górę i w dół sterowania.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Przechodzi do pierwszego przycisku. End przechodzi do ostatniego.',
+  'help.article.getting-started.next.shortcuts.label': 'Skróty klawiszowe',
+  'help.article.getting-started.next.shortcuts.description':
+    'Zobacz, które klawisze piszą, przesuwają i przeglądają za Ciebie.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

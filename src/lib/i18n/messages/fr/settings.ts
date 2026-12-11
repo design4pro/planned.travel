@@ -1272,6 +1272,53 @@ const messages = {
     'Votre compte et sa sécurité',
   'help.article.getting-started.next.account.description':
     'Réglez la langue et le thème, gérez votre connexion et consultez votre espace de travail.',
+  'help.article.keyboard-shortcuts.title': 'Raccourcis clavier',
+  'help.article.keyboard-shortcuts.summary':
+    'Les touches qui fonctionnent quand vous écrivez dans une conversation, déplacez des éléments dans le planning, et utilisez la carte et ses listes.',
+  'help.article.keyboard-shortcuts.intro':
+    'Ce sont tous les raccourcis clavier du produit. Aucun ne fonctionne partout : chacun s’applique seulement là où il est décrit.',
+  'help.article.keyboard-shortcuts.conv.heading':
+    'Écrire dans une conversation',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Dans la zone de message d’une conversation, sur un appareil avec souris ou pavé tactile :',
+  'help.article.keyboard-shortcuts.conv.send': 'Envoie le message.',
+  'help.article.keyboard-shortcuts.conv.line': 'Ajoute une nouvelle ligne.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Annule pendant que vous modifiez un message ou y répondez.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Sur un écran tactile, Entrée ajoute une ligne. Utilisez le bouton d’envoi pour envoyer.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Déplacer des éléments dans le planning',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Chaque étape, note et transport d’une journée a une poignée de réorganisation. Quand une poignée a le focus :',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Saisit l’élément et, tant qu’il est tenu, le dépose sur la journée au-dessus de laquelle il se trouve. Entrée fait la même chose.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Déplace l’élément tenu vers le haut et le bas de l’itinéraire et d’une journée à l’autre.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Remet l’élément tenu là où il était.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Quand rien n’est tenu, arrête d’abord le placement d’une épingle sur la carte, puis efface la sélection.',
+  'help.article.keyboard-shortcuts.map.heading': 'La carte et ses listes',
+  'help.article.keyboard-shortcuts.map.list':
+    'Dans l’atlas, la liste des pays est un seul arrêt pour la touche Tab. Quand un pays de la liste a le focus :',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Monte et descend dans la liste, un pays à la fois.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Monte de cinq pays. Page suivante descend de cinq.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Va au premier pays. Fin va au dernier.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Saisir le début du nom d’un pays y mène directement.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Le filtre de catégories au-dessus d’une carte et les commandes de la carte sont des barres d’outils. Quand un de leurs boutons a le focus :',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Passe d’un bouton à l’autre : le long du filtre, ou de haut en bas dans les commandes.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Va au premier bouton. Fin va au dernier.',
+  'help.article.getting-started.next.shortcuts.label': 'Raccourcis clavier',
+  'help.article.getting-started.next.shortcuts.description':
+    'Découvrez les touches qui écrivent, déplacent et parcourent pour vous.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

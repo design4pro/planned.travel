@@ -1261,6 +1261,53 @@ const messages = {
     'Ο λογαριασμός σας και η ασφάλεια',
   'help.article.getting-started.next.account.description':
     'Ρυθμίστε γλώσσα και θέμα, διαχειριστείτε τη σύνδεση και δείτε τον χώρο εργασίας σας.',
+  'help.article.keyboard-shortcuts.title': 'Συντομεύσεις πληκτρολογίου',
+  'help.article.keyboard-shortcuts.summary':
+    'Τα πλήκτρα που λειτουργούν όταν γράφετε σε μια συζήτηση, μετακινείτε στοιχεία στον προγραμματιστή και χρησιμοποιείτε τον χάρτη και τις λίστες του.',
+  'help.article.keyboard-shortcuts.intro':
+    'Αυτές είναι όλες οι συντομεύσεις πληκτρολογίου του προϊόντος. Καμία δεν λειτουργεί παντού: κάθε μία ισχύει μόνο εκεί όπου περιγράφεται.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Γράφοντας σε μια συζήτηση',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Στο πλαίσιο μηνύματος μιας συζήτησης, σε συσκευή με ποντίκι ή trackpad:',
+  'help.article.keyboard-shortcuts.conv.send': 'Στέλνει το μήνυμα.',
+  'help.article.keyboard-shortcuts.conv.line': 'Προσθέτει μια νέα γραμμή.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Ακυρώνει όσο επεξεργάζεστε ένα μήνυμα ή απαντάτε σε ένα.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Σε οθόνη αφής, το Enter προσθέτει γραμμή. Για αποστολή χρησιμοποιήστε το κουμπί αποστολής.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Μετακίνηση στοιχείων στον προγραμματιστή',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Κάθε στάση, σημείωση και μεταφορά μιας ημέρας έχει μια λαβή αναδιάταξης. Με εστιασμένη λαβή:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Σηκώνει το στοιχείο και, όσο κρατιέται, το αφήνει στην ημέρα πάνω από την οποία βρίσκεται. Το Enter κάνει το ίδιο.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Μετακινεί το κρατημένο στοιχείο πάνω και κάτω στο δρομολόγιο και ανάμεσα στις ημέρες.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Επαναφέρει το κρατημένο στοιχείο εκεί που ήταν.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Όταν δεν κρατιέται τίποτα, πρώτα σταματά την τοποθέτηση καρφίτσας στον χάρτη και μετά καθαρίζει την επιλογή.',
+  'help.article.keyboard-shortcuts.map.heading': 'Ο χάρτης και οι λίστες του',
+  'help.article.keyboard-shortcuts.map.list':
+    'Στον άτλαντα, η λίστα χωρών είναι μία στάση για το πλήκτρο Tab. Με εστιασμένη μια χώρα της λίστας:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Κινείται πάνω και κάτω στη λίστα, μία χώρα τη φορά.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Ανεβαίνει πέντε χώρες. Το Page Down κατεβαίνει πέντε.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Πηγαίνει στην πρώτη χώρα. Το End στην τελευταία.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Η πληκτρολόγηση της αρχής του ονόματος μιας χώρας μεταβαίνει σε αυτήν.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Το φίλτρο κατηγοριών πάνω από έναν χάρτη και τα χειριστήρια του χάρτη είναι γραμμές εργαλείων. Με εστιασμένο ένα κουμπί σε μία από αυτές:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Μετακινείται ανάμεσα στα κουμπιά: κατά μήκος του φίλτρου ή πάνω και κάτω στα χειριστήρια.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Πηγαίνει στο πρώτο κουμπί. Το End στο τελευταίο.',
+  'help.article.getting-started.next.shortcuts.label':
+    'Συντομεύσεις πληκτρολογίου',
+  'help.article.getting-started.next.shortcuts.description':
+    'Δείτε ποια πλήκτρα γράφουν, μετακινούν και περιηγούνται για εσάς.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

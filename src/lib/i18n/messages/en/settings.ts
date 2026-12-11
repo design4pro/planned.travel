@@ -1309,6 +1309,52 @@ const messages = {
     'Your account and security',
   'help.article.getting-started.next.account.description':
     'Set your language and theme, manage how you sign in and see your workspace.',
+  'help.article.keyboard-shortcuts.title': 'Keyboard shortcuts',
+  'help.article.keyboard-shortcuts.summary':
+    'The keys that work when you write in a conversation, move things in the planner, and use the map and its lists.',
+  'help.article.keyboard-shortcuts.intro':
+    'These are all the keyboard shortcuts the product has. None of them works everywhere: each applies only where it is described.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Writing in a conversation',
+  'help.article.keyboard-shortcuts.conv.body':
+    'In the message box of a conversation, on a device with a mouse or trackpad:',
+  'help.article.keyboard-shortcuts.conv.send': 'Sends the message.',
+  'help.article.keyboard-shortcuts.conv.line': 'Adds a new line.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Cancels while you are editing a message or replying to one.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'On a touchscreen, Enter adds a line. Use the send button to send.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Moving things in the planner',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Every stop, note and transport on a day has a reorder handle. With a handle focused:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Picks up the item and, while it is held, drops it on the day it is over. Enter does the same.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Moves the held item up and down the itinerary and across days.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Puts the held item back where it was.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'When nothing is held, first stops placing a pin on the map, then clears the selection.',
+  'help.article.keyboard-shortcuts.map.heading': 'The map and its lists',
+  'help.article.keyboard-shortcuts.map.list':
+    'In the atlas, the list of countries is a single stop for Tab. With a country in the list focused:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Moves up and down the list, one country at a time.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Moves five countries up. Page Down moves five down.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Goes to the first country. End goes to the last.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Typing the start of a country’s name jumps to it.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'The category filter above a map and the map’s controls are toolbars. With a button in one focused:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Moves between the buttons: along the filter, or up and down the controls.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Goes to the first button. End goes to the last.',
+  'help.article.getting-started.next.shortcuts.label': 'Keyboard shortcuts',
+  'help.article.getting-started.next.shortcuts.description':
+    'See which keys write, move and browse for you.',
 } as const satisfies NamespaceMessages
 
 export default messages

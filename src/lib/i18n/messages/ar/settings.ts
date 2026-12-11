@@ -1228,6 +1228,51 @@ const messages = {
   'help.article.getting-started.next.account.label': 'حسابك وأمانه',
   'help.article.getting-started.next.account.description':
     'اضبط اللغة والسمة، وأدِر طريقة دخولك، واطّلع على مساحة عملك.',
+  'help.article.keyboard-shortcuts.title': 'اختصارات لوحة المفاتيح',
+  'help.article.keyboard-shortcuts.summary':
+    'المفاتيح التي تعمل عند الكتابة في محادثة، ونقل العناصر في المخطِّط، واستخدام الخريطة وقوائمها.',
+  'help.article.keyboard-shortcuts.intro':
+    'هذه كل اختصارات لوحة المفاتيح في المنتج. لا يعمل أي منها في كل مكان: كل اختصار ينطبق فقط حيث وُصف.',
+  'help.article.keyboard-shortcuts.conv.heading': 'الكتابة في محادثة',
+  'help.article.keyboard-shortcuts.conv.body':
+    'في مربع الرسالة في محادثة، على جهاز بفأرة أو لوحة لمس:',
+  'help.article.keyboard-shortcuts.conv.send': 'يرسل الرسالة.',
+  'help.article.keyboard-shortcuts.conv.line': 'يضيف سطرًا جديدًا.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'يلغي أثناء تعديل رسالة أو الرد على رسالة.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'على شاشة اللمس يضيف Enter سطرًا. استخدم زر الإرسال للإرسال.',
+  'help.article.keyboard-shortcuts.planner.heading': 'نقل العناصر في المخطِّط',
+  'help.article.keyboard-shortcuts.planner.body':
+    'لكل محطة وملاحظة ووسيلة نقل في يوم مقبض لإعادة الترتيب. عندما يكون المقبض في التركيز:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'يلتقط العنصر، وما دام ممسوكًا يُسقطه على اليوم الذي يقع فوقه. يفعل Enter الشيء نفسه.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'ينقل العنصر الممسوك للأعلى وللأسفل في خط السير وبين الأيام.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'يعيد العنصر الممسوك إلى مكانه.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'عندما لا يُمسك شيء، يوقف أولًا وضع دبوس على الخريطة، ثم يمسح التحديد.',
+  'help.article.keyboard-shortcuts.map.heading': 'الخريطة وقوائمها',
+  'help.article.keyboard-shortcuts.map.list':
+    'في الأطلس، قائمة الدول محطة واحدة لمفتاح Tab. عندما تكون دولة من القائمة في التركيز:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'يتحرك لأعلى ولأسفل في القائمة، دولة واحدة في كل مرة.',
+  'help.article.keyboard-shortcuts.map.page':
+    'يصعد خمس دول. يهبط Page Down خمسًا.',
+  'help.article.keyboard-shortcuts.map.home':
+    'ينتقل إلى أول دولة. وينتقل End إلى الأخيرة.',
+  'help.article.keyboard-shortcuts.map.type':
+    'كتابة بداية اسم دولة تنتقل إليها.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'مرشح الفئات فوق الخريطة وعناصر تحكم الخريطة هي أشرطة أدوات. عندما يكون زر في أحدها في التركيز:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'ينتقل بين الأزرار: على امتداد المرشح، أو لأعلى ولأسفل بين عناصر التحكم.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'ينتقل إلى الزر الأول. وينتقل End إلى الأخير.',
+  'help.article.getting-started.next.shortcuts.label': 'اختصارات لوحة المفاتيح',
+  'help.article.getting-started.next.shortcuts.description':
+    'اعرف أي المفاتيح تكتب وتنقل وتتصفح نيابةً عنك.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

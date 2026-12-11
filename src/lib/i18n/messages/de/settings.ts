@@ -1270,6 +1270,52 @@ const messages = {
     'Dein Konto und die Sicherheit',
   'help.article.getting-started.next.account.description':
     'Sprache und Design einstellen, die Anmeldung verwalten und den Arbeitsbereich ansehen.',
+  'help.article.keyboard-shortcuts.title': 'Tastenkürzel',
+  'help.article.keyboard-shortcuts.summary':
+    'Die Tasten, die beim Schreiben in einer Unterhaltung, beim Verschieben im Planer sowie auf der Karte und in ihren Listen funktionieren.',
+  'help.article.keyboard-shortcuts.intro':
+    'Das sind alle Tastenkürzel des Produkts. Keines gilt überall: Jedes wirkt nur dort, wo es beschrieben ist.',
+  'help.article.keyboard-shortcuts.conv.heading':
+    'In einer Unterhaltung schreiben',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Im Nachrichtenfeld einer Unterhaltung, auf einem Gerät mit Maus oder Trackpad:',
+  'help.article.keyboard-shortcuts.conv.send': 'Sendet die Nachricht.',
+  'help.article.keyboard-shortcuts.conv.line': 'Fügt eine neue Zeile ein.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Bricht ab, solange du eine Nachricht bearbeitest oder auf eine antwortest.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Auf einem Touchscreen fügt Enter eine Zeile ein. Zum Senden nutzt du die Senden-Schaltfläche.',
+  'help.article.keyboard-shortcuts.planner.heading': 'Im Planer verschieben',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Jeder Halt, jede Notiz und jeder Transport eines Tages hat einen Griff zum Umsortieren. Mit fokussiertem Griff:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Hebt das Element an und legt es, solange es gehalten wird, auf dem Tag ab, über dem es steht. Enter macht dasselbe.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Bewegt das gehaltene Element in der Route nach oben und unten und über Tage hinweg.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Legt das gehaltene Element wieder dorthin, wo es war.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Wenn nichts gehalten wird, beendet es zuerst das Setzen einer Markierung auf der Karte und hebt dann die Auswahl auf.',
+  'help.article.keyboard-shortcuts.map.heading': 'Die Karte und ihre Listen',
+  'help.article.keyboard-shortcuts.map.list':
+    'Im Atlas ist die Länderliste ein einziger Halt für die Tab-Taste. Mit einem fokussierten Land in der Liste:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Geht in der Liste nach oben und unten, ein Land nach dem anderen.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Geht fünf Länder nach oben. Page Down geht fünf nach unten.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Geht zum ersten Land. End geht zum letzten.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Wer den Anfang eines Ländernamens tippt, springt zu diesem Land.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Der Kategoriefilter über einer Karte und die Steuerelemente der Karte sind Werkzeugleisten. Mit einer fokussierten Schaltfläche darin:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Wechselt zwischen den Schaltflächen: entlang des Filters oder nach oben und unten durch die Steuerelemente.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Geht zur ersten Schaltfläche. End geht zur letzten.',
+  'help.article.getting-started.next.shortcuts.label': 'Tastenkürzel',
+  'help.article.getting-started.next.shortcuts.description':
+    'Sieh, welche Tasten für dich schreiben, verschieben und durchblättern.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

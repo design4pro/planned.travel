@@ -1253,6 +1253,52 @@ const messages = {
   'help.article.getting-started.next.account.label': 'Váš účet a zabezpečení',
   'help.article.getting-started.next.account.description':
     'Nastavte jazyk a motiv, spravujte přihlašování a prohlédněte si svůj prostor.',
+  'help.article.keyboard-shortcuts.title': 'Klávesové zkratky',
+  'help.article.keyboard-shortcuts.summary':
+    'Klávesy, které fungují při psaní v konverzaci, přesouvání položek v plánovači a práci s mapou a jejími seznamy.',
+  'help.article.keyboard-shortcuts.intro':
+    'Toto jsou všechny klávesové zkratky produktu. Žádná nefunguje všude: každá platí jen tam, kde je popsána.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Psaní v konverzaci',
+  'help.article.keyboard-shortcuts.conv.body':
+    'V poli zprávy v konverzaci, na zařízení s myší nebo touchpadem:',
+  'help.article.keyboard-shortcuts.conv.send': 'Odešle zprávu.',
+  'help.article.keyboard-shortcuts.conv.line': 'Přidá nový řádek.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Zruší úpravu zprávy nebo odpověď na ni.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Na dotykové obrazovce Enter přidá řádek. K odeslání použijte tlačítko odeslat.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Přesouvání položek v plánovači',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Každá zastávka, poznámka a doprava v dni má úchyt pro změnu pořadí. S úchytem v zaměření:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Zvedne položku a po dobu, kdy je držena, ji upustí na dni, nad kterým je. Enter dělá totéž.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Posouvá drženou položku nahoru a dolů po itineráři a mezi dny.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Vrátí drženou položku tam, kde byla.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Když se nic nedrží, nejprve přestane umisťovat špendlík na mapě a poté zruší výběr.',
+  'help.article.keyboard-shortcuts.map.heading': 'Mapa a její seznamy',
+  'help.article.keyboard-shortcuts.map.list':
+    'V atlasu je seznam zemí jedinou zastávkou pro klávesu Tab. Se zemí v seznamu v zaměření:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Pohybuje se po seznamu nahoru a dolů, po jedné zemi.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Posune o pět zemí nahoru. Page Down posune o pět dolů.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Přejde na první zemi. End přejde na poslední.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Napsání začátku názvu země na ni skočí.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Filtr kategorií nad mapou a ovládací prvky mapy jsou panely nástrojů. S tlačítkem v jednom z nich v zaměření:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Přesouvá mezi tlačítky: podél filtru nebo nahoru a dolů po ovládacích prvcích.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Přejde na první tlačítko. End přejde na poslední.',
+  'help.article.getting-started.next.shortcuts.label': 'Klávesové zkratky',
+  'help.article.getting-started.next.shortcuts.description':
+    'Podívejte se, které klávesy za vás píší, přesouvají a procházejí.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
