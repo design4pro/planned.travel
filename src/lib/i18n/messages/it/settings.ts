@@ -1265,6 +1265,54 @@ const messages = {
     'Il tuo account e la sicurezza',
   'help.article.getting-started.next.account.description':
     'Imposta lingua e tema, gestisci l’accesso e guarda il tuo spazio di lavoro.',
+  'help.article.keyboard-shortcuts.title': 'Scorciatoie da tastiera',
+  'help.article.keyboard-shortcuts.summary':
+    'I tasti che funzionano quando scrivi in una conversazione, sposti elementi nel planner e usi la mappa e le sue liste.',
+  'help.article.keyboard-shortcuts.intro':
+    'Queste sono tutte le scorciatoie da tastiera del prodotto. Nessuna funziona ovunque: ognuna vale solo dove è descritta.',
+  'help.article.keyboard-shortcuts.conv.heading':
+    'Scrivere in una conversazione',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Nella casella del messaggio di una conversazione, su un dispositivo con mouse o trackpad:',
+  'help.article.keyboard-shortcuts.conv.send': 'Invia il messaggio.',
+  'help.article.keyboard-shortcuts.conv.line': 'Aggiunge una nuova riga.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Annulla mentre modifichi un messaggio o rispondi a uno.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Su un touchscreen Invio aggiunge una riga. Usa il pulsante di invio per inviare.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Spostare elementi nel planner',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Ogni tappa, nota e trasporto di un giorno ha una maniglia di riordino. Con una maniglia a fuoco:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Solleva l’elemento e, finché è tenuto, lo rilascia sul giorno su cui si trova. Invio fa lo stesso.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Sposta l’elemento tenuto su e giù per l’itinerario e tra i giorni.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Rimette l’elemento tenuto dove si trovava.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Quando non si tiene nulla, prima smette di posizionare uno spillo sulla mappa, poi cancella la selezione.',
+  'help.article.keyboard-shortcuts.map.heading': 'La mappa e le sue liste',
+  'help.article.keyboard-shortcuts.map.list':
+    'Nell’atlante, la lista dei paesi è un’unica sosta per il tasto Tab. Con un paese della lista a fuoco:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Si sposta su e giù per la lista, un paese alla volta.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Sale di cinque paesi. Page Down scende di cinque.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Va al primo paese. End va all’ultimo.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Digitare l’inizio del nome di un paese porta a quel paese.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Il filtro per categorie sopra una mappa e i controlli della mappa sono barre degli strumenti. Con un pulsante di una di esse a fuoco:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Si sposta tra i pulsanti: lungo il filtro, oppure su e giù tra i controlli.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Va al primo pulsante. End va all’ultimo.',
+  'help.article.getting-started.next.shortcuts.label':
+    'Scorciatoie da tastiera',
+  'help.article.getting-started.next.shortcuts.description':
+    'Scopri quali tasti scrivono, spostano e scorrono per te.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

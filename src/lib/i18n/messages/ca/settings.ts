@@ -1269,6 +1269,52 @@ const messages = {
     'El teu compte i la seguretat',
   'help.article.getting-started.next.account.description':
     'Ajusta l’idioma i el tema, gestiona com entres i consulta el teu espai de treball.',
+  'help.article.keyboard-shortcuts.title': 'Dreceres de teclat',
+  'help.article.keyboard-shortcuts.summary':
+    'Les tecles que funcionen quan escrius en una conversa, mous coses al planificador i fas servir el mapa i les seves llistes.',
+  'help.article.keyboard-shortcuts.intro':
+    'Aquestes són totes les dreceres de teclat del producte. Cap no funciona a tot arreu: cadascuna només s’aplica allà on es descriu.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Escriure en una conversa',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Al quadre de missatge d’una conversa, en un dispositiu amb ratolí o trackpad:',
+  'help.article.keyboard-shortcuts.conv.send': 'Envia el missatge.',
+  'help.article.keyboard-shortcuts.conv.line': 'Afegeix una línia nova.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Cancel·la mentre edites un missatge o en respons un.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'En una pantalla tàctil, Retorn afegeix una línia. Fes servir el botó d’enviar per enviar.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Moure coses al planificador',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Cada parada, nota i transport d’un dia té una nansa per reordenar. Amb una nansa enfocada:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Recull l’element i, mentre el tens agafat, el deixa al dia sobre el qual és. Retorn fa el mateix.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Mou l’element agafat amunt i avall de l’itinerari i entre dies.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Torna l’element agafat on era.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Quan no hi ha res agafat, primer deixa de col·locar una xinxeta al mapa i després neteja la selecció.',
+  'help.article.keyboard-shortcuts.map.heading': 'El mapa i les seves llistes',
+  'help.article.keyboard-shortcuts.map.list':
+    'A l’atles, la llista de països és una sola parada per a la tecla Tab. Amb un país de la llista enfocat:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Puja i baixa per la llista, un país cada cop.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Puja cinc països. Page Down en baixa cinc.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Va al primer país. End va a l’últim.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Escriure el començament del nom d’un país hi salta.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'El filtre de categories sobre un mapa i els controls del mapa són barres d’eines. Amb un botó d’una d’elles enfocat:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Es mou entre els botons: al llarg del filtre, o amunt i avall pels controls.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Va al primer botó. End va a l’últim.',
+  'help.article.getting-started.next.shortcuts.label': 'Dreceres de teclat',
+  'help.article.getting-started.next.shortcuts.description':
+    'Mira quines tecles escriuen, mouen i recorren per tu.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

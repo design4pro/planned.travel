@@ -1232,6 +1232,52 @@ const messages = {
   'help.article.getting-started.next.account.label': 'Akun dan keamanan Anda',
   'help.article.getting-started.next.account.description':
     'Atur bahasa dan tema, kelola cara masuk, dan lihat ruang kerja Anda.',
+  'help.article.keyboard-shortcuts.title': 'Pintasan keyboard',
+  'help.article.keyboard-shortcuts.summary':
+    'Tombol yang berfungsi saat Anda menulis di percakapan, memindahkan item di perencana, serta memakai peta dan daftarnya.',
+  'help.article.keyboard-shortcuts.intro':
+    'Inilah semua pintasan keyboard produk ini. Tidak ada yang berlaku di mana-mana: masing-masing hanya berlaku di tempat yang dijelaskan.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Menulis di percakapan',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Di kotak pesan percakapan, pada perangkat dengan mouse atau trackpad:',
+  'help.article.keyboard-shortcuts.conv.send': 'Mengirim pesan.',
+  'help.article.keyboard-shortcuts.conv.line': 'Menambahkan baris baru.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Membatalkan saat Anda mengedit pesan atau membalas pesan.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Di layar sentuh, Enter menambahkan baris. Gunakan tombol kirim untuk mengirim.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Memindahkan item di perencana',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Setiap pemberhentian, catatan, dan transportasi pada satu hari punya gagang pengurut ulang. Dengan gagang terfokus:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Mengangkat item dan, selama dipegang, menjatuhkannya di hari tempat item berada. Enter melakukan hal yang sama.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Memindahkan item yang dipegang naik dan turun di itinerari dan antarhari.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Mengembalikan item yang dipegang ke tempat semula.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Saat tidak ada yang dipegang, pertama menghentikan penempatan pin di peta, lalu menghapus pilihan.',
+  'help.article.keyboard-shortcuts.map.heading': 'Peta dan daftarnya',
+  'help.article.keyboard-shortcuts.map.list':
+    'Di atlas, daftar negara adalah satu perhentian untuk tombol Tab. Dengan sebuah negara di daftar terfokus:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Bergerak naik dan turun di daftar, satu negara setiap kali.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Naik lima negara. Page Down turun lima.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Ke negara pertama. End ke negara terakhir.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Mengetik awal nama negara melompat ke negara itu.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Filter kategori di atas peta dan kontrol peta adalah bilah alat. Dengan sebuah tombol di salah satunya terfokus:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Berpindah antartombol: sepanjang filter, atau naik dan turun di kontrol.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Ke tombol pertama. End ke tombol terakhir.',
+  'help.article.getting-started.next.shortcuts.label': 'Pintasan keyboard',
+  'help.article.getting-started.next.shortcuts.description':
+    'Lihat tombol mana yang menulis, memindahkan, dan menelusuri untuk Anda.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

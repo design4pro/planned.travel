@@ -1230,6 +1230,52 @@ const messages = {
     'Tài khoản và bảo mật của bạn',
   'help.article.getting-started.next.account.description':
     'Đặt ngôn ngữ và giao diện, quản lý cách đăng nhập và xem không gian làm việc.',
+  'help.article.keyboard-shortcuts.title': 'Phím tắt',
+  'help.article.keyboard-shortcuts.summary':
+    'Các phím hoạt động khi bạn viết trong cuộc trò chuyện, di chuyển mục trong trình lập kế hoạch, và dùng bản đồ cùng các danh sách của nó.',
+  'help.article.keyboard-shortcuts.intro':
+    'Đây là toàn bộ phím tắt của sản phẩm. Không phím nào hoạt động ở mọi nơi: mỗi phím chỉ áp dụng ở nơi được mô tả.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Viết trong cuộc trò chuyện',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Trong ô tin nhắn của một cuộc trò chuyện, trên thiết bị có chuột hoặc bàn di chuột:',
+  'help.article.keyboard-shortcuts.conv.send': 'Gửi tin nhắn.',
+  'help.article.keyboard-shortcuts.conv.line': 'Thêm một dòng mới.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Hủy khi bạn đang sửa một tin nhắn hoặc trả lời một tin nhắn.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Trên màn hình cảm ứng, Enter thêm một dòng. Hãy dùng nút gửi để gửi.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Di chuyển mục trong trình lập kế hoạch',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Mỗi điểm dừng, ghi chú và phương tiện di chuyển trong một ngày đều có tay nắm để sắp xếp lại. Khi một tay nắm đang được tiêu điểm:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Nhấc mục lên và, khi đang giữ, thả nó vào ngày mà nó đang nằm trên. Enter cũng làm vậy.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Di chuyển mục đang giữ lên xuống trong hành trình và giữa các ngày.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Đặt mục đang giữ về chỗ cũ.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Khi không giữ gì, trước tiên dừng việc đặt ghim trên bản đồ, rồi bỏ chọn.',
+  'help.article.keyboard-shortcuts.map.heading': 'Bản đồ và các danh sách',
+  'help.article.keyboard-shortcuts.map.list':
+    'Trong atlas, danh sách quốc gia là một điểm dừng duy nhất cho phím Tab. Khi một quốc gia trong danh sách đang được tiêu điểm:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Di chuyển lên xuống trong danh sách, mỗi lần một quốc gia.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Lên năm quốc gia. Page Down xuống năm quốc gia.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Đến quốc gia đầu tiên. End đến quốc gia cuối cùng.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Gõ phần đầu tên một quốc gia sẽ nhảy đến quốc gia đó.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Bộ lọc danh mục phía trên bản đồ và các nút điều khiển bản đồ là thanh công cụ. Khi một nút trong đó đang được tiêu điểm:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Di chuyển giữa các nút: dọc theo bộ lọc, hoặc lên xuống trong các nút điều khiển.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Đến nút đầu tiên. End đến nút cuối cùng.',
+  'help.article.getting-started.next.shortcuts.label': 'Phím tắt',
+  'help.article.getting-started.next.shortcuts.description':
+    'Xem những phím nào viết, di chuyển và duyệt thay bạn.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

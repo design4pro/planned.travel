@@ -1247,6 +1247,52 @@ const messages = {
   'help.article.getting-started.next.account.label': 'A fiókod és a biztonság',
   'help.article.getting-started.next.account.description':
     'Állítsd be a nyelvet és a témát, kezeld a bejelentkezést, és nézd meg a munkaterületed.',
+  'help.article.keyboard-shortcuts.title': 'Billentyűparancsok',
+  'help.article.keyboard-shortcuts.summary':
+    'A billentyűk, amelyek beszélgetésben íráskor, a tervező elemeinek mozgatásakor, valamint a térkép és listái használatakor működnek.',
+  'help.article.keyboard-shortcuts.intro':
+    'Ez a termék összes billentyűparancsa. Egyik sem működik mindenhol: mindegyik csak ott érvényes, ahol le van írva.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Írás egy beszélgetésben',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Egy beszélgetés üzenetmezőjében, egérrel vagy érintőpaddal rendelkező eszközön:',
+  'help.article.keyboard-shortcuts.conv.send': 'Elküldi az üzenetet.',
+  'help.article.keyboard-shortcuts.conv.line': 'Új sort ad hozzá.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Megszakítja az üzenet szerkesztését vagy a válaszadást.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Érintőképernyőn az Enter új sort ad hozzá. Küldéshez használd a küldés gombot.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Elemek mozgatása a tervezőben',
+  'help.article.keyboard-shortcuts.planner.body':
+    'A nap minden megállójának, jegyzetének és szállításának van egy átrendezési fogantyúja. Fókuszban lévő fogantyúval:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Felveszi az elemet, és amíg fogod, arra a napra ejti le, amely fölött van. Az Enter ugyanezt teszi.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'A fogott elemet az útitervben fel és le, valamint napok között mozgatja.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'A fogott elemet visszateszi oda, ahol volt.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Ha semmi sincs fogva, előbb abbahagyja a térképi tű elhelyezését, majd törli a kijelölést.',
+  'help.article.keyboard-shortcuts.map.heading': 'A térkép és listái',
+  'help.article.keyboard-shortcuts.map.list':
+    'Az atlaszban az országlista egyetlen állomás a Tab billentyűnek. Ha a lista egy országa van fókuszban:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Fel és le lép a listában, egyszerre egy országot.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Öt országgal feljebb lép. A Page Down öttel lejjebb.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Az első országra lép. Az End az utolsóra.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Egy ország nevének elejét begépelve odaugrik.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'A térkép feletti kategóriaszűrő és a térkép vezérlői eszköztárak. Ha az egyikben egy gomb van fókuszban:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Gombok között lép: a szűrő mentén, vagy fel és le a vezérlőkön.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Az első gombra lép. Az End az utolsóra.',
+  'help.article.getting-started.next.shortcuts.label': 'Billentyűparancsok',
+  'help.article.getting-started.next.shortcuts.description':
+    'Nézd meg, mely billentyűk írnak, mozgatnak és lapoznak helyetted.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

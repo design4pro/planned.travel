@@ -1076,6 +1076,49 @@ const messages = {
   'help.article.getting-started.next.account.label': '你的帳號與安全性',
   'help.article.getting-started.next.account.description':
     '設定語言和主題，管理登入方式，查看你的工作區。',
+  'help.article.keyboard-shortcuts.title': '鍵盤快速鍵',
+  'help.article.keyboard-shortcuts.summary':
+    '在對話中輸入、在規劃器裡移動項目、使用地圖及其清單時可用的按鍵。',
+  'help.article.keyboard-shortcuts.intro':
+    '這些就是產品的全部鍵盤快速鍵。沒有哪個在所有地方都有效：每個只在所描述的位置作用。',
+  'help.article.keyboard-shortcuts.conv.heading': '在對話中輸入',
+  'help.article.keyboard-shortcuts.conv.body':
+    '在有滑鼠或觸控板的裝置上，位於對話的訊息框中時：',
+  'help.article.keyboard-shortcuts.conv.send': '傳送訊息。',
+  'help.article.keyboard-shortcuts.conv.line': '換行。',
+  'help.article.keyboard-shortcuts.conv.cancel': '在編輯訊息或回覆訊息時取消。',
+  'help.article.keyboard-shortcuts.conv.touch':
+    '在觸控螢幕上，Enter 會換行。請使用傳送按鈕傳送。',
+  'help.article.keyboard-shortcuts.planner.heading': '在規劃器裡移動項目',
+  'help.article.keyboard-shortcuts.planner.body':
+    '某一天的每個停留點、備註和交通都有一個排序控點。當控點取得焦點時：',
+  'help.article.keyboard-shortcuts.planner.lift':
+    '拿起項目，並在拿著時把它放到它所在的那一天。Enter 的作用相同。',
+  'help.article.keyboard-shortcuts.planner.move':
+    '在行程中上下移動，或在各天之間移動所拿的項目。',
+  'help.article.keyboard-shortcuts.planner.putback': '把所拿的項目放回原處。',
+  'help.article.keyboard-shortcuts.planner.escape':
+    '沒有拿著任何東西時，先停止在地圖上放置圖釘，再清除選取。',
+  'help.article.keyboard-shortcuts.map.heading': '地圖及其清單',
+  'help.article.keyboard-shortcuts.map.list':
+    '在地圖集中，國家清單只佔一個 Tab 停靠位。當清單中的某個國家取得焦點時：',
+  'help.article.keyboard-shortcuts.map.arrows':
+    '在清單中上下移動，每次一個國家。',
+  'help.article.keyboard-shortcuts.map.page':
+    '向上移動五個國家。Page Down 向下移動五個。',
+  'help.article.keyboard-shortcuts.map.home':
+    '前往第一個國家。End 前往最後一個。',
+  'help.article.keyboard-shortcuts.map.type':
+    '輸入國家名稱的開頭即可跳到該國家。',
+  'help.article.keyboard-shortcuts.map.bars':
+    '地圖上方的類別篩選和地圖的控制項都是工具列。當其中某個按鈕取得焦點時：',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    '在按鈕之間移動：沿著篩選列，或在控制項中上下移動。',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    '前往第一個按鈕。End 前往最後一個。',
+  'help.article.getting-started.next.shortcuts.label': '鍵盤快速鍵',
+  'help.article.getting-started.next.shortcuts.description':
+    '了解哪些按鍵可以替你輸入、移動和瀏覽。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

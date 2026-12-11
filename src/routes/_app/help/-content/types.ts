@@ -15,6 +15,7 @@ export type HelpSlug =
   | 'packing-lists'
   | 'sharing-a-trip'
   | 'your-account-and-security'
+  | 'keyboard-shortcuts'
 
 /** Param-free screens an article may point at. */
 export type HelpRoute = '/trips' | '/settings'

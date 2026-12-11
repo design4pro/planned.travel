@@ -1240,6 +1240,52 @@ const messages = {
     'Ditt konto och säkerheten',
   'help.article.getting-started.next.account.description':
     'Ställ in språk och tema, hantera inloggningen och se din arbetsyta.',
+  'help.article.keyboard-shortcuts.title': 'Kortkommandon',
+  'help.article.keyboard-shortcuts.summary':
+    'Tangenterna som fungerar när du skriver i en konversation, flyttar saker i planeraren och använder kartan och dess listor.',
+  'help.article.keyboard-shortcuts.intro':
+    'Det här är alla produktens kortkommandon. Inget fungerar överallt: varje kommando gäller bara där det beskrivs.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Skriva i en konversation',
+  'help.article.keyboard-shortcuts.conv.body':
+    'I meddelanderutan i en konversation, på en enhet med mus eller styrplatta:',
+  'help.article.keyboard-shortcuts.conv.send': 'Skickar meddelandet.',
+  'help.article.keyboard-shortcuts.conv.line': 'Lägger till en ny rad.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Avbryter medan du redigerar ett meddelande eller svarar på ett.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'På en pekskärm lägger Enter till en rad. Använd skicka-knappen för att skicka.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Flytta saker i planeraren',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Varje stopp, anteckning och transport under en dag har ett handtag för omordning. Med ett handtag i fokus:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Lyfter objektet och släpper det, så länge det hålls, på den dag det är över. Enter gör samma sak.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Flyttar det hållna objektet uppåt och nedåt i resplanen och mellan dagar.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Lägger tillbaka det hållna objektet där det var.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'När inget hålls slutar det först placera en nål på kartan och rensar sedan markeringen.',
+  'help.article.keyboard-shortcuts.map.heading': 'Kartan och dess listor',
+  'help.article.keyboard-shortcuts.map.list':
+    'I atlasen är landlistan ett enda stopp för Tab-tangenten. Med ett land i listan i fokus:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Går uppåt och nedåt i listan, ett land i taget.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Går fem länder uppåt. Page Down går fem nedåt.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Går till det första landet. End går till det sista.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Att skriva början av ett lands namn hoppar till det.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Kategorifiltret ovanför en karta och kartans kontroller är verktygsfält. Med en knapp i ett av dem i fokus:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Flyttar mellan knapparna: längs filtret eller uppåt och nedåt bland kontrollerna.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Går till den första knappen. End går till den sista.',
+  'help.article.getting-started.next.shortcuts.label': 'Kortkommandon',
+  'help.article.getting-started.next.shortcuts.description':
+    'Se vilka tangenter som skriver, flyttar och bläddrar åt dig.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1276,6 +1276,52 @@ const messages = {
     'Ваш аккаунт и безопасность',
   'help.article.getting-started.next.account.description':
     'Настройте язык и тему, управляйте входом и посмотрите своё пространство.',
+  'help.article.keyboard-shortcuts.title': 'Сочетания клавиш',
+  'help.article.keyboard-shortcuts.summary':
+    'Клавиши, которые работают, когда вы пишете в беседе, переносите элементы в планировщике и пользуетесь картой и её списками.',
+  'help.article.keyboard-shortcuts.intro':
+    'Это все сочетания клавиш продукта. Ни одно не работает везде: каждое действует только там, где описано.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Письмо в беседе',
+  'help.article.keyboard-shortcuts.conv.body':
+    'В поле сообщения беседы, на устройстве с мышью или трекпадом:',
+  'help.article.keyboard-shortcuts.conv.send': 'Отправляет сообщение.',
+  'help.article.keyboard-shortcuts.conv.line': 'Добавляет новую строку.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Отменяет, пока вы редактируете сообщение или отвечаете на него.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'На сенсорном экране Enter добавляет строку. Чтобы отправить, нажмите кнопку отправки.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Перенос элементов в планировщике',
+  'help.article.keyboard-shortcuts.planner.body':
+    'У каждой остановки, заметки и перевозки в дне есть ручка перестановки. Когда ручка в фокусе:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Берёт элемент и, пока он удерживается, опускает его на день, над которым он находится. Enter делает то же самое.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Перемещает удерживаемый элемент вверх и вниз по маршруту и между днями.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Возвращает удерживаемый элемент на прежнее место.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Когда ничего не удерживается, сначала прекращает установку метки на карте, затем снимает выделение.',
+  'help.article.keyboard-shortcuts.map.heading': 'Карта и её списки',
+  'help.article.keyboard-shortcuts.map.list':
+    'В атласе список стран — одна остановка для клавиши Tab. Когда в фокусе страна из списка:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Идёт вверх и вниз по списку, по одной стране.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Поднимается на пять стран. Page Down опускается на пять.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Переходит к первой стране. End — к последней.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Ввод начала названия страны переходит к ней.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Фильтр категорий над картой и элементы управления картой — это панели инструментов. Когда в фокусе кнопка в одной из них:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Переходит между кнопками: вдоль фильтра или вверх и вниз по элементам управления.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Переходит к первой кнопке. End — к последней.',
+  'help.article.getting-started.next.shortcuts.label': 'Сочетания клавиш',
+  'help.article.getting-started.next.shortcuts.description':
+    'Узнайте, какие клавиши пишут, переносят и листают за вас.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

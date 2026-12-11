@@ -1261,6 +1261,52 @@ const messages = {
     'Je account en beveiliging',
   'help.article.getting-started.next.account.description':
     'Stel taal en thema in, beheer hoe je inlogt en bekijk je werkruimte.',
+  'help.article.keyboard-shortcuts.title': 'Sneltoetsen',
+  'help.article.keyboard-shortcuts.summary':
+    'De toetsen die werken als je in een gesprek schrijft, dingen verplaatst in de planner en de kaart en de lijsten gebruikt.',
+  'help.article.keyboard-shortcuts.intro':
+    'Dit zijn alle sneltoetsen van het product. Geen enkele werkt overal: elke geldt alleen waar die beschreven staat.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Schrijven in een gesprek',
+  'help.article.keyboard-shortcuts.conv.body':
+    'In het berichtvak van een gesprek, op een apparaat met muis of trackpad:',
+  'help.article.keyboard-shortcuts.conv.send': 'Verstuurt het bericht.',
+  'help.article.keyboard-shortcuts.conv.line': 'Voegt een nieuwe regel toe.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Annuleert terwijl je een bericht bewerkt of erop antwoordt.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Op een touchscreen voegt Enter een regel toe. Gebruik de verzendknop om te versturen.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Dingen verplaatsen in de planner',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Elke stop, notitie en transportregel van een dag heeft een greep om te herschikken. Met een greep in focus:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Pakt het item op en laat het, zolang je het vasthoudt, vallen op de dag waarboven het hangt. Enter doet hetzelfde.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Verplaatst het vastgehouden item omhoog en omlaag in de route en over dagen heen.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Zet het vastgehouden item terug waar het was.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Als er niets wordt vastgehouden, stopt eerst het plaatsen van een speld op de kaart en wist daarna de selectie.',
+  'help.article.keyboard-shortcuts.map.heading': 'De kaart en de lijsten',
+  'help.article.keyboard-shortcuts.map.list':
+    'In de atlas is de lijst met landen één stop voor de Tab-toets. Met een land in de lijst in focus:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Gaat omhoog en omlaag door de lijst, één land per keer.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Gaat vijf landen omhoog. Page Down gaat er vijf omlaag.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Gaat naar het eerste land. End gaat naar het laatste.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Het begin van een landnaam typen springt naar dat land.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Het categoriefilter boven een kaart en de bediening van de kaart zijn werkbalken. Met een knop daarin in focus:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Gaat tussen de knoppen: langs het filter, of omhoog en omlaag door de bediening.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Gaat naar de eerste knop. End gaat naar de laatste.',
+  'help.article.getting-started.next.shortcuts.label': 'Sneltoetsen',
+  'help.article.getting-started.next.shortcuts.description':
+    'Zie welke toetsen voor je schrijven, verplaatsen en bladeren.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

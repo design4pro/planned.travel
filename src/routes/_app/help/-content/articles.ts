@@ -135,6 +135,13 @@ export const ARTICLES: ReadonlyArray<HelpArticle> = [
       },
       {
         kind: 'link',
+        to: { article: 'keyboard-shortcuts' },
+        label: 'settings.help.article.getting-started.next.shortcuts.label',
+        description:
+          'settings.help.article.getting-started.next.shortcuts.description',
+      },
+      {
+        kind: 'link',
         to: '/trips',
         label: 'settings.help.article.getting-started.next.trips.label',
         description:
@@ -691,6 +698,119 @@ export const ARTICLES: ReadonlyArray<HelpArticle> = [
         title:
           'settings.help.article.your-account-and-security.workspace.owner.title',
         text: 'settings.help.article.your-account-and-security.workspace.owner.body',
+      },
+    ],
+  },
+  {
+    slug: 'keyboard-shortcuts',
+    title: 'settings.help.article.keyboard-shortcuts.title',
+    summary: 'settings.help.article.keyboard-shortcuts.summary',
+    blocks: [
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.keyboard-shortcuts.intro',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.keyboard-shortcuts.conv.heading',
+        anchor: 'writing-in-a-conversation',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.keyboard-shortcuts.conv.body',
+      },
+      {
+        kind: 'shortcut',
+        keys: ['Enter'],
+        description: 'settings.help.article.keyboard-shortcuts.conv.send',
+      },
+      {
+        kind: 'shortcut',
+        keys: ['Shift', 'Enter'],
+        description: 'settings.help.article.keyboard-shortcuts.conv.line',
+      },
+      {
+        kind: 'shortcut',
+        keys: ['Esc'],
+        description: 'settings.help.article.keyboard-shortcuts.conv.cancel',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.keyboard-shortcuts.conv.touch',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.keyboard-shortcuts.planner.heading',
+        anchor: 'moving-things-in-the-planner',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.keyboard-shortcuts.planner.body',
+      },
+      {
+        kind: 'shortcut',
+        keys: ['Space'],
+        description: 'settings.help.article.keyboard-shortcuts.planner.lift',
+      },
+      {
+        kind: 'shortcut',
+        keys: ['Arrow keys'],
+        description: 'settings.help.article.keyboard-shortcuts.planner.move',
+      },
+      {
+        kind: 'shortcut',
+        keys: ['Esc'],
+        description: 'settings.help.article.keyboard-shortcuts.planner.putback',
+      },
+      {
+        kind: 'shortcut',
+        keys: ['Esc'],
+        description: 'settings.help.article.keyboard-shortcuts.planner.escape',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.keyboard-shortcuts.map.heading',
+        anchor: 'the-map-and-its-lists',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.keyboard-shortcuts.map.list',
+      },
+      {
+        kind: 'shortcut',
+        keys: ['Arrow keys'],
+        description: 'settings.help.article.keyboard-shortcuts.map.arrows',
+      },
+      {
+        kind: 'shortcut',
+        keys: ['Page Up'],
+        description: 'settings.help.article.keyboard-shortcuts.map.page',
+      },
+      {
+        kind: 'shortcut',
+        keys: ['Home'],
+        description: 'settings.help.article.keyboard-shortcuts.map.home',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.keyboard-shortcuts.map.type',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.keyboard-shortcuts.map.bars',
+      },
+      {
+        kind: 'shortcut',
+        keys: ['Arrow keys'],
+        description: 'settings.help.article.keyboard-shortcuts.map.bars.arrows',
+      },
+      {
+        kind: 'shortcut',
+        keys: ['Home'],
+        description: 'settings.help.article.keyboard-shortcuts.map.bars.ends',
       },
     ],
   },

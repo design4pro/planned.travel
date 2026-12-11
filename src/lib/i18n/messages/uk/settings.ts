@@ -1263,6 +1263,52 @@ const messages = {
     'Ваш обліковий запис і безпека',
   'help.article.getting-started.next.account.description':
     'Налаштуйте мову й тему, керуйте входом і перегляньте свій простір.',
+  'help.article.keyboard-shortcuts.title': 'Комбінації клавіш',
+  'help.article.keyboard-shortcuts.summary':
+    'Клавіші, які працюють, коли ви пишете в розмові, переносите елементи в планері та користуєтеся мапою і її списками.',
+  'help.article.keyboard-shortcuts.intro':
+    'Це всі комбінації клавіш продукту. Жодна не працює всюди: кожна діє лише там, де описана.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Письмо в розмові',
+  'help.article.keyboard-shortcuts.conv.body':
+    'У полі повідомлення розмови, на пристрої з мишею або трекпадом:',
+  'help.article.keyboard-shortcuts.conv.send': 'Надсилає повідомлення.',
+  'help.article.keyboard-shortcuts.conv.line': 'Додає новий рядок.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Скасовує, поки ви редагуєте повідомлення або відповідаєте на нього.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'На сенсорному екрані Enter додає рядок. Щоб надіслати, натисніть кнопку надсилання.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Перенесення елементів у планері',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Кожна зупинка, нотатка й перевезення в дні має ручку перестановки. Коли ручка у фокусі:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Бере елемент і, поки його утримують, опускає на день, над яким він перебуває. Enter робить те саме.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Переміщує утримуваний елемент угору й униз маршрутом і між днями.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Повертає утримуваний елемент на колишнє місце.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Коли нічого не утримується, спершу припиняє встановлення позначки на мапі, потім знімає вибір.',
+  'help.article.keyboard-shortcuts.map.heading': 'Мапа та її списки',
+  'help.article.keyboard-shortcuts.map.list':
+    'В атласі список країн — одна зупинка для клавіші Tab. Коли у фокусі країна зі списку:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Іде вгору й вниз списком, по одній країні.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Піднімається на п’ять країн. Page Down опускається на п’ять.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Переходить до першої країни. End — до останньої.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Уведення початку назви країни переходить до неї.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Фільтр категорій над мапою та елементи керування мапою — це панелі інструментів. Коли у фокусі кнопка в одній із них:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Переходить між кнопками: уздовж фільтра або вгору й униз елементами керування.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Переходить до першої кнопки. End — до останньої.',
+  'help.article.getting-started.next.shortcuts.label': 'Комбінації клавіш',
+  'help.article.getting-started.next.shortcuts.description':
+    'Дізнайтеся, які клавіші пишуть, переносять і гортають за вас.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
