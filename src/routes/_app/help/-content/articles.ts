@@ -107,6 +107,13 @@ export const ARTICLES: ReadonlyArray<HelpArticle> = [
       },
       {
         kind: 'link',
+        to: { article: 'money-and-who-owes-what' },
+        label: 'settings.help.article.getting-started.next.money.label',
+        description:
+          'settings.help.article.getting-started.next.money.description',
+      },
+      {
+        kind: 'link',
         to: '/trips',
         label: 'settings.help.article.getting-started.next.trips.label',
         description:
@@ -238,6 +245,134 @@ export const ARTICLES: ReadonlyArray<HelpArticle> = [
       {
         kind: 'paragraph',
         text: 'settings.help.article.planning-a-trip-day-by-day.bookings.transport',
+      },
+    ],
+  },
+  {
+    slug: 'money-and-who-owes-what',
+    title: 'settings.help.article.money-and-who-owes-what.title',
+    summary: 'settings.help.article.money-and-who-owes-what.summary',
+    blocks: [
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.money-and-who-owes-what.intro',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.money-and-who-owes-what.expense.heading',
+        anchor: 'recording-an-expense',
+      },
+      {
+        kind: 'steps',
+        items: [
+          {
+            title:
+              'settings.help.article.money-and-who-owes-what.expense.add.title',
+            detail:
+              'settings.help.article.money-and-who-owes-what.expense.add.detail',
+          },
+          {
+            title:
+              'settings.help.article.money-and-who-owes-what.expense.what.title',
+            detail:
+              'settings.help.article.money-and-who-owes-what.expense.what.detail',
+          },
+          {
+            title:
+              'settings.help.article.money-and-who-owes-what.expense.payer.title',
+            detail:
+              'settings.help.article.money-and-who-owes-what.expense.payer.detail',
+          },
+        ],
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.money-and-who-owes-what.expense.change',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.money-and-who-owes-what.split.heading',
+        anchor: 'splitting-it',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.money-and-who-owes-what.split.body',
+      },
+      {
+        kind: 'list',
+        ordered: false,
+        items: [
+          'settings.help.article.money-and-who-owes-what.split.equal',
+          'settings.help.article.money-and-who-owes-what.split.exact',
+          'settings.help.article.money-and-who-owes-what.split.shares',
+          'settings.help.article.money-and-who-owes-what.split.percent',
+        ],
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.money-and-who-owes-what.currency.heading',
+        anchor: 'currencies',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.money-and-who-owes-what.currency.budget',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.money-and-who-owes-what.currency.receipt',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.money-and-who-owes-what.currency.display',
+      },
+      {
+        kind: 'callout',
+        tone: 'info',
+        title:
+          'settings.help.article.money-and-who-owes-what.currency.rebase.title',
+        text: 'settings.help.article.money-and-who-owes-what.currency.rebase.body',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.money-and-who-owes-what.settle.heading',
+        anchor: 'settling-up',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.money-and-who-owes-what.settle.body',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.money-and-who-owes-what.settle.record',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.money-and-who-owes-what.settle.fix',
+      },
+      {
+        kind: 'callout',
+        tone: 'info',
+        title:
+          'settings.help.article.money-and-who-owes-what.settle.money.title',
+        text: 'settings.help.article.money-and-who-owes-what.settle.money.body',
+      },
+      {
+        kind: 'heading',
+        level: 2,
+        text: 'settings.help.article.money-and-who-owes-what.roles.heading',
+        anchor: 'who-can-change-costs',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.money-and-who-owes-what.roles.write',
+      },
+      {
+        kind: 'paragraph',
+        text: 'settings.help.article.money-and-who-owes-what.roles.read',
       },
     ],
   },

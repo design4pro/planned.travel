@@ -1016,6 +1016,67 @@ const messages = {
     'Lên kế hoạch chuyến đi theo từng ngày',
   'help.article.getting-started.next.planning.description':
     'Thêm địa điểm, sắp xếp các ngày và lưu ghi chú.',
+  'help.article.money-and-who-owes-what.title': 'Tiền bạc và ai nợ ai',
+  'help.article.money-and-who-owes-what.summary':
+    'Ghi lại chi phí chuyến đi, chia ra và xem ai nợ ai.',
+  'help.article.money-and-who-owes-what.intro':
+    'Mở một chuyến đi và chọn Chi phí. Ở đó có các khoản chi của chuyến đi, cùng số tiền mỗi người nợ và được nhận lại.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Ghi một khoản chi',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Chọn Thêm khoản chi',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Nút này ở đầu thẻ Chi phí.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Ghi rõ chi cho việc gì',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Đặt tên và nhập số tiền. Bạn cũng có thể chọn danh mục, ngày và thêm ghi chú.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Chọn người đã trả',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Mục Người trả ban đầu là Chưa có ai. Hãy chọn người đã trả để những người khác nợ người đó, rồi chọn Thêm khoản chi.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Bạn có thể sửa hoặc xóa một khoản chi ngay trên dòng của nó. Đã xóa thì không hoàn tác được.',
+  'help.article.money-and-who-owes-what.split.heading': 'Chia khoản chi',
+  'help.article.money-and-who-owes-what.split.body':
+    'Khoản chi mới được chia đều cho mọi người trong chuyến đi. Bỏ chọn người không liên quan, hoặc chọn cách chia khác.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Chia đều: mọi người được tính đều trả như nhau.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Đúng số tiền: bạn nhập số mỗi người nợ, và tổng phải khớp với số tiền của khoản chi.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Phần: bạn chia theo trọng số, ví dụ 2 phần cho một cặp đôi và 1 phần cho mỗi người còn lại.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Phần trăm: bạn gán tỷ lệ cho từng người, và tổng phải bằng 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Tiền tệ',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Mỗi chuyến đi có một tiền tệ ngân sách, được chọn khi tạo chuyến đi. Tổng và số dư tính bằng tiền tệ đó.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Nếu bạn trả bằng tiền tệ khác, hãy chọn nó trong khoản chi và nhập số tiền quy ra tiền tệ ngân sách theo sao kê của bạn. Cả hai số tiền được lưu, và tỷ giá giữa chúng không đổi khi tỷ giá thị trường thay đổi. Nếu chuyến đi đã có tỷ giá cho tiền tệ đó, biểu mẫu sẽ gợi ý một số tiền mà bạn có thể sửa.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Tiền tệ hiển thị thêm một con số ước chừng bằng tiền tệ bạn chọn, chỉ dành cho bạn. Con số không có tỷ giá được ghi lại sẽ được đánh dấu Chưa quy đổi.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Đổi tiền tệ của ngân sách',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Chỉ chủ chuyến đi làm được việc này, từ thẻ Chi phí. Chủ chuyến đi xác nhận một tỷ giá, rồi tổng và số dư được quy đổi theo tỷ giá đó.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Thanh toán cho nhau',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Quyết toán gợi ý ai nên trả cho ai để mọi người hết nợ. Số dư cho biết tình hình của từng người.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Khi ai đó đã trả, chọn Quyết toán bên cạnh gợi ý, kiểm tra thông tin rồi ghi lại khoản trả. Với khoản trả khác, chọn Thêm khoản trả.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Không thể sửa một khoản trả. Nếu sai, hãy xóa và ghi lại.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Không có tiền nào được chuyển',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Ghi một khoản trả chỉ cập nhật số dư. Bạn tự chuyển tiền, ví dụ qua ngân hàng hoặc bằng tiền mặt.',
+  'help.article.money-and-who-owes-what.roles.heading': 'Ai được sửa chi phí',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Chủ và người chỉnh sửa chuyến đi có thể thêm, sửa, xóa khoản chi và ghi khoản trả.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Người xem, và thành viên không gian làm việc xem được chuyến đi mà không tham gia, có thể đọc chi phí nhưng không sửa được. Với chuyến đi đã lưu trữ, không ai sửa được cho đến khi khôi phục.',
+  'help.article.getting-started.next.money.label': 'Tiền bạc và ai nợ ai',
+  'help.article.getting-started.next.money.description':
+    'Ghi chi phí, chia ra và thanh toán cho nhau.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

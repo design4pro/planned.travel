@@ -868,6 +868,62 @@ const messages = {
   'help.article.getting-started.next.planning.label': '按天规划行程',
   'help.article.getting-started.next.planning.description':
     '添加地点、安排每天的顺序并记录备注。',
+  'help.article.money-and-who-owes-what.title': '钱款与谁欠谁',
+  'help.article.money-and-who-owes-what.summary':
+    '记录行程花费、进行分摊，并查看谁欠谁多少。',
+  'help.article.money-and-who-owes-what.intro':
+    '打开一个行程并选择“花费”。那里列出了行程的支出，以及每个人应付和应收的金额。',
+  'help.article.money-and-who-owes-what.expense.heading': '记录支出',
+  'help.article.money-and-who-owes-what.expense.add.title': '选择“添加支出”',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    '按钮位于“花费”标签页顶部。',
+  'help.article.money-and-who-owes-what.expense.what.title': '说明用途',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    '填写名称和金额。你还可以设置类别和日期，并添加备注。',
+  'help.article.money-and-who-owes-what.expense.payer.title': '选择付款人',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    '“付款人”默认为“还没有人”。选择实际付款的人，这样其他人就欠此人，然后选择“添加支出”。',
+  'help.article.money-and-who-owes-what.expense.change':
+    '可以在支出所在行进行编辑或删除。删除后无法撤销。',
+  'help.article.money-and-who-owes-what.split.heading': '分摊',
+  'help.article.money-and-who-owes-what.split.body':
+    '新支出默认由行程中的所有人平均分摊。取消勾选与此无关的人，或选择其他分摊方式。',
+  'help.article.money-and-who-owes-what.split.equal':
+    '平均：所有参与者支付相同金额。',
+  'help.article.money-and-who-owes-what.split.exact':
+    '指定金额：输入每个人应付的金额，总和必须等于总额。',
+  'help.article.money-and-who-owes-what.split.shares':
+    '份额：按权重分摊，例如情侣算 2 份，其他人各算 1 份。',
+  'help.article.money-and-who-owes-what.split.percent':
+    '百分比：为每个人指定百分比，总和必须为 100。',
+  'help.article.money-and-who-owes-what.currency.heading': '货币',
+  'help.article.money-and-who-owes-what.currency.budget':
+    '每个行程都有一种预算货币，在创建行程时选定。合计和余额都以该货币显示。',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    '如果用其他货币付款，请在支出中选择该货币，并按账单填写折合成预算货币的金额。两个金额都会保存，两者之间的汇率不会随市场汇率变动。如果行程中已有该货币的汇率，表单会建议一个可修改的金额。',
+  'help.article.money-and-who-owes-what.currency.display':
+    '“显示货币”会以你选择的货币额外显示一个约数，仅你可见。没有汇率记录的金额会标为“未换算”。',
+  'help.article.money-and-who-owes-what.currency.rebase.title': '更改预算货币',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    '只有行程所有者可以在“花费”标签页中更改。所有者确认一个汇率后，合计和余额按该汇率换算。',
+  'help.article.money-and-who-owes-what.settle.heading': '结清账目',
+  'help.article.money-and-who-owes-what.settle.body':
+    '“结算”会建议谁应付给谁，让大家两清。“余额”显示每个人的状况。',
+  'help.article.money-and-who-owes-what.settle.record':
+    '有人付款后，选择建议旁的“结算”，核对信息并记录付款。其他付款请选择“添加付款”。',
+  'help.article.money-and-who-owes-what.settle.fix':
+    '付款记录无法编辑。如有错误，请删除后重新记录。',
+  'help.article.money-and-who-owes-what.settle.money.title': '不会转移资金',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    '记录付款只会更新余额。钱需要你自己支付，例如银行转账或现金。',
+  'help.article.money-and-who-owes-what.roles.heading': '谁可以修改花费',
+  'help.article.money-and-who-owes-what.roles.write':
+    '行程的所有者和编辑者可以添加、编辑和删除支出，并记录付款。',
+  'help.article.money-and-who-owes-what.roles.read':
+    '查看者，以及能看到行程但未加入的工作区成员，只能查看花费，不能修改。已归档的行程在恢复之前任何人都无法修改。',
+  'help.article.getting-started.next.money.label': '钱款与谁欠谁',
+  'help.article.getting-started.next.money.description':
+    '记录花费、分摊并结清。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

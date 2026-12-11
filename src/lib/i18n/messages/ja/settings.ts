@@ -985,6 +985,68 @@ const messages = {
   'help.article.getting-started.next.planning.label': '旅行を1日ずつ計画する',
   'help.article.getting-started.next.planning.description':
     '場所を追加し、日ごとの順番を整え、メモを残します。',
+  'help.article.money-and-who-owes-what.title': 'お金と、誰が誰にいくら払うか',
+  'help.article.money-and-who-owes-what.summary':
+    '旅行の費用を記録して分担し、誰が誰に払うかを確認します。',
+  'help.article.money-and-who-owes-what.intro':
+    '旅行を開いて「費用」を選びます。旅行の支出と、各自が支払う額と受け取る額が表示されます。',
+  'help.article.money-and-who-owes-what.expense.heading': '支出を記録する',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    '「支出を追加」を選ぶ',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'ボタンは「費用」タブの上部にあります。',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    '何の支出かを入力する',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    '名前と金額を入力します。カテゴリと日付の指定や、メモの追加もできます。',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    '支払った人を選ぶ',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    '「支払った人」は最初「まだ誰もいません」になっています。ほかの人がその人に返せるように支払った人を選び、「支出を追加」を選びます。',
+  'help.article.money-and-who-owes-what.expense.change':
+    '支出は各行から編集や削除ができます。削除は元に戻せません。',
+  'help.article.money-and-who-owes-what.split.heading': '分担する',
+  'help.article.money-and-who-owes-what.split.body':
+    '新しい支出は旅行の全員で均等に分けられます。関係のない人のチェックを外すか、別の分け方を選びます。',
+  'help.article.money-and-who-owes-what.split.equal':
+    '均等：対象の全員が同じ額を払います。',
+  'help.article.money-and-who-owes-what.split.exact':
+    '金額指定：各自の負担額を入力します。合計が総額と一致する必要があります。',
+  'help.article.money-and-who-owes-what.split.shares':
+    '比率：分担に重みを付けます。たとえばカップルは2、ほかの人は1にします。',
+  'help.article.money-and-who-owes-what.split.percent':
+    'パーセント：各自の割合を指定します。合計は100にします。',
+  'help.article.money-and-who-owes-what.currency.heading': '通貨',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'どの旅行にも、作成時に選ぶ予算の通貨があります。合計と残高はこの通貨で表示されます。',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    '別の通貨で支払った場合は、支出でその通貨を選び、明細に記載された予算の通貨での金額を入力します。両方の金額が保存され、その間のレートは為替相場が変わっても変わりません。旅行にその通貨のレートがすでにある場合は、変更できる金額の候補が表示されます。',
+  'help.article.money-and-who-owes-what.currency.display':
+    '「表示通貨」を使うと、選んだ通貨でのおおよその金額があなたにだけ追加表示されます。記録されたレートがない金額には「未換算」と表示されます。',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    '予算の通貨を変更する',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    '変更できるのは旅行のオーナーだけで、「費用」タブから行います。オーナーが1つの為替レートを確認すると、合計と残高がそのレートで換算されます。',
+  'help.article.money-and-who-owes-what.settle.heading': '精算する',
+  'help.article.money-and-who-owes-what.settle.body':
+    '「精算」には、全員の貸し借りがなくなるように誰が誰に払うかの提案が表示されます。「残高」では各自の状況を確認できます。',
+  'help.article.money-and-who-owes-what.settle.record':
+    '支払いが済んだら、提案の横の「精算する」を選び、内容を確認して支払いを記録します。それ以外の支払いは「支払いを記録」を選びます。',
+  'help.article.money-and-who-owes-what.settle.fix':
+    '支払いは編集できません。間違っている場合は削除して記録し直してください。',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'お金は移動しません',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    '支払いを記録しても残高が更新されるだけです。送金は銀行振込や現金などで自分で行います。',
+  'help.article.money-and-who-owes-what.roles.heading': '費用を変更できる人',
+  'help.article.money-and-who-owes-what.roles.write':
+    '旅行のオーナーと編集者は、支出の追加・編集・削除と支払いの記録ができます。',
+  'help.article.money-and-who-owes-what.roles.read':
+    '閲覧者と、旅行に参加せずに閲覧できるワークスペースのメンバーは、費用を見られますが変更はできません。アーカイブした旅行は、復元するまで誰も変更できません。',
+  'help.article.getting-started.next.money.label':
+    'お金と、誰が誰にいくら払うか',
+  'help.article.getting-started.next.money.description':
+    '費用を記録して分担し、精算します。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

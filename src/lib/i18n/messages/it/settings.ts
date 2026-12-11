@@ -1049,6 +1049,69 @@ const messages = {
     'Pianificare un viaggio giorno per giorno',
   'help.article.getting-started.next.planning.description':
     'Aggiungi luoghi, ordina le giornate e tieni delle note.',
+  'help.article.money-and-who-owes-what.title': 'Soldi e chi deve cosa',
+  'help.article.money-and-who-owes-what.summary':
+    'Annota quanto costa un viaggio, dividilo e guarda chi deve soldi a chi.',
+  'help.article.money-and-who-owes-what.intro':
+    'Apri un viaggio e scegli Spese. Lì trovi le spese del viaggio, con quanto ciascuno deve e quanto gli è dovuto.',
+  'help.article.money-and-who-owes-what.expense.heading':
+    'Registrare una spesa',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Scegli Aggiungi spesa',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Il pulsante è in alto nella scheda Spese.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Indica per cosa era',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Dalle un nome e un importo. Puoi anche impostare categoria e data e aggiungere una nota.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Scegli chi ha pagato',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Pagato da parte da Ancora nessuno. Scegli chi ha pagato, così gli altri gli devono la loro parte, poi scegli Aggiungi spesa.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Puoi modificare o eliminare una spesa dalla sua riga. L’eliminazione non si può annullare.',
+  'help.article.money-and-who-owes-what.split.heading': 'Dividerla',
+  'help.article.money-and-who-owes-what.split.body':
+    'Una spesa nuova è divisa in parti uguali tra tutti i partecipanti al viaggio. Togli la spunta a chi non c’entra, oppure scegli un altro modo di dividerla.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'In parti uguali: chi è incluso paga la stessa cifra.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Esatto: scrivi quanto deve ciascuno, e gli importi devono dare il totale.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Quote: dai un peso alla divisione, per esempio 2 quote per una coppia e 1 per ciascuno degli altri.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Percentuale: assegni a ciascuno una percentuale, e la somma deve fare 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Valute',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Ogni viaggio ha una valuta del budget, scelta quando viene creato. Totali e saldi sono in quella valuta.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Se hai pagato in un’altra valuta, sceglila nella spesa e inserisci quanto è risultato nella valuta del budget secondo l’estratto conto. Vengono conservati entrambi gli importi, e il cambio tra loro non si muove quando cambiano le quotazioni. Se il viaggio ha già un cambio per quella valuta, il modulo suggerisce un importo che puoi modificare.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'La Valuta di visualizzazione aggiunge una seconda cifra approssimativa nella valuta che scegli, solo per te. Una cifra senza un cambio registrato è indicata come Non convertito.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Cambiare la valuta del budget',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Può farlo solo il proprietario del viaggio, dalla scheda Spese. Il proprietario conferma un unico cambio, e totali e saldi vengono convertiti con quello.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Saldare i conti',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Saldo conti suggerisce chi deve pagare chi perché tutti siano pari. Saldi mostra la situazione di ciascuno.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Quando qualcuno ha pagato, scegli Salda accanto al suggerimento, controlla i dati e registra il pagamento. Per qualsiasi altro pagamento, scegli Aggiungi pagamento.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Un pagamento non si può modificare. Se è sbagliato, eliminalo e registralo di nuovo.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Non si muove denaro',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Registrare un pagamento aggiorna solo i saldi. I soldi li invii tu, per esempio con un bonifico o in contanti.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Chi può modificare le spese',
+  'help.article.money-and-who-owes-what.roles.write':
+    'I proprietari e gli editor del viaggio possono aggiungere, modificare ed eliminare spese e registrare pagamenti.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'I lettori, e i membri dello spazio di lavoro che vedono il viaggio senza farne parte, possono leggere le spese ma non modificarle. In un viaggio archiviato nessuno può modificarle finché non viene ripristinato.',
+  'help.article.getting-started.next.money.label': 'Soldi e chi deve cosa',
+  'help.article.getting-started.next.money.description':
+    'Registra le spese, dividile e salda i conti.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

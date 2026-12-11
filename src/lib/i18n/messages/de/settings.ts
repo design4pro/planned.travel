@@ -1052,6 +1052,70 @@ const messages = {
     'Eine Reise Tag für Tag planen',
   'help.article.getting-started.next.planning.description':
     'Orte hinzufügen, Tage ordnen und Notizen festhalten.',
+  'help.article.money-and-who-owes-what.title': 'Geld und wer wem was schuldet',
+  'help.article.money-and-who-owes-what.summary':
+    'Halte fest, was eine Reise kostet, teile es auf und sieh, wer wem etwas schuldet.',
+  'help.article.money-and-who-owes-what.intro':
+    'Öffne eine Reise und wähle Kosten. Dort stehen die Ausgaben der Reise und was jede Person schuldet und bekommt.',
+  'help.article.money-and-who-owes-what.expense.heading':
+    'Eine Ausgabe erfassen',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Ausgabe hinzufügen wählen',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Die Schaltfläche steht oben im Tab Kosten.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Sagen, wofür es war',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Gib einen Namen und einen Betrag ein. Du kannst auch Kategorie und Datum setzen und eine Notiz hinzufügen.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Wählen, wer bezahlt hat',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Bezahlt von steht zunächst auf Noch niemand. Wähle die Person, die bezahlt hat, damit die anderen ihr etwas schulden, und dann Ausgabe hinzufügen.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Eine Ausgabe kannst du in ihrer Zeile bearbeiten oder löschen. Das Löschen lässt sich nicht rückgängig machen.',
+  'help.article.money-and-who-owes-what.split.heading': 'Aufteilen',
+  'help.article.money-and-who-owes-what.split.body':
+    'Eine neue Ausgabe wird gleichmäßig auf alle in der Reise aufgeteilt. Entferne den Haken bei allen, die es nicht betrifft, oder wähle eine andere Aufteilung.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Gleichmäßig: Alle Beteiligten zahlen gleich viel.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Genau: Du trägst ein, was jede Person schuldet, und die Beträge müssen die Gesamtsumme ergeben.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Anteile: Du gewichtest die Aufteilung, zum Beispiel 2 Anteile für ein Paar und 1 für alle anderen.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Prozent: Du gibst jeder Person einen Prozentsatz, und zusammen müssen es 100 sein.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Währungen',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Jede Reise hat eine Budgetwährung, die beim Anlegen gewählt wird. Summen und Salden stehen in dieser Währung.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Hast du in einer anderen Währung bezahlt, wähle sie bei der Ausgabe und trage ein, was es laut Kontoauszug in der Budgetwährung war. Beide Beträge werden gespeichert, und der Kurs dazwischen ändert sich nicht, wenn sich die Wechselkurse ändern. Hat die Reise für diese Währung schon einen Kurs, schlägt das Formular einen Betrag vor, den du ändern kannst.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Die Anzeigewährung ergänzt einen zweiten, ungefähren Wert in einer Währung deiner Wahl, nur für dich. Ein Wert ohne erfassten Kurs ist als Nicht umgerechnet markiert.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Budgetwährung ändern',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Das kann nur der Inhaber der Reise, im Tab Kosten. Er bestätigt einen Wechselkurs, und zu diesem werden Summen und Salden umgerechnet.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Abrechnen',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Unter Ausgleich steht, wer wem zahlen sollte, damit alle quitt sind. Salden zeigt, wie jede Person steht.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Wenn jemand bezahlt hat, wähle beim Vorschlag Ausgleichen, prüfe die Angaben und erfasse die Zahlung. Für jede andere Zahlung wähle Zahlung erfassen.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Eine Zahlung lässt sich nicht bearbeiten. Ist sie falsch, lösche sie und erfasse sie neu.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Es fließt kein Geld',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Eine erfasste Zahlung aktualisiert nur die Salden. Das Geld schickst du selbst, zum Beispiel per Überweisung oder bar.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Wer die Kosten ändern kann',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Inhaber und Bearbeiter der Reise können Ausgaben hinzufügen, bearbeiten und löschen sowie Zahlungen erfassen.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Betrachter und Mitglieder des Arbeitsbereichs, die die Reise sehen, ohne dabei zu sein, können die Kosten lesen, aber nicht ändern. Bei einer archivierten Reise kann sie niemand ändern, bis sie wiederhergestellt ist.',
+  'help.article.getting-started.next.money.label':
+    'Geld und wer wem was schuldet',
+  'help.article.getting-started.next.money.description':
+    'Kosten erfassen, aufteilen und abrechnen.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

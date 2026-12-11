@@ -1099,6 +1099,66 @@ const messages = {
     'Planning a trip day by day',
   'help.article.getting-started.next.planning.description':
     'Add places, order your days and keep notes.',
+  'help.article.money-and-who-owes-what.title': 'Money and who owes what',
+  'help.article.money-and-who-owes-what.summary':
+    'Record what a trip costs, split it, and see who owes whom.',
+  'help.article.money-and-who-owes-what.intro':
+    'Open a trip and choose Costs. The trip’s expenses are listed there, with what each person owes and is owed.',
+  'help.article.money-and-who-owes-what.expense.heading':
+    'Recording an expense',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Choose Add expense',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'The button is at the top of the Costs tab.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Say what it was for',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Give it a name and an amount. You can also set the category and the date, and add a note.',
+  'help.article.money-and-who-owes-what.expense.payer.title': 'Choose who paid',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Paid by starts at Nobody yet. Pick the person who paid, so that the others owe them, then choose Add expense.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'You can edit or delete an expense from its row. Deleting one cannot be undone.',
+  'help.article.money-and-who-owes-what.split.heading': 'Splitting it',
+  'help.article.money-and-who-owes-what.split.body':
+    'A new expense is split equally between everyone on the trip. Untick anyone it does not concern, or choose another way to divide it.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Equally: everyone included pays the same.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Exact: you type what each person owes, and the amounts must add up to the total.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Shares: you weight the split, for example 2 shares for a couple and 1 for everyone else.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Percent: you give each person a percentage, and the percentages must add up to 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Currencies',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Every trip has a budget currency, chosen when the trip is made. Totals and balances are in that currency.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'If you paid in another currency, choose it on the expense and enter what it came to in the budget currency on your statement. Both amounts are kept, and the rate between them does not move when exchange rates do. If the trip already has a rate for that currency, the form suggests an amount that you can change.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Display currency adds a second, approximate figure in a currency you choose, just for you. A figure with no recorded rate is marked Not converted.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Changing the budget currency',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Only the trip’s owner can do it, from the Costs tab. The owner confirms one exchange rate, and the totals and balances are converted at it.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Settling up',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Settle up suggests who should pay whom so that everyone is square. Balances shows where each person stands.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'When someone has paid, choose Settle next to the suggestion, check the details and record the payment. For any other payment, choose Add payment.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'A payment cannot be edited. If one is wrong, delete it and record it again.',
+  'help.article.money-and-who-owes-what.settle.money.title': 'No money moves',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Recording a payment only updates the balances. You send the money yourself, for example by bank transfer or in cash.',
+  'help.article.money-and-who-owes-what.roles.heading': 'Who can change costs',
+  'help.article.money-and-who-owes-what.roles.write':
+    'The trip’s owners and editors can add, edit and delete expenses and record payments.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Viewers, and workspace members who can see the trip without being on it, can read the costs but not change them. On an archived trip nobody can change them until it is restored.',
+  'help.article.getting-started.next.money.label': 'Money and who owes what',
+  'help.article.getting-started.next.money.description':
+    'Record costs, split them and settle up.',
 } as const satisfies NamespaceMessages
 
 export default messages

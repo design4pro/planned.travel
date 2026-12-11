@@ -1041,6 +1041,68 @@ const messages = {
     'Plánování cesty den po dni',
   'help.article.getting-started.next.planning.description':
     'Přidávejte místa, uspořádejte si dny a pište si poznámky.',
+  'help.article.money-and-who-owes-what.title': 'Peníze a kdo komu dluží',
+  'help.article.money-and-who-owes-what.summary':
+    'Zapisujte, co cesta stojí, rozdělte to a podívejte se, kdo komu dluží.',
+  'help.article.money-and-who-owes-what.intro':
+    'Otevřete cestu a zvolte Náklady. Najdete tam výdaje cesty a to, kolik kdo dluží a kolik se dluží jemu.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Zapsání výdaje',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Zvolte Přidat výdaj',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Tlačítko je nahoře na kartě Náklady.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Napište, za co to bylo',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Zadejte název a částku. Můžete také nastavit kategorii a datum a přidat poznámku.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Vyberte, kdo platil',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Pole Zaplatil začíná na hodnotě Ještě nikdo. Vyberte, kdo platil, aby mu ostatní dlužili, a pak zvolte Přidat výdaj.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Výdaj můžete upravit nebo smazat přímo v jeho řádku. Smazání nelze vrátit.',
+  'help.article.money-and-who-owes-what.split.heading': 'Rozdělení',
+  'help.article.money-and-who-owes-what.split.body':
+    'Nový výdaj se dělí rovným dílem mezi všechny na cestě. Odškrtněte ty, kterých se netýká, nebo zvolte jiný způsob rozdělení.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Rovným dílem: každý zahrnutý platí stejně.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Přesně: napíšete, kolik kdo dluží, a částky musí dohromady dát celkovou sumu.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Podíly: rozdělení vážíte, například 2 podíly pro pár a 1 pro každého dalšího.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Procenta: každému přidělíte procenta a ta musí dohromady dát 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Měny',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Každá cesta má měnu rozpočtu, zvolenou při jejím vytvoření. Součty a zůstatky jsou v této měně.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Pokud jste platili v jiné měně, vyberte ji u výdaje a zadejte, kolik to podle výpisu dělalo v měně rozpočtu. Uloží se obě částky a kurz mezi nimi se se změnami na trhu nemění. Pokud už cesta pro tuto měnu kurz má, formulář navrhne částku, kterou můžete změnit.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Zobrazená měna přidá druhý, přibližný údaj v měně, kterou si zvolíte jen pro sebe. Údaj bez zaznamenaného kurzu je označen Nepřepočteno.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Změna měny rozpočtu',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Může to udělat jen vlastník cesty na kartě Náklady. Vlastník potvrdí jeden kurz a součty a zůstatky se jím přepočtou.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Vyrovnání',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Panel Vyrovnání navrhuje, kdo má komu zaplatit, aby byli všichni vyrovnaní. Zůstatky ukazují, jak na tom kdo je.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Když někdo zaplatí, zvolte u návrhu Vyrovnat, zkontrolujte údaje a platbu zapište. Pro jakoukoli jinou platbu zvolte Přidat platbu.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Platbu nelze upravit. Je-li chybná, smažte ji a zapište znovu.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Žádné peníze se nepřevádějí',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Zapsání platby jen aktualizuje zůstatky. Peníze posíláte sami, například převodem nebo v hotovosti.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Kdo může měnit náklady',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Vlastníci cesty a ti, kdo ji mohou upravovat, mohou přidávat, upravovat a mazat výdaje a zapisovat platby.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Čtenáři a členové pracovního prostoru, kteří cestu vidí, ale nejsou na ní, mohou náklady číst, ale ne měnit. U archivované cesty je nemůže měnit nikdo, dokud se neobnoví.',
+  'help.article.getting-started.next.money.label': 'Peníze a kdo komu dluží',
+  'help.article.getting-started.next.money.description':
+    'Zapisujte náklady, dělte je a vyrovnejte se.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

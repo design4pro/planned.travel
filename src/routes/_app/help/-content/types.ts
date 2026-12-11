@@ -8,7 +8,8 @@ import type { MessageKey } from '#/lib/i18n'
 /** Article copy only: none of it takes a parameter, so `t(key)` is enough. */
 export type HelpKey = Extract<MessageKey, `settings.help.article.${string}`>
 
-export type HelpSlug = 'getting-started' | 'planning-a-trip-day-by-day'
+export type HelpSlug =
+  'getting-started' | 'planning-a-trip-day-by-day' | 'money-and-who-owes-what'
 
 /** Param-free screens an article may point at. */
 export type HelpRoute = '/trips' | '/settings'

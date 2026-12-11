@@ -1035,6 +1035,67 @@ const messages = {
     'Utazás tervezése napról napra',
   'help.article.getting-started.next.planning.description':
     'Adj hozzá helyeket, rendezd a napjaidat, és vezess jegyzeteket.',
+  'help.article.money-and-who-owes-what.title': 'Pénz, és ki kinek tartozik',
+  'help.article.money-and-who-owes-what.summary':
+    'Jegyezd fel, mibe kerül egy utazás, oszd el, és nézd meg, ki kinek tartozik.',
+  'help.article.money-and-who-owes-what.intro':
+    'Nyiss meg egy utazást, és válaszd a Költségek lapot. Ott vannak az utazás kiadásai, és hogy ki mennyivel tartozik, illetve mennyi jár neki.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Kiadás rögzítése',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Válaszd a Kiadás hozzáadása gombot',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'A gomb a Költségek lap tetején van.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Írd le, mire ment',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Adj neki nevet és összeget. Megadhatod a kategóriát és a dátumot is, és fűzhetsz hozzá jegyzetet.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Válaszd ki, ki fizetett',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'A Fizette mező kezdetben a Még senki értéken áll. Válaszd ki, ki fizetett, hogy a többiek neki tartozzanak, majd válaszd a Kiadás hozzáadása gombot.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'A kiadást a saját sorában szerkesztheted vagy törölheted. A törlés nem vonható vissza.',
+  'help.article.money-and-who-owes-what.split.heading': 'Elosztás',
+  'help.article.money-and-who-owes-what.split.body':
+    'Az új kiadás egyenlően oszlik el az utazás minden résztvevője között. Vedd ki a pipát annál, akit nem érint, vagy válassz másik elosztást.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Egyenlően: mindenki, aki benne van, ugyanannyit fizet.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Pontosan: beírod, ki mennyivel tartozik, és az összegeknek ki kell adniuk a végösszeget.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Részek: súlyozod az elosztást, például 2 rész egy párnak, 1 rész mindenki másnak.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Százalék: mindenkinek adsz egy százalékot, és ezeknek 100-at kell kiadniuk.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Pénznemek',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Minden utazásnak van költségvetési pénzneme, amelyet a létrehozásakor választanak ki. Az összesítések és az egyenlegek ebben vannak.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Ha más pénznemben fizettél, válaszd ki a kiadásnál, és írd be, mennyi lett a költségvetés pénznemében a számlakivonatod szerint. Mindkét összeg megmarad, és a köztük lévő árfolyam nem változik a piaci árfolyamokkal. Ha az utazásnak már van árfolyama erre a pénznemre, az űrlap javasol egy összeget, amelyet átírhatsz.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'A Megjelenítési pénznem egy második, hozzávetőleges értéket mutat a választott pénznemben, csak neked. A rögzített árfolyam nélküli érték Nincs átváltva jelölést kap.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'A költségvetés pénznemének módosítása',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Ezt csak az utazás tulajdonosa teheti meg a Költségek lapon. A tulajdonos megerősít egy árfolyamot, és ezen váltódnak át az összesítések és az egyenlegek.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Elszámolás egymással',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Az Elszámolás javaslatot tesz arra, ki kinek fizessen, hogy mindenki kvitt legyen. Az Egyenlegek megmutatja, ki hol tart.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Ha valaki fizetett, válaszd a javaslat melletti Elszámolás gombot, ellenőrizd az adatokat, és rögzítsd a fizetést. Bármely más fizetéshez válaszd a Fizetés hozzáadása gombot.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'A fizetés nem szerkeszthető. Ha hibás, töröld, és rögzítsd újra.',
+  'help.article.money-and-who-owes-what.settle.money.title': 'Pénz nem mozog',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'A fizetés rögzítése csak az egyenlegeket frissíti. A pénzt te küldöd el, például átutalással vagy készpénzben.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Ki módosíthatja a költségeket',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Az utazás tulajdonosai és szerkesztői adhatnak hozzá, szerkeszthetnek és törölhetnek kiadásokat, és rögzíthetnek fizetéseket.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'A megtekintők, valamint a munkaterület azon tagjai, akik látják az utazást, de nem résztvevői, olvashatják a költségeket, de nem módosíthatják. Archivált utazásnál senki sem módosíthatja őket, amíg vissza nem állítják.',
+  'help.article.getting-started.next.money.label': 'Pénz, és ki kinek tartozik',
+  'help.article.getting-started.next.money.description':
+    'Rögzítsd a költségeket, oszd el őket, és számoljatok el.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

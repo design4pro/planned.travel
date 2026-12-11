@@ -952,6 +952,67 @@ const messages = {
   'help.article.getting-started.next.planning.label': '하루하루 여행 계획하기',
   'help.article.getting-started.next.planning.description':
     '장소를 추가하고, 날짜별 순서를 정하고, 메모를 남기세요.',
+  'help.article.money-and-who-owes-what.title': '돈과 누가 누구에게 갚을지',
+  'help.article.money-and-who-owes-what.summary':
+    '여행 비용을 기록하고 나눈 뒤, 누가 누구에게 갚아야 하는지 확인하세요.',
+  'help.article.money-and-who-owes-what.intro':
+    '여행을 열고 비용을 선택하세요. 여행의 지출과 각자 갚을 금액, 받을 금액이 표시됩니다.',
+  'help.article.money-and-who-owes-what.expense.heading': '지출 기록하기',
+  'help.article.money-and-who-owes-what.expense.add.title': '지출 추가 선택',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    '버튼은 비용 탭 위쪽에 있습니다.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    '무엇에 썼는지 입력',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    '이름과 금액을 입력하세요. 카테고리와 날짜를 정하고 메모를 추가할 수도 있습니다.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    '결제한 사람 선택',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    '결제한 사람은 처음에 아직 없음으로 되어 있습니다. 다른 사람들이 갚을 수 있도록 결제한 사람을 고른 다음 지출 추가를 선택하세요.',
+  'help.article.money-and-who-owes-what.expense.change':
+    '지출은 해당 줄에서 수정하거나 삭제할 수 있습니다. 삭제는 되돌릴 수 없습니다.',
+  'help.article.money-and-who-owes-what.split.heading': '나누기',
+  'help.article.money-and-who-owes-what.split.body':
+    '새 지출은 여행의 모든 사람에게 똑같이 나뉩니다. 해당하지 않는 사람은 선택을 해제하거나, 다른 방식으로 나누세요.',
+  'help.article.money-and-who-owes-what.split.equal':
+    '균등: 포함된 모든 사람이 같은 금액을 냅니다.',
+  'help.article.money-and-who-owes-what.split.exact':
+    '금액 지정: 각자 낼 금액을 입력하며, 합이 총액과 같아야 합니다.',
+  'help.article.money-and-who-owes-what.split.shares':
+    '지분: 비중을 두어 나눕니다. 예를 들어 커플은 2, 나머지는 각각 1입니다.',
+  'help.article.money-and-who-owes-what.split.percent':
+    '퍼센트: 각자에게 비율을 정하며, 합이 100이어야 합니다.',
+  'help.article.money-and-who-owes-what.currency.heading': '통화',
+  'help.article.money-and-who-owes-what.currency.budget':
+    '모든 여행에는 만들 때 선택한 예산 통화가 있습니다. 합계와 잔액은 이 통화로 표시됩니다.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    '다른 통화로 결제했다면 지출에서 그 통화를 고르고, 명세서에 찍힌 예산 통화 금액을 입력하세요. 두 금액이 모두 저장되며, 둘 사이의 환율은 시세가 바뀌어도 변하지 않습니다. 여행에 그 통화의 환율이 이미 있으면, 바꿀 수 있는 금액이 제안됩니다.',
+  'help.article.money-and-who-owes-what.currency.display':
+    '표시 통화는 선택한 통화로 환산한 대략의 금액을 나에게만 추가로 보여 줍니다. 기록된 환율이 없는 금액은 환산 안 됨으로 표시됩니다.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    '예산 통화 변경',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    '여행의 소유자만 비용 탭에서 할 수 있습니다. 소유자가 환율 하나를 확인하면 합계와 잔액이 그 환율로 환산됩니다.',
+  'help.article.money-and-who-owes-what.settle.heading': '정산하기',
+  'help.article.money-and-who-owes-what.settle.body':
+    '정산은 모두의 계산이 끝나도록 누가 누구에게 보내야 하는지 제안합니다. 잔액은 각자의 상황을 보여 줍니다.',
+  'help.article.money-and-who-owes-what.settle.record':
+    '누군가 돈을 보냈다면 제안 옆의 정산하기를 선택하고, 내용을 확인한 뒤 결제를 기록하세요. 다른 결제는 결제 추가를 선택하세요.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    '결제는 수정할 수 없습니다. 잘못되었다면 삭제하고 다시 기록하세요.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    '돈은 이동하지 않습니다',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    '결제를 기록하면 잔액만 갱신됩니다. 송금은 계좌 이체나 현금 등으로 직접 하세요.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    '비용을 바꿀 수 있는 사람',
+  'help.article.money-and-who-owes-what.roles.write':
+    '여행의 소유자와 편집자는 지출을 추가, 수정, 삭제하고 결제를 기록할 수 있습니다.',
+  'help.article.money-and-who-owes-what.roles.read':
+    '보기 권한이 있는 사람과, 여행에 속하지 않지만 볼 수 있는 워크스페이스 멤버는 비용을 읽을 수만 있습니다. 보관된 여행은 복원하기 전까지 아무도 바꿀 수 없습니다.',
+  'help.article.getting-started.next.money.label': '돈과 누가 누구에게 갚을지',
+  'help.article.getting-started.next.money.description':
+    '비용을 기록하고 나눠서 정산하세요.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

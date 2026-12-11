@@ -1019,6 +1019,66 @@ const messages = {
   'help.article.getting-started.next.planning.label': 'تخطيط الرحلة يومًا بيوم',
   'help.article.getting-started.next.planning.description':
     'أضف الأماكن، ورتّب أيامك، واحتفظ بالملاحظات.',
+  'help.article.money-and-who-owes-what.title': 'المال ومن يدين لمن',
+  'help.article.money-and-who-owes-what.summary':
+    'سجّل تكاليف الرحلة وقسّمها واعرف من يدين لمن.',
+  'help.article.money-and-who-owes-what.intro':
+    'افتح رحلة واختر «التكاليف». تجد هناك مصروفات الرحلة وما على كل شخص وما له.',
+  'help.article.money-and-who-owes-what.expense.heading': 'تسجيل مصروف',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'اختر «أضف المصروف»',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'الزر في أعلى تبويب «التكاليف».',
+  'help.article.money-and-who-owes-what.expense.what.title': 'اذكر الغرض منه',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'أعطه اسمًا ومبلغًا. يمكنك أيضًا تحديد الفئة والتاريخ وإضافة ملاحظة.',
+  'help.article.money-and-who-owes-what.expense.payer.title': 'اختر من دفع',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'يبدأ حقل «دفعها» بالقيمة «لا أحد بعد». اختر الشخص الذي دفع حتى يصبح الآخرون مدينين له، ثم اختر «أضف المصروف».',
+  'help.article.money-and-who-owes-what.expense.change':
+    'يمكنك تعديل مصروف أو حذفه من سطره. لا يمكن التراجع عن الحذف.',
+  'help.article.money-and-who-owes-what.split.heading': 'تقسيم المصروف',
+  'help.article.money-and-who-owes-what.split.body':
+    'يُقسَّم المصروف الجديد بالتساوي بين كل من في الرحلة. ألغِ تحديد من لا يخصّه، أو اختر طريقة أخرى للتقسيم.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'بالتساوي: يدفع كل من يشمله المصروف المبلغ نفسه.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'بالمبلغ: تكتب ما على كل شخص، ويجب أن يساوي مجموع المبالغ الإجمالي.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'أنصبة: تعطي كل شخص وزنًا، مثلًا نصيبان لثنائي ونصيب واحد لكل من الآخرين.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'نسبة: تحدد لكل شخص نسبة مئوية، ويجب أن يكون مجموعها 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'العملات',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'لكل رحلة عملة ميزانية تُختار عند إنشائها. تظهر الإجماليات والأرصدة بهذه العملة.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'إذا دفعت بعملة أخرى فاخترها في المصروف وأدخل ما بلغه المبلغ بعملة الميزانية في كشف حسابك. يُحفظ المبلغان معًا، ولا يتغير السعر بينهما بتغير أسعار الصرف. وإذا كان للرحلة سعر مسجّل لتلك العملة، يقترح النموذج مبلغًا يمكنك تغييره.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'تضيف «عملة العرض» رقمًا ثانيًا تقريبيًا بعملة تختارها، يخصّك وحدك. والرقم الذي لا سعر مسجّلًا له يُوسم بأنه «غير محوّل».',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'تغيير عملة الميزانية',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'لا يستطيع ذلك إلا مالك الرحلة، من تبويب «التكاليف». يؤكد المالك سعر صرف واحدًا، ثم تُحوَّل به الإجماليات والأرصدة.',
+  'help.article.money-and-who-owes-what.settle.heading': 'تسوية الحسابات',
+  'help.article.money-and-who-owes-what.settle.body':
+    'تقترح «التسوية» من يدفع لمن حتى تتصفّى الحسابات. وتعرض «الأرصدة» وضع كل شخص.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'عندما يدفع أحدهم، اختر «تسوية» بجانب الاقتراح وراجع التفاصيل وسجّل الدفعة. ولأي دفعة أخرى اختر «إضافة دفعة».',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'لا يمكن تعديل دفعة. إذا كانت خاطئة فاحذفها وسجّلها من جديد.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'لا تنتقل أي أموال',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'تسجيل دفعة يحدّث الأرصدة فقط. أنت من يرسل المال، بتحويل مصرفي أو نقدًا مثلًا.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'من يستطيع تغيير التكاليف',
+  'help.article.money-and-who-owes-what.roles.write':
+    'يستطيع مالكو الرحلة ومحرّروها إضافة المصروفات وتعديلها وحذفها وتسجيل الدفعات.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'أما المشاهدون وأعضاء مساحة العمل الذين يرون الرحلة دون أن يكونوا ضمنها فيمكنهم قراءة التكاليف دون تغييرها. وفي الرحلة المؤرشفة لا يستطيع أحد تغييرها حتى تُستعاد.',
+  'help.article.getting-started.next.money.label': 'المال ومن يدين لمن',
+  'help.article.getting-started.next.money.description':
+    'سجّل التكاليف وقسّمها وسوِّ الحسابات.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
