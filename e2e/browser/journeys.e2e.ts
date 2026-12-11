@@ -419,21 +419,28 @@ test.describe('authenticated routes', () => {
       })
       await filter.focus()
       await page.keyboard.press('Tab')
+      const contents = page
+        .getByRole('navigation', { name: 'Handbook contents' })
+        .getByRole('link')
       await expect(
         page
           .getByRole('navigation', { name: 'Handbook contents' })
           .getByRole('link', { name: 'Getting started' }),
       ).toBeFocused()
-      await page.keyboard.press('Tab')
-      await page.keyboard.press('Tab')
+      // One Tab per article after the first, and one more into the article.
+      const articles = await contents.count()
+      for (let press = 0; press < articles; press++) {
+        await page.keyboard.press('Tab')
+      }
       await expect(
         page.getByRole('link', {
           name: 'Copy link to Your workspace and your trips',
         }),
       ).toBeFocused()
-      await page.keyboard.press('Shift+Tab')
-      await page.keyboard.press('Shift+Tab')
-      await page.keyboard.press('Shift+Tab')
+      // Back over the anchor and every article to the filter.
+      for (let press = 0; press <= articles; press++) {
+        await page.keyboard.press('Shift+Tab')
+      }
       await expect(filter).toBeFocused()
     }
 
