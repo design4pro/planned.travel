@@ -1206,6 +1206,67 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Compartir un viaje',
   'help.article.getting-started.next.sharing.description':
     'Añade personas, asigna funciones y elige quién ve el viaje.',
+  'help.article.your-account-and-security.title': 'Tu cuenta y la seguridad',
+  'help.article.your-account-and-security.summary':
+    'Tu perfil, la apariencia y las notificaciones, el inicio de sesión y tu espacio de trabajo.',
+  'help.article.your-account-and-security.intro':
+    '«Ajustes», en el menú de la cuenta, reúne las opciones de tu cuenta y de tu espacio de trabajo.',
+  'help.article.your-account-and-security.profile.heading': 'Tu perfil',
+  'help.article.your-account-and-security.profile.body':
+    '«Perfil» muestra tu nombre, tu correo y tu función en el espacio de trabajo. El nombre y el correo vienen de la cuenta con la que inicias sesión.',
+  'help.article.your-account-and-security.profile.regional':
+    'En «Fechas, dinero y unidades» puedes elegir tu zona horaria, moneda, formato de fecha, primer día de la semana y unidad de distancia. Lo que dejes en el valor predeterminado sigue al espacio de trabajo. Pulsa «Guardar los cambios» para conservar tus elecciones.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Idioma, apariencia y notificaciones',
+  'help.article.your-account-and-security.preferences.language':
+    'En «Idioma», elige el idioma en el que lees el producto. La elección solo te afecta a ti, en todos los dispositivos donde inicies sesión. «Seguir al espacio de trabajo» te devuelve al idioma del espacio de trabajo.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'En «Apariencia» puedes:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Elegir el tema «Claro», «Oscuro» o «Sistema». «Sistema» sigue a tu dispositivo.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Activar «Distribución amplia» para usar todo el ancho de la aplicación. Solo se guarda en este navegador.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Activar «Reducir el movimiento» para suavizar las animaciones.',
+  'help.article.your-account-and-security.preferences.map':
+    'Elegir en «Estilo del mapa» el mapa del planificador y del atlas.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Activar «Ocultar los códigos de confirmación hasta que los pida» para mantener ocultos los códigos de confirmación de reservas y transportes hasta que hagas clic o toques uno.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'En «Notificaciones», cada tipo de aviso tiene sus propios interruptores, entre ellos «En la aplicación» y «Correo». Solo te afectan a ti: desactivar uno cambia lo que se te comunica, no lo que ocurre.',
+  'help.article.your-account-and-security.security.heading':
+    'Inicio de sesión y seguridad',
+  'help.article.your-account-and-security.security.body':
+    '«Seguridad» muestra si tu correo está verificado y cómo inicias sesión.',
+  'help.article.your-account-and-security.security.password':
+    'Para poner una contraseña nueva, pulsa «Cambiar la contraseña» y luego «Pedir un enlace nuevo». Recibirás por correo un enlace que funciona una sola vez y caduca en una hora.',
+  'help.article.your-account-and-security.security.two-factor':
+    '«Verificación en dos pasos» pide un código de una aplicación de autenticación cuando entras con tu correo y contraseña. Pulsa «Activar», confirma tu contraseña, añade la clave de configuración a la aplicación e introduce el código que muestre.',
+  'help.article.your-account-and-security.security.passkeys':
+    'En «Gestionar las claves» añades, renombras y eliminas llaves de acceso, que te permiten entrar con tu huella, tu cara o una llave de seguridad.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Guarda tus códigos de respaldo',
+  'help.article.your-account-and-security.security.backup.body':
+    'Al activar la verificación en dos pasos recibes códigos de respaldo que solo se muestran en ese momento. Cada uno sirve una vez si no puedes usar tu aplicación de autenticación.',
+  'help.article.your-account-and-security.security.sessions':
+    '«Cerrar sesión» cierra la sesión en este navegador y los demás dispositivos siguen conectados. Para cerrarlos, pulsa «Cerrar sesión en otros dispositivos» cuando se ofrezca.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Tu espacio de trabajo',
+  'help.article.your-account-and-security.workspace.body':
+    'Un espacio de trabajo tiene sus propios viajes, lugares y personas. Si perteneces a varios, cambia de uno a otro en el menú de la cuenta.',
+  'help.article.your-account-and-security.workspace.settings':
+    '«Espacio de trabajo», en «Ajustes», muestra los miembros y sus funciones, las plazas usadas y las invitaciones pendientes. En «Valores comunes», un propietario o administrador del espacio fija la moneda, el idioma, la zona horaria, el formato de fecha, el primer día de la semana y la unidad de distancia con que empiezan los miembros.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Para invitar a alguien, un propietario o administrador abre «Administración» en el menú de la cuenta y luego «Miembros».',
+  'help.article.your-account-and-security.workspace.leave':
+    'Para salir, pulsa «Salir del espacio de trabajo» junto a tu nombre en la lista de miembros y confirma. Pierdes el acceso al espacio de trabajo. Tu cuenta se conserva, igual que los viajes y los registros de gastos del espacio.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'El último propietario',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Un espacio de trabajo siempre conserva al menos un propietario. Si eres el único, no puedes salir.',
+  'help.article.getting-started.next.account.label': 'Tu cuenta y la seguridad',
+  'help.article.getting-started.next.account.description':
+    'Ajusta idioma y tema, gestiona cómo entras y consulta tu espacio de trabajo.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

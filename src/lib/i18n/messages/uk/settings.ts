@@ -1201,6 +1201,68 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Як поділитися подорожжю',
   'help.article.getting-started.next.sharing.description':
     'Додавайте людей, призначайте ролі та обирайте, хто бачить подорож.',
+  'help.article.your-account-and-security.title':
+    'Ваш обліковий запис і безпека',
+  'help.article.your-account-and-security.summary':
+    'Профіль, вигляд і сповіщення, вхід і ваш робочий простір.',
+  'help.article.your-account-and-security.intro':
+    'Розділ «Налаштування» у меню облікового запису містить налаштування запису та робочого простору.',
+  'help.article.your-account-and-security.profile.heading': 'Ваш профіль',
+  'help.article.your-account-and-security.profile.body':
+    'Розділ «Профіль» показує ваше ім’я, адресу електронної пошти та роль у просторі. Ім’я й адреса беруться з облікового запису, з яким ви входите.',
+  'help.article.your-account-and-security.profile.regional':
+    'У блоці «Дати, гроші та одиниці» можна обрати власний часовий пояс, валюту, формат дати, перший день тижня й одиницю відстані. Усе, що залишено за замовчуванням, відповідає налаштуванням простору. Натисніть «Зберегти зміни», щоб зберегти вибір.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Мова, вигляд і сповіщення',
+  'help.article.your-account-and-security.preferences.language':
+    'У розділі «Мова» оберіть мову, якою читаєте продукт. Вибір діє лише для вас, на кожному пристрої, де ви входите. «Як у просторі» повертає мову простору.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'У розділі «Вигляд» можна:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Обрати тему «Світла», «Темна» або «Системна». «Системна» повторює налаштування пристрою.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Увімкнути «Широкий макет», щоб використовувати всю ширину застосунку. Зберігається лише в цьому браузері.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Увімкнути «Менше анімації», щоб приглушити анімацію.',
+  'help.article.your-account-and-security.preferences.map':
+    'Обрати в полі «Стиль карти» карту для планувальника й атласу.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Увімкнути «Приховувати коди підтвердження, доки я не попрошу», щоб коди підтвердження в бронюваннях і переїздах залишалися прихованими, доки ви не натиснете на один із них.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'У розділі «Повідомлення» кожен вид подій має власні перемикачі, зокрема «У застосунку» і «Ел. пошта». Вони діють лише для вас: вимкнення змінює те, про що вам повідомляють, а не те, що відбувається.',
+  'help.article.your-account-and-security.security.heading': 'Вхід і безпека',
+  'help.article.your-account-and-security.security.body':
+    'Розділ «Безпека» показує, чи підтверджена ваша адреса і як ви входите.',
+  'help.article.your-account-and-security.security.password':
+    'Щоб задати новий пароль, натисніть «Змінити пароль», потім «Запросити нове посилання». На пошту надійде посилання, яке спрацьовує один раз і діє годину.',
+  'help.article.your-account-and-security.security.two-factor':
+    '«Двофакторна аутентифікація» вимагає код із застосунку-автентифікатора під час входу з поштою та паролем. Натисніть «Увімкнути», підтвердьте пароль, додайте ключ налаштування в застосунок і введіть показаний код.',
+  'help.article.your-account-and-security.security.passkeys':
+    'У розділі «Керувати ключами» можна додавати, перейменовувати й видаляти ключі доступу, з якими ви входите за відбитком пальця, обличчям або ключем безпеки.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Збережіть резервні коди',
+  'help.article.your-account-and-security.security.backup.body':
+    'Під час увімкнення двофакторного захисту ви отримуєте резервні коди, які показуються лише тоді. Кожен спрацьовує один раз, якщо застосунок-автентифікатор недоступний.',
+  'help.article.your-account-and-security.security.sessions':
+    '«Вийти» завершує сеанс у цьому браузері, а інші пристрої залишаються в системі. Щоб завершити й їх, натисніть «Вийти на інших пристроях», якщо така можливість є.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Ваш робочий простір',
+  'help.article.your-account-and-security.workspace.body':
+    'Робочий простір має власні подорожі, місця та людей. Якщо їх кілька, перемикайтеся між ними в меню облікового запису.',
+  'help.article.your-account-and-security.workspace.settings':
+    'Розділ «Простір» у «Налаштування» показує учасників і їхні ролі, зайняті місця та запрошення, що очікують. У блоці «Спільні налаштування» власник або адміністратор простору задає валюту, мову, часовий пояс, формат дати, перший день тижня й одиницю відстані, з якими починають учасники.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Щоб запросити людину, власник або адміністратор відкриває в меню облікового запису «Адміністрування», потім «Учасники».',
+  'help.article.your-account-and-security.workspace.leave':
+    'Щоб вийти, натисніть «Залишити робочий простір» поруч зі своїм іменем у списку учасників і підтвердьте. Ви втратите доступ до простору. Обліковий запис залишиться, як і подорожі та записи про витрати простору.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Останній власник',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'У просторі завжди є принаймні один власник. Якщо це лише ви, вийти не можна.',
+  'help.article.getting-started.next.account.label':
+    'Ваш обліковий запис і безпека',
+  'help.article.getting-started.next.account.description':
+    'Налаштуйте мову й тему, керуйте входом і перегляньте свій простір.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

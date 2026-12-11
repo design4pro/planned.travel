@@ -1206,6 +1206,69 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Compartir un viatge',
   'help.article.getting-started.next.sharing.description':
     'Afegeix persones, dona rols i tria qui veu el viatge.',
+  'help.article.your-account-and-security.title':
+    'El teu compte i la seguretat',
+  'help.article.your-account-and-security.summary':
+    'El teu perfil, l’aparença i les notificacions, l’inici de sessió i el teu espai de treball.',
+  'help.article.your-account-and-security.intro':
+    '«Configuració», al menú del compte, reuneix les opcions del teu compte i del teu espai de treball.',
+  'help.article.your-account-and-security.profile.heading': 'El teu perfil',
+  'help.article.your-account-and-security.profile.body':
+    '«Perfil» mostra el teu nom, la teva adreça electrònica i el teu rol a l’espai de treball. El nom i l’adreça venen del compte amb què inicies la sessió.',
+  'help.article.your-account-and-security.profile.regional':
+    'A «Dates, diners i unitats» pots triar el fus horari, la moneda, el format de data, el primer dia de la setmana i la unitat de distància. El que deixis amb el valor predeterminat segueix l’espai de treball. Tria «Desa els canvis» per conservar les teves eleccions.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Idioma, aparença i notificacions',
+  'help.article.your-account-and-security.preferences.language':
+    'A «Idioma», tria l’idioma en què llegeixes el producte. L’elecció només t’afecta a tu, a tots els dispositius on iniciïs la sessió. «Segueix l’espai de treball» et torna a l’idioma de l’espai de treball.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'A «Aparença» pots:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Triar el tema «Clar», «Fosc» o «Sistema». «Sistema» segueix el teu dispositiu.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Activar «Disposició ampla» per fer servir tota l’amplada de l’aplicació. Només es desa en aquest navegador.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Activar «Redueix el moviment» per suavitzar les animacions.',
+  'help.article.your-account-and-security.preferences.map':
+    'Triar a «Estil del mapa» el mapa del planificador i de l’atles.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Activar «Amaga els codis de confirmació fins que els demani» per mantenir amagats els codis de confirmació de reserves i transports fins que en cliquis o en toquis un.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'A «Notificacions», cada tipus d’esdeveniment té els seus interruptors, entre ells «A l’aplicació» i «Correu». Només t’afecten a tu: desactivar-ne un canvia el que se’t comunica, no el que passa.',
+  'help.article.your-account-and-security.security.heading':
+    'Inici de sessió i seguretat',
+  'help.article.your-account-and-security.security.body':
+    '«Seguretat» mostra si la teva adreça està verificada i com inicies la sessió.',
+  'help.article.your-account-and-security.security.password':
+    'Per posar una contrasenya nova, tria «Canvia la contrasenya» i després «Demana un enllaç nou». Rebràs per correu un enllaç que funciona una sola vegada i caduca al cap d’una hora.',
+  'help.article.your-account-and-security.security.two-factor':
+    '«Verificació en dos passos» demana un codi d’una aplicació d’autenticació quan entres amb el correu i la contrasenya. Tria «Activa», confirma la contrasenya, afegeix la clau de configuració a l’aplicació i introdueix el codi que mostri.',
+  'help.article.your-account-and-security.security.passkeys':
+    'A «Gestiona les claus d’accés» afegeixes, canvies el nom i elimines claus d’accés, que et permeten entrar amb l’empremta, la cara o una clau de seguretat.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Desa els codis de recuperació',
+  'help.article.your-account-and-security.security.backup.body':
+    'Quan actives la verificació en dos passos reps codis de recuperació que només es mostren en aquell moment. Cadascun funciona una vegada si no pots fer servir l’aplicació d’autenticació.',
+  'help.article.your-account-and-security.security.sessions':
+    '«Tanca la sessió» tanca la sessió en aquest navegador i els altres dispositius continuen connectats. Per tancar-los, tria «Tancar la sessió als altres dispositius» quan s’ofereixi.',
+  'help.article.your-account-and-security.workspace.heading':
+    'El teu espai de treball',
+  'help.article.your-account-and-security.workspace.body':
+    'Un espai de treball té els seus viatges, llocs i persones. Si pertanys a més d’un, canvia d’un a l’altre al menú del compte.',
+  'help.article.your-account-and-security.workspace.settings':
+    '«Espai de treball», a «Configuració», mostra els membres i els seus rols, les places ocupades i les invitacions pendents. A «Valors comuns», un propietari o administrador de l’espai fixa la moneda, l’idioma, el fus horari, el format de data, el primer dia de la setmana i la unitat de distància amb què comencen els membres.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Per convidar algú, un propietari o administrador obre «Administració» al menú del compte i després «Membres».',
+  'help.article.your-account-and-security.workspace.leave':
+    'Per marxar, tria «Surt de l’espai de treball» al costat del teu nom a la llista de membres i confirma-ho. Perds l’accés a l’espai de treball. El teu compte es conserva, igual que els viatges i els registres de despeses de l’espai.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'L’últim propietari',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Un espai de treball sempre conserva almenys un propietari. Si ets l’únic, no en pots marxar.',
+  'help.article.getting-started.next.account.label':
+    'El teu compte i la seguretat',
+  'help.article.getting-started.next.account.description':
+    'Ajusta l’idioma i el tema, gestiona com entres i consulta el teu espai de treball.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

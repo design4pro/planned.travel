@@ -1011,6 +1011,65 @@ const messages = {
   'help.article.getting-started.next.sharing.label': '共享旅行',
   'help.article.getting-started.next.sharing.description':
     '添加成员、分配角色，并决定谁能看到旅行。',
+  'help.article.your-account-and-security.title': '你的账号与安全',
+  'help.article.your-account-and-security.summary':
+    '个人资料、外观与通知、登录以及你的工作区。',
+  'help.article.your-account-and-security.intro':
+    '账号菜单中的“设置”汇集了账号和工作区的各项设置。',
+  'help.article.your-account-and-security.profile.heading': '你的个人资料',
+  'help.article.your-account-and-security.profile.body':
+    '“个人资料”显示你的姓名、邮箱地址以及你在工作区中的角色。姓名和邮箱来自你用于登录的账号。',
+  'help.article.your-account-and-security.profile.regional':
+    '在“日期、金额和单位”中，你可以自行选择时区、货币、日期格式、每周第一天和距离单位。保持默认的项目会跟随工作区。点击“保存更改”保存你的选择。',
+  'help.article.your-account-and-security.preferences.heading':
+    '语言、外观与通知',
+  'help.article.your-account-and-security.preferences.language':
+    '在“语言”中选择你阅读本产品所用的语言。该选择只对你生效，适用于你登录的每台设备。选择“跟随工作区”即可恢复为工作区的语言。',
+  'help.article.your-account-and-security.preferences.appearance':
+    '在“外观”中你可以：',
+  'help.article.your-account-and-security.preferences.theme':
+    '选择“浅色”“深色”或“系统”主题。“系统”跟随你的设备。',
+  'help.article.your-account-and-security.preferences.layout':
+    '开启“宽屏布局”以使用应用的全部宽度。此设置仅保存在当前浏览器中。',
+  'help.article.your-account-and-security.preferences.motion':
+    '开启“减少动效”以减弱动画。',
+  'help.article.your-account-and-security.preferences.map':
+    '在“地图样式”中为规划器和地图册选择地图。',
+  'help.article.your-account-and-security.preferences.codes':
+    '开启“在我需要之前隐藏确认码”，让预订和交通的确认码在你点击或轻触之前保持隐藏。',
+  'help.article.your-account-and-security.preferences.notifications':
+    '在“通知”中，每类事件都有各自的开关，包括“应用内”和“邮件”。它们只对你生效：关闭某个开关改变的是你收到的提醒，而不是发生的事情。',
+  'help.article.your-account-and-security.security.heading': '登录与安全',
+  'help.article.your-account-and-security.security.body':
+    '“安全”显示你的邮箱是否已验证，以及你的登录方式。',
+  'help.article.your-account-and-security.security.password':
+    '要设置新密码，请选择“更改密码”，再选择“申请新链接”。你会收到一封邮件，其中的链接只能使用一次，一小时后失效。',
+  'help.article.your-account-and-security.security.two-factor':
+    '“两步验证”会在你用邮箱和密码登录时要求输入身份验证器应用中的验证码。点击“开启”，确认密码，把设置密钥添加到应用中，然后输入它显示的验证码。',
+  'help.article.your-account-and-security.security.passkeys':
+    '在“管理通行密钥”中可以添加、重命名和移除通行密钥，用它可以通过指纹、面容或安全密钥登录。',
+  'help.article.your-account-and-security.security.backup.title':
+    '保存好备用码',
+  'help.article.your-account-and-security.security.backup.body':
+    '开启两步验证时，你会得到备用码，且仅在当时显示。当你无法使用身份验证器应用时，每个备用码可用一次。',
+  'help.article.your-account-and-security.security.sessions':
+    '“退出登录”会结束当前浏览器中的会话，其他设备保持登录。要结束它们，请在提供该选项时选择“退出其他设备”。',
+  'help.article.your-account-and-security.workspace.heading': '你的工作区',
+  'help.article.your-account-and-security.workspace.body':
+    '每个工作区都有自己的旅行、地点和成员。如果你属于多个工作区，可在账号菜单中切换。',
+  'help.article.your-account-and-security.workspace.settings':
+    '“设置”中的“工作区”显示成员及其角色、已用席位和待处理的邀请。在“共享的默认值”中，工作区的所有者或管理员设置成员起始使用的货币、语言、时区、日期格式、每周第一天和距离单位。',
+  'help.article.your-account-and-security.workspace.invite':
+    '要邀请他人，所有者或管理员在账号菜单中打开“管理”，再打开“成员”。',
+  'help.article.your-account-and-security.workspace.leave':
+    '要退出，请在成员列表中点击你姓名旁的“退出工作区”并确认。你将无法再访问该工作区。你的账号会保留，工作区的旅行和费用记录也会保留。',
+  'help.article.your-account-and-security.workspace.owner.title':
+    '最后一位所有者',
+  'help.article.your-account-and-security.workspace.owner.body':
+    '工作区始终至少保留一位所有者。如果只有你一位，你无法退出。',
+  'help.article.getting-started.next.account.label': '你的账号与安全',
+  'help.article.getting-started.next.account.description':
+    '设置语言和主题，管理登录方式，查看你的工作区。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

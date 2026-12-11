@@ -1210,6 +1210,68 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Partager un voyage',
   'help.article.getting-started.next.sharing.description':
     'Ajouter des personnes, donner des rôles et choisir qui voit le voyage.',
+  'help.article.your-account-and-security.title': 'Votre compte et sa sécurité',
+  'help.article.your-account-and-security.summary':
+    'Votre profil, l’apparence et les notifications, la connexion et votre espace de travail.',
+  'help.article.your-account-and-security.intro':
+    '« Réglages », dans le menu du compte, réunit les options de votre compte et de votre espace de travail.',
+  'help.article.your-account-and-security.profile.heading': 'Votre profil',
+  'help.article.your-account-and-security.profile.body':
+    '« Profil » affiche votre nom, votre adresse e-mail et votre rôle dans l’espace de travail. Le nom et l’adresse proviennent du compte avec lequel vous vous connectez.',
+  'help.article.your-account-and-security.profile.regional':
+    'Sous « Dates, argent et unités », vous pouvez choisir votre fuseau horaire, votre devise, le format de date, le premier jour de la semaine et l’unité de distance. Ce qui reste sur la valeur par défaut suit l’espace de travail. Choisissez « Enregistrer les modifications » pour conserver vos choix.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Langue, apparence et notifications',
+  'help.article.your-account-and-security.preferences.language':
+    'Dans « Langue », choisissez la langue dans laquelle vous lisez le produit. Ce choix ne vaut que pour vous, sur chaque appareil où vous vous connectez. « Suivre l’espace de travail » vous ramène à la langue de l’espace de travail.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'Dans « Apparence », vous pouvez :',
+  'help.article.your-account-and-security.preferences.theme':
+    'Choisir le thème « Clair », « Sombre » ou « Système ». « Système » suit votre appareil.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Activer « Disposition large » pour utiliser toute la largeur de l’application. Ce réglage n’est enregistré que dans ce navigateur.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Activer « Réduire les animations » pour atténuer les animations.',
+  'help.article.your-account-and-security.preferences.map':
+    'Choisir, sous « Style de carte », la carte du planificateur et de l’atlas.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Activer « Masquer les codes de confirmation jusqu’à ce que je les demande » pour garder masqués les codes de confirmation des réservations et des transports jusqu’à ce que vous cliquiez ou touchiez l’un d’eux.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'Dans « Vos notifications », chaque type d’événement a ses propres interrupteurs, dont « Dans l’application » et « E-mail ». Ils ne concernent que vous : en désactiver un change ce qu’on vous signale, pas ce qui se passe.',
+  'help.article.your-account-and-security.security.heading':
+    'Connexion et sécurité',
+  'help.article.your-account-and-security.security.body':
+    '« Sécurité » indique si votre adresse e-mail est vérifiée et comment vous vous connectez.',
+  'help.article.your-account-and-security.security.password':
+    'Pour définir un nouveau mot de passe, choisissez « Changer de mot de passe », puis « Demander un nouveau lien ». Vous recevez par e-mail un lien utilisable une seule fois, qui expire au bout d’une heure.',
+  'help.article.your-account-and-security.security.two-factor':
+    '« Double authentification » demande un code d’une application d’authentification quand vous vous connectez avec votre e-mail et votre mot de passe. Choisissez « Activer », confirmez votre mot de passe, ajoutez la clé de configuration à l’application et saisissez le code affiché.',
+  'help.article.your-account-and-security.security.passkeys':
+    '« Gérer les clés d’accès » permet d’ajouter, de renommer et de supprimer des clés d’accès, qui vous connectent avec votre empreinte, votre visage ou une clé de sécurité.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Gardez vos codes de secours',
+  'help.article.your-account-and-security.security.backup.body':
+    'En activant la double authentification, vous recevez des codes de secours, affichés uniquement à ce moment-là. Chacun fonctionne une fois si vous ne pouvez pas utiliser votre application d’authentification.',
+  'help.article.your-account-and-security.security.sessions':
+    '« Se déconnecter » ferme la session dans ce navigateur ; les autres appareils restent connectés. Pour les déconnecter, choisissez « Déconnecter les autres appareils » quand l’option est proposée.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Votre espace de travail',
+  'help.article.your-account-and-security.workspace.body':
+    'Un espace de travail a ses propres voyages, lieux et personnes. Si vous en avez plusieurs, passez de l’un à l’autre dans le menu du compte.',
+  'help.article.your-account-and-security.workspace.settings':
+    '« Espace de travail », dans « Réglages », montre les membres et leurs rôles, les places utilisées et les invitations en attente. Sous « Réglages communs », un propriétaire ou un administrateur de l’espace fixe la devise, la langue, le fuseau horaire, le format de date, le premier jour de la semaine et l’unité de distance de départ des membres.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Pour inviter quelqu’un, un propriétaire ou un administrateur ouvre « Administration » dans le menu du compte, puis « Membres ».',
+  'help.article.your-account-and-security.workspace.leave':
+    'Pour partir, choisissez « Quitter l’espace de travail » à côté de votre nom dans la liste des membres et confirmez. Vous perdez l’accès à l’espace de travail. Votre compte reste, tout comme les voyages et les dépenses enregistrées de l’espace.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Le dernier propriétaire',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Un espace de travail garde toujours au moins un propriétaire. Si vous êtes le seul, vous ne pouvez pas le quitter.',
+  'help.article.getting-started.next.account.label':
+    'Votre compte et sa sécurité',
+  'help.article.getting-started.next.account.description':
+    'Réglez la langue et le thème, gérez votre connexion et consultez votre espace de travail.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

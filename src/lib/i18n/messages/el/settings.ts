@@ -1198,6 +1198,69 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Κοινή χρήση ταξιδιού',
   'help.article.getting-started.next.sharing.description':
     'Προσθέστε άτομα, δώστε ρόλους και ορίστε ποιοι βλέπουν το ταξίδι.',
+  'help.article.your-account-and-security.title':
+    'Ο λογαριασμός σας και η ασφάλεια',
+  'help.article.your-account-and-security.summary':
+    'Το προφίλ, η εμφάνιση και οι ειδοποιήσεις, η σύνδεση και ο χώρος εργασίας σας.',
+  'help.article.your-account-and-security.intro':
+    'Η ενότητα «Ρυθμίσεις», στο μενού λογαριασμού, συγκεντρώνει τις επιλογές του λογαριασμού και του χώρου εργασίας σας.',
+  'help.article.your-account-and-security.profile.heading': 'Το προφίλ σας',
+  'help.article.your-account-and-security.profile.body':
+    'Η ενότητα «Προφίλ» δείχνει το όνομα, το email και τον ρόλο σας στον χώρο εργασίας. Το όνομα και το email προέρχονται από τον λογαριασμό με τον οποίο συνδέεστε.',
+  'help.article.your-account-and-security.profile.regional':
+    'Στο «Ημερομηνίες, ποσά και μονάδες» μπορείτε να επιλέξετε δική σας ζώνη ώρας, νόμισμα, μορφή ημερομηνίας, πρώτη ημέρα της εβδομάδας και μονάδα απόστασης. Ό,τι μένει στην προεπιλογή ακολουθεί τον χώρο εργασίας. Επιλέξτε «Αποθήκευση αλλαγών» για να κρατήσετε τις επιλογές σας.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Γλώσσα, εμφάνιση και ειδοποιήσεις',
+  'help.article.your-account-and-security.preferences.language':
+    'Στην ενότητα «Γλώσσα» επιλέξτε τη γλώσσα στην οποία διαβάζετε το προϊόν. Η επιλογή ισχύει μόνο για εσάς, σε κάθε συσκευή όπου συνδέεστε. Το «Ακολούθησε τον χώρο εργασίας» σας επιστρέφει στη γλώσσα του χώρου εργασίας.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'Στην ενότητα «Εμφάνιση» μπορείτε:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Να επιλέξετε το θέμα «Φωτεινό», «Σκούρο» ή «Σύστημα». Το «Σύστημα» ακολουθεί τη συσκευή σας.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Να ενεργοποιήσετε το «Ευρεία διάταξη» για να χρησιμοποιείται όλο το πλάτος της εφαρμογής. Αποθηκεύεται μόνο σε αυτό το πρόγραμμα περιήγησης.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Να ενεργοποιήσετε το «Λιγότερη κίνηση» για πιο ήπιες κινήσεις.',
+  'help.article.your-account-and-security.preferences.map':
+    'Να διαλέξετε στο «Στιλ χάρτη» τον χάρτη του σχεδιαστή και του άτλαντα.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Να ενεργοποιήσετε το «Απόκρυψη των κωδικών επιβεβαίωσης μέχρι να τους ζητήσω», ώστε οι κωδικοί επιβεβαίωσης σε κρατήσεις και μεταφορές να μένουν κρυμμένοι ώσπου να πατήσετε έναν.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'Στην ενότητα «Ειδοποιήσεις» κάθε είδος συμβάντος έχει δικούς του διακόπτες, όπως «Στην εφαρμογή» και «Ηλ. ταχυδρομείο». Ισχύουν μόνο για εσάς: αν κλείσετε έναν, αλλάζει το τι μαθαίνετε, όχι το τι συμβαίνει.',
+  'help.article.your-account-and-security.security.heading':
+    'Σύνδεση και ασφάλεια',
+  'help.article.your-account-and-security.security.body':
+    'Η ενότητα «Ασφάλεια» δείχνει αν το email σας είναι επαληθευμένο και πώς συνδέεστε.',
+  'help.article.your-account-and-security.security.password':
+    'Για νέο κωδικό πρόσβασης, επιλέξτε «Αλλαγή κωδικού» και μετά «Ζητήστε νέο σύνδεσμο». Θα λάβετε με email έναν σύνδεσμο που λειτουργεί μία φορά και λήγει σε μία ώρα.',
+  'help.article.your-account-and-security.security.two-factor':
+    'Η επιλογή «Ταυτοποίηση δύο παραγόντων» ζητά κωδικό από εφαρμογή ελέγχου ταυτότητας όταν συνδέεστε με email και κωδικό πρόσβασης. Επιλέξτε «Ενεργοποίηση», επιβεβαιώστε τον κωδικό σας, προσθέστε το κλειδί ρύθμισης στην εφαρμογή και πληκτρολογήστε τον κωδικό που δείχνει.',
+  'help.article.your-account-and-security.security.passkeys':
+    'Στο «Διαχείριση κλειδιών πρόσβασης» προσθέτετε, μετονομάζετε και αφαιρείτε κλειδιά πρόσβασης, με τα οποία συνδέεστε με δακτυλικό αποτύπωμα, πρόσωπο ή κλειδί ασφαλείας.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Φυλάξτε τους εφεδρικούς κωδικούς',
+  'help.article.your-account-and-security.security.backup.body':
+    'Όταν ενεργοποιείτε τον έλεγχο δύο παραγόντων, λαμβάνετε εφεδρικούς κωδικούς που εμφανίζονται μόνο τότε. Καθένας λειτουργεί μία φορά αν δεν μπορείτε να χρησιμοποιήσετε την εφαρμογή.',
+  'help.article.your-account-and-security.security.sessions':
+    'Το «Αποσύνδεση» τερματίζει τη συνεδρία σε αυτό το πρόγραμμα περιήγησης, ενώ οι άλλες συσκευές μένουν συνδεδεμένες. Για να τις αποσυνδέσετε, επιλέξτε «Αποσύνδεση άλλων συσκευών» όπου προσφέρεται.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Ο χώρος εργασίας σας',
+  'help.article.your-account-and-security.workspace.body':
+    'Ένας χώρος εργασίας έχει δικά του ταξίδια, μέρη και άτομα. Αν ανήκετε σε περισσότερους, αλλάζετε από το μενού λογαριασμού.',
+  'help.article.your-account-and-security.workspace.settings':
+    'Η ενότητα «Χώρος εργασίας», στις «Ρυθμίσεις», δείχνει τα μέλη και τους ρόλους τους, τις θέσεις σε χρήση και τις εκκρεμείς προσκλήσεις. Στο «Κοινές προεπιλογές», ένας ιδιοκτήτης ή διαχειριστής του χώρου ορίζει νόμισμα, γλώσσα, ζώνη ώρας, μορφή ημερομηνίας, πρώτη ημέρα της εβδομάδας και μονάδα απόστασης με τα οποία ξεκινούν τα μέλη.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Για να προσκαλέσει κάποιον, ένας ιδιοκτήτης ή διαχειριστής ανοίγει το «Διαχείριση» στο μενού λογαριασμού και μετά το «Μέλη».',
+  'help.article.your-account-and-security.workspace.leave':
+    'Για να αποχωρήσετε, επιλέξτε «Αποχώρηση από τον χώρο εργασίας» δίπλα στο όνομά σας στη λίστα μελών και επιβεβαιώστε. Χάνετε την πρόσβαση στον χώρο εργασίας. Ο λογαριασμός σας παραμένει, όπως και τα ταξίδια και οι εγγραφές εξόδων του χώρου.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Ο τελευταίος ιδιοκτήτης',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Ένας χώρος εργασίας έχει πάντα τουλάχιστον έναν ιδιοκτήτη. Αν είστε ο μόνος, δεν μπορείτε να αποχωρήσετε.',
+  'help.article.getting-started.next.account.label':
+    'Ο λογαριασμός σας και η ασφάλεια',
+  'help.article.getting-started.next.account.description':
+    'Ρυθμίστε γλώσσα και θέμα, διαχειριστείτε τη σύνδεση και δείτε τον χώρο εργασίας σας.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1214,6 +1214,68 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Как поделиться поездкой',
   'help.article.getting-started.next.sharing.description':
     'Добавляйте людей, назначайте роли и выбирайте, кто видит поездку.',
+  'help.article.your-account-and-security.title': 'Ваш аккаунт и безопасность',
+  'help.article.your-account-and-security.summary':
+    'Профиль, оформление и уведомления, вход и ваше рабочее пространство.',
+  'help.article.your-account-and-security.intro':
+    'Раздел «Настройки» в меню аккаунта содержит настройки аккаунта и рабочего пространства.',
+  'help.article.your-account-and-security.profile.heading': 'Ваш профиль',
+  'help.article.your-account-and-security.profile.body':
+    'Раздел «Профиль» показывает ваше имя, адрес электронной почты и роль в пространстве. Имя и адрес берутся из аккаунта, с которым вы входите.',
+  'help.article.your-account-and-security.profile.regional':
+    'В блоке «Даты, деньги и единицы» можно выбрать свой часовой пояс, валюту, формат даты, первый день недели и единицу расстояния. Всё, что оставлено по умолчанию, следует настройкам пространства. Нажмите «Сохранить изменения», чтобы сохранить выбор.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Язык, оформление и уведомления',
+  'help.article.your-account-and-security.preferences.language':
+    'В разделе «Язык» выберите язык, на котором вы читаете продукт. Выбор действует только для вас, на каждом устройстве, где вы входите. «Как в пространстве» возвращает язык пространства.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'В разделе «Оформление» можно:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Выбрать тему «Светлая», «Тёмная» или «Системная». «Системная» следует настройкам устройства.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Включить «Широкий макет», чтобы использовать всю ширину приложения. Сохраняется только в этом браузере.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Включить «Меньше анимации», чтобы приглушить анимацию.',
+  'help.article.your-account-and-security.preferences.map':
+    'Выбрать в поле «Стиль карты» карту для планировщика и атласа.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Включить «Скрывать коды подтверждения, пока я не попрошу», чтобы коды подтверждения в бронированиях и переездах оставались скрытыми, пока вы не нажмёте на один из них.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'В разделе «Уведомления» у каждого вида событий свои переключатели, в том числе «В приложении» и «Эл. почта». Они действуют только для вас: выключение меняет то, о чём вам сообщают, а не то, что происходит.',
+  'help.article.your-account-and-security.security.heading':
+    'Вход и безопасность',
+  'help.article.your-account-and-security.security.body':
+    'Раздел «Безопасность» показывает, подтверждён ли ваш адрес и как вы входите.',
+  'help.article.your-account-and-security.security.password':
+    'Чтобы задать новый пароль, нажмите «Сменить пароль», затем «Запросить новую ссылку». На почту придёт ссылка, которая срабатывает один раз и действует час.',
+  'help.article.your-account-and-security.security.two-factor':
+    '«Двухфакторная аутентификация» требует код из приложения-аутентификатора при входе по почте и паролю. Нажмите «Включить», подтвердите пароль, добавьте ключ настройки в приложение и введите показанный код.',
+  'help.article.your-account-and-security.security.passkeys':
+    'В разделе «Управлять ключами» можно добавлять, переименовывать и удалять ключи доступа, с которыми вход выполняется по отпечатку, лицу или ключу безопасности.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Сохраните резервные коды',
+  'help.article.your-account-and-security.security.backup.body':
+    'При включении двухфакторной защиты вы получаете резервные коды, которые показываются только в этот момент. Каждый срабатывает один раз, если приложение-аутентификатор недоступно.',
+  'help.article.your-account-and-security.security.sessions':
+    '«Выйти» завершает сеанс в этом браузере, а на других устройствах вход сохраняется. Чтобы завершить и их, нажмите «Выйти на других устройствах», если эта возможность доступна.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Ваше рабочее пространство',
+  'help.article.your-account-and-security.workspace.body':
+    'У рабочего пространства свои поездки, места и люди. Если их несколько, переключайтесь между ними в меню аккаунта.',
+  'help.article.your-account-and-security.workspace.settings':
+    'Раздел «Пространство» в «Настройки» показывает участников и их роли, занятые места и ожидающие приглашения. В блоке «Общие настройки» владелец или администратор пространства задаёт валюту, язык, часовой пояс, формат даты, первый день недели и единицу расстояния, с которыми начинают участники.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Чтобы пригласить человека, владелец или администратор открывает в меню аккаунта «Администрирование», затем «Участники».',
+  'help.article.your-account-and-security.workspace.leave':
+    'Чтобы выйти, нажмите «Покинуть рабочее пространство» рядом со своим именем в списке участников и подтвердите. Вы потеряете доступ к пространству. Аккаунт останется, как и поездки и записи о расходах пространства.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Последний владелец',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'В пространстве всегда есть хотя бы один владелец. Если это только вы, выйти нельзя.',
+  'help.article.getting-started.next.account.label':
+    'Ваш аккаунт и безопасность',
+  'help.article.getting-started.next.account.description':
+    'Настройте язык и тему, управляйте входом и посмотрите своё пространство.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1102,6 +1102,65 @@ const messages = {
   'help.article.getting-started.next.sharing.label': '여행 공유하기',
   'help.article.getting-started.next.sharing.description':
     '사람을 추가하고 역할을 정하고 누가 볼지 선택하세요.',
+  'help.article.your-account-and-security.title': '내 계정과 보안',
+  'help.article.your-account-and-security.summary':
+    '프로필, 화면과 알림, 로그인, 워크스페이스를 설명합니다.',
+  'help.article.your-account-and-security.intro':
+    '계정 메뉴의 ‘설정’에는 계정과 워크스페이스의 설정이 모여 있습니다.',
+  'help.article.your-account-and-security.profile.heading': '내 프로필',
+  'help.article.your-account-and-security.profile.body':
+    '‘프로필’에는 이름, 이메일 주소, 워크스페이스에서의 역할이 표시됩니다. 이름과 이메일은 로그인하는 계정에서 가져옵니다.',
+  'help.article.your-account-and-security.profile.regional':
+    '‘날짜와 금액, 단위’에서 시간대, 통화, 날짜 형식, 한 주의 시작 요일, 거리 단위를 직접 고를 수 있습니다. 기본값으로 둔 항목은 워크스페이스를 따릅니다. ‘변경 사항 저장’를 눌러 선택을 저장합니다.',
+  'help.article.your-account-and-security.preferences.heading':
+    '언어, 화면, 알림',
+  'help.article.your-account-and-security.preferences.language':
+    '‘언어’에서 제품을 읽을 언어를 고릅니다. 이 선택은 나에게만 적용되며 로그인하는 모든 기기에서 유지됩니다. ‘워크스페이스 따르기’를 고르면 워크스페이스 언어로 돌아갑니다.',
+  'help.article.your-account-and-security.preferences.appearance':
+    '‘화면’에서 다음을 할 수 있습니다.',
+  'help.article.your-account-and-security.preferences.theme':
+    '‘라이트’, ‘다크’, ‘시스템’ 테마 고르기. ‘시스템’는 기기 설정을 따릅니다.',
+  'help.article.your-account-and-security.preferences.layout':
+    '‘넓은 레이아웃’을 켜서 앱의 전체 너비 사용하기. 이 브라우저에만 저장됩니다.',
+  'help.article.your-account-and-security.preferences.motion':
+    '‘모션 줄이기’를 켜서 애니메이션 줄이기.',
+  'help.article.your-account-and-security.preferences.map':
+    '‘지도 스타일’에서 플래너와 지도첩의 지도 고르기.',
+  'help.article.your-account-and-security.preferences.codes':
+    '‘확인 코드는 요청할 때까지 가리기’를 켜서 예약과 교통편의 확인 코드를 클릭하거나 누를 때까지 가리기.',
+  'help.article.your-account-and-security.preferences.notifications':
+    '‘알림’에서는 이벤트 종류마다 ‘앱 안에서’, ‘이메일’ 같은 스위치가 따로 있습니다. 나에게만 적용되며, 끄면 받는 알림이 달라질 뿐 일어나는 일은 그대로입니다.',
+  'help.article.your-account-and-security.security.heading': '로그인과 보안',
+  'help.article.your-account-and-security.security.body':
+    '‘보안’에는 이메일 주소의 인증 여부와 로그인 방법이 표시됩니다.',
+  'help.article.your-account-and-security.security.password':
+    '새 비밀번호를 설정하려면 ‘비밀번호 변경’을 고른 다음 ‘새 링크 요청하기’을 누릅니다. 한 번만 쓸 수 있고 한 시간 뒤 만료되는 링크가 이메일로 발송됩니다.',
+  'help.article.your-account-and-security.security.two-factor':
+    '‘2단계 인증’을 켜면 이메일과 비밀번호로 로그인할 때 인증 앱의 코드를 묻습니다. ‘켜기’를 고르고 비밀번호를 확인한 뒤, 설정 키를 앱에 추가하고 표시된 코드를 입력합니다.',
+  'help.article.your-account-and-security.security.passkeys':
+    '‘패스키 관리’에서 패스키를 추가하고 이름을 바꾸고 삭제합니다. 패스키로는 지문, 얼굴, 보안 키로 로그인할 수 있습니다.',
+  'help.article.your-account-and-security.security.backup.title':
+    '백업 코드를 보관하세요',
+  'help.article.your-account-and-security.security.backup.body':
+    '2단계 인증을 켜면 백업 코드를 받으며, 그때에만 표시됩니다. 인증 앱을 쓸 수 없을 때 코드마다 한 번씩 사용할 수 있습니다.',
+  'help.article.your-account-and-security.security.sessions':
+    '‘로그아웃’은 지금 쓰는 브라우저의 세션을 끝내며 다른 기기는 로그인 상태로 남습니다. 다른 기기도 끝내려면 표시되는 경우 ‘다른 기기에서 로그아웃’을 고릅니다.',
+  'help.article.your-account-and-security.workspace.heading': '내 워크스페이스',
+  'help.article.your-account-and-security.workspace.body':
+    '워크스페이스마다 여행, 장소, 사람이 따로 있습니다. 여러 곳에 속해 있다면 계정 메뉴에서 전환합니다.',
+  'help.article.your-account-and-security.workspace.settings':
+    '‘설정’의 ‘워크스페이스’에는 구성원과 역할, 사용 중인 좌석, 대기 중인 초대가 표시됩니다. ‘공용 기본값’에서는 워크스페이스의 소유자나 관리자가 구성원의 기본 통화, 언어, 시간대, 날짜 형식, 한 주의 시작 요일, 거리 단위를 정합니다.',
+  'help.article.your-account-and-security.workspace.invite':
+    '누군가를 초대하려면 소유자나 관리자가 계정 메뉴에서 ‘관리’를 연 다음 ‘멤버’을 엽니다.',
+  'help.article.your-account-and-security.workspace.leave':
+    '나가려면 구성원 목록에서 내 이름 옆의 ‘워크스페이스 나가기’를 누르고 확인합니다. 워크스페이스에 접근할 수 없게 됩니다. 계정은 남고, 워크스페이스의 여행과 비용 기록도 남습니다.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    '마지막 소유자',
+  'help.article.your-account-and-security.workspace.owner.body':
+    '워크스페이스에는 항상 소유자가 한 명 이상 있어야 합니다. 소유자가 나뿐이면 나갈 수 없습니다.',
+  'help.article.getting-started.next.account.label': '내 계정과 보안',
+  'help.article.getting-started.next.account.description':
+    '언어와 테마를 정하고, 로그인 방법을 관리하고, 워크스페이스를 확인합니다.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1221,6 +1221,69 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Udostępnianie wycieczki',
   'help.article.getting-started.next.sharing.description':
     'Dodawaj osoby, przydzielaj role i wybieraj, kto widzi wycieczkę.',
+  'help.article.your-account-and-security.title':
+    'Twoje konto i bezpieczeństwo',
+  'help.article.your-account-and-security.summary':
+    'Profil, wygląd i powiadomienia, logowanie oraz Twoja przestrzeń robocza.',
+  'help.article.your-account-and-security.intro':
+    '„Ustawienia” w menu konta zbiera opcje Twojego konta i przestrzeni roboczej.',
+  'help.article.your-account-and-security.profile.heading': 'Twój profil',
+  'help.article.your-account-and-security.profile.body':
+    '„Profil” pokazuje Twoje imię i nazwisko, adres e-mail i rolę w przestrzeni. Nazwa i adres pochodzą z konta, którym się logujesz.',
+  'help.article.your-account-and-security.profile.regional':
+    'W sekcji „Daty, pieniądze i jednostki” możesz wybrać własną strefę czasową, walutę, format daty, pierwszy dzień tygodnia i jednostkę odległości. To, co zostaje na domyślnym ustawieniu, podąża za przestrzenią. Wybierz „Zapisz zmiany”, aby zachować wybór.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Język, wygląd i powiadomienia',
+  'help.article.your-account-and-security.preferences.language':
+    'W sekcji „Język” wybierz język, w którym czytasz produkt. Wybór dotyczy tylko Ciebie, na każdym urządzeniu, na którym się logujesz. „Idź za przestrzenią” przywraca język przestrzeni.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'W sekcji „Wygląd” możesz:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Wybrać motyw „Jasny”, „Ciemny” lub „Systemowy”. „Systemowy” podąża za urządzeniem.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Włączyć „Szeroki układ”, aby korzystać z całej szerokości aplikacji. To ustawienie zapisuje się tylko w tej przeglądarce.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Włączyć „Ogranicz animacje”, aby ograniczyć animacje.',
+  'help.article.your-account-and-security.preferences.map':
+    'Wybrać w polu „Styl mapy” mapę dla planera i atlasu.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Włączyć „Ukrywaj kody potwierdzeń, dopóki o nie nie poproszę”, aby kody potwierdzeń przy rezerwacjach i transportach były zasłonięte, dopóki któregoś nie klikniesz lub nie dotkniesz.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'W sekcji „Powiadomienia” każdy rodzaj zdarzenia ma własne przełączniki, między innymi „W aplikacji” i „E-mail”. Dotyczą tylko Ciebie: wyłączenie zmienia to, o czym się dowiadujesz, a nie to, co się dzieje.',
+  'help.article.your-account-and-security.security.heading':
+    'Logowanie i bezpieczeństwo',
+  'help.article.your-account-and-security.security.body':
+    '„Bezpieczeństwo” pokazuje, czy Twój adres e-mail jest zweryfikowany i jak się logujesz.',
+  'help.article.your-account-and-security.security.password':
+    'Aby ustawić nowe hasło, wybierz „Zmień hasło”, a potem „Poproś o nowy link”. Dostaniesz e-mailem link, który działa raz i wygasa po godzinie.',
+  'help.article.your-account-and-security.security.two-factor':
+    '„Uwierzytelnianie dwuskładnikowe” wymaga kodu z aplikacji uwierzytelniającej przy logowaniu e-mailem i hasłem. Wybierz „Włącz”, potwierdź hasło, dodaj klucz konfiguracyjny do aplikacji i wpisz kod, który pokaże.',
+  'help.article.your-account-and-security.security.passkeys':
+    'W „Zarządzaj kluczami” dodajesz, nazywasz i usuwasz klucze dostępu, dzięki którym logujesz się odciskiem palca, twarzą lub kluczem bezpieczeństwa.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Zachowaj kody zapasowe',
+  'help.article.your-account-and-security.security.backup.body':
+    'Po włączeniu logowania dwuskładnikowego dostajesz kody zapasowe, pokazywane tylko wtedy. Każdy działa raz, gdy nie możesz użyć aplikacji uwierzytelniającej.',
+  'help.article.your-account-and-security.security.sessions':
+    '„Wyloguj się” kończy sesję w tej przeglądarce, a inne urządzenia pozostają zalogowane. Aby je wylogować, wybierz „Wyloguj inne urządzenia”, gdy ta opcja jest dostępna.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Twoja przestrzeń robocza',
+  'help.article.your-account-and-security.workspace.body':
+    'Przestrzeń robocza ma własne wycieczki, miejsca i osoby. Jeśli należysz do kilku, przełączasz je w menu konta.',
+  'help.article.your-account-and-security.workspace.settings':
+    '„Przestrzeń” w „Ustawienia” pokazuje członków i ich role, zajęte miejsca i oczekujące zaproszenia. W sekcji „Wspólne ustawienia” właściciel lub administrator przestrzeni ustawia walutę, język, strefę czasową, format daty, pierwszy dzień tygodnia i jednostkę odległości, z którymi zaczynają członkowie.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Aby kogoś zaprosić, właściciel lub administrator otwiera w menu konta „Administracja”, a potem „Członkowie”.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Aby odejść, wybierz „Opuść przestrzeń roboczą” obok swojego nazwiska na liście członków i potwierdź. Tracisz dostęp do przestrzeni. Twoje konto zostaje, podobnie jak wycieczki i zapisy kosztów w przestrzeni.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Ostatni właściciel',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Przestrzeń zawsze ma co najmniej jednego właściciela. Jeśli jesteś jedynym, nie możesz z niej odejść.',
+  'help.article.getting-started.next.account.label':
+    'Twoje konto i bezpieczeństwo',
+  'help.article.getting-started.next.account.description':
+    'Ustaw język i motyw, zarządzaj logowaniem i zobacz swoją przestrzeń.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

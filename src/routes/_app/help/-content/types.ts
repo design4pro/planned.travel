@@ -14,6 +14,7 @@ export type HelpSlug =
   | 'money-and-who-owes-what'
   | 'packing-lists'
   | 'sharing-a-trip'
+  | 'your-account-and-security'
 
 /** Param-free screens an article may point at. */
 export type HelpRoute = '/trips' | '/settings'

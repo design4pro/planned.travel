@@ -1200,6 +1200,67 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Een reis delen',
   'help.article.getting-started.next.sharing.description':
     'Voeg mensen toe, geef rollen en kies wie de reis ziet.',
+  'help.article.your-account-and-security.title': 'Je account en beveiliging',
+  'help.article.your-account-and-security.summary':
+    'Je profiel, weergave en meldingen, inloggen en je werkruimte.',
+  'help.article.your-account-and-security.intro':
+    '‘Instellingen’ in het accountmenu bevat de opties voor je account en je werkruimte.',
+  'help.article.your-account-and-security.profile.heading': 'Je profiel',
+  'help.article.your-account-and-security.profile.body':
+    '‘Profiel’ toont je naam, je e-mailadres en je rol in de werkruimte. Naam en e-mailadres komen van het account waarmee je inlogt.',
+  'help.article.your-account-and-security.profile.regional':
+    'Onder ‘Data, bedragen en eenheden’ kies je zelf je tijdzone, valuta, datumnotatie, eerste dag van de week en afstandseenheid. Wat op de standaard van de werkruimte blijft, volgt de werkruimte. Kies ‘Wijzigingen opslaan’ om je keuzes te bewaren.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Taal, weergave en meldingen',
+  'help.article.your-account-and-security.preferences.language':
+    'Kies bij ‘Taal’ de taal waarin je het product leest. De keuze geldt alleen voor jou, op elk apparaat waarop je inlogt. Met ‘De werkruimte volgen’ ga je terug naar de taal van de werkruimte.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'Bij ‘Weergave’ kun je:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Het thema ‘Licht’, ‘Donker’ of ‘Systeem’ kiezen. ‘Systeem’ volgt je apparaat.',
+  'help.article.your-account-and-security.preferences.layout':
+    '‘Brede indeling’ aanzetten om de volle breedte van de app te gebruiken. Dit wordt alleen in deze browser bewaard.',
+  'help.article.your-account-and-security.preferences.motion':
+    '‘Beweging beperken’ aanzetten om animaties te beperken.',
+  'help.article.your-account-and-security.preferences.map':
+    'Bij ‘Kaartstijl’ de kaart voor de planner en de atlas kiezen.',
+  'help.article.your-account-and-security.preferences.codes':
+    '‘Bevestigingscodes verbergen tot ik erom vraag’ aanzetten, zodat bevestigingscodes bij reserveringen en vervoer verborgen blijven tot je er een aanklikt of aantikt.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'Bij ‘Meldingen’ heeft elk soort gebeurtenis eigen schakelaars, waaronder ‘In de app’ en ‘E-mail’. Ze gelden alleen voor jou: er een uitzetten verandert wat je te horen krijgt, niet wat er gebeurt.',
+  'help.article.your-account-and-security.security.heading':
+    'Inloggen en beveiliging',
+  'help.article.your-account-and-security.security.body':
+    '‘Beveiliging’ laat zien of je e-mailadres geverifieerd is en hoe je inlogt.',
+  'help.article.your-account-and-security.security.password':
+    'Kies voor een nieuw wachtwoord ‘Wachtwoord wijzigen’ en daarna ‘Vraag een nieuwe link aan’. Je krijgt per e-mail een link die één keer werkt en na een uur verloopt.',
+  'help.article.your-account-and-security.security.two-factor':
+    '‘Tweestapsverificatie’ vraagt een code uit een authenticator-app als je met e-mail en wachtwoord inlogt. Kies ‘Aanzetten’, bevestig je wachtwoord, voeg de installatiesleutel toe aan de app en voer de getoonde code in.',
+  'help.article.your-account-and-security.security.passkeys':
+    'Bij ‘Toegangssleutels beheren’ voeg je passkeys toe, hernoem en verwijder je ze. Ermee log je in met je vingerafdruk, je gezicht of een beveiligingssleutel.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Bewaar je back-upcodes',
+  'help.article.your-account-and-security.security.backup.body':
+    'Als je tweestapsverificatie aanzet, krijg je back-upcodes die alleen dan getoond worden. Elke code werkt één keer als je je authenticator-app niet kunt gebruiken.',
+  'help.article.your-account-and-security.security.sessions':
+    '‘Uitloggen’ beëindigt de sessie in deze browser; andere apparaten blijven ingelogd. Kies ‘Andere apparaten afmelden’, als dat wordt aangeboden, om die uit te loggen.',
+  'help.article.your-account-and-security.workspace.heading': 'Je werkruimte',
+  'help.article.your-account-and-security.workspace.body':
+    'Een werkruimte heeft eigen reizen, plekken en mensen. Hoor je bij meer dan één, dan wissel je in het accountmenu.',
+  'help.article.your-account-and-security.workspace.settings':
+    '‘Werkruimte’ onder ‘Instellingen’ toont de leden en hun rollen, de gebruikte plaatsen en openstaande uitnodigingen. Onder ‘Gedeelde standaarden’ stelt een eigenaar of beheerder van de werkruimte de valuta, taal, tijdzone, datumnotatie, eerste dag van de week en afstandseenheid in waarmee leden beginnen.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Om iemand uit te nodigen opent een eigenaar of beheerder ‘Beheer’ in het accountmenu en daarna ‘Leden’.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Wil je vertrekken, kies dan ‘Werkruimte verlaten’ naast je naam in de ledenlijst en bevestig. Je verliest de toegang tot de werkruimte. Je account blijft bestaan, net als de reizen en kostenposten van de werkruimte.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'De laatste eigenaar',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Een werkruimte houdt altijd minstens één eigenaar. Ben jij de enige, dan kun je niet vertrekken.',
+  'help.article.getting-started.next.account.label':
+    'Je account en beveiliging',
+  'help.article.getting-started.next.account.description':
+    'Stel taal en thema in, beheer hoe je inlogt en bekijk je werkruimte.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

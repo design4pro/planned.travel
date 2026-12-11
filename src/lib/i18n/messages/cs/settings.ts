@@ -1192,6 +1192,67 @@ const messages = {
   'help.article.getting-started.next.sharing.label': 'Sdílení cesty',
   'help.article.getting-started.next.sharing.description':
     'Přidávejte lidi, přidělujte role a určete, kdo cestu vidí.',
+  'help.article.your-account-and-security.title': 'Váš účet a zabezpečení',
+  'help.article.your-account-and-security.summary':
+    'Profil, vzhled a oznámení, přihlašování a váš pracovní prostor.',
+  'help.article.your-account-and-security.intro':
+    '„Nastavení“ v nabídce účtu obsahuje možnosti vašeho účtu a pracovního prostoru.',
+  'help.article.your-account-and-security.profile.heading': 'Váš profil',
+  'help.article.your-account-and-security.profile.body':
+    '„Profil“ ukazuje vaše jméno, e-mailovou adresu a roli v prostoru. Jméno a e-mail pocházejí z účtu, kterým se přihlašujete.',
+  'help.article.your-account-and-security.profile.regional':
+    'V části „Data, peníze a jednotky“ si můžete zvolit vlastní časové pásmo, měnu, formát data, první den týdne a jednotku vzdálenosti. Co zůstane na výchozí hodnotě, řídí se prostorem. Volbou „Uložit změny“ výběr uložíte.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Jazyk, vzhled a oznámení',
+  'help.article.your-account-and-security.preferences.language':
+    'V části „Jazyk“ si vyberte jazyk, ve kterém produkt čtete. Volba platí jen pro vás, na každém zařízení, kde se přihlásíte. „Podle prostoru“ vás vrátí k jazyku prostoru.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'V části „Vzhled“ můžete:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Zvolit motiv „Světlé“, „Tmavé“ nebo „Podle systému“. „Podle systému“ se řídí zařízením.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Zapnout „Široké rozložení“ a využít celou šířku aplikace. Ukládá se jen v tomto prohlížeči.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Zapnout „Omezit animace“ a ztlumit animace.',
+  'help.article.your-account-and-security.preferences.map':
+    'V poli „Styl mapy“ vybrat mapu pro plánovač a atlas.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Zapnout „Skrývat potvrzovací kódy, dokud si je nevyžádám“, aby potvrzovací kódy u rezervací a dopravy zůstaly skryté, dokud na některý nekliknete nebo neklepnete.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'V části „Oznámení“ má každý druh události vlastní přepínače, například „V aplikaci“ a „E-mail“. Platí jen pro vás: vypnutím měníte, co se dozvíte, ne to, co se děje.',
+  'help.article.your-account-and-security.security.heading':
+    'Přihlašování a zabezpečení',
+  'help.article.your-account-and-security.security.body':
+    '„Zabezpečení“ ukazuje, zda je vaše e-mailová adresa ověřená a jak se přihlašujete.',
+  'help.article.your-account-and-security.security.password':
+    'Nové heslo nastavíte volbou „Změnit heslo“ a poté „Vyžádat nový odkaz“. E-mailem dostanete odkaz, který funguje jednou a za hodinu vyprší.',
+  'help.article.your-account-and-security.security.two-factor':
+    '„Dvoufázové ověření“ vyžaduje při přihlášení e-mailem a heslem kód z ověřovací aplikace. Zvolte „Zapnout“, potvrďte heslo, přidejte nastavovací klíč do aplikace a zadejte kód, který ukáže.',
+  'help.article.your-account-and-security.security.passkeys':
+    'V části „Spravovat klíče“ přidáváte, přejmenováváte a odebíráte přístupové klíče, díky nimž se přihlásíte otiskem prstu, obličejem nebo bezpečnostním klíčem.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Uschovejte si záložní kódy',
+  'help.article.your-account-and-security.security.backup.body':
+    'Při zapnutí dvoufázového ověření dostanete záložní kódy, které se zobrazí jen tehdy. Každý funguje jednou, když nemůžete použít ověřovací aplikaci.',
+  'help.article.your-account-and-security.security.sessions':
+    '„Odhlásit se“ ukončí relaci v tomto prohlížeči, ostatní zařízení zůstanou přihlášená. Ta odhlásíte volbou „Odhlásit ostatní zařízení“, pokud je nabízena.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Váš pracovní prostor',
+  'help.article.your-account-and-security.workspace.body':
+    'Pracovní prostor má vlastní cesty, místa a lidi. Patříte-li do více prostorů, přepínáte mezi nimi v nabídce účtu.',
+  'help.article.your-account-and-security.workspace.settings':
+    '„Prostor“ v části „Nastavení“ ukazuje členy a jejich role, obsazená místa a čekající pozvánky. V části „Společná nastavení“ vlastník nebo správce prostoru nastavuje měnu, jazyk, časové pásmo, formát data, první den týdne a jednotku vzdálenosti, se kterými členové začínají.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Chce-li vlastník nebo správce někoho pozvat, otevře v nabídce účtu „Správa“ a pak „Členové“.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Chcete-li odejít, zvolte „Opustit pracovní prostor“ u svého jména v seznamu členů a potvrďte. Ztratíte přístup k prostoru. Váš účet zůstane, stejně jako cesty a záznamy nákladů v prostoru.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Poslední vlastník',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Prostor má vždy aspoň jednoho vlastníka. Jste-li jediný, nemůžete jej opustit.',
+  'help.article.getting-started.next.account.label': 'Váš účet a zabezpečení',
+  'help.article.getting-started.next.account.description':
+    'Nastavte jazyk a motiv, spravujte přihlašování a prohlédněte si svůj prostor.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
