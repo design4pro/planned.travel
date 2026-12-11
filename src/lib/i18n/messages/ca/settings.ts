@@ -1315,6 +1315,48 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'Dreceres de teclat',
   'help.article.getting-started.next.shortcuts.description':
     'Mira quines tecles escriuen, mouen i recorren per tu.',
+  'help.article.plans-and-billing.title': 'Plans i facturació',
+  'help.article.plans-and-billing.summary':
+    'Consulta el pla i els límits de l’espai de treball, canvia de pla i gestiona el pagament.',
+  'help.article.plans-and-billing.intro':
+    'Un pla pertany a un espai de treball, no a una persona. Tot això és a la pantalla «Facturació» de la configuració.',
+  'help.article.plans-and-billing.read.heading':
+    'Consultar el pla i els límits',
+  'help.article.plans-and-billing.read.body':
+    'La part superior de la pantalla indica el pla actual i si es renova o acaba. Sota, l’ús mostra quant de cada límit ha gastat l’espai: membres, viatges, emmagatzematge i llocs.',
+  'help.article.plans-and-billing.read.live':
+    'L’ús es compta en directe i segueix el pla vigent. Un indicador avisa quan s’esgota el límit i quan el pla no en té.',
+  'help.article.plans-and-billing.read.role.title':
+    'Només propietaris i administradors poden canviar res',
+  'help.article.plans-and-billing.read.role.body':
+    'Si ets membre de l’espai de treball, pots llegir la pantalla «Facturació», però no canviar-la.',
+  'help.article.plans-and-billing.change.heading': 'Canviar de pla',
+  'help.article.plans-and-billing.change.interval.title':
+    'Triar mensual o anual',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Fes servir el selector «Període de facturació» sobre els plans.',
+  'help.article.plans-and-billing.change.members.title': 'Fixar els membres',
+  'help.article.plans-and-billing.change.members.detail':
+    'En un pla que es factura per membre, tria primer el nombre de membres. No pot ser inferior a les persones que ja hi són.',
+  'help.article.plans-and-billing.change.choose.title': 'Triar el pla',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Prem el botó del pla que vulguis. Segons el canvi, passes per Polar per pagar o el canvi s’aplica i tornes aquí.',
+  'help.article.plans-and-billing.change.confirm':
+    'La pantalla confirma el pla nou o diu que el canvi està programat i la data en què entra en vigor. Si encara espera, fes servir «Actualitza».',
+  'help.article.plans-and-billing.change.code':
+    'Tens un codi promocional? Obre «Tens un codi promocional?» sobre els plans i introdueix-lo. S’aplica des de la propera renovació.',
+  'help.article.plans-and-billing.pay.heading': 'Gestionar el pagament',
+  'help.article.plans-and-billing.pay.body':
+    '«Gestiona la facturació» obre el portal de facturació de Polar, el nostre proveïdor de pagaments. Allà es gestionen la targeta, l’adreça de facturació i els rebuts, i també la cancel·lació.',
+  'help.article.plans-and-billing.pay.none':
+    'Mentre un espai no tria un pla de pagament no té perfil de facturació i «Gestiona la facturació» és desactivat. Triar un pla de pagament en crea un.',
+  'help.article.plans-and-billing.pay.orders':
+    '«Comandes», més avall a la pantalla, llista les comandes de l’espai, de la més recent a la més antiga.',
+  'help.article.plans-and-billing.pay.failed':
+    'Si l’últim pagament no s’ha completat, el bloc del pla a dalt ho diu. Actualitza la targeta al portal.',
+  'help.article.getting-started.next.billing.label': 'Plans i facturació',
+  'help.article.getting-started.next.billing.description':
+    'Consulta el pla i els límits, canvia de pla i gestiona el pagament.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

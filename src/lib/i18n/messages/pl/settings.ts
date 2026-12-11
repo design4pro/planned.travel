@@ -1330,6 +1330,48 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'Skróty klawiszowe',
   'help.article.getting-started.next.shortcuts.description':
     'Zobacz, które klawisze piszą, przesuwają i przeglądają za Ciebie.',
+  'help.article.plans-and-billing.title': 'Plany i płatności',
+  'help.article.plans-and-billing.summary':
+    'Sprawdź plan i limity swojego obszaru roboczego, zmień plan i zarządzaj płatnością.',
+  'help.article.plans-and-billing.intro':
+    'Plan należy do obszaru roboczego, a nie do osoby. Wszystko jest na ekranie „Płatności” w Ustawieniach.',
+  'help.article.plans-and-billing.read.heading':
+    'Odczytanie planu i jego limitów',
+  'help.article.plans-and-billing.read.body':
+    'U góry ekranu widać aktualny plan i to, czy się odnawia, czy kończy. Niżej zużycie pokazuje, ile z każdego limitu obszar już wykorzystał: członków, podróży, miejsca na pliki i miejsc.',
+  'help.article.plans-and-billing.read.live':
+    'Zużycie liczy się na żywo i dotyczy planu obowiązującego teraz. Miernik mówi, kiedy limit jest wyczerpany i kiedy plan nie ma limitu.',
+  'help.article.plans-and-billing.read.role.title':
+    'Zmieniać mogą tylko właściciele i administratorzy',
+  'help.article.plans-and-billing.read.role.body':
+    'Jeśli jesteś członkiem obszaru roboczego, możesz czytać ekran „Płatności”, ale nie możesz go zmieniać.',
+  'help.article.plans-and-billing.change.heading': 'Zmiana planu',
+  'help.article.plans-and-billing.change.interval.title':
+    'Wybierz miesięcznie lub rocznie',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Użyj przełącznika „Okres rozliczeniowy” nad planami.',
+  'help.article.plans-and-billing.change.members.title': 'Ustaw członków',
+  'help.article.plans-and-billing.change.members.detail':
+    'W planie rozliczanym od członka najpierw wybierz liczbę członków. Nie może być mniejsza niż liczba osób już w obszarze.',
+  'help.article.plans-and-billing.change.choose.title': 'Wybierz plan',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Naciśnij przycisk przy wybranym planie. Zależnie od zmiany przejdziesz do Polar, by zapłacić, albo zmiana zostanie zastosowana i wrócisz tutaj.',
+  'help.article.plans-and-billing.change.confirm':
+    'Ekran potwierdzi nowy plan albo poda, że zmiana jest zaplanowana, i kiedy zacznie działać. Jeśli nadal czeka, użyj „Odśwież”.',
+  'help.article.plans-and-billing.change.code':
+    'Masz kod promocyjny? Otwórz „Masz kod promocyjny?” nad planami i wpisz go. Działa od następnego odnowienia.',
+  'help.article.plans-and-billing.pay.heading': 'Zarządzanie płatnością',
+  'help.article.plans-and-billing.pay.body':
+    '„Zarządzaj płatnościami” otwiera portal rozliczeń Polar, naszego operatora płatności. Karta, adres rozliczeniowy i potwierdzenia są tam zarządzane, tak samo jak anulowanie.',
+  'help.article.plans-and-billing.pay.none':
+    'Dopóki obszar nie wybierze płatnego planu, nie ma profilu rozliczeń, a „Zarządzaj płatnościami” jest wyłączone. Wybór płatnego planu go tworzy.',
+  'help.article.plans-and-billing.pay.orders':
+    '„Zamówienia”, niżej na ekranie, wymienia zamówienia obszaru, od najnowszego.',
+  'help.article.plans-and-billing.pay.failed':
+    'Jeśli ostatnia płatność nie przeszła, mówi o tym blok planu u góry. Zaktualizuj kartę w portalu.',
+  'help.article.getting-started.next.billing.label': 'Plany i płatności',
+  'help.article.getting-started.next.billing.description':
+    'Sprawdź plan i limity, zmień plan i zarządzaj płatnością.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

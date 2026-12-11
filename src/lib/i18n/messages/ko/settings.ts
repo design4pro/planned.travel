@@ -1206,6 +1206,47 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': '키보드 단축키',
   'help.article.getting-started.next.shortcuts.description':
     '어떤 키가 대신 쓰고, 옮기고, 둘러보는지 확인하세요.',
+  'help.article.plans-and-billing.title': '요금제와 결제',
+  'help.article.plans-and-billing.summary':
+    '워크스페이스의 요금제와 한도를 확인하고, 요금제를 바꾸고, 결제를 관리하세요.',
+  'help.article.plans-and-billing.intro':
+    '요금제는 사람이 아니라 워크스페이스에 속합니다. 모든 내용은 설정의 ‘결제’ 화면에 있습니다.',
+  'help.article.plans-and-billing.read.heading': '요금제와 한도 읽기',
+  'help.article.plans-and-billing.read.body':
+    '화면 위쪽에는 현재 요금제와 갱신되는지 종료되는지가 나옵니다. 그 아래 사용량은 워크스페이스가 한도마다 얼마나 썼는지 보여 줍니다: 멤버, 여행, 저장 공간, 장소.',
+  'help.article.plans-and-billing.read.live':
+    '사용량은 실시간으로 집계되며 지금 적용 중인 요금제를 따릅니다. 미터는 한도를 다 썼을 때와 요금제에 한도가 없을 때를 알려 줍니다.',
+  'help.article.plans-and-billing.read.role.title':
+    '소유자와 관리자만 바꿀 수 있습니다',
+  'help.article.plans-and-billing.read.role.body':
+    '워크스페이스 멤버라면 ‘결제’ 화면을 읽을 수는 있지만 바꿀 수는 없습니다.',
+  'help.article.plans-and-billing.change.heading': '요금제 바꾸기',
+  'help.article.plans-and-billing.change.interval.title':
+    '월간 또는 연간 고르기',
+  'help.article.plans-and-billing.change.interval.detail':
+    '요금제 위의 ‘결제 주기’ 스위치를 사용하세요.',
+  'help.article.plans-and-billing.change.members.title': '멤버 수 정하기',
+  'help.article.plans-and-billing.change.members.detail':
+    '멤버당 청구되는 요금제에서는 먼저 멤버 수를 고르세요. 이미 워크스페이스에 있는 인원보다 적을 수 없습니다.',
+  'help.article.plans-and-billing.change.choose.title': '요금제 고르기',
+  'help.article.plans-and-billing.change.choose.detail':
+    '원하는 요금제의 버튼을 누르세요. 변경에 따라 결제하러 Polar로 가거나, 변경이 바로 적용되어 여기로 돌아옵니다.',
+  'help.article.plans-and-billing.change.confirm':
+    '그러면 화면이 새 요금제를 확인하거나, 변경이 예약되었다고 알리며 적용일을 알려 줍니다. 아직 기다리는 중이면 ‘새로 고침’를 사용하세요.',
+  'help.article.plans-and-billing.change.code':
+    '프로모션 코드가 있나요? 요금제 위의 ‘프로모션 코드가 있으신가요?’를 열고 입력하세요. 다음 갱신부터 적용됩니다.',
+  'help.article.plans-and-billing.pay.heading': '결제 관리',
+  'help.article.plans-and-billing.pay.body':
+    '‘결제 관리’는 결제 서비스 업체인 Polar의 결제 포털을 엽니다. 카드, 청구 주소, 영수증은 그곳에서 관리하며 해지도 마찬가지입니다.',
+  'help.article.plans-and-billing.pay.none':
+    '워크스페이스가 유료 요금제를 고르기 전에는 결제 프로필이 없고 ‘결제 관리’가 꺼져 있습니다. 유료 요금제를 고르면 만들어집니다.',
+  'help.article.plans-and-billing.pay.orders':
+    '화면 더 아래의 ‘주문’에는 워크스페이스의 주문이 최신순으로 나옵니다.',
+  'help.article.plans-and-billing.pay.failed':
+    '마지막 결제가 처리되지 않았다면 위쪽 요금제 블록이 알려 줍니다. 포털에서 카드를 업데이트하세요.',
+  'help.article.getting-started.next.billing.label': '요금제와 결제',
+  'help.article.getting-started.next.billing.description':
+    '요금제와 한도를 확인하고, 요금제를 바꾸고, 결제를 관리하세요.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

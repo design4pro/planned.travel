@@ -1316,6 +1316,48 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'Tastenkürzel',
   'help.article.getting-started.next.shortcuts.description':
     'Sieh, welche Tasten für dich schreiben, verschieben und durchblättern.',
+  'help.article.plans-and-billing.title': 'Tarife und Abrechnung',
+  'help.article.plans-and-billing.summary':
+    'Lies den Tarif und die Grenzen deines Arbeitsbereichs, wechsle den Tarif und verwalte die Zahlung.',
+  'help.article.plans-and-billing.intro':
+    'Ein Tarif gehört zu einem Arbeitsbereich, nicht zu einer Person. Alles hier steht auf dem Bildschirm „Abrechnung“ in den Einstellungen.',
+  'help.article.plans-and-billing.read.heading': 'Tarif und Grenzen lesen',
+  'help.article.plans-and-billing.read.body':
+    'Oben auf dem Bildschirm steht der aktuelle Tarif und ob er sich verlängert oder endet. Darunter zeigt die Nutzung, wie viel von jeder Grenze der Arbeitsbereich verbraucht hat: Mitglieder, Reisen, Speicher und Orte.',
+  'help.article.plans-and-billing.read.live':
+    'Die Nutzung wird live gezählt und folgt dem Tarif, der gerade gilt. Eine Anzeige sagt, wenn ihre Grenze aufgebraucht ist und wenn der Tarif keine Grenze hat.',
+  'help.article.plans-and-billing.read.role.title':
+    'Nur Inhaber und Admins können etwas ändern',
+  'help.article.plans-and-billing.read.role.body':
+    'Als Mitglied des Arbeitsbereichs kannst du den Bildschirm „Abrechnung“ lesen, aber nicht ändern.',
+  'help.article.plans-and-billing.change.heading': 'Tarif wechseln',
+  'help.article.plans-and-billing.change.interval.title':
+    'Monatlich oder jährlich wählen',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Nutze den Schalter „Abrechnungsintervall“ über den Tarifen.',
+  'help.article.plans-and-billing.change.members.title':
+    'Die Mitglieder festlegen',
+  'help.article.plans-and-billing.change.members.detail':
+    'Bei einem Tarif, der pro Mitglied abgerechnet wird, wähle zuerst die Zahl der Mitglieder. Sie darf nicht unter der Zahl der Personen im Arbeitsbereich liegen.',
+  'help.article.plans-and-billing.change.choose.title': 'Den Tarif wählen',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Drücke die Schaltfläche beim gewünschten Tarif. Je nach Änderung gehst du zu Polar, um zu zahlen, oder die Änderung wird angewendet und du kommst hierher zurück.',
+  'help.article.plans-and-billing.change.confirm':
+    'Der Bildschirm bestätigt dann den neuen Tarif oder nennt das Datum, an dem die geplante Änderung gilt. Wartet er noch, nutze „Aktualisieren“.',
+  'help.article.plans-and-billing.change.code':
+    'Du hast einen Aktionscode? Öffne „Haben Sie einen Aktionscode?“ über den Tarifen und gib ihn ein. Er gilt ab deiner nächsten Verlängerung.',
+  'help.article.plans-and-billing.pay.heading': 'Zahlung verwalten',
+  'help.article.plans-and-billing.pay.body':
+    '„Abrechnung verwalten“ öffnet das Abrechnungsportal von Polar, unserem Zahlungsanbieter. Karte, Rechnungsadresse und Belege verwaltest du dort, und dort kündigst du auch.',
+  'help.article.plans-and-billing.pay.none':
+    'Solange ein Arbeitsbereich keinen kostenpflichtigen Tarif gewählt hat, gibt es kein Abrechnungsprofil, und „Abrechnung verwalten“ ist ausgeschaltet. Ein kostenpflichtiger Tarif legt eines an.',
+  'help.article.plans-and-billing.pay.orders':
+    '„Bestellungen“ weiter unten listet die Bestellungen des Arbeitsbereichs, die neueste zuerst.',
+  'help.article.plans-and-billing.pay.failed':
+    'Ging die letzte Zahlung nicht durch, sagt das der Tarifblock oben. Aktualisiere deine Karte im Portal.',
+  'help.article.getting-started.next.billing.label': 'Tarife und Abrechnung',
+  'help.article.getting-started.next.billing.description':
+    'Tarif und Grenzen lesen, den Tarif wechseln und die Zahlung verwalten.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

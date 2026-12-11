@@ -1308,6 +1308,48 @@ const messages = {
     'Συντομεύσεις πληκτρολογίου',
   'help.article.getting-started.next.shortcuts.description':
     'Δείτε ποια πλήκτρα γράφουν, μετακινούν και περιηγούνται για εσάς.',
+  'help.article.plans-and-billing.title': 'Πλάνα και χρέωση',
+  'help.article.plans-and-billing.summary':
+    'Δες το πλάνο και τα όρια του χώρου εργασίας, άλλαξε πλάνο και διαχειρίσου την πληρωμή.',
+  'help.article.plans-and-billing.intro':
+    'Ένα πλάνο ανήκει σε χώρο εργασίας, όχι σε άτομο. Όλα βρίσκονται στην οθόνη «Χρεώσεις» των Ρυθμίσεων.',
+  'help.article.plans-and-billing.read.heading':
+    'Ανάγνωση του πλάνου και των ορίων του',
+  'help.article.plans-and-billing.read.body':
+    'Η κορυφή της οθόνης δείχνει το τρέχον πλάνο και αν ανανεώνεται ή λήγει. Από κάτω, η χρήση δείχνει πόσο από κάθε όριο έχει καταναλώσει ο χώρος: μέλη, ταξίδια, αποθήκευση και μέρη.',
+  'help.article.plans-and-billing.read.live':
+    'Η χρήση μετριέται ζωντανά και ακολουθεί το πλάνο που ισχύει τώρα. Ένας μετρητής λέει πότε εξαντλείται το όριό του και πότε το πλάνο δεν έχει όριο.',
+  'help.article.plans-and-billing.read.role.title':
+    'Μόνο οι ιδιοκτήτες και οι διαχειριστές μπορούν να αλλάξουν κάτι',
+  'help.article.plans-and-billing.read.role.body':
+    'Αν είσαι μέλος του χώρου εργασίας, μπορείς να διαβάσεις την οθόνη «Χρεώσεις» αλλά όχι να την αλλάξεις.',
+  'help.article.plans-and-billing.change.heading': 'Αλλαγή πλάνου',
+  'help.article.plans-and-billing.change.interval.title':
+    'Επίλεξε μηνιαία ή ετήσια',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Χρησιμοποίησε τον διακόπτη «Περίοδος χρέωσης» πάνω από τα πλάνα.',
+  'help.article.plans-and-billing.change.members.title': 'Όρισε τα μέλη',
+  'help.article.plans-and-billing.change.members.detail':
+    'Σε πλάνο που χρεώνεται ανά μέλος, επίλεξε πρώτα τον αριθμό των μελών. Δεν μπορεί να είναι μικρότερος από τα άτομα που ήδη υπάρχουν στον χώρο.',
+  'help.article.plans-and-billing.change.choose.title': 'Επίλεξε το πλάνο',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Πάτησε το κουμπί του πλάνου που θες. Ανάλογα με την αλλαγή, πας στην Polar για να πληρώσεις ή η αλλαγή εφαρμόζεται και επιστρέφεις εδώ.',
+  'help.article.plans-and-billing.change.confirm':
+    'Η οθόνη επιβεβαιώνει μετά το νέο πλάνο ή λέει ότι η αλλαγή είναι προγραμματισμένη και πότε ισχύει. Αν περιμένει ακόμη, χρησιμοποίησε «Ανανέωση».',
+  'help.article.plans-and-billing.change.code':
+    'Έχεις κωδικό προσφοράς; Άνοιξε «Έχετε κωδικό προσφοράς;» πάνω από τα πλάνα και γράψ’ τον. Ισχύει από την επόμενη ανανέωση.',
+  'help.article.plans-and-billing.pay.heading': 'Διαχείριση πληρωμής',
+  'help.article.plans-and-billing.pay.body':
+    'Το «Διαχείριση χρεώσεων» ανοίγει την πύλη χρέωσης της Polar, του παρόχου πληρωμών μας. Εκεί διαχειρίζεσαι κάρτα, διεύθυνση χρέωσης και αποδείξεις, καθώς και την ακύρωση.',
+  'help.article.plans-and-billing.pay.none':
+    'Όσο ένας χώρος δεν έχει επιλέξει επί πληρωμή πλάνο, δεν έχει προφίλ χρέωσης και το «Διαχείριση χρεώσεων» είναι απενεργοποιημένο. Η επιλογή επί πληρωμή πλάνου το δημιουργεί.',
+  'help.article.plans-and-billing.pay.orders':
+    'Το «Παραγγελίες», πιο κάτω στην οθόνη, παραθέτει τις παραγγελίες του χώρου, τις νεότερες πρώτα.',
+  'help.article.plans-and-billing.pay.failed':
+    'Αν η τελευταία πληρωμή δεν πέρασε, το λέει το μπλοκ του πλάνου στην κορυφή. Ενημέρωσε την κάρτα σου στην πύλη.',
+  'help.article.getting-started.next.billing.label': 'Πλάνα και χρέωση',
+  'help.article.getting-started.next.billing.description':
+    'Δες το πλάνο και τα όρια, άλλαξε πλάνο και διαχειρίσου την πληρωμή.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

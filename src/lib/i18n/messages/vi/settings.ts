@@ -1276,6 +1276,47 @@ const messages = {
   'help.article.getting-started.next.shortcuts.label': 'Phím tắt',
   'help.article.getting-started.next.shortcuts.description':
     'Xem những phím nào viết, di chuyển và duyệt thay bạn.',
+  'help.article.plans-and-billing.title': 'Gói và thanh toán',
+  'help.article.plans-and-billing.summary':
+    'Xem gói và giới hạn của không gian làm việc, đổi gói và quản lý thanh toán.',
+  'help.article.plans-and-billing.intro':
+    'Gói thuộc về một không gian làm việc, không thuộc về một người. Mọi thứ nằm ở màn hình “Thanh toán” trong Cài đặt.',
+  'help.article.plans-and-billing.read.heading': 'Xem gói và giới hạn',
+  'help.article.plans-and-billing.read.body':
+    'Đầu màn hình nêu gói hiện tại và cho biết gói sẽ gia hạn hay kết thúc. Bên dưới, mức sử dụng cho thấy không gian đã dùng bao nhiêu mỗi giới hạn: thành viên, chuyến đi, dung lượng và địa điểm.',
+  'help.article.plans-and-billing.read.live':
+    'Mức sử dụng được đếm trực tiếp và theo gói đang có hiệu lực. Thước đo cho biết khi giới hạn đã hết và khi gói không có giới hạn.',
+  'help.article.plans-and-billing.read.role.title':
+    'Chỉ chủ sở hữu và quản trị viên mới đổi được',
+  'help.article.plans-and-billing.read.role.body':
+    'Nếu bạn là thành viên của không gian làm việc, bạn đọc được màn hình “Thanh toán” nhưng không đổi được.',
+  'help.article.plans-and-billing.change.heading': 'Đổi gói',
+  'help.article.plans-and-billing.change.interval.title':
+    'Chọn theo tháng hoặc theo năm',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Dùng công tắc “Chu kỳ thanh toán” phía trên các gói.',
+  'help.article.plans-and-billing.change.members.title': 'Đặt số thành viên',
+  'help.article.plans-and-billing.change.members.detail':
+    'Với gói tính theo thành viên, hãy chọn số thành viên trước. Số này không được ít hơn số người đã có trong không gian.',
+  'help.article.plans-and-billing.change.choose.title': 'Chọn gói',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Nhấn nút của gói bạn muốn. Tùy thay đổi, bạn sang Polar để thanh toán, hoặc thay đổi được áp dụng và bạn quay lại đây.',
+  'help.article.plans-and-billing.change.confirm':
+    'Sau đó màn hình xác nhận gói mới, hoặc cho biết thay đổi đã được lên lịch và ngày có hiệu lực. Nếu vẫn đang chờ, hãy dùng “Làm mới”.',
+  'help.article.plans-and-billing.change.code':
+    'Có mã khuyến mãi? Mở “Bạn có mã khuyến mãi?” phía trên các gói và nhập mã. Mã áp dụng từ kỳ gia hạn tiếp theo.',
+  'help.article.plans-and-billing.pay.heading': 'Quản lý thanh toán',
+  'help.article.plans-and-billing.pay.body':
+    '“Quản lý thanh toán” mở cổng thanh toán của Polar, nhà cung cấp thanh toán của chúng tôi. Thẻ, địa chỉ thanh toán và biên nhận được quản lý ở đó, việc hủy cũng vậy.',
+  'help.article.plans-and-billing.pay.none':
+    'Khi không gian chưa chọn gói trả phí thì chưa có hồ sơ thanh toán và “Quản lý thanh toán” bị tắt. Chọn gói trả phí sẽ tạo hồ sơ.',
+  'help.article.plans-and-billing.pay.orders':
+    '“Đơn hàng” ở phía dưới màn hình liệt kê các đơn hàng của không gian, mới nhất trước.',
+  'help.article.plans-and-billing.pay.failed':
+    'Nếu lần thanh toán gần nhất không thành công, khối gói ở đầu màn hình sẽ nói rõ. Hãy cập nhật thẻ trong cổng.',
+  'help.article.getting-started.next.billing.label': 'Gói và thanh toán',
+  'help.article.getting-started.next.billing.description':
+    'Xem gói và giới hạn, đổi gói và quản lý thanh toán.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
