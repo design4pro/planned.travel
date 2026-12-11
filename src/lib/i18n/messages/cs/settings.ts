@@ -1103,6 +1103,46 @@ const messages = {
   'help.article.getting-started.next.money.label': 'Peníze a kdo komu dluží',
   'help.article.getting-started.next.money.description':
     'Zapisujte náklady, dělte je a vyrovnejte se.',
+  'help.article.packing-lists.title': 'Balicí seznamy',
+  'help.article.packing-lists.summary':
+    'Vytvářejte balicí seznamy a úkoly, odškrtávejte položky a kopírujte cesty.',
+  'help.article.packing-lists.intro':
+    'Otevřete cestu a zvolte Seznamy. Najdete tam balicí seznamy a úkoly k cestě.',
+  'help.article.packing-lists.packs.heading': 'Balení a úkoly',
+  'help.article.packing-lists.packs.add.title': 'Zvolte Nový seznam',
+  'help.article.packing-lists.packs.add.detail':
+    'Tlačítko je nahoře na kartě Seznamy.',
+  'help.article.packing-lists.packs.shape.title': 'Určete, k čemu seznam je',
+  'help.article.packing-lists.packs.shape.detail':
+    'Pojmenujte ho a vyberte druh: Balení, Úkoly, Nákupy nebo Doklady. V poli Patří nechte Všichni na cestě, nebo vyberte jednoho člověka.',
+  'help.article.packing-lists.packs.items.title': 'Přidejte položky',
+  'help.article.packing-lists.packs.items.detail':
+    'Napište položku do pole pod seznamem a stiskněte Enter. Tlačítko vedle pole otevře celý formulář, kde můžete zadat váhu, skupinu nebo odpovědnou osobu.',
+  'help.article.packing-lists.packs.groups':
+    'Volbou Přidat skupinu zařadíte položky pod nadpisy, například Oblečení. Prázdný balicí seznam také nabízí Přidat startovní sadu s běžnými věcmi do začátku.',
+  'help.article.packing-lists.packs.templates':
+    'Chcete-li seznam použít znovu, zvolte v jeho nabídce Uložit jako šablonu. Šablonu vidí všichni ve vašem pracovním prostoru a volba Ze šablony z ní přidá k cestě nový seznam.',
+  'help.article.packing-lists.packs.roles.title': 'Kdo může seznamy měnit',
+  'help.article.packing-lists.packs.roles.body':
+    'Seznamy může měnit vlastník cesty a editoři. Ostatní, kdo cestu vidí, je mohou číst. U archivované cesty je nemůže měnit nikdo, dokud se neobnoví.',
+  'help.article.packing-lists.ticking.heading': 'Odškrtávání',
+  'help.article.packing-lists.ticking.body':
+    'Až věc zabalíte nebo vyřídíte, zaškrtněte políčko u položky. Stejné odškrtnutí vidí každý, kdo seznam otevře, a ukazatel postupu se posune.',
+  'help.article.packing-lists.ticking.filters':
+    'Filtry Ještě zbývá a Hotovo rozlišují položky podle odškrtnutí. Společné ukáže seznamy pro všechny na cestě, Moje ty, které patří vám.',
+  'help.article.packing-lists.ticking.all':
+    'V nabídce seznamu najdete Odškrtnout vše, Zrušit všechna odškrtnutí a Vyčistit na další cestu, které položky ponechá a odškrtnutí odstraní.',
+  'help.article.packing-lists.copy.heading': 'Kopírování cesty',
+  'help.article.packing-lists.copy.body':
+    'Na stránce Moje cesty otevřete nabídku cesty a zvolte Kopírovat. Kopii pojmenujte, nastavte termín nebo zvolte Kopírovat bez termínu a pak Kopírovat cestu. Cestu může zkopírovat každý, kdo ji vidí, a kopie patří jemu.',
+  'help.article.packing-lists.copy.carries':
+    'Přenesou se dny, místa, poznámky a seznamy kromě úkolů. Zkopírovaný seznam nemá nic odškrtnuto a nikdo k němu není přiřazen.',
+  'help.article.packing-lists.copy.stays.title': 'Co se nekopíruje',
+  'help.article.packing-lists.copy.stays.body':
+    'Nekopírují se rezervace, doprava, pobyty, výdaje, soubory ani lidé na cestě.',
+  'help.article.getting-started.next.packing.label': 'Balicí seznamy',
+  'help.article.getting-started.next.packing.description':
+    'Sbalte se, odškrtávejte a zkopírujte cestu.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

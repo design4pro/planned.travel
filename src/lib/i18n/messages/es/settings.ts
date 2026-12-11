@@ -1115,6 +1115,47 @@ const messages = {
   'help.article.getting-started.next.money.label': 'El dinero y quién debe qué',
   'help.article.getting-started.next.money.description':
     'Anota gastos, repártelos y salda las cuentas.',
+  'help.article.packing-lists.title': 'Listas de equipaje',
+  'help.article.packing-lists.summary':
+    'Crea listas de equipaje y de pendientes, márcalas y copia un viaje.',
+  'help.article.packing-lists.intro':
+    'Abre un viaje y elige Listas. Ahí están las listas de equipaje y los pendientes del viaje.',
+  'help.article.packing-lists.packs.heading': 'Equipaje y pendientes',
+  'help.article.packing-lists.packs.add.title': 'Elige Nueva lista',
+  'help.article.packing-lists.packs.add.detail':
+    'El botón está arriba, en la pestaña Listas.',
+  'help.article.packing-lists.packs.shape.title': 'Di para qué es la lista',
+  'help.article.packing-lists.packs.shape.detail':
+    'Ponle nombre y elige su tipo: Equipaje, Pendientes, Compras o Documentos. En Pertenece a, deja Todos los del viaje o elige a una persona.',
+  'help.article.packing-lists.packs.items.title': 'Añade lo que va en ella',
+  'help.article.packing-lists.packs.items.detail':
+    'Escribe un elemento en el campo bajo la lista y pulsa Enter. El botón junto al campo abre el formulario completo, donde puedes indicar un peso, un grupo o un responsable.',
+  'help.article.packing-lists.packs.groups':
+    'Elige Añadir un grupo para poner los elementos bajo títulos como Ropa. Una lista de equipaje vacía también ofrece Añadir el kit inicial, con cosas habituales para empezar.',
+  'help.article.packing-lists.packs.templates':
+    'Para volver a usar una lista, elige Guardar como plantilla en su menú. Todos en tu espacio de trabajo pueden ver la plantilla, y Desde una plantilla añade a un viaje una lista nueva a partir de ella.',
+  'help.article.packing-lists.packs.roles.title':
+    'Quién puede cambiar las listas',
+  'help.article.packing-lists.packs.roles.body':
+    'El propietario y los editores del viaje pueden cambiar las listas. Las demás personas que ven el viaje pueden leerlas. En un viaje archivado nadie puede cambiarlas hasta que se restaure.',
+  'help.article.packing-lists.ticking.heading': 'Marcar cosas',
+  'help.article.packing-lists.ticking.body':
+    'Marca la casilla de un elemento cuando lo hayas metido en la maleta o hecho. Todos los que abren la lista ven la misma marca, y la barra de progreso avanza.',
+  'help.article.packing-lists.ticking.filters':
+    'Aún por hacer y Hecho filtran los elementos según estén marcados. Compartidas muestra las listas de todos los del viaje, y Mías las que te pertenecen.',
+  'help.article.packing-lists.ticking.all':
+    'El menú de una lista tiene Marcar todo, Desmarcar todo y Reiniciar para el próximo viaje, que conserva los elementos y quita sus marcas.',
+  'help.article.packing-lists.copy.heading': 'Copiar un viaje',
+  'help.article.packing-lists.copy.body':
+    'En Mis viajes, abre el menú de un viaje y elige Copiar. Pon nombre a la copia, fija sus fechas o elige Copiar sin fechas, y después elige Copiar viaje. Cualquiera que vea un viaje puede copiarlo, y la copia es suya.',
+  'help.article.packing-lists.copy.carries':
+    'Se copian los días, los lugares, las notas y las listas, excepto las de pendientes. Una lista copiada llega sin nada marcado y sin nadie asignado.',
+  'help.article.packing-lists.copy.stays.title': 'Lo que no se copia',
+  'help.article.packing-lists.copy.stays.body':
+    'No se copian las reservas, los transportes, las estancias, los gastos, los archivos ni las personas del viaje.',
+  'help.article.getting-started.next.packing.label': 'Listas de equipaje',
+  'help.article.getting-started.next.packing.description':
+    'Haz la maleta, marca lo que tienes y copia un viaje.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

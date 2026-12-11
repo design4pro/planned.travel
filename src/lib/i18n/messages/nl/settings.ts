@@ -1110,6 +1110,47 @@ const messages = {
     'Geld en wie wat moet betalen',
   'help.article.getting-started.next.money.description':
     'Leg kosten vast, verdeel ze en reken af.',
+  'help.article.packing-lists.title': 'Paklijsten',
+  'help.article.packing-lists.summary':
+    'Maak paklijsten en to-do’s, vink ze af en kopieer een reis.',
+  'help.article.packing-lists.intro':
+    'Open een reis en kies Lijsten. Daar staan de paklijsten en to-do’s van de reis.',
+  'help.article.packing-lists.packs.heading': 'Inpakken en to-do’s',
+  'help.article.packing-lists.packs.add.title': 'Kies Nieuwe lijst',
+  'help.article.packing-lists.packs.add.detail':
+    'De knop staat bovenaan het tabblad Lijsten.',
+  'help.article.packing-lists.packs.shape.title':
+    'Bepaal waar de lijst voor is',
+  'help.article.packing-lists.packs.shape.detail':
+    'Geef de lijst een naam en kies de soort: Inpakken, Te doen, Boodschappen of Documenten. Laat bij Hoort bij de keuze Iedereen op de reis staan of kies één persoon.',
+  'help.article.packing-lists.packs.items.title': 'Voeg items toe',
+  'help.article.packing-lists.packs.items.detail':
+    'Typ een item in het veld onder de lijst en druk op Enter. De knop naast het veld opent het volledige formulier, waar je een gewicht, groep of verantwoordelijke kiest.',
+  'help.article.packing-lists.packs.groups':
+    'Kies Groep toevoegen om items onder kopjes zoals Kleding te zetten. Een lege paklijst biedt ook Startset toevoegen, met veelgebruikte spullen om mee te beginnen.',
+  'help.article.packing-lists.packs.templates':
+    'Wil je een lijst opnieuw gebruiken, kies dan Opslaan als sjabloon in het menu. Iedereen in je werkruimte ziet het sjabloon, en Uit een sjabloon voegt daarmee een nieuwe lijst aan een reis toe.',
+  'help.article.packing-lists.packs.roles.title': 'Wie lijsten kan wijzigen',
+  'help.article.packing-lists.packs.roles.body':
+    'De eigenaar en bewerkers van de reis kunnen lijsten wijzigen. Anderen die de reis zien, kunnen ze lezen. Bij een gearchiveerde reis kan niemand ze wijzigen tot de reis is hersteld.',
+  'help.article.packing-lists.ticking.heading': 'Dingen afvinken',
+  'help.article.packing-lists.ticking.body':
+    'Vink het vakje naast een item aan als het is ingepakt of gedaan. Iedereen die de lijst opent, ziet hetzelfde vinkje, en de voortgangsbalk schuift mee.',
+  'help.article.packing-lists.ticking.filters':
+    'Nog te doen en Klaar filteren de items op hun vinkje. Gedeeld toont de lijsten voor iedereen op de reis, Van mij de lijsten die van jou zijn.',
+  'help.article.packing-lists.ticking.all':
+    'Het menu van een lijst heeft Alles afvinken, Alle vinkjes weghalen en Opnieuw instellen voor de volgende reis, waarbij de items blijven en de vinkjes verdwijnen.',
+  'help.article.packing-lists.copy.heading': 'Een reis kopiëren',
+  'help.article.packing-lists.copy.body':
+    'Open bij Mijn reizen het menu van een reis en kies Kopiëren. Geef de kopie een naam, stel de datums in of kies Kopiëren zonder datums, en kies dan Reis kopiëren. Iedereen die een reis kan zien, kan die kopiëren, en de kopie is van die persoon.',
+  'help.article.packing-lists.copy.carries':
+    'Dagen, plaatsen, notities en lijsten gaan mee, behalve to-dolijsten. In een gekopieerde lijst is niets afgevinkt en niemand toegewezen.',
+  'help.article.packing-lists.copy.stays.title': 'Wat achterblijft',
+  'help.article.packing-lists.copy.stays.body':
+    'Reserveringen, vervoer, verblijven, uitgaven, bestanden en de mensen op de reis worden niet gekopieerd.',
+  'help.article.getting-started.next.packing.label': 'Paklijsten',
+  'help.article.getting-started.next.packing.description':
+    'Pak in, vink af en kopieer een reis.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

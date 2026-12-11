@@ -1089,6 +1089,46 @@ const messages = {
     'Pengar och vem som är skyldig vad',
   'help.article.getting-started.next.money.description':
     'Registrera kostnader, dela dem och gör upp.',
+  'help.article.packing-lists.title': 'Packlistor',
+  'help.article.packing-lists.summary':
+    'Gör packlistor och att göra-listor, bocka av och kopiera en resa.',
+  'help.article.packing-lists.intro':
+    'Öppna en resa och välj Listor. Där finns resans packlistor och att göra-listor.',
+  'help.article.packing-lists.packs.heading': 'Packning och att göra',
+  'help.article.packing-lists.packs.add.title': 'Välj Ny lista',
+  'help.article.packing-lists.packs.add.detail':
+    'Knappen finns högst upp på fliken Listor.',
+  'help.article.packing-lists.packs.shape.title': 'Ange vad listan är till för',
+  'help.article.packing-lists.packs.shape.detail':
+    'Ge den ett namn och välj sort: Packning, Att göra, Inköp eller Dokument. Under Tillhör behåller du Alla på resan eller väljer en person.',
+  'help.article.packing-lists.packs.items.title': 'Lägg till saker',
+  'help.article.packing-lists.packs.items.detail':
+    'Skriv en sak i fältet under listan och tryck på Enter. Knappen bredvid fältet öppnar hela formuläret, där du kan ange vikt, grupp eller ansvarig.',
+  'help.article.packing-lists.packs.groups':
+    'Välj Lägg till en grupp för att samla saker under rubriker som Kläder. En tom packlista erbjuder även Lägg till startpaketet, med vanliga saker att börja med.',
+  'help.article.packing-lists.packs.templates':
+    'Vill du använda en lista igen väljer du Spara som mall i dess meny. Alla i din arbetsyta kan se mallen, och Från en mall lägger till en ny lista från den på en resa.',
+  'help.article.packing-lists.packs.roles.title': 'Vem som kan ändra listor',
+  'help.article.packing-lists.packs.roles.body':
+    'Resans ägare och redaktörer kan ändra listor. Andra som kan se resan kan läsa dem. På en arkiverad resa kan ingen ändra dem förrän den har återställts.',
+  'help.article.packing-lists.ticking.heading': 'Bocka av',
+  'help.article.packing-lists.ticking.body':
+    'Bocka i rutan bredvid en sak när den är packad eller klar. Alla som öppnar listan ser samma bock, och förloppsindikatorn rör sig med den.',
+  'help.article.packing-lists.ticking.filters':
+    'Kvar att göra och Klart filtrerar sakerna efter bock. Delade visar listorna för alla på resan, och Mina visar dem som tillhör dig.',
+  'help.article.packing-lists.ticking.all':
+    'En listas meny har Bocka av allt, Ta bort alla bockar och Nollställ för nästa resa, som behåller sakerna och tar bort bockarna.',
+  'help.article.packing-lists.copy.heading': 'Kopiera en resa',
+  'help.article.packing-lists.copy.body':
+    'Öppna en resas meny under Mina resor och välj Kopiera. Namnge kopian, ange datum eller välj Kopiera utan datum, och välj sedan Kopiera resan. Alla som kan se en resa kan kopiera den, och kopian blir deras.',
+  'help.article.packing-lists.copy.carries':
+    'Dagar, platser, anteckningar och listor följer med, utom att göra-listor. I en kopierad lista är inget avbockat och ingen tilldelad.',
+  'help.article.packing-lists.copy.stays.title': 'Det som inte följer med',
+  'help.article.packing-lists.copy.stays.body':
+    'Bokningar, transporter, vistelser, utgifter, filer och personerna på resan kopieras inte.',
+  'help.article.getting-started.next.packing.label': 'Packlistor',
+  'help.article.getting-started.next.packing.description':
+    'Packa, bocka av och kopiera en resa.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

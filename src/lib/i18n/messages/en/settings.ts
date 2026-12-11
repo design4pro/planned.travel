@@ -1159,6 +1159,46 @@ const messages = {
   'help.article.getting-started.next.money.label': 'Money and who owes what',
   'help.article.getting-started.next.money.description':
     'Record costs, split them and settle up.',
+  'help.article.packing-lists.title': 'Packing lists',
+  'help.article.packing-lists.summary':
+    'Make packing lists and to-dos, tick things off and copy a trip.',
+  'help.article.packing-lists.intro':
+    'Open a trip and choose Lists. The trip’s packing lists and to-dos are there.',
+  'help.article.packing-lists.packs.heading': 'Packs and to-dos',
+  'help.article.packing-lists.packs.add.title': 'Choose New list',
+  'help.article.packing-lists.packs.add.detail':
+    'The button is at the top of the Lists tab.',
+  'help.article.packing-lists.packs.shape.title': 'Say what the list is for',
+  'help.article.packing-lists.packs.shape.detail':
+    'Name it and pick its kind: Packing, To-do, Shopping or Documents. A packing list is also called a pack. Under Belongs to, keep Everyone on the trip or pick one person.',
+  'help.article.packing-lists.packs.items.title': 'Add what goes on it',
+  'help.article.packing-lists.packs.items.detail':
+    'Type an item in the field under the list and press Enter. The button beside the field opens the full form, where you can set a weight, a group or an owner.',
+  'help.article.packing-lists.packs.groups':
+    'Choose Add a group to put items under headings such as Clothing. An empty packing list also offers Add the starter set, with common things to start from.',
+  'help.article.packing-lists.packs.templates':
+    'To use a list again, choose Save as template in its menu. Everyone in your workspace can see the template, and From a template adds a new list from it to a trip.',
+  'help.article.packing-lists.packs.roles.title': 'Who can change lists',
+  'help.article.packing-lists.packs.roles.body':
+    'The trip’s owner and editors can change lists. Others who can see the trip can read them. On an archived trip nobody can change them until it is restored.',
+  'help.article.packing-lists.ticking.heading': 'Ticking things off',
+  'help.article.packing-lists.ticking.body':
+    'Tick the box beside an item when it is packed or done. Everyone who opens the list sees the same tick, and the progress bar moves with it.',
+  'help.article.packing-lists.ticking.filters':
+    'Still to do and Done filter the items by their tick. Shared shows the lists for everyone on the trip, and Mine shows the ones that belong to you.',
+  'help.article.packing-lists.ticking.all':
+    'A list’s menu has Tick everything, Untick everything and Reset for the next trip, which keeps the items and removes their ticks.',
+  'help.article.packing-lists.copy.heading': 'Copying a trip',
+  'help.article.packing-lists.copy.body':
+    'On My trips, open a trip’s menu and choose Copy. Name the copy, set its dates or choose Copy without dates, then choose Copy trip. Anyone who can see a trip can copy it, and the copy is theirs.',
+  'help.article.packing-lists.copy.carries':
+    'Days, places, notes and lists come across, except to-do lists. A copied list arrives with nothing ticked and nobody assigned.',
+  'help.article.packing-lists.copy.stays.title': 'What stays behind',
+  'help.article.packing-lists.copy.stays.body':
+    'Reservations, transport, stays, expenses, files and the people on the trip are not copied.',
+  'help.article.getting-started.next.packing.label': 'Packing lists',
+  'help.article.getting-started.next.packing.description':
+    'Pack, tick things off and copy a trip.',
 } as const satisfies NamespaceMessages
 
 export default messages

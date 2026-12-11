@@ -1096,6 +1096,46 @@ const messages = {
   'help.article.getting-started.next.money.label': 'Pénz, és ki kinek tartozik',
   'help.article.getting-started.next.money.description':
     'Rögzítsd a költségeket, oszd el őket, és számoljatok el.',
+  'help.article.packing-lists.title': 'Csomagolási listák',
+  'help.article.packing-lists.summary':
+    'Készítsen csomagolási és tennivalólistákat, pipálja ki a tételeket, és másoljon utazást.',
+  'help.article.packing-lists.intro':
+    'Nyisson meg egy utazást, és válassza a Listák fület. Itt vannak az utazás csomagolási listái és tennivalói.',
+  'help.article.packing-lists.packs.heading': 'Csomagolás és tennivalók',
+  'help.article.packing-lists.packs.add.title': 'Válassza az Új lista gombot',
+  'help.article.packing-lists.packs.add.detail':
+    'A gomb a Listák fül tetején található.',
+  'help.article.packing-lists.packs.shape.title': 'Adja meg, mire való a lista',
+  'help.article.packing-lists.packs.shape.detail':
+    'Nevezze el, és válassza ki a fajtáját: Csomagolás, Tennivalók, Bevásárlás vagy Iratok. Az Ehhez tartozik mezőben hagyja a Mindenki az úton értéket, vagy válasszon egy személyt.',
+  'help.article.packing-lists.packs.items.title': 'Vegye fel a tételeket',
+  'help.article.packing-lists.packs.items.detail':
+    'Írjon be egy tételt a lista alatti mezőbe, és nyomja meg az Enter billentyűt. A mező melletti gomb megnyitja a teljes űrlapot, ahol súlyt, csoportot vagy felelőst adhat meg.',
+  'help.article.packing-lists.packs.groups':
+    'A Csoport hozzáadása gombbal a tételeket címsorok alá rendezheti, például Ruházat. Az üres csomagolási lista A kezdőcsomag hozzáadása lehetőséget is kínálja, gyakori dolgokkal a kezdéshez.',
+  'help.article.packing-lists.packs.templates':
+    'Ha egy listát újra használna, válassza a menüjében a Mentés sablonként pontot. A sablont a munkaterület minden tagja látja, a Sablonból gomb pedig új listát ad belőle egy utazáshoz.',
+  'help.article.packing-lists.packs.roles.title': 'Ki módosíthatja a listákat',
+  'help.article.packing-lists.packs.roles.body':
+    'A listákat az utazás tulajdonosa és szerkesztői módosíthatják. Mások, akik látják az utazást, olvashatják őket. Archivált utazásnál a visszaállításig senki sem módosíthatja őket.',
+  'help.article.packing-lists.ticking.heading': 'Kipipálás',
+  'help.article.packing-lists.ticking.body':
+    'Pipálja ki a tétel melletti jelölőnégyzetet, ha becsomagolta vagy elintézte. A listát megnyitók mind ugyanazt a pipát látják, és a folyamatjelző is halad.',
+  'help.article.packing-lists.ticking.filters':
+    'A Még hátravan és a Kész a pipa szerint szűri a tételeket. A Közös az úton lévő mindenki listáit mutatja, a Sajátom pedig az Önhöz tartozókat.',
+  'help.article.packing-lists.ticking.all':
+    'A lista menüjében ott a Mindet kipipálom, a Minden pipa levétele és a Visszaállítás a következő útra, amely megtartja a tételeket, és leveszi a pipákat.',
+  'help.article.packing-lists.copy.heading': 'Utazás másolása',
+  'help.article.packing-lists.copy.body':
+    'Az Utazásaim oldalon nyissa meg egy utazás menüjét, és válassza a Másolás pontot. Nevezze el a másolatot, adja meg a dátumokat, vagy válassza a Másolás dátumok nélkül lehetőséget, majd az Utazás másolása gombot. Aki látja az utazást, lemásolhatja, és a másolat az övé lesz.',
+  'help.article.packing-lists.copy.carries':
+    'Átkerülnek a napok, a helyek, a jegyzetek és a listák, a tennivalólisták kivételével. A lemásolt listán semmi nincs kipipálva, és senki nincs hozzárendelve.',
+  'help.article.packing-lists.copy.stays.title': 'Ami nem kerül át',
+  'help.article.packing-lists.copy.stays.body':
+    'A foglalások, a közlekedés, a szállások, a kiadások, a fájlok és az utazás résztvevői nem másolódnak.',
+  'help.article.getting-started.next.packing.label': 'Csomagolási listák',
+  'help.article.getting-started.next.packing.description':
+    'Csomagoljon, pipáljon ki, és másoljon utazást.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

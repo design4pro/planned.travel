@@ -1047,6 +1047,46 @@ const messages = {
     'お金と、誰が誰にいくら払うか',
   'help.article.getting-started.next.money.description':
     '費用を記録して分担し、精算します。',
+  'help.article.packing-lists.title': '持ち物リスト',
+  'help.article.packing-lists.summary':
+    '持ち物ややることのリストを作り、チェックを付け、旅行を複製します。',
+  'help.article.packing-lists.intro':
+    '旅行を開いて「リスト」を選びます。旅行の持ち物リストややることリストがあります。',
+  'help.article.packing-lists.packs.heading': '持ち物とやること',
+  'help.article.packing-lists.packs.add.title': '「新しいリスト」を選ぶ',
+  'help.article.packing-lists.packs.add.detail':
+    'ボタンは「リスト」タブの上部にあります。',
+  'help.article.packing-lists.packs.shape.title': 'リストの用途を決める',
+  'help.article.packing-lists.packs.shape.detail':
+    '名前を付けて、種類を「荷造り」「やること」「買い物」「書類」から選びます。「所属」は「旅行の全員」のままにするか、一人を選びます。',
+  'help.article.packing-lists.packs.items.title': '項目を追加する',
+  'help.article.packing-lists.packs.items.detail':
+    'リストの下の欄に項目を入力して Enter を押します。欄の横のボタンから詳しい入力画面を開くと、重さ、グループ、担当者を設定できます。',
+  'help.article.packing-lists.packs.groups':
+    '「グループを追加」を選ぶと、「衣類」などの見出しごとに項目をまとめられます。空の持ち物リストには「スターターセットを追加」もあり、よく使う持ち物から始められます。',
+  'help.article.packing-lists.packs.templates':
+    'リストを再利用するには、メニューから「テンプレートとして保存」を選びます。テンプレートはワークスペースの全員に表示され、「テンプレートから」でそこから新しいリストを旅行に追加できます。',
+  'help.article.packing-lists.packs.roles.title': 'リストを変更できる人',
+  'help.article.packing-lists.packs.roles.body':
+    'リストを変更できるのは旅行のオーナーと編集者です。旅行を閲覧できるほかの人は読むことができます。アーカイブした旅行は、復元するまで誰も変更できません。',
+  'help.article.packing-lists.ticking.heading': 'チェックを付ける',
+  'help.article.packing-lists.ticking.body':
+    '荷物を詰めたり用事が済んだりしたら、項目の横の欄にチェックを付けます。リストを開いた全員に同じチェックが表示され、進捗バーも進みます。',
+  'help.article.packing-lists.ticking.filters':
+    '「まだやること」と「完了」は、チェックの有無で項目を絞り込みます。「共有」は全員向けのリスト、「自分の」は自分のリストを表示します。',
+  'help.article.packing-lists.ticking.all':
+    'リストのメニューには「すべてチェック」「すべてのチェックを外す」「次の旅行に向けてリセット」があります。リセットは項目を残してチェックを外します。',
+  'help.article.packing-lists.copy.heading': '旅行を複製する',
+  'help.article.packing-lists.copy.body':
+    '「マイ旅行」で旅行のメニューを開き、「複製」を選びます。複製に名前を付け、日程を設定するか「日程なしで複製」を選んでから、「旅行を複製」を選びます。旅行を閲覧できる人は誰でも複製でき、複製はその人のものになります。',
+  'help.article.packing-lists.copy.carries':
+    '日、場所、メモ、リストは引き継がれますが、やることリストは除きます。複製されたリストは、チェックも担当者もない状態です。',
+  'help.article.packing-lists.copy.stays.title': '引き継がれないもの',
+  'help.article.packing-lists.copy.stays.body':
+    '予約、交通、宿泊、支出、ファイル、旅行のメンバーは複製されません。',
+  'help.article.getting-started.next.packing.label': '持ち物リスト',
+  'help.article.getting-started.next.packing.description':
+    '荷造りしてチェックを付け、旅行を複製します。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

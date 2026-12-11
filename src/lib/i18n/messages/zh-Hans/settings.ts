@@ -924,6 +924,45 @@ const messages = {
   'help.article.getting-started.next.money.label': '钱款与谁欠谁',
   'help.article.getting-started.next.money.description':
     '记录花费、分摊并结清。',
+  'help.article.packing-lists.title': '行李清单',
+  'help.article.packing-lists.summary':
+    '创建行李清单和待办清单，勾选完成项，并复制行程。',
+  'help.article.packing-lists.intro':
+    '打开一个行程并选择“清单”。行程的行李清单和待办事项都在那里。',
+  'help.article.packing-lists.packs.heading': '行李与待办',
+  'help.article.packing-lists.packs.add.title': '选择“新建清单”',
+  'help.article.packing-lists.packs.add.detail': '按钮位于“清单”标签页顶部。',
+  'help.article.packing-lists.packs.shape.title': '说明清单的用途',
+  'help.article.packing-lists.packs.shape.detail':
+    '给清单命名并选择种类：“收拾行李”“待办”“采买”或“证件”。在“归属”处保留“同行的所有人”，或选择某一个人。',
+  'help.article.packing-lists.packs.items.title': '添加内容',
+  'help.article.packing-lists.packs.items.detail':
+    '在清单下方的输入框中输入一项，然后按 Enter。输入框旁的按钮会打开完整表单，可以设置重量、分组或负责人。',
+  'help.article.packing-lists.packs.groups':
+    '选择“添加分组”，可以把物品归到“衣物”等标题下。空的行李清单还提供“添加入门套装”，里面是常用物品。',
+  'help.article.packing-lists.packs.templates':
+    '要再次使用某个清单，在它的菜单中选择“另存为模板”。工作区里的所有人都能看到该模板，“从模板”可以据此为行程添加新清单。',
+  'help.article.packing-lists.packs.roles.title': '谁可以修改清单',
+  'help.article.packing-lists.packs.roles.body':
+    '行程的所有者和编辑者可以修改清单。其他能看到行程的人只能查看。已归档的行程在恢复之前任何人都无法修改。',
+  'help.article.packing-lists.ticking.heading': '勾选完成项',
+  'help.article.packing-lists.ticking.body':
+    '物品装好或事情办完后，勾选旁边的方框。打开清单的每个人看到的勾选都相同，进度条也随之前进。',
+  'help.article.packing-lists.ticking.filters':
+    '“还没做完”和“完成”按是否勾选来筛选项目。“共享”显示面向所有同行者的清单，“我的”显示属于你的清单。',
+  'help.article.packing-lists.ticking.all':
+    '清单菜单中有“全部勾上”“全部取消勾选”和“为下一趟出行重置”，重置会保留项目并清除勾选。',
+  'help.article.packing-lists.copy.heading': '复制行程',
+  'help.article.packing-lists.copy.body':
+    '在“我的行程”中打开某个行程的菜单并选择“复制”。给副本命名，设置日期或选择“不带日期复制”，然后选择“复制行程”。能看到行程的人都可以复制，副本归复制者所有。',
+  'help.article.packing-lists.copy.carries':
+    '日期、地点、笔记和清单都会带过去，但待办清单除外。复制出的清单没有任何勾选，也没有指派给任何人。',
+  'help.article.packing-lists.copy.stays.title': '不会复制的内容',
+  'help.article.packing-lists.copy.stays.body':
+    '预订、交通、住宿、支出、文件以及行程中的成员都不会复制。',
+  'help.article.getting-started.next.packing.label': '行李清单',
+  'help.article.getting-started.next.packing.description':
+    '收拾行李、勾选完成项并复制行程。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

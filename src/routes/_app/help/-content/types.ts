@@ -9,7 +9,10 @@ import type { MessageKey } from '#/lib/i18n'
 export type HelpKey = Extract<MessageKey, `settings.help.article.${string}`>
 
 export type HelpSlug =
-  'getting-started' | 'planning-a-trip-day-by-day' | 'money-and-who-owes-what'
+  | 'getting-started'
+  | 'planning-a-trip-day-by-day'
+  | 'money-and-who-owes-what'
+  | 'packing-lists'
 
 /** Param-free screens an article may point at. */
 export type HelpRoute = '/trips' | '/settings'

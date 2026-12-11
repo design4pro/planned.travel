@@ -1115,6 +1115,47 @@ const messages = {
   'help.article.getting-started.next.money.label': 'Els diners i qui deu què',
   'help.article.getting-started.next.money.description':
     'Apunta despeses, reparteix-les i passa comptes.',
+  'help.article.packing-lists.title': 'Llistes d’equipatge',
+  'help.article.packing-lists.summary':
+    'Fes llistes d’equipatge i de coses per fer, marca-les i copia un viatge.',
+  'help.article.packing-lists.intro':
+    'Obre un viatge i tria Llistes. Hi ha les llistes d’equipatge i de coses per fer del viatge.',
+  'help.article.packing-lists.packs.heading': 'Equipatge i coses per fer',
+  'help.article.packing-lists.packs.add.title': 'Tria Llista nova',
+  'help.article.packing-lists.packs.add.detail':
+    'El botó és a dalt de la pestanya Llistes.',
+  'help.article.packing-lists.packs.shape.title':
+    'Digues per a què és la llista',
+  'help.article.packing-lists.packs.shape.detail':
+    'Posa-li nom i tria’n el tipus: Equipatge, Per fer, Compres o Documentació. A Pertany a, deixa Tothom del viatge o tria una persona.',
+  'help.article.packing-lists.packs.items.title': 'Afegeix-hi les coses',
+  'help.article.packing-lists.packs.items.detail':
+    'Escriu un element al camp de sota la llista i prem Enter. El botó del costat obre el formulari complet, on pots indicar un pes, un grup o un responsable.',
+  'help.article.packing-lists.packs.groups':
+    'Tria Afegeix un grup per posar els elements sota títols com ara Roba. Una llista d’equipatge buida també ofereix Afegeix el kit inicial, amb coses habituals per començar.',
+  'help.article.packing-lists.packs.templates':
+    'Per tornar a fer servir una llista, tria Desa com a plantilla al seu menú. Tothom del teu espai de treball pot veure la plantilla, i Des d’una plantilla n’afegeix una llista nova a un viatge.',
+  'help.article.packing-lists.packs.roles.title': 'Qui pot canviar les llistes',
+  'help.article.packing-lists.packs.roles.body':
+    'El propietari i els editors del viatge poden canviar les llistes. La resta de persones que veuen el viatge les poden llegir. En un viatge arxivat ningú no les pot canviar fins que es restauri.',
+  'help.article.packing-lists.ticking.heading': 'Marcar les coses fetes',
+  'help.article.packing-lists.ticking.body':
+    'Marca la casella d’un element quan l’hagis desat a la maleta o fet. Tothom que obre la llista veu la mateixa marca, i la barra de progrés avança.',
+  'help.article.packing-lists.ticking.filters':
+    'Encara per fer i Fet filtren els elements segons si estan marcats. Compartides mostra les llistes de tothom del viatge, i Meves les que et pertanyen.',
+  'help.article.packing-lists.ticking.all':
+    'El menú d’una llista té Marca-ho tot, Desmarca-ho tot i Reinicia per al viatge següent, que conserva els elements i en treu les marques.',
+  'help.article.packing-lists.copy.heading': 'Copiar un viatge',
+  'help.article.packing-lists.copy.body':
+    'A Els meus viatges, obre el menú d’un viatge i tria Copia. Posa nom a la còpia, indica’n les dates o tria Copia sense dates, i després tria Copia el viatge. Qualsevol que vegi un viatge el pot copiar, i la còpia és seva.',
+  'help.article.packing-lists.copy.carries':
+    'Es copien els dies, els llocs, les notes i les llistes, excepte les de coses per fer. Una llista copiada arriba sense res marcat ni ningú assignat.',
+  'help.article.packing-lists.copy.stays.title': 'El que no es copia',
+  'help.article.packing-lists.copy.stays.body':
+    'No es copien les reserves, els transports, les estades, les despeses, els fitxers ni les persones del viatge.',
+  'help.article.getting-started.next.packing.label': 'Llistes d’equipatge',
+  'help.article.getting-started.next.packing.description':
+    'Fes la maleta, marca el que tens i copia un viatge.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

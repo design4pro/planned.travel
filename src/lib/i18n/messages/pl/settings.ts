@@ -1130,6 +1130,47 @@ const messages = {
     'Pieniądze i kto komu ile jest winien',
   'help.article.getting-started.next.money.description':
     'Zapisuj koszty, dziel je i rozliczaj się.',
+  'help.article.packing-lists.title': 'Listy pakowania',
+  'help.article.packing-lists.summary':
+    'Twórz listy pakowania i zadań, odhaczaj pozycje i kopiuj wyjazdy.',
+  'help.article.packing-lists.intro':
+    'Otwórz wyjazd i wybierz Listy. Znajdziesz tam listy pakowania i zadania tego wyjazdu.',
+  'help.article.packing-lists.packs.heading': 'Pakowanie i zadania',
+  'help.article.packing-lists.packs.add.title': 'Wybierz Nowa lista',
+  'help.article.packing-lists.packs.add.detail':
+    'Przycisk jest u góry karty Listy.',
+  'help.article.packing-lists.packs.shape.title':
+    'Określ, do czego służy lista',
+  'help.article.packing-lists.packs.shape.detail':
+    'Nazwij ją i wybierz rodzaj: Pakowanie, Do zrobienia, Zakupy lub Dokumenty. W polu Należy do zostaw Wszyscy na wyjeździe albo wskaż jedną osobę.',
+  'help.article.packing-lists.packs.items.title': 'Dodaj pozycje',
+  'help.article.packing-lists.packs.items.detail':
+    'Wpisz pozycję w polu pod listą i naciśnij Enter. Przycisk obok pola otwiera pełny formularz, w którym ustawisz wagę, grupę lub osobę odpowiedzialną.',
+  'help.article.packing-lists.packs.groups':
+    'Wybierz Dodaj grupę, aby ułożyć pozycje pod nagłówkami, na przykład Ubrania. Pusta lista pakowania proponuje też Dodaj zestaw startowy z typowymi rzeczami na początek.',
+  'help.article.packing-lists.packs.templates':
+    'Aby użyć listy ponownie, wybierz w jej menu Zapisz jako szablon. Szablon widzą wszyscy w twojej przestrzeni roboczej, a przycisk Z szablonu dodaje z niego nową listę do wyjazdu.',
+  'help.article.packing-lists.packs.roles.title': 'Kto może zmieniać listy',
+  'help.article.packing-lists.packs.roles.body':
+    'Listy mogą zmieniać właściciel i edytorzy wyjazdu. Inne osoby, które widzą wyjazd, mogą je czytać. W zarchiwizowanym wyjeździe nikt nie może ich zmieniać, dopóki nie zostanie przywrócony.',
+  'help.article.packing-lists.ticking.heading': 'Odhaczanie',
+  'help.article.packing-lists.ticking.body':
+    'Zaznacz pole przy pozycji, gdy ją spakujesz lub załatwisz. Każdy, kto otworzy listę, widzi to samo zaznaczenie, a pasek postępu się przesuwa.',
+  'help.article.packing-lists.ticking.filters':
+    'Jeszcze do zrobienia i Zrobione filtrują pozycje według zaznaczenia. Wspólne pokazuje listy dla wszystkich na wyjeździe, a Moje te, które należą do ciebie.',
+  'help.article.packing-lists.ticking.all':
+    'W menu listy znajdziesz Odhacz wszystko, Odznacz wszystko oraz Wyczyść na kolejny wyjazd, które zachowuje pozycje i usuwa zaznaczenia.',
+  'help.article.packing-lists.copy.heading': 'Kopiowanie wyjazdu',
+  'help.article.packing-lists.copy.body':
+    'Na stronie Moje wyjazdy otwórz menu wyjazdu i wybierz Kopiuj. Nazwij kopię, ustaw daty lub wybierz Kopiuj bez dat, a potem Kopiuj wyjazd. Wyjazd może skopiować każdy, kto go widzi, i kopia należy do tej osoby.',
+  'help.article.packing-lists.copy.carries':
+    'Przenoszą się dni, miejsca, notatki i listy z wyjątkiem list zadań. W skopiowanej liście nic nie jest odhaczone i nikt nie jest przypisany.',
+  'help.article.packing-lists.copy.stays.title': 'Co nie jest kopiowane',
+  'help.article.packing-lists.copy.stays.body':
+    'Nie są kopiowane rezerwacje, transport, pobyty, wydatki, pliki ani uczestnicy wyjazdu.',
+  'help.article.getting-started.next.packing.label': 'Listy pakowania',
+  'help.article.getting-started.next.packing.description':
+    'Spakuj się, odhaczaj i skopiuj wyjazd.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

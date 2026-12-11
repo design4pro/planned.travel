@@ -1116,6 +1116,47 @@ const messages = {
     'Geld und wer wem was schuldet',
   'help.article.getting-started.next.money.description':
     'Kosten erfassen, aufteilen und abrechnen.',
+  'help.article.packing-lists.title': 'Packlisten',
+  'help.article.packing-lists.summary':
+    'Packlisten und Aufgaben anlegen, abhaken und eine Reise kopieren.',
+  'help.article.packing-lists.intro':
+    'Öffne eine Reise und wähle Listen. Dort stehen die Packlisten und Aufgaben der Reise.',
+  'help.article.packing-lists.packs.heading': 'Packlisten und Aufgaben',
+  'help.article.packing-lists.packs.add.title': 'Neue Liste wählen',
+  'help.article.packing-lists.packs.add.detail':
+    'Die Schaltfläche steht oben im Tab Listen.',
+  'help.article.packing-lists.packs.shape.title':
+    'Den Zweck der Liste festlegen',
+  'help.article.packing-lists.packs.shape.detail':
+    'Gib ihr einen Namen und wähle die Art: Packen, Zu tun, Einkäufe oder Dokumente. Lass unter Gehört zu die Auswahl Alle auf der Reise stehen oder wähle eine Person.',
+  'help.article.packing-lists.packs.items.title': 'Einträge hinzufügen',
+  'help.article.packing-lists.packs.items.detail':
+    'Tippe einen Eintrag in das Feld unter der Liste und drücke Enter. Die Schaltfläche neben dem Feld öffnet das ganze Formular, in dem du Gewicht, Gruppe oder zuständige Person angibst.',
+  'help.article.packing-lists.packs.groups':
+    'Mit Gruppe hinzufügen ordnest du Einträge unter Überschriften wie Kleidung. Eine leere Packliste bietet außerdem Starterset hinzufügen an, mit üblichen Dingen für den Anfang.',
+  'help.article.packing-lists.packs.templates':
+    'Um eine Liste wiederzuverwenden, wähle in ihrem Menü Als Vorlage speichern. Alle in deinem Arbeitsbereich sehen die Vorlage, und Aus einer Vorlage fügt einer Reise daraus eine neue Liste hinzu.',
+  'help.article.packing-lists.packs.roles.title': 'Wer Listen ändern kann',
+  'help.article.packing-lists.packs.roles.body':
+    'Wer die Reise besitzt oder bearbeiten darf, kann Listen ändern. Alle anderen, die die Reise sehen, können sie lesen. Bei einer archivierten Reise kann sie niemand ändern, bis sie wiederhergestellt ist.',
+  'help.article.packing-lists.ticking.heading': 'Dinge abhaken',
+  'help.article.packing-lists.ticking.body':
+    'Hake das Kästchen neben einem Eintrag ab, wenn er eingepackt oder erledigt ist. Alle, die die Liste öffnen, sehen denselben Haken, und der Fortschrittsbalken wächst mit.',
+  'help.article.packing-lists.ticking.filters':
+    'Noch zu tun und Fertig filtern die Einträge nach ihrem Haken. Geteilt zeigt die Listen für alle auf der Reise, Meine die, die dir gehören.',
+  'help.article.packing-lists.ticking.all':
+    'Das Menü einer Liste bietet Alles abhaken, Alle Häkchen entfernen und Für die nächste Reise zurücksetzen, wobei die Einträge bleiben und die Haken verschwinden.',
+  'help.article.packing-lists.copy.heading': 'Eine Reise kopieren',
+  'help.article.packing-lists.copy.body':
+    'Öffne unter Meine Reisen das Menü einer Reise und wähle Kopieren. Benenne die Kopie, setze die Daten oder wähle Ohne Daten kopieren und dann Reise kopieren. Wer eine Reise sehen kann, kann sie kopieren, und die Kopie gehört dieser Person.',
+  'help.article.packing-lists.copy.carries':
+    'Tage, Orte, Notizen und Listen werden übernommen, Aufgabenlisten ausgenommen. In einer kopierten Liste ist nichts abgehakt und niemand zugewiesen.',
+  'help.article.packing-lists.copy.stays.title': 'Was zurückbleibt',
+  'help.article.packing-lists.copy.stays.body':
+    'Reservierungen, Transporte, Aufenthalte, Ausgaben, Dateien und die Personen der Reise werden nicht kopiert.',
+  'help.article.getting-started.next.packing.label': 'Packlisten',
+  'help.article.getting-started.next.packing.description':
+    'Packen, abhaken und eine Reise kopieren.',
 } satisfies TranslationOf<typeof En>
 
 export default messages
