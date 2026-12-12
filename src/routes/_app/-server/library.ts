@@ -4,6 +4,7 @@
  */
 import { hasVisibleCharacter } from '#/lib/workspace-name'
 import { createServerFn } from '@tanstack/react-start'
+import { plainText } from '#/lib/markdown/plain-text'
 import { COLLECTION_PLACE_STATUSES } from '#/server/db/schema'
 import { canManageCollection } from '#/server/repos/collections'
 import { z } from 'zod'
@@ -15,10 +16,15 @@ import {
   countTripsByCountry,
   countVisitedPlacesByCountry,
   countVisitedRegions,
+  canDeleteEntry,
+  canEditEntry,
+  canWriteJournal,
   createCollection,
   createJourney,
+  ensureDefaultMoods,
   ensurePlan,
   getCollection,
+  getJournalWriter,
   getJourneyStory,
   getPlanOverview,
   journalCoverage,
@@ -27,7 +33,6 @@ import {
   listCollectionsWithCounts,
   listJourneysWithCounts,
   listLabels,
-  listMoods,
   listPastTrips,
   listRecentEntries,
   listTravelStats,
@@ -543,12 +548,14 @@ export interface JournalOverview {
     readonly locationName: string | null
     readonly photoCount: number
     readonly mood: {
+      readonly key: string
       readonly label: string
       readonly emoji: string
       readonly colour: string
     } | null
   }>
   readonly moods: ReadonlyArray<{
+    readonly key: string
     readonly label: string
     readonly emoji: string
     readonly colour: string
@@ -574,7 +581,7 @@ export interface JournalOverview {
 /** The first line of an entry, for a list that shows one line of it. */
 function excerptOf(body: string | null): string | null {
   if (body === null) return null
-  const trimmed = body.trim()
+  const trimmed = plainText(body)
   if (trimmed === '') return null
   return trimmed.length > 180 ? `${trimmed.slice(0, 179)}…` : trimmed
 }
@@ -604,12 +611,14 @@ export const loadJournalOverview = createServerFn({ method: 'GET' }).handler(
           row.mood === null
             ? null
             : {
+                key: row.mood.key,
                 label: row.mood.label,
                 emoji: row.mood.emoji,
                 colour: row.mood.colour,
               },
       })),
       moods: moods.map((row) => ({
+        key: row.mood.key,
         label: row.mood.label,
         emoji: row.mood.emoji,
         colour: row.mood.colour,
@@ -634,7 +643,11 @@ export interface JourneyEntryCard {
   readonly temperatureCelsius: number | null
   readonly tags: ReadonlyArray<string>
   readonly authorUserId: string
+  readonly canEdit: boolean
+  readonly canDelete: boolean
   readonly mood: {
+    readonly id: string
+    readonly key: string
     readonly label: string
     readonly emoji: string
     readonly colour: string
@@ -650,8 +663,10 @@ export interface JourneyEntryCard {
 export interface JourneyStoryPayload {
   readonly journey: JourneyCard
   readonly entries: ReadonlyArray<JourneyEntryCard>
+  readonly canWrite: boolean
   readonly moods: ReadonlyArray<{
     readonly id: string
+    readonly key: string
     readonly label: string
     readonly emoji: string
     readonly colour: string
@@ -665,12 +680,14 @@ export const loadJourneyStory = createServerFn({ method: 'GET' })
   .handler(async ({ data }): Promise<OrAbsent<JourneyStoryPayload>> => {
     const scope = await appScope()
 
-    const [story, moods, unattached] = await Promise.all([
+    // Before the story, so a workspace's first journal has its moods to show and to pick.
+    const moods = await ensureDefaultMoods(scope)
+    const [story, writer, unattached] = await Promise.all([
       nullWhenMissing(() => getJourneyStory(scope, data.journeyId)),
-      listMoods(scope),
+      nullWhenMissing(() => getJournalWriter(scope, data.journeyId)),
       listUnattachedPhotos(scope, data.journeyId),
     ])
-    if (story === null) return ABSENT
+    if (story === null || writer === null) return ABSENT
 
     const people = await peopleFor(
       scope,
@@ -684,8 +701,10 @@ export const loadJourneyStory = createServerFn({ method: 'GET' })
 
     return {
       found: true,
+      canWrite: canWriteJournal(writer),
       moods: moods.map((mood) => ({
         id: mood.id,
+        key: mood.key,
         label: mood.label,
         emoji: mood.emoji,
         colour: mood.colour,
@@ -719,10 +738,18 @@ export const loadJourneyStory = createServerFn({ method: 'GET' })
         temperatureCelsius: entry.temperatureCelsius,
         tags: entry.tags ?? [],
         authorUserId: entry.authorUserId,
+        canEdit: canEditEntry(writer, entry.authorUserId),
+        canDelete: canDeleteEntry(writer, entry.authorUserId),
         mood:
           mood === null
             ? null
-            : { label: mood.label, emoji: mood.emoji, colour: mood.colour },
+            : {
+                id: mood.id,
+                key: mood.key,
+                label: mood.label,
+                emoji: mood.emoji,
+                colour: mood.colour,
+              },
         photos: photos.map((photo) => ({
           id: photo.id,
           caption: photo.caption,

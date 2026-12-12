@@ -8,7 +8,7 @@ import {
   Quote,
 } from 'lucide-react'
 
-import { useLocale } from '#/lib/i18n'
+import { useLocale, useTranslate } from '#/lib/i18n'
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
 import { PageHeader } from '#/components/layout/page-header'
@@ -35,6 +35,7 @@ import {
 } from '../-lib/format'
 import { JOURNEY_STATUS_TONE, TRIP_STATUS_TONE, toneFor } from '../-lib/tone'
 import { CoverArt, seedFrom } from '../-ui/cover-art'
+import { moodName } from './-lib/entry'
 import { NewJourneyDialog } from '../-ui/create-dialogs'
 import {
   CardsSkeleton,
@@ -269,6 +270,7 @@ function JourneysPage() {
  * ---------------------------------------------------------------------------------------------- */
 
 function LatestEntries({ recent }: { recent: JournalOverview['recent'] }) {
+  const t = useTranslate()
   const locale = useLocale()
   return (
     <Panel
@@ -356,7 +358,7 @@ function LatestEntries({ recent }: { recent: JournalOverview['recent'] }) {
                         <span className="truncate">{entry.locationName}</span>
                       )}
                       {entry.mood === null ? null : (
-                        <span>{entry.mood.label}</span>
+                        <span>{moodName(entry.mood, t)}</span>
                       )}
                       {entry.photoCount === 0 ? null : (
                         <span className="inline-flex items-center gap-1 tabular-nums">
@@ -388,6 +390,7 @@ function Moods({
   entries: number
 }) {
   const locale = useLocale()
+  const t = useTranslate()
   const busiest = Math.max(...moods.map((mood) => mood.count), 1)
   const recorded = moods.reduce((total, mood) => total + mood.count, 0)
 
@@ -408,13 +411,13 @@ function Moods({
       ) : (
         <ul className="flex flex-col gap-3">
           {moods.map((mood) => (
-            <li key={mood.label}>
+            <li key={mood.key}>
               <div className="mb-1 flex items-baseline justify-between gap-3">
                 <span className="min-w-0 truncate text-caption font-medium text-ink-2">
                   <span aria-hidden className="me-1.5">
                     {mood.emoji}
                   </span>
-                  {mood.label}
+                  {moodName(mood, t)}
                 </span>
                 <span className="shrink-0 text-caption tabular-nums text-ink-4">
                   {pluralise(mood.count, 'entry', 'entries')}
