@@ -55,6 +55,15 @@ const messages = {
     '기록은 저장되었지만 일부 사진은 저장되지 않았습니다',
   'composer.photosFailed':
     '업로드되지 않음: {names}. 다시 저장하면 재시도합니다.',
+  'composer.photoCaption': '{position}번 사진 설명',
+  'composer.captionPlaceholder': '설명(선택 사항)',
+  'composer.photoAt': '사진 {position}',
+  'composer.movePhotoEarlier': '{name} 앞으로 이동',
+  'composer.movePhotoLater': '{name} 뒤로 이동',
+  'composer.photoMoved':
+    '{name}을(를) {total}개 중 {position}번째로 옮겼습니다.',
+  'composer.photoCover': '표지',
+  'composer.photosArrangeError': '사진 설명과 순서가 저장되지 않았습니다',
   'composer.photoQuota': '이 워크스페이스에 남은 저장 공간이 없습니다.',
   'field.date': '날짜',
   'field.time': '시간',

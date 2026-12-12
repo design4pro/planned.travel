@@ -56,6 +56,15 @@ const messages = {
     'L’entrée est enregistrée, mais pas toutes les photos',
   'composer.photosFailed':
     'Non envoyées : {names}. Enregistrez à nouveau pour réessayer.',
+  'composer.photoCaption': 'Légende de la photo {position}',
+  'composer.captionPlaceholder': 'Légende (facultative)',
+  'composer.photoAt': 'Photo {position}',
+  'composer.movePhotoEarlier': 'Avancer {name}',
+  'composer.movePhotoLater': 'Reculer {name}',
+  'composer.photoMoved': '{name} : déplacé en position {position} sur {total}.',
+  'composer.photoCover': 'Couverture',
+  'composer.photosArrangeError':
+    'Les légendes et l’ordre des photos n’ont pas été enregistrés',
   'composer.photoQuota':
     'Il n’y a plus d’espace de stockage dans cet espace de travail.',
   'field.date': 'Date',

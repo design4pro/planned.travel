@@ -54,6 +54,15 @@ const messages = {
   'composer.photosFailedTitle': 'Inlägget är sparat, men inte alla foton',
   'composer.photosFailed':
     'Inte uppladdade: {names}. Spara igen för att försöka på nytt.',
+  'composer.photoCaption': 'Bildtext till foto {position}',
+  'composer.captionPlaceholder': 'Bildtext (valfritt)',
+  'composer.photoAt': 'Foto {position}',
+  'composer.movePhotoEarlier': 'Flytta {name} tidigare',
+  'composer.movePhotoLater': 'Flytta {name} senare',
+  'composer.photoMoved':
+    '{name} har flyttats till plats {position} av {total}.',
+  'composer.photoCover': 'Omslag',
+  'composer.photosArrangeError': 'Bildtexterna och fotoordningen sparades inte',
   'composer.photoQuota':
     'Det finns inget lagringsutrymme kvar i den här arbetsytan.',
   'field.date': 'Datum',

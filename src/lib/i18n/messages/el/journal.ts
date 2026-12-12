@@ -55,6 +55,16 @@ const messages = {
     'Η καταχώριση αποθηκεύτηκε, αλλά όχι όλες οι φωτογραφίες',
   'composer.photosFailed':
     'Δεν μεταφορτώθηκαν: {names}. Αποθηκεύστε ξανά για νέα προσπάθεια.',
+  'composer.photoCaption': 'Λεζάντα για τη φωτογραφία {position}',
+  'composer.captionPlaceholder': 'Λεζάντα (προαιρετική)',
+  'composer.photoAt': 'Φωτογραφία {position}',
+  'composer.movePhotoEarlier': 'Μετακίνηση «{name}» νωρίτερα',
+  'composer.movePhotoLater': 'Μετακίνηση «{name}» αργότερα',
+  'composer.photoMoved':
+    'Το «{name}» μετακινήθηκε στη θέση {position} από {total}.',
+  'composer.photoCover': 'Εξώφυλλο',
+  'composer.photosArrangeError':
+    'Οι λεζάντες και η σειρά των φωτογραφιών δεν αποθηκεύτηκαν',
   'composer.photoQuota':
     'Δεν υπάρχει άλλος αποθηκευτικός χώρος σε αυτόν τον χώρο εργασίας.',
   'field.date': 'Ημερομηνία',

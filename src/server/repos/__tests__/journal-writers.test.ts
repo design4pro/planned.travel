@@ -2,7 +2,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import {
   JourneyWriterError,
+  addPhoto,
   addTripMember,
+  arrangeEntryPhotos,
   archiveTrip,
   createEntry,
   createJourney,
@@ -12,6 +14,7 @@ import {
   deleteTrip,
   ensureDefaultMoods,
   getJournalWriter,
+  getJourneyStory,
   listJourneyEntries,
   listMoods,
   removeTripMember,
@@ -116,6 +119,74 @@ describe('journal entry writers (#2142)', () => {
     ).resolves.toMatchObject({ title: 'Mine' })
     await deleteEntry(editor, entry.id)
     expect(await listJourneyEntries(owner, journeyId)).toEqual([])
+  })
+
+  const photograph = async (entryId: string, name: string) =>
+    (
+      await addPhoto(editor, {
+        journeyId,
+        entryId,
+        storageKey: `journeys/${editor.ctx.organizationId}/${journeyId}/${name}.jpg`,
+        contentType: 'image/jpeg',
+      })
+    ).id
+  const shown = async () =>
+    (await getJourneyStory(owner, journeyId)).entries.flatMap((row) =>
+      row.photos.map((photo) => [photo.id, photo.caption]),
+    )
+
+  it('captions and orders an entry’s photographs, the first being first in the story', async () => {
+    const entry = await write(editor)
+    const first = await photograph(entry.id, 'a')
+    const second = await photograph(entry.id, 'b')
+
+    await arrangeEntryPhotos(editor, entry.id, [
+      { id: second, caption: '  Harbour  ' },
+      { id: first, caption: '' },
+    ])
+
+    expect(await shown()).toEqual([
+      [second, 'Harbour'],
+      [first, null],
+    ])
+  })
+
+  it('keeps a photograph the order does not name after those it does, and ignores another entry’s', async () => {
+    const entry = await write(editor)
+    const first = await photograph(entry.id, 'a')
+    const late = await photograph(entry.id, 'b')
+    const other = await write(editor, '2026-04-11')
+    const foreign = await photograph(other.id, 'c')
+    const last = await photograph(entry.id, 'd')
+
+    await arrangeEntryPhotos(editor, entry.id, [
+      { id: foreign, caption: 'Planted' },
+      { id: last, caption: null },
+    ])
+
+    expect(await shown()).toEqual([
+      [last, null],
+      [first, null],
+      [late, null],
+      [foreign, null],
+    ])
+  })
+
+  it('lets only the author caption and order, not the journal owner or another writer', async () => {
+    const second = (await join('Second', 'editor')).scope
+    const entry = await write(editor)
+    const id = await photograph(entry.id, 'a')
+
+    for (const scope of [owner, second, viewer]) {
+      await expect(
+        arrangeEntryPhotos(scope, entry.id, [{ id, caption: 'Theirs' }]),
+      ).rejects.toBeInstanceOf(JourneyWriterError)
+    }
+    await removeTripMember(owner, editorMemberId)
+    await expect(
+      arrangeEntryPhotos(editor, entry.id, [{ id, caption: 'Still mine' }]),
+    ).rejects.toBeInstanceOf(JourneyWriterError)
+    expect(await shown()).toEqual([[id, null]])
   })
 
   it('lets the journal owner delete but not edit another person’s entry', async () => {

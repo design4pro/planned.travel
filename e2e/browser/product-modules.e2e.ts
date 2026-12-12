@@ -2110,7 +2110,8 @@ test.describe('08-S3b - an owner edits and deletes a journal', () => {
 })
 
 /**
- * `08-S3c` - a writer puts a photograph on an entry and reads it back in the story (#2145).
+ * `08-S3c` - a writer puts a photograph on an entry and reads it back in the story (#2145), then
+ * adds a second, captions it and makes it first (#2146).
  *
  * The journal is one this walk creates and deletes, so the fixtures end as they began.
  */
@@ -2177,6 +2178,43 @@ test.describe('08-S3c - a writer adds a photograph to an entry', () => {
 
       await page.getByRole('button', { name: 'Edit Harbour at dusk' }).click()
       const editor = page.getByRole('dialog', { name: 'Edit entry' })
+      await editor.locator('input[type="file"]').setInputFiles({
+        name: 'tram.png',
+        mimeType: 'image/png',
+        buffer: Buffer.from(
+          'iVBORw0KGgoAAAANSUhEUgAAACgAAAAeCAIAAADRv8uKAAAAK0lEQVR42u3NMQ0AAAgDsElBIlKQjAw4mvRvqudExGKxWCwWi8VisVj8N157+0ZMBOJaOwAAAABJRU5ErkJggg==',
+          'base64',
+        ),
+      })
+      await editor.getByLabel('Caption for photo 2').fill('Tram 28')
+      const earlier = editor.getByRole('button', {
+        name: 'Move Tram 28 earlier',
+      })
+      await earlier.press('Enter')
+      await expect(editor.getByRole('status')).toHaveText(
+        'Tram 28 moved to position 1 of 2.',
+      )
+      await expect(
+        editor.getByRole('button', { name: 'Move Tram 28 later' }),
+      ).toBeFocused()
+      await editor.getByRole('button', { name: 'Save entry' }).click()
+      await expect(editor).toHaveCount(0)
+
+      await expect(photo).toHaveCount(2)
+      await expect(photo.first()).toHaveAttribute('alt', 'Tram 28')
+      await expect(page.locator('figcaption')).toHaveText('Tram 28')
+
+      // And back by pointer.
+      await page.getByRole('button', { name: 'Edit Harbour at dusk' }).click()
+      await editor.getByRole('button', { name: 'Move Tram 28 later' }).click()
+      await editor.getByRole('button', { name: 'Save entry' }).click()
+      await expect(editor).toHaveCount(0)
+      await expect(photo.last()).toHaveAttribute('alt', 'Tram 28')
+      await expect(photo.first()).toHaveAttribute('src', src)
+
+      await page.getByRole('button', { name: 'Edit Harbour at dusk' }).click()
+      await editor.getByRole('button', { name: 'Remove Tram 28' }).click()
+      await expect(editor.locator('img')).toHaveCount(1)
       await editor.getByRole('button', { name: /^Remove / }).click()
       await expect(editor.locator('img')).toHaveCount(0)
       await editor.getByRole('button', { name: 'Cancel' }).click()

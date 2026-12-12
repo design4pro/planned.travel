@@ -10,6 +10,7 @@ import {
   createEntry,
   createJourney,
   journeysRepository,
+  getJourneyStory,
   listJourneyEntries,
   publishJourney,
 } from '#/server/repos/journey'
@@ -49,6 +50,7 @@ const startContext = () => ({
 })
 
 const {
+  arrangeJournalPhotosFn,
   deleteJournalEntryFn,
   deleteJourneyFn,
   deleteJournalPhotoFn,
@@ -310,6 +312,44 @@ describe('journal photographs at the boundary', () => {
 
     expect(stubs.bucket!.remaining.size).toBe(0)
     expect(await charged()).toBe(0)
+  })
+
+  it('captions and orders an entry’s photographs', async () => {
+    const { id } = await entry()
+    await upload(id)
+    await upload(id)
+    const photos = async () =>
+      (await getJourneyStory(tenant.scope, journeyId)).entries[0]!.photos
+    const [first, second] = (await photos()).map((photo) => photo.id)
+
+    await startStorage.run(startContext(), () =>
+      arrangeJournalPhotosFn({
+        data: {
+          entryId: id,
+          photos: [
+            { id: second!, caption: 'Harbour' },
+            { id: first!, caption: '' },
+          ],
+        },
+      }),
+    )
+
+    expect((await photos()).map((photo) => [photo.id, photo.caption])).toEqual([
+      [second, 'Harbour'],
+      [first, null],
+    ])
+  })
+
+  it.each([
+    ['a caption too long', { id: 'p1', caption: 'x'.repeat(201) }],
+    ['a field it does not know', { id: 'p1', caption: '', sortOrder: 1 }],
+  ])('refuses %s when arranging', async (_what, photo) => {
+    expect(
+      await refusedAtBoundary(
+        { entryId: 'e1', photos: [photo] },
+        arrangeJournalPhotosFn,
+      ),
+    ).toBe(true)
   })
 
   it('exposes photo removal', async () => {

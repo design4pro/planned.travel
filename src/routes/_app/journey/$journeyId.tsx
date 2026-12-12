@@ -31,6 +31,7 @@ import { requireFound } from '#/lib/absence'
 import { useLocale, useTranslate } from '#/lib/i18n'
 import { Markdown } from '#/lib/markdown/render'
 import {
+  arrangeJournalPhotosFn,
   createJournalEntryFn,
   deleteJournalEntryFn,
   deleteJournalPhotoFn,
@@ -355,7 +356,11 @@ function StoryPage() {
             form.set('file', photo.file)
             const result = await uploadJournalPhotoFn({ data: form })
             if (!result.ok) throw new Error(t('journal.composer.photoQuota'))
+            return result.photoId
           }}
+          onArrangePhotos={(entryId, photos) =>
+            arrangeJournalPhotosFn({ data: { entryId, photos: [...photos] } })
+          }
           onRemovePhoto={(photoId) =>
             deleteJournalPhotoFn({ data: { photoId } })
           }
@@ -537,10 +542,7 @@ function EntryCard({
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {entry.photos.map((photo) => (
               <li key={photo.id} className="min-w-0">
-                <EntryPhoto
-                  id={photo.id}
-                  name={photo.caption ?? t('journal.photo.untitled')}
-                />
+                <EntryPhoto id={photo.id} caption={photo.caption} />
               </li>
             ))}
           </ul>

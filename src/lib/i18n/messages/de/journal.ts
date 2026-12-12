@@ -55,6 +55,16 @@ const messages = {
     'Der Eintrag ist gespeichert, aber nicht jedes Foto',
   'composer.photosFailed':
     'Nicht hochgeladen: {names}. Speichere erneut, um es noch einmal zu versuchen.',
+  'composer.photoCaption': 'Bildunterschrift für Foto {position}',
+  'composer.captionPlaceholder': 'Bildunterschrift (optional)',
+  'composer.photoAt': 'Foto {position}',
+  'composer.movePhotoEarlier': '{name} nach vorne verschieben',
+  'composer.movePhotoLater': '{name} nach hinten verschieben',
+  'composer.photoMoved':
+    '{name} wurde an Position {position} von {total} verschoben.',
+  'composer.photoCover': 'Titelbild',
+  'composer.photosArrangeError':
+    'Bildunterschriften und Fotoreihenfolge wurden nicht gespeichert',
   'composer.photoQuota':
     'In diesem Arbeitsbereich ist kein Speicherplatz mehr frei.',
   'field.date': 'Datum',

@@ -4,6 +4,7 @@ import {
   dateSchema,
   idSchema,
   longTextSchema,
+  shortTextSchema,
   timeSchema,
   titleSchema,
 } from '#/server/repos/validation'
@@ -30,6 +31,12 @@ export const updateJournalEntrySchema = z.strictObject({
 export const journalEntryIdSchema = z.strictObject({ entryId: idSchema })
 
 export const journalPhotoIdSchema = z.strictObject({ photoId: idSchema })
+
+/** An entry's photographs in their new order. A blank caption means none. */
+export const arrangeJournalPhotosSchema = z.strictObject({
+  entryId: idSchema,
+  photos: z.array(z.strictObject({ id: idSchema, caption: shortTextSchema })),
+})
 
 /** The longest edge a stored photograph may have; the browser resizes to it. */
 export const JOURNAL_PHOTO_MAX_EDGE = 2560

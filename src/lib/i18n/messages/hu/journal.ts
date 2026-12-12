@@ -54,6 +54,15 @@ const messages = {
   'composer.photosFailedTitle': 'A bejegyzés mentve, de nem minden fotó',
   'composer.photosFailed':
     'Nem töltődött fel: {names}. Mentsd újra az újrapróbáláshoz.',
+  'composer.photoCaption': 'A(z) {position}. fotó képaláírása',
+  'composer.captionPlaceholder': 'Képaláírás (nem kötelező)',
+  'composer.photoAt': '{position}. fotó',
+  'composer.movePhotoEarlier': '{name} előrébb helyezése',
+  'composer.movePhotoLater': '{name} hátrébb helyezése',
+  'composer.photoMoved': '{name} új helye: {position}. / {total}.',
+  'composer.photoCover': 'Borító',
+  'composer.photosArrangeError':
+    'A képaláírások és a fotók sorrendje nem lett mentve',
   'composer.photoQuota': 'Ebben a munkaterületben nincs több szabad tárhely.',
   'field.date': 'Dátum',
   'field.time': 'Időpont',

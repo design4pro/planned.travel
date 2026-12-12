@@ -54,6 +54,15 @@ const messages = {
   'composer.photosFailedTitle': 'A entrada foi salva, mas nem todas as fotos',
   'composer.photosFailed':
     'Não enviadas: {names}. Salve novamente para tentar outra vez.',
+  'composer.photoCaption': 'Legenda da foto {position}',
+  'composer.captionPlaceholder': 'Legenda (opcional)',
+  'composer.photoAt': 'Foto {position}',
+  'composer.movePhotoEarlier': 'Mover {name} para antes',
+  'composer.movePhotoLater': 'Mover {name} para depois',
+  'composer.photoMoved': '{name} foi para a posição {position} de {total}.',
+  'composer.photoCover': 'Capa',
+  'composer.photosArrangeError':
+    'As legendas e a ordem das fotos não foram salvas',
   'composer.photoQuota':
     'Não há mais espaço de armazenamento neste espaço de trabalho.',
   'field.date': 'Data',
