@@ -16,13 +16,19 @@ import {
   inArray,
   isNotNull,
   isNull,
+  max,
   ne,
   not,
   notInArray,
   sql,
 } from 'drizzle-orm'
 import { z } from 'zod'
-import { canManageJourney } from '#/lib/journal/policy'
+import {
+  canDeleteEntry,
+  canEditEntry,
+  canManageJourney,
+  canWriteJournal,
+} from '#/lib/journal/policy'
 import {
   COLLECTION_VISIBILITIES,
   JOURNEY_ENTRY_TYPES,
@@ -38,13 +44,21 @@ import {
   anyOf,
   assertQuota,
   createTenantRepository,
+  prepareTenantInsert,
   tenantFilter,
 } from './base'
+import { runAtomicBatch } from './batch'
 import { NotFoundError, RepositoryError, assertCanAdminister } from './context'
 import { checkInsRepository } from './collab'
 import { stillInWorkspace } from './members'
 import { placesRepository, requirePlaceOfTrip } from './places'
-import { readableTripFilter, readableTrips, requireTrip } from './trips'
+import {
+  readableTripFilter,
+  readableTrips,
+  requireTrip,
+  tripRoleFor,
+} from './trips'
+import { isTripWriteRole } from './trip-roles'
 import {
   colourSchema,
   dateSchema,
@@ -65,6 +79,7 @@ import {
 } from './validation'
 import type { SQL } from 'drizzle-orm'
 import type { SQLiteColumn } from 'drizzle-orm/sqlite-core'
+import type { JournalWriter } from '#/lib/journal/policy'
 import type {
   Journey,
   JourneyEntry,
@@ -325,6 +340,16 @@ async function requireJourney(
 export class JourneyOwnerError extends RepositoryError {
   constructor() {
     super('Only the journal’s owner may change it.', 'FORBIDDEN')
+  }
+}
+
+/**
+ * Thrown when a reader may not write in a journal, or may not change an entry somebody else wrote.
+ * Not authored copy, for {@link JourneyOwnerError}'s reason: no control is rendered for them.
+ */
+export class JourneyWriterError extends RepositoryError {
+  constructor() {
+    super('You may not write or change this journal entry.', 'FORBIDDEN')
   }
 }
 
@@ -920,18 +945,91 @@ async function requireEntrySources(
   }
 }
 
+/** The facts {@link canWriteJournal} and its neighbours decide on, for a journal already read. */
+async function writerOf(
+  scope: TenantScope,
+  journey: Journey,
+): Promise<JournalWriter> {
+  return {
+    userId: scope.ctx.userId,
+    journalOwnerUserId: journey.ownerUserId,
+    isTripWriter:
+      journey.tripId !== null &&
+      isTripWriteRole(
+        await tripRoleFor(scope, journey.tripId, scope.ctx.userId),
+      ),
+  }
+}
+
+/**
+ * Who the acting user is to a journal they can read. A screen puts it to the same functions the
+ * writes below do (`lib/journal/policy.ts`), so what it offers and what is accepted cannot differ.
+ */
+export async function getJournalWriter(
+  scope: TenantScope,
+  journeyId: string,
+): Promise<JournalWriter> {
+  return writerOf(scope, await requireJourney(scope, journeyId))
+}
+
+/** The place after everything already written on that day. */
+async function nextSortOrderOfDay(
+  scope: TenantScope,
+  journeyId: string,
+  entryDate: string,
+): Promise<number> {
+  const [row] = await scope.db
+    .select({ last: max(journeyEntries.sortOrder) })
+    .from(journeyEntries)
+    .where(
+      tenantFilter(
+        scope,
+        journeyEntries,
+        eq(journeyEntries.journeyId, journeyId),
+        eq(journeyEntries.entryDate, entryDate),
+      ),
+    )
+  return (row?.last ?? 0) + 1
+}
+
+/** An entry the caller may read and, per `allowed`, may change. */
+async function requireChangeableEntry(
+  scope: TenantScope,
+  entryId: string,
+  allowed: (writer: JournalWriter, authorUserId: string) => boolean,
+): Promise<JourneyEntry> {
+  const entry = await requireEntry(scope, entryId)
+  const writer = await writerOf(
+    scope,
+    await requireJourney(scope, entry.journeyId),
+  )
+  if (!allowed(writer, entry.authorUserId)) {
+    throw new JourneyWriterError()
+  }
+  return entry
+}
+
 export async function createEntry(
   scope: TenantScope,
   input: CreateEntryInput,
 ): Promise<JourneyEntry> {
   const values = createEntryInput.parse(input)
-  await requireJourney(scope, values.journeyId)
+  const writer = await writerOf(
+    scope,
+    await requireJourney(scope, values.journeyId),
+  )
+  if (!canWriteJournal(writer)) {
+    throw new JourneyWriterError()
+  }
   if (values.moodId) {
     await journeyMoodsRepository.requireById(scope, values.moodId)
   }
   await requireEntrySources(scope, values)
   return journeyEntriesRepository.insert(scope, {
     ...values,
+    sortOrder:
+      values.sortOrder ??
+      (await nextSortOrderOfDay(scope, values.journeyId, values.entryDate)),
     authorUserId: scope.ctx.userId,
   })
 }
@@ -941,8 +1039,18 @@ export async function updateEntry(
   entryId: string,
   input: UpdateEntryInput,
 ): Promise<JourneyEntry> {
-  const values = definedOnly(updateEntryInput.parse(input))
-  const entry = await requireEntry(scope, entryId)
+  const patch = definedOnly(updateEntryInput.parse(input))
+  const entry = await requireChangeableEntry(scope, entryId, canEditEntry)
+  // Moving to another day puts it last there; saving the same day keeps its place.
+  const movedTo =
+    patch.entryDate === entry.entryDate ? undefined : patch.entryDate
+  const values =
+    movedTo === undefined || patch.sortOrder !== undefined
+      ? patch
+      : {
+          ...patch,
+          sortOrder: await nextSortOrderOfDay(scope, entry.journeyId, movedTo),
+        }
   if (values.moodId) {
     await journeyMoodsRepository.requireById(scope, values.moodId)
   }
@@ -978,7 +1086,7 @@ export async function deleteEntry(
   scope: TenantScope,
   entryId: string,
 ): Promise<void> {
-  await requireEntry(scope, entryId)
+  await requireChangeableEntry(scope, entryId, canDeleteEntry)
   await journeyEntriesRepository.requireRemove(scope, entryId)
 }
 
@@ -1076,7 +1184,10 @@ export async function deleteMood(
   await journeyMoodsRepository.requireRemove(scope, moodId)
 }
 
-/** The mood palette a new workspace starts with. Idempotent, keyed by `key`. */
+/**
+ * The mood palette a workspace starts with, added the first time a journal is opened. Idempotent,
+ * keyed by `key`, and safe when two readers open one at once.
+ */
 const DEFAULT_MOODS: ReadonlyArray<CreateMoodInput> = [
   {
     key: 'radiant',
@@ -1108,11 +1219,15 @@ export async function ensureDefaultMoods(
 ): Promise<Array<JourneyMood>> {
   const existing = await listMoods(scope)
   const known = new Set(existing.map((row) => row.key))
-  const missing = DEFAULT_MOODS.filter((row) => !known.has(row.key))
-  if (missing.length === 0) {
+  const [first, ...rest] = DEFAULT_MOODS.filter(
+    (row) => !known.has(row.key),
+  ).map((mood) =>
+    prepareTenantInsert(scope, journeyMoods, mood).onConflictDoNothing(),
+  )
+  if (first === undefined) {
     return existing
   }
-  await journeyMoodsRepository.insertMany(scope, missing)
+  await runAtomicBatch(scope, [first, ...rest])
   return listMoods(scope)
 }
 

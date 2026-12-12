@@ -183,6 +183,7 @@ import {
   deleteEntry,
   deleteJourney,
   deletePhoto,
+  getJournalWriter,
   getJourney,
   getJourneyStory,
   journeyEntriesRepository,
@@ -6620,6 +6621,12 @@ describe('tenant isolation', () => {
         () => archiveJourney(scope, alpha.journeyId),
         () => restoreJourney(scope, alpha.journeyId),
         () => deleteJourney(scope, alpha.journeyId),
+        () => getJournalWriter(scope, alpha.journeyId),
+        () =>
+          createEntry(scope, {
+            journeyId: alpha.journeyId,
+            entryDate: '2026-04-11',
+          }),
         () => updateEntry(scope, alpha.journeyEntryId, { title: 'Stolen' }),
         () => deleteEntry(scope, alpha.journeyEntryId),
         () => attachPhotoToEntry(scope, alpha.journeyPhotoId, null),

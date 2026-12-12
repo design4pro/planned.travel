@@ -812,7 +812,7 @@ describe('member isolation', () => {
       const untied = await createJourney(alpha.scope, {
         title: 'A weekend walk',
       })
-      const untiedEntry = await createEntry(stranger, {
+      const untiedEntry = await createEntry(alpha.scope, {
         journeyId: untied.id,
         entryDate: '2026-03-01',
         title: 'Rain on the ridge',
@@ -1217,6 +1217,32 @@ describe('member isolation', () => {
       expect((error as RepositoryError).code).toBe('FORBIDDEN')
     })
 
+    it('and may not write, change or delete in a journal about it (#2142)', async () => {
+      const journey = await createJourney(alpha.scope, {
+        tripId: fixture.tripId,
+        title: 'Lisbon, written up',
+      })
+      const entry = await createEntry(alpha.scope, {
+        journeyId: journey.id,
+        entryDate: '2026-04-10',
+      })
+
+      for (const attempt of [
+        () =>
+          createEntry(stranger, {
+            journeyId: journey.id,
+            entryDate: '2026-04-11',
+          }),
+        () => updateEntry(stranger, entry.id, { title: 'Hijacked' }),
+        () => deleteEntry(stranger, entry.id),
+      ]) {
+        const error = await captureError(attempt)
+        expect((error as RepositoryError).code).toBe('FORBIDDEN')
+      }
+
+      expect(await listJourneyEntries(alpha.scope, journey.id)).toEqual([entry])
+    })
+
     it('and may not reorder its day, which is the editor’s verb (decision 6)', async () => {
       const before = (await listDayNotes(alpha.scope, fixture.dayId)).map(
         (row) => row.sortOrder,
@@ -1256,6 +1282,35 @@ describe('member isolation', () => {
         userId: strangerId,
         role: 'editor',
       })
+    })
+
+    it('writes their own journal entries and leaves the owner’s alone (#2142)', async () => {
+      const journey = await createJourney(alpha.scope, {
+        tripId: fixture.tripId,
+        title: 'Lisbon, written up',
+      })
+      const owners = await createEntry(alpha.scope, {
+        journeyId: journey.id,
+        entryDate: '2026-04-10',
+      })
+      const own = await createEntry(stranger, {
+        journeyId: journey.id,
+        entryDate: '2026-04-11',
+      })
+
+      for (const attempt of [
+        () => updateEntry(stranger, owners.id, { title: 'Hijacked' }),
+        () => deleteEntry(stranger, owners.id),
+      ]) {
+        const error = await captureError(attempt)
+        expect((error as RepositoryError).code).toBe('FORBIDDEN')
+      }
+      await updateEntry(stranger, own.id, { title: 'Mine' })
+      await deleteEntry(stranger, own.id)
+
+      expect(await listJourneyEntries(alpha.scope, journey.id)).toEqual([
+        owners,
+      ])
     })
 
     it('reads the trip’s people, because a collaborator may see who they collaborate with', async () => {

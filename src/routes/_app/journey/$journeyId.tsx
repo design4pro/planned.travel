@@ -1,4 +1,5 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
+import * as React from 'react'
+import { Link, createFileRoute, useRouter } from '@tanstack/react-router'
 import type { ErrorComponentProps } from '@tanstack/react-router'
 import {
   Camera,
@@ -6,7 +7,10 @@ import {
   CloudSun,
   MapPin,
   NotebookPen,
+  Pencil,
+  Plus,
   Thermometer,
+  Trash2,
 } from 'lucide-react'
 
 import { JourneyActions } from '#/components/journey'
@@ -19,12 +23,20 @@ import {
   Button,
   Card,
   EmptyState,
+  IconButton,
   Skeleton,
+  isoDay,
 } from '#/components/ui'
 import { requireFound } from '#/lib/absence'
 import { useLocale, useTranslate } from '#/lib/i18n'
+import { Markdown } from '#/lib/markdown/render'
+import {
+  createJournalEntryFn,
+  deleteJournalEntryFn,
+  setJourneyStatusFn,
+  updateJournalEntryFn,
+} from '../-server/journal'
 import { loadJourneyStory } from '../-server/library'
-import { setJourneyStatusFn } from '../-server/journal'
 import {
   formatDate,
   formatDateRange,
@@ -34,6 +46,8 @@ import {
 } from '../-lib/format'
 import { JOURNEY_STATUS_TONE, toneFor } from '../-lib/tone'
 import { HeaderSkeleton, Panel } from '../-ui/scaffold'
+import { moodName } from './-lib/entry'
+import { EntryComposer, EntryDeleteDialog } from './-ui/entry-composer'
 
 import type { JourneyEntryCard, JourneyStoryPayload } from '../-server/library'
 
@@ -71,6 +85,26 @@ function StoryPage() {
   const data = Route.useLoaderData()
   const { journey } = data
   const range = formatDateRange(journey.startedOn, journey.endedOn, locale)
+  const router = useRouter()
+  /** `'new'`, the entry being changed, or nothing open. */
+  const [composing, setComposing] = React.useState<
+    JourneyEntryCard | 'new' | null
+  >(null)
+  const [deleting, setDeleting] = React.useState<string | null>(null)
+  const newEntry = React.useRef<HTMLButtonElement>(null)
+
+  const newEntryButton = data.canWrite ? (
+    <Button
+      ref={newEntry}
+      variant="primary"
+      shape="pill"
+      size="sm"
+      icon={<Plus aria-hidden strokeWidth={2.5} />}
+      onClick={() => setComposing('new')}
+    >
+      {t('journal.entry.new')}
+    </Button>
+  ) : null
 
   return (
     <AppFrame>
@@ -166,17 +200,32 @@ function StoryPage() {
                   tone="brand"
                   icon={<NotebookPen />}
                   title={t('journal.entries.empty.title')}
-                  description={t('journal.entries.empty.body')}
+                  description={
+                    data.canWrite
+                      ? t('journal.entries.empty.body')
+                      : t('journal.entries.empty.readOnly')
+                  }
+                  action={newEntryButton}
                 />
               </Card>
             ) : (
-              <ol className="flex flex-col gap-5">
-                {data.entries.map((entry) => (
-                  <li key={entry.id} className="min-w-0">
-                    <EntryCard entry={entry} data={data} />
-                  </li>
-                ))}
-              </ol>
+              <div className="flex flex-col gap-5">
+                {newEntryButton === null ? null : (
+                  <div className="flex justify-end">{newEntryButton}</div>
+                )}
+                <ol className="flex flex-col gap-5">
+                  {data.entries.map((entry) => (
+                    <li key={entry.id} className="min-w-0">
+                      <EntryCard
+                        entry={entry}
+                        data={data}
+                        onEdit={() => setComposing(entry)}
+                        onDelete={() => setDeleting(entry.id)}
+                      />
+                    </li>
+                  ))}
+                </ol>
+              </div>
             )}
           </div>
 
@@ -220,7 +269,7 @@ function StoryPage() {
                       className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-2.5 py-1 text-caption text-ink-2"
                     >
                       <span aria-hidden>{mood.emoji}</span>
-                      {mood.label}
+                      {moodName(mood, t)}
                     </li>
                   ))}
                 </ul>
@@ -253,6 +302,58 @@ function StoryPage() {
           </aside>
         </div>
       </AppSections>
+
+      {composing === null ? null : (
+        <EntryComposer
+          mode={composing === 'new' ? 'create' : 'edit'}
+          initial={
+            composing === 'new'
+              ? {
+                  // The writer's own today, not the server's: it is their diary.
+                  entryDate: isoDay(new Date()),
+                  entryTime: '',
+                  title: '',
+                  body: '',
+                  moodId: '',
+                }
+              : {
+                  entryDate: composing.entryDate,
+                  // An `<input type="time">` takes `HH:MM` and ignores anything longer.
+                  entryTime: composing.entryTime?.slice(0, 5) ?? '',
+                  title: composing.title ?? '',
+                  body: composing.body ?? '',
+                  moodId: composing.mood?.id ?? '',
+                }
+          }
+          moods={data.moods}
+          onSave={async (draft) => {
+            if (composing === 'new') {
+              await createJournalEntryFn({
+                data: { journeyId: journey.id, ...draft },
+              })
+            } else {
+              await updateJournalEntryFn({
+                data: { entryId: composing.id, ...draft },
+              })
+            }
+            // Stored: a failing refresh must not offer to save the same entry twice.
+            void router.invalidate()
+          }}
+          onClose={() => setComposing(null)}
+        />
+      )}
+
+      {deleting === null ? null : (
+        <EntryDeleteDialog
+          onDelete={async () => {
+            await deleteJournalEntryFn({ data: { entryId: deleting } })
+            await router.invalidate()
+            // The button that opened the question went with the entry.
+            window.setTimeout(() => newEntry.current?.focus(), 0)
+          }}
+          onClose={() => setDeleting(null)}
+        />
+      )}
     </AppFrame>
   )
 }
@@ -284,15 +385,26 @@ function SideRow({ label, value }: { label: string; value: string }) {
 function EntryCard({
   entry,
   data,
+  onEdit,
+  onDelete,
 }: {
   entry: JourneyEntryCard
   data: JourneyStoryPayload
+  onEdit: () => void
+  onDelete: () => void
 }) {
   const t = useTranslate()
   const locale = useLocale()
   const author = data.people.find(
     (person) => person.userId === entry.authorUserId,
   )
+  const heading =
+    entry.title ??
+    (entry.type === 'note'
+      ? t('journal.entry.untitled')
+      : humaniseToken(entry.type))
+  /** What tells two entries' buttons apart when neither has a title. */
+  const name = entry.title ?? formatDate(entry.entryDate, locale) ?? heading
 
   return (
     <Card padding="none" className="overflow-hidden">
@@ -305,9 +417,10 @@ function EntryCard({
             {formatDate(entry.entryDate, locale)?.split(' ')[1] ?? ''}
           </span>
         </span>
-        <div className="min-w-0 flex-1">
+        {/* A basis, so on a phone the chip and the buttons wrap instead of squeezing the title. */}
+        <div className="min-w-0 flex-1 basis-40">
           <h2 className="truncate text-label font-semibold text-ink">
-            {entry.title ?? humaniseToken(entry.type)}
+            {heading}
           </h2>
           <p className="truncate text-caption text-ink-3">
             {[
@@ -328,17 +441,33 @@ function EntryCard({
             style={{ borderColor: entry.mood.colour, borderWidth: '1px' }}
           >
             <span aria-hidden>{entry.mood.emoji}</span>
-            {entry.mood.label}
+            {moodName(entry.mood, t)}
           </span>
         )}
+        {entry.canEdit || entry.canDelete ? (
+          <div className="ms-auto flex shrink-0 gap-1">
+            {entry.canEdit ? (
+              <IconButton
+                size="sm"
+                icon={<Pencil />}
+                label={t('journal.entry.edit', { name })}
+                onClick={onEdit}
+              />
+            ) : null}
+            {entry.canDelete ? (
+              <IconButton
+                size="sm"
+                icon={<Trash2 />}
+                label={t('journal.entry.delete', { name })}
+                onClick={onDelete}
+              />
+            ) : null}
+          </div>
+        ) : null}
       </div>
 
       <div className="flex flex-col gap-4 p-5">
-        {entry.body === null ? null : (
-          <p className="text-body leading-relaxed whitespace-pre-line text-ink-2">
-            {entry.body}
-          </p>
-        )}
+        {entry.body === null ? null : <Markdown text={entry.body} />}
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {entry.locationName === null ? null : (
