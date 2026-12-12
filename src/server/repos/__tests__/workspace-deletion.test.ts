@@ -27,6 +27,7 @@ import { NotFoundError, ForbiddenError } from '../context'
 import { recordFile } from '../files'
 import {
   addPhoto,
+  createEntry,
   createJourney,
   journeyPhotosRepository,
   listWorkspaceJourneyPhotoKeys,
@@ -79,8 +80,13 @@ async function seedContent(tenant: SeededTenant, label: string) {
   const journey = await createJourney(tenant.scope, {
     title: `Journey ${label}`,
   })
+  const entry = await createEntry(tenant.scope, {
+    journeyId: journey.id,
+    entryDate: '2026-04-10',
+  })
   await addPhoto(tenant.scope, {
     journeyId: journey.id,
+    entryId: entry.id,
     storageKey: `journeys/${tenant.organizationId}/${label}.jpg`,
     thumbnailKey: `journeys/${tenant.organizationId}/${label}.thumb.jpg`,
     contentType: 'image/jpeg',
@@ -303,18 +309,21 @@ describe('the subscription gate', () => {
     },
   )
 
-  it.each([...live, ...notLive])('does not block on an ending %s subscription', async (status) => {
-    const a = await harness.seedTenant('a')
-    await upsertSubscription(a.scope, {
-      status,
-      providerSubscriptionId: 'sub_a',
-      cancelAtPeriodEnd: true,
-    })
+  it.each([...live, ...notLive])(
+    'does not block on an ending %s subscription',
+    async (status) => {
+      const a = await harness.seedTenant('a')
+      await upsertSubscription(a.scope, {
+        status,
+        providerSubscriptionId: 'sub_a',
+        cancelAtPeriodEnd: true,
+      })
 
-    expect(await findLivePaidSubscription(a.scope)).toBeNull()
-    await deleteWorkspace(a.scope, { departingUserId: a.ownerUserId })
-    expect(await organizationRows(a.organizationId)).toEqual([])
-  })
+      expect(await findLivePaidSubscription(a.scope)).toBeNull()
+      await deleteWorkspace(a.scope, { departingUserId: a.ownerUserId })
+      expect(await organizationRows(a.organizationId)).toEqual([])
+    },
+  )
 
   it('does not block on a free row, which has no provider subscription', async () => {
     const a = await harness.seedTenant('a')
@@ -441,6 +450,10 @@ describe('journey photo object ownership', () => {
       const a = await harness.seedTenant('a')
       const b = await harness.seedTenant('b')
       const journey = await createJourney(a.scope, { title: 'Owned' })
+      const { id: entryId } = await createEntry(a.scope, {
+        journeyId: journey.id,
+        entryDate: '2026-04-10',
+      })
       const prefix = `journeys/${a.organizationId}/`
       for (const unsafe of [
         `journeys/${b.organizationId}/photo.jpg`,
@@ -451,6 +464,7 @@ describe('journey photo object ownership', () => {
         await expect(
           addPhoto(a.scope, {
             journeyId: journey.id,
+            entryId,
             storageKey: `${prefix}photo.jpg`,
             thumbnailKey: `${prefix}thumb.jpg`,
             contentType: 'image/jpeg',
@@ -466,6 +480,10 @@ describe('journey photo object ownership', () => {
   it('accepts owned originals with absent, null and owned thumbnails', async () => {
     const a = await harness.seedTenant('a')
     const journey = await createJourney(a.scope, { title: 'Owned' })
+    const { id: entryId } = await createEntry(a.scope, {
+      journeyId: journey.id,
+      entryDate: '2026-04-10',
+    })
     for (const [index, thumbnailKey] of [
       undefined,
       null,
@@ -473,6 +491,7 @@ describe('journey photo object ownership', () => {
     ].entries()) {
       const photo = await addPhoto(a.scope, {
         journeyId: journey.id,
+        entryId,
         storageKey: `journeys/${a.organizationId}/${index}.jpg`,
         thumbnailKey,
         contentType: 'image/jpeg',
@@ -485,6 +504,10 @@ describe('journey photo object ownership', () => {
     const a = await harness.seedTenant('a')
     const b = await harness.seedTenant('b')
     const journey = await createJourney(a.scope, { title: 'Legacy' })
+    const { id: entryId } = await createEntry(a.scope, {
+      journeyId: journey.id,
+      entryDate: '2026-04-10',
+    })
     const retained = [
       `journeys/${b.organizationId}/photo.jpg`,
       `journeys/${b.organizationId}/thumb.jpg`,
@@ -506,6 +529,7 @@ describe('journey photo object ownership', () => {
     const owned = `journeys/${a.organizationId}/owned.jpg`
     await addPhoto(a.scope, {
       journeyId: journey.id,
+      entryId,
       storageKey: owned,
       contentType: 'image/jpeg',
     })

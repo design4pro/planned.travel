@@ -33,6 +33,9 @@ import { Markdown } from '#/lib/markdown/render'
 import { reopenNoticeFor } from '#/lib/workspace-claim-store'
 
 import { moodName } from '../-lib/entry'
+import { isSupportedPhoto } from '../-lib/photo'
+import { ComposerPhotos } from './composer-photos'
+import type { ComposerPhoto, PickedPhoto } from './composer-photos'
 
 /** What the composer holds. Blank means absent. */
 export interface EntryDraft {
@@ -63,26 +66,126 @@ export function EntryComposer({
   mode,
   initial,
   moods,
+  entryId: openedEntryId,
+  savedPhotos,
   onSave,
+  onUploadPhoto,
+  onRemovePhoto,
+  onStored,
   onClose,
 }: {
   readonly mode: 'create' | 'edit'
   readonly initial: EntryDraft
   readonly moods: ReadonlyArray<ComposerMood>
-  /** Rejects when nothing was stored; the composer then stays open. */
-  readonly onSave: (draft: EntryDraft) => Promise<void>
+  /** The entry being changed; `null` until a new one is first saved. */
+  readonly entryId: string | null
+  readonly savedPhotos: (entryId: string) => ReadonlyArray<ComposerPhoto>
+  /** Rejects when nothing was stored; the composer then stays open. Resolves to the entry's id. */
+  readonly onSave: (
+    draft: EntryDraft,
+    entryId: string | null,
+  ) => Promise<string>
+  /** Rejects when this photograph was not stored; its message says why. */
+  readonly onUploadPhoto: (entryId: string, file: File) => Promise<void>
+  readonly onRemovePhoto: (photoId: string) => Promise<void>
+  /** Something was written; the page behind should read again. */
+  readonly onStored: () => void
   readonly onClose: () => void
 }) {
   const t = useTranslate()
-  const [opened] = React.useState(initial)
+  const [opened, setOpened] = React.useState(initial)
   const [draft, setDraft] = React.useState(initial)
   const [saving, setSaving] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
   const [asking, setAsking] = React.useState(false)
+  const [entryId, setEntryId] = React.useState(openedEntryId)
+  const [picked, setPicked] = React.useState<ReadonlyArray<PickedPhoto>>([])
+  const [removed, setRemoved] = React.useState<ReadonlySet<string>>(new Set())
+  const [photoError, setPhotoError] = React.useState<{
+    readonly title: string
+    readonly detail: string
+  } | null>(null)
+  const previews = React.useRef(new Set<string>())
+  const nextKey = React.useRef(0)
 
-  const dirty = (Object.keys(opened) as Array<keyof EntryDraft>).some(
-    (field) => draft[field] !== opened[field],
-  )
+  React.useEffect(() => {
+    const urls = previews.current
+    return () => {
+      for (const url of urls) URL.revokeObjectURL(url)
+    }
+  }, [])
+
+  const dirty =
+    picked.length > 0 ||
+    (Object.keys(opened) as Array<keyof EntryDraft>).some(
+      (field) => draft[field] !== opened[field],
+    )
+
+  // The message sits by the photographs, which the sheet may have scrolled past.
+  const reveal = React.useCallback((node: HTMLDivElement | null) => {
+    node?.scrollIntoView?.({ block: 'nearest' })
+  }, [])
+
+  function pick(files: ReadonlyArray<File>): void {
+    const refused = files.filter((file) => !isSupportedPhoto(file))
+    setPhotoError(
+      refused.length === 0
+        ? null
+        : {
+            title: t('journal.composer.photoUnsupported', {
+              names: refused.map((file) => file.name).join(', '),
+            }),
+            detail: '',
+          },
+    )
+    const accepted = files.filter(isSupportedPhoto).map((file) => {
+      const url = URL.createObjectURL?.(file) ?? null
+      if (url !== null) previews.current.add(url)
+      nextKey.current += 1
+      return { key: `picked-${nextKey.current}`, file, url }
+    })
+    setPicked((current) => [...current, ...accepted])
+  }
+
+  async function removeSaved(photoId: string): Promise<void> {
+    setPhotoError(null)
+    try {
+      await onRemovePhoto(photoId)
+      setRemoved((current) => new Set(current).add(photoId))
+      onStored()
+    } catch (cause) {
+      setPhotoError({
+        title: t('journal.composer.photoRemoveError'),
+        detail: messageOf(cause, ''),
+      })
+    }
+  }
+
+  /** One at a time, so each failure names its file and the rest still arrive. */
+  async function uploadPicked(id: string): Promise<boolean> {
+    const failed: Array<string> = []
+    let reason = ''
+    for (const photo of picked) {
+      try {
+        await onUploadPhoto(id, photo.file)
+        setPicked((current) => current.filter((row) => row.key !== photo.key))
+      } catch (cause) {
+        failed.push(photo.file.name)
+        reason = messageOf(cause, '')
+      }
+    }
+    if (failed.length === 0) return true
+    setPhotoError({
+      title: t('journal.composer.photosFailedTitle'),
+      detail: [
+        t('journal.composer.photosFailed', { names: failed.join(', ') }),
+        reason,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    })
+    return false
+  }
 
   const blocker = useBlocker({
     shouldBlockFn: () => dirty,
@@ -103,13 +206,21 @@ export function EntryComposer({
     if (saving || draft.entryDate === '') return
     setSaving(true)
     setError(null)
+    setPhotoError(null)
+    let id: string
     try {
-      await onSave(draft)
-      onClose()
+      id = await onSave(draft, entryId)
     } catch (cause) {
       setError(messageOf(cause, t('journal.composer.saveError')))
       setSaving(false)
+      return
     }
+    setEntryId(id)
+    setOpened(draft)
+    const complete = await uploadPicked(id)
+    onStored()
+    if (complete) onClose()
+    else setSaving(false)
   }
 
   const leaving = blocker.status === 'blocked'
@@ -212,6 +323,28 @@ export function EntryComposer({
                   </div>
                 </TabsContent>
               </Tabs>
+
+              <ComposerPhotos
+                saved={(entryId === null ? [] : savedPhotos(entryId)).filter(
+                  (photo) => !removed.has(photo.id),
+                )}
+                picked={picked}
+                disabled={saving}
+                onPick={pick}
+                onDrop={(key) =>
+                  setPicked((current) =>
+                    current.filter((photo) => photo.key !== key),
+                  )
+                }
+                onRemove={(photoId) => void removeSaved(photoId)}
+              />
+              {photoError === null ? null : (
+                <div ref={reveal}>
+                  <Alert tone="danger" title={photoError.title}>
+                    {photoError.detail}
+                  </Alert>
+                </div>
+              )}
 
               <div className="flex flex-col gap-2">
                 <span

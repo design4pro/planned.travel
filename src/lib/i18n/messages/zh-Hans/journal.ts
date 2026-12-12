@@ -43,6 +43,17 @@ const messages = {
   'composer.save': '保存记录',
   'composer.cancel': '取消',
   'composer.saveError': '记录未能保存',
+  'composer.photos': '照片',
+  'composer.addPhotos': '添加照片',
+  'composer.photoFormats':
+    '支持 JPEG、PNG、WebP、AVIF 或 GIF。GIF 会保存为静态图片。',
+  'composer.photoUnsupported':
+    '无法添加 {names}。请使用 JPEG、PNG、WebP、AVIF 或 GIF。',
+  'composer.removePhoto': '移除 {name}',
+  'composer.photoRemoveError': '照片未移除',
+  'composer.photosFailedTitle': '条目已保存，但部分照片未保存',
+  'composer.photosFailed': '未上传：{names}。再次保存即可重试。',
+  'composer.photoQuota': '此工作区已没有存储空间。',
   'field.date': '日期',
   'field.time': '时间',
   'field.title': '标题',
@@ -72,7 +83,6 @@ const messages = {
   'side.status': '状态',
   'side.started': '开始',
   'side.ended': '结束',
-  'side.loosePhotos': '未附加的照片',
   'moods.label': '心情',
   'authors.label': '记录者',
   'authors.count': {

@@ -44,6 +44,20 @@ const messages = {
   'composer.save': 'Enregistrer l’entrée',
   'composer.cancel': 'Annuler',
   'composer.saveError': 'L’entrée n’a pas été enregistrée',
+  'composer.photos': 'Photos',
+  'composer.addPhotos': 'Ajouter des photos',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF ou GIF. Un GIF est enregistré en image fixe.',
+  'composer.photoUnsupported':
+    'Impossible d’ajouter {names}. Utilisez JPEG, PNG, WebP, AVIF ou GIF.',
+  'composer.removePhoto': 'Retirer {name}',
+  'composer.photoRemoveError': 'La photo n’a pas été retirée',
+  'composer.photosFailedTitle':
+    'L’entrée est enregistrée, mais pas toutes les photos',
+  'composer.photosFailed':
+    'Non envoyées : {names}. Enregistrez à nouveau pour réessayer.',
+  'composer.photoQuota':
+    'Il n’y a plus d’espace de stockage dans cet espace de travail.',
   'field.date': 'Date',
   'field.time': 'Heure',
   'field.title': 'Titre',
@@ -77,7 +91,6 @@ const messages = {
   'side.status': 'Statut',
   'side.started': 'Début',
   'side.ended': 'Fin',
-  'side.loosePhotos': 'Photos isolées',
   'moods.label': 'Humeurs',
   'authors.label': 'Écrit par',
   'authors.count': {

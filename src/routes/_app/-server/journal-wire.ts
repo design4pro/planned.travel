@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { MAX_FILE_BYTES } from '#/server/fns/file-policy'
 import {
   dateSchema,
   idSchema,
@@ -27,3 +28,25 @@ export const updateJournalEntrySchema = z.strictObject({
 })
 
 export const journalEntryIdSchema = z.strictObject({ entryId: idSchema })
+
+export const journalPhotoIdSchema = z.strictObject({ photoId: idSchema })
+
+/** The longest edge a stored photograph may have; the browser resizes to it. */
+export const JOURNAL_PHOTO_MAX_EDGE = 2560
+
+const edge = z.coerce.number().int().min(1).max(JOURNAL_PHOTO_MAX_EDGE)
+
+const uploadFields = z.strictObject({
+  entryId: idSchema,
+  width: edge,
+  height: edge,
+  file: z
+    .instanceof(File)
+    .refine((file) => file.size > 0 && file.size <= MAX_FILE_BYTES),
+})
+
+/** `FormData` is the one shape a file travels in. */
+export const journalPhotoUploadSchema = z.preprocess(
+  (data) => (data instanceof FormData ? Object.fromEntries(data) : data),
+  uploadFields,
+)

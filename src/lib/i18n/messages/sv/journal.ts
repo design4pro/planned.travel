@@ -43,6 +43,19 @@ const messages = {
   'composer.save': 'Spara inlägg',
   'composer.cancel': 'Avbryt',
   'composer.saveError': 'Inlägget sparades inte',
+  'composer.photos': 'Foton',
+  'composer.addPhotos': 'Lägg till foton',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF eller GIF. En GIF sparas som stillbild.',
+  'composer.photoUnsupported':
+    'Det går inte att lägga till {names}. Använd JPEG, PNG, WebP, AVIF eller GIF.',
+  'composer.removePhoto': 'Ta bort {name}',
+  'composer.photoRemoveError': 'Fotot togs inte bort',
+  'composer.photosFailedTitle': 'Inlägget är sparat, men inte alla foton',
+  'composer.photosFailed':
+    'Inte uppladdade: {names}. Spara igen för att försöka på nytt.',
+  'composer.photoQuota':
+    'Det finns inget lagringsutrymme kvar i den här arbetsytan.',
   'field.date': 'Datum',
   'field.time': 'Tid',
   'field.title': 'Rubrik',
@@ -75,7 +88,6 @@ const messages = {
   'side.status': 'Tillstånd',
   'side.started': 'Början',
   'side.ended': 'Slut',
-  'side.loosePhotos': 'Lösa foton',
   'moods.label': 'Sinnesstämningar',
   'authors.label': 'Skrivet av',
   'authors.count': {

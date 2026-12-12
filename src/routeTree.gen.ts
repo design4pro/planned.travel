@@ -77,6 +77,7 @@ import { Route as AppTripsTripIdListsRouteImport } from './routes/_app/trips/$tr
 import { Route as AppTripsTripIdPeopleRouteImport } from './routes/_app/trips/$tripId/people'
 import { Route as AppTripsTripIdPlanRouteImport } from './routes/_app/trips/$tripId/plan'
 import { Route as AppTripsTripIdTransportsRouteImport } from './routes/_app/trips/$tripId/transports'
+import { Route as ApiJournalPhotosPhotoIdRouteImport } from './routes/api/journal/photos/$photoId'
 import { Route as ApiTripsTripIdCoverRouteImport } from './routes/api/trips/$tripId/cover'
 
 const IndexRoute = IndexRouteImport.update({
@@ -423,6 +424,11 @@ const AppTripsTripIdTransportsRoute =
     path: '/transports',
     getParentRoute: () => AppTripsTripIdRouteRoute,
   } as any)
+const ApiJournalPhotosPhotoIdRoute = ApiJournalPhotosPhotoIdRouteImport.update({
+  id: '/api/journal/photos/$photoId',
+  path: '/api/journal/photos/$photoId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiTripsTripIdCoverRoute = ApiTripsTripIdCoverRouteImport.update({
   id: '/api/trips/$tripId/cover',
   path: '/api/trips/$tripId/cover',
@@ -495,6 +501,7 @@ export interface FileRoutesByFullPath {
   '/trips/$tripId/people': typeof AppTripsTripIdPeopleRoute
   '/trips/$tripId/plan': typeof AppTripsTripIdPlanRoute
   '/trips/$tripId/transports': typeof AppTripsTripIdTransportsRoute
+  '/api/journal/photos/$photoId': typeof ApiJournalPhotosPhotoIdRoute
   '/api/trips/$tripId/cover': typeof ApiTripsTripIdCoverRoute
   '/console/users/': typeof AppConsoleUsersIndexRoute
   '/trips/$tripId/': typeof AppTripsTripIdIndexRoute
@@ -559,6 +566,7 @@ export interface FileRoutesByTo {
   '/trips/$tripId/people': typeof AppTripsTripIdPeopleRoute
   '/trips/$tripId/plan': typeof AppTripsTripIdPlanRoute
   '/trips/$tripId/transports': typeof AppTripsTripIdTransportsRoute
+  '/api/journal/photos/$photoId': typeof ApiJournalPhotosPhotoIdRoute
   '/api/trips/$tripId/cover': typeof ApiTripsTripIdCoverRoute
   '/console/users': typeof AppConsoleUsersIndexRoute
   '/trips/$tripId': typeof AppTripsTripIdIndexRoute
@@ -631,6 +639,7 @@ export interface FileRoutesById {
   '/_app/trips/$tripId/people': typeof AppTripsTripIdPeopleRoute
   '/_app/trips/$tripId/plan': typeof AppTripsTripIdPlanRoute
   '/_app/trips/$tripId/transports': typeof AppTripsTripIdTransportsRoute
+  '/api/journal/photos/$photoId': typeof ApiJournalPhotosPhotoIdRoute
   '/api/trips/$tripId/cover': typeof ApiTripsTripIdCoverRoute
   '/_app/console/users/': typeof AppConsoleUsersIndexRoute
   '/_app/trips/$tripId/': typeof AppTripsTripIdIndexRoute
@@ -703,6 +712,7 @@ export interface FileRouteTypes {
     | '/trips/$tripId/people'
     | '/trips/$tripId/plan'
     | '/trips/$tripId/transports'
+    | '/api/journal/photos/$photoId'
     | '/api/trips/$tripId/cover'
     | '/console/users/'
     | '/trips/$tripId/'
@@ -767,6 +777,7 @@ export interface FileRouteTypes {
     | '/trips/$tripId/people'
     | '/trips/$tripId/plan'
     | '/trips/$tripId/transports'
+    | '/api/journal/photos/$photoId'
     | '/api/trips/$tripId/cover'
     | '/console/users'
     | '/trips/$tripId'
@@ -838,6 +849,7 @@ export interface FileRouteTypes {
     | '/_app/trips/$tripId/people'
     | '/_app/trips/$tripId/plan'
     | '/_app/trips/$tripId/transports'
+    | '/api/journal/photos/$photoId'
     | '/api/trips/$tripId/cover'
     | '/_app/console/users/'
     | '/_app/trips/$tripId/'
@@ -866,6 +878,7 @@ export interface RootRouteChildren {
   ApiSandcastleSplatRoute: typeof ApiSandcastleSplatRoute
   ApiTilesSplatRoute: typeof ApiTilesSplatRoute
   ApiTripRoomTripIdRoute: typeof ApiTripRoomTripIdRoute
+  ApiJournalPhotosPhotoIdRoute: typeof ApiJournalPhotosPhotoIdRoute
   ApiTripsTripIdCoverRoute: typeof ApiTripsTripIdCoverRoute
 }
 
@@ -1347,6 +1360,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppTripsTripIdTransportsRouteImport
       parentRoute: typeof AppTripsTripIdRouteRoute
     }
+    '/api/journal/photos/$photoId': {
+      id: '/api/journal/photos/$photoId'
+      path: '/api/journal/photos/$photoId'
+      fullPath: '/api/journal/photos/$photoId'
+      preLoaderRoute: typeof ApiJournalPhotosPhotoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/trips/$tripId/cover': {
       id: '/api/trips/$tripId/cover'
       path: '/api/trips/$tripId/cover'
@@ -1540,6 +1560,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSandcastleSplatRoute: ApiSandcastleSplatRoute,
   ApiTilesSplatRoute: ApiTilesSplatRoute,
   ApiTripRoomTripIdRoute: ApiTripRoomTripIdRoute,
+  ApiJournalPhotosPhotoIdRoute: ApiJournalPhotosPhotoIdRoute,
   ApiTripsTripIdCoverRoute: ApiTripsTripIdCoverRoute,
 }
 export const routeTree = rootRouteImport

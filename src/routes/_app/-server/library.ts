@@ -43,7 +43,6 @@ import {
   listPastTrips,
   listRecentEntries,
   listTravelStats,
-  listUnattachedPhotos,
   listTripsWithoutJourney,
   listUserProfiles,
   listVisitedCountries,
@@ -648,6 +647,7 @@ export interface JourneyEntryCard {
   readonly photos: ReadonlyArray<{
     readonly id: string
     readonly caption: string | null
+    /** Unread since #2145; kept one release for tabs on the previous bundle. */
     readonly storageKey: string
     readonly takenAt: string | null
   }>
@@ -664,6 +664,7 @@ export interface JourneyStoryPayload {
     readonly emoji: string
     readonly colour: string
   }>
+  /** Always 0 since #2145; kept one release for tabs on the previous bundle. */
   readonly unattachedPhotos: number
   readonly people: ReadonlyArray<PersonRef>
 }
@@ -675,10 +676,9 @@ export const loadJourneyStory = createServerFn({ method: 'GET' })
 
     // Before the story, so a workspace's first journal has its moods to show and to pick.
     const moods = await ensureDefaultMoods(scope)
-    const [story, writer, unattached] = await Promise.all([
+    const [story, writer] = await Promise.all([
       nullWhenMissing(() => getJourneyStory(scope, data.journeyId)),
       nullWhenMissing(() => getJournalWriter(scope, data.journeyId)),
-      listUnattachedPhotos(scope, data.journeyId),
     ])
     if (story === null || writer === null) return ABSENT
 
@@ -702,7 +702,7 @@ export const loadJourneyStory = createServerFn({ method: 'GET' })
         emoji: mood.emoji,
         colour: mood.colour,
       })),
-      unattachedPhotos: unattached.length,
+      unattachedPhotos: 0,
       people,
       journey: {
         id: story.journey.id,
@@ -716,7 +716,7 @@ export const loadJourneyStory = createServerFn({ method: 'GET' })
         startedOn: story.journey.startedOn,
         endedOn: story.journey.endedOn,
         entryCount: story.entries.length,
-        photoCount: photoCount + unattached.length,
+        photoCount,
         updatedAt: isoOfRequired(story.journey.updatedAt),
         canManage: canManageJourney(story.journey, scope.ctx.userId),
       },

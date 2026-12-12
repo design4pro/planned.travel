@@ -44,6 +44,18 @@ const messages = {
   'composer.save': 'Сохранить запись',
   'composer.cancel': 'Отмена',
   'composer.saveError': 'Запись не сохранена',
+  'composer.photos': 'Фотографии',
+  'composer.addPhotos': 'Добавить фото',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF или GIF. GIF сохраняется как неподвижное изображение.',
+  'composer.photoUnsupported':
+    'Нельзя добавить: {names}. Используйте JPEG, PNG, WebP, AVIF или GIF.',
+  'composer.removePhoto': 'Удалить {name}',
+  'composer.photoRemoveError': 'Фотография не удалена',
+  'composer.photosFailedTitle': 'Запись сохранена, но не все фотографии',
+  'composer.photosFailed':
+    'Не загружены: {names}. Сохраните ещё раз, чтобы повторить.',
+  'composer.photoQuota': 'В этом рабочем пространстве не осталось места.',
   'field.date': 'Дата',
   'field.time': 'Время',
   'field.title': 'Заголовок',
@@ -78,7 +90,6 @@ const messages = {
   'side.status': 'Статус',
   'side.started': 'Начало',
   'side.ended': 'Окончание',
-  'side.loosePhotos': 'Отдельные фотографии',
   'moods.label': 'Настроения',
   'authors.label': 'Авторы',
   'authors.count': {

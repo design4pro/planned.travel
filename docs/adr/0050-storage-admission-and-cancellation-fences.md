@@ -70,6 +70,9 @@ bounded cleanup removes it. Nothing is a foreign key, so a deleted journal's row
 their objects are confirmed gone. Publishing a photo must insert its row and settle the reservation
 in one batch: a retained object nothing names is removable at once.
 
+Since #2145 whoever may write the journal may reserve for it, and deleting a photo, an entry or a
+journal purges the named keys at once. A purge that fails is left to bounded cleanup.
+
 The two migrations (`ADD COLUMN`, then the rebuild that lets `trip_id` be NULL) run before the new
 Worker. The previous Worker writes only trip rows, which satisfy the owner check, counts journal
 rows in usage, and skips their keys in cleanup because they match no trip prefix.

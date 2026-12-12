@@ -18,3 +18,8 @@ export function moodName(
     ? t(DEFAULT_MOOD_NAMES[mood.key as keyof typeof DEFAULT_MOOD_NAMES])
     : mood.label
 }
+
+/** Where a stored photograph is served from, to whoever can read its journal. */
+export function photoSrc(photoId: string): string {
+  return `/api/journal/photos/${photoId}`
+}

@@ -43,6 +43,19 @@ const messages = {
   'composer.save': '記録を保存',
   'composer.cancel': 'キャンセル',
   'composer.saveError': '記録を保存できませんでした',
+  'composer.photos': '写真',
+  'composer.addPhotos': '写真を追加',
+  'composer.photoFormats':
+    'JPEG、PNG、WebP、AVIF、GIF に対応しています。GIF は静止画として保存されます。',
+  'composer.photoUnsupported':
+    '{names} は追加できません。JPEG、PNG、WebP、AVIF、GIF を使ってください。',
+  'composer.removePhoto': '{name} を削除',
+  'composer.photoRemoveError': '写真は削除されませんでした',
+  'composer.photosFailedTitle':
+    '記録は保存されましたが、一部の写真は保存されていません',
+  'composer.photosFailed':
+    'アップロードできませんでした: {names}。もう一度保存すると再試行します。',
+  'composer.photoQuota': 'このワークスペースには空き容量がありません。',
   'field.date': '日付',
   'field.time': '時刻',
   'field.title': 'タイトル',
@@ -73,7 +86,6 @@ const messages = {
   'side.status': '状態',
   'side.started': '開始',
   'side.ended': '終了',
-  'side.loosePhotos': '未添付の写真',
   'moods.label': '気分',
   'authors.label': '書いた人',
   'authors.count': {

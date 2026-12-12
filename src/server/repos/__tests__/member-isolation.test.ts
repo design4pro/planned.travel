@@ -48,7 +48,6 @@ import {
   JourneyOwnerError,
   addPhoto,
   archiveJourney,
-  attachPhotoToEntry,
   countEntriesByMood,
   createEntry,
   createJourney,
@@ -59,6 +58,7 @@ import {
   getJourney,
   getJourneyBySlug,
   getJourneyStory,
+  getPhoto,
   journalCoverage,
   journeyEntriesRepository,
   listEntriesByIds,
@@ -67,7 +67,6 @@ import {
   listJourneysWithCounts,
   listRecentEntries,
   listTripsWithoutJourney,
-  listUnattachedPhotos,
   publishJourney,
   restoreJourney,
   tallyMoods,
@@ -771,6 +770,7 @@ describe('member isolation', () => {
       })
       const photo = await addPhoto(alpha.scope, {
         journeyId: journey.id,
+        entryId: entry.id,
         storageKey: `journeys/${alpha.organizationId}/lisbon/tram.jpg`,
         contentType: 'image/jpeg',
       })
@@ -794,17 +794,17 @@ describe('member isolation', () => {
         () =>
           addPhoto(stranger, {
             journeyId: journey.id,
+            entryId: entry.id,
             storageKey: `journeys/${alpha.organizationId}/lisbon/planted.jpg`,
             contentType: 'image/jpeg',
           }),
-        () => attachPhotoToEntry(stranger, photo.id, entry.id),
         () => deletePhoto(stranger, photo.id),
       ]) {
         expect(await captureError(attempt)).toBeInstanceOf(NotFoundError)
       }
 
       expect(await listJourneyEntries(stranger, journey.id)).toEqual([])
-      expect(await listUnattachedPhotos(stranger, journey.id)).toEqual([])
+      expect(await getPhoto(stranger, photo.id)).toBeNull()
       expect(await countEntriesByMood(stranger, journey.id)).toEqual([])
 
       // A journey tied to no trip stays the workspace's, and asking for both entries in one call
@@ -830,11 +830,7 @@ describe('member isolation', () => {
       expect(story.entries.map((row) => row.entry.title)).toEqual([
         'Custard tarts, twice',
       ])
-      expect(
-        (await listUnattachedPhotos(alpha.scope, journey.id)).map(
-          (row) => row.id,
-        ),
-      ).toEqual([photo.id])
+      expect((await getPhoto(alpha.scope, photo.id))?.id).toBe(photo.id)
       expect(await countEntriesByMood(alpha.scope, journey.id)).toEqual([
         { moodId: mood.id, value: 1 },
       ])
@@ -1445,6 +1441,7 @@ describe('member isolation', () => {
       photoId = (
         await addPhoto(alpha.scope, {
           journeyId,
+          entryId,
           storageKey: `journeys/${alpha.organizationId}/lisbon/tram.jpg`,
           contentType: 'image/jpeg',
         })
@@ -1477,7 +1474,7 @@ describe('member isolation', () => {
       expect(await countEntriesByMood(reader, journeyId)).toEqual([])
       expect(await listEntriesByIds(reader, [entryId])).toEqual([])
       expect(await listJourneyEntries(reader, journeyId)).toEqual([])
-      expect(await listUnattachedPhotos(reader, journeyId)).toEqual([])
+      expect(await getPhoto(reader, photoId)).toBeNull()
 
       for (const attempt of [
         () => updateJourney(reader, journeyId, { title: 'Hijacked' }),
@@ -1494,6 +1491,7 @@ describe('member isolation', () => {
         () =>
           addPhoto(reader, {
             journeyId,
+            entryId,
             storageKey: `journeys/${alpha.organizationId}/lisbon/planted.jpg`,
             contentType: 'image/jpeg',
           }),

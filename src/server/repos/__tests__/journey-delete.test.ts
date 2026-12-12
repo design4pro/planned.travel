@@ -33,9 +33,10 @@ describe('deleting a journal', () => {
 
   const entry = (type?: 'note' | 'place') =>
     createEntry(tenant.scope, { journeyId, entryDate: '2026-04-11', type })
-  const photo = () =>
+  const photo = async () =>
     addPhoto(tenant.scope, {
       journeyId,
+      entryId: (await entry()).id,
       storageKey: `journeys/${tenant.scope.ctx.organizationId}/${journeyId}/a.jpg`,
       contentType: 'image/jpeg',
     })
@@ -58,7 +59,7 @@ describe('deleting a journal', () => {
     await photo()
 
     expect(await summary()).toMatchObject({
-      entries: 2,
+      entries: 3,
       places: 1,
       photos: 1,
       requiresTitle: true,
@@ -67,7 +68,7 @@ describe('deleting a journal', () => {
 
   it.each([
     ['one anchor', () => entry('place')],
-    ['one unattached photograph', () => photo()],
+    ['one photograph', () => photo()],
   ])('asks for the title when the journal holds %s', async (_what, fill) => {
     await fill()
 
