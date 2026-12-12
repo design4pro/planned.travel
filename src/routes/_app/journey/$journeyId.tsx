@@ -42,6 +42,7 @@ import {
   createJournalEntryFn,
   deleteJournalEntryFn,
   deleteJournalPhotoFn,
+  moveJournalEntryFn,
   updateJournalEntryFn,
   uploadJournalPhotoFn,
 } from '../-server/journal'
@@ -59,6 +60,7 @@ import { moodName } from './-lib/entry'
 import { preparePhoto } from './-lib/photo'
 import { journalWrites, tripLinkWrites } from './-lib/writes'
 import { EntryComposer, EntryDeleteDialog } from './-ui/entry-composer'
+import { EntryOrder } from './-ui/entry-order'
 import { EntryPhoto } from './-ui/entry-photo'
 
 import type { JourneyEntryCard, JourneyStoryPayload } from '../-server/library'
@@ -125,6 +127,14 @@ function StoryPage() {
           .filter((entry) => isAnchor(entry) && !beforeImport.has(entry.id))
           .map((entry) => entry.id),
   )
+
+  /** Each day's entry ids in order, which is what an entry moves within. */
+  const days = new Map<string, Array<string>>()
+  for (const entry of data.entries) {
+    const day = days.get(entry.entryDate)
+    if (day) day.push(entry.id)
+    else days.set(entry.entryDate, [entry.id])
+  }
 
   return (
     <AppFrame>
@@ -267,6 +277,15 @@ function StoryPage() {
                         data={data}
                         onEdit={() => setComposing(entry)}
                         onDelete={() => setDeleting(entry)}
+                        day={days.get(entry.entryDate)!}
+                        onMove={async (direction) => {
+                          const landed = await moveJournalEntryFn({
+                            data: { entryId: entry.id, direction },
+                          })
+                          // Stored: a failing refresh is not a failed move.
+                          void router.invalidate()
+                          return landed
+                        }}
                       />
                     </li>
                   ))}
@@ -470,11 +489,16 @@ function EntryCard({
   data,
   onEdit,
   onDelete,
+  day,
+  onMove,
 }: {
   entry: JourneyEntryCard
   data: JourneyStoryPayload
   onEdit: () => void
   onDelete: () => void
+  /** The ids of every entry on this one's day, this one included. */
+  day: ReadonlyArray<string>
+  onMove: React.ComponentProps<typeof EntryOrder>['onMove']
 }) {
   const t = useTranslate()
   const locale = useLocale()
@@ -490,6 +514,7 @@ function EntryCard({
       : humaniseToken(entry.type))
   /** What tells two entries' buttons apart when neither has a title. */
   const name = entry.title ?? formatDate(entry.entryDate, locale) ?? heading
+  const canMove = data.canWrite && day.length > 1
 
   return (
     <Card padding="none" className="overflow-hidden">
@@ -529,8 +554,16 @@ function EntryCard({
             {moodName(entry.mood, t)}
           </span>
         )}
-        {entry.canEdit || entry.canDelete ? (
-          <div className="ms-auto flex shrink-0 gap-1">
+        {canMove || entry.canEdit || entry.canDelete ? (
+          <div className="ms-auto flex shrink-0 flex-wrap justify-end gap-1">
+            {canMove ? (
+              <EntryOrder
+                name={name}
+                position={day.indexOf(entry.id) + 1}
+                count={day.length}
+                onMove={onMove}
+              />
+            ) : null}
             {entry.canEdit ? (
               <IconButton
                 size="sm"

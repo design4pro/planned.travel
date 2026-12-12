@@ -33,6 +33,11 @@ const messages = {
   'entry.edit': 'Edit {name}',
   'entry.delete': 'Hapus {name}',
   'entry.untitled': 'Entri tanpa judul',
+  'entry.move.up': 'Naikkan {name}',
+  'entry.move.down': 'Turunkan {name}',
+  'entry.move.done':
+    '{name} sekarang nomor {position} dari {total} pada hari ini.',
+  'entry.move.failed': '{name} tidak dipindahkan. Coba lagi.',
   'entries.empty.readOnly': 'Belum ada yang ditulis di sini.',
   'composer.createTitle': 'Entri baru',
   'composer.editTitle': 'Edit entri',

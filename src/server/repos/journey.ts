@@ -1151,6 +1151,54 @@ async function nextSortOrderOfDay(
   return (row?.last ?? 0) + 1
 }
 
+/** Where a moved entry now stands among its day's, counted from 1. */
+export interface EntryPosition {
+  readonly position: number
+  readonly count: number
+}
+
+/**
+ * Moves an entry one place among those of its day; at an end it stays. Any writer may, whoever
+ * wrote it: the order belongs to the journal. The whole day is renumbered, so entries that shared
+ * a position separate.
+ */
+export async function moveEntry(
+  scope: TenantScope,
+  entryId: string,
+  direction: 'up' | 'down',
+): Promise<EntryPosition> {
+  const { journeyId, entryDate } = await requireChangeableEntry(
+    scope,
+    entryId,
+    canWriteJournal,
+  )
+  const day = await journeyEntriesRepository.findMany(scope, {
+    where: allOf(
+      eq(journeyEntries.journeyId, journeyId),
+      eq(journeyEntries.entryDate, entryDate),
+    ),
+    orderBy: [asc(journeyEntries.sortOrder), asc(journeyEntries.id)],
+  })
+  const ids = day.map((entry) => entry.id)
+  const from = ids.indexOf(entryId)
+  const to = from + (direction === 'up' ? -1 : 1)
+  if (to < 0 || to >= ids.length) {
+    return { position: from + 1, count: ids.length }
+  }
+  ids[from] = ids[to]
+  ids[to] = entryId
+  await runBatch(
+    scope,
+    ids.map((id, index) =>
+      scope.db
+        .update(journeyEntries)
+        .set({ sortOrder: index + 1 })
+        .where(tenantFilter(scope, journeyEntries, eq(journeyEntries.id, id))),
+    ),
+  )
+  return { position: to + 1, count: ids.length }
+}
+
 /** An entry the caller may read and, per `allowed`, may change. */
 async function requireChangeableEntry(
   scope: TenantScope,

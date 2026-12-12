@@ -30,6 +30,11 @@ export const updateJournalEntrySchema = z.strictObject({
 
 export const journalEntryIdSchema = z.strictObject({ entryId: idSchema })
 
+export const moveJournalEntrySchema = z.strictObject({
+  entryId: idSchema,
+  direction: z.enum(['up', 'down']),
+})
+
 export const journalPhotoIdSchema = z.strictObject({ photoId: idSchema })
 
 /** An entry's photographs in their new order. A blank caption means none. */

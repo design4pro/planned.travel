@@ -181,6 +181,7 @@ import {
   createJourney,
   createMood,
   deleteEntry,
+  moveEntry,
   deleteJourney,
   deletePhoto,
   getJournalWriter,
@@ -6687,6 +6688,7 @@ describe('tenant isolation', () => {
           }),
         () => updateEntry(scope, alpha.journeyEntryId, { title: 'Stolen' }),
         () => deleteEntry(scope, alpha.journeyEntryId),
+        () => moveEntry(scope, alpha.journeyEntryId, 'up'),
         () => requireEntryForPhotoWrite(scope, alpha.journeyEntryId),
         () => deletePhoto(scope, alpha.journeyPhotoId),
         () =>

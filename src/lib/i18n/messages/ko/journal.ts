@@ -33,6 +33,11 @@ const messages = {
   'entry.edit': '{name} 수정',
   'entry.delete': '{name} 삭제',
   'entry.untitled': '제목 없는 기록',
+  'entry.move.up': '{name} 위로 이동',
+  'entry.move.down': '{name} 아래로 이동',
+  'entry.move.done':
+    '{name} 항목이 이 날짜의 {total}개 중 {position}번째가 되었습니다.',
+  'entry.move.failed': '{name} 항목을 이동하지 못했습니다. 다시 시도하세요.',
   'entries.empty.readOnly': '아직 여기에 작성된 내용이 없습니다.',
   'composer.createTitle': '새 기록',
   'composer.editTitle': '기록 수정',

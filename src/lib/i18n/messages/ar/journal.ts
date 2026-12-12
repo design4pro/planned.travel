@@ -36,6 +36,11 @@ const messages = {
   'entry.edit': 'تعديل {name}',
   'entry.delete': 'حذف {name}',
   'entry.untitled': 'تدوينة بلا عنوان',
+  'entry.move.up': 'نقل {name} إلى الأعلى',
+  'entry.move.down': 'نقل {name} إلى الأسفل',
+  'entry.move.done':
+    'أصبحت {name} الآن في الموضع {position} من {total} في هذا اليوم.',
+  'entry.move.failed': 'لم يتم نقل {name}. حاول مرة أخرى.',
   'entries.empty.readOnly': 'لم يُكتب شيء هنا بعد.',
   'composer.createTitle': 'تدوينة جديدة',
   'composer.editTitle': 'تعديل التدوينة',

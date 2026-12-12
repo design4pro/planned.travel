@@ -33,6 +33,11 @@ const messages = {
   'entry.edit': 'Szerkesztés: {name}',
   'entry.delete': 'Törlés: {name}',
   'entry.untitled': 'Cím nélküli bejegyzés',
+  'entry.move.up': 'Feljebb: {name}',
+  'entry.move.down': 'Lejjebb: {name}',
+  'entry.move.done':
+    '{name}: mostantól {position}. a(z) {total} közül ezen a napon.',
+  'entry.move.failed': '{name}: az áthelyezés nem sikerült. Próbálja újra.',
   'entries.empty.readOnly': 'Ide még nem írt senki.',
   'composer.createTitle': 'Új bejegyzés',
   'composer.editTitle': 'Bejegyzés szerkesztése',

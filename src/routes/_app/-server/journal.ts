@@ -13,6 +13,7 @@ import {
   deleteJourney,
   importTripPlaceAnchors,
   listLinkableTrips,
+  moveEntry,
   readJournalDeleteSummary,
   restoreJourney,
   updateEntry,
@@ -34,6 +35,7 @@ import {
 import { appScope } from './context'
 import type {
   AnchorImportResult,
+  EntryPosition,
   JournalDeleteSummary,
   LinkableTrips,
 } from '#/server/repos/journey'
@@ -43,6 +45,7 @@ import {
   journalEntryIdSchema,
   journalPhotoIdSchema,
   journalPhotoUploadSchema,
+  moveJournalEntrySchema,
   updateJournalEntrySchema,
 } from './journal-wire'
 
@@ -177,6 +180,13 @@ export const deleteJournalEntryFn = createServerFn({ method: 'POST' })
     const scope = await appScope()
     const keys = await deleteEntry(scope, data.entryId)
     await removeJournalObjects(scope, filesBucket(), keys)
+  })
+
+export const moveJournalEntryFn = createServerFn({ method: 'POST' })
+  .validator(moveJournalEntrySchema)
+  .handler(async ({ data }): Promise<EntryPosition> => {
+    const scope = await appScope()
+    return moveEntry(scope, data.entryId, data.direction)
   })
 
 export type JournalPhotoUploadResult =
