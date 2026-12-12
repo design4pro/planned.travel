@@ -92,6 +92,41 @@ const messages = {
   'index.archived': {
     other: 'Diarsipkan ({count})',
   },
+  'actions.edit': 'Edit detail',
+  'actions.delete': 'Hapus...',
+  'edit.title': 'Edit jurnal',
+  'edit.submit': 'Simpan perubahan',
+  'edit.saving': 'Menyimpan',
+  'edit.saved': 'Jurnal diperbarui',
+  'edit.errorTitle': 'Tidak dapat menyimpan',
+  'edit.error': 'Tidak tersimpan. Tidak ada yang berubah.',
+  'edit.retry': 'Coba lagi',
+  'edit.cancel': 'Batal',
+  'journalDelete.title': 'Hapus {title}?',
+  'journalDelete.entries': {
+    other: '{count} entri',
+  },
+  'journalDelete.places': {
+    other: '{count} tempat',
+  },
+  'journalDelete.photos': {
+    other: '{count} foto',
+  },
+  'journalDelete.irreversible':
+    'Tindakan ini tidak bisa dibatalkan. Arsipkan saja jika mungkin ingin mengembalikannya.',
+  'journalDelete.typeTitle': 'Ketik {title} untuk menghapusnya.',
+  'journalDelete.confirm': 'Hapus jurnal',
+  'journalDelete.deleting': 'Menghapus',
+  'journalDelete.deleted': 'Jurnal dihapus',
+  'journalDelete.error': 'Jurnal tidak terhapus. Tidak ada yang dibuang.',
+  'journalDelete.cancel': 'Batal',
+  'journalDelete.loading': 'Memuat isi jurnal',
+  'journalDelete.loadErrorTitle': 'Tidak dapat memeriksa jurnal',
+  'journalDelete.loadError': 'Tidak ada yang dihapus. Coba lagi.',
+  'journalDelete.retry': 'Coba lagi',
+  'journalDelete.titleLabel': 'Judul jurnal',
+  'journalDelete.summary':
+    'Jurnal ini berisi {entries}, {places}, dan {photos}.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

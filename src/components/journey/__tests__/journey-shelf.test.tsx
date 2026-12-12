@@ -10,6 +10,7 @@ import Journal from '#/lib/i18n/messages/en/journal'
 import Ui from '#/lib/i18n/messages/en/ui'
 import { JourneyActions } from '../journey-actions'
 import { JourneyShelf } from '../journey-shelf'
+import type { JourneyWrites, SetJourneyStatus } from '../journey-actions'
 
 const notices = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }))
 vi.mock('sonner', () => ({ toast: notices }))
@@ -25,6 +26,9 @@ const messages = {
 interface Item {
   id: string
   title: string
+  subtitle: null
+  startedOn: null
+  endedOn: null
   status: string
   canManage: boolean
 }
@@ -32,15 +36,34 @@ interface Item {
 const WALK: Item = {
   id: 'walk',
   title: 'A walk',
+  subtitle: null,
+  startedOn: null,
+  endedOn: null,
   status: 'draft',
   canManage: true,
 }
 const RIDE: Item = {
   id: 'ride',
   title: 'A ride',
+  subtitle: null,
+  startedOn: null,
+  endedOn: null,
   status: 'archived',
   canManage: true,
 }
+
+const writes = (setStatus: SetJourneyStatus): JourneyWrites => ({
+  setStatus,
+  update: async () => {},
+  summary: async () => ({
+    title: '',
+    entries: 0,
+    places: 0,
+    photos: 0,
+    requiresTitle: false,
+  }),
+  remove: async () => {},
+})
 
 /** The index as the route holds it: a saved status comes back through the loader. */
 function Index({
@@ -55,14 +78,14 @@ function Index({
     <I18nProvider locale="en" messages={messages}>
       <JourneyShelf
         journeys={journeys}
-        setStatus={async ({ journeyId, status }) => {
+        writes={writes(async ({ journeyId, status }) => {
           if (fail) throw new Error('refused')
           setJourneys((rows) =>
             rows.map((row) =>
               row.id === journeyId ? { ...row, status } : row,
             ),
           )
-        }}
+        })}
         renderTile={(journey) => <a href={`#${journey.id}`}>{journey.title}</a>}
         tail={<li>Write the next one</li>}
       />
@@ -196,7 +219,7 @@ describe('JourneyActions on a story', () => {
     const setStatus = vi.fn(async () => {})
     render(
       <I18nProvider locale="en" messages={messages}>
-        <JourneyActions journey={WALK} setStatus={setStatus} />
+        <JourneyActions journey={WALK} writes={writes(setStatus)} />
       </I18nProvider>,
     )
 

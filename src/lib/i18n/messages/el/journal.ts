@@ -96,6 +96,44 @@ const messages = {
     one: 'Αρχειοθετημένα ({count})',
     other: 'Αρχειοθετημένα ({count})',
   },
+  'actions.edit': 'Επεξεργασία στοιχείων',
+  'actions.delete': 'Διαγραφή...',
+  'edit.title': 'Επεξεργασία ημερολογίου',
+  'edit.submit': 'Αποθήκευση αλλαγών',
+  'edit.saving': 'Αποθήκευση',
+  'edit.saved': 'Το ημερολόγιο ενημερώθηκε',
+  'edit.errorTitle': 'Η αποθήκευση απέτυχε',
+  'edit.error': 'Δεν αποθηκεύτηκε. Δεν άλλαξε τίποτα.',
+  'edit.retry': 'Δοκιμάστε ξανά',
+  'edit.cancel': 'Άκυρο',
+  'journalDelete.title': 'Διαγραφή του {title};',
+  'journalDelete.entries': {
+    one: '{count} καταχώριση',
+    other: '{count} καταχωρίσεις',
+  },
+  'journalDelete.places': {
+    one: '{count} μέρος',
+    other: '{count} μέρη',
+  },
+  'journalDelete.photos': {
+    one: '{count} φωτογραφία',
+    other: '{count} φωτογραφίες',
+  },
+  'journalDelete.irreversible':
+    'Δεν αναιρείται. Αν ίσως το θέλετε ξανά, αρχειοθετήστε το.',
+  'journalDelete.typeTitle': 'Πληκτρολογήστε {title} για να το διαγράψετε.',
+  'journalDelete.confirm': 'Διαγραφή ημερολογίου',
+  'journalDelete.deleting': 'Διαγραφή',
+  'journalDelete.deleted': 'Το ημερολόγιο διαγράφηκε',
+  'journalDelete.error': 'Το ημερολόγιο δεν διαγράφηκε. Δεν αφαιρέθηκε τίποτα.',
+  'journalDelete.cancel': 'Άκυρο',
+  'journalDelete.loading': 'Φόρτωση περιεχομένων ημερολογίου',
+  'journalDelete.loadErrorTitle': 'Δεν ήταν δυνατός ο έλεγχος του ημερολογίου',
+  'journalDelete.loadError': 'Δεν διαγράφηκε τίποτα. Δοκιμάστε ξανά.',
+  'journalDelete.retry': 'Δοκιμάστε ξανά',
+  'journalDelete.titleLabel': 'Τίτλος ημερολογίου',
+  'journalDelete.summary':
+    'Αυτό το ημερολόγιο περιέχει {entries}, {places} και {photos}.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

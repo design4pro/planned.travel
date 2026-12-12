@@ -98,6 +98,47 @@ const messages = {
     many: 'Archivados ({count})',
     other: 'Archivados ({count})',
   },
+  'actions.edit': 'Editar detalles',
+  'actions.delete': 'Eliminar...',
+  'edit.title': 'Editar diario',
+  'edit.submit': 'Guardar cambios',
+  'edit.saving': 'Guardando',
+  'edit.saved': 'Diario actualizado',
+  'edit.errorTitle': 'No se pudo guardar',
+  'edit.error': 'No se guardó. No se ha cambiado nada.',
+  'edit.retry': 'Intentar de nuevo',
+  'edit.cancel': 'Cancelar',
+  'journalDelete.title': '¿Eliminar {title}?',
+  'journalDelete.entries': {
+    one: '{count} entrada',
+    many: '{count} entradas',
+    other: '{count} entradas',
+  },
+  'journalDelete.places': {
+    one: '{count} lugar',
+    many: '{count} lugares',
+    other: '{count} lugares',
+  },
+  'journalDelete.photos': {
+    one: '{count} fotografía',
+    many: '{count} fotografías',
+    other: '{count} fotografías',
+  },
+  'journalDelete.irreversible':
+    'No se puede deshacer. Si quizá quieras recuperarlo, archívalo.',
+  'journalDelete.typeTitle': 'Escribe {title} para eliminarlo.',
+  'journalDelete.confirm': 'Eliminar diario',
+  'journalDelete.deleting': 'Eliminando',
+  'journalDelete.deleted': 'Diario eliminado',
+  'journalDelete.error': 'No se ha eliminado el diario. No se ha quitado nada.',
+  'journalDelete.cancel': 'Cancelar',
+  'journalDelete.loading': 'Cargando el contenido del diario',
+  'journalDelete.loadErrorTitle': 'No se pudo comprobar el diario',
+  'journalDelete.loadError': 'No se ha eliminado nada. Inténtalo de nuevo.',
+  'journalDelete.retry': 'Intentar de nuevo',
+  'journalDelete.titleLabel': 'Título del diario',
+  'journalDelete.summary':
+    'Este diario contiene {entries}, {places} y {photos}.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

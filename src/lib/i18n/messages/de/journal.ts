@@ -95,6 +95,45 @@ const messages = {
     one: 'Archiviert ({count})',
     other: 'Archiviert ({count})',
   },
+  'actions.edit': 'Details bearbeiten',
+  'actions.delete': 'Löschen...',
+  'edit.title': 'Reisetagebuch bearbeiten',
+  'edit.submit': 'Änderungen speichern',
+  'edit.saving': 'Wird gespeichert',
+  'edit.saved': 'Reisetagebuch aktualisiert',
+  'edit.errorTitle': 'Speichern nicht möglich',
+  'edit.error': 'Das wurde nicht gespeichert. Nichts wurde geändert.',
+  'edit.retry': 'Erneut versuchen',
+  'edit.cancel': 'Abbrechen',
+  'journalDelete.title': '{title} löschen?',
+  'journalDelete.entries': {
+    one: '{count} Eintrag',
+    other: '{count} Einträge',
+  },
+  'journalDelete.places': {
+    one: '{count} Ort',
+    other: '{count} Orte',
+  },
+  'journalDelete.photos': {
+    one: '{count} Foto',
+    other: '{count} Fotos',
+  },
+  'journalDelete.irreversible':
+    'Das lässt sich nicht rückgängig machen. Archivieren Sie es lieber, wenn Sie es vielleicht zurückhaben möchten.',
+  'journalDelete.typeTitle': 'Geben Sie {title} ein, um es zu löschen.',
+  'journalDelete.confirm': 'Reisetagebuch löschen',
+  'journalDelete.deleting': 'Wird gelöscht',
+  'journalDelete.deleted': 'Reisetagebuch gelöscht',
+  'journalDelete.error':
+    'Das Reisetagebuch wurde nicht gelöscht. Nichts wurde entfernt.',
+  'journalDelete.cancel': 'Abbrechen',
+  'journalDelete.loading': 'Inhalt des Reisetagebuchs wird geladen',
+  'journalDelete.loadErrorTitle': 'Reisetagebuch konnte nicht geprüft werden',
+  'journalDelete.loadError': 'Nichts wurde gelöscht. Versuchen Sie es erneut.',
+  'journalDelete.retry': 'Erneut versuchen',
+  'journalDelete.titleLabel': 'Titel des Reisetagebuchs',
+  'journalDelete.summary':
+    'Dieses Reisetagebuch enthält {entries}, {places} und {photos}.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

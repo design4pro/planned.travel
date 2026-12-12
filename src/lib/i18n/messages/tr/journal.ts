@@ -96,6 +96,43 @@ const messages = {
     one: 'Arşivlenenler ({count})',
     other: 'Arşivlenenler ({count})',
   },
+  'actions.edit': 'Ayrıntıları düzenle',
+  'actions.delete': 'Sil...',
+  'edit.title': 'Günlüğü düzenle',
+  'edit.submit': 'Değişiklikleri kaydet',
+  'edit.saving': 'Kaydediliyor',
+  'edit.saved': 'Günlük güncellendi',
+  'edit.errorTitle': 'Kaydedilemedi',
+  'edit.error': 'Kaydedilmedi. Hiçbir şey değişmedi.',
+  'edit.retry': 'Tekrar dene',
+  'edit.cancel': 'İptal',
+  'journalDelete.title': '{title} silinsin mi?',
+  'journalDelete.entries': {
+    one: '{count} kayıt',
+    other: '{count} kayıt',
+  },
+  'journalDelete.places': {
+    one: '{count} yer',
+    other: '{count} yer',
+  },
+  'journalDelete.photos': {
+    one: '{count} fotoğraf',
+    other: '{count} fotoğraf',
+  },
+  'journalDelete.irreversible':
+    'Bu işlem geri alınamaz. Geri isteyebileceğinizi düşünüyorsanız arşivleyin.',
+  'journalDelete.typeTitle': 'Silmek için {title} yazın.',
+  'journalDelete.confirm': 'Günlüğü sil',
+  'journalDelete.deleting': 'Siliniyor',
+  'journalDelete.deleted': 'Günlük silindi',
+  'journalDelete.error': 'Günlük silinmedi. Hiçbir şey kaldırılmadı.',
+  'journalDelete.cancel': 'İptal',
+  'journalDelete.loading': 'Günlüğün içeriği yükleniyor',
+  'journalDelete.loadErrorTitle': 'Günlük kontrol edilemedi',
+  'journalDelete.loadError': 'Hiçbir şey silinmedi. Tekrar deneyin.',
+  'journalDelete.retry': 'Tekrar dene',
+  'journalDelete.titleLabel': 'Günlük başlığı',
+  'journalDelete.summary': 'Bu günlükte {entries}, {places} ve {photos} var.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

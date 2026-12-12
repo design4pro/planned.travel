@@ -9,11 +9,20 @@ import {
   archiveJourney,
   createEntry,
   deleteEntry,
+  deleteJourney,
+  readJournalDeleteSummary,
   restoreJourney,
   updateEntry,
+  updateJourney,
 } from '#/server/repos/journey'
-import { idSchema } from '#/server/repos/validation'
+import {
+  dateSchema,
+  idSchema,
+  shortTextSchema,
+  titleSchema,
+} from '#/server/repos/validation'
 import { appScope } from './context'
+import type { JournalDeleteSummary } from '#/server/repos/journey'
 import {
   createJournalEntrySchema,
   journalEntryIdSchema,
@@ -32,6 +41,64 @@ export const setJourneyStatusFn = createServerFn({ method: 'POST' })
     const change = data.status === 'archived' ? archiveJourney : restoreJourney
     const journey = await change(scope, data.journeyId)
     return { status: journey.status }
+  })
+
+const optionalDate = z.union([z.literal(''), dateSchema])
+
+/** Details only: status, visibility, slug, cover and token have no field here. Blank clears. */
+const updateJourneyDetailsInput = z
+  .strictObject({
+    journeyId: idSchema,
+    title: titleSchema,
+    subtitle: shortTextSchema,
+    startedOn: optionalDate,
+    endedOn: optionalDate,
+  })
+  .refine(
+    ({ startedOn, endedOn }) =>
+      startedOn === '' || endedOn === '' || startedOn <= endedOn,
+    { path: ['endedOn'], error: 'shell.newJourney.datesError' },
+  )
+
+export const updateJourneyFn = createServerFn({ method: 'POST' })
+  .validator(updateJourneyDetailsInput)
+  .handler(async ({ data }): Promise<{ readonly journeyId: string }> => {
+    const scope = await appScope()
+    await updateJourney(scope, data.journeyId, {
+      title: data.title,
+      subtitle: data.subtitle || null,
+      startedOn: data.startedOn || null,
+      endedOn: data.endedOn || null,
+    })
+    return { journeyId: data.journeyId }
+  })
+
+export const journalDeleteSummaryFn = createServerFn({ method: 'GET' })
+  .validator(z.strictObject({ journeyId: idSchema }))
+  .handler(async ({ data }): Promise<JournalDeleteSummary> => {
+    const scope = await appScope()
+    return readJournalDeleteSummary(scope, data.journeyId)
+  })
+
+/** The rule is re-derived from the server's own counts; nothing the client counted is read. */
+export const deleteJourneyFn = createServerFn({ method: 'POST' })
+  .validator(
+    z.strictObject({
+      journeyId: idSchema,
+      confirmTitle: z.string().max(200).optional(),
+    }),
+  )
+  .handler(async ({ data }): Promise<{ readonly ok: true }> => {
+    const scope = await appScope()
+    const summary = await readJournalDeleteSummary(scope, data.journeyId)
+    if (summary.requiresTitle) {
+      // A Zod failure, as the trip's confirmation is, so the reason reaches the caller.
+      z.literal(summary.title).parse(data.confirmTitle)
+    }
+    await deleteJourney(scope, data.journeyId, {
+      onlyIfEmpty: !summary.requiresTitle,
+    })
+    return { ok: true }
   })
 
 interface EntryFields {

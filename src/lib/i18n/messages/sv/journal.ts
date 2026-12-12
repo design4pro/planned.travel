@@ -95,6 +95,44 @@ const messages = {
     one: 'Arkiverade ({count})',
     other: 'Arkiverade ({count})',
   },
+  'actions.edit': 'Redigera uppgifter',
+  'actions.delete': 'Ta bort...',
+  'edit.title': 'Redigera dagboken',
+  'edit.submit': 'Spara ändringar',
+  'edit.saving': 'Sparar',
+  'edit.saved': 'Dagboken har uppdaterats',
+  'edit.errorTitle': 'Det gick inte att spara',
+  'edit.error': 'Det sparades inte. Inget har ändrats.',
+  'edit.retry': 'Försök igen',
+  'edit.cancel': 'Avbryt',
+  'journalDelete.title': 'Ta bort {title}?',
+  'journalDelete.entries': {
+    one: '{count} inlägg',
+    other: '{count} inlägg',
+  },
+  'journalDelete.places': {
+    one: '{count} plats',
+    other: '{count} platser',
+  },
+  'journalDelete.photos': {
+    one: '{count} foto',
+    other: '{count} foton',
+  },
+  'journalDelete.irreversible':
+    'Det går inte att ångra. Arkivera den i stället om du kanske vill ha tillbaka den.',
+  'journalDelete.typeTitle': 'Skriv {title} för att ta bort den.',
+  'journalDelete.confirm': 'Ta bort dagboken',
+  'journalDelete.deleting': 'Tar bort',
+  'journalDelete.deleted': 'Dagboken har tagits bort',
+  'journalDelete.error': 'Dagboken togs inte bort. Inget har raderats.',
+  'journalDelete.cancel': 'Avbryt',
+  'journalDelete.loading': 'Läser in dagbokens innehåll',
+  'journalDelete.loadErrorTitle': 'Det gick inte att kontrollera dagboken',
+  'journalDelete.loadError': 'Inget togs bort. Försök igen.',
+  'journalDelete.retry': 'Försök igen',
+  'journalDelete.titleLabel': 'Dagbokens titel',
+  'journalDelete.summary':
+    'Den här dagboken innehåller {entries}, {places} och {photos}.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

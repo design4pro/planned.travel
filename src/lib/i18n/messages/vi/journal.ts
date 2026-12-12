@@ -93,6 +93,40 @@ const messages = {
   'index.archived': {
     other: 'Đã lưu trữ ({count})',
   },
+  'actions.edit': 'Sửa thông tin',
+  'actions.delete': 'Xoá...',
+  'edit.title': 'Sửa nhật ký',
+  'edit.submit': 'Lưu thay đổi',
+  'edit.saving': 'Đang lưu',
+  'edit.saved': 'Đã cập nhật nhật ký',
+  'edit.errorTitle': 'Không lưu được',
+  'edit.error': 'Chưa lưu được. Không có gì thay đổi.',
+  'edit.retry': 'Thử lại',
+  'edit.cancel': 'Huỷ',
+  'journalDelete.title': 'Xoá {title}?',
+  'journalDelete.entries': {
+    other: '{count} mục',
+  },
+  'journalDelete.places': {
+    other: '{count} địa điểm',
+  },
+  'journalDelete.photos': {
+    other: '{count} ảnh',
+  },
+  'journalDelete.irreversible':
+    'Không thể hoàn tác. Nếu có thể bạn muốn lấy lại, hãy lưu trữ.',
+  'journalDelete.typeTitle': 'Nhập {title} để xoá.',
+  'journalDelete.confirm': 'Xoá nhật ký',
+  'journalDelete.deleting': 'Đang xoá',
+  'journalDelete.deleted': 'Đã xoá nhật ký',
+  'journalDelete.error': 'Chưa xoá được nhật ký. Không có gì bị gỡ.',
+  'journalDelete.cancel': 'Huỷ',
+  'journalDelete.loading': 'Đang tải nội dung nhật ký',
+  'journalDelete.loadErrorTitle': 'Không kiểm tra được nhật ký',
+  'journalDelete.loadError': 'Chưa xoá gì. Hãy thử lại.',
+  'journalDelete.retry': 'Thử lại',
+  'journalDelete.titleLabel': 'Tiêu đề nhật ký',
+  'journalDelete.summary': 'Nhật ký này có {entries}, {places} và {photos}.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

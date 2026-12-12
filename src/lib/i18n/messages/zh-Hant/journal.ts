@@ -89,6 +89,40 @@ const messages = {
   'index.archived': {
     other: '已封存（{count}）',
   },
+  'actions.edit': '編輯詳細資料',
+  'actions.delete': '刪除...',
+  'edit.title': '編輯日記',
+  'edit.submit': '儲存變更',
+  'edit.saving': '正在儲存',
+  'edit.saved': '日記已更新',
+  'edit.errorTitle': '無法儲存',
+  'edit.error': '未能儲存。內容沒有任何變更。',
+  'edit.retry': '再試一次',
+  'edit.cancel': '取消',
+  'journalDelete.title': '刪除{title}？',
+  'journalDelete.entries': {
+    other: '{count}則紀錄',
+  },
+  'journalDelete.places': {
+    other: '{count}個地點',
+  },
+  'journalDelete.photos': {
+    other: '{count}張照片',
+  },
+  'journalDelete.irreversible':
+    '此操作無法復原。如果日後可能還需要，請改為封存。',
+  'journalDelete.typeTitle': '輸入 {title} 以刪除。',
+  'journalDelete.confirm': '刪除日記',
+  'journalDelete.deleting': '正在刪除',
+  'journalDelete.deleted': '日記已刪除',
+  'journalDelete.error': '日記未能刪除。沒有移除任何內容。',
+  'journalDelete.cancel': '取消',
+  'journalDelete.loading': '正在載入日記內容',
+  'journalDelete.loadErrorTitle': '無法檢查日記',
+  'journalDelete.loadError': '沒有刪除任何內容。請再試一次。',
+  'journalDelete.retry': '再試一次',
+  'journalDelete.titleLabel': '日記標題',
+  'journalDelete.summary': '這本日記包含{entries}、{places}和{photos}。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

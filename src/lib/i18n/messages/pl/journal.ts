@@ -104,6 +104,51 @@ const messages = {
     many: 'Zarchiwizowane ({count})',
     other: 'Zarchiwizowane ({count})',
   },
+  'actions.edit': 'Edytuj szczegóły',
+  'actions.delete': 'Usuń...',
+  'edit.title': 'Edytuj dziennik',
+  'edit.submit': 'Zapisz zmiany',
+  'edit.saving': 'Zapisywanie',
+  'edit.saved': 'Zaktualizowano dziennik',
+  'edit.errorTitle': 'Nie udało się zapisać',
+  'edit.error': 'Nie zapisano. Nic się nie zmieniło.',
+  'edit.retry': 'Spróbuj ponownie',
+  'edit.cancel': 'Anuluj',
+  'journalDelete.title': 'Usunąć {title}?',
+  'journalDelete.entries': {
+    one: '{count} wpis',
+    few: '{count} wpisy',
+    many: '{count} wpisów',
+    other: '{count} wpisu',
+  },
+  'journalDelete.places': {
+    one: '{count} miejsce',
+    few: '{count} miejsca',
+    many: '{count} miejsc',
+    other: '{count} miejsca',
+  },
+  'journalDelete.photos': {
+    one: '{count} zdjęcie',
+    few: '{count} zdjęcia',
+    many: '{count} zdjęć',
+    other: '{count} zdjęcia',
+  },
+  'journalDelete.irreversible':
+    'Tego nie można cofnąć. Jeśli dziennik może się jeszcze przydać, zarchiwizuj go.',
+  'journalDelete.typeTitle': 'Wpisz {title}, aby usunąć.',
+  'journalDelete.confirm': 'Usuń dziennik',
+  'journalDelete.deleting': 'Usuwanie',
+  'journalDelete.deleted': 'Usunięto dziennik',
+  'journalDelete.error':
+    'Nie udało się usunąć dziennika. Nic nie zostało usunięte.',
+  'journalDelete.cancel': 'Anuluj',
+  'journalDelete.loading': 'Wczytywanie zawartości dziennika',
+  'journalDelete.loadErrorTitle': 'Nie udało się sprawdzić dziennika',
+  'journalDelete.loadError': 'Nic nie usunięto. Spróbuj ponownie.',
+  'journalDelete.retry': 'Spróbuj ponownie',
+  'journalDelete.titleLabel': 'Tytuł dziennika',
+  'journalDelete.summary':
+    'Zawartość dziennika: {entries}, {places} i {photos}.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

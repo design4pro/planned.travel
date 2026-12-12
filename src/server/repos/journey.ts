@@ -452,6 +452,56 @@ export async function getJourneyBySlug(
   )
 }
 
+/** An anchor: an entry standing for a place. The one definition of it for every count. */
+const isPlaceEntry = eq(journeyEntries.type, 'place')
+
+/** Entries per journal, with how many of them are anchors. */
+function tallyEntries(scope: TenantScope, where?: SQL) {
+  return scope.db
+    .select({
+      journeyId: journeyEntries.journeyId,
+      value: count(),
+      places: sql<number>`coalesce(sum(${isPlaceEntry}), 0)`,
+    })
+    .from(journeyEntries)
+    .where(tenantFilter(scope, journeyEntries, where))
+    .groupBy(journeyEntries.journeyId)
+}
+
+export interface JournalDeleteSummary {
+  readonly title: string
+  /** Everything written that is not an anchor. */
+  readonly entries: number
+  readonly places: number
+  readonly photos: number
+  /** Whether deleting it asks for the title: it holds any entry or photograph. */
+  readonly requiresTitle: boolean
+}
+
+/** What deleting a journal would take with it — its owner's question only. */
+export async function readJournalDeleteSummary(
+  scope: TenantScope,
+  journeyId: string,
+): Promise<JournalDeleteSummary> {
+  const journey = await requireOwnedJourney(scope, journeyId)
+  const [[tally], photos] = await Promise.all([
+    tallyEntries(scope, eq(journeyEntries.journeyId, journeyId)),
+    journeyPhotosRepository.count(
+      scope,
+      eq(journeyPhotos.journeyId, journeyId),
+    ),
+  ])
+  const all = tally?.value ?? 0
+  const places = tally?.places ?? 0
+  return {
+    title: journey.title,
+    entries: all - places,
+    places,
+    photos,
+    requiresTitle: all > 0 || photos > 0,
+  }
+}
+
 export interface JourneySummary extends Journey {
   readonly entryCount: number
   readonly photoCount: number
@@ -463,11 +513,7 @@ export async function listJourneysWithCounts(
 ): Promise<Array<JourneySummary>> {
   const [rows, entryCounts, photoCounts] = await Promise.all([
     listJourneys(scope),
-    scope.db
-      .select({ journeyId: journeyEntries.journeyId, value: count() })
-      .from(journeyEntries)
-      .where(tenantFilter(scope, journeyEntries))
-      .groupBy(journeyEntries.journeyId),
+    tallyEntries(scope),
     scope.db
       .select({ journeyId: journeyPhotos.journeyId, value: count() })
       .from(journeyPhotos)
@@ -901,12 +947,63 @@ export async function restoreJourney(
   })
 }
 
+/**
+ * Removes a journal; its entries and photographs cascade, and its stored objects become
+ * unreferenced, so the ledger's clean-up takes them (ADR 0050).
+ *
+ * `onlyIfEmpty` is the unconfirmed delete: the emptiness is part of the statement, so something
+ * written after the caller counted is never taken without the title being asked for.
+ */
 export async function deleteJourney(
   scope: TenantScope,
   journeyId: string,
+  options: { readonly onlyIfEmpty?: boolean } = {},
 ): Promise<void> {
   await requireOwnedJourney(scope, journeyId)
-  await journeysRepository.requireRemove(scope, journeyId)
+  if (!options.onlyIfEmpty) {
+    await journeysRepository.requireRemove(scope, journeyId)
+    return
+  }
+  const removed = await journeysRepository.removeWhere(
+    scope,
+    allOf(
+      eq(journeys.id, journeyId),
+      not(
+        exists(
+          scope.db
+            .select({ present: sql`1` })
+            .from(journeyEntries)
+            .where(
+              tenantFilter(
+                scope,
+                journeyEntries,
+                eq(journeyEntries.journeyId, journeys.id),
+              ),
+            ),
+        ),
+      ),
+      not(
+        exists(
+          scope.db
+            .select({ present: sql`1` })
+            .from(journeyPhotos)
+            .where(
+              tenantFilter(
+                scope,
+                journeyPhotos,
+                eq(journeyPhotos.journeyId, journeys.id),
+              ),
+            ),
+        ),
+      ),
+    ),
+  )
+  if (removed === 0) {
+    throw new RepositoryError(
+      'The journal is no longer empty; its title is needed to delete it.',
+      'JOURNAL_NOT_EMPTY',
+    )
+  }
 }
 
 /** Validate source links together without binding them to the journal's parent trip. */

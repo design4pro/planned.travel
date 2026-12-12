@@ -91,6 +91,40 @@ const messages = {
   'index.archived': {
     other: 'アーカイブ済み（{count}）',
   },
+  'actions.edit': '詳細を編集',
+  'actions.delete': '削除...',
+  'edit.title': '日記を編集',
+  'edit.submit': '変更を保存',
+  'edit.saving': '保存中',
+  'edit.saved': '日記を更新しました',
+  'edit.errorTitle': '保存できませんでした',
+  'edit.error': '保存できませんでした。何も変更されていません。',
+  'edit.retry': 'もう一度試す',
+  'edit.cancel': 'キャンセル',
+  'journalDelete.title': '{title}を削除しますか？',
+  'journalDelete.entries': {
+    other: '記録{count}件',
+  },
+  'journalDelete.places': {
+    other: '場所{count}件',
+  },
+  'journalDelete.photos': {
+    other: '写真{count}枚',
+  },
+  'journalDelete.irreversible':
+    '元に戻すことはできません。後で必要になる可能性があれば、アーカイブしてください。',
+  'journalDelete.typeTitle': '削除するには {title} と入力してください。',
+  'journalDelete.confirm': '日記を削除',
+  'journalDelete.deleting': '削除中',
+  'journalDelete.deleted': '日記を削除しました',
+  'journalDelete.error': '日記を削除できませんでした。何も削除されていません。',
+  'journalDelete.cancel': 'キャンセル',
+  'journalDelete.loading': '日記の内容を読み込み中',
+  'journalDelete.loadErrorTitle': '日記を確認できませんでした',
+  'journalDelete.loadError': '何も削除されていません。もう一度お試しください。',
+  'journalDelete.retry': 'もう一度試す',
+  'journalDelete.titleLabel': '日記のタイトル',
+  'journalDelete.summary': 'この日記の内容：{entries}、{places}、{photos}。',
 } satisfies TranslationOf<typeof En>
 
 export default messages
