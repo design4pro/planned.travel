@@ -87,6 +87,22 @@ const messages = {
     many: '{authors} авторів',
     other: '{authors} автора',
   },
+  'actions.trigger': 'Дії: {title}',
+  'actions.archive': 'Архівувати',
+  'actions.archiveHint':
+    'Відкладає вбік. Вона й надалі враховується в ліміті подорожей вашого тарифу.',
+  'actions.restore': 'Відновити',
+  'status.archived': 'Архівовано',
+  'status.archivedBody':
+    'Вона й надалі враховується в ліміті подорожей вашого тарифу.',
+  'status.restored': 'Відновлено як чернетку',
+  'status.error': 'Змінити не вдалося. Спробуйте ще раз.',
+  'index.archived': {
+    one: 'В архіві ({count})',
+    few: 'В архіві ({count})',
+    many: 'В архіві ({count})',
+    other: 'В архіві ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

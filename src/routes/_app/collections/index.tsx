@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import type { ErrorComponentProps } from '@tanstack/react-router'
 import { Bookmark, Globe, Lock, MapPin } from 'lucide-react'
@@ -5,14 +6,14 @@ import { Bookmark, Globe, Lock, MapPin } from 'lucide-react'
 import { sharingOf } from '#/lib/collections/sharing'
 import { useLocale, useTranslate } from '#/lib/i18n'
 import { useCountryNames } from '#/lib/atlas/country-names-context'
+import { NewCollectionDialog as CollectionDialog } from '#/components/collections'
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
 import { PageHeader } from '#/components/layout/page-header'
 import { Badge, Card, EmptyState } from '#/components/ui'
 import { paintFor } from '#/lib/swatches'
-import { loadCollections } from '../-server/library'
+import { createCollectionFn, loadCollections } from '../-server/library'
 import { countryFlag, formatNumber } from '../-lib/format'
-import { NewCollectionDialog } from '../-ui/create-dialogs'
 import { CardsSkeleton, HeaderSkeleton, Panel } from '../-ui/scaffold'
 
 export const Route = createFileRoute('/_app/collections/')({
@@ -21,6 +22,16 @@ export const Route = createFileRoute('/_app/collections/')({
   errorComponent: CollectionsError,
   component: CollectionsPage,
 })
+
+const createCollection = (
+  input: Parameters<typeof createCollectionFn>[0]['data'],
+) => createCollectionFn({ data: input })
+
+function NewCollectionDialog(
+  props: Omit<ComponentProps<typeof CollectionDialog>, 'create'>,
+) {
+  return <CollectionDialog {...props} create={createCollection} />
+}
 
 function CollectionsPage() {
   const locale = useLocale()

@@ -891,6 +891,434 @@ const messages = {
   'taxonomy.colourInvalid': '#3b82f6 gibi onaltılık bir renk girin.',
   'taxonomy.categoryRemoved':
     'Bu kategori kaldırıldı. Başka bir kategori seçin veya yeri kategorisiz bırakın.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'El kitabı',
+  'help.eyebrow': 'El kitabı',
+  'help.title': 'planned.travel kullanımı',
+  'help.description': 'Ekranların birbirine nasıl bağlandığı, sade bir dille.',
+  'help.search.label': 'Başlığa göre makale bul',
+  'help.search.placeholder': 'Başlığa göre ara',
+  'help.search.count': { one: '{count} makale', other: '{count} makale' },
+  'help.search.clear': 'Aramayı temizle',
+  'help.empty.title': 'Eşleşen bir şey yok',
+  'help.empty.body':
+    'Daha kısa bir sözcük deneyin veya tüm makaleleri görmek için aramayı temizleyin.',
+  'help.contents': 'İçindekiler',
+  'help.contents.label': 'El kitabının içindekiler listesi',
+  'help.next': 'Sıradaki: {title}',
+  'help.anchor.copy': '{section} bölümünün bağlantısını kopyala',
+  'help.anchor.copied': 'Bağlantı kopyalandı',
+  'help.anchor.failed':
+    'Bağlantı kopyalanamadı. Adres çubuğu artık bu bölümü gösteriyor.',
+  'help.notFound.title': 'Böyle bir makale yok',
+  'help.notFound.body':
+    'Bağlantı eski veya yanlış yazılmış olabilir. Güncel liste el kitabında.',
+  'help.notFound.back': 'El kitabına dön',
+  'help.error': 'El kitabı yüklenemedi',
+  'help.article.getting-started.title': 'Başlarken',
+  'help.article.getting-started.summary':
+    'Çalışma alanınız, ilk geziniz ve her şeyin yeri.',
+  'help.article.getting-started.intro':
+    'planned.travel bir geziyi tek yerde tutar: günler, rezervasyonlar, bavul hazırlığı ve para.',
+  'help.article.getting-started.workspace.heading':
+    'Çalışma alanınız ve gezileriniz',
+  'help.article.getting-started.workspace.body':
+    'Planladığınız her şey bir çalışma alanında durur ve her gezi yalnızca bir alana aittir. Yeni bir gezi, görünürlüğü değiştirilene kadar yalnızca üyelerine açıktır.',
+  'help.article.getting-started.workspace.switch':
+    'Aynı anda tek bir çalışma alanında çalışırsınız. Hesap menüsü üyesi olduklarınızı listeler; aralarında geçiş yapabilir veya yenisini oluşturabilirsiniz.',
+  'help.article.getting-started.trip.heading': 'Gezi başlatma',
+  'help.article.getting-started.trip.open.title': 'Gezilerinizi açın',
+  'help.article.getting-started.trip.open.detail':
+    'Gezinme çubuğunda Gezilerim’i, ardından Tüm geziler’i seçin. Henüz geziniz yoksa ilk ekran bir gezi başlatmanızı önerir.',
+  'help.article.getting-started.trip.new.title': 'Yeni gezi’yi seçin',
+  'help.article.getting-started.trip.new.detail':
+    'Geziye bir ad verin. Gereken yalnızca bu: varış yeri, tarihler ve bütçe para birimi sonraya kalabilir.',
+  'help.article.getting-started.trip.create.title': 'Geziyi oluşturun',
+  'help.article.getting-started.trip.create.detail':
+    'Gezi oluştur’u seçin. Tarih girdiyseniz gün gün program bu tarihlere göre hazırlanır.',
+  'help.article.getting-started.trip.undated.title': 'Henüz tarih yok mu?',
+  'help.article.getting-started.trip.undated.body':
+    'Tarihsiz bir gezide de numaralı günler vardır, böylece hiçbir şey ayırtmadan planlamaya başlayabilirsiniz.',
+  'help.article.getting-started.around.heading': 'Yolunuzu bulma',
+  'help.article.getting-started.around.body':
+    'Dört bölüm gezinme çubuğunda her zaman bulunur; geniş ekranda üstte, telefonda altta:',
+  'help.article.getting-started.around.trips':
+    'Gezilerim: yaklaşanlar ve planladığınız tüm geziler.',
+  'help.article.getting-started.around.vacay':
+    'Tatil: uzakta olduğunuz günler, herkesinkilerle yan yana.',
+  'help.article.getting-started.around.atlas':
+    'Dünya haritası: gittiğiniz ülkelerin haritası.',
+  'help.article.getting-started.around.journey':
+    'Günlük: gezilerinizden oluşan bir seyahat günlüğü.',
+  'help.article.getting-started.around.tabs':
+    'Bir gezinin içindeki sekmeler: Program, Ulaşım, Rezervasyon, Listeler, Masraflar, Dosyalar ve Ekip.',
+  'help.article.getting-started.around.menu':
+    'Resminize tıklayınca açılan hesap menüsünde Ayarlar, Paket ve ödeme ile bu el kitabı bulunur.',
+  'help.article.getting-started.next.heading': 'Sırada ne var',
+  'help.article.getting-started.next.trips.label': 'Gezileriniz',
+  'help.article.getting-started.next.trips.description':
+    'Tüm gezileri görün veya yeni bir tane başlatın.',
+  'help.article.getting-started.next.settings.label': 'Ayarlar',
+  'help.article.getting-started.next.settings.description':
+    'Profiliniz, dil, görünüm ve bildirimler.',
+  'help.article.planning-a-trip-day-by-day.title': 'Geziyi gün gün planlama',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Yerler ekleyin, onlara bir gün verin; notları ve yolculukları da yanlarında tutun.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Bir gezinin Program sekmesi, geziyi bir haritanın ve topladığınız yerlerin panelinin yanında gün gün gösterir.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Günler ve duraklar',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Her günde, izleyeceğiniz sırayla tek bir liste bulunur: duraklar, notlar ve yolculuklar. Durak, bir güne yerleştirdiğiniz yerdir.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Günü olmayan bir yer, siz bir gün verene kadar Yerler panelinde bekler.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Programı kimler değiştirebilir',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Gezinin sahibi ve düzenleyicileri programı değiştirebilir. Diğer herkes yalnızca okuyabilir; arşivlenmiş bir gezi ise salt okunurdur.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Yer ekleme',
+  'help.article.planning-a-trip-day-by-day.add.open.title': 'Yer ekle’yi seçin',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Yeni yer için bir form açılır.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Ad verin',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Başlamak için bir ad yeterlidir. Konumunu sonra belirleyebilirsiniz.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Bir gün seçin veya planlanmamış bırakın',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Gün seçerseniz o günde bir durak olur. Seçmezseniz Yerler panelinde kalır.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Bunun yerine haritadan başlamak için Yer ekle’nin yanındaki menüyü açın, Haritaya yerleştir’i seçin ve noktayı işaretleyin.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Öğeleri günler arasında taşıma',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Sırasını değiştirmek veya başka bir güne taşımak için bir durağı ya da notu tutamacından sürükleyin. Durağın menüsünde Başka bir güne taşı ve Planlanmamışlara geri al seçenekleri de bulunur.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Bir yer bir günde yalnızca bir kez yer alabilir; bir not ise her zaman bir güne aittir.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Sıralama tutamacı odaktayken: öğeyi alın, ok tuşlarıyla taşıyın, ardından bırakmak için tekrar basın. Escape öğeyi eski yerine döndürür.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Saati olan duraklar',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Yeni konum bir öğenin saatiyle çelişirse önce size sorulur. Öğeyi taşımak saatini siler.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Notlar',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Bilet almayı hatırlatmak gibi, bir yer olmayan her şey için bir günde Not ekle’yi seçin.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Günde notun tek satırlık metni görünür. Daha uzun ayrıntılar, bir saat ve bir simge ekleyebilirsiniz.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Gün içinde rezervasyonlar ve ulaşım',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Konaklamalarını, notlarını ve rezervasyonlarını bir arada görmek için bir gün seçin. Oradan konaklama da ekleyebilirsiniz.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Ulaşım sekmesinde eklediğiniz yolculuklar, gerçekleştikleri günlerde görünür. Bir yolculuğun günü tarihlerinden gelir; bu yüzden tarihleri o sekmeden değiştirin.',
+  'help.article.getting-started.next.planning.label': 'Geziyi gün gün planlama',
+  'help.article.getting-started.next.planning.description':
+    'Yerler ekleyin, günlerinizi sıralayın ve not tutun.',
+  'help.article.money-and-who-owes-what.title':
+    'Para ve kimin kime ne borçlu olduğu',
+  'help.article.money-and-who-owes-what.summary':
+    'Gezinin masraflarını kaydedin, paylaştırın ve kimin kime borçlu olduğunu görün.',
+  'help.article.money-and-who-owes-what.intro':
+    'Bir gezi açın ve Masraflar’ı seçin. Gezinin masrafları ile herkesin borcu ve alacağı orada listelenir.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Masraf kaydetme',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Masraf ekle’yi seçin',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Düğme, Masraflar sekmesinin üst kısmındadır.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Ne için olduğunu yazın',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Bir ad ve tutar girin. Kategori ve tarih de belirleyebilir, not ekleyebilirsiniz.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Kimin ödediğini seçin',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Ödeyen alanı başta Henüz kimse olarak gelir. Diğerleri ona borçlansın diye ödeyen kişiyi seçin, ardından Masraf ekle’yi seçin.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Bir masrafı kendi satırından düzenleyebilir veya silebilirsiniz. Silme işlemi geri alınamaz.',
+  'help.article.money-and-who-owes-what.split.heading': 'Paylaştırma',
+  'help.article.money-and-who-owes-what.split.body':
+    'Yeni bir masraf gezideki herkese eşit bölünür. İlgisi olmayanların işaretini kaldırın veya başka bir bölme yöntemi seçin.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Eşit olarak: dahil olan herkes aynı tutarı öder.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Tam tutar: herkesin borcunu siz yazarsınız ve tutarların toplamı genel toplamı vermelidir.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Paylar: bölüşümü ağırlıklandırırsınız; örneğin bir çifte 2, diğer herkese 1 pay.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Yüzde: herkese bir yüzde verirsiniz ve toplamları 100 olmalıdır.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Para birimleri',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Her gezinin, oluşturulurken seçilen bir bütçe para birimi vardır. Toplamlar ve bakiyeler bu para birimindedir.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Başka bir para biriminde ödediyseniz masrafta onu seçin ve hesap özetinizde bütçe para birimiyle ne kadar tuttuğunu girin. İki tutar da saklanır ve aralarındaki kur, döviz kurları değişse de değişmez. Gezide bu para birimi için zaten bir kur varsa form, değiştirebileceğiniz bir tutar önerir.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Görüntüleme para birimi, seçtiğiniz para biriminde yalnızca size görünen ikinci, yaklaşık bir tutar ekler. Kayıtlı kuru olmayan tutar Çevrilmedi olarak işaretlenir.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Bütçe para birimini değiştirme',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Bunu yalnızca gezinin sahibi Masraflar sekmesinden yapabilir. Sahip tek bir kuru onaylar; toplamlar ve bakiyeler o kurla çevrilir.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Hesaplaşma',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Hesaplaşma bölümü, herkesin ödeşmesi için kimin kime ödemesi gerektiğini önerir. Bakiyeler her kişinin durumunu gösterir.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Biri ödeme yaptığında önerinin yanındaki Hesaplaş’ı seçin, bilgileri kontrol edin ve ödemeyi kaydedin. Diğer ödemeler için Ödeme ekle’yi seçin.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Bir ödeme düzenlenemez. Yanlışsa silip yeniden kaydedin.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Para transferi yapılmaz',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Ödeme kaydetmek yalnızca bakiyeleri günceller. Parayı siz gönderirsiniz; örneğin banka havalesiyle veya nakit.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Masrafları kim değiştirebilir',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Gezinin sahipleri ve düzenleyicileri masraf ekleyebilir, düzenleyebilir, silebilir ve ödeme kaydedebilir.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'İzleyiciler ve geziye dahil olmadan onu görebilen çalışma alanı üyeleri masrafları okuyabilir ama değiştiremez. Arşivlenmiş bir gezide, geri yüklenene kadar kimse değiştiremez.',
+  'help.article.getting-started.next.money.label':
+    'Para ve kimin kime ne borçlu olduğu',
+  'help.article.getting-started.next.money.description':
+    'Masrafları kaydedin, paylaştırın ve hesaplaşın.',
+  'help.article.packing-lists.title': 'Bavul listeleri',
+  'help.article.packing-lists.summary':
+    'Bavul ve yapılacaklar listeleri oluşturun, işaretleyin ve bir geziyi kopyalayın.',
+  'help.article.packing-lists.intro':
+    'Bir geziyi açıp Listeler’i seçin. Gezinin bavul ve yapılacaklar listeleri oradadır.',
+  'help.article.packing-lists.packs.heading': 'Bavul ve yapılacaklar',
+  'help.article.packing-lists.packs.add.title': 'Yeni liste’yi seçin',
+  'help.article.packing-lists.packs.add.detail':
+    'Düğme, Listeler sekmesinin üst kısmındadır.',
+  'help.article.packing-lists.packs.shape.title':
+    'Listenin ne için olduğunu belirleyin',
+  'help.article.packing-lists.packs.shape.detail':
+    'Listeye ad verin ve türünü seçin: Bavul, Yapılacaklar, Alışveriş veya Belgeler. Şuna ait alanında Yolculuktaki herkes seçeneğini bırakın ya da bir kişi seçin.',
+  'help.article.packing-lists.packs.items.title': 'Öğeleri ekleyin',
+  'help.article.packing-lists.packs.items.detail':
+    'Listenin altındaki alana bir öğe yazıp Enter’a basın. Alanın yanındaki düğme, ağırlık, grup veya sorumlu belirleyebileceğiniz tam formu açar.',
+  'help.article.packing-lists.packs.groups':
+    'Öğeleri Giysiler gibi başlıklar altında toplamak için Grup ekle’yi seçin. Boş bir bavul listesi, başlangıç için sık kullanılan eşyaları içeren Başlangıç setini ekle seçeneğini de sunar.',
+  'help.article.packing-lists.packs.templates':
+    'Bir listeyi yeniden kullanmak için menüsünden Şablon olarak kaydet’i seçin. Çalışma alanınızdaki herkes şablonu görebilir; Şablondan seçeneği ondan bir geziye yeni liste ekler.',
+  'help.article.packing-lists.packs.roles.title':
+    'Listeleri kim değiştirebilir',
+  'help.article.packing-lists.packs.roles.body':
+    'Listeleri gezinin sahibi ve düzenleyicileri değiştirebilir. Geziyi görebilen diğer kişiler okuyabilir. Arşivlenmiş bir gezide, geri yüklenene kadar kimse değiştiremez.',
+  'help.article.packing-lists.ticking.heading': 'İşaretleme',
+  'help.article.packing-lists.ticking.body':
+    'Bir öğe bavula konunca veya yapılınca yanındaki kutuyu işaretleyin. Listeyi açan herkes aynı işareti görür ve ilerleme çubuğu da ilerler.',
+  'help.article.packing-lists.ticking.filters':
+    'Hâlâ yapılacak ve Bitti, öğeleri işaretlerine göre süzer. Paylaşılan yolculuktaki herkese ait listeleri, Benim ise size ait olanları gösterir.',
+  'help.article.packing-lists.ticking.all':
+    'Bir listenin menüsünde Hepsini işaretle, Bütün işaretleri kaldır ve öğeleri koruyup işaretleri kaldıran Sıradaki yolculuk için sıfırla bulunur.',
+  'help.article.packing-lists.copy.heading': 'Gezi kopyalama',
+  'help.article.packing-lists.copy.body':
+    'Gezilerim’de bir gezinin menüsünü açıp Kopyala’yı seçin. Kopyaya ad verin, tarihlerini belirleyin veya Tarihsiz kopyala’yı seçin, ardından Geziyi kopyala’yı seçin. Bir geziyi görebilen herkes kopyalayabilir ve kopya onun olur.',
+  'help.article.packing-lists.copy.carries':
+    'Günler, yerler, notlar ve listeler aktarılır; yapılacaklar listeleri aktarılmaz. Kopyalanan listede hiçbir şey işaretli değildir ve kimse atanmamıştır.',
+  'help.article.packing-lists.copy.stays.title': 'Aktarılmayanlar',
+  'help.article.packing-lists.copy.stays.body':
+    'Rezervasyonlar, ulaşım, konaklamalar, harcamalar, dosyalar ve gezideki kişiler kopyalanmaz.',
+  'help.article.getting-started.next.packing.label': 'Bavul listeleri',
+  'help.article.getting-started.next.packing.description':
+    'Bavulunuzu hazırlayın, işaretleyin ve bir geziyi kopyalayın.',
+  'help.article.sharing-a-trip.title': 'Gezi paylaşma',
+  'help.article.sharing-a-trip.summary':
+    'Bir geziye kişi ekleyin, neler yapabileceklerini seçin ve geziyi kimlerin görebileceğine karar verin.',
+  'help.article.sharing-a-trip.intro':
+    'Gezinin üstündeki Paylaş, Kişiler ekranını açar. Burada gezide kimlerin olduğu ve geziyi kimlerin bulabileceği görünür.',
+  'help.article.sharing-a-trip.members.heading': 'Gezi üyeleri ve rolleri',
+  'help.article.sharing-a-trip.members.body':
+    'Gezi üyesi, geziye katılan ve hesabı olan bir kişidir. Her üyenin bir rolü vardır.',
+  'help.article.sharing-a-trip.members.owner':
+    'Sahip: düzenleyicinin yaptığı her şeyi yapar; ayrıca gezinin bilgilerini değiştirir, geziyi arşivler veya siler ve kişileri yönetir.',
+  'help.article.sharing-a-trip.members.editor':
+    'Düzenleyici: planı ve masrafları değiştirir, gezinin sohbetine, notlarına ve anketlerine katılır.',
+  'help.article.sharing-a-trip.members.viewer':
+    'İzleyici: masraflar ve sohbet dahil geziyi okur ama hiçbir şeyi değiştirmez.',
+  'help.article.sharing-a-trip.members.add':
+    'Birini eklemek için sahip, Birini ekle bölümünde çalışma alanından bir kişi bulur, Şu rolle katılır alanında rol seçer ve Geziye ekle’yi seçer.',
+  'help.article.sharing-a-trip.members.change':
+    'Sahip bir üyenin rolünü değiştirebilir veya onu listeden çıkarabilir. Bir gezinin birden çok sahibi olabilir.',
+  'help.article.sharing-a-trip.members.link':
+    'Sahip ayrıca bir davet bağlantısı oluşturabilir. Bağlantıyı açan çalışma alanı üyeleri izleyici veya düzenleyici olarak katılabilir, asla sahip olarak katılamaz. Bağlantı değiştirilir veya kapatılırsa daha önce gönderilen kopyalar çalışmaz.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Çalışma alanı dışından biri',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Yalnızca çalışma alanınızdaki kişiler gezi üyesi olabilir. Yeni bir kişiyi önce çalışma alanının sahibi veya yöneticisi Ayarlar’dan davet eder.',
+  'help.article.sharing-a-trip.guests.heading': 'Misafirler',
+  'help.article.sharing-a-trip.guests.body':
+    'Misafir, sizinle seyahat eden ama hesabı olmayan kişidir. Misafir yalnızca bir addır: oturum açamaz ve bildirim almaz.',
+  'help.article.sharing-a-trip.guests.add':
+    'Misafir eklemek için sahip, Seninle seyahat edenler bölümüne bir ad yazar ve Misafir ekle’yi seçer. Bir gezide iki misafir aynı adı taşıyamaz ve bir gezide en fazla 50 misafir olabilir.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Sahip bir misafirin adını değiştirebilir veya onu çıkarabilir. Bu kişi sonradan üye olarak katılırsa sahip, misafiri o üyeyle birleştirebilir. Bu işlem geri alınamaz.',
+  'help.article.sharing-a-trip.visibility.heading':
+    'Bir geziyi kimler görebilir',
+  'help.article.sharing-a-trip.visibility.private':
+    'Yeni bir gezi özeldir: yalnızca üyeleri görür.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Sahip, Bu geziyi kimler bulabilir bölümünde Çalışma alanındaki herkese görünür seçeneğini açabilir. O zaman alandaki herkes geziyi açıp okuyabilir, ama planı yalnızca sahipler ve düzenleyiciler değiştirebilir.',
+  'help.article.sharing-a-trip.leaving.heading': 'Geziden ayrılma',
+  'help.article.sharing-a-trip.leaving.body':
+    'Her üye ayrılabilir: Kişiler ekranında adınızın yanındaki Bu geziden ayrıl’ı seçip onaylayın.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Eklediğiniz şeyler gezide kalır. Yeniden eklenmedikçe özel bir geziyi artık açamazsınız. Gezi çalışma alanına görünürse onu okumaya devam edebilirsiniz.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Ayrılmak masraflardaki yerinizi silmez: paylarınız korunur ve henüz kapatılmamış tutarlar bakiyelerde kalır.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Son sahip',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Bir gezinin her zaman en az bir sahibi olur. Tek sahip sizseniz önce başka birini sahip yapın.',
+  'help.article.getting-started.next.sharing.label': 'Gezi paylaşma',
+  'help.article.getting-started.next.sharing.description':
+    'Kişi ekleyin, rol verin ve geziyi kimlerin göreceğini seçin.',
+  'help.article.your-account-and-security.title': 'Hesabınız ve güvenlik',
+  'help.article.your-account-and-security.summary':
+    'Profiliniz, görünüm ve bildirimler, oturum açma ve çalışma alanınız.',
+  'help.article.your-account-and-security.intro':
+    'Hesap menüsündeki “Ayarlar”, hesabınızın ve çalışma alanınızın seçeneklerini bir arada sunar.',
+  'help.article.your-account-and-security.profile.heading': 'Profiliniz',
+  'help.article.your-account-and-security.profile.body':
+    '“Profil” bölümü adınızı, e-posta adresinizi ve çalışma alanındaki rolünüzü gösterir. Ad ve e-posta, oturum açtığınız hesaptan gelir.',
+  'help.article.your-account-and-security.profile.regional':
+    '“Tarihler, tutarlar ve birimler” altında kendi saat diliminizi, para biriminizi, tarih biçiminizi, haftanın ilk gününü ve mesafe birimini seçebilirsiniz. Varsayılanda bıraktıklarınız çalışma alanını izler. Seçimlerinizi saklamak için “Değişiklikleri kaydet” düğmesini kullanın.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Dil, görünüm ve bildirimler',
+  'help.article.your-account-and-security.preferences.language':
+    '“Dil” bölümünde ürünü okuyacağınız dili seçin. Seçiminiz yalnızca sizin için, oturum açtığınız her cihazda geçerlidir. “Çalışma alanını izle” sizi çalışma alanının diline döndürür.',
+  'help.article.your-account-and-security.preferences.appearance':
+    '“Görünüm” bölümünde şunları yapabilirsiniz:',
+  'help.article.your-account-and-security.preferences.theme':
+    '“Açık”, “Koyu” veya “Sistem” temasını seçmek. “Sistem” cihazınızı izler.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Uygulamanın tüm genişliğini kullanmak için “Geniş düzen” seçeneğini açmak. Yalnızca bu tarayıcıda saklanır.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Animasyonları azaltmak için “Hareketi azalt” seçeneğini açmak.',
+  'help.article.your-account-and-security.preferences.map':
+    'Planlayıcı ve atlas için “Harita stili” altından harita seçmek.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Rezervasyon ve ulaşım onay kodlarını birine tıklayana veya dokunana kadar gizli tutmak için “Onay kodlarını ben isteyene kadar gizle” seçeneğini açmak.',
+  'help.article.your-account-and-security.preferences.notifications':
+    '“Bildirimler” bölümünde her olay türünün, “Uygulamada” ve “E-posta” dahil, kendi anahtarları vardır. Yalnızca sizin için geçerlidir: birini kapatmak neyin olduğunu değil, size neyin bildirildiğini değiştirir.',
+  'help.article.your-account-and-security.security.heading':
+    'Oturum açma ve güvenlik',
+  'help.article.your-account-and-security.security.body':
+    '“Güvenlik” bölümü e-posta adresinizin doğrulanıp doğrulanmadığını ve nasıl oturum açtığınızı gösterir.',
+  'help.article.your-account-and-security.security.password':
+    'Yeni parola belirlemek için “Şifreyi değiştir”, ardından “Yeni bağlantı isteyin” seçin. Bir kez çalışan ve bir saat sonra süresi dolan bir bağlantı e-postayla gönderilir.',
+  'help.article.your-account-and-security.security.two-factor':
+    '“İki adımlı doğrulama”, e-posta ve parolayla oturum açarken kimlik doğrulama uygulamasından bir kod ister. “Aç” seçin, parolanızı onaylayın, kurulum anahtarını uygulamaya ekleyin ve gösterdiği kodu girin.',
+  'help.article.your-account-and-security.security.passkeys':
+    '“Geçiş anahtarlarını yönet” bölümünde geçiş anahtarı ekler, adlandırır ve kaldırırsınız; bunlarla parmak iziniz, yüzünüz veya güvenlik anahtarıyla oturum açabilirsiniz.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Yedek kodlarınızı saklayın',
+  'help.article.your-account-and-security.security.backup.body':
+    'İki adımlı doğrulamayı açtığınızda yalnızca o anda gösterilen yedek kodlar verilir. Kimlik doğrulama uygulamanızı kullanamazsanız her biri bir kez çalışır.',
+  'help.article.your-account-and-security.security.sessions':
+    '“Çıkış yap” kullandığınız tarayıcıdaki oturumu kapatır, diğer cihazlar açık kalır. Onları da kapatmak için sunulduğunda “Diğer cihazlardan çıkış yap” seçin.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Çalışma alanınız',
+  'help.article.your-account-and-security.workspace.body':
+    'Her çalışma alanının kendi gezileri, yerleri ve kişileri vardır. Birden fazlasındaysanız hesap menüsünden aralarında geçiş yaparsınız.',
+  'help.article.your-account-and-security.workspace.settings':
+    '“Ayarlar” içindeki “Çalışma alanı” bölümü üyeleri ve rollerini, kullanılan koltukları ve bekleyen davetleri gösterir. “Ortak varsayılanlar” altında çalışma alanının sahibi veya yöneticisi, üyelerin başlayacağı para birimini, dili, saat dilimini, tarih biçimini, haftanın ilk gününü ve mesafe birimini belirler.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Birini davet etmek için sahip veya yönetici hesap menüsünden “Yönetim”, ardından “Üyeler” bölümünü açar.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Ayrılmak için üye listesinde adınızın yanındaki “Çalışma alanından ayrıl” seçeneğini kullanıp onaylayın. Çalışma alanına erişiminiz sona erer. Hesabınız ile çalışma alanının gezileri ve masraf kayıtları kalır.',
+  'help.article.your-account-and-security.workspace.owner.title': 'Son sahip',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Bir çalışma alanının her zaman en az bir sahibi olur. Tek sahip sizseniz ayrılamazsınız.',
+  'help.article.getting-started.next.account.label': 'Hesabınız ve güvenlik',
+  'help.article.getting-started.next.account.description':
+    'Dil ve temayı ayarlayın, oturum açma biçiminizi yönetin ve çalışma alanınızı görün.',
+  'help.article.keyboard-shortcuts.title': 'Klavye kısayolları',
+  'help.article.keyboard-shortcuts.summary':
+    'Bir konuşmada yazarken, planlayıcıda öğeleri taşırken ve haritayı ile listelerini kullanırken çalışan tuşlar.',
+  'help.article.keyboard-shortcuts.intro':
+    'Ürünün tüm klavye kısayolları bunlardır. Hiçbiri her yerde çalışmaz: her biri yalnızca anlatıldığı yerde geçerlidir.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Bir konuşmada yazmak',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Bir konuşmanın mesaj kutusunda, fare veya dokunmatik yüzeyi olan bir cihazda:',
+  'help.article.keyboard-shortcuts.conv.send': 'Mesajı gönderir.',
+  'help.article.keyboard-shortcuts.conv.line': 'Yeni bir satır ekler.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Bir mesajı düzenlerken veya birine yanıt verirken iptal eder.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Dokunmatik ekranda Enter bir satır ekler. Göndermek için gönder düğmesini kullanın.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Planlayıcıda öğeleri taşımak',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Bir günün her durağı, notu ve ulaşımı bir sıralama tutamacına sahiptir. Bir tutamaç odaktayken:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Öğeyi kaldırır ve tutulduğu sürece, üzerinde bulunduğu güne bırakır. Enter aynı şeyi yapar.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Tutulan öğeyi güzergâhta yukarı ve aşağı, günler arasında taşır.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Tutulan öğeyi eski yerine koyar.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Hiçbir şey tutulmuyorken önce haritaya iğne yerleştirmeyi durdurur, sonra seçimi temizler.',
+  'help.article.keyboard-shortcuts.map.heading': 'Harita ve listeleri',
+  'help.article.keyboard-shortcuts.map.list':
+    'Atlasta ülke listesi Tab tuşu için tek bir duraktır. Listedeki bir ülke odaktayken:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Listede yukarı ve aşağı, her seferinde bir ülke ilerler.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Beş ülke yukarı gider. Page Down beş ülke aşağı gider.',
+  'help.article.keyboard-shortcuts.map.home':
+    'İlk ülkeye gider. End sonuncuya gider.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Bir ülke adının başını yazmak o ülkeye atlar.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Haritanın üstündeki kategori filtresi ve haritanın denetimleri araç çubuklarıdır. Birindeki bir düğme odaktayken:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Düğmeler arasında gezer: filtre boyunca veya denetimlerde yukarı ve aşağı.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'İlk düğmeye gider. End sonuncuya gider.',
+  'help.article.getting-started.next.shortcuts.label': 'Klavye kısayolları',
+  'help.article.getting-started.next.shortcuts.description':
+    'Hangi tuşların sizin yerinize yazdığını, taşıdığını ve gezdiğini görün.',
+  'help.article.plans-and-billing.title': 'Planlar ve faturalama',
+  'help.article.plans-and-billing.summary':
+    'Çalışma alanının planını ve sınırlarını oku, planı değiştir ve ödemeyi yönet.',
+  'help.article.plans-and-billing.intro':
+    'Bir plan bir çalışma alanına aittir, kişiye değil. Hepsi Ayarlar’daki “Ödeme” ekranındadır.',
+  'help.article.plans-and-billing.read.heading':
+    'Planını ve sınırlarını okumak',
+  'help.article.plans-and-billing.read.body':
+    'Ekranın üstü geçerli planı ve yenilenip yenilenmediğini ya da bitip bitmediğini söyler. Altındaki kullanım, çalışma alanının her sınırdan ne kadarını kullandığını gösterir: üyeler, geziler, depolama ve yerler.',
+  'help.article.plans-and-billing.read.live':
+    'Kullanım canlı sayılır ve şu an geçerli planı izler. Bir ölçer, sınırı dolduğunda ve planın sınırı olmadığında bunu söyler.',
+  'help.article.plans-and-billing.read.role.title':
+    'Yalnızca sahipler ve yöneticiler değiştirebilir',
+  'help.article.plans-and-billing.read.role.body':
+    'Çalışma alanının üyesiysen “Ödeme” ekranını okuyabilirsin ama değiştiremezsin.',
+  'help.article.plans-and-billing.change.heading': 'Plan değiştirmek',
+  'help.article.plans-and-billing.change.interval.title':
+    'Aylık ya da yıllık seç',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Planların üstündeki “Ödeme aralığı” anahtarını kullan.',
+  'help.article.plans-and-billing.change.members.title': 'Üyeleri ayarla',
+  'help.article.plans-and-billing.change.members.detail':
+    'Üye başına faturalanan bir planda önce üye sayısını seç. Çalışma alanındaki kişi sayısından az olamaz.',
+  'help.article.plans-and-billing.change.choose.title': 'Planı seç',
+  'help.article.plans-and-billing.change.choose.detail':
+    'İstediğin planın düğmesine bas. Değişikliğe göre ödemek için Polar’a gidersin ya da değişiklik uygulanır ve buraya dönersin.',
+  'help.article.plans-and-billing.change.confirm':
+    'Ekran sonra yeni planı onaylar ya da değişikliğin planlandığını ve ne zaman geçerli olacağını söyler. Hâlâ bekliyorsa “Yenile” kullan.',
+  'help.article.plans-and-billing.change.code':
+    'Promosyon kodun mu var? Planların üstündeki “Promosyon kodunuz var mı?” bölümünü aç ve gir. Bir sonraki yenilemeden itibaren geçerli olur.',
+  'help.article.plans-and-billing.pay.heading': 'Ödemeyi yönetmek',
+  'help.article.plans-and-billing.pay.body':
+    '“Faturalandırmayı yönet”, ödeme sağlayıcımız Polar’ın faturalama portalını açar. Kartını, fatura adresini ve makbuzlarını, iptali de orada yönetirsin.',
+  'help.article.plans-and-billing.pay.none':
+    'Bir çalışma alanı ücretli plan seçene kadar faturalama profili yoktur ve “Faturalandırmayı yönet” kapalıdır. Ücretli plan seçmek bir profil oluşturur.',
+  'help.article.plans-and-billing.pay.orders':
+    'Ekranın daha aşağısındaki “Siparişler”, çalışma alanının siparişlerini en yeniden başlayarak listeler.',
+  'help.article.plans-and-billing.pay.failed':
+    'Son ödeme geçmediyse üstteki plan bloğu bunu söyler. Kartını portalda güncelle.',
+  'help.article.getting-started.next.billing.label': 'Planlar ve faturalama',
+  'help.article.getting-started.next.billing.description':
+    'Planını ve sınırlarını oku, planı değiştir ve ödemeyi yönet.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1715,6 +1715,8 @@ is claimed. **It must not re-specify what is already there.**
 
 ## Stage 09-S6 — The handbook, inside the product
 
+Delivered: 2026-12-11 - the handbook's chrome and its eight articles under `src/routes/_app/help/` (the last, "Plans and billing", in #1627; "Keyboard shortcuts" in #1626), the user-menu entry, and the `settings.help.*` keys in all 23 locales; `EXT-04` is done
+
 ### Stage id
 
 `09-S6` · Wave 1 · effort **M**. The one Extensibility row that survives the hosted multi-tenant

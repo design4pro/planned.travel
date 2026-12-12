@@ -20,7 +20,7 @@ product itself. This document is about platform roles only.
 
 The dictionary lives in `src/server/auth/access.ts` - isomorphic, no server imports, so the
 console, the guard and the MCP server all read the same object. It is Better Auth's
-`defaultStatements` from the pinned `better-auth@1.7.1` `admin` plugin, extended with six
+`defaultStatements` from the pinned `better-auth@1.7.1` `admin` plugin, extended with eight
 resources of ours.
 
 ### 1.1 Printed in full
@@ -38,6 +38,8 @@ export const statement = {
   share: ['read', 'revoke'],
   sandcastle: ['read'],
   provider: ['read', 'configure'],
+  release: ['review', 'publish'],
+  workspace: ['list', 'delete'],
 } as const
 
 export const ac = createAccessControl(statement)
@@ -64,7 +66,7 @@ user: [
 session: ['list', 'revoke', 'delete']
 ```
 
-Together with our seven application resources, the current runtime dictionary is:
+Together with our eight application resources, the current runtime dictionary is:
 
 | Resource     | Actions                                                                                                                                    |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -77,8 +79,9 @@ Together with our seven application resources, the current runtime dictionary is
 | `provider`   | `read` · `configure`                                                                                                                       |
 | `sandcastle` | `read`                                                                                                                                     |
 | `release`    | `review` · `publish`                                                                                                                       |
+| `workspace`  | `list` · `delete`                                                                                                                          |
 
-**The current runtime dictionary is closed at nine resources.** ADR 0051's `release` resource
+**The current runtime dictionary is closed at ten resources.** ADR 0051's `release` resource
 (`review`, `publish`) is implemented by the bounded local/preview persistence slice (#1873).
 Any other resource, or a new action on an existing
 one, is an edit to this document and to the grid in §2 in the same commit. Authority that has no
@@ -91,7 +94,7 @@ whichever roles enumerate `user` actions by spread. So a unit test deep-equals
 changes the upstream dictionary fails that test and forces a decision here, rather than shipping a
 statement nobody in this document has ruled on.
 
-### 1.2 What our seven application resources cover
+### 1.2 What our eight application resources cover
 
 | Resource     | Tables it governs                                                    | `read`                                                                                                                              | `write`                                                                      | `publish` / `run` / `revoke`                                                          |
 | ------------ | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -102,6 +105,7 @@ statement nobody in this document has ruled on.
 | `provider`   | `provider_registry`, `provider_usage`                                | Inspect provider controls and usage                                                                                                 | `configure`: change provider limits/policy                                   | -                                                                                     |
 | `sandcastle` | No table at all - the `SandcastleRegistry` Durable Object (ADR 0009) | The run registry as `/console/sandcastle` shows it: live runs, the issues each holds, orphaned WIP branches, recently finished runs | -                                                                            | -                                                                                     |
 | `release`    | The seven shared content/release tables (ADR 0051)                   | Authenticated published whitelist; no separate read permission                                                                      | `review`: import and approve exact source revisions or translations          | `publish`: receipt, pointer and withdrawal transitions; no production caller in #1873 |
+| `workspace`  | `organization` and `subscriptions`, memberless workspaces only       | `list`: id, creation date, subscription plan and status of workspaces with no member (§2.3d)                                        | -                                                                            | `delete`: record the deletion of one memberless workspace                             |
 
 A `published` catalogue or pack row needs **no** statement: it is readable by an entitled tenant
 through `src/server/catalog`, and readable without a session only through the whitelisted
@@ -322,6 +326,26 @@ publication and withdrawal mutations require `release:publish`. No workspace mem
 owner capability confers either permission. All seven-table mutations require atomic audit
 as §4.3 states. These permissions grant no production-write or main-promotion approval.
 
+### 2.3d `workspace` - memberless workspaces
+
+| Statement          | `admin` | `curator` | `user` |
+| ------------------ | ------- | --------- | ------ |
+| `workspace:list`   | yes     | **no**    | no     |
+| `workspace:delete` | yes     | **no**    | no     |
+
+They gate `/console/workspaces`: the workspaces a past console account deletion left with no member
+at all, and their deletion, one at a time. Neither statement reaches a workspace that has a member.
+The ban and impersonation vetoes apply, and workspace roles confer neither.
+
+**What `list` shows** is closed: organization id, creation date, subscription plan and status. No
+name, person, email address, trip content, count or payment-provider id.
+
+**What `delete` does** is record the request and hand it to the workspace-deletion driver (§2.6).
+The operator retypes the organization id and gives a request reference of at most 280 characters
+that holds no personal data. It refuses while the workspace has a member, a pending invitation that
+has not expired, or a live paid subscription, and it never cancels or refunds one. It stays behind
+the same release latch as the owner's deletion (`docs/DEPLOY.md`).
+
 ### 2.4 The cases the plan left open, closed by name
 
 **A `curator` may revoke another user's share link - yes.** `share:revoke` is in the curator
@@ -362,9 +386,9 @@ session-less path in this codebase is already built, and named the same way:
   other module imports them, the way §2.6's drift test asserts its own list.
 
 SPEC §5 FU-3 now names this bounded `…Unscoped` shape; SQL remains in repos, and the
-closed catalog list was unchanged by FU-3 (ADR 0041). It now has exactly four members:
-global tables, reminder discovery, the erasure catalog (ids-only discovery and system-actor cleanup, ADR 0043) and tenant audit retention
-discovery (§4.5); both discovery reads return ids only.
+closed catalog list was unchanged by FU-3 (ADR 0041). It now has exactly five members:
+global tables, reminder discovery, the erasure catalog (ids-only discovery and system-actor cleanup, ADR 0043), tenant audit retention
+discovery (§4.5) and archived trip retention discovery (ADR 0055); the retention discovery reads return ids only.
 
 **A `curator` may not issue or revoke MCP tokens - admin-only.** Token authority uses the
 existing statements in §1.1, not a separate token resource:
@@ -1117,44 +1141,44 @@ are reachable only from the console, no MCP tool can produce them, and they are 
 here and are legal here. Those three and every `platform.*` action are what this section owns, and
 they are marked "here" in the last column.
 
-| Action                                          | Written when                                                                                                                                           | Declared in                        |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
-| `catalog_place.created`                         | A catalogue record is created                                                                                                                          | `docs/CATALOG.md` §8.4             |
-| `catalog_place.updated`                         | A catalogue record's fields change                                                                                                                     | `docs/CATALOG.md` §8.4             |
-| `catalog_place.published`                       | A record moves to `published`                                                                                                                          | `docs/CATALOG.md` §8.4             |
-| `catalog_place.retired`                         | A record moves to `retired`                                                                                                                            | `docs/CATALOG.md` §8.4, §7.2       |
-| `catalog_place.status_changed`                  | Any other status transition                                                                                                                            | `docs/CATALOG.md` §8.4, §7.2       |
-| `catalog_place.licence_escalated`               | A new source forces a stricter licence and unpublishes the record                                                                                      | `docs/CATALOG.md` §5.4 rule 3      |
-| `catalog_ingest.promoted`                       | An ingest row becomes a new catalogue record                                                                                                           | `docs/CATALOG.md` §8.4             |
-| `catalog_ingest.merged`                         | An ingest row is merged into an existing record                                                                                                        | `docs/CATALOG.md` §8.4             |
-| `catalog_ingest.rejected`                       | An ingest row is rejected with a reason                                                                                                                | `docs/CATALOG.md` §8.4             |
-| `place_pack.created`                            | A pack is created                                                                                                                                      | `docs/CATALOG.md` §8.4             |
-| `place_pack.places_set`                         | A pack's member places or their order change                                                                                                           | `docs/CATALOG.md` §8.4             |
-| `place_pack.published`                          | A pack moves to `published`                                                                                                                            | `docs/CATALOG.md` §8.4             |
-| `catalog_source.run_started`                    | A source run is started, by a curator or by the weekly cron                                                                                            | `docs/CATALOG.md` §8.4             |
-| `place_pack.retired`                            | A pack moves to `retired` - console-only; no MCP tool retires a pack                                                                                   | here (`pack:publish`, §1.2)        |
-| `catalog_source.enabled`                        | A source is enabled - console-only                                                                                                                     | here (`source:run`, §1.2)          |
-| `catalog_source.disabled`                       | A source is disabled - console-only                                                                                                                    | here (`source:run`, §1.2)          |
-| `platform.user.created`                         | An account is created from the console                                                                                                                 | here (`user:create`)               |
-| `platform.user.updated`                         | An account's profile fields are changed from the console                                                                                               | here (`user:update`)               |
-| `platform.user.role_changed`                    | A platform role is set; `changes` carries before and after                                                                                             | here (`user:set-role`)             |
-| `platform.user.banned`                          | An account is banned; `changes` carries reason and expiry                                                                                              | here (`user:ban`)                  |
-| `platform.user.unbanned`                        | A ban is lifted                                                                                                                                        | here (`user:ban`)                  |
-| `platform.user.deleted`                         | An account is deleted; refused for the only owner of a workspace other people belong to (`target-sole-owner`, no row)                                  | here (`user:delete`)               |
-| `platform.user.password_set`                    | An administrator sets a password; the value is never in `changes`                                                                                      | here (`user:set-password`)         |
-| `platform.user.email_set`                       | An administrator changes an address                                                                                                                    | here (`user:set-email`)            |
-| `platform.user.impersonation_started`           | Impersonation begins; `entity_id` is the target; `changes.after.organizationId` is the workspace the session starts in (§6.4)                          | here (§6)                          |
-| `platform.user.impersonation_ended`             | Impersonation ends by the **End impersonation** action                                                                                                 | here (§6)                          |
-| `platform.user.impersonation_workspace_changed` | An impersonated session changes its active workspace, from `databaseHooks.session.update` (§6.4); `entity_id` is the target, the actor is the operator | here (§6.4)                        |
-| `platform.session.revoked`                      | One session of one account is revoked                                                                                                                  | here (`session:revoke`)            |
-| `platform.session.revoked_all`                  | Every session of one account is revoked                                                                                                                | here (`session:revoke`)            |
-| `platform.token.issued`                         | An MCP token is minted; the token itself is never in `changes`                                                                                         | here (§5)                          |
-| `platform.token.revoked`                        | An MCP token is revoked, by hand or by a role change                                                                                                   | here (§5)                          |
-| `platform.share.revoked`                        | A moderator revokes a share link                                                                                                                       | here (`share:revoke`, §2.4)        |
-| `platform.workspace.deleted`                    | The deletion driver confirms the guarded organization deletion; ids, plan/status and counts only                                                       | §2.6, workspace deletion driver    |
-| `platform.workspace.deletion_refused`           | The deletion driver records a refusal after draining workspace data; no name, email or content                                                         | §2.6, workspace deletion driver    |
-| `provider.limit_changed`                        | A third-party call ceiling or its window is set; `changes` carries before and after                                                                    | here (`provider:configure`, §2.3b) |
-| `provider.policy_changed`                       | A provider's over-ceiling policy moves between `allow` and `block`                                                                                     | here (`provider:configure`, §2.3b) |
+| Action                                          | Written when                                                                                                                                             | Declared in                        |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `catalog_place.created`                         | A catalogue record is created                                                                                                                            | `docs/CATALOG.md` §8.4             |
+| `catalog_place.updated`                         | A catalogue record's fields change                                                                                                                       | `docs/CATALOG.md` §8.4             |
+| `catalog_place.published`                       | A record moves to `published`                                                                                                                            | `docs/CATALOG.md` §8.4             |
+| `catalog_place.retired`                         | A record moves to `retired`                                                                                                                              | `docs/CATALOG.md` §8.4, §7.2       |
+| `catalog_place.status_changed`                  | Any other status transition                                                                                                                              | `docs/CATALOG.md` §8.4, §7.2       |
+| `catalog_place.licence_escalated`               | A new source forces a stricter licence and unpublishes the record                                                                                        | `docs/CATALOG.md` §5.4 rule 3      |
+| `catalog_ingest.promoted`                       | An ingest row becomes a new catalogue record                                                                                                             | `docs/CATALOG.md` §8.4             |
+| `catalog_ingest.merged`                         | An ingest row is merged into an existing record                                                                                                          | `docs/CATALOG.md` §8.4             |
+| `catalog_ingest.rejected`                       | An ingest row is rejected with a reason                                                                                                                  | `docs/CATALOG.md` §8.4             |
+| `place_pack.created`                            | A pack is created                                                                                                                                        | `docs/CATALOG.md` §8.4             |
+| `place_pack.places_set`                         | A pack's member places or their order change                                                                                                             | `docs/CATALOG.md` §8.4             |
+| `place_pack.published`                          | A pack moves to `published`                                                                                                                              | `docs/CATALOG.md` §8.4             |
+| `catalog_source.run_started`                    | A source run is started, by a curator or by the weekly cron                                                                                              | `docs/CATALOG.md` §8.4             |
+| `place_pack.retired`                            | A pack moves to `retired` - console-only; no MCP tool retires a pack                                                                                     | here (`pack:publish`, §1.2)        |
+| `catalog_source.enabled`                        | A source is enabled - console-only                                                                                                                       | here (`source:run`, §1.2)          |
+| `catalog_source.disabled`                       | A source is disabled - console-only                                                                                                                      | here (`source:run`, §1.2)          |
+| `platform.user.created`                         | An account is created from the console                                                                                                                   | here (`user:create`)               |
+| `platform.user.updated`                         | An account's profile fields are changed from the console                                                                                                 | here (`user:update`)               |
+| `platform.user.role_changed`                    | A platform role is set; `changes` carries before and after                                                                                               | here (`user:set-role`)             |
+| `platform.user.banned`                          | An account is banned; `changes` carries reason and expiry                                                                                                | here (`user:ban`)                  |
+| `platform.user.unbanned`                        | A ban is lifted                                                                                                                                          | here (`user:ban`)                  |
+| `platform.user.deleted`                         | An account is deleted; refused for the only owner of a workspace other people belong to (`target-sole-owner`, no row)                                    | here (`user:delete`)               |
+| `platform.user.password_set`                    | An administrator sets a password; the value is never in `changes`                                                                                        | here (`user:set-password`)         |
+| `platform.user.email_set`                       | An administrator changes an address                                                                                                                      | here (`user:set-email`)            |
+| `platform.user.impersonation_started`           | Impersonation begins; `entity_id` is the target; `changes.after.organizationId` is the workspace the session starts in (§6.4)                            | here (§6)                          |
+| `platform.user.impersonation_ended`             | Impersonation ends by the **End impersonation** action                                                                                                   | here (§6)                          |
+| `platform.user.impersonation_workspace_changed` | An impersonated session changes its active workspace, from `databaseHooks.session.update` (§6.4); `entity_id` is the target, the actor is the operator   | here (§6.4)                        |
+| `platform.session.revoked`                      | One session of one account is revoked                                                                                                                    | here (`session:revoke`)            |
+| `platform.session.revoked_all`                  | Every session of one account is revoked                                                                                                                  | here (`session:revoke`)            |
+| `platform.token.issued`                         | An MCP token is minted; the token itself is never in `changes`                                                                                           | here (§5)                          |
+| `platform.token.revoked`                        | An MCP token is revoked, by hand or by a role change                                                                                                     | here (§5)                          |
+| `platform.share.revoked`                        | A moderator revokes a share link                                                                                                                         | here (`share:revoke`, §2.4)        |
+| `platform.workspace.deleted`                    | The deletion driver confirms the guarded organization deletion; ids, plan/status and counts only. An operator's also holds creation date and request ref | §2.6, §2.3d                        |
+| `platform.workspace.deletion_refused`           | The deletion driver records a refusal after draining workspace data; no name, email or content                                                           | §2.6, workspace deletion driver    |
+| `provider.limit_changed`                        | A third-party call ceiling or its window is set; `changes` carries before and after                                                                      | here (`provider:configure`, §2.3b) |
+| `provider.policy_changed`                       | A provider's over-ceiling policy moves between `allow` and `block`                                                                                       | here (`provider:configure`, §2.3b) |
 
 Thirty-six actions. Five notes so the list cannot be miscounted or misread:
 

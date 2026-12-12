@@ -413,12 +413,71 @@ const messages = {
   'lists.template.error.load': 'Les plantilles no s’han carregat',
   'lists.template.empty.title': 'Encara no hi ha plantilles',
   'lists.template.empty.body':
-    'Desa una llista com a plantilla quan en tinguis una que tornaries a muntar igual, i sortirà aquí a cada viatge futur.',
+    'Tria «{menu}» en una llista i serà aquí per a cada viatge futur.',
   'lists.template.applying': 'S’està aplicant la plantilla',
   'lists.template.dialogTitle': 'Comença des d’una plantilla',
   'lists.template.loading': 'S’estan carregant les plantilles',
   'lists.template.apply': 'Aplica la plantilla',
   'lists.template.from': 'Des d’una plantilla',
+  'lists.template.save.menu': 'Desa com a plantilla',
+  'lists.template.save.title': 'Desa com a plantilla',
+  'lists.template.save.disclosure':
+    'Tothom al teu espai podrà veure aquesta plantilla, amb el que conté, i començar-ne una llista.',
+  'lists.template.save.nameLabel': 'Nom de la plantilla',
+  'lists.template.save.submit': 'Desa la plantilla',
+  'lists.template.save.saving': 'Desant la plantilla',
+  'lists.template.save.toast': 'Plantilla desada',
+  'lists.template.save.toastBody':
+    'Desada com a «{name}». Comença una llista amb «{from}» en qualsevol viatge.',
+  'lists.template.save.toastFailed': 'La plantilla no s’ha desat',
+  'lists.template.save.failed':
+    'La plantilla no s’ha desat. Comprova la connexió i torna-ho a provar.',
+  'lists.template.save.forbidden':
+    'Només el propietari i els editors del viatge poden desar-ne les llistes com a plantilles.',
+  'lists.template.save.conflict.title':
+    'El teu espai ja té una plantilla anomenada «{name}»',
+  'lists.template.save.conflict.body':
+    'Tria un altre nom, o conserva-les totes dues desant aquesta com a «{suggested}».',
+  'lists.template.save.conflict.copy': 'Desa com a «{suggested}»',
+  'lists.template.save.replace.action': 'Substitueix-la',
+  'lists.template.save.replace.title': 'Vols substituir «{name}»?',
+  'lists.template.save.replace.body':
+    "La plantilla es canvia per aquesta llista per a tothom al teu espai de treball. Les llistes que ja se n'han fet no canvien. No es pot desfer.",
+  'lists.template.save.replace.confirm': 'Substitueix la plantilla',
+  'lists.template.save.replace.busy': 'Substituint la plantilla',
+  'lists.template.save.limit.templates':
+    'El teu espai guarda com a màxim {max} plantilles. Elimina’n una que ja no facis servir i després desa aquesta.',
+  'lists.template.save.limit.items':
+    'Una plantilla conté com a màxim {max} elements, i aquesta llista en té més.',
+  'lists.template.delete.label': 'Elimina «{name}»',
+  'lists.template.delete.title': 'Vols eliminar «{name}»?',
+  'lists.template.delete.body': {
+    one: 'La plantilla i el seu {value} element s’eliminen per a tothom al teu espai. Les llistes ja creades a partir d’ella no es toquen. Aquesta acció no es pot desfer.',
+    many: 'La plantilla i els seus {value} elements s’eliminen per a tothom al teu espai. Les llistes ja creades a partir d’ella no es toquen. Aquesta acció no es pot desfer.',
+    other:
+      'La plantilla i els seus {value} elements s’eliminen per a tothom al teu espai. Les llistes ja creades a partir d’ella no es toquen. Aquesta acció no es pot desfer.',
+  },
+  'lists.template.delete.confirm': 'Elimina la plantilla',
+  'lists.template.delete.done': 'S’ha eliminat «{name}».',
+  'lists.template.delete.toastFailed': 'La plantilla no s’ha eliminat',
+  'lists.template.delete.failed':
+    'Aquesta plantilla no s’ha eliminat. Comprova la connexió i torna-ho a provar.',
+  'lists.template.delete.forbidden':
+    'Només la persona que la va desar, o un administrador de l’espai, pot eliminar aquesta plantilla.',
+  'lists.template.rename.label': 'Canvia el nom de «{name}»',
+  'lists.template.rename.title': 'Canvia el nom de la plantilla',
+  'lists.template.rename.body':
+    'Tothom del teu espai veurà el nom nou. El contingut de la plantilla no canvia.',
+  'lists.template.rename.submit': 'Canvia el nom',
+  'lists.template.rename.saving': 'S’està canviant el nom de la plantilla',
+  'lists.template.rename.done': 'Ara es diu «{name}».',
+  'lists.template.rename.conflict':
+    'El teu espai ja té una plantilla anomenada «{name}». Tria un altre nom.',
+  'lists.template.rename.toastFailed': 'No s’ha canviat el nom de la plantilla',
+  'lists.template.rename.failed':
+    'No s’ha canviat el nom de la plantilla. Comprova la connexió i torna-ho a provar.',
+  'lists.template.rename.forbidden':
+    'Només la persona que la va desar, o un administrador de l’espai, pot canviar el nom d’aquesta plantilla.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Sense assignar',
@@ -499,6 +558,40 @@ const messages = {
   'lists.group.toast.reorderFailedBody':
     'Torna-ho a provar d’aquí a un moment.',
   'lists.group.toggle': 'Elements de {name}',
+  'lists.starter.action': 'Afegeix el kit inicial',
+  'lists.starter.preview': {
+    one: 'Documents, roba, higiene, tecnologia i salut. Elements per començar: {count}.',
+    many: 'Documents, roba, higiene, tecnologia i salut. Elements per començar: {count}.',
+    other:
+      'Documents, roba, higiene, tecnologia i salut. Elements per començar: {count}.',
+  },
+  'lists.starter.toast': 'Kit inicial afegit',
+  'lists.starter.failed': 'No s’ha afegit el kit inicial. No ha canviat res.',
+  'lists.starter.group.documents': 'Documents',
+  'lists.starter.group.clothing': 'Roba',
+  'lists.starter.group.toiletries': 'Higiene',
+  'lists.starter.group.tech': 'Tecnologia',
+  'lists.starter.group.health': 'Salut',
+  'lists.starter.item.passport': 'Passaport o DNI',
+  'lists.starter.item.insurance': 'Assegurança de viatge',
+  'lists.starter.item.tickets': 'Bitllets i reserves',
+  'lists.starter.item.cards': 'Targetes i efectiu',
+  'lists.starter.item.tshirts': 'Samarretes',
+  'lists.starter.item.underwear': 'Roba interior i mitjons',
+  'lists.starter.item.jacket': 'Jaqueta',
+  'lists.starter.item.shoes': 'Calçat còmode',
+  'lists.starter.item.toothbrush': 'Raspall i pasta de dents',
+  'lists.starter.item.shampoo': 'Xampú i sabó',
+  'lists.starter.item.deodorant': 'Desodorant',
+  'lists.starter.item.sunscreen': 'Protector solar',
+  'lists.starter.item.charger': 'Carregador del mòbil',
+  'lists.starter.item.powerbank': 'Bateria externa',
+  'lists.starter.item.adapter': 'Adaptador d’endoll',
+  'lists.starter.item.headphones': 'Auriculars',
+  'lists.starter.item.medication': 'Medicació amb recepta',
+  'lists.starter.item.firstAid': 'Farmaciola',
+  'lists.starter.item.painkillers': 'Analgèsics',
+  'lists.starter.item.sanitizer': 'Gel desinfectant',
   'lists.group.remove.title': 'Voleu suprimir «{name}»?',
   'lists.group.remove.confirm': 'Suprimeix el grup',
   'lists.group.remove.body': {
@@ -521,7 +614,15 @@ const messages = {
   'lists.group.legacy.actionAria':
     'Converteix en grups els encapçalaments de {list}',
   'lists.group.legacy.done':
-    'Ara en podeu canviar el nom, suprimir-los, plegar-los i moure elements entre ells.',
+    'Ara en podeu canviar el nom, suprimir-los, plegar-los, moure elements entre ells i dir qui els fa la maleta.',
+  'lists.group.people.title': 'Qui ho fa',
+  'lists.group.people.done': 'Fet',
+  'lists.group.peopleAria': 'Trieu qui fa {name}, ara: {people}',
+  'lists.group.peopleNone': 'Ningú encara',
+  'lists.group.toast.peopleSaved': 'S’ha desat qui fa {name}',
+  'lists.group.toast.peopleFailed':
+    'No s’ha desat qui ho fa. No ha canviat res.',
+  'lists.group.toast.peopleFailedBody': 'Torna-ho a provar d’aquí a un moment.',
   'lists.group.legacy.ceiling':
     'Amb els grups que ja hi ha, aquests superarien el límit de {max} grups.',
   'lists.group.legacy.failed':
@@ -578,7 +679,7 @@ const messages = {
   'lists.item.dialog.body':
     'Tot és opcional menys el nom: el pes fa que el total de la maleta sigui real i el grup posa l’element sota un encapçalament.',
   'lists.template.dialogBody':
-    'Una plantilla és una llista que ja has desat. Aplicar-ne una la copia com a llista nova en aquest viatge: l’original es queda igual.',
+    'Una plantilla és una llista que el teu espai ha conservat. Aplicar-la la copia com a llista nova en aquest viatge; l’original queda intacte.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Vols eliminar «{name}»?',
@@ -1507,7 +1608,144 @@ const messages = {
   'collections.page.ownerLeft': 'Propietari: un antic membre',
   'collections.empty.title': 'Encara no hi ha llocs desats',
   'collections.empty.body':
-    'Desa un lloc del mapa, d’un altre viatge o d’una recomanació per afegir-lo a aquesta col·lecció.',
+    'Afegeix un lloc tu mateix o afegeix llocs d’un dels teus viatges.',
+  'collections.fromTrip.button': 'Afegeix des d’un viatge',
+  'collections.fromTrip.title': 'Afegeix llocs des d’un viatge',
+  'collections.fromTrip.loading': 'S’està carregant',
+  'collections.fromTrip.tripsLoadFailed':
+    'No hem pogut carregar els teus viatges.',
+  'collections.fromTrip.placesLoadFailed':
+    'No hem pogut carregar els llocs d’aquest viatge.',
+  'collections.fromTrip.noTrips': 'Encara no tens viatges d’on afegir llocs.',
+  'collections.fromTrip.tripEmpty': 'Aquest viatge no té llocs per afegir.',
+  'collections.fromTrip.back': 'Torna als viatges',
+  'collections.fromTrip.placesTitle': 'Llocs a {trip}',
+  'collections.fromTrip.alreadyIn': 'Ja és en aquesta col·lecció',
+  'collections.fromTrip.addNone': 'Afegeix llocs',
+  'collections.fromTrip.noneTicked': 'Marca els llocs que vols afegir.',
+  'collections.fromTrip.privateNote':
+    'Aquest viatge no es comparteix amb el teu espai de treball, així que les notes i descripcions no es copien.',
+  'collections.fromTrip.addedNone': 'No s’ha afegit cap lloc.',
+  'collections.fromTrip.failed':
+    'No hem pogut afegir aquests llocs. No s’ha afegit res.',
+  'collections.fromTrip.unconfirmed':
+    'No hem pogut confirmar que s’hagin afegit els llocs. Revisa la col·lecció abans de tornar-ho a provar.',
+  'collections.saveTo.button': 'Desa en altres col·leccions',
+  'collections.saveTo.title': 'Desa en altres col·leccions',
+  'collections.saveTo.loadFailed':
+    'No hem pogut carregar les teves col·leccions.',
+  'collections.saveTo.empty':
+    'No tens cap altra col·lecció on desar aquest lloc.',
+  'collections.saveTo.alreadySaved': 'Ja desat',
+  'collections.saveTo.saveNone': 'Desa',
+  'collections.saveTo.noneChecked': 'Tria les col·leccions on vols desar.',
+  'collections.saveTo.failed':
+    'No hem pogut desar aquest lloc. No s’ha desat res.',
+  'collections.saveTo.unconfirmed':
+    'No hem pogut confirmar que s’hagi desat el lloc. Revisa les teves col·leccions abans de tornar-ho a provar.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} lloc',
+    many: '{count} llocs',
+    other: '{count} llocs',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} seleccionat, el màxim que pots afegir alhora',
+    many: '{count} seleccionats, el màxim que pots afegir alhora',
+    other: '{count} seleccionats, el màxim que pots afegir alhora',
+  },
+  'collections.fromTrip.footer': {
+    one: 'S’afegirà {count} lloc',
+    many: 'S’afegiran {count} llocs',
+    other: 'S’afegiran {count} llocs',
+  },
+  'collections.fromTrip.add': {
+    one: 'Afegeix {count} lloc',
+    many: 'Afegeix {count} llocs',
+    other: 'Afegeix {count} llocs',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} lloc afegit.',
+    many: '{count} llocs afegits.',
+    other: '{count} llocs afegits.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} ja hi era.',
+    many: '{count} ja hi eren.',
+    other: '{count} ja hi eren.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Un lloc es pot desar com a màxim en {count} col·lecció alhora.',
+    many: 'Un lloc es pot desar com a màxim en {count} col·leccions alhora.',
+    other: 'Un lloc es pot desar com a màxim en {count} col·leccions alhora.',
+  },
+  'collections.saveTo.save': {
+    one: 'Desa en {count} col·lecció',
+    many: 'Desa en {count} col·leccions',
+    other: 'Desa en {count} col·leccions',
+  },
+  'collections.saveTo.saved': {
+    one: 'Desat en {count} col·lecció.',
+    many: 'Desat en {count} col·leccions.',
+    other: 'Desat en {count} col·leccions.',
+  },
+  'collections.bulk.region': 'Llocs seleccionats',
+  'collections.bulk.selected': {
+    one: '{count} seleccionat',
+    many: '{count} seleccionats',
+    other: '{count} seleccionats',
+  },
+  'collections.bulk.select': 'Selecciona {name}',
+  'collections.bulk.cap': {
+    one: '{count} seleccionat: és el màxim amb què pots actuar alhora.',
+    many: '{count} seleccionats: és el màxim amb què pots actuar alhora.',
+    other: '{count} seleccionats: és el màxim amb què pots actuar alhora.',
+  },
+  'collections.bulk.status': 'Defineix l’estat',
+  'collections.bulk.label': 'Afegeix una etiqueta',
+  'collections.bulk.noLabels': 'Encara no hi ha etiquetes',
+  'collections.bulk.labelFull': {
+    one: '{count} lloc ja té el màxim d’etiquetes. No s’ha canviat res.',
+    many: '{count} llocs ja tenen el màxim d’etiquetes. No s’ha canviat res.',
+    other: '{count} llocs ja tenen el màxim d’etiquetes. No s’ha canviat res.',
+  },
+  'collections.bulk.copy': 'Copia a altres col·leccions',
+  'collections.bulk.remove': 'Treu',
+  'collections.bulk.clear': 'Esborra la selecció',
+  'collections.bulk.removeConfirm': {
+    one: 'Vols treure {count} lloc d’aquesta col·lecció? Aquesta acció no es pot desfer.',
+    many: 'Vols treure {count} llocs d’aquesta col·lecció? Aquesta acció no es pot desfer.',
+    other:
+      'Vols treure {count} llocs d’aquesta col·lecció? Aquesta acció no es pot desfer.',
+  },
+  'collections.bulk.removeConfirmButton': 'Treu',
+  'collections.bulk.removed': {
+    one: '{count} lloc tret.',
+    many: '{count} llocs trets.',
+    other: '{count} llocs trets.',
+  },
+  'collections.bulk.statusSet': {
+    one: '{count} lloc amb l’estat {status}.',
+    many: '{count} llocs amb l’estat {status}.',
+    other: '{count} llocs amb l’estat {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    one: 'S’ha afegit {label} a {count} lloc.',
+    many: 'S’ha afegit {label} a {count} llocs.',
+    other: 'S’ha afegit {label} a {count} llocs.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} lloc ja no coincideix amb aquest filtre.',
+    many: '{count} llocs ja no coincideixen amb aquest filtre.',
+    other: '{count} llocs ja no coincideixen amb aquest filtre.',
+  },
+  'collections.bulk.removeFailed':
+    'No hem pogut treure aquests llocs. No s’ha canviat res. Pots tornar-ho a provar.',
+  'collections.bulk.statusFailed':
+    'No hem pogut canviar l’estat. No s’ha canviat res. Pots tornar-ho a provar.',
+  'collections.bulk.labelFailed':
+    'No hem pogut afegir l’etiqueta. No s’ha canviat res. Pots tornar-ho a provar.',
+  'collections.bulk.unconfirmed':
+    'No hem pogut confirmar el resultat. Revisa la col·lecció abans de tornar-ho a provar.',
   'collections.filtered.title': 'Res no coincideix amb aquest filtre',
   'collections.filtered.body':
     'Prova un altre estat o treu les etiquetes per les quals filtres.',
@@ -1516,6 +1754,35 @@ const messages = {
     one: 'Llocs desats visibles: {count}',
     many: 'Llocs desats visibles: {count}',
     other: 'Llocs desats visibles: {count}',
+  },
+  'collections.map.label': "Mapa dels llocs d'aquesta col·lecció",
+  'collections.map.toggle': 'Mapa',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Afegeix una posició a {name}',
+  'collections.map.openFailed': 'No hem pogut obrir aquest lloc.',
+  'collections.list.showMore': "Mostra'n més",
+  'collections.list.loading': "S'estan carregant més llocs",
+  'collections.list.retry': 'Torna-ho a provar',
+  'collections.list.loadFailed': 'No hem pogut carregar més llocs.',
+  'collections.map.empty': {
+    one: 'Llocs sense posició encara: {count}',
+    many: 'Llocs sense posició encara: {count}',
+    other: 'Llocs sense posició encara: {count}',
+  },
+  'collections.map.partial': {
+    one: 'Llocs que no són al mapa: {count}',
+    many: 'Llocs que no són al mapa: {count}',
+    other: 'Llocs que no són al mapa: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Primers pins mostrats: {count}',
+    many: 'Primers pins mostrats: {count}',
+    other: 'Primers pins mostrats: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Més llocs carregats: {count}',
+    many: 'Més llocs carregats: {count}',
+    other: 'Més llocs carregats: {count}',
   },
   'collections.filters.statusGroup': 'Filtra per estat',
   'collections.labels.filterGroup': 'Filtra per etiqueta',
@@ -1614,6 +1881,75 @@ const messages = {
     other: 'Longitud màxima del nom en caràcters: {count}',
   },
   'collections.edit.currentColour': 'Color actual',
+  'collections.discard.title': 'Voleu descartar els canvis?',
+  'collections.discard.confirm': 'Descarta',
+  'collections.discard.keep': 'Continua editant',
+  'collections.add.button': 'Afegeix un lloc',
+  'collections.add.title': 'Afegeix un lloc',
+  'collections.add.name': 'Nom',
+  'collections.add.city': 'Ciutat',
+  'collections.add.country': 'País',
+  'collections.add.address': 'Adreça',
+  'collections.add.website': 'Lloc web',
+  'collections.add.phone': 'Telèfon',
+  'collections.add.notes': 'Notes',
+  'collections.add.price': 'Preu',
+  'collections.add.currency': 'Moneda',
+  'collections.add.position': 'Posició (opcional)',
+  'collections.add.position.hint':
+    'Enganxa una posició d’un mapa: s’ompliran els dos camps.',
+  'collections.add.latitude': 'Latitud',
+  'collections.add.longitude': 'Longitud',
+  'collections.add.position.pair':
+    'Introdueix la latitud i la longitud, o deixa buits els dos camps.',
+  'collections.add.name.required': 'Introdueix un nom.',
+  'collections.add.name.tooLong': {
+    one: 'Fes servir {count} caràcters o menys.',
+    many: 'Fes servir {count} caràcters o menys.',
+    other: 'Fes servir {count} caràcters o menys.',
+  },
+  'collections.add.price.invalid': 'Introdueix un preu vàlid.',
+  'collections.add.currency.required': 'Tria una moneda per a aquest preu.',
+  'collections.add.website.invalid':
+    'Introdueix una adreça web que comenci per https://.',
+  'collections.add.latitude.range': 'La latitud ha d’estar entre -90 i 90.',
+  'collections.add.longitude.range': 'La longitud ha d’estar entre -180 i 180.',
+  'collections.add.save': 'Desa el lloc',
+  'collections.add.saved': '{name} s’ha afegit a aquesta col·lecció.',
+  'collections.add.failed':
+    'No hem pogut desar aquest lloc. Les teves dades encara hi són.',
+  'collections.add.unconfirmed':
+    'No hem pogut confirmar que aquest lloc s’ha desat. Revisa la col·lecció abans d’afegir-lo de nou.',
+  'collections.sheet.close': 'Tanca',
+  'collections.sheet.edit': 'Edita',
+  'collections.sheet.cancelEdit': 'Cancel·la l’edició',
+  'collections.sheet.remove': 'Treu el lloc',
+  'collections.sheet.removeHint':
+    'Només {owner} o un administrador pot treure llocs.',
+  'collections.sheet.removeHintAdminOnly':
+    'Només un administrador pot treure llocs.',
+  'collections.sheet.save': 'Desa els canvis',
+  'collections.sheet.notes': 'Notes',
+  'collections.sheet.noNotes': 'Encara no hi ha notes',
+  'collections.sheet.phone': 'Telèfon',
+  'collections.sheet.website': 'Lloc web',
+  'collections.sheet.savedBy': 'Desat per {name}',
+  'collections.sheet.provenance': 'Desat des de {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Desat des de {trip}',
+  'collections.sheet.provenance.unknown': 'Desat des d’un viatge',
+  'collections.sheet.saved': 'Canvis desats.',
+  'collections.sheet.failed':
+    'No hem pogut desar els teus canvis. Les teves dades encara hi són.',
+  'collections.sheet.unconfirmed':
+    'No hem pogut confirmar que els teus canvis s’han desat. Revisa el lloc abans de tornar-ho a provar.',
+  'collections.sheet.removeConfirm':
+    'Voleu treure {name} d’aquesta col·lecció? No es pot desfer.',
+  'collections.sheet.removeConfirmButton': 'Treu',
+  'collections.sheet.removed': '{name} s’ha tret d’aquesta col·lecció.',
+  'collections.sheet.removeFailed':
+    'No hem pogut treure aquest lloc. No s’ha canviat res.',
+  'collections.sheet.removeUnconfirmed':
+    'No hem pogut confirmar que aquest lloc s’ha tret. Revisa la col·lecció.',
   'collections.delete.title': 'Vols suprimir {name}?',
   'collections.delete.loading':
     'S’està carregant el contingut de la col·lecció',

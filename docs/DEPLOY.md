@@ -1761,6 +1761,12 @@ keeps its charge until storage succeeds and the ledger acknowledges it. File met
 unchanged. Backup retention remains unimplemented and emits a weekly warning. Production still
 has exactly three cron expressions.
 
+The weekly slot also runs archived trip retention (ADR 0055): a trip archived over 12 months ago has
+its members notified, and 30 days after that notice it is deleted, with its files, unless somebody
+restored it. Each run handles at most ten of each. Watch the `archived trip retention` log line
+(`notified`, `deleted`, `failed`). A trip archived before migration 0032 has no `archived_at` and is
+never deleted.
+
 **Use this read-back, not `wrangler deployments list`.** That command lists Worker _versions_ —
 id, author, source, deployment time — and never prints a cron expression, so it cannot tell you
 whether a schedule is registered, missing or stale. There is no `wrangler` subcommand that
@@ -1890,9 +1896,16 @@ pnpm exec wrangler r2 object get planned-travel-files/backups/LATEST_KEY --file 
 ### 13.1 The `here` ceiling for connection search
 
 This section is about **connection search**, the public-transit lookup bought from HERE (ADR 0011,
-`HERE_API_KEY` in §6). It says nothing about road routing (ADR 0019), which is a different call
-site: do not read a promise about routing into it. If road routing is ever built on the `here`
-slug, the ceiling below would count and refuse it too, and this section needs a second look.
+`HERE_API_KEY` in §6). Road routing (ADR 0019) is a second call site on the same `here` slug, so
+the ceiling below counts and refuses both together: size the number for the sum.
+
+**Turning road routing on.** No new secret: enable the Routing API on the HERE project that already
+holds `HERE_API_KEY`, after reading the Base Plan terms that apply to it. Every plan's
+`routing_requests_per_month` allowance is 0 in `PLAN_RATE_CEILINGS`, so no routed call is made
+until those figures are agreed and changed in code; the day map shows straight-line distances.
+**Before raising it**, the product terms must reference HERE's supplier notices, End User License
+Terms and Privacy Policy, and the privacy notice must name HERE as a recipient of route
+coordinates (ADR 0019, "Personal data reaching HERE").
 
 Two layers decide whether a search reaches HERE, and an operator sets only one of them.
 
@@ -2590,6 +2603,11 @@ execution before activation. Apply the additive receipt-locale migration first. 
 without supported locale require explicit repair before delivery; no language is guessed.
 No production deployment or activation has been performed by this implementation. See ADR 0048
 and BACKWARD_COMPATIBILITY.md for the delivery and rollback contract.
+
+The console's deletion of a memberless workspace (#1062) sits behind the same latch: the list works,
+the delete answers `workspace-deletion-inactive`. Apply the additive `request_ref` migration first.
+An operator row must only be consumed by a Worker that reads that column, so the consumer deployed
+before the latch opens has to include this change.
 
 ## Release history import and editorial review
 

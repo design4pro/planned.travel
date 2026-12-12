@@ -207,6 +207,14 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Czas sprawdzić listę rzeczy i rezerwacje.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} zostanie usunięty za {days} dzień',
+    few: '{tripTitle} zostanie usunięty za {days} dni',
+    many: '{tripTitle} zostanie usunięty za {days} dni',
+    other: '{tripTitle} zostanie usunięty za {days} dnia',
+  },
+  'notification.trip.deletion_due.body':
+    'Od roku jest w archiwum. Przywróć wyjazd, aby go zachować.',
   'notification.trip.copied.title': '{tripTitle} jest gotowy',
   'notification.trip.copied.body': {
     one: 'Przeniesiony {days} dzień',
@@ -242,6 +250,10 @@ const messages = {
     'Saldo w {tripTitle} zostało uregulowane.',
   'notification.list.assigned.title': 'Zadanie przypisane przez {actorName}',
   'notification.list.assigned.body': '{title} w {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} prosi Cię o spakowanie: {categoryName}',
+  'notification.list.category_assigned.body':
+    'Na liście {listName} dla {tripTitle}.',
   'notification.collab.message.title':
     'Nowa wiadomość od {actorName} w {tripTitle}',
   'notification.collab.message.body': '„{preview}”',
@@ -650,7 +662,18 @@ const messages = {
     'Nie udało się potwierdzić dodania: {name}. Sprawdź w Osobach, czy się udało.',
   'newTrip.peopleContinue': 'Dalej',
   'newTrip.peopleRetry': 'Spróbuj ponownie',
-  'newTrip.coverRetryOnly': 'Spróbuj ponownie z okładką',
+  'newTrip.coverRetryOnly': 'Ponów tylko okładkę',
+  'newTrip.peopleOpen': 'Otwórz Osoby',
+  'newTrip.createdBodyPeople': 'Sprawdź na ekranie Osoby, kogo dodano.',
+  'newTrip.peopleAdding': 'Dodawanie osób · {done} z {total}',
+  'newTrip.peopleAddingOne': 'Dodawanie osób',
+  'newTrip.peopleAddingStarted': {
+    one: 'Dodawanie {count} osoby',
+    few: 'Dodawanie {count} osób',
+    many: 'Dodawanie {count} osób',
+    other: 'Dodawanie {count} osoby',
+  },
+  'newTrip.peopleAddingDone': 'Zakończono dodawanie osób',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Działania dla „{title}”',

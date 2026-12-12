@@ -926,6 +926,441 @@ const messages = {
     'Saisissez une couleur hexadécimale, par exemple #3b82f6.',
   'taxonomy.categoryRemoved':
     'Cette catégorie a été supprimée. Choisissez-en une autre ou laissez le lieu sans catégorie.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Guide',
+  'help.eyebrow': 'Guide',
+  'help.title': 'Utiliser planned.travel',
+  'help.description': 'Comment les écrans s’articulent, expliqué simplement.',
+  'help.search.label': 'Trouver un article par son titre',
+  'help.search.placeholder': 'Rechercher par titre',
+  'help.search.count': {
+    one: '{count} article trouvé',
+    many: '{count} d’articles trouvés',
+    other: '{count} articles trouvés',
+  },
+  'help.search.clear': 'Effacer la recherche',
+  'help.empty.title': 'Aucun résultat',
+  'help.empty.body':
+    'Essayez un mot plus court ou effacez la recherche pour voir tous les articles.',
+  'help.contents': 'Sommaire',
+  'help.contents.label': 'Sommaire du guide',
+  'help.next': 'Suivant : {title}',
+  'help.anchor.copy': 'Copier le lien vers {section}',
+  'help.anchor.copied': 'Lien copié',
+  'help.anchor.failed':
+    'Impossible de copier le lien. La barre d’adresse pointe maintenant vers cette section.',
+  'help.notFound.title': 'Cet article n’existe pas',
+  'help.notFound.body':
+    'Le lien est peut-être ancien ou mal saisi. La liste à jour se trouve dans le guide.',
+  'help.notFound.back': 'Retour au guide',
+  'help.error': 'Le guide ne s’est pas chargé',
+  'help.article.getting-started.title': 'Premiers pas',
+  'help.article.getting-started.summary':
+    'Votre espace, votre premier voyage et où tout se trouve.',
+  'help.article.getting-started.intro':
+    'planned.travel réunit un voyage au même endroit : les jours, les réservations, les bagages et l’argent.',
+  'help.article.getting-started.workspace.heading':
+    'Votre espace et vos voyages',
+  'help.article.getting-started.workspace.body':
+    'Tout ce que vous préparez se trouve dans un espace, et chaque voyage appartient à un seul d’entre eux. Un nouveau voyage reste privé, réservé à ses membres, tant que sa visibilité n’est pas modifiée.',
+  'help.article.getting-started.workspace.switch':
+    'Vous travaillez dans un espace à la fois. Le menu du compte liste ceux dont vous faites partie, pour passer de l’un à l’autre ou en créer un.',
+  'help.article.getting-started.trip.heading': 'Commencer un voyage',
+  'help.article.getting-started.trip.open.title': 'Ouvrez vos voyages',
+  'help.article.getting-started.trip.open.detail':
+    'Choisissez Mes voyages dans la navigation, puis Tous les voyages. Si vous n’avez pas encore de voyage, le premier écran vous propose d’en commencer un.',
+  'help.article.getting-started.trip.new.title': 'Choisissez Nouveau voyage',
+  'help.article.getting-started.trip.new.detail':
+    'Donnez un nom au voyage. C’est tout ce qu’il faut : la destination, les dates et la devise du budget peuvent attendre.',
+  'help.article.getting-started.trip.create.title': 'Créez le voyage',
+  'help.article.getting-started.trip.create.detail':
+    'Choisissez Créer le voyage. Si vous avez saisi des dates, elles servent à construire son programme jour par jour.',
+  'help.article.getting-started.trip.undated.title': 'Pas encore de dates ?',
+  'help.article.getting-started.trip.undated.body':
+    'Un voyage sans dates a quand même des jours numérotés : vous pouvez commencer à le préparer avant de réserver quoi que ce soit.',
+  'help.article.getting-started.around.heading': 'Se repérer',
+  'help.article.getting-started.around.body':
+    'Quatre sections sont toujours présentes dans la navigation, en haut d’un grand écran et en bas d’un téléphone :',
+  'help.article.getting-started.around.trips':
+    'Mes voyages : ce qui approche et tous les voyages que vous préparez.',
+  'help.article.getting-started.around.vacay':
+    'Vacances : les jours où vous êtes absent, à côté de ceux des autres.',
+  'help.article.getting-started.around.atlas':
+    'Carte du monde : une carte des pays où vous êtes allé.',
+  'help.article.getting-started.around.journey':
+    'Journal : un carnet de voyage composé à partir de vos voyages.',
+  'help.article.getting-started.around.tabs':
+    'Dans un voyage, les onglets sont Programme, Trajets, Réservations, Listes, Dépenses, Fichiers et Groupe.',
+  'help.article.getting-started.around.menu':
+    'Le menu du compte, derrière votre photo, contient Réglages, Formule et facturation et ce guide.',
+  'help.article.getting-started.next.heading': 'Et ensuite',
+  'help.article.getting-started.next.trips.label': 'Vos voyages',
+  'help.article.getting-started.next.trips.description':
+    'Voir tous les voyages ou en commencer un nouveau.',
+  'help.article.getting-started.next.settings.label': 'Réglages',
+  'help.article.getting-started.next.settings.description':
+    'Votre profil, la langue, l’apparence et les notifications.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Préparer un voyage jour par jour',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Ajoutez des lieux, donnez-leur un jour et gardez les notes et les trajets à leurs côtés.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'L’onglet Programme d’un voyage le présente jour par jour, à côté d’une carte et d’un panneau réunissant les lieux que vous avez rassemblés.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Jours et étapes',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Chaque jour contient une seule liste, dans l’ordre que vous suivrez : étapes, notes et trajets. Une étape est un lieu que vous avez placé sur un jour.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Un lieu sans jour attend dans le panneau Lieux jusqu’à ce que vous lui en donniez un.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Qui peut modifier le programme',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Le propriétaire du voyage et les éditeurs peuvent le modifier. Les autres peuvent le consulter, et un voyage archivé est en lecture seule.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Ajouter un lieu',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Choisissez Ajouter un lieu',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Un formulaire s’ouvre pour le nouveau lieu.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Donnez-lui un nom',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Un nom suffit pour commencer. Vous pourrez définir sa position plus tard.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Choisissez un jour ou laissez-le non planifié',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Avec un jour, il y devient une étape. Sans jour, il reste dans le panneau Lieux.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Pour partir plutôt de la carte, ouvrez le menu à côté d’Ajouter un lieu, choisissez Le placer sur la carte et désignez l’endroit.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Déplacer des éléments d’un jour à l’autre',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Faites glisser une étape ou une note par sa poignée pour la réorganiser ou la déplacer vers un autre jour. Le menu d’une étape propose aussi Déplacer vers un autre jour et Remettre en non planifié.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Un lieu ne peut figurer qu’une fois par jour, et une note appartient toujours à un jour.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Quand une poignée de réorganisation a le focus : saisissez l’élément, déplacez-le avec les touches fléchées, puis appuyez de nouveau pour le déposer. Escape le remet à sa place.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Étapes avec une heure',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Si une nouvelle position contredit l’heure d’un élément, on vous demande d’abord confirmation. Le déplacer efface l’heure.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Notes',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Choisissez Ajouter une note sur un jour pour tout ce qui n’est pas un lieu, par exemple un rappel pour retirer les billets.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Le jour affiche l’unique ligne de la note. Vous pouvez ajouter des détails plus longs, une heure et une icône.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Réservations et transports dans la journée',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Sélectionnez un jour pour voir ensemble ses hébergements, ses notes et ses réservations. Vous pouvez y ajouter un hébergement.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Les trajets que vous ajoutez dans l’onglet Trajets apparaissent les jours où ils ont lieu. Le jour d’un trajet découle de ses dates : modifiez-les dans cet onglet.',
+  'help.article.getting-started.next.planning.label':
+    'Préparer un voyage jour par jour',
+  'help.article.getting-started.next.planning.description':
+    'Ajoutez des lieux, ordonnez vos journées et gardez des notes.',
+  'help.article.money-and-who-owes-what.title': 'L’argent et qui doit quoi',
+  'help.article.money-and-who-owes-what.summary':
+    'Notez ce que coûte un voyage, répartissez-le et voyez qui doit à qui.',
+  'help.article.money-and-who-owes-what.intro':
+    'Ouvrez un voyage et choisissez Dépenses. Les dépenses du voyage y sont listées, avec ce que chacun doit et ce qu’on lui doit.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Noter une dépense',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Choisissez Ajouter la dépense',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Le bouton se trouve en haut de l’onglet Dépenses.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Dites à quoi elle correspond',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Donnez-lui un nom et un montant. Vous pouvez aussi indiquer la catégorie et la date, et ajouter une note.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Choisissez qui a payé',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Payé par affiche d’abord Personne encore. Choisissez la personne qui a payé, pour que les autres lui doivent leur part, puis Ajouter la dépense.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Vous pouvez modifier ou supprimer une dépense depuis sa ligne. La suppression est définitive.',
+  'help.article.money-and-who-owes-what.split.heading': 'La répartir',
+  'help.article.money-and-who-owes-what.split.body':
+    'Une nouvelle dépense est répartie à parts égales entre toutes les personnes du voyage. Décochez celles qu’elle ne concerne pas, ou choisissez une autre répartition.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'À parts égales : chaque personne incluse paie la même somme.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Exact : vous saisissez ce que chacun doit, et les montants doivent atteindre le total.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Quotes-parts : vous pondérez la répartition, par exemple 2 parts pour un couple et 1 pour chacun des autres.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Pourcentage : vous attribuez un pourcentage à chacun, et le total doit faire 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Devises',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Chaque voyage a une devise du budget, choisie à sa création. Les totaux et les soldes sont dans cette devise.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Si vous avez payé dans une autre devise, choisissez-la sur la dépense et saisissez ce que cela a représenté dans la devise du budget sur votre relevé. Les deux montants sont conservés, et le taux entre eux ne bouge pas quand les cours changent. Si le voyage a déjà un taux pour cette devise, le formulaire propose un montant que vous pouvez modifier.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'La Devise d’affichage ajoute un second montant, approximatif, dans la devise de votre choix, pour vous seul. Un montant sans taux enregistré est marqué Non converti.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Changer la devise du budget',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Seul le propriétaire du voyage peut le faire, depuis l’onglet Dépenses. Il confirme un taux unique, et les totaux et les soldes sont convertis à ce taux.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Faire les comptes',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Règlement propose qui devrait payer qui pour que tout le monde soit quitte. Soldes indique où en est chacun.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Quand quelqu’un a payé, choisissez Régler à côté de la proposition, vérifiez les informations et enregistrez le paiement. Pour tout autre paiement, choisissez Ajouter un paiement.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Un paiement ne peut pas être modifié. S’il est erroné, supprimez-le et enregistrez-le de nouveau.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Aucun argent ne circule',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Enregistrer un paiement ne fait que mettre à jour les soldes. C’est vous qui envoyez l’argent, par virement ou en espèces par exemple.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Qui peut modifier les dépenses',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Les propriétaires et les éditeurs du voyage peuvent ajouter, modifier et supprimer des dépenses et enregistrer des paiements.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Les lecteurs, et les membres de l’espace de travail qui voient le voyage sans en faire partie, peuvent consulter les dépenses sans les modifier. Sur un voyage archivé, personne ne peut les modifier tant qu’il n’est pas restauré.',
+  'help.article.getting-started.next.money.label': 'L’argent et qui doit quoi',
+  'help.article.getting-started.next.money.description':
+    'Notez les dépenses, répartissez-les et faites les comptes.',
+  'help.article.packing-lists.title': 'Listes de bagages',
+  'help.article.packing-lists.summary':
+    'Créez des listes de bagages et de choses à faire, cochez-les et copiez un voyage.',
+  'help.article.packing-lists.intro':
+    'Ouvrez un voyage et choisissez Listes. Vous y trouvez les listes de bagages et les choses à faire du voyage.',
+  'help.article.packing-lists.packs.heading': 'Bagages et choses à faire',
+  'help.article.packing-lists.packs.add.title': 'Choisissez Nouvelle liste',
+  'help.article.packing-lists.packs.add.detail':
+    'Le bouton se trouve en haut de l’onglet Listes.',
+  'help.article.packing-lists.packs.shape.title': 'Dites à quoi sert la liste',
+  'help.article.packing-lists.packs.shape.detail':
+    'Nommez-la et choisissez son type : Bagages, À faire, Courses ou Papiers. Sous Appartient à, gardez Tout le monde sur le voyage ou choisissez une personne.',
+  'help.article.packing-lists.packs.items.title': 'Ajoutez les éléments',
+  'help.article.packing-lists.packs.items.detail':
+    'Saisissez un élément dans le champ sous la liste et appuyez sur Enter. Le bouton à côté du champ ouvre le formulaire complet, où indiquer un poids, un groupe ou un responsable.',
+  'help.article.packing-lists.packs.groups':
+    'Choisissez Ajouter un groupe pour ranger les éléments sous des titres comme Vêtements. Une liste de bagages vide propose aussi Ajouter le kit de départ, avec des affaires courantes pour commencer.',
+  'help.article.packing-lists.packs.templates':
+    'Pour réutiliser une liste, choisissez Enregistrer comme modèle dans son menu. Tous les membres de votre espace de travail voient le modèle, et Depuis un modèle en ajoute une nouvelle liste à un voyage.',
+  'help.article.packing-lists.packs.roles.title':
+    'Qui peut modifier les listes',
+  'help.article.packing-lists.packs.roles.body':
+    'Le propriétaire et les éditeurs du voyage peuvent modifier les listes. Les autres personnes qui voient le voyage peuvent les lire. Sur un voyage archivé, personne ne peut les modifier tant qu’il n’est pas restauré.',
+  'help.article.packing-lists.ticking.heading': 'Cocher les éléments',
+  'help.article.packing-lists.ticking.body':
+    'Cochez la case d’un élément quand il est dans la valise ou fait. Toutes les personnes qui ouvrent la liste voient la même coche, et la barre de progression avance.',
+  'help.article.packing-lists.ticking.filters':
+    'Encore à faire et Terminé filtrent les éléments selon leur coche. Partagées montre les listes de tout le voyage, et Les miennes celles qui vous appartiennent.',
+  'help.article.packing-lists.ticking.all':
+    'Le menu d’une liste propose Tout cocher, Tout décocher et Réinitialiser pour le prochain voyage, qui garde les éléments et retire leurs coches.',
+  'help.article.packing-lists.copy.heading': 'Copier un voyage',
+  'help.article.packing-lists.copy.body':
+    'Dans Mes voyages, ouvrez le menu d’un voyage et choisissez Copier. Nommez la copie, fixez ses dates ou choisissez Copier sans dates, puis Copier le voyage. Toute personne qui voit un voyage peut le copier, et la copie lui appartient.',
+  'help.article.packing-lists.copy.carries':
+    'Les jours, les lieux, les notes et les listes sont repris, sauf les listes de choses à faire. Une liste copiée arrive sans rien de coché ni personne d’assigné.',
+  'help.article.packing-lists.copy.stays.title': 'Ce qui n’est pas copié',
+  'help.article.packing-lists.copy.stays.body':
+    'Les réservations, les transports, les séjours, les dépenses, les fichiers et les personnes du voyage ne sont pas copiés.',
+  'help.article.getting-started.next.packing.label': 'Listes de bagages',
+  'help.article.getting-started.next.packing.description':
+    'Faites vos bagages, cochez et copiez un voyage.',
+  'help.article.sharing-a-trip.title': 'Partager un voyage',
+  'help.article.sharing-a-trip.summary':
+    'Ajoutez des personnes à un voyage, choisissez ce qu’elles peuvent faire et qui peut le voir.',
+  'help.article.sharing-a-trip.intro':
+    'Partager, en haut d’un voyage, ouvre l’écran Personnes. Il montre qui participe au voyage et qui peut le trouver.',
+  'help.article.sharing-a-trip.members.heading':
+    'Les membres du voyage et leurs rôles',
+  'help.article.sharing-a-trip.members.body':
+    'Un membre du voyage est une personne avec un compte qui participe au voyage. Chaque membre a un seul rôle.',
+  'help.article.sharing-a-trip.members.owner':
+    'Propriétaire : fait tout ce que fait un éditeur, et modifie aussi les informations du voyage, l’archive ou le supprime et gère ses participants.',
+  'help.article.sharing-a-trip.members.editor':
+    'Éditeur : modifie le programme et les dépenses, et prend part à la conversation, aux notes et aux sondages du voyage.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Lecteur : consulte le voyage, y compris les dépenses et la conversation, sans rien modifier.',
+  'help.article.sharing-a-trip.members.add':
+    'Pour ajouter quelqu’un, un propriétaire va dans Ajouter quelqu’un, trouve une personne de l’espace de travail, choisit un rôle sous Rejoint en tant que, puis Ajouter au voyage.',
+  'help.article.sharing-a-trip.members.change':
+    'Un propriétaire peut changer le rôle d’un membre ou le retirer de la liste. Un voyage peut avoir plusieurs propriétaires.',
+  'help.article.sharing-a-trip.members.link':
+    'Un propriétaire peut aussi créer un lien d’invitation. Les personnes de l’espace de travail qui l’ouvrent peuvent rejoindre le voyage comme lecteurs ou éditeurs, jamais comme propriétaires. Remplacer ou désactiver le lien rend inutilisables les copies déjà envoyées.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Une personne hors de l’espace de travail',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Seules les personnes de votre espace de travail peuvent devenir membres d’un voyage. Un propriétaire ou un administrateur de l’espace doit d’abord inviter la nouvelle personne dans les paramètres.',
+  'help.article.sharing-a-trip.guests.heading': 'Les invités',
+  'help.article.sharing-a-trip.guests.body':
+    'Un invité est une personne qui voyage avec vous sans avoir de compte. Ce n’est qu’un nom : il ne peut pas se connecter et ne reçoit aucune notification.',
+  'help.article.sharing-a-trip.guests.add':
+    'Pour en ajouter un, un propriétaire saisit un nom sous Ils voyagent avec vous, puis choisit Ajouter un invité. Deux invités d’un voyage ne peuvent pas porter le même nom, et un voyage accueille jusqu’à 50 invités.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Un propriétaire peut renommer ou retirer un invité. Si la personne rejoint ensuite le voyage comme membre, un propriétaire peut fusionner l’invité avec ce membre. Cette action est irréversible.',
+  'help.article.sharing-a-trip.visibility.heading': 'Qui peut voir un voyage',
+  'help.article.sharing-a-trip.visibility.private':
+    'Un nouveau voyage est privé : seuls ses membres le voient.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Sous Qui peut trouver ce voyage, un propriétaire peut activer Visible par tout l’espace de travail. Tout le monde peut alors ouvrir et consulter le voyage, mais seuls ses propriétaires et éditeurs peuvent modifier le programme.',
+  'help.article.sharing-a-trip.leaving.heading': 'Quitter un voyage',
+  'help.article.sharing-a-trip.leaving.body':
+    'Tout membre peut partir : sur l’écran Personnes, choisissez Quitter ce voyage à côté de votre nom, puis confirmez.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Ce que vous avez ajouté reste dans le voyage. Vous ne pouvez plus ouvrir un voyage privé, sauf si l’on vous ajoute de nouveau. Si le voyage est visible par l’espace de travail, vous pouvez toujours le consulter.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Partir n’efface pas votre part des dépenses : vos parts sont conservées et les sommes non réglées restent dans les soldes.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Le dernier propriétaire',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Un voyage garde toujours au moins un propriétaire. Si vous êtes le seul, nommez d’abord un autre propriétaire.',
+  'help.article.getting-started.next.sharing.label': 'Partager un voyage',
+  'help.article.getting-started.next.sharing.description':
+    'Ajouter des personnes, donner des rôles et choisir qui voit le voyage.',
+  'help.article.your-account-and-security.title': 'Votre compte et sa sécurité',
+  'help.article.your-account-and-security.summary':
+    'Votre profil, l’apparence et les notifications, la connexion et votre espace de travail.',
+  'help.article.your-account-and-security.intro':
+    '« Réglages », dans le menu du compte, réunit les options de votre compte et de votre espace de travail.',
+  'help.article.your-account-and-security.profile.heading': 'Votre profil',
+  'help.article.your-account-and-security.profile.body':
+    '« Profil » affiche votre nom, votre adresse e-mail et votre rôle dans l’espace de travail. Le nom et l’adresse proviennent du compte avec lequel vous vous connectez.',
+  'help.article.your-account-and-security.profile.regional':
+    'Sous « Dates, argent et unités », vous pouvez choisir votre fuseau horaire, votre devise, le format de date, le premier jour de la semaine et l’unité de distance. Ce qui reste sur la valeur par défaut suit l’espace de travail. Choisissez « Enregistrer les modifications » pour conserver vos choix.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Langue, apparence et notifications',
+  'help.article.your-account-and-security.preferences.language':
+    'Dans « Langue », choisissez la langue dans laquelle vous lisez le produit. Ce choix ne vaut que pour vous, sur chaque appareil où vous vous connectez. « Suivre l’espace de travail » vous ramène à la langue de l’espace de travail.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'Dans « Apparence », vous pouvez :',
+  'help.article.your-account-and-security.preferences.theme':
+    'Choisir le thème « Clair », « Sombre » ou « Système ». « Système » suit votre appareil.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Activer « Disposition large » pour utiliser toute la largeur de l’application. Ce réglage n’est enregistré que dans ce navigateur.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Activer « Réduire les animations » pour atténuer les animations.',
+  'help.article.your-account-and-security.preferences.map':
+    'Choisir, sous « Style de carte », la carte du planificateur et de l’atlas.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Activer « Masquer les codes de confirmation jusqu’à ce que je les demande » pour garder masqués les codes de confirmation des réservations et des transports jusqu’à ce que vous cliquiez ou touchiez l’un d’eux.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'Dans « Vos notifications », chaque type d’événement a ses propres interrupteurs, dont « Dans l’application » et « E-mail ». Ils ne concernent que vous : en désactiver un change ce qu’on vous signale, pas ce qui se passe.',
+  'help.article.your-account-and-security.security.heading':
+    'Connexion et sécurité',
+  'help.article.your-account-and-security.security.body':
+    '« Sécurité » indique si votre adresse e-mail est vérifiée et comment vous vous connectez.',
+  'help.article.your-account-and-security.security.password':
+    'Pour définir un nouveau mot de passe, choisissez « Changer de mot de passe », puis « Demander un nouveau lien ». Vous recevez par e-mail un lien utilisable une seule fois, qui expire au bout d’une heure.',
+  'help.article.your-account-and-security.security.two-factor':
+    '« Double authentification » demande un code d’une application d’authentification quand vous vous connectez avec votre e-mail et votre mot de passe. Choisissez « Activer », confirmez votre mot de passe, ajoutez la clé de configuration à l’application et saisissez le code affiché.',
+  'help.article.your-account-and-security.security.passkeys':
+    '« Gérer les clés d’accès » permet d’ajouter, de renommer et de supprimer des clés d’accès, qui vous connectent avec votre empreinte, votre visage ou une clé de sécurité.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Gardez vos codes de secours',
+  'help.article.your-account-and-security.security.backup.body':
+    'En activant la double authentification, vous recevez des codes de secours, affichés uniquement à ce moment-là. Chacun fonctionne une fois si vous ne pouvez pas utiliser votre application d’authentification.',
+  'help.article.your-account-and-security.security.sessions':
+    '« Se déconnecter » ferme la session dans ce navigateur ; les autres appareils restent connectés. Pour les déconnecter, choisissez « Déconnecter les autres appareils » quand l’option est proposée.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Votre espace de travail',
+  'help.article.your-account-and-security.workspace.body':
+    'Un espace de travail a ses propres voyages, lieux et personnes. Si vous en avez plusieurs, passez de l’un à l’autre dans le menu du compte.',
+  'help.article.your-account-and-security.workspace.settings':
+    '« Espace de travail », dans « Réglages », montre les membres et leurs rôles, les places utilisées et les invitations en attente. Sous « Réglages communs », un propriétaire ou un administrateur de l’espace fixe la devise, la langue, le fuseau horaire, le format de date, le premier jour de la semaine et l’unité de distance de départ des membres.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Pour inviter quelqu’un, un propriétaire ou un administrateur ouvre « Administration » dans le menu du compte, puis « Membres ».',
+  'help.article.your-account-and-security.workspace.leave':
+    'Pour partir, choisissez « Quitter l’espace de travail » à côté de votre nom dans la liste des membres et confirmez. Vous perdez l’accès à l’espace de travail. Votre compte reste, tout comme les voyages et les dépenses enregistrées de l’espace.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Le dernier propriétaire',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Un espace de travail garde toujours au moins un propriétaire. Si vous êtes le seul, vous ne pouvez pas le quitter.',
+  'help.article.getting-started.next.account.label':
+    'Votre compte et sa sécurité',
+  'help.article.getting-started.next.account.description':
+    'Réglez la langue et le thème, gérez votre connexion et consultez votre espace de travail.',
+  'help.article.keyboard-shortcuts.title': 'Raccourcis clavier',
+  'help.article.keyboard-shortcuts.summary':
+    'Les touches qui fonctionnent quand vous écrivez dans une conversation, déplacez des éléments dans le planning, et utilisez la carte et ses listes.',
+  'help.article.keyboard-shortcuts.intro':
+    'Ce sont tous les raccourcis clavier du produit. Aucun ne fonctionne partout : chacun s’applique seulement là où il est décrit.',
+  'help.article.keyboard-shortcuts.conv.heading':
+    'Écrire dans une conversation',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Dans la zone de message d’une conversation, sur un appareil avec souris ou pavé tactile :',
+  'help.article.keyboard-shortcuts.conv.send': 'Envoie le message.',
+  'help.article.keyboard-shortcuts.conv.line': 'Ajoute une nouvelle ligne.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Annule pendant que vous modifiez un message ou y répondez.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Sur un écran tactile, Entrée ajoute une ligne. Utilisez le bouton d’envoi pour envoyer.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Déplacer des éléments dans le planning',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Chaque étape, note et transport d’une journée a une poignée de réorganisation. Quand une poignée a le focus :',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Saisit l’élément et, tant qu’il est tenu, le dépose sur la journée au-dessus de laquelle il se trouve. Entrée fait la même chose.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Déplace l’élément tenu vers le haut et le bas de l’itinéraire et d’une journée à l’autre.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Remet l’élément tenu là où il était.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Quand rien n’est tenu, arrête d’abord le placement d’une épingle sur la carte, puis efface la sélection.',
+  'help.article.keyboard-shortcuts.map.heading': 'La carte et ses listes',
+  'help.article.keyboard-shortcuts.map.list':
+    'Dans l’atlas, la liste des pays est un seul arrêt pour la touche Tab. Quand un pays de la liste a le focus :',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Monte et descend dans la liste, un pays à la fois.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Monte de cinq pays. Page suivante descend de cinq.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Va au premier pays. Fin va au dernier.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Saisir le début du nom d’un pays y mène directement.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Le filtre de catégories au-dessus d’une carte et les commandes de la carte sont des barres d’outils. Quand un de leurs boutons a le focus :',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Passe d’un bouton à l’autre : le long du filtre, ou de haut en bas dans les commandes.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Va au premier bouton. Fin va au dernier.',
+  'help.article.getting-started.next.shortcuts.label': 'Raccourcis clavier',
+  'help.article.getting-started.next.shortcuts.description':
+    'Découvrez les touches qui écrivent, déplacent et parcourent pour vous.',
+  'help.article.plans-and-billing.title': 'Formules et facturation',
+  'help.article.plans-and-billing.summary':
+    'Lisez la formule et les limites de votre espace de travail, changez de formule et gérez le paiement.',
+  'help.article.plans-and-billing.intro':
+    'Une formule appartient à un espace de travail, pas à une personne. Tout se passe sur l’écran « Facturation » des paramètres.',
+  'help.article.plans-and-billing.read.heading':
+    'Lire sa formule et ses limites',
+  'help.article.plans-and-billing.read.body':
+    'Le haut de l’écran indique la formule actuelle et si elle se renouvelle ou prend fin. En dessous, l’utilisation montre ce que l’espace de travail a consommé de chaque limite : membres, voyages, stockage et lieux.',
+  'help.article.plans-and-billing.read.live':
+    'L’utilisation est comptée en direct et suit la formule en vigueur. Une jauge indique quand sa limite est atteinte, et quand la formule n’a pas de limite.',
+  'help.article.plans-and-billing.read.role.title':
+    'Seuls les propriétaires et les admins peuvent modifier',
+  'help.article.plans-and-billing.read.role.body':
+    'Si vous êtes membre de l’espace de travail, vous pouvez lire l’écran « Facturation » sans le modifier.',
+  'help.article.plans-and-billing.change.heading': 'Changer de formule',
+  'help.article.plans-and-billing.change.interval.title':
+    'Choisir mensuel ou annuel',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Utilisez le sélecteur « Période de facturation » au-dessus des formules.',
+  'help.article.plans-and-billing.change.members.title': 'Fixer les membres',
+  'help.article.plans-and-billing.change.members.detail':
+    'Pour une formule facturée par membre, choisissez d’abord le nombre de membres. Il ne peut pas être inférieur au nombre de personnes déjà dans l’espace de travail.',
+  'help.article.plans-and-billing.change.choose.title': 'Choisir la formule',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Appuyez sur le bouton de la formule voulue. Selon le changement, vous passez par Polar pour payer, ou le changement est appliqué et vous revenez ici.',
+  'help.article.plans-and-billing.change.confirm':
+    'L’écran confirme ensuite la nouvelle formule, ou indique que le changement est programmé avec sa date d’effet. S’il attend encore, utilisez « Actualiser ».',
+  'help.article.plans-and-billing.change.code':
+    'Un code promotionnel ? Ouvrez « Vous avez un code promo ? » au-dessus des formules et saisissez-le. Il s’applique dès votre prochain renouvellement.',
+  'help.article.plans-and-billing.pay.heading': 'Gérer le paiement',
+  'help.article.plans-and-billing.pay.body':
+    '« Gérer la facturation » ouvre le portail de facturation de Polar, notre prestataire de paiement. Votre carte, votre adresse de facturation et vos reçus s’y gèrent, tout comme la résiliation.',
+  'help.article.plans-and-billing.pay.none':
+    'Tant qu’un espace de travail n’a pas choisi de formule payante, il n’a pas de profil de facturation et « Gérer la facturation » est désactivé. Choisir une formule payante en crée un.',
+  'help.article.plans-and-billing.pay.orders':
+    '« Commandes », plus bas sur l’écran, liste les commandes de l’espace de travail, les plus récentes d’abord.',
+  'help.article.plans-and-billing.pay.failed':
+    'Si le dernier paiement n’a pas abouti, le bloc de formule en haut l’indique. Mettez votre carte à jour dans le portail.',
+  'help.article.getting-started.next.billing.label': 'Formules et facturation',
+  'help.article.getting-started.next.billing.description':
+    'Lire sa formule et ses limites, changer de formule et gérer le paiement.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

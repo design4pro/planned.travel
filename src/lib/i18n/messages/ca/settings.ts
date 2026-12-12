@@ -921,6 +921,442 @@ const messages = {
   'taxonomy.colourInvalid': 'Introdueix un color hexadecimal, com ara #3b82f6.',
   'taxonomy.categoryRemoved':
     'Aquesta categoria s’ha suprimit. Tria’n una altra o deixa el lloc sense categoria.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Guia',
+  'help.eyebrow': 'Guia',
+  'help.title': 'Com fer servir planned.travel',
+  'help.description':
+    'Com encaixen les pantalles, explicat amb paraules senzilles.',
+  'help.search.label': 'Cerca un article pel títol',
+  'help.search.placeholder': 'Cerca per títol',
+  'help.search.count': {
+    one: '{count} article trobat',
+    many: '{count} d’articles trobats',
+    other: '{count} articles trobats',
+  },
+  'help.search.clear': 'Esborra la cerca',
+  'help.empty.title': 'No hi ha res que hi coincideixi',
+  'help.empty.body':
+    'Prova una paraula més curta o esborra la cerca per veure tots els articles.',
+  'help.contents': 'Contingut',
+  'help.contents.label': 'Contingut de la guia',
+  'help.next': 'Següent: {title}',
+  'help.anchor.copy': 'Copia l’enllaç a {section}',
+  'help.anchor.copied': 'Enllaç copiat',
+  'help.anchor.failed':
+    'No s’ha pogut copiar l’enllaç. La barra d’adreces ara apunta a aquesta secció.',
+  'help.notFound.title': 'Aquest article no existeix',
+  'help.notFound.body':
+    'Pot ser que l’enllaç sigui antic o estigui mal escrit. A la guia hi ha la llista actual.',
+  'help.notFound.back': 'Torna a la guia',
+  'help.error': 'No s’ha pogut carregar la guia',
+  'help.article.getting-started.title': 'Primers passos',
+  'help.article.getting-started.summary':
+    'El teu espai, el teu primer viatge i on és cada cosa.',
+  'help.article.getting-started.intro':
+    'planned.travel reuneix un viatge en un sol lloc: els dies, les reserves, l’equipatge i els diners.',
+  'help.article.getting-started.workspace.heading':
+    'El teu espai i els teus viatges',
+  'help.article.getting-started.workspace.body':
+    'Tot el que planifiques viu en un espai, i cada viatge pertany exactament a un. Un viatge nou és privat per als seus membres fins que se’n canvia la visibilitat.',
+  'help.article.getting-started.workspace.switch':
+    'Treballes en un espai cada vegada. El menú del compte mostra els espais on ets, perquè puguis canviar d’un a l’altre o crear-ne un altre.',
+  'help.article.getting-started.trip.heading': 'Començar un viatge',
+  'help.article.getting-started.trip.open.title': 'Obre els teus viatges',
+  'help.article.getting-started.trip.open.detail':
+    'Tria Els meus viatges a la navegació i després Tots els viatges. Si encara no tens cap viatge, la primera pantalla t’ofereix començar-ne un.',
+  'help.article.getting-started.trip.new.title': 'Tria Viatge nou',
+  'help.article.getting-started.trip.new.detail':
+    'Posa un nom al viatge. No cal res més: la destinació, les dates i la moneda del pressupost poden esperar.',
+  'help.article.getting-started.trip.create.title': 'Crea el viatge',
+  'help.article.getting-started.trip.create.detail':
+    'Tria Crea el viatge. Si has introduït dates, serveixen per crear l’itinerari dia a dia.',
+  'help.article.getting-started.trip.undated.title': 'Encara no tens dates?',
+  'help.article.getting-started.trip.undated.body':
+    'Un viatge sense dates també té dies numerats, així que pots començar a planificar abans de reservar res.',
+  'help.article.getting-started.around.heading': 'Com orientar-te',
+  'help.article.getting-started.around.body':
+    'A la navegació sempre hi ha quatre seccions, a dalt en una pantalla ampla i a baix en un telèfon:',
+  'help.article.getting-started.around.trips':
+    'Els meus viatges: el que s’acosta i tots els viatges que estàs planificant.',
+  'help.article.getting-started.around.vacay':
+    'Vacances: els dies que ets fora, al costat dels de tothom.',
+  'help.article.getting-started.around.atlas':
+    'Mapa del món: un mapa dels països on has estat.',
+  'help.article.getting-started.around.journey':
+    'Diari: un diari de viatge fet a partir dels teus viatges.',
+  'help.article.getting-started.around.tabs':
+    'Dins d’un viatge, les pestanyes són Itinerari, Trajectes, Reserves, Llistes, Despeses, Fitxers i Grup.',
+  'help.article.getting-started.around.menu':
+    'El menú del compte, darrere la teva foto, conté Configuració, Pla i facturació i aquesta guia.',
+  'help.article.getting-started.next.heading': 'On pots anar ara',
+  'help.article.getting-started.next.trips.label': 'Els teus viatges',
+  'help.article.getting-started.next.trips.description':
+    'Consulta tots els viatges o comença’n un de nou.',
+  'help.article.getting-started.next.settings.label': 'Configuració',
+  'help.article.getting-started.next.settings.description':
+    'El teu perfil, l’idioma, l’aparença i les notificacions.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Planificar un viatge dia a dia',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Afegeix llocs, assigna’ls un dia i tingues al costat les notes i els trajectes.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'La pestanya Itinerari d’un viatge el presenta dia per dia, al costat d’un mapa i d’un tauler amb els llocs que has recollit.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Dies i parades',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Cada dia té una sola llista en l’ordre que seguiràs: parades, notes i trajectes. Una parada és un lloc que has posat en un dia.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Un lloc sense dia espera al tauler Llocs fins que n’hi assignis un.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Qui pot canviar el pla',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'El propietari del viatge i qui pot editar el poden canviar. Tothom més el pot llegir, i un viatge arxivat és només de lectura.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Afegir un lloc',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Tria Afegeix un lloc',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'S’obre un formulari per al lloc nou.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Posa-hi un nom',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Amb un nom n’hi ha prou per començar. Pots indicar-ne la ubicació més endavant.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Tria un dia o deixa’l sense planificar',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Amb un dia, hi passa a ser una parada. Sense dia, es queda al tauler Llocs.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Si prefereixes començar des del mapa, obre el menú del costat d’Afegeix un lloc, tria Col·loca’l al mapa i marca el punt.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Moure coses entre dies',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Arrossega una parada o una nota per la nansa per reordenar-la o moure-la a un altre dia. El menú d’una parada també ofereix Mou a un altre dia i Torna a sense planificar.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Un lloc només pot aparèixer una vegada en un dia, i una nota sempre pertany a un dia.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Amb el focus en una nansa de reordenació: agafa l’element, mou-lo amb les tecles de fletxa i torna a prémer per deixar-lo anar. Escape el torna al seu lloc.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Parades amb hora',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Si una posició nova contradiu l’hora d’un element, primer se’t pregunta. En moure’l, s’esborra l’hora.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Notes',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Tria Afegeix una nota en un dia per a tot allò que no sigui un lloc, com ara un recordatori per recollir les entrades.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'El dia mostra la línia única de la nota. Hi pots afegir detalls més llargs, una hora i una icona.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Reserves i transport dins del dia',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Selecciona un dia per veure’n junts els allotjaments, les notes i les reserves. Des d’allà pots afegir un allotjament.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Els trajectes que afegeixes a la pestanya Trajectes apareixen als dies en què tenen lloc. El dia d’un trajecte ve de les seves dates, així que canvia-les en aquella pestanya.',
+  'help.article.getting-started.next.planning.label':
+    'Planificar un viatge dia a dia',
+  'help.article.getting-started.next.planning.description':
+    'Afegeix llocs, ordena els dies i guarda notes.',
+  'help.article.money-and-who-owes-what.title': 'Els diners i qui deu què',
+  'help.article.money-and-who-owes-what.summary':
+    'Apunta què costa un viatge, reparteix-ho i mira qui deu diners a qui.',
+  'help.article.money-and-who-owes-what.intro':
+    'Obre un viatge i tria Despeses. Allà hi ha les despeses del viatge, amb el que deu i el que li deuen a cadascú.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Apuntar una despesa',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Tria Afegeix la despesa',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'El botó és a dalt de la pestanya Despeses.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Digues per a què era',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Posa-hi un nom i un import. També pots indicar la categoria i la data, i afegir una nota.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Tria qui ha pagat',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Pagat per comença a Encara ningú. Tria qui ha pagat, perquè els altres li ho deguin, i després tria Afegeix la despesa.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Pots editar o eliminar una despesa des de la seva fila. L’eliminació no es pot desfer.',
+  'help.article.money-and-who-owes-what.split.heading': 'Repartir-la',
+  'help.article.money-and-who-owes-what.split.body':
+    'Una despesa nova es reparteix a parts iguals entre tothom qui va al viatge. Desmarca qui no hi tingui res a veure o tria una altra manera de repartir-la.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'A parts iguals: tothom qui hi és inclòs paga el mateix.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Exacte: escrius què deu cadascú, i els imports han de sumar el total.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Parts: dones pes al repartiment, per exemple 2 parts per a una parella i 1 per a cadascú dels altres.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Percentatge: dones un percentatge a cadascú, i els percentatges han de sumar 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Monedes',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Cada viatge té una moneda del pressupost, triada quan es crea. Els totals i els saldos són en aquesta moneda.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Si has pagat en una altra moneda, tria-la a la despesa i escriu què ha sumat en la moneda del pressupost segons l’extracte. Es desen tots dos imports, i el canvi entre ells no es mou quan canvien les cotitzacions. Si el viatge ja té un canvi per a aquesta moneda, el formulari suggereix un import que pots modificar.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'La Moneda de visualització afegeix una segona xifra aproximada en la moneda que triïs, només per a tu. Una xifra sense cap canvi registrat queda marcada com a Sense convertir.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Canviar la moneda del pressupost',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Només ho pot fer el propietari del viatge, des de la pestanya Despeses. El propietari confirma un únic canvi, i els totals i els saldos es converteixen amb aquest canvi.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Passar comptes',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Liquidació suggereix qui ha de pagar a qui perquè tothom quedi en paus. Saldos mostra com està cadascú.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Quan algú hagi pagat, tria Liquida al costat del suggeriment, revisa les dades i apunta el pagament. Per a qualsevol altre pagament, tria Afegeix un pagament.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Un pagament no es pot editar. Si n’hi ha un d’erroni, elimina’l i torna’l a apuntar.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'No es mou cap diner',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Apuntar un pagament només actualitza els saldos. Els diners els envies tu, per exemple per transferència o en efectiu.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Qui pot canviar les despeses',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Els propietaris del viatge i qui pot editar-lo poden afegir, editar i eliminar despeses i apuntar pagaments.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Els lectors, i els membres de l’espai de treball que veuen el viatge sense ser-ne part, poden llegir les despeses però no canviar-les. En un viatge arxivat ningú no les pot canviar fins que es restauri.',
+  'help.article.getting-started.next.money.label': 'Els diners i qui deu què',
+  'help.article.getting-started.next.money.description':
+    'Apunta despeses, reparteix-les i passa comptes.',
+  'help.article.packing-lists.title': 'Llistes d’equipatge',
+  'help.article.packing-lists.summary':
+    'Fes llistes d’equipatge i de coses per fer, marca-les i copia un viatge.',
+  'help.article.packing-lists.intro':
+    'Obre un viatge i tria Llistes. Hi ha les llistes d’equipatge i de coses per fer del viatge.',
+  'help.article.packing-lists.packs.heading': 'Equipatge i coses per fer',
+  'help.article.packing-lists.packs.add.title': 'Tria Llista nova',
+  'help.article.packing-lists.packs.add.detail':
+    'El botó és a dalt de la pestanya Llistes.',
+  'help.article.packing-lists.packs.shape.title':
+    'Digues per a què és la llista',
+  'help.article.packing-lists.packs.shape.detail':
+    'Posa-li nom i tria’n el tipus: Equipatge, Per fer, Compres o Documentació. A Pertany a, deixa Tothom del viatge o tria una persona.',
+  'help.article.packing-lists.packs.items.title': 'Afegeix-hi les coses',
+  'help.article.packing-lists.packs.items.detail':
+    'Escriu un element al camp de sota la llista i prem Enter. El botó del costat obre el formulari complet, on pots indicar un pes, un grup o un responsable.',
+  'help.article.packing-lists.packs.groups':
+    'Tria Afegeix un grup per posar els elements sota títols com ara Roba. Una llista d’equipatge buida també ofereix Afegeix el kit inicial, amb coses habituals per començar.',
+  'help.article.packing-lists.packs.templates':
+    'Per tornar a fer servir una llista, tria Desa com a plantilla al seu menú. Tothom del teu espai de treball pot veure la plantilla, i Des d’una plantilla n’afegeix una llista nova a un viatge.',
+  'help.article.packing-lists.packs.roles.title': 'Qui pot canviar les llistes',
+  'help.article.packing-lists.packs.roles.body':
+    'El propietari i els editors del viatge poden canviar les llistes. La resta de persones que veuen el viatge les poden llegir. En un viatge arxivat ningú no les pot canviar fins que es restauri.',
+  'help.article.packing-lists.ticking.heading': 'Marcar les coses fetes',
+  'help.article.packing-lists.ticking.body':
+    'Marca la casella d’un element quan l’hagis desat a la maleta o fet. Tothom que obre la llista veu la mateixa marca, i la barra de progrés avança.',
+  'help.article.packing-lists.ticking.filters':
+    'Encara per fer i Fet filtren els elements segons si estan marcats. Compartides mostra les llistes de tothom del viatge, i Meves les que et pertanyen.',
+  'help.article.packing-lists.ticking.all':
+    'El menú d’una llista té Marca-ho tot, Desmarca-ho tot i Reinicia per al viatge següent, que conserva els elements i en treu les marques.',
+  'help.article.packing-lists.copy.heading': 'Copiar un viatge',
+  'help.article.packing-lists.copy.body':
+    'A Els meus viatges, obre el menú d’un viatge i tria Copia. Posa nom a la còpia, indica’n les dates o tria Copia sense dates, i després tria Copia el viatge. Qualsevol que vegi un viatge el pot copiar, i la còpia és seva.',
+  'help.article.packing-lists.copy.carries':
+    'Es copien els dies, els llocs, les notes i les llistes, excepte les de coses per fer. Una llista copiada arriba sense res marcat ni ningú assignat.',
+  'help.article.packing-lists.copy.stays.title': 'El que no es copia',
+  'help.article.packing-lists.copy.stays.body':
+    'No es copien les reserves, els transports, les estades, les despeses, els fitxers ni les persones del viatge.',
+  'help.article.getting-started.next.packing.label': 'Llistes d’equipatge',
+  'help.article.getting-started.next.packing.description':
+    'Fes la maleta, marca el que tens i copia un viatge.',
+  'help.article.sharing-a-trip.title': 'Compartir un viatge',
+  'help.article.sharing-a-trip.summary':
+    'Afegeix persones a un viatge, tria què poden fer i decideix qui el pot veure.',
+  'help.article.sharing-a-trip.intro':
+    'Comparteix, a la part superior d’un viatge, obre la pantalla Persones. Mostra qui hi va i qui pot trobar el viatge.',
+  'help.article.sharing-a-trip.members.heading':
+    'Els membres del viatge i els seus rols',
+  'help.article.sharing-a-trip.members.body':
+    'Un membre del viatge és una persona amb compte que en forma part. Cada membre té un sol rol.',
+  'help.article.sharing-a-trip.members.owner':
+    'Propietari: fa tot el que fa qui pot editar i, a més, canvia les dades del viatge, l’arxiva o l’elimina i en gestiona les persones.',
+  'help.article.sharing-a-trip.members.editor':
+    'Pot editar: canvia el pla i les despeses, i participa en la conversa, les notes i les enquestes del viatge.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Pot veure: consulta el viatge, incloses les despeses i la conversa, però no canvia res.',
+  'help.article.sharing-a-trip.members.add':
+    'Per afegir algú, un propietari va a Afegeix algú, busca una persona de l’espai de treball, tria un rol a S’hi uneix com a i després Afegeix al viatge.',
+  'help.article.sharing-a-trip.members.change':
+    'Un propietari pot canviar el rol d’un membre o treure’l de la llista. Un viatge pot tenir diversos propietaris.',
+  'help.article.sharing-a-trip.members.link':
+    'Un propietari també pot crear un enllaç d’invitació. Les persones de l’espai que l’obrin s’hi poden unir per veure o editar, mai com a propietaris. Si se substitueix o es desactiva l’enllaç, les còpies ja enviades deixen de funcionar.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Algú de fora de l’espai de treball',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Només les persones del teu espai de treball poden ser membres d’un viatge. Abans, un propietari o administrador de l’espai convida la persona nova des de la configuració.',
+  'help.article.sharing-a-trip.guests.heading': 'Convidats',
+  'help.article.sharing-a-trip.guests.body':
+    'Un convidat és algú que viatja amb tu i no té compte. És només un nom: no pot iniciar la sessió ni rep notificacions.',
+  'help.article.sharing-a-trip.guests.add':
+    'Per afegir-ne un, un propietari escriu un nom a Viatgen amb tu i tria Afegeix un convidat. Dos convidats d’un viatge no poden tenir el mateix nom, i un viatge admet fins a 50 convidats.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Un propietari pot canviar el nom d’un convidat o treure’l. Si després aquesta persona s’hi uneix com a membre, un propietari pot fusionar el convidat amb aquest membre. Això no es pot desfer.',
+  'help.article.sharing-a-trip.visibility.heading': 'Qui pot veure un viatge',
+  'help.article.sharing-a-trip.visibility.private':
+    'Un viatge nou és privat: només el veuen els seus membres.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'A Qui pot trobar aquest viatge, un propietari pot activar Visible per a tothom de l’espai. Llavors tothom de l’espai el pot obrir i llegir, però només els propietaris i qui pot editar canvien el pla.',
+  'help.article.sharing-a-trip.leaving.heading': 'Sortir d’un viatge',
+  'help.article.sharing-a-trip.leaving.body':
+    'Qualsevol membre en pot sortir: a la pantalla Persones, tria Surt d’aquest viatge al costat del teu nom i confirma-ho.',
+  'help.article.sharing-a-trip.leaving.private':
+    'El que has afegit es queda al viatge. No podràs obrir un viatge privat si no t’hi tornen a afegir. Si el viatge és visible per a l’espai de treball, encara el podràs llegir.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Sortir no esborra la teva part de les despeses: les teves parts es conserven i els diners pendents continuen als saldos.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'L’últim propietari',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Un viatge sempre conserva almenys un propietari. Si ets l’únic, fes propietari algú altre abans.',
+  'help.article.getting-started.next.sharing.label': 'Compartir un viatge',
+  'help.article.getting-started.next.sharing.description':
+    'Afegeix persones, dona rols i tria qui veu el viatge.',
+  'help.article.your-account-and-security.title':
+    'El teu compte i la seguretat',
+  'help.article.your-account-and-security.summary':
+    'El teu perfil, l’aparença i les notificacions, l’inici de sessió i el teu espai de treball.',
+  'help.article.your-account-and-security.intro':
+    '«Configuració», al menú del compte, reuneix les opcions del teu compte i del teu espai de treball.',
+  'help.article.your-account-and-security.profile.heading': 'El teu perfil',
+  'help.article.your-account-and-security.profile.body':
+    '«Perfil» mostra el teu nom, la teva adreça electrònica i el teu rol a l’espai de treball. El nom i l’adreça venen del compte amb què inicies la sessió.',
+  'help.article.your-account-and-security.profile.regional':
+    'A «Dates, diners i unitats» pots triar el fus horari, la moneda, el format de data, el primer dia de la setmana i la unitat de distància. El que deixis amb el valor predeterminat segueix l’espai de treball. Tria «Desa els canvis» per conservar les teves eleccions.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Idioma, aparença i notificacions',
+  'help.article.your-account-and-security.preferences.language':
+    'A «Idioma», tria l’idioma en què llegeixes el producte. L’elecció només t’afecta a tu, a tots els dispositius on iniciïs la sessió. «Segueix l’espai de treball» et torna a l’idioma de l’espai de treball.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'A «Aparença» pots:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Triar el tema «Clar», «Fosc» o «Sistema». «Sistema» segueix el teu dispositiu.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Activar «Disposició ampla» per fer servir tota l’amplada de l’aplicació. Només es desa en aquest navegador.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Activar «Redueix el moviment» per suavitzar les animacions.',
+  'help.article.your-account-and-security.preferences.map':
+    'Triar a «Estil del mapa» el mapa del planificador i de l’atles.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Activar «Amaga els codis de confirmació fins que els demani» per mantenir amagats els codis de confirmació de reserves i transports fins que en cliquis o en toquis un.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'A «Notificacions», cada tipus d’esdeveniment té els seus interruptors, entre ells «A l’aplicació» i «Correu». Només t’afecten a tu: desactivar-ne un canvia el que se’t comunica, no el que passa.',
+  'help.article.your-account-and-security.security.heading':
+    'Inici de sessió i seguretat',
+  'help.article.your-account-and-security.security.body':
+    '«Seguretat» mostra si la teva adreça està verificada i com inicies la sessió.',
+  'help.article.your-account-and-security.security.password':
+    'Per posar una contrasenya nova, tria «Canvia la contrasenya» i després «Demana un enllaç nou». Rebràs per correu un enllaç que funciona una sola vegada i caduca al cap d’una hora.',
+  'help.article.your-account-and-security.security.two-factor':
+    '«Verificació en dos passos» demana un codi d’una aplicació d’autenticació quan entres amb el correu i la contrasenya. Tria «Activa», confirma la contrasenya, afegeix la clau de configuració a l’aplicació i introdueix el codi que mostri.',
+  'help.article.your-account-and-security.security.passkeys':
+    'A «Gestiona les claus d’accés» afegeixes, canvies el nom i elimines claus d’accés, que et permeten entrar amb l’empremta, la cara o una clau de seguretat.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Desa els codis de recuperació',
+  'help.article.your-account-and-security.security.backup.body':
+    'Quan actives la verificació en dos passos reps codis de recuperació que només es mostren en aquell moment. Cadascun funciona una vegada si no pots fer servir l’aplicació d’autenticació.',
+  'help.article.your-account-and-security.security.sessions':
+    '«Tanca la sessió» tanca la sessió en aquest navegador i els altres dispositius continuen connectats. Per tancar-los, tria «Tancar la sessió als altres dispositius» quan s’ofereixi.',
+  'help.article.your-account-and-security.workspace.heading':
+    'El teu espai de treball',
+  'help.article.your-account-and-security.workspace.body':
+    'Un espai de treball té els seus viatges, llocs i persones. Si pertanys a més d’un, canvia d’un a l’altre al menú del compte.',
+  'help.article.your-account-and-security.workspace.settings':
+    '«Espai de treball», a «Configuració», mostra els membres i els seus rols, les places ocupades i les invitacions pendents. A «Valors comuns», un propietari o administrador de l’espai fixa la moneda, l’idioma, el fus horari, el format de data, el primer dia de la setmana i la unitat de distància amb què comencen els membres.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Per convidar algú, un propietari o administrador obre «Administració» al menú del compte i després «Membres».',
+  'help.article.your-account-and-security.workspace.leave':
+    'Per marxar, tria «Surt de l’espai de treball» al costat del teu nom a la llista de membres i confirma-ho. Perds l’accés a l’espai de treball. El teu compte es conserva, igual que els viatges i els registres de despeses de l’espai.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'L’últim propietari',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Un espai de treball sempre conserva almenys un propietari. Si ets l’únic, no en pots marxar.',
+  'help.article.getting-started.next.account.label':
+    'El teu compte i la seguretat',
+  'help.article.getting-started.next.account.description':
+    'Ajusta l’idioma i el tema, gestiona com entres i consulta el teu espai de treball.',
+  'help.article.keyboard-shortcuts.title': 'Dreceres de teclat',
+  'help.article.keyboard-shortcuts.summary':
+    'Les tecles que funcionen quan escrius en una conversa, mous coses al planificador i fas servir el mapa i les seves llistes.',
+  'help.article.keyboard-shortcuts.intro':
+    'Aquestes són totes les dreceres de teclat del producte. Cap no funciona a tot arreu: cadascuna només s’aplica allà on es descriu.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Escriure en una conversa',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Al quadre de missatge d’una conversa, en un dispositiu amb ratolí o trackpad:',
+  'help.article.keyboard-shortcuts.conv.send': 'Envia el missatge.',
+  'help.article.keyboard-shortcuts.conv.line': 'Afegeix una línia nova.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Cancel·la mentre edites un missatge o en respons un.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'En una pantalla tàctil, Retorn afegeix una línia. Fes servir el botó d’enviar per enviar.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Moure coses al planificador',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Cada parada, nota i transport d’un dia té una nansa per reordenar. Amb una nansa enfocada:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Recull l’element i, mentre el tens agafat, el deixa al dia sobre el qual és. Retorn fa el mateix.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Mou l’element agafat amunt i avall de l’itinerari i entre dies.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Torna l’element agafat on era.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Quan no hi ha res agafat, primer deixa de col·locar una xinxeta al mapa i després neteja la selecció.',
+  'help.article.keyboard-shortcuts.map.heading': 'El mapa i les seves llistes',
+  'help.article.keyboard-shortcuts.map.list':
+    'A l’atles, la llista de països és una sola parada per a la tecla Tab. Amb un país de la llista enfocat:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Puja i baixa per la llista, un país cada cop.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Puja cinc països. Page Down en baixa cinc.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Va al primer país. End va a l’últim.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Escriure el començament del nom d’un país hi salta.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'El filtre de categories sobre un mapa i els controls del mapa són barres d’eines. Amb un botó d’una d’elles enfocat:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Es mou entre els botons: al llarg del filtre, o amunt i avall pels controls.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Va al primer botó. End va a l’últim.',
+  'help.article.getting-started.next.shortcuts.label': 'Dreceres de teclat',
+  'help.article.getting-started.next.shortcuts.description':
+    'Mira quines tecles escriuen, mouen i recorren per tu.',
+  'help.article.plans-and-billing.title': 'Plans i facturació',
+  'help.article.plans-and-billing.summary':
+    'Consulta el pla i els límits de l’espai de treball, canvia de pla i gestiona el pagament.',
+  'help.article.plans-and-billing.intro':
+    'Un pla pertany a un espai de treball, no a una persona. Tot això és a la pantalla «Facturació» de la configuració.',
+  'help.article.plans-and-billing.read.heading':
+    'Consultar el pla i els límits',
+  'help.article.plans-and-billing.read.body':
+    'La part superior de la pantalla indica el pla actual i si es renova o acaba. Sota, l’ús mostra quant de cada límit ha gastat l’espai: membres, viatges, emmagatzematge i llocs.',
+  'help.article.plans-and-billing.read.live':
+    'L’ús es compta en directe i segueix el pla vigent. Un indicador avisa quan s’esgota el límit i quan el pla no en té.',
+  'help.article.plans-and-billing.read.role.title':
+    'Només propietaris i administradors poden canviar res',
+  'help.article.plans-and-billing.read.role.body':
+    'Si ets membre de l’espai de treball, pots llegir la pantalla «Facturació», però no canviar-la.',
+  'help.article.plans-and-billing.change.heading': 'Canviar de pla',
+  'help.article.plans-and-billing.change.interval.title':
+    'Triar mensual o anual',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Fes servir el selector «Període de facturació» sobre els plans.',
+  'help.article.plans-and-billing.change.members.title': 'Fixar els membres',
+  'help.article.plans-and-billing.change.members.detail':
+    'En un pla que es factura per membre, tria primer el nombre de membres. No pot ser inferior a les persones que ja hi són.',
+  'help.article.plans-and-billing.change.choose.title': 'Triar el pla',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Prem el botó del pla que vulguis. Segons el canvi, passes per Polar per pagar o el canvi s’aplica i tornes aquí.',
+  'help.article.plans-and-billing.change.confirm':
+    'La pantalla confirma el pla nou o diu que el canvi està programat i la data en què entra en vigor. Si encara espera, fes servir «Actualitza».',
+  'help.article.plans-and-billing.change.code':
+    'Tens un codi promocional? Obre «Tens un codi promocional?» sobre els plans i introdueix-lo. S’aplica des de la propera renovació.',
+  'help.article.plans-and-billing.pay.heading': 'Gestionar el pagament',
+  'help.article.plans-and-billing.pay.body':
+    '«Gestiona la facturació» obre el portal de facturació de Polar, el nostre proveïdor de pagaments. Allà es gestionen la targeta, l’adreça de facturació i els rebuts, i també la cancel·lació.',
+  'help.article.plans-and-billing.pay.none':
+    'Mentre un espai no tria un pla de pagament no té perfil de facturació i «Gestiona la facturació» és desactivat. Triar un pla de pagament en crea un.',
+  'help.article.plans-and-billing.pay.orders':
+    '«Comandes», més avall a la pantalla, llista les comandes de l’espai, de la més recent a la més antiga.',
+  'help.article.plans-and-billing.pay.failed':
+    'Si l’últim pagament no s’ha completat, el bloc del pla a dalt ho diu. Actualitza la targeta al portal.',
+  'help.article.getting-started.next.billing.label': 'Plans i facturació',
+  'help.article.getting-started.next.billing.description':
+    'Consulta el pla i els límits, canvia de pla i gestiona el pagament.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

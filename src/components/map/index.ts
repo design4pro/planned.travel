@@ -56,6 +56,7 @@ export type {
   ClusterPinProps,
   DayPinProps,
   PinSize,
+  PinStatusGlyph,
   PlacePinProps,
 } from './pins'
 export { MarkerPopover, markerLabel } from './marker-popover'
@@ -84,6 +85,8 @@ export type { CoverageNoticeProps } from './coverage-notice'
 /* ---------------------------------------------------------------- overlays */
 export { DayRoutes, ROUTE_LAYER_IDS, ROUTE_SOURCE_ID } from './day-routes'
 export type { DayRoutesProps } from './day-routes'
+export { RoutePill } from './route-pill'
+export type { RoutePillProps } from './route-pill'
 /**
  * `VisitedCountries` draws the bundled 1:110m outlines on its first frame and
  * upgrades itself to the 1:50m cut — `loadCountryDetail()` from `#/lib/map` —

@@ -112,7 +112,12 @@ export interface WorkspaceDeletionPorts {
   refusalNotice: (request: RefusalNoticeRequest) => Promise<DeliveryAcceptance>
   billing: (
     row: WorkspaceDeletion,
-  ) => Promise<'allowed' | 'billing-unavailable' | 'live-subscription'>
+  ) => Promise<
+    | 'allowed'
+    | 'billing-unavailable'
+    | 'live-subscription'
+    | 'has-other-members'
+  >
   drain: (
     row: WorkspaceDeletion,
   ) => Promise<
@@ -157,7 +162,8 @@ export async function advanceWorkspaceDeletion(
     if (!(await ports.recordRefusal(row, token, reason, ports.now())))
       return 'lost-lease'
     const refused = { ...row, refusalReason: reason }
-    if (row.initiator === 'owner') {
+    // A console deletion has nobody to notify: the operator reads the outcome in the audit log.
+    if (row.initiator === 'owner' && row.requestRef == null) {
       // Owner delivery data comes only from this leased trusted row, never an envelope.
       if (row.receiptTo === null) throw new Error('Missing refusal recipient')
       const request = refusalNoticeRequestSchema.parse({

@@ -585,6 +585,8 @@ const messages = {
   'plan.picking.stop': 'Przestań umieszczać tę pinezkę',
   'plan.pinsHint':
     'Pinezki należą do dnia, do którego są przypisane. Przeciągnij wiersz, aby go przenieść.',
+  'plan.route.direct': '{distance} w linii prostej',
+  'plan.route.road': '{time}, {distance} drogą',
   'plan.mapLabel': 'Mapa: {trip}',
   'plan.workspace.resizeItinerary': 'Zmień szerokość planu',
   'plan.workspace.resizePlaces': 'Zmień szerokość miejsc',

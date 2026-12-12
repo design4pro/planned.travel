@@ -13,6 +13,7 @@ import {
   Trash2,
 } from 'lucide-react'
 
+import { JourneyActions } from '#/components/journey'
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
 import { NotFoundPanel } from '#/components/layout/not-found'
@@ -32,6 +33,7 @@ import { Markdown } from '#/lib/markdown/render'
 import {
   createJournalEntryFn,
   deleteJournalEntryFn,
+  setJourneyStatusFn,
   updateJournalEntryFn,
 } from '../-server/journal'
 import { loadJourneyStory } from '../-server/library'
@@ -48,6 +50,9 @@ import { moodName } from './-lib/entry'
 import { EntryComposer, EntryDeleteDialog } from './-ui/entry-composer'
 
 import type { JourneyEntryCard, JourneyStoryPayload } from '../-server/library'
+
+const setStatus = (input: Parameters<typeof setJourneyStatusFn>[0]['data']) =>
+  setJourneyStatusFn({ data: input })
 
 export const Route = createFileRoute('/_app/journey/$journeyId')({
   loader: async ({ params }) =>
@@ -137,12 +142,21 @@ function StoryPage() {
                   {t('journal.story.back')}
                 </Link>
               </Button>
-              <Badge
-                tone={toneFor(JOURNEY_STATUS_TONE, journey.status)}
-                size="sm"
-              >
-                {humaniseToken(journey.status)}
-              </Badge>
+              <div className="flex items-center gap-3">
+                <Badge
+                  tone={toneFor(JOURNEY_STATUS_TONE, journey.status)}
+                  size="sm"
+                >
+                  {humaniseToken(journey.status)}
+                </Badge>
+                {journey.canManage ? (
+                  <JourneyActions
+                    journey={journey}
+                    setStatus={setStatus}
+                    variant="inverse"
+                  />
+                ) : null}
+              </div>
             </div>
 
             <div className="min-w-0">

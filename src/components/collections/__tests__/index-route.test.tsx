@@ -32,7 +32,7 @@ vi.mock('#/components/layout/error-state', () => ({
   ErrorPanel: ({ title }: { title?: string }) => <h2>{title}</h2>,
 }))
 vi.mock('#/routes/_app/-server/library', () => ({ loadCollections: vi.fn() }))
-vi.mock('#/routes/_app/-ui/create-dialogs', () => ({
+vi.mock('#/components/collections', () => ({
   NewCollectionDialog: () => null,
 }))
 

@@ -85,6 +85,21 @@ const messages = {
     many: '{authors} auteurs',
     other: '{authors} auteurs',
   },
+  'actions.trigger': 'Actions pour {title}',
+  'actions.archive': 'Archiver',
+  'actions.archiveHint':
+    'Le met de côté. Il compte toujours dans la limite de voyages de votre forfait.',
+  'actions.restore': 'Restaurer',
+  'status.archived': 'Archivé',
+  'status.archivedBody':
+    'Il compte toujours dans la limite de voyages de votre forfait.',
+  'status.restored': 'Restauré en brouillon',
+  'status.error': 'La modification n’a pas été faite. Réessayez.',
+  'index.archived': {
+    one: 'Archivés ({count})',
+    many: 'Archivés ({count})',
+    other: 'Archivés ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -49,6 +49,7 @@ vi.mock('../../-server/day-notes', () => ({
   deleteDayNoteFn: mocks.write,
 }))
 vi.mock('../../-server/plan-transports', () => ({}))
+vi.mock('../use-day-routing', () => ({ useDayRouting: () => null }))
 vi.mock('../use-trip-weather', () => ({
   useTripWeather: () => ({ viewOf: () => null, unit: 'celsius' }),
 }))

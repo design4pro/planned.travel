@@ -566,6 +566,31 @@ const messages = {
   'providers.edit.critical': 'Allarme al (%)',
   'providers.edit.thresholds.hint':
     'Dove l’indicatore diventa ambra e rosso. L’avviso non può stare sopra l’allarme.',
+
+  'nav.workspaces': 'Spazi di lavoro senza membri',
+  'nav.workspaces.description': 'Non c’è più nessuno',
+  'workspaces.title': 'Spazi di lavoro senza membri',
+  'workspaces.description':
+    'Spazi di lavoro che non appartengono a nessuno, rimasti da account eliminati. I loro viaggi e file sono ancora archiviati.',
+  'workspaces.error.title': 'Impossibile caricare gli spazi di lavoro',
+  'workspaces.empty.title': 'Nessuno spazio di lavoro senza membri',
+  'workspaces.empty.body': 'Ogni spazio di lavoro ha almeno un membro.',
+  'workspaces.created': 'Creato il {date}',
+  'workspaces.subscription.none': 'Nessun abbonamento',
+  'workspaces.more': 'Mostra altri',
+  'workspaces.delete': 'Elimina',
+  'workspaces.delete.label': 'Elimina lo spazio di lavoro {id}',
+  'workspaces.delete.title':
+    'Eliminare definitivamente questo spazio di lavoro?',
+  'workspaces.delete.body':
+    'Lo spazio di lavoro {id} verrà eliminato definitivamente con i suoi viaggi e file. L’operazione non è reversibile e prima non viene esportato nulla.',
+  'workspaces.delete.confirm': 'Elimina definitivamente',
+  'workspaces.delete.id': 'Digita l’ID dello spazio di lavoro per confermare',
+  'workspaces.delete.ref': 'Riferimento della richiesta',
+  'workspaces.delete.ref.hint':
+    'Un numero di ticket o simile, massimo 280 caratteri. Niente nomi, indirizzi email o altri dati personali.',
+  'workspaces.delete.started':
+    'Eliminazione avviata. Lo spazio di lavoro uscirà da questo elenco al termine.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

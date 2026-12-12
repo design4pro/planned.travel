@@ -202,6 +202,12 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Zeit, Packliste und Buchungen durchzugehen.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} wird in {days} Tag gelöscht',
+    other: '{tripTitle} wird in {days} Tagen gelöscht',
+  },
+  'notification.trip.deletion_due.body':
+    'Die Reise liegt seit einem Jahr im Archiv. Stelle sie wieder her, um sie zu behalten.',
   'notification.trip.copied.title': '{tripTitle} ist fertig',
   'notification.trip.copied.body': {
     one: 'Übernommen: {days} Tag',
@@ -233,6 +239,9 @@ const messages = {
   'notification.list.assigned.title':
     '{actorName} hat dir einen Punkt zugewiesen',
   'notification.list.assigned.body': '{title} bei {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} bittet dich, {categoryName} zu packen',
+  'notification.list.category_assigned.body': 'In {listName} für {tripTitle}.',
   'notification.collab.message.title':
     '{actorName} hat bei {tripTitle} geschrieben',
   /**
@@ -614,6 +623,16 @@ const messages = {
   'newTrip.peopleContinue': 'Weiter',
   'newTrip.peopleRetry': 'Erneut versuchen',
   'newTrip.coverRetryOnly': 'Titelbild erneut versuchen',
+  'newTrip.peopleOpen': 'Personen öffnen',
+  'newTrip.createdBodyPeople':
+    'Sieh unter Personen nach, wer hinzugefügt wurde.',
+  'newTrip.peopleAdding': 'Personen werden hinzugefügt · {done} von {total}',
+  'newTrip.peopleAddingOne': 'Personen werden hinzugefügt',
+  'newTrip.peopleAddingStarted': {
+    one: '{count} Person wird hinzugefügt',
+    other: '{count} Personen werden hinzugefügt',
+  },
+  'newTrip.peopleAddingDone': 'Hinzufügen der Personen abgeschlossen',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Aktionen für {title}',

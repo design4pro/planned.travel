@@ -45,7 +45,9 @@ import {
   updateAssignment,
 } from '../itinerary'
 import {
+  JourneyOwnerError,
   addPhoto,
+  archiveJourney,
   attachPhotoToEntry,
   countEntriesByMood,
   createEntry,
@@ -67,6 +69,7 @@ import {
   listTripsWithoutJourney,
   listUnattachedPhotos,
   publishJourney,
+  restoreJourney,
   tallyMoods,
   unpublishJourney,
   updateEntry,
@@ -181,6 +184,9 @@ import {
   deleteLabel,
   getCollection,
   getCollectionBySlug,
+  listCollectionPins,
+  listCollectionPlaceCounts,
+  listCollectionPlacePage,
   listCollectionPlaces,
   listCollectionPlacesWithLabels,
   listCollections,
@@ -697,6 +703,54 @@ describe('member isolation', () => {
       ).toEqual([['quiet', 2]])
     })
 
+    it('refuses a member who can read a journal every change the owner alone may make', async () => {
+      const journey = await createJourney(alpha.scope, {
+        title: 'A weekend walk',
+      })
+
+      for (const attempt of [
+        () => updateJourney(stranger, journey.id, { title: 'Hijacked' }),
+        () =>
+          publishJourney(stranger, journey.id, 'a-token-long-enough-to-pass'),
+        () => unpublishJourney(stranger, journey.id),
+        () => archiveJourney(stranger, journey.id),
+        () => restoreJourney(stranger, journey.id),
+        () => deleteJourney(stranger, journey.id),
+      ]) {
+        expect(await captureError(attempt)).toBeInstanceOf(JourneyOwnerError)
+      }
+
+      expect(await getJourney(alpha.scope, journey.id)).toEqual(journey)
+    })
+
+    it('answers not-found on an orphaned journal to everyone but its owner', async () => {
+      const trip = await createTrip(stranger, { title: 'Porto' })
+      const journey = await createJourney(stranger, {
+        title: 'Porto, written up',
+        tripId: trip.id,
+      })
+      await deleteTrip(stranger, trip.id)
+      const orphan = await getJourney(stranger, journey.id)
+
+      for (const attempt of [
+        () => updateJourney(alpha.scope, journey.id, { title: 'Hijacked' }),
+        () =>
+          publishJourney(
+            alpha.scope,
+            journey.id,
+            'a-token-long-enough-to-pass',
+          ),
+        () => unpublishJourney(alpha.scope, journey.id),
+        () => archiveJourney(alpha.scope, journey.id),
+        () => restoreJourney(alpha.scope, journey.id),
+        () => deleteJourney(alpha.scope, journey.id),
+      ]) {
+        expect(await captureError(attempt)).toBeInstanceOf(NotFoundError)
+      }
+
+      expect(await getJourney(stranger, journey.id)).toEqual(orphan)
+    })
+
     it('refuses every journal write and id-keyed helper on the journey written about it (#521)', async () => {
       // The #456 readers ask the trip; these reach a journey, an entry or a photo by id, so each of
       // them has to ask too, or the id alone is enough to rewrite a story the caller cannot open.
@@ -726,6 +780,8 @@ describe('member isolation', () => {
         () =>
           publishJourney(stranger, journey.id, 'a-token-long-enough-to-pass'),
         () => unpublishJourney(stranger, journey.id),
+        () => archiveJourney(stranger, journey.id),
+        () => restoreJourney(stranger, journey.id),
         () => deleteJourney(stranger, journey.id),
         () =>
           createEntry(stranger, {
@@ -1425,6 +1481,8 @@ describe('member isolation', () => {
 
       for (const attempt of [
         () => updateJourney(reader, journeyId, { title: 'Hijacked' }),
+        () => archiveJourney(reader, journeyId),
+        () => restoreJourney(reader, journeyId),
         () => deleteJourney(reader, journeyId),
         () =>
           createEntry(reader, {
@@ -3572,6 +3630,9 @@ describe('collection audiences (#1132)', () => {
       [],
     )
     expect(await listLabels(scope, collection.id)).toEqual([])
+    expect((await listCollectionPlaceCounts(scope, collection.id)).total).toBe(
+      0,
+    )
     expect(await countCollectionPlacesByCountry(scope)).toEqual([])
   }
 
@@ -3584,6 +3645,14 @@ describe('collection audiences (#1132)', () => {
     const id = collection.id
     return [
       ['requireReadableCollection', () => requireReadableCollection(scope, id)],
+      [
+        'listCollectionPlacePage',
+        () => listCollectionPlacePage(scope, { collectionId: id }),
+      ],
+      [
+        'listCollectionPins',
+        () => listCollectionPins(scope, { collectionId: id }),
+      ],
       ['requireOwnedCollection', () => requireOwnedCollection(scope, id)],
       ['collectionDeleteSummary', () => collectionDeleteSummary(scope, id)],
       ['collectionSharingSummary', () => collectionSharingSummary(scope, id)],

@@ -751,6 +751,407 @@ const messages = {
   'taxonomy.colourInvalid': '请输入十六进制颜色，例如#3b82f6。',
   'taxonomy.categoryRemoved':
     '此分类已删除。请选择其他分类或将地点保持未分类。',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': '使用手册',
+  'help.eyebrow': '使用手册',
+  'help.title': '如何使用 planned.travel',
+  'help.description': '用简单的话说明各个页面如何配合。',
+  'help.search.label': '按标题查找文章',
+  'help.search.placeholder': '按标题搜索',
+  'help.search.count': { other: '{count} 篇文章' },
+  'help.search.clear': '清除搜索',
+  'help.empty.title': '没有匹配的内容',
+  'help.empty.body': '换个更短的词试试，或清除搜索查看全部文章。',
+  'help.contents': '目录',
+  'help.contents.label': '使用手册目录',
+  'help.next': '下一篇：{title}',
+  'help.anchor.copy': '复制“{section}”的链接',
+  'help.anchor.copied': '链接已复制',
+  'help.anchor.failed': '没能复制链接。地址栏现在指向这一节。',
+  'help.notFound.title': '这篇文章不存在',
+  'help.notFound.body': '链接可能已过期或输错了。使用手册里有最新的文章列表。',
+  'help.notFound.back': '返回使用手册',
+  'help.error': '使用手册没能加载',
+  'help.article.getting-started.title': '新手入门',
+  'help.article.getting-started.summary':
+    '你的工作区、第一次行程，以及各项功能在哪里。',
+  'help.article.getting-started.intro':
+    'planned.travel 把一次行程集中在一处：日程、预订、行李和开销。',
+  'help.article.getting-started.workspace.heading': '你的工作区和行程',
+  'help.article.getting-started.workspace.body':
+    '你规划的一切都放在工作区里，每个行程只属于一个工作区。新行程在更改可见范围之前，只有行程成员能看到。',
+  'help.article.getting-started.workspace.switch':
+    '你一次在一个工作区里操作。账号菜单列出了你加入的工作区，你可以在它们之间切换，或新建一个。',
+  'help.article.getting-started.trip.heading': '开始一次行程',
+  'help.article.getting-started.trip.open.title': '打开你的行程',
+  'help.article.getting-started.trip.open.detail':
+    '在导航中选择“我的行程”，再选择“全部行程”。如果你还没有行程，首个页面会引导你开始一个。',
+  'help.article.getting-started.trip.new.title': '选择“新建行程”',
+  'help.article.getting-started.trip.new.detail':
+    '给行程起个名字。只需要这一项：目的地、日期和预算货币都可以以后再填。',
+  'help.article.getting-started.trip.create.title': '创建行程',
+  'help.article.getting-started.trip.create.detail':
+    '选择“创建行程”。如果填了日期，系统会据此生成按天的规划。',
+  'help.article.getting-started.trip.undated.title': '还没定日期？',
+  'help.article.getting-started.trip.undated.body':
+    '没有日期的行程同样有按序号排列的天数，所以不必先预订任何东西就能开始规划。',
+  'help.article.getting-started.around.heading': '熟悉界面',
+  'help.article.getting-started.around.body':
+    '导航中始终有四个板块，宽屏时在顶部，手机上在底部：',
+  'help.article.getting-started.around.trips':
+    '我的行程：即将出发的行程，以及你正在规划的所有行程。',
+  'help.article.getting-started.around.vacay':
+    '休假：你外出的日子，与其他人的日子对照查看。',
+  'help.article.getting-started.around.atlas':
+    '世界地图：标出你去过的国家和地区。',
+  'help.article.getting-started.around.journey':
+    '旅行日志：根据你的行程生成的旅行记录。',
+  'help.article.getting-started.around.tabs':
+    '进入行程后，有这些标签页：规划、交通、预订、清单、花费、文件和协作。',
+  'help.article.getting-started.around.menu':
+    '点击头像打开账号菜单，里面有“设置”、“方案与账单”和这本使用手册。',
+  'help.article.getting-started.next.heading': '接下来看什么',
+  'help.article.getting-started.next.trips.label': '你的行程',
+  'help.article.getting-started.next.trips.description':
+    '查看所有行程，或开始一个新的。',
+  'help.article.getting-started.next.settings.label': '设置',
+  'help.article.getting-started.next.settings.description':
+    '你的个人资料、语言、外观和通知。',
+  'help.article.planning-a-trip-day-by-day.title': '按天规划行程',
+  'help.article.planning-a-trip-day-by-day.summary':
+    '添加地点，把它们排到某一天，并把备注和交通安排放在一起。',
+  'help.article.planning-a-trip-day-by-day.intro':
+    '行程的“规划”标签页按天展开整个行程，旁边是地图和你收集的地点面板。',
+  'help.article.planning-a-trip-day-by-day.days.heading': '日期与停留点',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    '每一天都有一个按你游览顺序排列的列表：停留点、备注和交通。停留点就是你排到某一天的地点。',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    '还没有日期的地点会留在“地点”面板中，直到你为它指定一天。',
+  'help.article.planning-a-trip-day-by-day.days.roles.title': '谁可以修改规划',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    '行程的所有者和编辑者可以修改。其他人只能查看，已归档的行程为只读。',
+  'help.article.planning-a-trip-day-by-day.add.heading': '添加地点',
+  'help.article.planning-a-trip-day-by-day.add.open.title': '选择“添加地点”',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    '随即打开新地点的表单。',
+  'help.article.planning-a-trip-day-by-day.add.name.title': '填写名称',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    '有名称就可以开始。位置可以稍后设置。',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    '选择日期，或暂不安排',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    '选了日期，它就成为当天的一个停留点。不选则留在“地点”面板中。',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    '如果想从地图开始，请打开“添加地点”旁边的菜单，选择“放到地图上”，然后点选位置。',
+  'help.article.planning-a-trip-day-by-day.move.heading': '在不同日期间移动',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    '拖动停留点或备注的手柄，即可调整顺序或移到另一天。停留点的菜单中还有“移到其他日期”和“移回未安排”。',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    '同一个地点在一天里只能出现一次，备注则必须属于某一天。',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    '当排序手柄获得焦点时：先拿起项目，用方向键移动，再按一次放下。按 Escape 可放回原处。',
+  'help.article.planning-a-trip-day-by-day.move.timed.title': '带时间的停留点',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    '如果新位置与项目上的时间冲突，会先征求你的确认。移动后该时间会被清除。',
+  'help.article.planning-a-trip-day-by-day.notes.heading': '备注',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    '对于不是地点的事项（例如提醒自己取票），请在某一天中选择“添加备注”。',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    '当天列表中显示备注的那一行文字。你还可以添加更详细的内容、时间和图标。',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    '当天的预订与交通',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    '选中某一天，即可一并查看当天的住宿、备注和预订。你也可以在那里添加住宿。',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    '在“交通”标签页中添加的行程段会显示在发生的当天。它所在的日期取决于它自身的日期，因此请在该标签页中修改。',
+  'help.article.getting-started.next.planning.label': '按天规划行程',
+  'help.article.getting-started.next.planning.description':
+    '添加地点、安排每天的顺序并记录备注。',
+  'help.article.money-and-who-owes-what.title': '钱款与谁欠谁',
+  'help.article.money-and-who-owes-what.summary':
+    '记录行程花费、进行分摊，并查看谁欠谁多少。',
+  'help.article.money-and-who-owes-what.intro':
+    '打开一个行程并选择“花费”。那里列出了行程的支出，以及每个人应付和应收的金额。',
+  'help.article.money-and-who-owes-what.expense.heading': '记录支出',
+  'help.article.money-and-who-owes-what.expense.add.title': '选择“添加支出”',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    '按钮位于“花费”标签页顶部。',
+  'help.article.money-and-who-owes-what.expense.what.title': '说明用途',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    '填写名称和金额。你还可以设置类别和日期，并添加备注。',
+  'help.article.money-and-who-owes-what.expense.payer.title': '选择付款人',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    '“付款人”默认为“还没有人”。选择实际付款的人，这样其他人就欠此人，然后选择“添加支出”。',
+  'help.article.money-and-who-owes-what.expense.change':
+    '可以在支出所在行进行编辑或删除。删除后无法撤销。',
+  'help.article.money-and-who-owes-what.split.heading': '分摊',
+  'help.article.money-and-who-owes-what.split.body':
+    '新支出默认由行程中的所有人平均分摊。取消勾选与此无关的人，或选择其他分摊方式。',
+  'help.article.money-and-who-owes-what.split.equal':
+    '平均：所有参与者支付相同金额。',
+  'help.article.money-and-who-owes-what.split.exact':
+    '指定金额：输入每个人应付的金额，总和必须等于总额。',
+  'help.article.money-and-who-owes-what.split.shares':
+    '份额：按权重分摊，例如情侣算 2 份，其他人各算 1 份。',
+  'help.article.money-and-who-owes-what.split.percent':
+    '百分比：为每个人指定百分比，总和必须为 100。',
+  'help.article.money-and-who-owes-what.currency.heading': '货币',
+  'help.article.money-and-who-owes-what.currency.budget':
+    '每个行程都有一种预算货币，在创建行程时选定。合计和余额都以该货币显示。',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    '如果用其他货币付款，请在支出中选择该货币，并按账单填写折合成预算货币的金额。两个金额都会保存，两者之间的汇率不会随市场汇率变动。如果行程中已有该货币的汇率，表单会建议一个可修改的金额。',
+  'help.article.money-and-who-owes-what.currency.display':
+    '“显示货币”会以你选择的货币额外显示一个约数，仅你可见。没有汇率记录的金额会标为“未换算”。',
+  'help.article.money-and-who-owes-what.currency.rebase.title': '更改预算货币',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    '只有行程所有者可以在“花费”标签页中更改。所有者确认一个汇率后，合计和余额按该汇率换算。',
+  'help.article.money-and-who-owes-what.settle.heading': '结清账目',
+  'help.article.money-and-who-owes-what.settle.body':
+    '“结算”会建议谁应付给谁，让大家两清。“余额”显示每个人的状况。',
+  'help.article.money-and-who-owes-what.settle.record':
+    '有人付款后，选择建议旁的“结算”，核对信息并记录付款。其他付款请选择“添加付款”。',
+  'help.article.money-and-who-owes-what.settle.fix':
+    '付款记录无法编辑。如有错误，请删除后重新记录。',
+  'help.article.money-and-who-owes-what.settle.money.title': '不会转移资金',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    '记录付款只会更新余额。钱需要你自己支付，例如银行转账或现金。',
+  'help.article.money-and-who-owes-what.roles.heading': '谁可以修改花费',
+  'help.article.money-and-who-owes-what.roles.write':
+    '行程的所有者和编辑者可以添加、编辑和删除支出，并记录付款。',
+  'help.article.money-and-who-owes-what.roles.read':
+    '查看者，以及能看到行程但未加入的工作区成员，只能查看花费，不能修改。已归档的行程在恢复之前任何人都无法修改。',
+  'help.article.getting-started.next.money.label': '钱款与谁欠谁',
+  'help.article.getting-started.next.money.description':
+    '记录花费、分摊并结清。',
+  'help.article.packing-lists.title': '行李清单',
+  'help.article.packing-lists.summary':
+    '创建行李清单和待办清单，勾选完成项，并复制行程。',
+  'help.article.packing-lists.intro':
+    '打开一个行程并选择“清单”。行程的行李清单和待办事项都在那里。',
+  'help.article.packing-lists.packs.heading': '行李与待办',
+  'help.article.packing-lists.packs.add.title': '选择“新建清单”',
+  'help.article.packing-lists.packs.add.detail': '按钮位于“清单”标签页顶部。',
+  'help.article.packing-lists.packs.shape.title': '说明清单的用途',
+  'help.article.packing-lists.packs.shape.detail':
+    '给清单命名并选择种类：“收拾行李”“待办”“采买”或“证件”。在“归属”处保留“同行的所有人”，或选择某一个人。',
+  'help.article.packing-lists.packs.items.title': '添加内容',
+  'help.article.packing-lists.packs.items.detail':
+    '在清单下方的输入框中输入一项，然后按 Enter。输入框旁的按钮会打开完整表单，可以设置重量、分组或负责人。',
+  'help.article.packing-lists.packs.groups':
+    '选择“添加分组”，可以把物品归到“衣物”等标题下。空的行李清单还提供“添加入门套装”，里面是常用物品。',
+  'help.article.packing-lists.packs.templates':
+    '要再次使用某个清单，在它的菜单中选择“另存为模板”。工作区里的所有人都能看到该模板，“从模板”可以据此为行程添加新清单。',
+  'help.article.packing-lists.packs.roles.title': '谁可以修改清单',
+  'help.article.packing-lists.packs.roles.body':
+    '行程的所有者和编辑者可以修改清单。其他能看到行程的人只能查看。已归档的行程在恢复之前任何人都无法修改。',
+  'help.article.packing-lists.ticking.heading': '勾选完成项',
+  'help.article.packing-lists.ticking.body':
+    '物品装好或事情办完后，勾选旁边的方框。打开清单的每个人看到的勾选都相同，进度条也随之前进。',
+  'help.article.packing-lists.ticking.filters':
+    '“还没做完”和“完成”按是否勾选来筛选项目。“共享”显示面向所有同行者的清单，“我的”显示属于你的清单。',
+  'help.article.packing-lists.ticking.all':
+    '清单菜单中有“全部勾上”“全部取消勾选”和“为下一趟出行重置”，重置会保留项目并清除勾选。',
+  'help.article.packing-lists.copy.heading': '复制行程',
+  'help.article.packing-lists.copy.body':
+    '在“我的行程”中打开某个行程的菜单并选择“复制”。给副本命名，设置日期或选择“不带日期复制”，然后选择“复制行程”。能看到行程的人都可以复制，副本归复制者所有。',
+  'help.article.packing-lists.copy.carries':
+    '日期、地点、笔记和清单都会带过去，但待办清单除外。复制出的清单没有任何勾选，也没有指派给任何人。',
+  'help.article.packing-lists.copy.stays.title': '不会复制的内容',
+  'help.article.packing-lists.copy.stays.body':
+    '预订、交通、住宿、支出、文件以及行程中的成员都不会复制。',
+  'help.article.getting-started.next.packing.label': '行李清单',
+  'help.article.getting-started.next.packing.description':
+    '收拾行李、勾选完成项并复制行程。',
+  'help.article.sharing-a-trip.title': '共享旅行',
+  'help.article.sharing-a-trip.summary':
+    '把成员加入旅行，决定他们能做什么，以及谁能看到这次旅行。',
+  'help.article.sharing-a-trip.intro':
+    '点击旅行顶部的“共享”会打开“成员”页面，那里会显示谁在这次旅行中、谁能找到它。',
+  'help.article.sharing-a-trip.members.heading': '旅行成员及其角色',
+  'help.article.sharing-a-trip.members.body':
+    '旅行成员是拥有账户并加入了这次旅行的人。每位成员有一个角色。',
+  'help.article.sharing-a-trip.members.owner':
+    '所有者：能做编辑者能做的一切，还可以修改旅行详情、归档或删除旅行，并管理成员。',
+  'help.article.sharing-a-trip.members.editor':
+    '编辑者：可以修改行程和费用，并参与旅行的对话、笔记和投票。',
+  'help.article.sharing-a-trip.members.viewer':
+    '查看者：可以阅读旅行，包括费用和对话，但不能做任何修改。',
+  'help.article.sharing-a-trip.members.add':
+    '要添加成员，所有者在“添加成员”中找到工作区里的人，在“加入身份”中选择角色，然后点击“添加到旅行”。',
+  'help.article.sharing-a-trip.members.change':
+    '所有者可以更改成员的角色，或将其从列表中移除。一次旅行可以有多位所有者。',
+  'help.article.sharing-a-trip.members.link':
+    '所有者还可以创建邀请链接。工作区里的人打开链接后可以作为查看者或编辑者加入，但不能作为所有者加入。更换或关闭链接后，之前发出的链接都会失效。',
+  'help.article.sharing-a-trip.members.workspace.title': '工作区以外的人',
+  'help.article.sharing-a-trip.members.workspace.body':
+    '只有工作区里的人才能成为旅行成员。新成员需要先由工作区的所有者或管理员在“设置”中邀请。',
+  'help.article.sharing-a-trip.guests.heading': '访客',
+  'help.article.sharing-a-trip.guests.body':
+    '访客是与你同行但没有账户的人。访客只是一个名字：无法登录，也不会收到通知。',
+  'help.article.sharing-a-trip.guests.add':
+    '要添加访客，所有者在“与你同行”下输入名字，然后点击“添加访客”。同一次旅行中的访客不能重名，最多可添加 50 位访客。',
+  'help.article.sharing-a-trip.guests.manage':
+    '所有者可以重命名或移除访客。如果这个人之后作为成员加入，所有者可以把访客合并到该成员。此操作无法撤销。',
+  'help.article.sharing-a-trip.visibility.heading': '谁能看到旅行',
+  'help.article.sharing-a-trip.visibility.private':
+    '新旅行是私密的：只有成员能看到。',
+  'help.article.sharing-a-trip.visibility.workspace':
+    '所有者可以在“谁能找到这次旅行”中打开“对工作区里的所有人可见”。之后工作区里的所有人都能打开并阅读这次旅行，但只有所有者和编辑者能修改行程。',
+  'help.article.sharing-a-trip.leaving.heading': '退出旅行',
+  'help.article.sharing-a-trip.leaving.body':
+    '任何成员都可以退出：在“成员”页面，点击你名字旁的“退出这次旅行”并确认。',
+  'help.article.sharing-a-trip.leaving.private':
+    '你添加的内容会保留在旅行中。除非有人重新添加你，否则你无法再打开私密旅行。如果旅行对工作区可见，你仍然可以阅读。',
+  'help.article.sharing-a-trip.leaving.costs':
+    '退出不会抹掉你在费用中的部分：你的分摊会保留，尚未结清的款项仍计入余额。',
+  'help.article.sharing-a-trip.leaving.owner.title': '最后一位所有者',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    '旅行始终至少保留一位所有者。如果只有你一位，请先让其他人成为所有者。',
+  'help.article.getting-started.next.sharing.label': '共享旅行',
+  'help.article.getting-started.next.sharing.description':
+    '添加成员、分配角色，并决定谁能看到旅行。',
+  'help.article.your-account-and-security.title': '你的账号与安全',
+  'help.article.your-account-and-security.summary':
+    '个人资料、外观与通知、登录以及你的工作区。',
+  'help.article.your-account-and-security.intro':
+    '账号菜单中的“设置”汇集了账号和工作区的各项设置。',
+  'help.article.your-account-and-security.profile.heading': '你的个人资料',
+  'help.article.your-account-and-security.profile.body':
+    '“个人资料”显示你的姓名、邮箱地址以及你在工作区中的角色。姓名和邮箱来自你用于登录的账号。',
+  'help.article.your-account-and-security.profile.regional':
+    '在“日期、金额和单位”中，你可以自行选择时区、货币、日期格式、每周第一天和距离单位。保持默认的项目会跟随工作区。点击“保存更改”保存你的选择。',
+  'help.article.your-account-and-security.preferences.heading':
+    '语言、外观与通知',
+  'help.article.your-account-and-security.preferences.language':
+    '在“语言”中选择你阅读本产品所用的语言。该选择只对你生效，适用于你登录的每台设备。选择“跟随工作区”即可恢复为工作区的语言。',
+  'help.article.your-account-and-security.preferences.appearance':
+    '在“外观”中你可以：',
+  'help.article.your-account-and-security.preferences.theme':
+    '选择“浅色”“深色”或“系统”主题。“系统”跟随你的设备。',
+  'help.article.your-account-and-security.preferences.layout':
+    '开启“宽屏布局”以使用应用的全部宽度。此设置仅保存在当前浏览器中。',
+  'help.article.your-account-and-security.preferences.motion':
+    '开启“减少动效”以减弱动画。',
+  'help.article.your-account-and-security.preferences.map':
+    '在“地图样式”中为规划器和地图册选择地图。',
+  'help.article.your-account-and-security.preferences.codes':
+    '开启“在我需要之前隐藏确认码”，让预订和交通的确认码在你点击或轻触之前保持隐藏。',
+  'help.article.your-account-and-security.preferences.notifications':
+    '在“通知”中，每类事件都有各自的开关，包括“应用内”和“邮件”。它们只对你生效：关闭某个开关改变的是你收到的提醒，而不是发生的事情。',
+  'help.article.your-account-and-security.security.heading': '登录与安全',
+  'help.article.your-account-and-security.security.body':
+    '“安全”显示你的邮箱是否已验证，以及你的登录方式。',
+  'help.article.your-account-and-security.security.password':
+    '要设置新密码，请选择“更改密码”，再选择“申请新链接”。你会收到一封邮件，其中的链接只能使用一次，一小时后失效。',
+  'help.article.your-account-and-security.security.two-factor':
+    '“两步验证”会在你用邮箱和密码登录时要求输入身份验证器应用中的验证码。点击“开启”，确认密码，把设置密钥添加到应用中，然后输入它显示的验证码。',
+  'help.article.your-account-and-security.security.passkeys':
+    '在“管理通行密钥”中可以添加、重命名和移除通行密钥，用它可以通过指纹、面容或安全密钥登录。',
+  'help.article.your-account-and-security.security.backup.title':
+    '保存好备用码',
+  'help.article.your-account-and-security.security.backup.body':
+    '开启两步验证时，你会得到备用码，且仅在当时显示。当你无法使用身份验证器应用时，每个备用码可用一次。',
+  'help.article.your-account-and-security.security.sessions':
+    '“退出登录”会结束当前浏览器中的会话，其他设备保持登录。要结束它们，请在提供该选项时选择“退出其他设备”。',
+  'help.article.your-account-and-security.workspace.heading': '你的工作区',
+  'help.article.your-account-and-security.workspace.body':
+    '每个工作区都有自己的旅行、地点和成员。如果你属于多个工作区，可在账号菜单中切换。',
+  'help.article.your-account-and-security.workspace.settings':
+    '“设置”中的“工作区”显示成员及其角色、已用席位和待处理的邀请。在“共享的默认值”中，工作区的所有者或管理员设置成员起始使用的货币、语言、时区、日期格式、每周第一天和距离单位。',
+  'help.article.your-account-and-security.workspace.invite':
+    '要邀请他人，所有者或管理员在账号菜单中打开“管理”，再打开“成员”。',
+  'help.article.your-account-and-security.workspace.leave':
+    '要退出，请在成员列表中点击你姓名旁的“退出工作区”并确认。你将无法再访问该工作区。你的账号会保留，工作区的旅行和费用记录也会保留。',
+  'help.article.your-account-and-security.workspace.owner.title':
+    '最后一位所有者',
+  'help.article.your-account-and-security.workspace.owner.body':
+    '工作区始终至少保留一位所有者。如果只有你一位，你无法退出。',
+  'help.article.getting-started.next.account.label': '你的账号与安全',
+  'help.article.getting-started.next.account.description':
+    '设置语言和主题，管理登录方式，查看你的工作区。',
+  'help.article.keyboard-shortcuts.title': '键盘快捷键',
+  'help.article.keyboard-shortcuts.summary':
+    '在对话中输入、在规划器里移动条目、使用地图及其列表时可用的按键。',
+  'help.article.keyboard-shortcuts.intro':
+    '这些就是产品的全部键盘快捷键。没有哪个在所有地方都有效：每个只在所描述的位置起作用。',
+  'help.article.keyboard-shortcuts.conv.heading': '在对话中输入',
+  'help.article.keyboard-shortcuts.conv.body':
+    '在有鼠标或触控板的设备上，位于对话的消息框中时：',
+  'help.article.keyboard-shortcuts.conv.send': '发送消息。',
+  'help.article.keyboard-shortcuts.conv.line': '换行。',
+  'help.article.keyboard-shortcuts.conv.cancel': '在编辑消息或回复消息时取消。',
+  'help.article.keyboard-shortcuts.conv.touch':
+    '在触摸屏上，Enter 会换行。请使用发送按钮发送。',
+  'help.article.keyboard-shortcuts.planner.heading': '在规划器里移动条目',
+  'help.article.keyboard-shortcuts.planner.body':
+    '某一天的每个停留点、备注和交通都有一个排序手柄。当手柄获得焦点时：',
+  'help.article.keyboard-shortcuts.planner.lift':
+    '拿起条目，并在拿着时把它放到它所在的那一天。Enter 的作用相同。',
+  'help.article.keyboard-shortcuts.planner.move':
+    '在行程中上下移动，或在各天之间移动所拿的条目。',
+  'help.article.keyboard-shortcuts.planner.putback': '把所拿的条目放回原处。',
+  'help.article.keyboard-shortcuts.planner.escape':
+    '没有拿着任何东西时，先停止在地图上放置图钉，再清除选择。',
+  'help.article.keyboard-shortcuts.map.heading': '地图及其列表',
+  'help.article.keyboard-shortcuts.map.list':
+    '在地图集中，国家列表只占一个 Tab 停靠位。当列表中的某个国家获得焦点时：',
+  'help.article.keyboard-shortcuts.map.arrows':
+    '在列表中上下移动，每次一个国家。',
+  'help.article.keyboard-shortcuts.map.page':
+    '向上移动五个国家。Page Down 向下移动五个。',
+  'help.article.keyboard-shortcuts.map.home':
+    '前往第一个国家。End 前往最后一个。',
+  'help.article.keyboard-shortcuts.map.type':
+    '输入国家名称的开头即可跳转到该国家。',
+  'help.article.keyboard-shortcuts.map.bars':
+    '地图上方的类别筛选和地图的控件都是工具栏。当其中某个按钮获得焦点时：',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    '在按钮之间移动：沿着筛选栏，或在控件中上下移动。',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    '前往第一个按钮。End 前往最后一个。',
+  'help.article.getting-started.next.shortcuts.label': '键盘快捷键',
+  'help.article.getting-started.next.shortcuts.description':
+    '了解哪些按键可以替你输入、移动和浏览。',
+  'help.article.plans-and-billing.title': '套餐与账单',
+  'help.article.plans-and-billing.summary':
+    '查看工作区的套餐和限额，更换套餐，并管理付款。',
+  'help.article.plans-and-billing.intro':
+    '套餐属于工作区，而不是个人。这些都在“设置”里的“账单”页面。',
+  'help.article.plans-and-billing.read.heading': '查看套餐及其限额',
+  'help.article.plans-and-billing.read.body':
+    '页面顶部写明当前套餐，以及它是续订还是到期。下方的用量显示工作区已用掉每项限额的多少：成员、行程、存储空间和地点。',
+  'help.article.plans-and-billing.read.live':
+    '用量是实时统计的，并遵循当前生效的套餐。额度用完时，以及套餐没有限额时，计量条都会说明。',
+  'help.article.plans-and-billing.read.role.title': '只有所有者和管理员能更改',
+  'help.article.plans-and-billing.read.role.body':
+    '如果你是工作区成员，可以查看“账单”页面，但不能更改。',
+  'help.article.plans-and-billing.change.heading': '更换套餐',
+  'help.article.plans-and-billing.change.interval.title': '选择按月或按年',
+  'help.article.plans-and-billing.change.interval.detail':
+    '使用套餐上方的“计费周期”开关。',
+  'help.article.plans-and-billing.change.members.title': '设置成员数',
+  'help.article.plans-and-billing.change.members.detail':
+    '按成员计费的套餐要先选成员数，不能少于工作区里已有的人数。',
+  'help.article.plans-and-billing.change.choose.title': '选择套餐',
+  'help.article.plans-and-billing.change.choose.detail':
+    '点击你想要的套餐上的按钮。视更改而定，你会前往 Polar 付款，或者更改直接生效并回到这里。',
+  'help.article.plans-and-billing.change.confirm':
+    '随后页面会确认新套餐，或说明更改已安排及生效日期。如果仍在等待，请使用“刷新”。',
+  'help.article.plans-and-billing.change.code':
+    '有优惠码？打开套餐上方的“有促销码吗？”并输入。它从下次续订起生效。',
+  'help.article.plans-and-billing.pay.heading': '管理付款',
+  'help.article.plans-and-billing.pay.body':
+    '“管理账单”会打开我们的支付服务商 Polar 的账单门户。银行卡、账单地址和收据都在那里管理，取消订阅也是。',
+  'help.article.plans-and-billing.pay.none':
+    '工作区选择付费套餐之前没有账单档案，“管理账单”处于关闭状态。选择付费套餐后会创建档案。',
+  'help.article.plans-and-billing.pay.orders':
+    '页面更下方的“订单”按从新到旧列出工作区的订单。',
+  'help.article.plans-and-billing.pay.failed':
+    '如果上一次付款没有成功，顶部的套餐区块会说明。请在门户里更新银行卡。',
+  'help.article.getting-started.next.billing.label': '套餐与账单',
+  'help.article.getting-started.next.billing.description':
+    '查看套餐和限额，更换套餐，并管理付款。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -24,8 +24,8 @@ vi.mock('#/components/modules/files', () => ({
 vi.mock('#/components/modules/files/places-panel', () => ({
   PlacesPanel: () => <div>Places</div>,
 }))
-vi.mock('#/components/ui', () => ({
-  Button: container,
+vi.mock('#/components/ui', async () => ({
+  Button: (await import('#/components/ui/button')).Button,
   Card: container,
   Progress: () => null,
   StatCard: ({
@@ -135,6 +135,38 @@ it.each([false, true])(
         canWrite ? 'Writable attachments' : 'Read-only attachments',
       ),
     ).toBeTruthy()
+  },
+)
+
+it.each([false, true])(
+  'draws Go to exports as a compact pill header action, writer: %s',
+  (canWrite) => {
+    vi.spyOn(Route, 'useLoaderData').mockReturnValue({
+      canWrite,
+      archived: false,
+      files: [],
+      tripBytes: 0,
+      workspaceBytes: 0,
+      limitBytes: 1,
+      byKind: [],
+      people: [],
+      hasDates: false,
+      hasPlaces: false,
+    })
+    vi.spyOn(Route, 'useParams').mockReturnValue({ tripId: 'trip-1' })
+    vi.spyOn(Route, 'useSearch').mockReturnValue({ export: undefined })
+    const Component = Route.options.component as ComponentType
+    render(
+      <I18nProvider locale="en" messages={EN}>
+        <Component />
+      </I18nProvider>,
+    )
+    const button = screen.getByRole('button', { name: 'Go to exports' })
+    expect(button.classList.contains('h-8')).toBe(true)
+    expect(button.classList.contains('rounded-full')).toBe(true)
+    const icon = button.querySelector('svg')
+    expect(icon?.classList.contains('lucide-file-down')).toBe(true)
+    expect(icon?.getAttribute('aria-hidden')).toBe('true')
   },
 )
 

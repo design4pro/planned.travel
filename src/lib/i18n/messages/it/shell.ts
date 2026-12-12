@@ -195,6 +195,13 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'È il momento di rivedere la lista dei bagagli e le prenotazioni.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} verrà eliminato tra {days} giorno',
+    many: '{tripTitle} verrà eliminato tra {days} giorni',
+    other: '{tripTitle} verrà eliminato tra {days} giorni',
+  },
+  'notification.trip.deletion_due.body':
+    'È in archivio da un anno. Ripristina il viaggio per conservarlo.',
   'notification.trip.copied.title': '{tripTitle} è pronto',
   'notification.trip.copied.body': {
     one: 'Copiato {days} giorno',
@@ -227,6 +234,9 @@ const messages = {
   'notification.expense.settled.body': 'Il saldo di {tripTitle} è pagato.',
   'notification.list.assigned.title': '{actorName} ti ha assegnato una voce',
   'notification.list.assigned.body': '{title}, su {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} ti ha chiesto di preparare {categoryName}',
+  'notification.list.category_assigned.body': 'In {listName} per {tripTitle}.',
   'notification.collab.message.title': '{actorName} ha scritto in {tripTitle}',
   'notification.collab.message.body': '«{preview}»',
   'notification.collab.poll.title': 'C’è un sondaggio aperto su {tripTitle}',
@@ -623,6 +633,17 @@ const messages = {
   'newTrip.peopleContinue': 'Continua',
   'newTrip.peopleRetry': 'Riprova',
   'newTrip.coverRetryOnly': 'Riprova la copertina',
+  'newTrip.peopleOpen': 'Apri Persone',
+  'newTrip.createdBodyPeople':
+    'Controlla nella schermata Persone chi è stato aggiunto.',
+  'newTrip.peopleAdding': 'Aggiunta delle persone · {done} di {total}',
+  'newTrip.peopleAddingOne': 'Aggiunta delle persone',
+  'newTrip.peopleAddingStarted': {
+    one: 'Aggiunta di {count} persona',
+    many: 'Aggiunta di {count} di persone',
+    other: 'Aggiunta di {count} persone',
+  },
+  'newTrip.peopleAddingDone': 'Aggiunta delle persone completata',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Azioni per {title}',

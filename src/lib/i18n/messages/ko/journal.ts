@@ -80,6 +80,18 @@ const messages = {
   'authors.count': {
     other: '{authors}명',
   },
+  'actions.trigger': '{title} 작업',
+  'actions.archive': '보관',
+  'actions.archiveHint':
+    '따로 치워 둡니다. 요금제의 여행 한도에는 계속 포함됩니다.',
+  'actions.restore': '복원',
+  'status.archived': '보관했습니다',
+  'status.archivedBody': '요금제의 여행 한도에는 계속 포함됩니다.',
+  'status.restored': '초안으로 복원했습니다',
+  'status.error': '변경하지 못했습니다. 다시 시도하세요.',
+  'index.archived': {
+    other: '보관됨({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

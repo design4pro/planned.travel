@@ -957,15 +957,17 @@ is looking rather than in a consumer they cannot see.
   statement, before the insert and before any child row, copying `createTrip`'s call at
   `src/server/repos/trips.ts:315`. Usage is a live `COUNT(*)`, never `usage_records`. Since #810 that
   count leaves out a stranded trip, one nobody remaining in the workspace can read (GLOSSARY.md). Since #813 it
-  also leaves out archived trips (`isArchived = true`), which are capped separately at 10 per account. The metric is a
+  also leaves out archived trips (`isArchived = true`), which are capped separately at 10 per account and deleted 12 months after archiving, behind a
+  30-day notice (ADR 0055). The metric is a
   catalogue metric resolved by `resolveLimits()` in `src/server/billing/limits.ts:227` and is
   deliberately absent from `PLAN_QUOTAS`; nothing is added to either.
 - **`places`.** A copy also duplicates the source's place inventory, which is metered. `startTripCopy`
   reads the source's place count — one indexed `COUNT(*)` through `placesRepository.count`, because
   `places` leads `places_org_trip_idx` with `organization_id` — and calls
-  `assertQuota(scope, 'places', <live tenant count> + <source count>)` **before** it inserts the trip
-  row. The projection is the point: asserting the current usage alone would admit a copy that crosses
-  the ceiling on its four-hundredth row, inside a consumer, hours after the reader was told it worked.
+  `assertSavedPlaceQuota(scope, <source count>)` (`src/server/repos/saved-places.ts`, which counts
+  places in trips and in collections together) **before** it inserts the trip row. The projection is
+  the point: asserting the current usage alone would admit a copy that crosses the ceiling on its
+  four-hundredth row, inside a consumer, hours after the reader was told it worked.
   `places` is a `PLAN_QUOTAS` metric (`src/server/db/types.ts:43`) already resolved for `createPlace`
   (`src/server/repos/places.ts:269`).
 - **The handler asserts again, and the second assertion is not redundant.** Between the enqueue and
@@ -1318,8 +1320,8 @@ other. `src/routes/_app/trips/$tripId/-ui/plan-actions.tsx` is absent for a diff
 editor is a new dialog, not a variant of the place dialog, and adding a fifth dialog to an 831-line
 module to save a file is how that module got to 831 lines.
 
-`src/lib/markdown/**` is new in this stage and claimed by no stage of any plan. Four other rows want
-the same renderer — `EXT-04`, `COL-07`, `ADD-08` and `DOC-06` — and every one of them **imports** this
+`src/lib/markdown/**` is new in this stage and claimed by no stage of any plan. Three other rows want
+the same renderer — `COL-07`, `ADD-08` and `DOC-06` — and every one of them **imports** this
 module. A second implementation of it, in any plan, is a defect and not a convenience; that is entry 5
 of `11-S2`'s register speaking, not this stage.
 
@@ -1684,7 +1686,7 @@ no HTML sanitiser** — the runtime dependencies are `@dnd-kit/*`, `@tanstack/*`
 - **Verdict, `docs/SPEC.md` §3:** stop and report, do not install. No package is added, and neither
   `package.json` nor `pnpm-lock.yaml` is edited by this stage or by any other in this file.
 - **Disposition: hand-roll a restricted subset.** This is entry 5 of the register in
-  `11-boundaries-and-blockers.md` (`11-S2`), which lists `TRP-09` first among the five rows it blocks
+  `11-boundaries-and-blockers.md` (`11-S2`), which lists `TRP-09` first among the four rows it blocks
   and assigns the implementation to "the earliest wave-1 stage that needs it". That is this stage, so
   the subset is **built here**, not deferred: `src/lib/markdown/parse.ts` and
   `src/lib/markdown/render.tsx`, specified in full under **UI** and tested under **Verification**.
@@ -1700,7 +1702,7 @@ no HTML sanitiser** — the runtime dependencies are `@dnd-kit/*`, `@tanstack/*`
   stage does not add images, reference links, footnotes, autolink literals, nested block quotes or
   raw HTML, and a later stage that wants one of them argues it against the register rather than
   against this file.
-- **Reuse, not re-implementation.** `EXT-04`, `COL-07`, `ADD-08` and `DOC-06` import this module. The
+- **Reuse, not re-implementation.** `COL-07`, `ADD-08` and `DOC-06` import this module. The
   register is explicit that a second implementation is a defect, and the export surface is kept
   deliberately small — `parse`, `Markdown`, and the node types — so that consuming it is easier than
   writing another one.

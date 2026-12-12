@@ -79,6 +79,18 @@ const messages = {
   'authors.count': {
     other: '{authors}人',
   },
+  'actions.trigger': '「{title}」の操作',
+  'actions.archive': 'アーカイブ',
+  'actions.archiveHint':
+    'しまっておきます。プランの旅の上限には引き続き数えられます。',
+  'actions.restore': '復元',
+  'status.archived': 'アーカイブしました',
+  'status.archivedBody': 'プランの旅の上限には引き続き数えられます。',
+  'status.restored': '下書きとして復元しました',
+  'status.error': '変更できませんでした。もう一度お試しください。',
+  'index.archived': {
+    other: 'アーカイブ済み（{count}）',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

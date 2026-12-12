@@ -9,9 +9,9 @@
  * Presentation only, and deliberately: these three are the console's shared vocabulary — the role
  * scale, the account cell and the device description — and none of them fetches anything. The
  * controls that *act* on an account live in `src/routes/_app/console/-ui/`, beside the route-local
- * server functions they call, which is the same seam `src/routes/_app/-ui/create-dialogs.tsx`
- * already sits on. A component directory reaching into a route's `-server/` folder would invert the
- * layering; a route's own `-ui/` folder is where that import belongs.
+ * server functions they call. A component directory reaching into a route's `-server/` folder would
+ * invert the layering: a route's own `-ui/` folder is where that import belongs, and a shared
+ * component such as `components/journey/new-journey-dialog.tsx` takes the call as a prop instead.
  */
 
 export * from './account-identity'

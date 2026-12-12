@@ -20,6 +20,7 @@ export function createWorkspaceDeletionScope(
     (row.initiator === 'owner' && row.requestedBy === null)
   )
     throw new WorkspaceDeletionAuthorityLostError()
+  const operator = row.requestRef != null
   return {
     scope: createScope(db, {
       organizationId: row.organizationId,
@@ -33,9 +34,12 @@ export function createWorkspaceDeletionScope(
       token,
       requestedBy: row.requestedBy,
       initiator: row.initiator,
+      operator,
       now: now.getTime(),
     } satisfies WorkspaceDeletionAuthority,
     departingUserId:
-      row.initiator === 'owner' ? (row.requestedBy ?? undefined) : undefined,
+      row.initiator === 'owner' && !operator
+        ? (row.requestedBy ?? undefined)
+        : undefined,
   }
 }

@@ -559,6 +559,32 @@ const messages = {
   'providers.edit.critical': 'Тревога при (%)',
   'providers.edit.thresholds.hint':
     'Где индикатор становится жёлтым и красным. Предупреждение не должно быть выше тревоги.',
+
+  'nav.workspaces': 'Пространства без участников',
+  'nav.workspaces.description': 'В них никого не осталось',
+  'workspaces.title': 'Рабочие пространства без участников',
+  'workspaces.description':
+    'Рабочие пространства, в которых никого нет: они остались после удалённых аккаунтов. Их поездки и файлы всё ещё хранятся.',
+  'workspaces.error.title': 'Не удалось загрузить рабочие пространства',
+  'workspaces.empty.title': 'Нет рабочих пространств без участников',
+  'workspaces.empty.body':
+    'В каждом рабочем пространстве есть хотя бы один участник.',
+  'workspaces.created': 'Создано {date}',
+  'workspaces.subscription.none': 'Без подписки',
+  'workspaces.more': 'Показать ещё',
+  'workspaces.delete': 'Удалить',
+  'workspaces.delete.label': 'Удалить рабочее пространство {id}',
+  'workspaces.delete.title': 'Удалить это рабочее пространство навсегда?',
+  'workspaces.delete.body':
+    'Рабочее пространство {id} будет навсегда удалено вместе с поездками и файлами. Это нельзя отменить, и ничего не экспортируется заранее.',
+  'workspaces.delete.confirm': 'Удалить навсегда',
+  'workspaces.delete.id':
+    'Введите идентификатор рабочего пространства для подтверждения',
+  'workspaces.delete.ref': 'Номер обращения',
+  'workspaces.delete.ref.hint':
+    'Номер заявки или похожее обозначение, не более 280 символов. Без имён, адресов электронной почты и других персональных данных.',
+  'workspaces.delete.started':
+    'Удаление началось. Пространство исчезнет из списка, когда оно завершится.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

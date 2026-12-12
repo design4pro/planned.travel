@@ -858,6 +858,430 @@ const messages = {
   'taxonomy.colourInvalid': '#3b82f6のような16進数の色を入力してください。',
   'taxonomy.categoryRemoved':
     'このカテゴリは削除されました。別のカテゴリを選ぶか、場所を未分類のままにしてください。',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'ハンドブック',
+  'help.eyebrow': 'ハンドブック',
+  'help.title': 'planned.travelの使い方',
+  'help.description': '各画面のつながりを、わかりやすい言葉で説明します。',
+  'help.search.label': 'タイトルで記事を探す',
+  'help.search.placeholder': 'タイトルで検索',
+  'help.search.count': {
+    other: '{count}件の記事',
+  },
+  'help.search.clear': '検索をクリア',
+  'help.empty.title': '一致する記事はありません',
+  'help.empty.body':
+    '短い言葉で試すか、検索をクリアしてすべての記事を表示してください。',
+  'help.contents': '目次',
+  'help.contents.label': 'ハンドブックの目次',
+  'help.next': '次へ: {title}',
+  'help.anchor.copy': '「{section}」へのリンクをコピー',
+  'help.anchor.copied': 'リンクをコピーしました',
+  'help.anchor.failed':
+    'リンクをコピーできませんでした。アドレスバーはこのセクションを指すようになりました。',
+  'help.notFound.title': 'その記事は存在しません',
+  'help.notFound.body':
+    'リンクが古いか、入力に誤りがある可能性があります。最新の一覧はハンドブックにあります。',
+  'help.notFound.back': 'ハンドブックに戻る',
+  'help.error': 'ハンドブックを読み込めませんでした',
+  'help.article.getting-started.title': 'はじめに',
+  'help.article.getting-started.summary':
+    'ワークスペース、最初の旅行、そしてどこに何があるか。',
+  'help.article.getting-started.intro':
+    'planned.travelは、日程、予約、荷造り、お金といった旅のすべてを一か所にまとめます。',
+  'help.article.getting-started.workspace.heading': 'ワークスペースと旅行',
+  'help.article.getting-started.workspace.body':
+    '計画するものはすべてワークスペースにあり、どの旅行も必ず1つのワークスペースに属します。新しい旅行は、公開範囲を変更するまで、その旅行のメンバーだけが見られます。',
+  'help.article.getting-started.workspace.switch':
+    '作業できるワークスペースは一度に1つです。アカウントメニューに参加中のワークスペースが並ぶので、切り替えたり、新しく作成したりできます。',
+  'help.article.getting-started.trip.heading': '旅行を始める',
+  'help.article.getting-started.trip.open.title': '旅行の一覧を開く',
+  'help.article.getting-started.trip.open.detail':
+    'ナビゲーションで「マイ旅行」を選び、次に「すべての旅」を選びます。まだ旅行がなければ、最初の画面から始められます。',
+  'help.article.getting-started.trip.new.title': '「新しい旅」を選ぶ',
+  'help.article.getting-started.trip.new.detail':
+    '旅行に名前を付けます。必要なのはそれだけです。行き先、日付、予算の通貨はあとで決められます。',
+  'help.article.getting-started.trip.create.title': '旅行を作成する',
+  'help.article.getting-started.trip.create.detail':
+    '「旅行を作成」を選びます。日付を入力した場合は、それをもとに日ごとのプランが作られます。',
+  'help.article.getting-started.trip.undated.title':
+    '日付がまだ決まっていない場合',
+  'help.article.getting-started.trip.undated.body':
+    '日付のない旅行にも番号付きの日があるので、何かを予約する前から計画を始められます。',
+  'help.article.getting-started.around.heading': '画面の見かた',
+  'help.article.getting-started.around.body':
+    'ナビゲーションには常に4つのセクションがあります。広い画面では上部、スマートフォンでは下部に表示されます。',
+  'help.article.getting-started.around.trips':
+    'マイ旅行: これからの予定と、計画中のすべての旅行。',
+  'help.article.getting-started.around.vacay':
+    '休暇: あなたが不在の日を、ほかの人の予定と並べて確認できます。',
+  'help.article.getting-started.around.atlas':
+    'アトラス: これまでに訪れた国の地図。',
+  'help.article.getting-started.around.journey':
+    '旅の記録: あなたの旅行から作られる旅日記。',
+  'help.article.getting-started.around.tabs':
+    '旅行の中のタブは、「プラン」「移動」「予約」「リスト」「費用」「ファイル」「コラボ」です。',
+  'help.article.getting-started.around.menu':
+    'プロフィール画像から開くアカウントメニューには、「設定」「プランと請求」、そしてこのハンドブックがあります。',
+  'help.article.getting-started.next.heading': '次に見る場所',
+  'help.article.getting-started.next.trips.label': 'あなたの旅行',
+  'help.article.getting-started.next.trips.description':
+    'すべての旅行を見たり、新しく始めたりできます。',
+  'help.article.getting-started.next.settings.label': '設定',
+  'help.article.getting-started.next.settings.description':
+    'プロフィール、言語、表示、通知。',
+  'help.article.planning-a-trip-day-by-day.title': '旅行を1日ずつ計画する',
+  'help.article.planning-a-trip-day-by-day.summary':
+    '場所を追加して日を割り当て、メモや移動もあわせて管理します。',
+  'help.article.planning-a-trip-day-by-day.intro':
+    '旅行の「プラン」タブでは、地図と集めた場所のパネルの横に、旅程が1日ずつ表示されます。',
+  'help.article.planning-a-trip-day-by-day.days.heading': '日と立ち寄り先',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    '各日には、立ち寄り先、メモ、移動が、たどる順に1つの一覧で並びます。立ち寄り先とは、ある日に入れた場所のことです。',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    '日が決まっていない場所は、日を割り当てるまで「場所」パネルに残ります。',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'プランを変更できる人',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    '旅行のオーナーと編集者が変更できます。ほかの人は閲覧のみで、アーカイブした旅行は読み取り専用です。',
+  'help.article.planning-a-trip-day-by-day.add.heading': '場所を追加する',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    '「場所を追加」を選ぶ',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    '新しい場所の入力フォームが開きます。',
+  'help.article.planning-a-trip-day-by-day.add.name.title': '名前を付ける',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    '最初は名前だけで十分です。位置はあとで設定できます。',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    '日を選ぶか、未計画のままにする',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    '日を選ぶと、その日の立ち寄り先になります。選ばなければ「場所」パネルに残ります。',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    '地図から始めるには、「場所を追加」の横のメニューを開き、「地図上に配置」を選んで地点を指定します。',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    '日をまたいで移動する',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    '立ち寄り先やメモは、ハンドルをドラッグして並べ替えたり、別の日へ移したりできます。立ち寄り先のメニューには「別の日へ移動」と「未計画に戻す」もあります。',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    '同じ場所は1日に1回だけ登録できます。メモは必ずいずれかの日に属します。',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    '並べ替えハンドルにフォーカスがある状態で、項目を持ち上げ、矢印キーで動かし、もう一度押すと確定します。Escapeキーで元の位置に戻ります。',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    '時刻のある立ち寄り先',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    '新しい位置が項目の時刻と矛盾する場合は、先に確認します。移動すると時刻は消えます。',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'メモ',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'チケットの受け取りのリマインダーなど、場所ではないものは、その日の「メモを追加」で登録します。',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    '日の一覧に表示されるのは、メモの1行目の短い文です。詳しい内容、時刻、アイコンも追加できます。',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    '1日の中の予約と移動',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    '日を選ぶと、その日の宿泊、メモ、予約をまとめて確認できます。そこから宿泊を追加することもできます。',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    '「移動」タブで追加した移動は、実際に行う日に表示されます。移動の日は日付で決まるため、変更はそのタブで行ってください。',
+  'help.article.getting-started.next.planning.label': '旅行を1日ずつ計画する',
+  'help.article.getting-started.next.planning.description':
+    '場所を追加し、日ごとの順番を整え、メモを残します。',
+  'help.article.money-and-who-owes-what.title': 'お金と、誰が誰にいくら払うか',
+  'help.article.money-and-who-owes-what.summary':
+    '旅行の費用を記録して分担し、誰が誰に払うかを確認します。',
+  'help.article.money-and-who-owes-what.intro':
+    '旅行を開いて「費用」を選びます。旅行の支出と、各自が支払う額と受け取る額が表示されます。',
+  'help.article.money-and-who-owes-what.expense.heading': '支出を記録する',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    '「支出を追加」を選ぶ',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'ボタンは「費用」タブの上部にあります。',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    '何の支出かを入力する',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    '名前と金額を入力します。カテゴリと日付の指定や、メモの追加もできます。',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    '支払った人を選ぶ',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    '「支払った人」は最初「まだ誰もいません」になっています。ほかの人がその人に返せるように支払った人を選び、「支出を追加」を選びます。',
+  'help.article.money-and-who-owes-what.expense.change':
+    '支出は各行から編集や削除ができます。削除は元に戻せません。',
+  'help.article.money-and-who-owes-what.split.heading': '分担する',
+  'help.article.money-and-who-owes-what.split.body':
+    '新しい支出は旅行の全員で均等に分けられます。関係のない人のチェックを外すか、別の分け方を選びます。',
+  'help.article.money-and-who-owes-what.split.equal':
+    '均等：対象の全員が同じ額を払います。',
+  'help.article.money-and-who-owes-what.split.exact':
+    '金額指定：各自の負担額を入力します。合計が総額と一致する必要があります。',
+  'help.article.money-and-who-owes-what.split.shares':
+    '比率：分担に重みを付けます。たとえばカップルは2、ほかの人は1にします。',
+  'help.article.money-and-who-owes-what.split.percent':
+    'パーセント：各自の割合を指定します。合計は100にします。',
+  'help.article.money-and-who-owes-what.currency.heading': '通貨',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'どの旅行にも、作成時に選ぶ予算の通貨があります。合計と残高はこの通貨で表示されます。',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    '別の通貨で支払った場合は、支出でその通貨を選び、明細に記載された予算の通貨での金額を入力します。両方の金額が保存され、その間のレートは為替相場が変わっても変わりません。旅行にその通貨のレートがすでにある場合は、変更できる金額の候補が表示されます。',
+  'help.article.money-and-who-owes-what.currency.display':
+    '「表示通貨」を使うと、選んだ通貨でのおおよその金額があなたにだけ追加表示されます。記録されたレートがない金額には「未換算」と表示されます。',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    '予算の通貨を変更する',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    '変更できるのは旅行のオーナーだけで、「費用」タブから行います。オーナーが1つの為替レートを確認すると、合計と残高がそのレートで換算されます。',
+  'help.article.money-and-who-owes-what.settle.heading': '精算する',
+  'help.article.money-and-who-owes-what.settle.body':
+    '「精算」には、全員の貸し借りがなくなるように誰が誰に払うかの提案が表示されます。「残高」では各自の状況を確認できます。',
+  'help.article.money-and-who-owes-what.settle.record':
+    '支払いが済んだら、提案の横の「精算する」を選び、内容を確認して支払いを記録します。それ以外の支払いは「支払いを記録」を選びます。',
+  'help.article.money-and-who-owes-what.settle.fix':
+    '支払いは編集できません。間違っている場合は削除して記録し直してください。',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'お金は移動しません',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    '支払いを記録しても残高が更新されるだけです。送金は銀行振込や現金などで自分で行います。',
+  'help.article.money-and-who-owes-what.roles.heading': '費用を変更できる人',
+  'help.article.money-and-who-owes-what.roles.write':
+    '旅行のオーナーと編集者は、支出の追加・編集・削除と支払いの記録ができます。',
+  'help.article.money-and-who-owes-what.roles.read':
+    '閲覧者と、旅行に参加せずに閲覧できるワークスペースのメンバーは、費用を見られますが変更はできません。アーカイブした旅行は、復元するまで誰も変更できません。',
+  'help.article.getting-started.next.money.label':
+    'お金と、誰が誰にいくら払うか',
+  'help.article.getting-started.next.money.description':
+    '費用を記録して分担し、精算します。',
+  'help.article.packing-lists.title': '持ち物リスト',
+  'help.article.packing-lists.summary':
+    '持ち物ややることのリストを作り、チェックを付け、旅行を複製します。',
+  'help.article.packing-lists.intro':
+    '旅行を開いて「リスト」を選びます。旅行の持ち物リストややることリストがあります。',
+  'help.article.packing-lists.packs.heading': '持ち物とやること',
+  'help.article.packing-lists.packs.add.title': '「新しいリスト」を選ぶ',
+  'help.article.packing-lists.packs.add.detail':
+    'ボタンは「リスト」タブの上部にあります。',
+  'help.article.packing-lists.packs.shape.title': 'リストの用途を決める',
+  'help.article.packing-lists.packs.shape.detail':
+    '名前を付けて、種類を「荷造り」「やること」「買い物」「書類」から選びます。「所属」は「旅行の全員」のままにするか、一人を選びます。',
+  'help.article.packing-lists.packs.items.title': '項目を追加する',
+  'help.article.packing-lists.packs.items.detail':
+    'リストの下の欄に項目を入力して Enter を押します。欄の横のボタンから詳しい入力画面を開くと、重さ、グループ、担当者を設定できます。',
+  'help.article.packing-lists.packs.groups':
+    '「グループを追加」を選ぶと、「衣類」などの見出しごとに項目をまとめられます。空の持ち物リストには「スターターセットを追加」もあり、よく使う持ち物から始められます。',
+  'help.article.packing-lists.packs.templates':
+    'リストを再利用するには、メニューから「テンプレートとして保存」を選びます。テンプレートはワークスペースの全員に表示され、「テンプレートから」でそこから新しいリストを旅行に追加できます。',
+  'help.article.packing-lists.packs.roles.title': 'リストを変更できる人',
+  'help.article.packing-lists.packs.roles.body':
+    'リストを変更できるのは旅行のオーナーと編集者です。旅行を閲覧できるほかの人は読むことができます。アーカイブした旅行は、復元するまで誰も変更できません。',
+  'help.article.packing-lists.ticking.heading': 'チェックを付ける',
+  'help.article.packing-lists.ticking.body':
+    '荷物を詰めたり用事が済んだりしたら、項目の横の欄にチェックを付けます。リストを開いた全員に同じチェックが表示され、進捗バーも進みます。',
+  'help.article.packing-lists.ticking.filters':
+    '「まだやること」と「完了」は、チェックの有無で項目を絞り込みます。「共有」は全員向けのリスト、「自分の」は自分のリストを表示します。',
+  'help.article.packing-lists.ticking.all':
+    'リストのメニューには「すべてチェック」「すべてのチェックを外す」「次の旅行に向けてリセット」があります。リセットは項目を残してチェックを外します。',
+  'help.article.packing-lists.copy.heading': '旅行を複製する',
+  'help.article.packing-lists.copy.body':
+    '「マイ旅行」で旅行のメニューを開き、「複製」を選びます。複製に名前を付け、日程を設定するか「日程なしで複製」を選んでから、「旅行を複製」を選びます。旅行を閲覧できる人は誰でも複製でき、複製はその人のものになります。',
+  'help.article.packing-lists.copy.carries':
+    '日、場所、メモ、リストは引き継がれますが、やることリストは除きます。複製されたリストは、チェックも担当者もない状態です。',
+  'help.article.packing-lists.copy.stays.title': '引き継がれないもの',
+  'help.article.packing-lists.copy.stays.body':
+    '予約、交通、宿泊、支出、ファイル、旅行のメンバーは複製されません。',
+  'help.article.getting-started.next.packing.label': '持ち物リスト',
+  'help.article.getting-started.next.packing.description':
+    '荷造りしてチェックを付け、旅行を複製します。',
+  'help.article.sharing-a-trip.title': '旅行を共有する',
+  'help.article.sharing-a-trip.summary':
+    '旅行にメンバーを追加し、できることと、旅行を見られる人を決めます。',
+  'help.article.sharing-a-trip.intro':
+    '旅行の上部にある「共有」を押すと「メンバー」画面が開きます。参加している人と、旅行を見つけられる人がわかります。',
+  'help.article.sharing-a-trip.members.heading': '旅行メンバーと役割',
+  'help.article.sharing-a-trip.members.body':
+    '旅行メンバーは、アカウントを持っていて旅行に参加している人です。メンバーにはそれぞれ役割が 1 つあります。',
+  'help.article.sharing-a-trip.members.owner':
+    'オーナー：編集者にできることはすべてできるうえ、旅行の詳細の変更、アーカイブや削除、メンバーの管理ができます。',
+  'help.article.sharing-a-trip.members.editor':
+    '編集者：プランと費用を変更でき、旅行の会話、メモ、投票に参加できます。',
+  'help.article.sharing-a-trip.members.viewer':
+    '閲覧者：費用や会話を含めて旅行を読めますが、何も変更できません。',
+  'help.article.sharing-a-trip.members.add':
+    '追加するには、オーナーが「メンバーを追加」でワークスペースの人を探し、「参加時の役割」で役割を選んで「旅行に追加」を押します。',
+  'help.article.sharing-a-trip.members.change':
+    'オーナーはメンバーの役割を変更したり、一覧から削除したりできます。オーナーは複数人にできます。',
+  'help.article.sharing-a-trip.members.link':
+    'オーナーは招待リンクを作ることもできます。リンクを開いたワークスペースの人は、閲覧者か編集者として参加できます。オーナーとして参加することはできません。リンクを置き換えるかオフにすると、送信済みのリンクは使えなくなります。',
+  'help.article.sharing-a-trip.members.workspace.title': 'ワークスペース外の人',
+  'help.article.sharing-a-trip.members.workspace.body':
+    '旅行メンバーになれるのはワークスペースの人だけです。新しい人は、先にワークスペースのオーナーか管理者が「設定」から招待します。',
+  'help.article.sharing-a-trip.guests.heading': 'ゲスト',
+  'help.article.sharing-a-trip.guests.body':
+    'ゲストは、一緒に旅するけれどアカウントを持たない人です。ゲストは名前だけの存在で、ログインできず、通知も届きません。',
+  'help.article.sharing-a-trip.guests.add':
+    '追加するには、オーナーが「一緒に旅する人」に名前を入力して「ゲストを追加」を押します。同じ旅行で同じ名前のゲストは登録できません。ゲストは 50 人までです。',
+  'help.article.sharing-a-trip.guests.manage':
+    'オーナーはゲストの名前を変更したり、削除したりできます。その人があとでメンバーとして参加した場合、オーナーはゲストをそのメンバーに統合できます。この操作は取り消せません。',
+  'help.article.sharing-a-trip.visibility.heading': '旅行を見られる人',
+  'help.article.sharing-a-trip.visibility.private':
+    '新しい旅行は非公開で、メンバーだけが見られます。',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'オーナーは「この旅行を見つけられる人」で「ワークスペースの全員に表示する」をオンにできます。するとワークスペースの全員が旅行を開いて読めますが、プランを変更できるのはオーナーと編集者だけです。',
+  'help.article.sharing-a-trip.leaving.heading': '旅行から抜ける',
+  'help.article.sharing-a-trip.leaving.body':
+    'どのメンバーも抜けられます。「メンバー」画面で自分の名前の横の「この旅行から抜ける」を選んで確定します。',
+  'help.article.sharing-a-trip.leaving.private':
+    '追加した内容は旅行に残ります。非公開の旅行は、もう一度追加されないかぎり開けません。ワークスペースに表示されている旅行なら、引き続き読めます。',
+  'help.article.sharing-a-trip.leaving.costs':
+    '抜けても費用の記録は消えません。あなたの負担分は残り、未精算の金額も残高に残ります。',
+  'help.article.sharing-a-trip.leaving.owner.title': '最後のオーナー',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    '旅行には常に少なくとも 1 人のオーナーが必要です。オーナーが自分だけの場合は、先に別の人をオーナーにしてください。',
+  'help.article.getting-started.next.sharing.label': '旅行を共有する',
+  'help.article.getting-started.next.sharing.description':
+    'メンバーを追加して役割を決め、誰が見られるかを選びます。',
+  'help.article.your-account-and-security.title': 'アカウントとセキュリティ',
+  'help.article.your-account-and-security.summary':
+    'プロフィール、表示と通知、サインイン、ワークスペースについて。',
+  'help.article.your-account-and-security.intro':
+    'アカウントメニューの「設定」には、アカウントとワークスペースの設定がまとまっています。',
+  'help.article.your-account-and-security.profile.heading': 'プロフィール',
+  'help.article.your-account-and-security.profile.body':
+    '「プロフィール」には名前、メールアドレス、ワークスペースでの役割が表示されます。名前とメールアドレスは、サインインに使うアカウントのものです。',
+  'help.article.your-account-and-security.profile.regional':
+    '「日付、お金、単位」では、タイムゾーン、通貨、日付の形式、週の開始日、距離の単位を自分用に選べます。既定のままの項目はワークスペースに従います。「変更を保存」を押すと選択が保存されます。',
+  'help.article.your-account-and-security.preferences.heading':
+    '言語、表示、通知',
+  'help.article.your-account-and-security.preferences.language':
+    '「言語」で、製品を読む言語を選びます。この選択は自分だけに適用され、サインインするすべての端末で有効です。「ワークスペースに従う」を選ぶとワークスペースの言語に戻ります。',
+  'help.article.your-account-and-security.preferences.appearance':
+    '「表示」では次のことができます。',
+  'help.article.your-account-and-security.preferences.theme':
+    'テーマを「ライト」「ダーク」「システム」から選ぶ。「システム」は端末の設定に従います。',
+  'help.article.your-account-and-security.preferences.layout':
+    '「ワイドレイアウト」をオンにして、アプリの幅いっぱいを使う。この設定はこのブラウザーにのみ保存されます。',
+  'help.article.your-account-and-security.preferences.motion':
+    '「モーションを減らす」をオンにしてアニメーションを控えめにする。',
+  'help.article.your-account-and-security.preferences.map':
+    '「地図のスタイル」でプランナーと地図帳の地図を選ぶ。',
+  'help.article.your-account-and-security.preferences.codes':
+    '「確認コードは求めるまで隠す」をオンにして、予約と移動の確認コードをクリックまたはタップするまで隠す。',
+  'help.article.your-account-and-security.preferences.notifications':
+    '「通知」では、出来事の種類ごとに「アプリ内」や「メール」などのスイッチがあります。自分だけに適用され、オフにしても変わるのは届く知らせで、出来事そのものではありません。',
+  'help.article.your-account-and-security.security.heading':
+    'サインインとセキュリティ',
+  'help.article.your-account-and-security.security.body':
+    '「セキュリティ」には、メールアドレスが確認済みかどうかと、サインインの方法が表示されます。',
+  'help.article.your-account-and-security.security.password':
+    '新しいパスワードを設定するには、「パスワードを変更」を選び、続けて「新しいリンクを申し込む」を選びます。一度だけ使えて1時間で期限が切れるリンクがメールで届きます。',
+  'help.article.your-account-and-security.security.two-factor':
+    '「二段階認証」を使うと、メールアドレスとパスワードでサインインするときに認証アプリのコードが求められます。「オンにする」を選び、パスワードを確認して、セットアップキーをアプリに追加し、表示されたコードを入力します。',
+  'help.article.your-account-and-security.security.passkeys':
+    '「パスキーを管理」ではパスキーの追加、名前の変更、削除ができます。パスキーがあれば指紋、顔、セキュリティキーでサインインできます。',
+  'help.article.your-account-and-security.security.backup.title':
+    'バックアップコードを保管する',
+  'help.article.your-account-and-security.security.backup.body':
+    '二要素認証をオンにするとバックアップコードが発行され、その時にだけ表示されます。認証アプリが使えないとき、各コードを1回だけ使えます。',
+  'help.article.your-account-and-security.security.sessions':
+    '「サインアウト」は今使っているブラウザーのセッションを終了します。他の端末はサインインしたままです。それらを終了するには、表示されている場合に「他のデバイスからログアウト」を選びます。',
+  'help.article.your-account-and-security.workspace.heading': 'ワークスペース',
+  'help.article.your-account-and-security.workspace.body':
+    'ワークスペースごとに旅行、場所、メンバーがあります。複数に参加している場合は、アカウントメニューで切り替えます。',
+  'help.article.your-account-and-security.workspace.settings':
+    '「設定」の「ワークスペース」には、メンバーと役割、使用中の席数、保留中の招待が表示されます。「共有の初期値」では、ワークスペースのオーナーか管理者が、メンバーの初期値となる通貨、言語、タイムゾーン、日付の形式、週の開始日、距離の単位を設定します。',
+  'help.article.your-account-and-security.workspace.invite':
+    '招待するには、オーナーか管理者がアカウントメニューの「管理」を開き、「メンバー」を選びます。',
+  'help.article.your-account-and-security.workspace.leave':
+    '退出するには、メンバー一覧の自分の名前の横にある「ワークスペースから退出」を選んで確定します。ワークスペースにはアクセスできなくなります。アカウントは残り、ワークスペースの旅行と費用の記録も残ります。',
+  'help.article.your-account-and-security.workspace.owner.title':
+    '最後のオーナー',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'ワークスペースには常に少なくとも1人のオーナーが必要です。オーナーが自分だけの場合は退出できません。',
+  'help.article.getting-started.next.account.label': 'アカウントとセキュリティ',
+  'help.article.getting-started.next.account.description':
+    '言語とテーマの設定、サインイン方法の管理、ワークスペースの確認。',
+  'help.article.keyboard-shortcuts.title': 'キーボードショートカット',
+  'help.article.keyboard-shortcuts.summary':
+    '会話での入力、プランナーでの項目の移動、地図とそのリストの操作で使えるキーです。',
+  'help.article.keyboard-shortcuts.intro':
+    'ここにあるのが、このプロダクトのキーボードショートカットのすべてです。どこでも使えるものはなく、それぞれ説明された場所でだけ働きます。',
+  'help.article.keyboard-shortcuts.conv.heading': '会話に書き込む',
+  'help.article.keyboard-shortcuts.conv.body':
+    'マウスまたはトラックパッドのある端末で、会話のメッセージ欄にいるとき:',
+  'help.article.keyboard-shortcuts.conv.send': 'メッセージを送信します。',
+  'help.article.keyboard-shortcuts.conv.line': '改行します。',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'メッセージの編集中や返信中に、それを取り消します。',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'タッチスクリーンでは Enter で改行します。送信するには送信ボタンを使います。',
+  'help.article.keyboard-shortcuts.planner.heading': 'プランナーで項目を動かす',
+  'help.article.keyboard-shortcuts.planner.body':
+    '1日の各スポット、メモ、移動手段には並べ替えのハンドルがあります。ハンドルにフォーカスがあるとき:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    '項目を持ち上げ、持っている間は、重なっている日にそれを置きます。Enter でも同じです。',
+  'help.article.keyboard-shortcuts.planner.move':
+    '持っている項目を、旅程の上下や日をまたいで動かします。',
+  'help.article.keyboard-shortcuts.planner.putback':
+    '持っている項目を元の場所に戻します。',
+  'help.article.keyboard-shortcuts.planner.escape':
+    '何も持っていないときは、まず地図へのピンの配置をやめ、次に選択を解除します。',
+  'help.article.keyboard-shortcuts.map.heading': '地図とそのリスト',
+  'help.article.keyboard-shortcuts.map.list':
+    'アトラスでは、国のリストは Tab キーの止まる場所が1つです。リスト内の国にフォーカスがあるとき:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'リストを1か国ずつ上下に移動します。',
+  'help.article.keyboard-shortcuts.map.page':
+    '5か国上に移動します。Page Down は5か国下に移動します。',
+  'help.article.keyboard-shortcuts.map.home':
+    '最初の国に移動します。End は最後の国に移動します。',
+  'help.article.keyboard-shortcuts.map.type':
+    '国名の最初の文字を入力すると、その国に移動します。',
+  'help.article.keyboard-shortcuts.map.bars':
+    '地図の上のカテゴリフィルターと地図のコントロールはツールバーです。そのいずれかのボタンにフォーカスがあるとき:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'ボタン間を移動します。フィルターでは横方向に、コントロールでは上下に動きます。',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    '最初のボタンに移動します。End は最後のボタンに移動します。',
+  'help.article.getting-started.next.shortcuts.label':
+    'キーボードショートカット',
+  'help.article.getting-started.next.shortcuts.description':
+    '入力、移動、閲覧を代わりにしてくれるキーを確認できます。',
+  'help.article.plans-and-billing.title': 'プランと請求',
+  'help.article.plans-and-billing.summary':
+    'ワークスペースのプランと上限を確認し、プランを変更し、支払いを管理します。',
+  'help.article.plans-and-billing.intro':
+    'プランは個人ではなくワークスペースに属します。すべて設定の「請求」画面にあります。',
+  'help.article.plans-and-billing.read.heading': 'プランと上限を読む',
+  'help.article.plans-and-billing.read.body':
+    '画面の上部に現在のプランと、更新されるか終了するかが表示されます。その下の使用状況に、メンバー、旅行、ストレージ、場所のそれぞれの上限のうち、ワークスペースがどれだけ使ったかが出ます。',
+  'help.article.plans-and-billing.read.live':
+    '使用状況はリアルタイムで数えられ、今有効なプランに従います。メーターは、上限を使い切ったときと、プランに上限がないときに知らせます。',
+  'help.article.plans-and-billing.read.role.title':
+    '変更できるのはオーナーと管理者だけ',
+  'help.article.plans-and-billing.read.role.body':
+    'ワークスペースのメンバーは「請求」画面を読めますが、変更はできません。',
+  'help.article.plans-and-billing.change.heading': 'プランを変更する',
+  'help.article.plans-and-billing.change.interval.title':
+    '月払いか年払いを選ぶ',
+  'help.article.plans-and-billing.change.interval.detail':
+    'プランの上にある「請求の間隔」スイッチを使います。',
+  'help.article.plans-and-billing.change.members.title': 'メンバー数を決める',
+  'help.article.plans-and-billing.change.members.detail':
+    'メンバー数に応じて請求されるプランでは、先にメンバー数を選びます。ワークスペースに既にいる人数より少なくはできません。',
+  'help.article.plans-and-billing.change.choose.title': 'プランを選ぶ',
+  'help.article.plans-and-billing.change.choose.detail':
+    '希望のプランのボタンを押します。変更によっては、支払いのためPolarに移動するか、変更がそのまま適用されてここに戻ります。',
+  'help.article.plans-and-billing.change.confirm':
+    'その後、画面が新しいプランを確認するか、変更が予約済みであることと有効になる日を知らせます。まだ待っている場合は「更新」を使います。',
+  'help.article.plans-and-billing.change.code':
+    'プロモーションコードをお持ちですか？プランの上で「プロモーションコードをお持ちですか？」を開いて入力します。次の更新から適用されます。',
+  'help.article.plans-and-billing.pay.heading': '支払いを管理する',
+  'help.article.plans-and-billing.pay.body':
+    '「請求を管理」は、決済サービスであるPolarの請求ポータルを開きます。カード、請求先住所、領収書はそこで管理し、解約もそこで行います。',
+  'help.article.plans-and-billing.pay.none':
+    'ワークスペースが有料プランを選ぶまで請求プロフィールはなく、「請求を管理」は無効です。有料プランを選ぶと作成されます。',
+  'help.article.plans-and-billing.pay.orders':
+    '画面のさらに下にある「注文」には、ワークスペースの注文が新しい順に並びます。',
+  'help.article.plans-and-billing.pay.failed':
+    '直近の支払いが通らなかった場合は、上部のプランのブロックに表示されます。ポータルでカードを更新してください。',
+  'help.article.getting-started.next.billing.label': 'プランと請求',
+  'help.article.getting-started.next.billing.description':
+    'プランと上限を確認し、プランを変更し、支払いを管理します。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

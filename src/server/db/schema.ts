@@ -3523,12 +3523,22 @@ export const workspaceDeletions = sqliteTable(
         trips?: number
         fileRows?: number
         r2ObjectsDeleted?: number
+        /** Operator deletions only, for the audit row. */
+        workspaceCreatedAt?: number
+        objects?: number
+        operatorRole?: string
       }>()
       .notNull()
       .default({}),
     receiptTo: text('receipt_to'),
     receiptName: text('receipt_name'),
     receiptLocale: text('receipt_locale'),
+    /**
+     * Set only when a platform operator deleted a memberless workspace from the console: their
+     * request reference. Such a row is recorded as `initiator = 'owner'` with the operator in
+     * `requested_by`, but it admits no member at all and sends no receipt.
+     */
+    requestRef: text('request_ref'),
     requestedAt: integer('requested_at', { mode: 'timestamp_ms' }).notNull(),
     updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull(),
     sweptAt: integer('swept_at', { mode: 'timestamp_ms' }),

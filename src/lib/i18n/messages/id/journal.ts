@@ -80,6 +80,18 @@ const messages = {
   'authors.count': {
     other: '{authors} penulis',
   },
+  'actions.trigger': 'Tindakan untuk {title}',
+  'actions.archive': 'Arsipkan',
+  'actions.archiveHint':
+    'Disimpan ke samping. Tetap dihitung dalam batas perjalanan paket Anda.',
+  'actions.restore': 'Pulihkan',
+  'status.archived': 'Diarsipkan',
+  'status.archivedBody': 'Tetap dihitung dalam batas perjalanan paket Anda.',
+  'status.restored': 'Dipulihkan sebagai draf',
+  'status.error': 'Tidak berubah. Coba lagi.',
+  'index.archived': {
+    other: 'Diarsipkan ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

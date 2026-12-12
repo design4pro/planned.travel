@@ -199,6 +199,13 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Buen momento para repasar la lista de equipaje y las reservas.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} se eliminará dentro de {days} día',
+    many: '{tripTitle} se eliminará dentro de {days} días',
+    other: '{tripTitle} se eliminará dentro de {days} días',
+  },
+  'notification.trip.deletion_due.body':
+    'Lleva un año en el archivo. Restaura el viaje para conservarlo.',
   'notification.trip.copied.title': '{tripTitle} está listo',
   'notification.trip.copied.body': {
     one: 'Se copió {days} día',
@@ -230,6 +237,9 @@ const messages = {
   'notification.expense.settled.body': 'El saldo de {tripTitle} está pagado.',
   'notification.list.assigned.title': '{actorName} te ha asignado una tarea',
   'notification.list.assigned.body': '{title}, en {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} te ha pedido que prepares {categoryName}',
+  'notification.list.category_assigned.body': 'En {listName} de {tripTitle}.',
   'notification.collab.message.title': '{actorName} ha escrito en {tripTitle}',
   'notification.collab.message.body': '«{preview}»',
   'notification.collab.poll.title': 'Hay una votación abierta en {tripTitle}',
@@ -621,6 +631,17 @@ const messages = {
   'newTrip.peopleContinue': 'Continuar',
   'newTrip.peopleRetry': 'Reintentar',
   'newTrip.coverRetryOnly': 'Reintentar la portada',
+  'newTrip.peopleOpen': 'Abrir Personas',
+  'newTrip.createdBodyPeople':
+    'Comprueba en la pantalla Personas a quién se añadió.',
+  'newTrip.peopleAdding': 'Añadiendo personas · {done} de {total}',
+  'newTrip.peopleAddingOne': 'Añadiendo personas',
+  'newTrip.peopleAddingStarted': {
+    one: 'Añadiendo {count} persona',
+    many: 'Añadiendo {count} de personas',
+    other: 'Añadiendo {count} personas',
+  },
+  'newTrip.peopleAddingDone': 'Se terminó de añadir personas',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Acciones para {title}',

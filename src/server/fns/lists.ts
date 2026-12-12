@@ -12,6 +12,7 @@ import { z } from 'zod'
 import {
   GROUP_NAME_MAX,
   MAX_CATEGORIES_PER_LIST,
+  MAX_ITEMS_PER_LIST,
   MAX_TICK_IDS,
 } from '#/lib/lists/limits'
 import { ITEM_PRIORITIES, LIST_KINDS } from '#/server/db/schema'
@@ -25,8 +26,10 @@ import {
   deleteList,
   deleteListCategory,
   deleteListItem,
-  listTemplateItems,
-  listTemplates,
+  listTemplateSummaries,
+  listTripCategories,
+  listTripLists,
+  NotFoundError,
   renameListCategory,
   reorderListCategories,
   reorderListItems,
@@ -37,11 +40,22 @@ import {
   requireTripList,
   requireWritableTrip,
   resetList,
+  seedStarterCategories,
+  setCategoryAssignees,
   setListItemDone,
   updateList,
   updateListItem,
 } from '#/server/repos'
-import { appScope, mirrorToRoom, orNull, patch, tombstone } from './context'
+import { dispatchQuietly } from '#/server/notifications/dispatch'
+import {
+  appScope,
+  mirrorToRoom,
+  notificationDeps,
+  orNull,
+  patch,
+  tombstone,
+} from './context'
+import { canDeleteTemplate } from './list-template-writes'
 
 import type { TenantScope } from '#/server/repos'
 
@@ -269,6 +283,76 @@ export const deleteListCategoryFn = createServerFn({ method: 'POST' })
     },
   )
 
+/**
+ * Says who a group is for and tells the people it just added, once. The names the notice carries
+ * are read before the write, so only the dispatch itself happens after it, and that one cannot fail
+ * the save (`dispatchQuietly`). The actor is dropped from the audience by the dispatcher.
+ */
+export const setCategoryAssigneesFn = createServerFn({ method: 'POST' })
+  .validator(
+    z.strictObject({
+      tripId,
+      categoryId: rowId,
+      // The repository de-duplicates and enforces the 50 cap; this only bounds the request.
+      userIds: z.array(rowId).max(200),
+    }),
+  )
+  .handler(
+    async ({
+      data,
+    }): Promise<{ readonly categoryId: string; readonly added: number }> => {
+      const scope = await appScope()
+      await writableListsTrip(scope, data.tripId)
+
+      const trip = await requireTrip(scope, data.tripId)
+      const group = (await listTripCategories(scope, data.tripId)).find(
+        (candidate) => candidate.id === data.categoryId,
+      )
+      if (group === undefined) {
+        throw new NotFoundError('list category', data.categoryId)
+      }
+      const list = (await listTripLists(scope, data.tripId)).find(
+        (candidate) => candidate.id === group.listId,
+      )
+
+      const added = await setCategoryAssignees(
+        scope,
+        data.tripId,
+        data.categoryId,
+        data.userIds,
+      )
+
+      await mirrorToRoom(scope, data.tripId, [
+        patch('trip', data.tripId, { listsChangedAt: Date.now() }),
+      ])
+      if (added.length > 0) {
+        await dispatchQuietly(
+          scope,
+          {
+            kind: 'list.assigned',
+            scope: 'trip',
+            tripId: data.tripId,
+            entityType: 'packing-category',
+            entityId: data.categoryId,
+            actorUserId: scope.ctx.userId,
+            titleKey: 'list.category_assigned',
+            bodyKey: 'list.category_assigned',
+            audienceUserIds: added,
+            titleParams: { categoryName: group.name },
+            bodyParams: {
+              categoryName: group.name,
+              listName: list?.name ?? '',
+              tripTitle: trip.title,
+            },
+            actionUrl: `/trips/${data.tripId}/lists`,
+          },
+          notificationDeps(),
+        )
+      }
+      return { categoryId: data.categoryId, added: added.length }
+    },
+  )
+
 /** Turns a list's old string headings into groups. */
 export const adoptListCategoriesFn = createServerFn({ method: 'POST' })
   .validator(z.strictObject({ tripId, listId: rowId }))
@@ -282,6 +366,54 @@ export const adoptListCategoriesFn = createServerFn({ method: 'POST' })
     ])
     return { created }
   })
+
+/**
+ * Seeds an empty packing list with the starter set. The client resolves the set's catalogue keys in
+ * the reader's language and sends names and quantities; Zod checks shape and length, the repository
+ * refuses a list that is not an empty packing list.
+ */
+export const seedStarterSetFn = createServerFn({ method: 'POST' })
+  .validator(
+    z.strictObject({
+      tripId,
+      listId: rowId,
+      groups: z
+        .array(
+          z.strictObject({
+            name: groupName,
+            items: z
+              .array(
+                z.strictObject({
+                  name,
+                  quantity: z.number().int().min(1).max(10_000),
+                }),
+              )
+              .max(MAX_ITEMS_PER_LIST),
+          }),
+        )
+        .min(1)
+        .max(MAX_CATEGORIES_PER_LIST),
+    }),
+  )
+  .handler(
+    async ({
+      data,
+    }): Promise<{ readonly categories: number; readonly items: number }> => {
+      const scope = await appScope()
+      await writableListsTrip(scope, data.tripId)
+      const seeded = await seedStarterCategories(
+        scope,
+        data.tripId,
+        data.listId,
+        data.groups,
+      )
+
+      await mirrorToRoom(scope, data.tripId, [
+        patch('trip', data.tripId, { listsChangedAt: Date.now() }),
+      ])
+      return seeded
+    },
+  )
 
 export const reorderListCategoriesFn = createServerFn({ method: 'POST' })
   .validator(
@@ -471,6 +603,8 @@ export interface ListTemplateOption {
   readonly description: string | null
   readonly itemCount: number
   readonly sample: ReadonlyArray<string>
+  /** True for the template's author and for workspace admins: who the repository lets delete it. */
+  readonly canDelete: boolean
 }
 
 /**
@@ -484,22 +618,17 @@ export const loadListTemplatesFn = createServerFn({ method: 'GET' })
     const scope = await appScope()
     await requireTrip(scope, data.tripId)
 
-    const templates = await listTemplates(scope)
-    const items = await Promise.all(
-      templates.map((template) => listTemplateItems(scope, template.id)),
-    )
+    const summaries = await listTemplateSummaries(scope)
 
-    return templates.map((template, index) => {
-      const rows = items[index] ?? []
-      return {
-        id: template.id,
-        name: template.name,
-        kind: template.kind,
-        description: template.description,
-        itemCount: rows.length,
-        sample: rows.slice(0, 4).map((row) => row.name),
-      }
-    })
+    return summaries.map(({ template, itemCount, sample }) => ({
+      id: template.id,
+      name: template.name,
+      kind: template.kind,
+      description: template.description,
+      itemCount,
+      sample,
+      canDelete: canDeleteTemplate(scope, template),
+    }))
   })
 
 export const applyListTemplateFn = createServerFn({ method: 'POST' })

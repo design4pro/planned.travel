@@ -826,6 +826,427 @@ const messages = {
   'taxonomy.colourInvalid': '#3b82f6과 같은 16진수 색상을 입력하세요.',
   'taxonomy.categoryRemoved':
     '이 카테고리가 삭제되었습니다. 다른 카테고리를 선택하거나 장소를 미분류로 두세요.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': '핸드북',
+  'help.eyebrow': '핸드북',
+  'help.title': 'planned.travel 사용하기',
+  'help.description': '화면들이 어떻게 이어지는지 쉬운 말로 설명합니다.',
+  'help.search.label': '제목으로 글 찾기',
+  'help.search.placeholder': '제목으로 검색',
+  'help.search.count': {
+    other: '글 {count}개',
+  },
+  'help.search.clear': '검색 지우기',
+  'help.empty.title': '일치하는 글이 없습니다',
+  'help.empty.body':
+    '더 짧은 단어로 찾아보거나, 검색을 지워 모든 글을 확인하세요.',
+  'help.contents': '목차',
+  'help.contents.label': '핸드북 목차',
+  'help.next': '다음: {title}',
+  'help.anchor.copy': '{section} 링크 복사',
+  'help.anchor.copied': '링크를 복사했습니다',
+  'help.anchor.failed':
+    '링크를 복사하지 못했습니다. 이제 주소창이 이 섹션을 가리킵니다.',
+  'help.notFound.title': '존재하지 않는 글입니다',
+  'help.notFound.body':
+    '링크가 오래되었거나 잘못 입력되었을 수 있습니다. 최신 목록은 핸드북에 있습니다.',
+  'help.notFound.back': '핸드북으로 돌아가기',
+  'help.error': '핸드북을 불러오지 못했습니다',
+  'help.article.getting-started.title': '시작하기',
+  'help.article.getting-started.summary':
+    '워크스페이스, 첫 여행, 그리고 각 기능이 있는 곳.',
+  'help.article.getting-started.intro':
+    'planned.travel은 날짜별 일정, 예약, 짐, 돈까지 여행의 모든 것을 한곳에 모아 둡니다.',
+  'help.article.getting-started.workspace.heading': '워크스페이스와 여행',
+  'help.article.getting-started.workspace.body':
+    '계획하는 모든 것은 워크스페이스에 담기며, 각 여행은 정확히 하나의 워크스페이스에 속합니다. 새 여행은 공개 범위를 바꾸기 전까지 그 여행의 멤버만 볼 수 있습니다.',
+  'help.article.getting-started.workspace.switch':
+    '한 번에 하나의 워크스페이스에서 작업합니다. 계정 메뉴에 소속된 워크스페이스가 나열되므로, 서로 전환하거나 새로 만들 수 있습니다.',
+  'help.article.getting-started.trip.heading': '여행 시작하기',
+  'help.article.getting-started.trip.open.title': '여행 목록 열기',
+  'help.article.getting-started.trip.open.detail':
+    '내비게이션에서 ‘내 여행’을 선택한 다음 ‘전체 여행’을 선택하세요. 아직 여행이 없다면 첫 화면에서 바로 시작할 수 있습니다.',
+  'help.article.getting-started.trip.new.title': '‘새 여행’ 선택하기',
+  'help.article.getting-started.trip.new.detail':
+    '여행 이름을 정하세요. 그것만 있으면 됩니다. 목적지, 날짜, 예산 통화는 나중에 정해도 됩니다.',
+  'help.article.getting-started.trip.create.title': '여행 만들기',
+  'help.article.getting-started.trip.create.detail':
+    '‘여행 만들기’를 선택하세요. 날짜를 입력했다면 그 날짜로 하루하루의 일정이 만들어집니다.',
+  'help.article.getting-started.trip.undated.title': '아직 날짜가 없나요?',
+  'help.article.getting-started.trip.undated.body':
+    '날짜가 없는 여행에도 번호가 붙은 날이 있어, 아무것도 예약하기 전에 계획을 시작할 수 있습니다.',
+  'help.article.getting-started.around.heading': '화면 둘러보기',
+  'help.article.getting-started.around.body':
+    '내비게이션에는 항상 네 개의 섹션이 있습니다. 넓은 화면에서는 위쪽에, 휴대전화에서는 아래쪽에 표시됩니다.',
+  'help.article.getting-started.around.trips':
+    '내 여행: 다가오는 일정과 계획 중인 모든 여행.',
+  'help.article.getting-started.around.vacay':
+    '휴가: 내가 자리를 비우는 날을 다른 사람들의 일정과 비교해 보여 줍니다.',
+  'help.article.getting-started.around.atlas':
+    '아틀라스: 지금까지 다녀온 나라를 표시한 지도.',
+  'help.article.getting-started.around.journey':
+    '여행 일지: 내 여행으로 만드는 여행 기록.',
+  'help.article.getting-started.around.tabs':
+    '여행 안의 탭은 일정, 이동, 예약, 목록, 비용, 파일, 협업입니다.',
+  'help.article.getting-started.around.menu':
+    '프로필 사진을 누르면 열리는 계정 메뉴에는 ‘설정’, ‘플랜과 결제’, 그리고 이 핸드북이 있습니다.',
+  'help.article.getting-started.next.heading': '다음에 살펴볼 곳',
+  'help.article.getting-started.next.trips.label': '내 여행 목록',
+  'help.article.getting-started.next.trips.description':
+    '모든 여행을 보거나 새 여행을 시작하세요.',
+  'help.article.getting-started.next.settings.label': '설정',
+  'help.article.getting-started.next.settings.description':
+    '프로필, 언어, 화면, 알림.',
+  'help.article.planning-a-trip-day-by-day.title': '하루하루 여행 계획하기',
+  'help.article.planning-a-trip-day-by-day.summary':
+    '장소를 추가하고 날짜를 정한 뒤, 메모와 이동도 함께 관리하세요.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    '여행의 ‘일정’ 탭은 지도와 모아 둔 장소 패널 옆에 여행을 하루 단위로 펼쳐 보여 줍니다.',
+  'help.article.planning-a-trip-day-by-day.days.heading': '날짜와 경유지',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    '각 날짜에는 경유지, 메모, 이동이 실제로 따라갈 순서대로 하나의 목록에 담깁니다. 경유지는 특정 날짜에 넣은 장소입니다.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    '날짜가 없는 장소는 날짜를 정할 때까지 ‘장소’ 패널에서 기다립니다.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    '일정을 바꿀 수 있는 사람',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    '여행의 소유자와 편집자가 바꿀 수 있습니다. 그 밖의 사람은 읽을 수만 있으며, 보관된 여행은 읽기 전용입니다.',
+  'help.article.planning-a-trip-day-by-day.add.heading': '장소 추가하기',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    '‘장소 추가’ 선택하기',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    '새 장소를 입력하는 양식이 열립니다.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': '이름 정하기',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    '이름만 있으면 시작할 수 있습니다. 위치는 나중에 지정해도 됩니다.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    '날짜를 고르거나 미계획으로 두기',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    '날짜를 정하면 그날의 경유지가 됩니다. 정하지 않으면 ‘장소’ 패널에 남습니다.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    '지도에서 시작하려면 ‘장소 추가’ 옆의 메뉴를 열고 ‘지도에 배치’를 선택한 다음 위치를 고르세요.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    '날짜 사이에서 옮기기',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    '경유지나 메모의 핸들을 끌어 순서를 바꾸거나 다른 날로 옮기세요. 경유지 메뉴에도 ‘다른 날로 이동’과 ‘미계획으로 되돌리기’가 있습니다.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    '한 장소는 하루에 한 번만 넣을 수 있으며, 메모는 항상 특정 날짜에 속합니다.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    '순서 변경 핸들에 포커스가 있을 때 항목을 집어 화살표 키로 옮긴 다음, 다시 눌러 내려놓으세요. Escape 키를 누르면 원래 자리로 돌아갑니다.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    '시간이 있는 경유지',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    '새 위치가 항목의 시간과 맞지 않으면 먼저 확인을 요청합니다. 옮기면 시간이 지워집니다.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': '메모',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    '티켓 수령 알림처럼 장소가 아닌 것은 해당 날짜에서 ‘메모 추가’를 선택하세요.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    '날짜에는 메모의 한 줄이 표시됩니다. 더 긴 세부 내용, 시간, 아이콘을 추가할 수 있습니다.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    '하루 일정 속 예약과 이동',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    '날짜를 선택하면 그날의 숙소, 메모, 예약을 함께 볼 수 있습니다. 거기에서 숙소를 추가할 수도 있습니다.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    '‘이동’ 탭에서 추가한 이동은 해당하는 날짜에 표시됩니다. 이동의 날은 그 날짜에서 정해지므로, 날짜는 그 탭에서 바꾸세요.',
+  'help.article.getting-started.next.planning.label': '하루하루 여행 계획하기',
+  'help.article.getting-started.next.planning.description':
+    '장소를 추가하고, 날짜별 순서를 정하고, 메모를 남기세요.',
+  'help.article.money-and-who-owes-what.title': '돈과 누가 누구에게 갚을지',
+  'help.article.money-and-who-owes-what.summary':
+    '여행 비용을 기록하고 나눈 뒤, 누가 누구에게 갚아야 하는지 확인하세요.',
+  'help.article.money-and-who-owes-what.intro':
+    '여행을 열고 비용을 선택하세요. 여행의 지출과 각자 갚을 금액, 받을 금액이 표시됩니다.',
+  'help.article.money-and-who-owes-what.expense.heading': '지출 기록하기',
+  'help.article.money-and-who-owes-what.expense.add.title': '지출 추가 선택',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    '버튼은 비용 탭 위쪽에 있습니다.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    '무엇에 썼는지 입력',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    '이름과 금액을 입력하세요. 카테고리와 날짜를 정하고 메모를 추가할 수도 있습니다.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    '결제한 사람 선택',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    '결제한 사람은 처음에 아직 없음으로 되어 있습니다. 다른 사람들이 갚을 수 있도록 결제한 사람을 고른 다음 지출 추가를 선택하세요.',
+  'help.article.money-and-who-owes-what.expense.change':
+    '지출은 해당 줄에서 수정하거나 삭제할 수 있습니다. 삭제는 되돌릴 수 없습니다.',
+  'help.article.money-and-who-owes-what.split.heading': '나누기',
+  'help.article.money-and-who-owes-what.split.body':
+    '새 지출은 여행의 모든 사람에게 똑같이 나뉩니다. 해당하지 않는 사람은 선택을 해제하거나, 다른 방식으로 나누세요.',
+  'help.article.money-and-who-owes-what.split.equal':
+    '균등: 포함된 모든 사람이 같은 금액을 냅니다.',
+  'help.article.money-and-who-owes-what.split.exact':
+    '금액 지정: 각자 낼 금액을 입력하며, 합이 총액과 같아야 합니다.',
+  'help.article.money-and-who-owes-what.split.shares':
+    '지분: 비중을 두어 나눕니다. 예를 들어 커플은 2, 나머지는 각각 1입니다.',
+  'help.article.money-and-who-owes-what.split.percent':
+    '퍼센트: 각자에게 비율을 정하며, 합이 100이어야 합니다.',
+  'help.article.money-and-who-owes-what.currency.heading': '통화',
+  'help.article.money-and-who-owes-what.currency.budget':
+    '모든 여행에는 만들 때 선택한 예산 통화가 있습니다. 합계와 잔액은 이 통화로 표시됩니다.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    '다른 통화로 결제했다면 지출에서 그 통화를 고르고, 명세서에 찍힌 예산 통화 금액을 입력하세요. 두 금액이 모두 저장되며, 둘 사이의 환율은 시세가 바뀌어도 변하지 않습니다. 여행에 그 통화의 환율이 이미 있으면, 바꿀 수 있는 금액이 제안됩니다.',
+  'help.article.money-and-who-owes-what.currency.display':
+    '표시 통화는 선택한 통화로 환산한 대략의 금액을 나에게만 추가로 보여 줍니다. 기록된 환율이 없는 금액은 환산 안 됨으로 표시됩니다.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    '예산 통화 변경',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    '여행의 소유자만 비용 탭에서 할 수 있습니다. 소유자가 환율 하나를 확인하면 합계와 잔액이 그 환율로 환산됩니다.',
+  'help.article.money-and-who-owes-what.settle.heading': '정산하기',
+  'help.article.money-and-who-owes-what.settle.body':
+    '정산은 모두의 계산이 끝나도록 누가 누구에게 보내야 하는지 제안합니다. 잔액은 각자의 상황을 보여 줍니다.',
+  'help.article.money-and-who-owes-what.settle.record':
+    '누군가 돈을 보냈다면 제안 옆의 정산하기를 선택하고, 내용을 확인한 뒤 결제를 기록하세요. 다른 결제는 결제 추가를 선택하세요.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    '결제는 수정할 수 없습니다. 잘못되었다면 삭제하고 다시 기록하세요.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    '돈은 이동하지 않습니다',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    '결제를 기록하면 잔액만 갱신됩니다. 송금은 계좌 이체나 현금 등으로 직접 하세요.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    '비용을 바꿀 수 있는 사람',
+  'help.article.money-and-who-owes-what.roles.write':
+    '여행의 소유자와 편집자는 지출을 추가, 수정, 삭제하고 결제를 기록할 수 있습니다.',
+  'help.article.money-and-who-owes-what.roles.read':
+    '보기 권한이 있는 사람과, 여행에 속하지 않지만 볼 수 있는 워크스페이스 멤버는 비용을 읽을 수만 있습니다. 보관된 여행은 복원하기 전까지 아무도 바꿀 수 없습니다.',
+  'help.article.getting-started.next.money.label': '돈과 누가 누구에게 갚을지',
+  'help.article.getting-started.next.money.description':
+    '비용을 기록하고 나눠서 정산하세요.',
+  'help.article.packing-lists.title': '짐 목록',
+  'help.article.packing-lists.summary':
+    '짐 목록과 할 일을 만들고, 체크하고, 여행을 복사하세요.',
+  'help.article.packing-lists.intro':
+    '여행을 열고 ‘목록’을 선택하세요. 그 여행의 짐 목록과 할 일이 있습니다.',
+  'help.article.packing-lists.packs.heading': '짐 싸기와 할 일',
+  'help.article.packing-lists.packs.add.title': '‘새 목록’ 선택',
+  'help.article.packing-lists.packs.add.detail':
+    '버튼은 ‘목록’ 탭 위쪽에 있습니다.',
+  'help.article.packing-lists.packs.shape.title': '목록의 용도 정하기',
+  'help.article.packing-lists.packs.shape.detail':
+    '이름을 정하고 종류를 ‘짐 싸기’, ‘할 일’, ‘장보기’, ‘서류’ 중에서 고르세요. ‘소속’은 ‘여행에 함께하는 모두’로 두거나 한 사람을 선택하세요.',
+  'help.article.packing-lists.packs.items.title': '항목 추가하기',
+  'help.article.packing-lists.packs.items.detail':
+    '목록 아래 입력란에 항목을 입력하고 Enter를 누르세요. 입력란 옆의 버튼을 누르면 전체 양식이 열려 무게, 그룹, 담당자를 정할 수 있습니다.',
+  'help.article.packing-lists.packs.groups':
+    '‘그룹 추가’를 선택하면 의류 같은 제목 아래에 항목을 모을 수 있습니다. 빈 짐 목록에는 흔히 챙기는 물건이 담긴 ‘스타터 세트 추가’도 있습니다.',
+  'help.article.packing-lists.packs.templates':
+    '목록을 다시 쓰려면 목록 메뉴에서 ‘템플릿으로 저장’을 선택하세요. 워크스페이스의 모든 사람이 템플릿을 볼 수 있고, ‘템플릿에서’를 누르면 여행에 새 목록이 추가됩니다.',
+  'help.article.packing-lists.packs.roles.title': '목록을 바꿀 수 있는 사람',
+  'help.article.packing-lists.packs.roles.body':
+    '여행 소유자와 편집자가 목록을 바꿀 수 있습니다. 여행을 볼 수 있는 다른 사람은 읽기만 할 수 있습니다. 보관된 여행은 복원하기 전까지 아무도 바꿀 수 없습니다.',
+  'help.article.packing-lists.ticking.heading': '체크하기',
+  'help.article.packing-lists.ticking.body':
+    '짐을 쌌거나 일을 마쳤으면 항목 옆의 칸에 체크하세요. 목록을 여는 모든 사람에게 같은 체크가 보이고, 진행 막대도 함께 움직입니다.',
+  'help.article.packing-lists.ticking.filters':
+    '‘아직 할 일’과 ‘완료’는 체크 여부로 항목을 거릅니다. ‘공유’는 모두를 위한 목록을, ‘내 것’은 내 목록을 보여 줍니다.',
+  'help.article.packing-lists.ticking.all':
+    '목록 메뉴에는 ‘전부 체크’, ‘체크 전부 해제’, ‘다음 여행용으로 초기화’가 있습니다. 초기화하면 항목은 남고 체크만 사라집니다.',
+  'help.article.packing-lists.copy.heading': '여행 복사하기',
+  'help.article.packing-lists.copy.body':
+    '‘내 여행’에서 여행 메뉴를 열고 ‘복사’를 선택하세요. 사본의 이름을 정하고 날짜를 지정하거나 ‘날짜 없이 복사’를 선택한 다음 ‘여행 복사’를 누르세요. 여행을 볼 수 있는 사람은 누구나 복사할 수 있고, 사본은 복사한 사람의 것입니다.',
+  'help.article.packing-lists.copy.carries':
+    '날짜, 장소, 메모, 목록이 복사되며 할 일 목록은 제외됩니다. 복사된 목록은 체크된 항목과 담당자가 없는 상태입니다.',
+  'help.article.packing-lists.copy.stays.title': '복사되지 않는 것',
+  'help.article.packing-lists.copy.stays.body':
+    '예약, 교통편, 숙박, 지출, 파일, 여행 참여자는 복사되지 않습니다.',
+  'help.article.getting-started.next.packing.label': '짐 목록',
+  'help.article.getting-started.next.packing.description':
+    '짐을 싸고, 체크하고, 여행을 복사하세요.',
+  'help.article.sharing-a-trip.title': '여행 공유하기',
+  'help.article.sharing-a-trip.summary':
+    '여행에 사람을 추가하고, 할 수 있는 일과 여행을 볼 수 있는 사람을 정하세요.',
+  'help.article.sharing-a-trip.intro':
+    '여행 상단의 ‘공유’를 누르면 ‘참여자’ 화면이 열립니다. 누가 함께하는지, 누가 여행을 찾을 수 있는지 보여 줍니다.',
+  'help.article.sharing-a-trip.members.heading': '여행 멤버와 역할',
+  'help.article.sharing-a-trip.members.body':
+    '여행 멤버는 계정이 있고 여행에 참여한 사람입니다. 멤버마다 역할이 하나씩 있습니다.',
+  'help.article.sharing-a-trip.members.owner':
+    '소유자: 편집자가 하는 모든 일을 할 수 있고, 여행 정보 변경, 보관 또는 삭제, 참여자 관리도 합니다.',
+  'help.article.sharing-a-trip.members.editor':
+    '편집자: 일정과 비용을 바꾸고 여행의 대화, 메모, 투표에 참여합니다.',
+  'help.article.sharing-a-trip.members.viewer':
+    '뷰어: 비용과 대화를 포함해 여행을 읽을 수 있지만 아무것도 바꾸지 않습니다.',
+  'help.article.sharing-a-trip.members.add':
+    '사람을 추가하려면 소유자가 ‘사람 추가’에서 워크스페이스의 사람을 찾고, ‘참여 역할’에서 역할을 고른 뒤 ‘여행에 추가’를 누릅니다.',
+  'help.article.sharing-a-trip.members.change':
+    '소유자는 멤버의 역할을 바꾸거나 목록에서 내보낼 수 있습니다. 여행에는 소유자가 여러 명일 수 있습니다.',
+  'help.article.sharing-a-trip.members.link':
+    '소유자는 초대 링크를 만들 수도 있습니다. 워크스페이스에 속한 사람이 링크를 열면 뷰어나 편집자로 참여할 수 있으며, 소유자로는 참여할 수 없습니다. 링크를 교체하거나 끄면 이미 보낸 링크는 작동하지 않습니다.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    '워크스페이스 밖의 사람',
+  'help.article.sharing-a-trip.members.workspace.body':
+    '워크스페이스에 속한 사람만 여행 멤버가 될 수 있습니다. 새로운 사람은 먼저 워크스페이스 소유자나 관리자가 설정에서 초대합니다.',
+  'help.article.sharing-a-trip.guests.heading': '게스트',
+  'help.article.sharing-a-trip.guests.body':
+    '게스트는 함께 여행하지만 계정이 없는 사람입니다. 게스트는 이름만 있어 로그인할 수 없고 알림도 받지 않습니다.',
+  'help.article.sharing-a-trip.guests.add':
+    '게스트를 추가하려면 소유자가 ‘함께 여행하는 사람’에 이름을 입력하고 ‘게스트 추가’를 누릅니다. 한 여행에서 게스트 이름은 겹칠 수 없고, 게스트는 50명까지 가능합니다.',
+  'help.article.sharing-a-trip.guests.manage':
+    '소유자는 게스트 이름을 바꾸거나 게스트를 삭제할 수 있습니다. 그 사람이 나중에 멤버로 참여하면 소유자가 게스트를 그 멤버에 합칠 수 있습니다. 이 작업은 되돌릴 수 없습니다.',
+  'help.article.sharing-a-trip.visibility.heading': '여행을 볼 수 있는 사람',
+  'help.article.sharing-a-trip.visibility.private':
+    '새 여행은 비공개라서 멤버만 볼 수 있습니다.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    '소유자는 ‘이 여행을 찾을 수 있는 사람’에서 ‘워크스페이스의 모두에게 보이기’를 켤 수 있습니다. 그러면 워크스페이스의 모두가 여행을 열어 읽을 수 있지만, 일정은 소유자와 편집자만 바꿀 수 있습니다.',
+  'help.article.sharing-a-trip.leaving.heading': '여행에서 나가기',
+  'help.article.sharing-a-trip.leaving.body':
+    '멤버라면 누구나 나갈 수 있습니다. ‘참여자’ 화면에서 내 이름 옆의 ‘이 여행에서 나가기’를 선택하고 확인하세요.',
+  'help.article.sharing-a-trip.leaving.private':
+    '내가 추가한 내용은 여행에 남습니다. 비공개 여행은 다시 추가되기 전까지 열 수 없습니다. 워크스페이스에 공개된 여행이라면 계속 읽을 수 있습니다.',
+  'help.article.sharing-a-trip.leaving.costs':
+    '나가도 비용에서 내 몫은 지워지지 않습니다. 분담액은 유지되고 정산하지 않은 금액은 잔액에 남습니다.',
+  'help.article.sharing-a-trip.leaving.owner.title': '마지막 소유자',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    '여행에는 항상 소유자가 한 명 이상 있어야 합니다. 소유자가 나뿐이라면 먼저 다른 사람을 소유자로 지정하세요.',
+  'help.article.getting-started.next.sharing.label': '여행 공유하기',
+  'help.article.getting-started.next.sharing.description':
+    '사람을 추가하고 역할을 정하고 누가 볼지 선택하세요.',
+  'help.article.your-account-and-security.title': '내 계정과 보안',
+  'help.article.your-account-and-security.summary':
+    '프로필, 화면과 알림, 로그인, 워크스페이스를 설명합니다.',
+  'help.article.your-account-and-security.intro':
+    '계정 메뉴의 ‘설정’에는 계정과 워크스페이스의 설정이 모여 있습니다.',
+  'help.article.your-account-and-security.profile.heading': '내 프로필',
+  'help.article.your-account-and-security.profile.body':
+    '‘프로필’에는 이름, 이메일 주소, 워크스페이스에서의 역할이 표시됩니다. 이름과 이메일은 로그인하는 계정에서 가져옵니다.',
+  'help.article.your-account-and-security.profile.regional':
+    '‘날짜와 금액, 단위’에서 시간대, 통화, 날짜 형식, 한 주의 시작 요일, 거리 단위를 직접 고를 수 있습니다. 기본값으로 둔 항목은 워크스페이스를 따릅니다. ‘변경 사항 저장’를 눌러 선택을 저장합니다.',
+  'help.article.your-account-and-security.preferences.heading':
+    '언어, 화면, 알림',
+  'help.article.your-account-and-security.preferences.language':
+    '‘언어’에서 제품을 읽을 언어를 고릅니다. 이 선택은 나에게만 적용되며 로그인하는 모든 기기에서 유지됩니다. ‘워크스페이스 따르기’를 고르면 워크스페이스 언어로 돌아갑니다.',
+  'help.article.your-account-and-security.preferences.appearance':
+    '‘화면’에서 다음을 할 수 있습니다.',
+  'help.article.your-account-and-security.preferences.theme':
+    '‘라이트’, ‘다크’, ‘시스템’ 테마 고르기. ‘시스템’는 기기 설정을 따릅니다.',
+  'help.article.your-account-and-security.preferences.layout':
+    '‘넓은 레이아웃’을 켜서 앱의 전체 너비 사용하기. 이 브라우저에만 저장됩니다.',
+  'help.article.your-account-and-security.preferences.motion':
+    '‘모션 줄이기’를 켜서 애니메이션 줄이기.',
+  'help.article.your-account-and-security.preferences.map':
+    '‘지도 스타일’에서 플래너와 지도첩의 지도 고르기.',
+  'help.article.your-account-and-security.preferences.codes':
+    '‘확인 코드는 요청할 때까지 가리기’를 켜서 예약과 교통편의 확인 코드를 클릭하거나 누를 때까지 가리기.',
+  'help.article.your-account-and-security.preferences.notifications':
+    '‘알림’에서는 이벤트 종류마다 ‘앱 안에서’, ‘이메일’ 같은 스위치가 따로 있습니다. 나에게만 적용되며, 끄면 받는 알림이 달라질 뿐 일어나는 일은 그대로입니다.',
+  'help.article.your-account-and-security.security.heading': '로그인과 보안',
+  'help.article.your-account-and-security.security.body':
+    '‘보안’에는 이메일 주소의 인증 여부와 로그인 방법이 표시됩니다.',
+  'help.article.your-account-and-security.security.password':
+    '새 비밀번호를 설정하려면 ‘비밀번호 변경’을 고른 다음 ‘새 링크 요청하기’을 누릅니다. 한 번만 쓸 수 있고 한 시간 뒤 만료되는 링크가 이메일로 발송됩니다.',
+  'help.article.your-account-and-security.security.two-factor':
+    '‘2단계 인증’을 켜면 이메일과 비밀번호로 로그인할 때 인증 앱의 코드를 묻습니다. ‘켜기’를 고르고 비밀번호를 확인한 뒤, 설정 키를 앱에 추가하고 표시된 코드를 입력합니다.',
+  'help.article.your-account-and-security.security.passkeys':
+    '‘패스키 관리’에서 패스키를 추가하고 이름을 바꾸고 삭제합니다. 패스키로는 지문, 얼굴, 보안 키로 로그인할 수 있습니다.',
+  'help.article.your-account-and-security.security.backup.title':
+    '백업 코드를 보관하세요',
+  'help.article.your-account-and-security.security.backup.body':
+    '2단계 인증을 켜면 백업 코드를 받으며, 그때에만 표시됩니다. 인증 앱을 쓸 수 없을 때 코드마다 한 번씩 사용할 수 있습니다.',
+  'help.article.your-account-and-security.security.sessions':
+    '‘로그아웃’은 지금 쓰는 브라우저의 세션을 끝내며 다른 기기는 로그인 상태로 남습니다. 다른 기기도 끝내려면 표시되는 경우 ‘다른 기기에서 로그아웃’을 고릅니다.',
+  'help.article.your-account-and-security.workspace.heading': '내 워크스페이스',
+  'help.article.your-account-and-security.workspace.body':
+    '워크스페이스마다 여행, 장소, 사람이 따로 있습니다. 여러 곳에 속해 있다면 계정 메뉴에서 전환합니다.',
+  'help.article.your-account-and-security.workspace.settings':
+    '‘설정’의 ‘워크스페이스’에는 구성원과 역할, 사용 중인 좌석, 대기 중인 초대가 표시됩니다. ‘공용 기본값’에서는 워크스페이스의 소유자나 관리자가 구성원의 기본 통화, 언어, 시간대, 날짜 형식, 한 주의 시작 요일, 거리 단위를 정합니다.',
+  'help.article.your-account-and-security.workspace.invite':
+    '누군가를 초대하려면 소유자나 관리자가 계정 메뉴에서 ‘관리’를 연 다음 ‘멤버’을 엽니다.',
+  'help.article.your-account-and-security.workspace.leave':
+    '나가려면 구성원 목록에서 내 이름 옆의 ‘워크스페이스 나가기’를 누르고 확인합니다. 워크스페이스에 접근할 수 없게 됩니다. 계정은 남고, 워크스페이스의 여행과 비용 기록도 남습니다.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    '마지막 소유자',
+  'help.article.your-account-and-security.workspace.owner.body':
+    '워크스페이스에는 항상 소유자가 한 명 이상 있어야 합니다. 소유자가 나뿐이면 나갈 수 없습니다.',
+  'help.article.getting-started.next.account.label': '내 계정과 보안',
+  'help.article.getting-started.next.account.description':
+    '언어와 테마를 정하고, 로그인 방법을 관리하고, 워크스페이스를 확인합니다.',
+  'help.article.keyboard-shortcuts.title': '키보드 단축키',
+  'help.article.keyboard-shortcuts.summary':
+    '대화에 글을 쓰거나, 플래너에서 항목을 옮기거나, 지도와 목록을 사용할 때 작동하는 키입니다.',
+  'help.article.keyboard-shortcuts.intro':
+    '이것이 제품의 모든 키보드 단축키입니다. 어디서나 작동하는 단축키는 없으며, 각각 설명된 곳에서만 적용됩니다.',
+  'help.article.keyboard-shortcuts.conv.heading': '대화에 글쓰기',
+  'help.article.keyboard-shortcuts.conv.body':
+    '마우스나 트랙패드가 있는 기기에서 대화의 메시지 입력란에 있을 때:',
+  'help.article.keyboard-shortcuts.conv.send': '메시지를 보냅니다.',
+  'help.article.keyboard-shortcuts.conv.line': '새 줄을 추가합니다.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    '메시지를 수정하거나 답장하는 중에 취소합니다.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    '터치스크린에서는 Enter가 줄을 추가합니다. 보내려면 보내기 버튼을 사용하세요.',
+  'help.article.keyboard-shortcuts.planner.heading': '플래너에서 항목 옮기기',
+  'help.article.keyboard-shortcuts.planner.body':
+    '하루의 모든 경유지, 메모, 이동 수단에는 순서 변경 핸들이 있습니다. 핸들에 포커스가 있을 때:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    '항목을 집어 들고, 들고 있는 동안에는 그 항목이 위에 놓인 날에 내려놓습니다. Enter도 같은 일을 합니다.',
+  'help.article.keyboard-shortcuts.planner.move':
+    '들고 있는 항목을 일정 위아래로, 그리고 날짜 사이로 옮깁니다.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    '들고 있는 항목을 원래 자리로 돌려놓습니다.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    '아무것도 들고 있지 않으면 먼저 지도에 핀 놓기를 멈추고, 그다음 선택을 해제합니다.',
+  'help.article.keyboard-shortcuts.map.heading': '지도와 목록',
+  'help.article.keyboard-shortcuts.map.list':
+    '아틀라스에서 국가 목록은 Tab 키가 멈추는 곳이 하나입니다. 목록의 국가에 포커스가 있을 때:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    '목록을 한 번에 한 나라씩 위아래로 이동합니다.',
+  'help.article.keyboard-shortcuts.map.page':
+    '다섯 나라 위로 이동합니다. Page Down은 다섯 나라 아래로 이동합니다.',
+  'help.article.keyboard-shortcuts.map.home':
+    '첫 번째 나라로 이동합니다. End는 마지막 나라로 이동합니다.',
+  'help.article.keyboard-shortcuts.map.type':
+    '나라 이름의 앞부분을 입력하면 그 나라로 이동합니다.',
+  'help.article.keyboard-shortcuts.map.bars':
+    '지도 위의 카테고리 필터와 지도 컨트롤은 도구 모음입니다. 그중 하나의 버튼에 포커스가 있을 때:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    '버튼 사이를 이동합니다. 필터에서는 가로로, 컨트롤에서는 위아래로 움직입니다.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    '첫 번째 버튼으로 이동합니다. End는 마지막 버튼으로 이동합니다.',
+  'help.article.getting-started.next.shortcuts.label': '키보드 단축키',
+  'help.article.getting-started.next.shortcuts.description':
+    '어떤 키가 대신 쓰고, 옮기고, 둘러보는지 확인하세요.',
+  'help.article.plans-and-billing.title': '요금제와 결제',
+  'help.article.plans-and-billing.summary':
+    '워크스페이스의 요금제와 한도를 확인하고, 요금제를 바꾸고, 결제를 관리하세요.',
+  'help.article.plans-and-billing.intro':
+    '요금제는 사람이 아니라 워크스페이스에 속합니다. 모든 내용은 설정의 ‘결제’ 화면에 있습니다.',
+  'help.article.plans-and-billing.read.heading': '요금제와 한도 읽기',
+  'help.article.plans-and-billing.read.body':
+    '화면 위쪽에는 현재 요금제와 갱신되는지 종료되는지가 나옵니다. 그 아래 사용량은 워크스페이스가 한도마다 얼마나 썼는지 보여 줍니다: 멤버, 여행, 저장 공간, 장소.',
+  'help.article.plans-and-billing.read.live':
+    '사용량은 실시간으로 집계되며 지금 적용 중인 요금제를 따릅니다. 미터는 한도를 다 썼을 때와 요금제에 한도가 없을 때를 알려 줍니다.',
+  'help.article.plans-and-billing.read.role.title':
+    '소유자와 관리자만 바꿀 수 있습니다',
+  'help.article.plans-and-billing.read.role.body':
+    '워크스페이스 멤버라면 ‘결제’ 화면을 읽을 수는 있지만 바꿀 수는 없습니다.',
+  'help.article.plans-and-billing.change.heading': '요금제 바꾸기',
+  'help.article.plans-and-billing.change.interval.title':
+    '월간 또는 연간 고르기',
+  'help.article.plans-and-billing.change.interval.detail':
+    '요금제 위의 ‘결제 주기’ 스위치를 사용하세요.',
+  'help.article.plans-and-billing.change.members.title': '멤버 수 정하기',
+  'help.article.plans-and-billing.change.members.detail':
+    '멤버당 청구되는 요금제에서는 먼저 멤버 수를 고르세요. 이미 워크스페이스에 있는 인원보다 적을 수 없습니다.',
+  'help.article.plans-and-billing.change.choose.title': '요금제 고르기',
+  'help.article.plans-and-billing.change.choose.detail':
+    '원하는 요금제의 버튼을 누르세요. 변경에 따라 결제하러 Polar로 가거나, 변경이 바로 적용되어 여기로 돌아옵니다.',
+  'help.article.plans-and-billing.change.confirm':
+    '그러면 화면이 새 요금제를 확인하거나, 변경이 예약되었다고 알리며 적용일을 알려 줍니다. 아직 기다리는 중이면 ‘새로 고침’를 사용하세요.',
+  'help.article.plans-and-billing.change.code':
+    '프로모션 코드가 있나요? 요금제 위의 ‘프로모션 코드가 있으신가요?’를 열고 입력하세요. 다음 갱신부터 적용됩니다.',
+  'help.article.plans-and-billing.pay.heading': '결제 관리',
+  'help.article.plans-and-billing.pay.body':
+    '‘결제 관리’는 결제 서비스 업체인 Polar의 결제 포털을 엽니다. 카드, 청구 주소, 영수증은 그곳에서 관리하며 해지도 마찬가지입니다.',
+  'help.article.plans-and-billing.pay.none':
+    '워크스페이스가 유료 요금제를 고르기 전에는 결제 프로필이 없고 ‘결제 관리’가 꺼져 있습니다. 유료 요금제를 고르면 만들어집니다.',
+  'help.article.plans-and-billing.pay.orders':
+    '화면 더 아래의 ‘주문’에는 워크스페이스의 주문이 최신순으로 나옵니다.',
+  'help.article.plans-and-billing.pay.failed':
+    '마지막 결제가 처리되지 않았다면 위쪽 요금제 블록이 알려 줍니다. 포털에서 카드를 업데이트하세요.',
+  'help.article.getting-started.next.billing.label': '요금제와 결제',
+  'help.article.getting-started.next.billing.description':
+    '요금제와 한도를 확인하고, 요금제를 바꾸고, 결제를 관리하세요.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

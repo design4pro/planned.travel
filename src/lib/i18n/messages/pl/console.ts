@@ -562,6 +562,32 @@ const messages = {
   'providers.edit.critical': 'Alarmuj przy (%)',
   'providers.edit.thresholds.hint':
     'Gdzie miernik robi się bursztynowy i czerwony. Ostrzeżenie nie może być powyżej alarmu.',
+
+  'nav.workspaces': 'Przestrzenie bez członków',
+  'nav.workspaces.description': 'Nikt w nich nie został',
+  'workspaces.title': 'Przestrzenie robocze bez członków',
+  'workspaces.description':
+    'Przestrzenie robocze, do których nikt nie należy, pozostałe po usuniętych kontach. Ich podróże i pliki nadal są przechowywane.',
+  'workspaces.error.title': 'Nie udało się wczytać przestrzeni roboczych',
+  'workspaces.empty.title': 'Brak przestrzeni roboczych bez członków',
+  'workspaces.empty.body':
+    'Każda przestrzeń robocza ma co najmniej jednego członka.',
+  'workspaces.created': 'Utworzono {date}',
+  'workspaces.subscription.none': 'Brak subskrypcji',
+  'workspaces.more': 'Pokaż więcej',
+  'workspaces.delete': 'Usuń',
+  'workspaces.delete.label': 'Usuń przestrzeń roboczą {id}',
+  'workspaces.delete.title': 'Usunąć trwale tę przestrzeń roboczą?',
+  'workspaces.delete.body':
+    'To trwale usunie przestrzeń roboczą {id} wraz z jej podróżami i plikami. Tej operacji nie można cofnąć i nic nie zostanie wcześniej wyeksportowane.',
+  'workspaces.delete.confirm': 'Usuń trwale',
+  'workspaces.delete.id':
+    'Wpisz identyfikator przestrzeni roboczej, aby potwierdzić',
+  'workspaces.delete.ref': 'Numer zgłoszenia',
+  'workspaces.delete.ref.hint':
+    'Numer zgłoszenia lub podobne oznaczenie, maksymalnie 280 znaków. Bez imion i nazwisk, adresów e-mail ani innych danych osobowych.',
+  'workspaces.delete.started':
+    'Usuwanie rozpoczęte. Przestrzeń zniknie z tej listy po jego zakończeniu.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -403,12 +403,70 @@ const messages = {
   'lists.template.error.load': 'A sablonok nem töltődtek be',
   'lists.template.empty.title': 'Még nincsenek sablonok',
   'lists.template.empty.body':
-    'Mentsd el sablonként azt a listát, amit ugyanígy újra összeállítanál, és ott lesz minden későbbi úton.',
+    'Válaszd a(z) „{menu}” lehetőséget egy listán, és itt lesz minden jövőbeli úthoz.',
   'lists.template.applying': 'Sablon alkalmazása folyamatban',
   'lists.template.dialogTitle': 'Indulás sablonból',
   'lists.template.loading': 'Sablonok betöltése',
   'lists.template.apply': 'Sablon alkalmazása',
   'lists.template.from': 'Sablonból',
+  'lists.template.save.menu': 'Mentés sablonként',
+  'lists.template.save.title': 'Mentés sablonként',
+  'lists.template.save.disclosure':
+    'A munkaterületed mindenki láthatja ezt a sablont a tartalmával együtt, és listát indíthat belőle.',
+  'lists.template.save.nameLabel': 'A sablon neve',
+  'lists.template.save.submit': 'Sablon mentése',
+  'lists.template.save.saving': 'Sablon mentése folyamatban',
+  'lists.template.save.toast': 'Sablon elmentve',
+  'lists.template.save.toastBody':
+    'Elmentve „{name}” néven. Indíts belőle listát a(z) „{from}” gombbal bármelyik úton.',
+  'lists.template.save.toastFailed': 'A sablon nem lett elmentve',
+  'lists.template.save.failed':
+    'A sablon nem lett elmentve. Ellenőrizd a kapcsolatot, és próbáld újra.',
+  'lists.template.save.forbidden':
+    'Az út listáit csak a tulajdonosa és a szerkesztői menthetik sablonként.',
+  'lists.template.save.conflict.title':
+    'A munkaterületeden már van „{name}” nevű sablon',
+  'lists.template.save.conflict.body':
+    'Válassz másik nevet, vagy tartsd meg mindkettőt úgy, hogy ezt „{suggested}” néven mented.',
+  'lists.template.save.conflict.copy': 'Mentés „{suggested}” néven',
+  'lists.template.save.replace.action': 'Cserélje le',
+  'lists.template.save.replace.title': 'Lecseréli a(z) „{name}” sablont?',
+  'lists.template.save.replace.body':
+    'A sablont ez a lista váltja fel a munkaterület mindenki számára. A belőle már létrehozott listák nem változnak. Ez nem vonható vissza.',
+  'lists.template.save.replace.confirm': 'Sablon lecserélése',
+  'lists.template.save.replace.busy': 'A sablon cseréje folyamatban',
+  'lists.template.save.limit.templates':
+    'A munkaterületed legfeljebb {max} sablont őriz. Törölj egyet, amelyet már nem használsz, majd mentsd ezt.',
+  'lists.template.save.limit.items':
+    'Egy sablon legfeljebb {max} elemet tartalmaz, ennek a listának pedig több van.',
+  'lists.template.delete.label': 'A(z) „{name}” törlése',
+  'lists.template.delete.title': 'Törlöd a(z) „{name}” sablont?',
+  'lists.template.delete.body': {
+    one: 'A sablon és a benne lévő {value} elem mindenki számára törlődik a munkaterületeden. Az ebből már létrehozott listák érintetlenek maradnak. Ez nem vonható vissza.',
+    other:
+      'A sablon és a benne lévő {value} elem mindenki számára törlődik a munkaterületeden. Az ebből már létrehozott listák érintetlenek maradnak. Ez nem vonható vissza.',
+  },
+  'lists.template.delete.confirm': 'Sablon törlése',
+  'lists.template.delete.done': 'Törölve: „{name}”.',
+  'lists.template.delete.toastFailed': 'A sablon törlése nem sikerült',
+  'lists.template.delete.failed':
+    'A sablon törlése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.',
+  'lists.template.delete.forbidden':
+    'Ezt a sablont csak az törölheti, aki mentette, vagy a munkaterület rendszergazdája.',
+  'lists.template.rename.label': 'A(z) „{name}” átnevezése',
+  'lists.template.rename.title': 'Sablon átnevezése',
+  'lists.template.rename.body':
+    'A munkaterületen mindenki az új nevet látja. A sablon tartalma nem változik.',
+  'lists.template.rename.submit': 'Sablon átnevezése',
+  'lists.template.rename.saving': 'Sablon átnevezése folyamatban',
+  'lists.template.rename.done': 'Új név: „{name}”.',
+  'lists.template.rename.conflict':
+    'A munkaterületeden már van „{name}” nevű sablon. Válassz másik nevet.',
+  'lists.template.rename.toastFailed': 'A sablon átnevezése nem sikerült',
+  'lists.template.rename.failed':
+    'A sablon átnevezése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.',
+  'lists.template.rename.forbidden':
+    'Ezt a sablont csak az nevezheti át, aki mentette, vagy a munkaterület rendszergazdája.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Nincs hozzárendelve',
@@ -489,6 +547,40 @@ const messages = {
     'A sorrendet nem sikerült menteni. A csoportok a korábbi helyükön maradtak.',
   'lists.group.toast.reorderFailedBody': 'Próbáld újra egy pillanat múlva.',
   'lists.group.toggle': 'Tételek itt: {name}',
+  'lists.starter.action': 'A kezdőcsomag hozzáadása',
+  'lists.starter.preview': {
+    one: 'Okmányok, ruházat, tisztálkodás, technika és egészség. Indulásként: {count} tétel.',
+    other:
+      'Okmányok, ruházat, tisztálkodás, technika és egészség. Indulásként: {count} tétel.',
+  },
+  'lists.starter.toast': 'A kezdőcsomag hozzáadva',
+  'lists.starter.failed':
+    'A kezdőcsomag nem lett hozzáadva. Semmi sem változott.',
+  'lists.starter.group.documents': 'Okmányok',
+  'lists.starter.group.clothing': 'Ruházat',
+  'lists.starter.group.toiletries': 'Tisztálkodás',
+  'lists.starter.group.tech': 'Technika',
+  'lists.starter.group.health': 'Egészség',
+  'lists.starter.item.passport': 'Útlevél vagy személyi igazolvány',
+  'lists.starter.item.insurance': 'Utazási biztosítás',
+  'lists.starter.item.tickets': 'Jegyek és foglalások',
+  'lists.starter.item.cards': 'Bankkártyák és készpénz',
+  'lists.starter.item.tshirts': 'Pólók',
+  'lists.starter.item.underwear': 'Fehérnemű és zokni',
+  'lists.starter.item.jacket': 'Dzseki',
+  'lists.starter.item.shoes': 'Kényelmes cipő',
+  'lists.starter.item.toothbrush': 'Fogkefe és fogkrém',
+  'lists.starter.item.shampoo': 'Sampon és szappan',
+  'lists.starter.item.deodorant': 'Dezodor',
+  'lists.starter.item.sunscreen': 'Napozókrém',
+  'lists.starter.item.charger': 'Telefontöltő',
+  'lists.starter.item.powerbank': 'Powerbank',
+  'lists.starter.item.adapter': 'Csatlakozóadapter',
+  'lists.starter.item.headphones': 'Fejhallgató',
+  'lists.starter.item.medication': 'Vényköteles gyógyszer',
+  'lists.starter.item.firstAid': 'Elsősegély-csomag',
+  'lists.starter.item.painkillers': 'Fájdalomcsillapító',
+  'lists.starter.item.sanitizer': 'Kézfertőtlenítő',
   'lists.group.remove.title': 'Törli ezt: „{name}”?',
   'lists.group.remove.confirm': 'Csoport törlése',
   'lists.group.remove.body': {
@@ -510,7 +602,16 @@ const messages = {
   'lists.group.legacy.actionAria':
     'A(z) {list} címsorainak csoporttá alakítása',
   'lists.group.legacy.done':
-    'Mostantól átnevezheti, törölheti és összecsukhatja őket, és tételeket mozgathat közöttük.',
+    'Mostantól átnevezheti, törölheti és összecsukhatja őket, tételeket mozgathat közöttük, és megadhatja, ki pakolja be őket.',
+  'lists.group.people.title': 'Ki pakolja',
+  'lists.group.people.done': 'Kész',
+  'lists.group.peopleAria':
+    'Válassza ki, ki pakolja be a(z) {name} csoportot, most: {people}',
+  'lists.group.peopleNone': 'Még senki',
+  'lists.group.toast.peopleSaved': 'Elmentve, ki pakolja a(z) {name} csoportot',
+  'lists.group.toast.peopleFailed':
+    'Nem sikerült menteni, ki pakolja. Semmi nem változott.',
+  'lists.group.toast.peopleFailedBody': 'Próbáld újra egy pillanat múlva.',
   'lists.group.legacy.ceiling':
     'A már meglévő csoportokkal együtt ezek átlépnék a(z) {max} csoportos korlátot.',
   'lists.group.legacy.failed':
@@ -565,7 +666,7 @@ const messages = {
   'lists.item.dialog.body':
     'A néven kívül minden elhagyható — a súlytól lesz valós a csomag összsúlya, a csoport pedig címsor alá teszi a tételt.',
   'lists.template.dialogBody':
-    'A sablon egy korábban elmentett listád. Ha alkalmazod, új listaként másolódik erre az útra — az eredeti érintetlen marad.',
+    'A sablon egy lista, amelyet a munkaterületed megőrzött. Alkalmazásakor új listaként másolódik erre az útra — az eredeti érintetlen marad.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Eltávolítod ezt: „{name}”?',
@@ -1446,7 +1547,131 @@ const messages = {
   'collections.page.ownerLeft': 'Tulajdonos: egy korábbi tag',
   'collections.empty.title': 'Még nincsenek mentett helyek',
   'collections.empty.body':
-    'Ments el egy helyet a térképről, egy másik utazásból vagy egy ajánlásból a gyűjteményhez.',
+    'Adj hozzá egy helyet magad, vagy adj hozzá helyeket az egyik utazásodból.',
+  'collections.fromTrip.button': 'Hozzáadás egy utazásból',
+  'collections.fromTrip.title': 'Helyek hozzáadása egy utazásból',
+  'collections.fromTrip.loading': 'Betöltés',
+  'collections.fromTrip.tripsLoadFailed':
+    'Nem sikerült betölteni az utazásaidat.',
+  'collections.fromTrip.placesLoadFailed':
+    'Nem sikerült betölteni az utazás helyeit.',
+  'collections.fromTrip.noTrips':
+    'Még nincs olyan utazásod, amelyből helyeket adhatnál hozzá.',
+  'collections.fromTrip.tripEmpty':
+    'Ebben az utazásban nincs hozzáadható hely.',
+  'collections.fromTrip.back': 'Vissza az utazásokhoz',
+  'collections.fromTrip.placesTitle': 'Helyek itt: {trip}',
+  'collections.fromTrip.alreadyIn': 'Már ebben a gyűjteményben van',
+  'collections.fromTrip.addNone': 'Helyek hozzáadása',
+  'collections.fromTrip.noneTicked': 'Jelöld be a hozzáadandó helyeket.',
+  'collections.fromTrip.privateNote':
+    'Ez az utazás nincs megosztva a munkaterületeddel, ezért a jegyzetei és leírásai nem másolódnak át.',
+  'collections.fromTrip.addedNone': 'Nem került hozzáadásra hely.',
+  'collections.fromTrip.failed':
+    'Nem sikerült hozzáadni ezeket a helyeket. Semmi sem került hozzáadásra.',
+  'collections.fromTrip.unconfirmed':
+    'Nem sikerült megerősíteni, hogy a helyek hozzáadódtak. Ellenőrizd a gyűjteményt, mielőtt újra próbálkozol.',
+  'collections.saveTo.button': 'Mentés más gyűjteményekbe',
+  'collections.saveTo.title': 'Mentés más gyűjteményekbe',
+  'collections.saveTo.loadFailed': 'Nem sikerült betölteni a gyűjteményeidet.',
+  'collections.saveTo.empty':
+    'Nincs más gyűjteményed, ahová ezt a helyet menthetnéd.',
+  'collections.saveTo.alreadySaved': 'Már mentve',
+  'collections.saveTo.saveNone': 'Mentés',
+  'collections.saveTo.noneChecked':
+    'Válaszd ki a gyűjteményeket, amelyekbe menteni szeretnél.',
+  'collections.saveTo.failed':
+    'Nem sikerült elmenteni ezt a helyet. Semmi sem lett mentve.',
+  'collections.saveTo.unconfirmed':
+    'Nem sikerült megerősíteni, hogy a hely mentésre került. Ellenőrizd a gyűjteményeidet, mielőtt újra próbálkozol.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} hely',
+    other: '{count} hely',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} kijelölve, ennél többet nem adhatsz hozzá egyszerre',
+    other: '{count} kijelölve, ennél többet nem adhatsz hozzá egyszerre',
+  },
+  'collections.fromTrip.footer': {
+    one: '{count} hely lesz hozzáadva',
+    other: '{count} hely lesz hozzáadva',
+  },
+  'collections.fromTrip.add': {
+    one: '{count} hely hozzáadása',
+    other: '{count} hely hozzáadása',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} hely hozzáadva.',
+    other: '{count} hely hozzáadva.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} már benne volt.',
+    other: '{count} már benne volt.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Egy hely egyszerre legfeljebb {count} gyűjteménybe menthető.',
+    other: 'Egy hely egyszerre legfeljebb {count} gyűjteménybe menthető.',
+  },
+  'collections.saveTo.save': {
+    one: 'Mentés {count} gyűjteménybe',
+    other: 'Mentés {count} gyűjteménybe',
+  },
+  'collections.saveTo.saved': {
+    one: 'Mentve {count} gyűjteménybe.',
+    other: 'Mentve {count} gyűjteménybe.',
+  },
+  'collections.bulk.region': 'Kijelölt helyek',
+  'collections.bulk.selected': {
+    one: '{count} kijelölve',
+    other: '{count} kijelölve',
+  },
+  'collections.bulk.select': '{name} kijelölése',
+  'collections.bulk.cap': {
+    one: '{count} kijelölve – ennyi a legtöbb, amin egyszerre műveletet végezhetsz.',
+    other:
+      '{count} kijelölve – ennyi a legtöbb, amin egyszerre műveletet végezhetsz.',
+  },
+  'collections.bulk.status': 'Állapot beállítása',
+  'collections.bulk.label': 'Címke hozzáadása',
+  'collections.bulk.noLabels': 'Még nincs címke',
+  'collections.bulk.labelFull': {
+    one: '{count} hely már a lehető legtöbb címkét viseli. Semmi nem változott.',
+    other:
+      '{count} hely már a lehető legtöbb címkét viseli. Semmi nem változott.',
+  },
+  'collections.bulk.copy': 'Másolás más gyűjteményekbe',
+  'collections.bulk.remove': 'Eltávolítás',
+  'collections.bulk.clear': 'Kijelölés törlése',
+  'collections.bulk.removeConfirm': {
+    one: '{count} hely eltávolítása ebből a gyűjteményből? Ezt nem lehet visszavonni.',
+    other:
+      '{count} hely eltávolítása ebből a gyűjteményből? Ezt nem lehet visszavonni.',
+  },
+  'collections.bulk.removeConfirmButton': 'Eltávolítás',
+  'collections.bulk.removed': {
+    one: '{count} hely eltávolítva.',
+    other: '{count} hely eltávolítva.',
+  },
+  'collections.bulk.statusSet': {
+    one: '{count} hely állapota {status} lett.',
+    other: '{count} hely állapota {status} lett.',
+  },
+  'collections.bulk.labelAdded': {
+    one: '{count} helyhez hozzáadva: {label}.',
+    other: '{count} helyhez hozzáadva: {label}.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} hely már nem felel meg ennek a szűrőnek.',
+    other: '{count} hely már nem felel meg ennek a szűrőnek.',
+  },
+  'collections.bulk.removeFailed':
+    'Nem sikerült eltávolítani ezeket a helyeket. Semmi nem változott. Próbáld újra.',
+  'collections.bulk.statusFailed':
+    'Nem sikerült módosítani az állapotot. Semmi nem változott. Próbáld újra.',
+  'collections.bulk.labelFailed':
+    'Nem sikerült hozzáadni a címkét. Semmi nem változott. Próbáld újra.',
+  'collections.bulk.unconfirmed':
+    'Nem tudtuk megerősíteni az eredményt. Ellenőrizd a gyűjteményt, mielőtt újra próbálkoznál.',
   'collections.filtered.title': 'Erre a szűrőre semmi nem illik',
   'collections.filtered.body':
     'Válassz másik állapotot, vagy töröld azokat a címkéket, amelyekre szűrsz.',
@@ -1454,6 +1679,31 @@ const messages = {
   'collections.filtered.showing': {
     one: 'Megjelenített mentett helyek: {count}',
     other: 'Megjelenített mentett helyek: {count}',
+  },
+  'collections.map.label': 'A gyűjtemény helyeinek térképe',
+  'collections.map.toggle': 'Térkép',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Pozíció hozzáadása ehhez: {name}',
+  'collections.map.openFailed': 'Nem sikerült megnyitni ezt a helyet.',
+  'collections.list.showMore': 'Továbbiak megjelenítése',
+  'collections.list.loading': 'További helyek betöltése',
+  'collections.list.retry': 'Próbálja újra',
+  'collections.list.loadFailed': 'Nem sikerült több helyet betölteni.',
+  'collections.map.empty': {
+    one: 'Még pozíció nélküli helyek: {count}',
+    other: 'Még pozíció nélküli helyek: {count}',
+  },
+  'collections.map.partial': {
+    one: 'A térképen nem szereplő helyek: {count}',
+    other: 'A térképen nem szereplő helyek: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Megjelenített első jelölők: {count}',
+    other: 'Megjelenített első jelölők: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Betöltött további helyek: {count}',
+    other: 'Betöltött további helyek: {count}',
   },
   'collections.filters.statusGroup': 'Szűrés állapot szerint',
   'collections.labels.filterGroup': 'Szűrés címke szerint',
@@ -1544,6 +1794,77 @@ const messages = {
     other: 'A név maximális hossza karakterben: {count}',
   },
   'collections.edit.currentColour': 'Jelenlegi szín',
+  'collections.discard.title': 'Elveted a módosításokat?',
+  'collections.discard.confirm': 'Elvetés',
+  'collections.discard.keep': 'Szerkesztés folytatása',
+  'collections.add.button': 'Hely hozzáadása',
+  'collections.add.title': 'Hely hozzáadása',
+  'collections.add.name': 'Név',
+  'collections.add.city': 'Város',
+  'collections.add.country': 'Ország',
+  'collections.add.address': 'Cím',
+  'collections.add.website': 'Weboldal',
+  'collections.add.phone': 'Telefon',
+  'collections.add.notes': 'Jegyzetek',
+  'collections.add.price': 'Ár',
+  'collections.add.currency': 'Pénznem',
+  'collections.add.position': 'Pozíció (nem kötelező)',
+  'collections.add.position.hint':
+    'Illessz be egy pozíciót egy térképről: mindkét mező kitöltődik.',
+  'collections.add.latitude': 'Szélesség',
+  'collections.add.longitude': 'Hosszúság',
+  'collections.add.position.pair':
+    'Add meg a szélességet és a hosszúságot is, vagy hagyd mindkettőt üresen.',
+  'collections.add.name.required': 'Adj meg egy nevet.',
+  'collections.add.name.tooLong': {
+    one: 'Legfeljebb {count} karaktert használj.',
+    other: 'Legfeljebb {count} karaktert használj.',
+  },
+  'collections.add.price.invalid': 'Adj meg érvényes árat.',
+  'collections.add.currency.required': 'Válassz pénznemet ehhez az árhoz.',
+  'collections.add.website.invalid':
+    'Olyan webcímet adj meg, amely https://-sel kezdődik.',
+  'collections.add.latitude.range':
+    'A szélességnek -90 és 90 között kell lennie.',
+  'collections.add.longitude.range':
+    'A hosszúságnak -180 és 180 között kell lennie.',
+  'collections.add.save': 'Hely mentése',
+  'collections.add.saved': 'A(z) {name} bekerült ebbe a gyűjteménybe.',
+  'collections.add.failed':
+    'Nem sikerült elmenteni ezt a helyet. A megadott adatok megmaradtak.',
+  'collections.add.unconfirmed':
+    'Nem tudtuk megerősíteni, hogy a hely elmentődött. Ellenőrizd a gyűjteményt, mielőtt újra hozzáadod.',
+  'collections.sheet.close': 'Bezárás',
+  'collections.sheet.edit': 'Szerkesztés',
+  'collections.sheet.cancelEdit': 'Szerkesztés megszakítása',
+  'collections.sheet.remove': 'Hely eltávolítása',
+  'collections.sheet.removeHint':
+    'Csak {owner} vagy egy adminisztrátor távolíthat el helyeket.',
+  'collections.sheet.removeHintAdminOnly':
+    'Csak adminisztrátor távolíthat el helyeket.',
+  'collections.sheet.save': 'Módosítások mentése',
+  'collections.sheet.notes': 'Jegyzetek',
+  'collections.sheet.noNotes': 'Még nincs jegyzet',
+  'collections.sheet.phone': 'Telefon',
+  'collections.sheet.website': 'Weboldal',
+  'collections.sheet.savedBy': 'Mentette: {name}',
+  'collections.sheet.provenance': 'Mentve innen: {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Mentve innen: {trip}',
+  'collections.sheet.provenance.unknown': 'Egy útról mentve',
+  'collections.sheet.saved': 'A módosítások mentve.',
+  'collections.sheet.failed':
+    'Nem sikerült elmenteni a módosításokat. A megadott adatok megmaradtak.',
+  'collections.sheet.unconfirmed':
+    'Nem tudtuk megerősíteni, hogy a módosítások elmentődtek. Ellenőrizd a helyet, mielőtt újra próbálkozol.',
+  'collections.sheet.removeConfirm':
+    'Eltávolítod a(z) {name} helyet ebből a gyűjteményből? Ez nem vonható vissza.',
+  'collections.sheet.removeConfirmButton': 'Eltávolítás',
+  'collections.sheet.removed':
+    'A(z) {name} el lett távolítva ebből a gyűjteményből.',
+  'collections.sheet.removeFailed':
+    'Nem sikerült eltávolítani ezt a helyet. Semmi sem változott.',
+  'collections.sheet.removeUnconfirmed':
+    'Nem tudtuk megerősíteni, hogy a hely el lett távolítva. Ellenőrizd a gyűjteményt.',
   'collections.delete.title': 'Törlöd ezt: {name}?',
   'collections.delete.loading': 'A gyűjtemény tartalmának betöltése',
   'collections.delete.loadErrorTitle': 'A gyűjtemény nem ellenőrizhető',

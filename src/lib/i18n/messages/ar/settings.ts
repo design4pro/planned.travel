@@ -890,6 +890,429 @@ const messages = {
   'taxonomy.colourInvalid': 'أدخل لونًا سداسيًا عشريًا، مثل #3b82f6.',
   'taxonomy.categoryRemoved':
     'تمت إزالة هذه الفئة. اختر فئة أخرى أو اترك المكان بلا فئة.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'الدليل',
+  'help.eyebrow': 'الدليل',
+  'help.title': 'استخدام planned.travel',
+  'help.description': 'كيف ترتبط الشاشات ببعضها، بكلمات بسيطة.',
+  'help.search.label': 'ابحث عن مقالة بعنوانها',
+  'help.search.placeholder': 'ابحث بالعنوان',
+  'help.search.count': {
+    zero: 'لا مقالات ({count})',
+    one: 'مقالة واحدة ({count})',
+    two: 'مقالتان ({count})',
+    few: '{count} مقالات',
+    many: '{count} مقالة',
+    other: '{count} مقالة',
+  },
+  'help.search.clear': 'مسح البحث',
+  'help.empty.title': 'لا شيء يطابق ذلك',
+  'help.empty.body': 'جرّب كلمة أقصر، أو امسح البحث لعرض كل المقالات.',
+  'help.contents': 'المحتويات',
+  'help.contents.label': 'محتويات الدليل',
+  'help.next': 'التالي: {title}',
+  'help.anchor.copy': 'انسخ رابط {section}',
+  'help.anchor.copied': 'نُسخ الرابط',
+  'help.anchor.failed':
+    'تعذّر نسخ الرابط. شريط العنوان يشير الآن إلى هذا القسم.',
+  'help.notFound.title': 'هذه المقالة غير موجودة',
+  'help.notFound.body':
+    'ربما يكون الرابط قديمًا أو مكتوبًا بشكل خاطئ. تجد القائمة الحالية في الدليل.',
+  'help.notFound.back': 'العودة إلى الدليل',
+  'help.error': 'لم يتم تحميل الدليل',
+  'help.article.getting-started.title': 'البداية',
+  'help.article.getting-started.summary':
+    'مساحة عملك ورحلتك الأولى ومكان كل شيء.',
+  'help.article.getting-started.intro':
+    'يجمع planned.travel رحلتك في مكان واحد: الأيام والحجوزات والأمتعة والمال.',
+  'help.article.getting-started.workspace.heading': 'مساحة عملك ورحلاتك',
+  'help.article.getting-started.workspace.body':
+    'كل ما تخطط له يوجد في مساحة عمل، وكل رحلة تتبع مساحة عمل واحدة بالضبط. تبقى الرحلة الجديدة خاصة بأعضائها إلى أن يُغيَّر مستوى ظهورها.',
+  'help.article.getting-started.workspace.switch':
+    'تعمل في مساحة عمل واحدة في كل مرة. تعرض قائمة الحساب المساحات التي تنتمي إليها، فيمكنك التبديل بينها أو إنشاء أخرى.',
+  'help.article.getting-started.trip.heading': 'بدء رحلة',
+  'help.article.getting-started.trip.open.title': 'افتح رحلاتك',
+  'help.article.getting-started.trip.open.detail':
+    'اختر «رحلاتي» في شريط التنقل، ثم «كل الرحلات». إذا لم تكن لديك رحلات بعد، فستعرض عليك الشاشة الأولى أن تبدأ واحدة.',
+  'help.article.getting-started.trip.new.title': 'اختر «رحلة جديدة»',
+  'help.article.getting-started.trip.new.detail':
+    'أعطِ الرحلة اسمًا. هذا كل ما تحتاج إليه: الوجهة والتواريخ وعملة الميزانية يمكن أن تنتظر.',
+  'help.article.getting-started.trip.create.title': 'أنشئ الرحلة',
+  'help.article.getting-started.trip.create.detail':
+    'اختر «أنشئ الرحلة». إذا أدخلت تواريخ، فستُبنى منها خطة الرحلة يومًا بيوم.',
+  'help.article.getting-started.trip.undated.title': 'لا تواريخ بعد؟',
+  'help.article.getting-started.trip.undated.body':
+    'الرحلة التي بلا تواريخ لها مع ذلك أيام مرقّمة، فيمكنك بدء التخطيط قبل أن تحجز أي شيء.',
+  'help.article.getting-started.around.heading': 'التنقل في التطبيق',
+  'help.article.getting-started.around.body':
+    'أربعة أقسام تظهر دائمًا في شريط التنقل، أعلى الشاشة العريضة وأسفل شاشة الهاتف:',
+  'help.article.getting-started.around.trips':
+    'رحلاتي: ما هو قادم وكل رحلة تخطط لها.',
+  'help.article.getting-started.around.vacay':
+    'الإجازات: الأيام التي تغيب فيها، مقارنةً بأيام غياب الآخرين.',
+  'help.article.getting-started.around.atlas':
+    'الأطلس: خريطة للبلدان التي زرتها.',
+  'help.article.getting-started.around.journey':
+    'اليوميات: دفتر سفر يُصنع من رحلاتك.',
+  'help.article.getting-started.around.tabs':
+    'داخل الرحلة، علامات التبويب هي: الخطة والتنقلات والحجز والقوائم والتكاليف والملفات والتعاون.',
+  'help.article.getting-started.around.menu':
+    'قائمة الحساب، خلف صورتك، تضم «الإعدادات» و«الخطة والفواتير» وهذا الدليل.',
+  'help.article.getting-started.next.heading': 'إلى أين بعد ذلك',
+  'help.article.getting-started.next.trips.label': 'رحلاتك',
+  'help.article.getting-started.next.trips.description':
+    'اعرض كل الرحلات، أو ابدأ رحلة جديدة.',
+  'help.article.getting-started.next.settings.label': 'الإعدادات',
+  'help.article.getting-started.next.settings.description':
+    'ملفك الشخصي واللغة والمظهر والإشعارات.',
+  'help.article.planning-a-trip-day-by-day.title': 'تخطيط الرحلة يومًا بيوم',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'أضف الأماكن، وحدّد لكل منها يومًا، واحتفظ بالملاحظات والتنقلات إلى جانبها.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'تعرض علامة تبويب «الخطة» في الرحلة يومًا تلو الآخر، إلى جانب خريطة ولوحة بالأماكن التي جمعتها.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'الأيام والمحطات',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'يضم كل يوم قائمة واحدة بالترتيب الذي ستتبعه: المحطات والملاحظات والتنقلات. المحطة هي مكان وضعته في يوم.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'المكان الذي ليس له يوم ينتظر في لوحة «الأماكن» حتى تحدّد له يومًا.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'من يمكنه تغيير الخطة',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'يمكن لمالك الرحلة ومحرّريها تغييرها. أما الآخرون فيمكنهم قراءتها فقط، والرحلة المؤرشفة للقراءة فقط.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'إضافة مكان',
+  'help.article.planning-a-trip-day-by-day.add.open.title': 'اختر «إضافة مكان»',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'يفتح ذلك نموذجًا للمكان الجديد.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'سمِّ المكان',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'يكفي الاسم للبدء. يمكنك تحديد موقعه لاحقًا.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'اختر يومًا، أو اتركه دون جدولة',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'إذا حدّدت يومًا صار محطة فيه، وإلا بقي في لوحة «الأماكن».',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'للبدء من الخريطة بدلًا من ذلك، افتح القائمة بجانب «إضافة مكان»، واختر «ضعه على الخريطة» ثم حدّد النقطة.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'نقل العناصر بين الأيام',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'اسحب محطة أو ملاحظة من مقبضها لإعادة ترتيبها أو نقلها إلى يوم آخر. وتتيح قائمة المحطة أيضًا «نقل إلى يوم آخر» و«إعادته إلى غير المجدولة».',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'لا يظهر المكان في اليوم الواحد إلا مرة واحدة، والملاحظة تتبع يومًا دائمًا.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'عندما يكون التركيز على مقبض إعادة الترتيب: التقط العنصر، وحرّكه بمفاتيح الأسهم، ثم اضغط مجددًا لإفلاته. ويعيده مفتاح Escape إلى مكانه.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'المحطات ذات الوقت المحدد',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'إذا تعارض الموضع الجديد مع وقت أحد العناصر، فستُسأل أولًا. ونقله يمسح الوقت.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'الملاحظات',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'اختر «إضافة ملاحظة» في أحد الأيام لأي شيء ليس مكانًا، مثل تذكير باستلام التذاكر.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'السطر الوحيد للملاحظة هو ما يظهر في اليوم. ويمكنك إضافة تفاصيل أطول ووقت وأيقونة.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'الحجوزات والتنقلات في اليوم',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'حدّد يومًا لترى إقاماته وملاحظاته وحجوزاته معًا. ويمكنك إضافة إقامة من هناك.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'تظهر التنقلات التي تضيفها في علامة تبويب «التنقلات» في الأيام التي تحدث فيها. يأتي يوم التنقل من تواريخه، لذا غيّرها في تلك العلامة.',
+  'help.article.getting-started.next.planning.label': 'تخطيط الرحلة يومًا بيوم',
+  'help.article.getting-started.next.planning.description':
+    'أضف الأماكن، ورتّب أيامك، واحتفظ بالملاحظات.',
+  'help.article.money-and-who-owes-what.title': 'المال ومن يدين لمن',
+  'help.article.money-and-who-owes-what.summary':
+    'سجّل تكاليف الرحلة وقسّمها واعرف من يدين لمن.',
+  'help.article.money-and-who-owes-what.intro':
+    'افتح رحلة واختر «التكاليف». تجد هناك مصروفات الرحلة وما على كل شخص وما له.',
+  'help.article.money-and-who-owes-what.expense.heading': 'تسجيل مصروف',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'اختر «أضف المصروف»',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'الزر في أعلى تبويب «التكاليف».',
+  'help.article.money-and-who-owes-what.expense.what.title': 'اذكر الغرض منه',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'أعطه اسمًا ومبلغًا. يمكنك أيضًا تحديد الفئة والتاريخ وإضافة ملاحظة.',
+  'help.article.money-and-who-owes-what.expense.payer.title': 'اختر من دفع',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'يبدأ حقل «دفعها» بالقيمة «لا أحد بعد». اختر الشخص الذي دفع حتى يصبح الآخرون مدينين له، ثم اختر «أضف المصروف».',
+  'help.article.money-and-who-owes-what.expense.change':
+    'يمكنك تعديل مصروف أو حذفه من سطره. لا يمكن التراجع عن الحذف.',
+  'help.article.money-and-who-owes-what.split.heading': 'تقسيم المصروف',
+  'help.article.money-and-who-owes-what.split.body':
+    'يُقسَّم المصروف الجديد بالتساوي بين كل من في الرحلة. ألغِ تحديد من لا يخصّه، أو اختر طريقة أخرى للتقسيم.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'بالتساوي: يدفع كل من يشمله المصروف المبلغ نفسه.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'بالمبلغ: تكتب ما على كل شخص، ويجب أن يساوي مجموع المبالغ الإجمالي.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'أنصبة: تعطي كل شخص وزنًا، مثلًا نصيبان لثنائي ونصيب واحد لكل من الآخرين.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'نسبة: تحدد لكل شخص نسبة مئوية، ويجب أن يكون مجموعها 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'العملات',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'لكل رحلة عملة ميزانية تُختار عند إنشائها. تظهر الإجماليات والأرصدة بهذه العملة.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'إذا دفعت بعملة أخرى فاخترها في المصروف وأدخل ما بلغه المبلغ بعملة الميزانية في كشف حسابك. يُحفظ المبلغان معًا، ولا يتغير السعر بينهما بتغير أسعار الصرف. وإذا كان للرحلة سعر مسجّل لتلك العملة، يقترح النموذج مبلغًا يمكنك تغييره.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'تضيف «عملة العرض» رقمًا ثانيًا تقريبيًا بعملة تختارها، يخصّك وحدك. والرقم الذي لا سعر مسجّلًا له يُوسم بأنه «غير محوّل».',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'تغيير عملة الميزانية',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'لا يستطيع ذلك إلا مالك الرحلة، من تبويب «التكاليف». يؤكد المالك سعر صرف واحدًا، ثم تُحوَّل به الإجماليات والأرصدة.',
+  'help.article.money-and-who-owes-what.settle.heading': 'تسوية الحسابات',
+  'help.article.money-and-who-owes-what.settle.body':
+    'تقترح «التسوية» من يدفع لمن حتى تتصفّى الحسابات. وتعرض «الأرصدة» وضع كل شخص.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'عندما يدفع أحدهم، اختر «تسوية» بجانب الاقتراح وراجع التفاصيل وسجّل الدفعة. ولأي دفعة أخرى اختر «إضافة دفعة».',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'لا يمكن تعديل دفعة. إذا كانت خاطئة فاحذفها وسجّلها من جديد.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'لا تنتقل أي أموال',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'تسجيل دفعة يحدّث الأرصدة فقط. أنت من يرسل المال، بتحويل مصرفي أو نقدًا مثلًا.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'من يستطيع تغيير التكاليف',
+  'help.article.money-and-who-owes-what.roles.write':
+    'يستطيع مالكو الرحلة ومحرّروها إضافة المصروفات وتعديلها وحذفها وتسجيل الدفعات.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'أما المشاهدون وأعضاء مساحة العمل الذين يرون الرحلة دون أن يكونوا ضمنها فيمكنهم قراءة التكاليف دون تغييرها. وفي الرحلة المؤرشفة لا يستطيع أحد تغييرها حتى تُستعاد.',
+  'help.article.getting-started.next.money.label': 'المال ومن يدين لمن',
+  'help.article.getting-started.next.money.description':
+    'سجّل التكاليف وقسّمها وسوِّ الحسابات.',
+  'help.article.packing-lists.title': 'قوائم الحزم',
+  'help.article.packing-lists.summary':
+    'أنشئ قوائم حزم ومهام، وأشّر على ما أنجزته، وانسخ رحلة.',
+  'help.article.packing-lists.intro':
+    'افتح رحلة واختر «القوائم». ستجد هناك قوائم الحزم والمهام الخاصة بالرحلة.',
+  'help.article.packing-lists.packs.heading': 'الحزم والمهام',
+  'help.article.packing-lists.packs.add.title': 'اختر «قائمة جديدة»',
+  'help.article.packing-lists.packs.add.detail':
+    'تجد الزر أعلى تبويب «القوائم».',
+  'help.article.packing-lists.packs.shape.title': 'حدّد الغرض من القائمة',
+  'help.article.packing-lists.packs.shape.detail':
+    'سمِّ القائمة واختر نوعها: «الحزم» أو «مهام» أو «مشتريات» أو «مستندات». وتحت «تنتمي إلى»، أبقِ «كل من في الرحلة» أو اختر شخصًا واحدًا.',
+  'help.article.packing-lists.packs.items.title': 'أضف محتوياتها',
+  'help.article.packing-lists.packs.items.detail':
+    'اكتب عنصرًا في الحقل أسفل القائمة واضغط Enter. ويفتح الزر المجاور للحقل النموذج الكامل حيث يمكنك تحديد وزن أو مجموعة أو مسؤول.',
+  'help.article.packing-lists.packs.groups':
+    'اختر «إضافة مجموعة» لترتيب العناصر تحت عناوين مثل الملابس. وتعرض قائمة الحزم الفارغة أيضًا «إضافة المجموعة الأولية»، وفيها أشياء شائعة للبدء بها.',
+  'help.article.packing-lists.packs.templates':
+    'لاستخدام قائمة مرة أخرى، اختر «حفظ كقالب» من قائمة خياراتها. يمكن لكل من في مساحة العمل رؤية القالب، ويضيف «من قالب» قائمة جديدة منه إلى رحلة.',
+  'help.article.packing-lists.packs.roles.title': 'من يمكنه تغيير القوائم',
+  'help.article.packing-lists.packs.roles.body':
+    'يمكن لمالك الرحلة ومحرريها تغيير القوائم. ويمكن لغيرهم ممن يرون الرحلة قراءتها. وفي الرحلة المؤرشفة لا يمكن لأحد تغييرها حتى تُستعاد.',
+  'help.article.packing-lists.ticking.heading': 'التأشير على ما أُنجز',
+  'help.article.packing-lists.ticking.body':
+    'أشّر على المربع بجانب العنصر عند حزمه أو إنجازه. يرى كل من يفتح القائمة التأشيرة نفسها، ويتقدم شريط التقدم معها.',
+  'help.article.packing-lists.ticking.filters':
+    'يصفّي «ما زال مطلوبًا» و«منجَز» العناصر حسب تأشيرها. ويعرض «مشتركة» القوائم المخصصة لكل من في الرحلة، ويعرض «قوائمي» القوائم التي تخصك.',
+  'help.article.packing-lists.ticking.all':
+    'تحتوي قائمة خيارات كل قائمة على «تأشير الكل» و«إزالة كل التأشيرات» و«إعادة الضبط للرحلة القادمة»، وهذا الأخير يُبقي العناصر ويزيل تأشيراتها.',
+  'help.article.packing-lists.copy.heading': 'نسخ رحلة',
+  'help.article.packing-lists.copy.body':
+    'في «رحلاتي»، افتح قائمة خيارات الرحلة واختر «نسخ». سمِّ النسخة وحدّد تواريخها أو اختر «نسخ بدون تواريخ»، ثم اختر «نسخ الرحلة». يمكن لكل من يرى الرحلة نسخها، وتكون النسخة ملكًا له.',
+  'help.article.packing-lists.copy.carries':
+    'تنتقل الأيام والأماكن والملاحظات والقوائم، ما عدا قوائم المهام. وتصل القائمة المنسوخة دون أي تأشيرة ودون إسناد لأحد.',
+  'help.article.packing-lists.copy.stays.title': 'ما لا يُنسخ',
+  'help.article.packing-lists.copy.stays.body':
+    'لا تُنسخ الحجوزات ووسائل النقل والإقامات والمصروفات والملفات والأشخاص المشاركون في الرحلة.',
+  'help.article.getting-started.next.packing.label': 'قوائم الحزم',
+  'help.article.getting-started.next.packing.description':
+    'احزم أمتعتك وأشّر على ما أنجزته وانسخ رحلة.',
+  'help.article.sharing-a-trip.title': 'مشاركة رحلة',
+  'help.article.sharing-a-trip.summary':
+    'أضف أشخاصًا إلى رحلة، وحدّد ما يمكنهم فعله ومن يمكنه رؤيتها.',
+  'help.article.sharing-a-trip.intro':
+    'يفتح زر «مشاركة» في أعلى الرحلة شاشة «الأشخاص»، وفيها ترى من في الرحلة ومن يمكنه العثور عليها.',
+  'help.article.sharing-a-trip.members.heading': 'أعضاء الرحلة وأدوارهم',
+  'help.article.sharing-a-trip.members.body':
+    'عضو الرحلة شخص لديه حساب ومنضم إلى الرحلة. ولكل عضو دور واحد.',
+  'help.article.sharing-a-trip.members.owner':
+    'المالك: يفعل كل ما يفعله المحرّر، ويغيّر كذلك تفاصيل الرحلة ويؤرشفها أو يحذفها ويدير أشخاصها.',
+  'help.article.sharing-a-trip.members.editor':
+    'المحرّر: يغيّر الخطة والتكاليف، ويشارك في محادثة الرحلة وملاحظاتها واستطلاعاتها.',
+  'help.article.sharing-a-trip.members.viewer':
+    'المشاهد: يقرأ الرحلة بما فيها تكاليفها ومحادثتها، ولا يغيّر شيئًا.',
+  'help.article.sharing-a-trip.members.add':
+    'لإضافة شخص، ينتقل المالك إلى «إضافة شخص»، ويختار شخصًا من مساحة العمل، ثم يحدّد دوره في «ينضم بصفة»، ثم يختار «إضافة إلى الرحلة».',
+  'help.article.sharing-a-trip.members.change':
+    'يستطيع المالك تغيير دور عضو أو إزالته من القائمة. ويمكن أن يكون للرحلة أكثر من مالك.',
+  'help.article.sharing-a-trip.members.link':
+    'يستطيع المالك أيضًا إنشاء رابط دعوة. ومن يفتحه من أعضاء مساحة العمل يمكنه الانضمام بصفة مشاهد أو محرّر، لا مالك. واستبدال الرابط أو إيقافه يُبطل النسخ التي أُرسلت من قبل.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'شخص من خارج مساحة العمل',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'لا يصير عضوًا في الرحلة إلا من هو في مساحة عملك. يدعو مالك مساحة العمل أو مديرها الشخص الجديد من الإعدادات أولًا.',
+  'help.article.sharing-a-trip.guests.heading': 'الضيوف',
+  'help.article.sharing-a-trip.guests.body':
+    'الضيف شخص يسافر معك وليس لديه حساب. وهو مجرد اسم: لا يمكنه تسجيل الدخول ولا تصله إشعارات.',
+  'help.article.sharing-a-trip.guests.add':
+    'لإضافة ضيف، يكتب المالك اسمه تحت «يسافرون معك» ثم يختار «إضافة ضيف». لا يمكن لضيفين في الرحلة أن يحملا الاسم نفسه، وتتسع الرحلة لما يصل إلى 50 ضيفًا.',
+  'help.article.sharing-a-trip.guests.manage':
+    'يستطيع المالك إعادة تسمية ضيف أو إزالته. وإذا انضم هذا الشخص لاحقًا بصفة عضو، يمكن للمالك دمج الضيف في ذلك العضو. ولا يمكن التراجع عن ذلك.',
+  'help.article.sharing-a-trip.visibility.heading': 'من يمكنه رؤية الرحلة',
+  'help.article.sharing-a-trip.visibility.private':
+    'الرحلة الجديدة خاصة: لا يراها إلا أعضاؤها.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'تحت «من يمكنه العثور على هذه الرحلة»، يستطيع المالك تفعيل «ظاهرة لكل من في مساحة العمل». عندئذ يمكن للجميع فيها فتح الرحلة وقراءتها، لكن لا يغيّر الخطة إلا المالكون والمحرّرون.',
+  'help.article.sharing-a-trip.leaving.heading': 'مغادرة رحلة',
+  'help.article.sharing-a-trip.leaving.body':
+    'يمكن لأي عضو المغادرة: في شاشة «الأشخاص»، اختر «مغادرة هذه الرحلة» بجانب اسمك ثم أكّد.',
+  'help.article.sharing-a-trip.leaving.private':
+    'يبقى ما أضفته في الرحلة. ولن تتمكن من فتح رحلة خاصة ما لم تُضَف إليها من جديد. أما إن كانت الرحلة ظاهرة لمساحة العمل فيمكنك الاستمرار في قراءتها.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'المغادرة لا تمحو نصيبك من التكاليف: تبقى حصصك، وتبقى المبالغ غير المسوّاة في الأرصدة.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'المالك الأخير',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'يبقى للرحلة مالك واحد على الأقل دائمًا. إن كنت المالك الوحيد، فاجعل شخصًا آخر مالكًا أولًا.',
+  'help.article.getting-started.next.sharing.label': 'مشاركة رحلة',
+  'help.article.getting-started.next.sharing.description':
+    'أضف أشخاصًا، وامنحهم أدوارًا، وحدّد من يرى الرحلة.',
+  'help.article.your-account-and-security.title': 'حسابك وأمانه',
+  'help.article.your-account-and-security.summary':
+    'ملفك الشخصي، والمظهر والإشعارات، وتسجيل الدخول، ومساحة عملك.',
+  'help.article.your-account-and-security.intro':
+    'تجمع «الإعدادات» في قائمة الحساب خيارات حسابك ومساحة عملك.',
+  'help.article.your-account-and-security.profile.heading': 'ملفك الشخصي',
+  'help.article.your-account-and-security.profile.body':
+    'يعرض قسم «الملف الشخصي» اسمك وبريدك الإلكتروني ودورك في مساحة العمل. يأتي الاسم والبريد من الحساب الذي تسجّل الدخول به.',
+  'help.article.your-account-and-security.profile.regional':
+    'في «التواريخ والمبالغ والوحدات» يمكنك اختيار منطقتك الزمنية وعملتك وتنسيق التاريخ وأول أيام الأسبوع ووحدة المسافة. وما تتركه على الإعداد الافتراضي يتبع مساحة العمل. اختر «حفظ التغييرات» لحفظ اختياراتك.',
+  'help.article.your-account-and-security.preferences.heading':
+    'اللغة والمظهر والإشعارات',
+  'help.article.your-account-and-security.preferences.language':
+    'في «اللغة» اختر اللغة التي تقرأ بها المنتج. ينطبق اختيارك عليك وحدك، على كل جهاز تسجّل الدخول منه. ويعيدك «اتبع مساحة العمل» إلى لغة مساحة العمل.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'في «المظهر» يمكنك:',
+  'help.article.your-account-and-security.preferences.theme':
+    'اختيار سمة «فاتح» أو «داكن» أو «النظام». وسمة «النظام» تتبع جهازك.',
+  'help.article.your-account-and-security.preferences.layout':
+    'تشغيل «تخطيط عريض» لاستخدام عرض التطبيق كاملًا. يُحفظ هذا في هذا المتصفح فقط.',
+  'help.article.your-account-and-security.preferences.motion':
+    'تشغيل «تقليل الحركة» لتخفيف الحركة.',
+  'help.article.your-account-and-security.preferences.map':
+    'اختيار خريطة المخطِّط والأطلس من «نمط الخريطة».',
+  'help.article.your-account-and-security.preferences.codes':
+    'تشغيل «إخفاء رموز التأكيد حتى أطلبها» لإبقاء رموز التأكيد في الحجوزات ووسائل النقل مخفية حتى تنقر على أحدها أو تلمسه.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'في «الإشعارات» لكل نوع من الأحداث مفاتيحه الخاصة، ومنها «في التطبيق» و«البريد». وهي تخصّك وحدك: إيقاف أحدها يغيّر ما يصلك من تنبيهات، لا ما يحدث.',
+  'help.article.your-account-and-security.security.heading':
+    'تسجيل الدخول والأمان',
+  'help.article.your-account-and-security.security.body':
+    'يبيّن قسم «الأمان» ما إذا كان بريدك الإلكتروني موثّقًا وكيف تسجّل الدخول.',
+  'help.article.your-account-and-security.security.password':
+    'لتعيين كلمة مرور جديدة اختر «تغيير كلمة المرور» ثم «اطلب رابطًا جديدًا». يصلك بالبريد رابط يعمل مرة واحدة وتنتهي صلاحيته بعد ساعة.',
+  'help.article.your-account-and-security.security.two-factor':
+    'تطلب «التحقق بخطوتين» رمزًا من تطبيق المصادقة عند تسجيل الدخول بالبريد وكلمة المرور. اختر «تفعيل»، وأكّد كلمة مرورك، وأضف مفتاح الإعداد إلى التطبيق، ثم أدخل الرمز الذي يعرضه.',
+  'help.article.your-account-and-security.security.passkeys':
+    'من «إدارة مفاتيح المرور» تضيف مفاتيح المرور وتعيد تسميتها وتزيلها، وهي تتيح لك الدخول ببصمتك أو وجهك أو مفتاح أمان.',
+  'help.article.your-account-and-security.security.backup.title':
+    'احتفظ برموز الاحتياط',
+  'help.article.your-account-and-security.security.backup.body':
+    'عند تشغيل المصادقة الثنائية تحصل على رموز احتياطية لا تُعرض إلا حينها. يعمل كل منها مرة واحدة إن تعذّر عليك استخدام تطبيق المصادقة.',
+  'help.article.your-account-and-security.security.sessions':
+    'ينهي «تسجيل الخروج» الجلسة في المتصفح الذي تستخدمه، وتبقى الأجهزة الأخرى مسجّلة الدخول. ولإنهائها اختر «تسجيل الخروج من الأجهزة الأخرى» حيثما كان متاحًا.',
+  'help.article.your-account-and-security.workspace.heading': 'مساحة عملك',
+  'help.article.your-account-and-security.workspace.body':
+    'لكل مساحة عمل رحلاتها وأماكنها وأشخاصها. إن كنت عضوًا في أكثر من واحدة فبدّل بينها من قائمة الحساب.',
+  'help.article.your-account-and-security.workspace.settings':
+    'يعرض قسم «مساحة العمل» ضمن «الإعدادات» الأعضاء وأدوارهم والمقاعد المستخدمة والدعوات المنتظرة. وفي «الإعدادات المشتركة» يحدّد مالك مساحة العمل أو مشرفها العملة واللغة والمنطقة الزمنية وتنسيق التاريخ وأول أيام الأسبوع ووحدة المسافة التي يبدأ بها الأعضاء.',
+  'help.article.your-account-and-security.workspace.invite':
+    'لدعوة شخص، يفتح المالك أو المشرف «الإدارة» من قائمة الحساب ثم «الأعضاء».',
+  'help.article.your-account-and-security.workspace.leave':
+    'للمغادرة اختر «مغادرة مساحة العمل» بجانب اسمك في قائمة الأعضاء ثم أكّد. ستفقد الوصول إلى مساحة العمل. يبقى حسابك، وتبقى رحلات المساحة وسجلات تكاليفها.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'المالك الأخير',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'تحتفظ مساحة العمل دائمًا بمالك واحد على الأقل. إن كنت المالك الوحيد فلا يمكنك مغادرتها.',
+  'help.article.getting-started.next.account.label': 'حسابك وأمانه',
+  'help.article.getting-started.next.account.description':
+    'اضبط اللغة والسمة، وأدِر طريقة دخولك، واطّلع على مساحة عملك.',
+  'help.article.keyboard-shortcuts.title': 'اختصارات لوحة المفاتيح',
+  'help.article.keyboard-shortcuts.summary':
+    'المفاتيح التي تعمل عند الكتابة في محادثة، ونقل العناصر في المخطِّط، واستخدام الخريطة وقوائمها.',
+  'help.article.keyboard-shortcuts.intro':
+    'هذه كل اختصارات لوحة المفاتيح في المنتج. لا يعمل أي منها في كل مكان: كل اختصار ينطبق فقط حيث وُصف.',
+  'help.article.keyboard-shortcuts.conv.heading': 'الكتابة في محادثة',
+  'help.article.keyboard-shortcuts.conv.body':
+    'في مربع الرسالة في محادثة، على جهاز بفأرة أو لوحة لمس:',
+  'help.article.keyboard-shortcuts.conv.send': 'يرسل الرسالة.',
+  'help.article.keyboard-shortcuts.conv.line': 'يضيف سطرًا جديدًا.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'يلغي أثناء تعديل رسالة أو الرد على رسالة.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'على شاشة اللمس يضيف Enter سطرًا. استخدم زر الإرسال للإرسال.',
+  'help.article.keyboard-shortcuts.planner.heading': 'نقل العناصر في المخطِّط',
+  'help.article.keyboard-shortcuts.planner.body':
+    'لكل محطة وملاحظة ووسيلة نقل في يوم مقبض لإعادة الترتيب. عندما يكون المقبض في التركيز:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'يلتقط العنصر، وما دام ممسوكًا يُسقطه على اليوم الذي يقع فوقه. يفعل Enter الشيء نفسه.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'ينقل العنصر الممسوك للأعلى وللأسفل في خط السير وبين الأيام.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'يعيد العنصر الممسوك إلى مكانه.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'عندما لا يُمسك شيء، يوقف أولًا وضع دبوس على الخريطة، ثم يمسح التحديد.',
+  'help.article.keyboard-shortcuts.map.heading': 'الخريطة وقوائمها',
+  'help.article.keyboard-shortcuts.map.list':
+    'في الأطلس، قائمة الدول محطة واحدة لمفتاح Tab. عندما تكون دولة من القائمة في التركيز:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'يتحرك لأعلى ولأسفل في القائمة، دولة واحدة في كل مرة.',
+  'help.article.keyboard-shortcuts.map.page':
+    'يصعد خمس دول. يهبط Page Down خمسًا.',
+  'help.article.keyboard-shortcuts.map.home':
+    'ينتقل إلى أول دولة. وينتقل End إلى الأخيرة.',
+  'help.article.keyboard-shortcuts.map.type':
+    'كتابة بداية اسم دولة تنتقل إليها.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'مرشح الفئات فوق الخريطة وعناصر تحكم الخريطة هي أشرطة أدوات. عندما يكون زر في أحدها في التركيز:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'ينتقل بين الأزرار: على امتداد المرشح، أو لأعلى ولأسفل بين عناصر التحكم.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'ينتقل إلى الزر الأول. وينتقل End إلى الأخير.',
+  'help.article.getting-started.next.shortcuts.label': 'اختصارات لوحة المفاتيح',
+  'help.article.getting-started.next.shortcuts.description':
+    'اعرف أي المفاتيح تكتب وتنقل وتتصفح نيابةً عنك.',
+  'help.article.plans-and-billing.title': 'الباقات والفوترة',
+  'help.article.plans-and-billing.summary':
+    'اطّلع على باقة مساحة العمل وحدودها، وغيّر الباقة، وأدر الدفع.',
+  'help.article.plans-and-billing.intro':
+    'الباقة تخص مساحة العمل لا شخصًا. كل ما هنا في شاشة «الفواتير» ضمن الإعدادات.',
+  'help.article.plans-and-billing.read.heading': 'قراءة باقتك وحدودها',
+  'help.article.plans-and-billing.read.body':
+    'يذكر أعلى الشاشة الباقة الحالية وهل تتجدد أم تنتهي. وتحته يبيّن الاستخدام كم استهلكت مساحة العمل من كل حد: الأعضاء والرحلات والتخزين والأماكن.',
+  'help.article.plans-and-billing.read.live':
+    'يُحسب الاستخدام مباشرةً ويتبع الباقة السارية الآن. ويخبرك المقياس عندما ينفد حده وعندما لا يكون للباقة حد.',
+  'help.article.plans-and-billing.read.role.title':
+    'المالكون والمشرفون فقط يستطيعون التغيير',
+  'help.article.plans-and-billing.read.role.body':
+    'إن كنت عضوًا في مساحة العمل فيمكنك قراءة شاشة «الفواتير» لكن لا يمكنك تغييرها.',
+  'help.article.plans-and-billing.change.heading': 'تغيير الباقة',
+  'help.article.plans-and-billing.change.interval.title': 'اختر شهريًا أو سنويًا',
+  'help.article.plans-and-billing.change.interval.detail':
+    'استخدم مفتاح «دورة الفاتورة» فوق الباقات.',
+  'help.article.plans-and-billing.change.members.title': 'حدّد الأعضاء',
+  'help.article.plans-and-billing.change.members.detail':
+    'في الباقة التي تُحتسب لكل عضو، اختر عدد الأعضاء أولًا. ولا يمكن أن يقل عن عدد الأشخاص الموجودين في مساحة العمل.',
+  'help.article.plans-and-billing.change.choose.title': 'اختر الباقة',
+  'help.article.plans-and-billing.change.choose.detail':
+    'اضغط زر الباقة التي تريدها. بحسب التغيير، تنتقل إلى Polar للدفع، أو يُطبَّق التغيير وتعود إلى هنا.',
+  'help.article.plans-and-billing.change.confirm':
+    'ثم تؤكد الشاشة الباقة الجديدة، أو تذكر أن التغيير مجدول وتاريخ سريانه. وإن كانت ما تزال تنتظر فاستخدم «تحديث».',
+  'help.article.plans-and-billing.change.code':
+    'هل لديك رمز ترويجي؟ افتح «هل لديك رمز ترويجي؟» فوق الباقات وأدخله. يسري من التجديد التالي.',
+  'help.article.plans-and-billing.pay.heading': 'إدارة الدفع',
+  'help.article.plans-and-billing.pay.body':
+    '«إدارة الفواتير» يفتح بوابة الفوترة لدى Polar، مزوّد الدفع لدينا. تُدار هناك بطاقتك وعنوان الفوترة والإيصالات، وكذلك الإلغاء.',
+  'help.article.plans-and-billing.pay.none':
+    'ما دامت مساحة العمل لم تختر باقة مدفوعة فلا ملف فوترة لها و«إدارة الفواتير» معطّل. واختيار باقة مدفوعة ينشئ واحدًا.',
+  'help.article.plans-and-billing.pay.orders':
+    '«الطلبات»، في أسفل الشاشة، يسرد طلبات مساحة العمل بالأحدث أولًا.',
+  'help.article.plans-and-billing.pay.failed':
+    'إن لم تنجح الدفعة الأخيرة فإن كتلة الباقة في الأعلى تذكر ذلك. حدّث بطاقتك في البوابة.',
+  'help.article.getting-started.next.billing.label': 'الباقات والفوترة',
+  'help.article.getting-started.next.billing.description':
+    'اطّلع على باقتك وحدودها، وغيّر الباقة، وأدر الدفع.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

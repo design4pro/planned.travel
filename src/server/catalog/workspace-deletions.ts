@@ -28,6 +28,9 @@ const snapshotSchema = z.strictObject({
   trips: z.number().int().nonnegative().optional(),
   fileRows: z.number().int().nonnegative().optional(),
   r2ObjectsDeleted: z.number().int().nonnegative().optional(),
+  workspaceCreatedAt: z.number().int().nonnegative().optional(),
+  objects: z.number().int().nonnegative().optional(),
+  operatorRole: z.string().max(60).optional(),
 })
 const requestSchema = z.discriminatedUnion('initiator', [
   z.strictObject({
@@ -59,7 +62,24 @@ export interface WorkspaceDeletionAuthority {
   readonly token: string
   readonly requestedBy: string | null
   readonly initiator: 'owner' | 'erasure'
+  /** A console deletion of a memberless workspace: a requester, and no departing member. */
+  readonly operator?: boolean
   readonly now: number
+}
+
+/** Who may be departing: the owner who asked, and nobody for an erasure or an operator. */
+function deletionRequesterMatches(
+  authority: WorkspaceDeletionAuthority,
+  departingUserId: string | undefined,
+) {
+  if (authority.operator)
+    return authority.requestedBy !== null && departingUserId === undefined
+  if (authority.initiator === 'owner')
+    return (
+      authority.requestedBy !== null &&
+      authority.requestedBy === departingUserId
+    )
+  return authority.requestedBy === null && departingUserId === undefined
 }
 
 /** Named sibling of the admission fence: no projection or general tenant/global join. */
@@ -72,10 +92,7 @@ export function workspaceDeletionAuthorityPresent(
   if (
     !authority ||
     authority.organizationId !== organizationId ||
-    (authority.initiator === 'owner'
-      ? authority.requestedBy === null ||
-        authority.requestedBy !== departingUserId
-      : authority.requestedBy !== null || departingUserId !== undefined)
+    !deletionRequesterMatches(authority, departingUserId)
   )
     return sql`0`
   const state = operation === 'drain' ? 'requested' : 'drained'
@@ -86,6 +103,7 @@ export function workspaceDeletionAuthorityPresent(
     and ${ledger.leaseToken} = ${authority.token}
     and ${ledger.requestedBy} is ${authority.requestedBy}
     and ${ledger.initiator} = ${authority.initiator}
+    and ${authority.operator ? sql`${ledger.requestRef} is not null` : sql`${ledger.requestRef} is null`}
     and ${ledger.state} = ${state} and ${ledger.refusalReason} is null
     and ${ledger.leaseUntil} > max(${authority.now}, cast(unixepoch('subsec') * 1000 as integer)))`
 }

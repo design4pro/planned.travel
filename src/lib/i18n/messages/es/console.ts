@@ -564,6 +564,33 @@ const messages = {
   'providers.edit.critical': 'Alarma al (%)',
   'providers.edit.thresholds.hint':
     'Dónde el medidor pasa a ámbar y a rojo. El aviso no puede superar a la alarma.',
+
+  'nav.workspaces': 'Espacios de trabajo sin miembros',
+  'nav.workspaces.description': 'No queda nadie en ellos',
+  'workspaces.title': 'Espacios de trabajo sin miembros',
+  'workspaces.description':
+    'Espacios de trabajo que no pertenecen a nadie, dejados por cuentas eliminadas. Sus viajes y archivos siguen almacenados.',
+  'workspaces.error.title': 'No se han podido cargar los espacios de trabajo',
+  'workspaces.empty.title': 'No hay espacios de trabajo sin miembros',
+  'workspaces.empty.body':
+    'Todos los espacios de trabajo tienen al menos un miembro.',
+  'workspaces.created': 'Creado el {date}',
+  'workspaces.subscription.none': 'Sin suscripción',
+  'workspaces.more': 'Mostrar más',
+  'workspaces.delete': 'Eliminar',
+  'workspaces.delete.label': 'Eliminar el espacio de trabajo {id}',
+  'workspaces.delete.title':
+    '¿Eliminar definitivamente este espacio de trabajo?',
+  'workspaces.delete.body':
+    'Se eliminará definitivamente el espacio de trabajo {id} junto con sus viajes y archivos. No se puede deshacer y antes no se exporta nada.',
+  'workspaces.delete.confirm': 'Eliminar definitivamente',
+  'workspaces.delete.id':
+    'Escribe el identificador del espacio de trabajo para confirmar',
+  'workspaces.delete.ref': 'Referencia de la solicitud',
+  'workspaces.delete.ref.hint':
+    'Un número de incidencia o similar, de hasta 280 caracteres. Sin nombres, direcciones de correo ni otros datos personales.',
+  'workspaces.delete.started':
+    'La eliminación ha empezado. El espacio de trabajo saldrá de esta lista cuando termine.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

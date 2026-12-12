@@ -912,6 +912,434 @@ const messages = {
   'taxonomy.colourInvalid': 'Zadejte hexadecimální barvu, například #3b82f6.',
   'taxonomy.categoryRemoved':
     'Tato kategorie byla odstraněna. Vyberte jinou nebo ponechte místo bez kategorie.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Příručka',
+  'help.eyebrow': 'Příručka',
+  'help.title': 'Jak používat planned.travel',
+  'help.description': 'Jak spolu obrazovky souvisejí, jednoduše vysvětleno.',
+  'help.search.label': 'Najít článek podle názvu',
+  'help.search.placeholder': 'Hledat podle názvu',
+  'help.search.count': {
+    one: '{count} článek',
+    few: '{count} články',
+    many: '{count} článku',
+    other: '{count} článků',
+  },
+  'help.search.clear': 'Vymazat hledání',
+  'help.empty.title': 'Nic tomu neodpovídá',
+  'help.empty.body':
+    'Zkuste kratší slovo, nebo vymažte hledání a zobrazte všechny články.',
+  'help.contents': 'Obsah',
+  'help.contents.label': 'Obsah příručky',
+  'help.next': 'Další: {title}',
+  'help.anchor.copy': 'Kopírovat odkaz na sekci {section}',
+  'help.anchor.copied': 'Odkaz zkopírován',
+  'help.anchor.failed':
+    'Odkaz se nepodařilo zkopírovat. Adresní řádek nyní ukazuje na tuto sekci.',
+  'help.notFound.title': 'Takový článek neexistuje',
+  'help.notFound.body':
+    'Odkaz může být starý nebo chybně napsaný. Aktuální seznam najdete v příručce.',
+  'help.notFound.back': 'Zpět do příručky',
+  'help.error': 'Příručku se nepodařilo načíst',
+  'help.article.getting-started.title': 'Začínáme',
+  'help.article.getting-started.summary':
+    'Váš prostor, vaše první cesta a kde co najdete.',
+  'help.article.getting-started.intro':
+    'planned.travel drží celou cestu na jednom místě: dny, rezervace, balení i peníze.',
+  'help.article.getting-started.workspace.heading': 'Váš prostor a vaše cesty',
+  'help.article.getting-started.workspace.body':
+    'Všechno, co plánujete, je v nějakém prostoru a každá cesta patří právě do jednoho. Nová cesta je soukromá pro své členy, dokud se nezmění její viditelnost.',
+  'help.article.getting-started.workspace.switch':
+    'Vždy pracujete v jednom prostoru. V nabídce účtu jsou ty, do kterých patříte, takže mezi nimi můžete přepínat nebo vytvořit další.',
+  'help.article.getting-started.trip.heading': 'Jak začít cestu',
+  'help.article.getting-started.trip.open.title': 'Otevřete své cesty',
+  'help.article.getting-started.trip.open.detail':
+    'V navigaci zvolte Moje cesty a potom Všechny cesty. Pokud zatím žádnou cestu nemáte, první obrazovka vám nabídne ji založit.',
+  'help.article.getting-started.trip.new.title': 'Zvolte Nová cesta',
+  'help.article.getting-started.trip.new.detail':
+    'Pojmenujte cestu. Víc není potřeba: cíl, termín i měna rozpočtu mohou počkat.',
+  'help.article.getting-started.trip.create.title': 'Vytvořte cestu',
+  'help.article.getting-started.trip.create.detail':
+    'Zvolte Vytvořit cestu. Pokud jste zadali data, sestaví se z nich plán den po dni.',
+  'help.article.getting-started.trip.undated.title': 'Ještě nemáte termín?',
+  'help.article.getting-started.trip.undated.body':
+    'I cesta bez dat má očíslované dny, takže můžete začít plánovat dřív, než cokoli zarezervujete.',
+  'help.article.getting-started.around.heading': 'Jak se vyznat',
+  'help.article.getting-started.around.body':
+    'V navigaci jsou vždy čtyři sekce, na široké obrazovce nahoře a na telefonu dole:',
+  'help.article.getting-started.around.trips':
+    'Moje cesty: co vás čeká a všechny cesty, které plánujete.',
+  'help.article.getting-started.around.vacay':
+    'Dovolená: dny, kdy jste pryč, v porovnání se všemi ostatními.',
+  'help.article.getting-started.around.atlas':
+    'Mapa světa: mapa zemí, které jste navštívili.',
+  'help.article.getting-started.around.journey':
+    'Deník: cestovní deník sestavený z vašich cest.',
+  'help.article.getting-started.around.tabs':
+    'Uvnitř cesty najdete karty Plán, Doprava, Rezervace, Seznamy, Náklady, Soubory a Spolupráce.',
+  'help.article.getting-started.around.menu':
+    'V nabídce účtu pod vaším obrázkem najdete Nastavení, Tarif a platby a tuto příručku.',
+  'help.article.getting-started.next.heading': 'Kam dál',
+  'help.article.getting-started.next.trips.label': 'Vaše cesty',
+  'help.article.getting-started.next.trips.description':
+    'Prohlédněte si všechny cesty, nebo začněte novou.',
+  'help.article.getting-started.next.settings.label': 'Nastavení',
+  'help.article.getting-started.next.settings.description':
+    'Váš profil, jazyk, vzhled a oznámení.',
+  'help.article.planning-a-trip-day-by-day.title': 'Plánování cesty den po dni',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Přidávejte místa, přiřazujte jim dny a mějte u nich poznámky i přesuny.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Karta Plán v cestě ji rozkládá den po dni, vedle mapy a panelu s místy, která jste nasbírali.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Dny a zastávky',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Každý den má jeden seznam v pořadí, v jakém ho projdete: zastávky, poznámky a přesuny. Zastávka je místo, které jste zařadili do některého dne.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Místo bez dne čeká v panelu Místa, dokud mu nějaký nepřiřadíte.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Kdo může plán měnit',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Měnit ho může vlastník cesty a ti, kdo mohou upravovat. Všichni ostatní ho mohou jen číst a archivovaná cesta je pouze pro čtení.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Přidání místa',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Zvolte Přidat místo',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Otevře se formulář pro nové místo.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Pojmenujte ho',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Na začátek stačí název. Polohu můžete nastavit později.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Vyberte den, nebo místo nechte nenaplánované',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'S vybraným dnem se z něj v tom dni stane zastávka. Bez dne zůstane v panelu Místa.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Chcete-li raději začít od mapy, otevřete nabídku vedle tlačítka Přidat místo, zvolte Umístit na mapu a vyberte bod.',
+  'help.article.planning-a-trip-day-by-day.move.heading': 'Přesouvání mezi dny',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Přetažením za úchyt změníte pořadí zastávky nebo poznámky, případně ji přesunete na jiný den. V nabídce zastávky najdete také Přesunout na jiný den a Zpět mezi nenaplánovaná.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Místo se v jednom dni může objevit jen jednou a poznámka vždy patří k některému dni.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Když je vybraný úchyt pro změnu pořadí: zvedněte položku, posuňte ji šipkami a dalším stisknutím ji pusťte. Klávesa Escape ji vrátí zpět.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Zastávky s časem',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Pokud nová pozice odporuje času u některé položky, nejprve se vás zeptáme. Přesunutím se čas vymaže.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Poznámky',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'U dne zvolte Přidat poznámku pro cokoli, co není místo, třeba pro připomínku vyzvednout vstupenky.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'V přehledu dne se zobrazuje jeden řádek poznámky. Můžete k ní doplnit delší podrobnosti, čas a ikonu.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Rezervace a doprava v rámci dne',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Vyberte den a uvidíte pohromadě jeho ubytování, poznámky a rezervace. Ubytování můžete přidat přímo odtud.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Přesuny, které přidáte na kartě Doprava, se zobrazí ve dnech, kdy se konají. Den přesunu vychází z jeho dat, takže je měňte na této kartě.',
+  'help.article.getting-started.next.planning.label':
+    'Plánování cesty den po dni',
+  'help.article.getting-started.next.planning.description':
+    'Přidávejte místa, uspořádejte si dny a pište si poznámky.',
+  'help.article.money-and-who-owes-what.title': 'Peníze a kdo komu dluží',
+  'help.article.money-and-who-owes-what.summary':
+    'Zapisujte, co cesta stojí, rozdělte to a podívejte se, kdo komu dluží.',
+  'help.article.money-and-who-owes-what.intro':
+    'Otevřete cestu a zvolte Náklady. Najdete tam výdaje cesty a to, kolik kdo dluží a kolik se dluží jemu.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Zapsání výdaje',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Zvolte Přidat výdaj',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Tlačítko je nahoře na kartě Náklady.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Napište, za co to bylo',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Zadejte název a částku. Můžete také nastavit kategorii a datum a přidat poznámku.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Vyberte, kdo platil',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Pole Zaplatil začíná na hodnotě Ještě nikdo. Vyberte, kdo platil, aby mu ostatní dlužili, a pak zvolte Přidat výdaj.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Výdaj můžete upravit nebo smazat přímo v jeho řádku. Smazání nelze vrátit.',
+  'help.article.money-and-who-owes-what.split.heading': 'Rozdělení',
+  'help.article.money-and-who-owes-what.split.body':
+    'Nový výdaj se dělí rovným dílem mezi všechny na cestě. Odškrtněte ty, kterých se netýká, nebo zvolte jiný způsob rozdělení.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Rovným dílem: každý zahrnutý platí stejně.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Přesně: napíšete, kolik kdo dluží, a částky musí dohromady dát celkovou sumu.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Podíly: rozdělení vážíte, například 2 podíly pro pár a 1 pro každého dalšího.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Procenta: každému přidělíte procenta a ta musí dohromady dát 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Měny',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Každá cesta má měnu rozpočtu, zvolenou při jejím vytvoření. Součty a zůstatky jsou v této měně.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Pokud jste platili v jiné měně, vyberte ji u výdaje a zadejte, kolik to podle výpisu dělalo v měně rozpočtu. Uloží se obě částky a kurz mezi nimi se se změnami na trhu nemění. Pokud už cesta pro tuto měnu kurz má, formulář navrhne částku, kterou můžete změnit.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Zobrazená měna přidá druhý, přibližný údaj v měně, kterou si zvolíte jen pro sebe. Údaj bez zaznamenaného kurzu je označen Nepřepočteno.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Změna měny rozpočtu',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Může to udělat jen vlastník cesty na kartě Náklady. Vlastník potvrdí jeden kurz a součty a zůstatky se jím přepočtou.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Vyrovnání',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Panel Vyrovnání navrhuje, kdo má komu zaplatit, aby byli všichni vyrovnaní. Zůstatky ukazují, jak na tom kdo je.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Když někdo zaplatí, zvolte u návrhu Vyrovnat, zkontrolujte údaje a platbu zapište. Pro jakoukoli jinou platbu zvolte Přidat platbu.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Platbu nelze upravit. Je-li chybná, smažte ji a zapište znovu.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Žádné peníze se nepřevádějí',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Zapsání platby jen aktualizuje zůstatky. Peníze posíláte sami, například převodem nebo v hotovosti.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Kdo může měnit náklady',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Vlastníci cesty a ti, kdo ji mohou upravovat, mohou přidávat, upravovat a mazat výdaje a zapisovat platby.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Čtenáři a členové pracovního prostoru, kteří cestu vidí, ale nejsou na ní, mohou náklady číst, ale ne měnit. U archivované cesty je nemůže měnit nikdo, dokud se neobnoví.',
+  'help.article.getting-started.next.money.label': 'Peníze a kdo komu dluží',
+  'help.article.getting-started.next.money.description':
+    'Zapisujte náklady, dělte je a vyrovnejte se.',
+  'help.article.packing-lists.title': 'Balicí seznamy',
+  'help.article.packing-lists.summary':
+    'Vytvářejte balicí seznamy a úkoly, odškrtávejte položky a kopírujte cesty.',
+  'help.article.packing-lists.intro':
+    'Otevřete cestu a zvolte Seznamy. Najdete tam balicí seznamy a úkoly k cestě.',
+  'help.article.packing-lists.packs.heading': 'Balení a úkoly',
+  'help.article.packing-lists.packs.add.title': 'Zvolte Nový seznam',
+  'help.article.packing-lists.packs.add.detail':
+    'Tlačítko je nahoře na kartě Seznamy.',
+  'help.article.packing-lists.packs.shape.title': 'Určete, k čemu seznam je',
+  'help.article.packing-lists.packs.shape.detail':
+    'Pojmenujte ho a vyberte druh: Balení, Úkoly, Nákupy nebo Doklady. V poli Patří nechte Všichni na cestě, nebo vyberte jednoho člověka.',
+  'help.article.packing-lists.packs.items.title': 'Přidejte položky',
+  'help.article.packing-lists.packs.items.detail':
+    'Napište položku do pole pod seznamem a stiskněte Enter. Tlačítko vedle pole otevře celý formulář, kde můžete zadat váhu, skupinu nebo odpovědnou osobu.',
+  'help.article.packing-lists.packs.groups':
+    'Volbou Přidat skupinu zařadíte položky pod nadpisy, například Oblečení. Prázdný balicí seznam také nabízí Přidat startovní sadu s běžnými věcmi do začátku.',
+  'help.article.packing-lists.packs.templates':
+    'Chcete-li seznam použít znovu, zvolte v jeho nabídce Uložit jako šablonu. Šablonu vidí všichni ve vašem pracovním prostoru a volba Ze šablony z ní přidá k cestě nový seznam.',
+  'help.article.packing-lists.packs.roles.title': 'Kdo může seznamy měnit',
+  'help.article.packing-lists.packs.roles.body':
+    'Seznamy může měnit vlastník cesty a editoři. Ostatní, kdo cestu vidí, je mohou číst. U archivované cesty je nemůže měnit nikdo, dokud se neobnoví.',
+  'help.article.packing-lists.ticking.heading': 'Odškrtávání',
+  'help.article.packing-lists.ticking.body':
+    'Až věc zabalíte nebo vyřídíte, zaškrtněte políčko u položky. Stejné odškrtnutí vidí každý, kdo seznam otevře, a ukazatel postupu se posune.',
+  'help.article.packing-lists.ticking.filters':
+    'Filtry Ještě zbývá a Hotovo rozlišují položky podle odškrtnutí. Společné ukáže seznamy pro všechny na cestě, Moje ty, které patří vám.',
+  'help.article.packing-lists.ticking.all':
+    'V nabídce seznamu najdete Odškrtnout vše, Zrušit všechna odškrtnutí a Vyčistit na další cestu, které položky ponechá a odškrtnutí odstraní.',
+  'help.article.packing-lists.copy.heading': 'Kopírování cesty',
+  'help.article.packing-lists.copy.body':
+    'Na stránce Moje cesty otevřete nabídku cesty a zvolte Kopírovat. Kopii pojmenujte, nastavte termín nebo zvolte Kopírovat bez termínu a pak Kopírovat cestu. Cestu může zkopírovat každý, kdo ji vidí, a kopie patří jemu.',
+  'help.article.packing-lists.copy.carries':
+    'Přenesou se dny, místa, poznámky a seznamy kromě úkolů. Zkopírovaný seznam nemá nic odškrtnuto a nikdo k němu není přiřazen.',
+  'help.article.packing-lists.copy.stays.title': 'Co se nekopíruje',
+  'help.article.packing-lists.copy.stays.body':
+    'Nekopírují se rezervace, doprava, pobyty, výdaje, soubory ani lidé na cestě.',
+  'help.article.getting-started.next.packing.label': 'Balicí seznamy',
+  'help.article.getting-started.next.packing.description':
+    'Sbalte se, odškrtávejte a zkopírujte cestu.',
+  'help.article.sharing-a-trip.title': 'Sdílení cesty',
+  'help.article.sharing-a-trip.summary':
+    'Přidávejte lidi na cestu, určete, co smějí, a rozhodněte, kdo ji uvidí.',
+  'help.article.sharing-a-trip.intro':
+    'Tlačítko Sdílet nahoře u cesty otevře obrazovku Lidé. Ukazuje, kdo na cestu jede a kdo ji může najít.',
+  'help.article.sharing-a-trip.members.heading':
+    'Účastníci cesty a jejich role',
+  'help.article.sharing-a-trip.members.body':
+    'Účastník cesty je člověk s účtem, který k cestě patří. Každý účastník má jednu roli.',
+  'help.article.sharing-a-trip.members.owner':
+    'Vlastník: smí vše jako ten, kdo může upravovat, a navíc mění údaje o cestě, archivuje ji nebo maže a spravuje lidi.',
+  'help.article.sharing-a-trip.members.editor':
+    'Může upravovat: mění plán a výdaje a zapojuje se do konverzace, poznámek a anket cesty.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Může prohlížet: čte cestu včetně výdajů a konverzace, ale nic nemění.',
+  'help.article.sharing-a-trip.members.add':
+    'Chce-li vlastník někoho přidat, v části Přidat někoho najde člověka z prostoru, v poli Připojí se jako vybere roli a zvolí Přidat na cestu.',
+  'help.article.sharing-a-trip.members.change':
+    'Vlastník může účastníkovi změnit roli nebo ho ze seznamu odebrat. Cesta může mít více vlastníků.',
+  'help.article.sharing-a-trip.members.link':
+    'Vlastník může také vytvořit odkaz na pozvání. Lidé z prostoru, kteří ho otevřou, se mohou připojit s právem prohlížet nebo upravovat, nikdy jako vlastníci. Po nahrazení nebo vypnutí odkazu přestanou dříve odeslané kopie fungovat.',
+  'help.article.sharing-a-trip.members.workspace.title': 'Někdo mimo prostor',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Účastníky cesty mohou být jen lidé z vašeho prostoru. Nového člověka nejprve v Nastavení pozve vlastník nebo správce prostoru.',
+  'help.article.sharing-a-trip.guests.heading': 'Hosté',
+  'help.article.sharing-a-trip.guests.body':
+    'Host je někdo, kdo cestuje s vámi a nemá účet. Host je jen jméno: nemůže se přihlásit a nedostává oznámení.',
+  'help.article.sharing-a-trip.guests.add':
+    'Vlastník ho přidá tak, že v části Cestují s tebou napíše jméno a zvolí Přidat hosta. Dva hosté jedné cesty nemohou mít stejné jméno a cesta pojme až 50 hostů.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Vlastník může hosta přejmenovat nebo odebrat. Pokud se dotyčný později připojí jako účastník, vlastník může hosta s tímto účastníkem sloučit. To nelze vrátit.',
+  'help.article.sharing-a-trip.visibility.heading': 'Kdo cestu vidí',
+  'help.article.sharing-a-trip.visibility.private':
+    'Nová cesta je soukromá: vidí ji jen její účastníci.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'V části Kdo může tuto cestu najít může vlastník zapnout Viditelné pro všechny v prostoru. Pak ji každý z prostoru může otevřít a číst, ale plán mění jen vlastníci a ti, kdo mohou upravovat.',
+  'help.article.sharing-a-trip.leaving.heading': 'Opuštění cesty',
+  'help.article.sharing-a-trip.leaving.body':
+    'Odejít může každý účastník: na obrazovce Lidé zvolte u svého jména Opustit tuto cestu a potvrďte.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Co jste přidali, na cestě zůstane. Soukromou cestu už neotevřete, dokud vás někdo znovu nepřidá. Je-li cesta viditelná pro prostor, můžete ji dál číst.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Odchodem váš podíl na výdajích nezmizí: podíly zůstávají a nevyrovnané peníze jsou dál v zůstatcích.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Poslední vlastník',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Cesta má vždy aspoň jednoho vlastníka. Jste-li jediný, nejprve udělejte vlastníkem někoho dalšího.',
+  'help.article.getting-started.next.sharing.label': 'Sdílení cesty',
+  'help.article.getting-started.next.sharing.description':
+    'Přidávejte lidi, přidělujte role a určete, kdo cestu vidí.',
+  'help.article.your-account-and-security.title': 'Váš účet a zabezpečení',
+  'help.article.your-account-and-security.summary':
+    'Profil, vzhled a oznámení, přihlašování a váš pracovní prostor.',
+  'help.article.your-account-and-security.intro':
+    '„Nastavení“ v nabídce účtu obsahuje možnosti vašeho účtu a pracovního prostoru.',
+  'help.article.your-account-and-security.profile.heading': 'Váš profil',
+  'help.article.your-account-and-security.profile.body':
+    '„Profil“ ukazuje vaše jméno, e-mailovou adresu a roli v prostoru. Jméno a e-mail pocházejí z účtu, kterým se přihlašujete.',
+  'help.article.your-account-and-security.profile.regional':
+    'V části „Data, peníze a jednotky“ si můžete zvolit vlastní časové pásmo, měnu, formát data, první den týdne a jednotku vzdálenosti. Co zůstane na výchozí hodnotě, řídí se prostorem. Volbou „Uložit změny“ výběr uložíte.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Jazyk, vzhled a oznámení',
+  'help.article.your-account-and-security.preferences.language':
+    'V části „Jazyk“ si vyberte jazyk, ve kterém produkt čtete. Volba platí jen pro vás, na každém zařízení, kde se přihlásíte. „Podle prostoru“ vás vrátí k jazyku prostoru.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'V části „Vzhled“ můžete:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Zvolit motiv „Světlé“, „Tmavé“ nebo „Podle systému“. „Podle systému“ se řídí zařízením.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Zapnout „Široké rozložení“ a využít celou šířku aplikace. Ukládá se jen v tomto prohlížeči.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Zapnout „Omezit animace“ a ztlumit animace.',
+  'help.article.your-account-and-security.preferences.map':
+    'V poli „Styl mapy“ vybrat mapu pro plánovač a atlas.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Zapnout „Skrývat potvrzovací kódy, dokud si je nevyžádám“, aby potvrzovací kódy u rezervací a dopravy zůstaly skryté, dokud na některý nekliknete nebo neklepnete.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'V části „Oznámení“ má každý druh události vlastní přepínače, například „V aplikaci“ a „E-mail“. Platí jen pro vás: vypnutím měníte, co se dozvíte, ne to, co se děje.',
+  'help.article.your-account-and-security.security.heading':
+    'Přihlašování a zabezpečení',
+  'help.article.your-account-and-security.security.body':
+    '„Zabezpečení“ ukazuje, zda je vaše e-mailová adresa ověřená a jak se přihlašujete.',
+  'help.article.your-account-and-security.security.password':
+    'Nové heslo nastavíte volbou „Změnit heslo“ a poté „Vyžádat nový odkaz“. E-mailem dostanete odkaz, který funguje jednou a za hodinu vyprší.',
+  'help.article.your-account-and-security.security.two-factor':
+    '„Dvoufázové ověření“ vyžaduje při přihlášení e-mailem a heslem kód z ověřovací aplikace. Zvolte „Zapnout“, potvrďte heslo, přidejte nastavovací klíč do aplikace a zadejte kód, který ukáže.',
+  'help.article.your-account-and-security.security.passkeys':
+    'V části „Spravovat klíče“ přidáváte, přejmenováváte a odebíráte přístupové klíče, díky nimž se přihlásíte otiskem prstu, obličejem nebo bezpečnostním klíčem.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Uschovejte si záložní kódy',
+  'help.article.your-account-and-security.security.backup.body':
+    'Při zapnutí dvoufázového ověření dostanete záložní kódy, které se zobrazí jen tehdy. Každý funguje jednou, když nemůžete použít ověřovací aplikaci.',
+  'help.article.your-account-and-security.security.sessions':
+    '„Odhlásit se“ ukončí relaci v tomto prohlížeči, ostatní zařízení zůstanou přihlášená. Ta odhlásíte volbou „Odhlásit ostatní zařízení“, pokud je nabízena.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Váš pracovní prostor',
+  'help.article.your-account-and-security.workspace.body':
+    'Pracovní prostor má vlastní cesty, místa a lidi. Patříte-li do více prostorů, přepínáte mezi nimi v nabídce účtu.',
+  'help.article.your-account-and-security.workspace.settings':
+    '„Prostor“ v části „Nastavení“ ukazuje členy a jejich role, obsazená místa a čekající pozvánky. V části „Společná nastavení“ vlastník nebo správce prostoru nastavuje měnu, jazyk, časové pásmo, formát data, první den týdne a jednotku vzdálenosti, se kterými členové začínají.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Chce-li vlastník nebo správce někoho pozvat, otevře v nabídce účtu „Správa“ a pak „Členové“.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Chcete-li odejít, zvolte „Opustit pracovní prostor“ u svého jména v seznamu členů a potvrďte. Ztratíte přístup k prostoru. Váš účet zůstane, stejně jako cesty a záznamy nákladů v prostoru.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Poslední vlastník',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Prostor má vždy aspoň jednoho vlastníka. Jste-li jediný, nemůžete jej opustit.',
+  'help.article.getting-started.next.account.label': 'Váš účet a zabezpečení',
+  'help.article.getting-started.next.account.description':
+    'Nastavte jazyk a motiv, spravujte přihlašování a prohlédněte si svůj prostor.',
+  'help.article.keyboard-shortcuts.title': 'Klávesové zkratky',
+  'help.article.keyboard-shortcuts.summary':
+    'Klávesy, které fungují při psaní v konverzaci, přesouvání položek v plánovači a práci s mapou a jejími seznamy.',
+  'help.article.keyboard-shortcuts.intro':
+    'Toto jsou všechny klávesové zkratky produktu. Žádná nefunguje všude: každá platí jen tam, kde je popsána.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Psaní v konverzaci',
+  'help.article.keyboard-shortcuts.conv.body':
+    'V poli zprávy v konverzaci, na zařízení s myší nebo touchpadem:',
+  'help.article.keyboard-shortcuts.conv.send': 'Odešle zprávu.',
+  'help.article.keyboard-shortcuts.conv.line': 'Přidá nový řádek.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Zruší úpravu zprávy nebo odpověď na ni.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Na dotykové obrazovce Enter přidá řádek. K odeslání použijte tlačítko odeslat.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Přesouvání položek v plánovači',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Každá zastávka, poznámka a doprava v dni má úchyt pro změnu pořadí. S úchytem v zaměření:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Zvedne položku a po dobu, kdy je držena, ji upustí na dni, nad kterým je. Enter dělá totéž.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Posouvá drženou položku nahoru a dolů po itineráři a mezi dny.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Vrátí drženou položku tam, kde byla.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Když se nic nedrží, nejprve přestane umisťovat špendlík na mapě a poté zruší výběr.',
+  'help.article.keyboard-shortcuts.map.heading': 'Mapa a její seznamy',
+  'help.article.keyboard-shortcuts.map.list':
+    'V atlasu je seznam zemí jedinou zastávkou pro klávesu Tab. Se zemí v seznamu v zaměření:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Pohybuje se po seznamu nahoru a dolů, po jedné zemi.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Posune o pět zemí nahoru. Page Down posune o pět dolů.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Přejde na první zemi. End přejde na poslední.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Napsání začátku názvu země na ni skočí.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Filtr kategorií nad mapou a ovládací prvky mapy jsou panely nástrojů. S tlačítkem v jednom z nich v zaměření:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Přesouvá mezi tlačítky: podél filtru nebo nahoru a dolů po ovládacích prvcích.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Přejde na první tlačítko. End přejde na poslední.',
+  'help.article.getting-started.next.shortcuts.label': 'Klávesové zkratky',
+  'help.article.getting-started.next.shortcuts.description':
+    'Podívejte se, které klávesy za vás píší, přesouvají a procházejí.',
+  'help.article.plans-and-billing.title': 'Tarify a platby',
+  'help.article.plans-and-billing.summary':
+    'Přečtěte si tarif a limity pracovního prostoru, změňte tarif a spravujte platbu.',
+  'help.article.plans-and-billing.intro':
+    'Tarif patří pracovnímu prostoru, ne osobě. Vše je na obrazovce „Platby“ v Nastavení.',
+  'help.article.plans-and-billing.read.heading': 'Jak číst tarif a jeho limity',
+  'help.article.plans-and-billing.read.body':
+    'Horní část obrazovky uvádí současný tarif a zda se obnoví, nebo skončí. Pod ní využití ukazuje, kolik z každého limitu prostor spotřeboval: členů, cest, úložiště a míst.',
+  'help.article.plans-and-billing.read.live':
+    'Využití se počítá živě a řídí se tarifem, který platí právě teď. Měřič řekne, kdy je limit vyčerpán a kdy tarif limit nemá.',
+  'help.article.plans-and-billing.read.role.title':
+    'Měnit mohou jen vlastníci a správci',
+  'help.article.plans-and-billing.read.role.body':
+    'Jste-li členem pracovního prostoru, obrazovku „Platby“ si přečtete, ale nezměníte ji.',
+  'help.article.plans-and-billing.change.heading': 'Změna tarifu',
+  'help.article.plans-and-billing.change.interval.title':
+    'Zvolte měsíčně, nebo ročně',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Použijte přepínač „Fakturační období“ nad tarify.',
+  'help.article.plans-and-billing.change.members.title': 'Nastavte členy',
+  'help.article.plans-and-billing.change.members.detail':
+    'U tarifu účtovaného za člena nejdřív zvolte počet členů. Nemůže být nižší než počet lidí, kteří už v prostoru jsou.',
+  'help.article.plans-and-billing.change.choose.title': 'Zvolte tarif',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Stiskněte tlačítko u tarifu, který chcete. Podle změny přejdete k platbě do Polaru, nebo se změna použije a vrátíte se sem.',
+  'help.article.plans-and-billing.change.confirm':
+    'Obrazovka pak potvrdí nový tarif, nebo uvede, že změna je naplánovaná, a od kdy platí. Pokud ještě čeká, použijte „Obnovit“.',
+  'help.article.plans-and-billing.change.code':
+    'Máte promo kód? Otevřete „Máte promo kód?“ nad tarify a zadejte ho. Platí od dalšího obnovení.',
+  'help.article.plans-and-billing.pay.heading': 'Správa platby',
+  'help.article.plans-and-billing.pay.body':
+    '„Správa fakturace“ otevře fakturační portál Polaru, našeho poskytovatele plateb. Karta, fakturační adresa i doklady se spravují tam, stejně jako zrušení.',
+  'help.article.plans-and-billing.pay.none':
+    'Dokud prostor nezvolí placený tarif, nemá fakturační profil a „Správa fakturace“ je vypnuté. Zvolení placeného tarifu jej vytvoří.',
+  'help.article.plans-and-billing.pay.orders':
+    '„Objednávky“ níže na obrazovce uvádí objednávky prostoru, nejnovější první.',
+  'help.article.plans-and-billing.pay.failed':
+    'Pokud poslední platba neprošla, řekne to blok tarifu nahoře. Aktualizujte kartu v portálu.',
+  'help.article.getting-started.next.billing.label': 'Tarify a platby',
+  'help.article.getting-started.next.billing.description':
+    'Přečtěte si tarif a limity, změňte tarif a spravujte platbu.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

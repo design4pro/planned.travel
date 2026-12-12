@@ -195,6 +195,12 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Ideje átnézni a csomaglistát és a foglalásokat.',
+  'notification.trip.deletion_due.title': {
+    one: '{days} nap múlva töröljük: {tripTitle}',
+    other: '{days} nap múlva töröljük: {tripTitle}',
+  },
+  'notification.trip.deletion_due.body':
+    'Egy éve van az archívumban. Ha meg szeretnéd tartani, állítsd vissza.',
   'notification.trip.copied.title': 'A(z) {tripTitle} kész',
   'notification.trip.copied.body': {
     one: 'Átkerült {days} nap',
@@ -225,6 +231,10 @@ const messages = {
     'Az egyenleg ki van fizetve ebben az utazásban: {tripTitle}.',
   'notification.list.assigned.title': '{actorName} Önhöz rendelt egy tételt',
   'notification.list.assigned.body': '{title} — utazás: {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} megkérte, hogy pakolja be: {categoryName}',
+  'notification.list.category_assigned.body':
+    'A(z) {listName} listán, {tripTitle}.',
   'notification.collab.message.title':
     '{actorName} írt ebben az utazásban: {tripTitle}',
   'notification.collab.message.body': '„{preview}”',
@@ -605,6 +615,16 @@ const messages = {
   'newTrip.peopleContinue': 'Tovább',
   'newTrip.peopleRetry': 'Próbáld újra',
   'newTrip.coverRetryOnly': 'A borító újrapróbálása',
+  'newTrip.peopleOpen': 'Emberek megnyitása',
+  'newTrip.createdBodyPeople':
+    'Az Emberek képernyőn ellenőrizd, ki lett hozzáadva.',
+  'newTrip.peopleAdding': 'Emberek hozzáadása · {done} / {total}',
+  'newTrip.peopleAddingOne': 'Emberek hozzáadása',
+  'newTrip.peopleAddingStarted': {
+    one: '{count} ember hozzáadása',
+    other: '{count} ember hozzáadása',
+  },
+  'newTrip.peopleAddingDone': 'Az emberek hozzáadása befejeződött',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Műveletek: {title}',

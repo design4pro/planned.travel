@@ -78,6 +78,17 @@ const messages = {
   'authors.count': {
     other: '{authors} 位',
   },
+  'actions.trigger': '“{title}”的操作',
+  'actions.archive': '归档',
+  'actions.archiveHint': '将其收起。它仍计入你套餐的旅程上限。',
+  'actions.restore': '恢复',
+  'status.archived': '已归档',
+  'status.archivedBody': '它仍计入你套餐的旅程上限。',
+  'status.restored': '已恢复为草稿',
+  'status.error': '未能更改。请重试。',
+  'index.archived': {
+    other: '已归档（{count}）',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

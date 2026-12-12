@@ -80,6 +80,7 @@ function fixture() {
     refusalReason: null,
     snapshot: {},
     receiptTo: null,
+    requestRef: null,
     receiptName: null,
     receiptLocale: null,
     requestedAt: start,

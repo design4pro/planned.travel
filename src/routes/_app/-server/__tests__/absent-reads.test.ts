@@ -223,6 +223,56 @@ describe('absence of the thing a loader reads', () => {
     })
   })
 
+  it('reads the first page, the pins and the true counts together, narrowed by one predicate', async () => {
+    const collection = await createCollection(tenant.scope, { name: 'Both' })
+    const now = Date.now()
+    const insert = harness.sqlite.prepare(
+      `INSERT INTO collection_places (id, organization_id, collection_id, name, status, source, saved_by, sort_order, lat, lng, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, 'collection', ?, 0, ?, ?, ?, ?)`,
+    )
+    for (let index = 0; index < 60; index += 1) {
+      const mapped = index % 2 === 0
+      insert.run(
+        `b-${String(index).padStart(3, '0')}`,
+        tenant.organizationId,
+        collection.id,
+        `Place ${index}`,
+        index < 10 ? 'visited' : 'idea',
+        tenant.ownerUserId,
+        mapped ? 10 : null,
+        mapped ? 20 : null,
+        now,
+        now,
+      )
+    }
+    const all = await loadCollectionDetail({
+      data: { collectionId: collection.id },
+    })
+    expect(all).toMatchObject({
+      found: true,
+      collection: { placeCount: 60 },
+      pins: { total: 60, unmapped: 30 },
+    })
+    if (!all.found) throw new Error('unreachable')
+    expect(all.page.places).toHaveLength(48)
+    expect(all.page.next).not.toBeNull()
+    expect(all.pins.items).toHaveLength(30)
+    expect(all.places).toEqual(all.page.places)
+
+    const visited = await loadCollectionDetail({
+      data: { collectionId: collection.id, status: 'visited' },
+    })
+    if (!visited.found) throw new Error('unreachable')
+    // The list, the pins and the filter agree; the header keeps the true size.
+    expect(visited.page.places).toHaveLength(10)
+    expect(visited.pins).toMatchObject({ total: 10, unmapped: 5 })
+    expect(visited.pins.items).toHaveLength(5)
+    expect(visited.collection.placeCount).toBe(60)
+    expect(visited.byStatus.find((row) => row.status === 'idea')?.value).toBe(
+      50,
+    )
+  })
+
   it('answers a private collection with not-found for anyone but its owner', async () => {
     const collection = await createCollection(tenant.scope, { name: 'Mine' })
     await setCollectionSharing(tenant.scope, {

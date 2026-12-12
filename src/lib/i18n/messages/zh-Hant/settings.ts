@@ -757,6 +757,407 @@ const messages = {
   'taxonomy.colourInvalid': '請輸入十六進位色彩，例如#3b82f6。',
   'taxonomy.categoryRemoved':
     '此分類已刪除。請選擇其他分類或將地點保持未分類。',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': '使用手冊',
+  'help.eyebrow': '使用手冊',
+  'help.title': '如何使用 planned.travel',
+  'help.description': '用簡單的話說明各個畫面如何搭配。',
+  'help.search.label': '依標題尋找文章',
+  'help.search.placeholder': '依標題搜尋',
+  'help.search.count': { other: '{count} 篇文章' },
+  'help.search.clear': '清除搜尋',
+  'help.empty.title': '沒有符合的內容',
+  'help.empty.body': '換個更短的詞試試，或清除搜尋查看所有文章。',
+  'help.contents': '目錄',
+  'help.contents.label': '使用手冊目錄',
+  'help.next': '下一篇：{title}',
+  'help.anchor.copy': '複製「{section}」的連結',
+  'help.anchor.copied': '已複製連結',
+  'help.anchor.failed': '沒能複製連結。網址列現在指向這一節。',
+  'help.notFound.title': '這篇文章不存在',
+  'help.notFound.body': '連結可能已過時或打錯了。使用手冊裡有最新的文章清單。',
+  'help.notFound.back': '返回使用手冊',
+  'help.error': '使用手冊沒能載入',
+  'help.article.getting-started.title': '新手上路',
+  'help.article.getting-started.summary':
+    '你的工作區、第一趟行程，以及各項功能在哪裡。',
+  'help.article.getting-started.intro':
+    'planned.travel 把一趟行程集中在一處：日程、訂位、行李和開銷。',
+  'help.article.getting-started.workspace.heading': '你的工作區和行程',
+  'help.article.getting-started.workspace.body':
+    '你規劃的一切都放在工作區裡，每趟行程只屬於一個工作區。新行程在變更能見範圍之前，只有行程成員看得到。',
+  'help.article.getting-started.workspace.switch':
+    '你一次在一個工作區裡操作。帳號選單列出你加入的工作區，你可以在它們之間切換，或建立新的。',
+  'help.article.getting-started.trip.heading': '開始一趟行程',
+  'help.article.getting-started.trip.open.title': '打開你的行程',
+  'help.article.getting-started.trip.open.detail':
+    '在導覽列選擇「我的行程」，再選擇「全部行程」。如果你還沒有行程，第一個畫面會引導你開始一趟。',
+  'help.article.getting-started.trip.new.title': '選擇「新增行程」',
+  'help.article.getting-started.trip.new.detail':
+    '幫行程取個名字。只需要這一項：目的地、日期和預算貨幣都可以之後再填。',
+  'help.article.getting-started.trip.create.title': '建立行程',
+  'help.article.getting-started.trip.create.detail':
+    '選擇「建立行程」。如果填了日期，系統會依此產生逐日的規劃。',
+  'help.article.getting-started.trip.undated.title': '還沒決定日期？',
+  'help.article.getting-started.trip.undated.body':
+    '沒有日期的行程一樣有依序編號的天數，所以不必先預訂任何東西就能開始規劃。',
+  'help.article.getting-started.around.heading': '熟悉介面',
+  'help.article.getting-started.around.body':
+    '導覽列一直有四個區塊，寬螢幕時在上方，手機上在下方：',
+  'help.article.getting-started.around.trips':
+    '我的行程：即將出發的行程，以及你正在規劃的所有行程。',
+  'help.article.getting-started.around.vacay':
+    '休假：你不在的日子，和其他人的日子對照著看。',
+  'help.article.getting-started.around.atlas':
+    '世界地圖：標出你去過的國家和地區。',
+  'help.article.getting-started.around.journey':
+    '旅行日誌：根據你的行程做成的旅行紀錄。',
+  'help.article.getting-started.around.tabs':
+    '進入行程後，有這些分頁：規劃、交通、訂位、清單、花費、檔案和協作。',
+  'help.article.getting-started.around.menu':
+    '點頭像打開帳號選單，裡面有「設定」、「方案與帳務」和這本使用手冊。',
+  'help.article.getting-started.next.heading': '接下來看什麼',
+  'help.article.getting-started.next.trips.label': '你的行程',
+  'help.article.getting-started.next.trips.description':
+    '查看所有行程，或開始一趟新的。',
+  'help.article.getting-started.next.settings.label': '設定',
+  'help.article.getting-started.next.settings.description':
+    '你的個人檔案、語言、外觀和通知。',
+  'help.article.planning-a-trip-day-by-day.title': '逐日規劃行程',
+  'help.article.planning-a-trip-day-by-day.summary':
+    '新增地點、把它們排到某一天，並將備註和交通安排放在一起。',
+  'help.article.planning-a-trip-day-by-day.intro':
+    '行程的「規劃」分頁會逐日展開整趟行程，旁邊是地圖和你收集的地點面板。',
+  'help.article.planning-a-trip-day-by-day.days.heading': '日期與停留點',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    '每一天都有一份依你遊覽順序排列的清單：停留點、備註和交通。停留點就是你排到某一天的地點。',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    '還沒有日期的地點會留在「地點」面板中，直到你為它指定一天。',
+  'help.article.planning-a-trip-day-by-day.days.roles.title': '誰可以變更規劃',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    '行程的擁有者和編輯者可以變更。其他人只能檢視，已封存的行程為唯讀。',
+  'help.article.planning-a-trip-day-by-day.add.heading': '新增地點',
+  'help.article.planning-a-trip-day-by-day.add.open.title': '選擇「新增地點」',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    '接著會開啟新地點的表單。',
+  'help.article.planning-a-trip-day-by-day.add.name.title': '輸入名稱',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    '有名稱就能開始。位置可以之後再設定。',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    '選擇日期，或先不安排',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    '選了日期，它就成為當天的一個停留點。不選則留在「地點」面板中。',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    '如果想從地圖開始，請打開「新增地點」旁邊的選單，選擇「放到地圖上」，然後點選位置。',
+  'help.article.planning-a-trip-day-by-day.move.heading': '在不同日期間移動',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    '拖曳停留點或備註的控點，即可調整順序或移到另一天。停留點的選單中還有「移到其他日期」和「移回未安排」。',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    '同一個地點在一天裡只能出現一次，備註則一定屬於某一天。',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    '當排序控點取得焦點時：先拿起項目，用方向鍵移動，再按一次放下。按 Escape 可放回原處。',
+  'help.article.planning-a-trip-day-by-day.move.timed.title': '有時間的停留點',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    '如果新位置與項目上的時間衝突，系統會先詢問你。移動後該時間會被清除。',
+  'help.article.planning-a-trip-day-by-day.notes.heading': '備註',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    '對於不是地點的事項（例如提醒自己取票），請在某一天選擇「新增備註」。',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    '當天清單顯示備註的那一行文字。你還可以加上更詳細的內容、時間和圖示。',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    '當天的訂位與交通',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    '選取某一天，即可一併查看當天的住宿、備註和訂位。你也可以在那裡新增住宿。',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    '在「交通」分頁新增的交通行程會顯示在發生的當天。它落在哪一天取決於它本身的日期，因此請在該分頁修改。',
+  'help.article.getting-started.next.planning.label': '逐日規劃行程',
+  'help.article.getting-started.next.planning.description':
+    '新增地點、安排每天的順序並記下備註。',
+  'help.article.money-and-who-owes-what.title': '款項與誰欠誰',
+  'help.article.money-and-who-owes-what.summary':
+    '記錄行程花費、進行分攤，並查看誰欠誰多少。',
+  'help.article.money-and-who-owes-what.intro':
+    '開啟一個行程並選擇「花費」。那裡列出了行程的支出，以及每個人應付和應收的金額。',
+  'help.article.money-and-who-owes-what.expense.heading': '記錄支出',
+  'help.article.money-and-who-owes-what.expense.add.title': '選擇「新增支出」',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    '按鈕位於「花費」分頁頂端。',
+  'help.article.money-and-who-owes-what.expense.what.title': '說明用途',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    '填寫名稱和金額。你還可以設定類別和日期，並加上備註。',
+  'help.article.money-and-who-owes-what.expense.payer.title': '選擇付款人',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    '「付款人」預設為「還沒有人」。選擇實際付款的人，這樣其他人就欠此人，然後選擇「新增支出」。',
+  'help.article.money-and-who-owes-what.expense.change':
+    '可以在支出所在的列進行編輯或刪除。刪除後無法復原。',
+  'help.article.money-and-who-owes-what.split.heading': '分攤',
+  'help.article.money-and-who-owes-what.split.body':
+    '新支出預設由行程中的所有人平均分攤。取消勾選與此無關的人，或選擇其他分攤方式。',
+  'help.article.money-and-who-owes-what.split.equal':
+    '平均：所有參與者支付相同金額。',
+  'help.article.money-and-who-owes-what.split.exact':
+    '指定金額：輸入每個人應付的金額，總和必須等於總額。',
+  'help.article.money-and-who-owes-what.split.shares':
+    '份額：依權重分攤，例如情侶算 2 份，其他人各算 1 份。',
+  'help.article.money-and-who-owes-what.split.percent':
+    '百分比：為每個人指定百分比，總和必須為 100。',
+  'help.article.money-and-who-owes-what.currency.heading': '貨幣',
+  'help.article.money-and-who-owes-what.currency.budget':
+    '每個行程都有一種預算貨幣，在建立行程時選定。合計和餘額都以該貨幣顯示。',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    '如果用其他貨幣付款，請在支出中選擇該貨幣，並依帳單填寫折合成預算貨幣的金額。兩個金額都會儲存，兩者之間的匯率不會隨市場匯率變動。如果行程中已有該貨幣的匯率，表單會建議一個可修改的金額。',
+  'help.article.money-and-who-owes-what.currency.display':
+    '「顯示貨幣」會以你選擇的貨幣額外顯示一個約數，僅你可見。沒有匯率紀錄的金額會標示為「未換算」。',
+  'help.article.money-and-who-owes-what.currency.rebase.title': '變更預算貨幣',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    '只有行程擁有者可以在「花費」分頁中變更。擁有者確認一個匯率後，合計和餘額依該匯率換算。',
+  'help.article.money-and-who-owes-what.settle.heading': '結清帳款',
+  'help.article.money-and-who-owes-what.settle.body':
+    '「結算」會建議誰應付給誰，讓大家兩清。「餘額」顯示每個人的狀況。',
+  'help.article.money-and-who-owes-what.settle.record':
+    '有人付款後，選擇建議旁的「結算」，核對資料並記錄付款。其他付款請選擇「新增付款」。',
+  'help.article.money-and-who-owes-what.settle.fix':
+    '付款紀錄無法編輯。如有錯誤，請刪除後重新記錄。',
+  'help.article.money-and-who-owes-what.settle.money.title': '不會移轉款項',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    '記錄付款只會更新餘額。款項需要你自己支付，例如銀行轉帳或現金。',
+  'help.article.money-and-who-owes-what.roles.heading': '誰可以變更花費',
+  'help.article.money-and-who-owes-what.roles.write':
+    '行程的擁有者和編輯者可以新增、編輯和刪除支出，並記錄付款。',
+  'help.article.money-and-who-owes-what.roles.read':
+    '檢視者，以及能看到行程但未加入的工作區成員，只能檢視花費，不能變更。已封存的行程在還原之前任何人都無法變更。',
+  'help.article.getting-started.next.money.label': '款項與誰欠誰',
+  'help.article.getting-started.next.money.description':
+    '記錄花費、分攤並結清。',
+  'help.article.packing-lists.title': '行李清單',
+  'help.article.packing-lists.summary':
+    '建立行李清單和待辦清單，勾選完成項目，並複製行程。',
+  'help.article.packing-lists.intro':
+    '開啟一個行程並選擇「清單」。行程的行李清單和待辦事項都在那裡。',
+  'help.article.packing-lists.packs.heading': '行李與待辦',
+  'help.article.packing-lists.packs.add.title': '選擇「新增清單」',
+  'help.article.packing-lists.packs.add.detail': '按鈕位於「清單」分頁頂端。',
+  'help.article.packing-lists.packs.shape.title': '說明清單的用途',
+  'help.article.packing-lists.packs.shape.detail':
+    '為清單命名並選擇種類：「收拾行李」「待辦」「採買」或「證件」。在「歸屬」處保留「同行的所有人」，或選擇某一個人。',
+  'help.article.packing-lists.packs.items.title': '加入內容',
+  'help.article.packing-lists.packs.items.detail':
+    '在清單下方的輸入框輸入一個項目，然後按 Enter。輸入框旁的按鈕會開啟完整表單，可以設定重量、群組或負責人。',
+  'help.article.packing-lists.packs.groups':
+    '選擇「新增群組」，可以把物品歸到「衣物」等標題下。空的行李清單還提供「新增入門套組」，內含常用物品。',
+  'help.article.packing-lists.packs.templates':
+    '要再次使用某個清單，請在它的選單中選擇「另存為範本」。工作區中的所有人都看得到該範本，「從範本」可以據此為行程新增清單。',
+  'help.article.packing-lists.packs.roles.title': '誰可以修改清單',
+  'help.article.packing-lists.packs.roles.body':
+    '行程的擁有者和編輯者可以修改清單。其他看得到行程的人只能檢視。已封存的行程在還原之前任何人都無法修改。',
+  'help.article.packing-lists.ticking.heading': '勾選完成項目',
+  'help.article.packing-lists.ticking.body':
+    '物品裝好或事情辦完後，勾選旁邊的方框。開啟清單的每個人看到的勾選都相同，進度列也會跟著前進。',
+  'help.article.packing-lists.ticking.filters':
+    '「還沒做完」和「完成」依是否勾選來篩選項目。「共用」顯示給所有同行者的清單，「我的」顯示屬於你的清單。',
+  'help.article.packing-lists.ticking.all':
+    '清單選單中有「全部勾上」「全部取消勾選」和「為下一趟出行重設」，重設會保留項目並清除勾選。',
+  'help.article.packing-lists.copy.heading': '複製行程',
+  'help.article.packing-lists.copy.body':
+    '在「我的行程」中開啟某個行程的選單並選擇「複製」。為副本命名，設定日期或選擇「不帶日期複製」，然後選擇「複製行程」。看得到行程的人都可以複製，副本歸複製者所有。',
+  'help.article.packing-lists.copy.carries':
+    '日期、地點、筆記和清單都會帶過去，但待辦清單除外。複製出的清單沒有任何勾選，也沒有指派給任何人。',
+  'help.article.packing-lists.copy.stays.title': '不會複製的內容',
+  'help.article.packing-lists.copy.stays.body':
+    '預訂、交通、住宿、支出、檔案以及行程中的成員都不會複製。',
+  'help.article.getting-started.next.packing.label': '行李清單',
+  'help.article.getting-started.next.packing.description':
+    '收拾行李、勾選完成項目並複製行程。',
+  'help.article.sharing-a-trip.title': '共用旅行',
+  'help.article.sharing-a-trip.summary':
+    '把成員加入旅行，決定他們能做什麼，以及誰能看到這次旅行。',
+  'help.article.sharing-a-trip.intro':
+    '點選旅行頂端的「共用」會開啟「成員」頁面，那裡會顯示誰在這次旅行中、誰能找到它。',
+  'help.article.sharing-a-trip.members.heading': '旅行成員及其角色',
+  'help.article.sharing-a-trip.members.body':
+    '旅行成員是擁有帳號並加入這次旅行的人。每位成員有一個角色。',
+  'help.article.sharing-a-trip.members.owner':
+    '擁有者：能做編輯者能做的一切，還可以修改旅行詳情、封存或刪除旅行，並管理成員。',
+  'help.article.sharing-a-trip.members.editor':
+    '編輯者：可以修改行程和費用，並參與旅行的對話、筆記和投票。',
+  'help.article.sharing-a-trip.members.viewer':
+    '檢視者：可以閱讀旅行，包括費用和對話，但不能做任何修改。',
+  'help.article.sharing-a-trip.members.add':
+    '要新增成員，擁有者在「新增成員」中找到工作區裡的人，在「加入身分」中選擇角色，然後點選「新增到旅行」。',
+  'help.article.sharing-a-trip.members.change':
+    '擁有者可以變更成員的角色，或將其從清單中移除。一次旅行可以有多位擁有者。',
+  'help.article.sharing-a-trip.members.link':
+    '擁有者也可以建立邀請連結。工作區裡的人開啟連結後可以以檢視者或編輯者身分加入，但不能以擁有者身分加入。更換或關閉連結後，先前傳出的連結都會失效。',
+  'help.article.sharing-a-trip.members.workspace.title': '工作區以外的人',
+  'help.article.sharing-a-trip.members.workspace.body':
+    '只有工作區裡的人才能成為旅行成員。新成員需要先由工作區的擁有者或管理員在「設定」中邀請。',
+  'help.article.sharing-a-trip.guests.heading': '訪客',
+  'help.article.sharing-a-trip.guests.body':
+    '訪客是與你同行但沒有帳號的人。訪客只是一個名字：無法登入，也不會收到通知。',
+  'help.article.sharing-a-trip.guests.add':
+    '要新增訪客，擁有者在「與你同行」下輸入名字，然後點選「新增訪客」。同一次旅行中的訪客不能重名，最多可新增 50 位訪客。',
+  'help.article.sharing-a-trip.guests.manage':
+    '擁有者可以重新命名或移除訪客。如果這個人之後以成員身分加入，擁有者可以把訪客合併到該成員。此操作無法復原。',
+  'help.article.sharing-a-trip.visibility.heading': '誰能看到旅行',
+  'help.article.sharing-a-trip.visibility.private':
+    '新旅行是私人的：只有成員能看到。',
+  'help.article.sharing-a-trip.visibility.workspace':
+    '擁有者可以在「誰能找到這次旅行」中開啟「對工作區裡的所有人可見」。之後工作區裡的所有人都能開啟並閱讀這次旅行，但只有擁有者和編輯者能修改行程。',
+  'help.article.sharing-a-trip.leaving.heading': '離開旅行',
+  'help.article.sharing-a-trip.leaving.body':
+    '任何成員都可以離開：在「成員」頁面，點選你名字旁的「離開這次旅行」並確認。',
+  'help.article.sharing-a-trip.leaving.private':
+    '你新增的內容會保留在旅行中。除非有人重新把你加入，否則你無法再開啟私人旅行。如果旅行對工作區可見，你仍然可以閱讀。',
+  'help.article.sharing-a-trip.leaving.costs':
+    '離開不會抹去你在費用中的部分：你的分攤會保留，尚未結清的款項仍計入餘額。',
+  'help.article.sharing-a-trip.leaving.owner.title': '最後一位擁有者',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    '旅行一律至少保留一位擁有者。如果只有你一位，請先讓其他人成為擁有者。',
+  'help.article.getting-started.next.sharing.label': '共用旅行',
+  'help.article.getting-started.next.sharing.description':
+    '新增成員、分配角色，並決定誰能看到旅行。',
+  'help.article.your-account-and-security.title': '你的帳號與安全性',
+  'help.article.your-account-and-security.summary':
+    '個人資料、外觀與通知、登入以及你的工作區。',
+  'help.article.your-account-and-security.intro':
+    '帳號選單中的「設定」彙整了帳號與工作區的各項設定。',
+  'help.article.your-account-and-security.profile.heading': '你的個人資料',
+  'help.article.your-account-and-security.profile.body':
+    '「個人資料」顯示你的姓名、電子郵件地址以及你在工作區中的角色。姓名與電子郵件來自你用來登入的帳號。',
+  'help.article.your-account-and-security.profile.regional':
+    '在「日期、金額和單位」中，你可以自行選擇時區、貨幣、日期格式、每週第一天和距離單位。維持預設的項目會跟隨工作區。點選「儲存變更」儲存你的選擇。',
+  'help.article.your-account-and-security.preferences.heading':
+    '語言、外觀與通知',
+  'help.article.your-account-and-security.preferences.language':
+    '在「語言」中選擇你閱讀本產品所用的語言。這個選擇只對你生效，適用於你登入的每部裝置。選擇「跟隨工作區」即可恢復為工作區的語言。',
+  'help.article.your-account-and-security.preferences.appearance':
+    '在「外觀」中你可以：',
+  'help.article.your-account-and-security.preferences.theme':
+    '選擇「淺色」、「深色」或「系統」主題。「系統」會跟隨你的裝置。',
+  'help.article.your-account-and-security.preferences.layout':
+    '開啟「寬螢幕版面配置」以使用應用程式的完整寬度。此設定僅儲存在目前的瀏覽器。',
+  'help.article.your-account-and-security.preferences.motion':
+    '開啟「減少動態效果」以減少動畫效果。',
+  'help.article.your-account-and-security.preferences.map':
+    '在「地圖樣式」中為規劃器和地圖集選擇地圖。',
+  'help.article.your-account-and-security.preferences.codes':
+    '開啟「在我需要之前隱藏確認碼」，讓預訂與交通的確認碼在你點按之前保持隱藏。',
+  'help.article.your-account-and-security.preferences.notifications':
+    '在「通知」中，每類事件都有各自的開關，包括「應用程式內」和「電子郵件」。它們只對你生效：關閉某個開關改變的是你收到的通知，而不是發生的事。',
+  'help.article.your-account-and-security.security.heading': '登入與安全性',
+  'help.article.your-account-and-security.security.body':
+    '「安全性」顯示你的電子郵件是否已驗證，以及你的登入方式。',
+  'help.article.your-account-and-security.security.password':
+    '要設定新密碼，請選擇「變更密碼」，再選擇「申請新的連結」。你會收到一封郵件，其中的連結只能使用一次，一小時後失效。',
+  'help.article.your-account-and-security.security.two-factor':
+    '「兩步驗證」會在你用電子郵件和密碼登入時要求輸入驗證器應用程式中的驗證碼。點選「開啟」，確認密碼，把設定金鑰加入應用程式，然後輸入它顯示的驗證碼。',
+  'help.article.your-account-and-security.security.passkeys':
+    '在「管理密碼金鑰」中可以新增、重新命名和移除密碼金鑰，用它即可透過指紋、臉部或安全金鑰登入。',
+  'help.article.your-account-and-security.security.backup.title':
+    '妥善保存備用碼',
+  'help.article.your-account-and-security.security.backup.body':
+    '開啟兩步驟驗證時，你會取得備用碼，而且只在當下顯示。當你無法使用驗證器應用程式時，每個備用碼可使用一次。',
+  'help.article.your-account-and-security.security.sessions':
+    '「登出」會結束目前瀏覽器中的工作階段，其他裝置維持登入。要結束它們，請在提供該選項時選擇「登出其他裝置」。',
+  'help.article.your-account-and-security.workspace.heading': '你的工作區',
+  'help.article.your-account-and-security.workspace.body':
+    '每個工作區都有自己的旅行、地點和成員。如果你屬於多個工作區，可在帳號選單中切換。',
+  'help.article.your-account-and-security.workspace.settings':
+    '「設定」中的「工作區」顯示成員及其角色、已使用的席位和待處理的邀請。在「共用的預設值」中，工作區的擁有者或管理員設定成員起始使用的貨幣、語言、時區、日期格式、每週第一天和距離單位。',
+  'help.article.your-account-and-security.workspace.invite':
+    '要邀請他人，擁有者或管理員在帳號選單中開啟「管理」，再開啟「成員」。',
+  'help.article.your-account-and-security.workspace.leave':
+    '要退出，請在成員清單中點選你姓名旁的「退出工作區」並確認。你將無法再存取該工作區。你的帳號會保留，工作區的旅行和費用紀錄也會保留。',
+  'help.article.your-account-and-security.workspace.owner.title':
+    '最後一位擁有者',
+  'help.article.your-account-and-security.workspace.owner.body':
+    '工作區一律至少保留一位擁有者。如果只有你一位，你無法退出。',
+  'help.article.getting-started.next.account.label': '你的帳號與安全性',
+  'help.article.getting-started.next.account.description':
+    '設定語言和主題，管理登入方式，查看你的工作區。',
+  'help.article.keyboard-shortcuts.title': '鍵盤快速鍵',
+  'help.article.keyboard-shortcuts.summary':
+    '在對話中輸入、在規劃器裡移動項目、使用地圖及其清單時可用的按鍵。',
+  'help.article.keyboard-shortcuts.intro':
+    '這些就是產品的全部鍵盤快速鍵。沒有哪個在所有地方都有效：每個只在所描述的位置作用。',
+  'help.article.keyboard-shortcuts.conv.heading': '在對話中輸入',
+  'help.article.keyboard-shortcuts.conv.body':
+    '在有滑鼠或觸控板的裝置上，位於對話的訊息框中時：',
+  'help.article.keyboard-shortcuts.conv.send': '傳送訊息。',
+  'help.article.keyboard-shortcuts.conv.line': '換行。',
+  'help.article.keyboard-shortcuts.conv.cancel': '在編輯訊息或回覆訊息時取消。',
+  'help.article.keyboard-shortcuts.conv.touch':
+    '在觸控螢幕上，Enter 會換行。請使用傳送按鈕傳送。',
+  'help.article.keyboard-shortcuts.planner.heading': '在規劃器裡移動項目',
+  'help.article.keyboard-shortcuts.planner.body':
+    '某一天的每個停留點、備註和交通都有一個排序控點。當控點取得焦點時：',
+  'help.article.keyboard-shortcuts.planner.lift':
+    '拿起項目，並在拿著時把它放到它所在的那一天。Enter 的作用相同。',
+  'help.article.keyboard-shortcuts.planner.move':
+    '在行程中上下移動，或在各天之間移動所拿的項目。',
+  'help.article.keyboard-shortcuts.planner.putback': '把所拿的項目放回原處。',
+  'help.article.keyboard-shortcuts.planner.escape':
+    '沒有拿著任何東西時，先停止在地圖上放置圖釘，再清除選取。',
+  'help.article.keyboard-shortcuts.map.heading': '地圖及其清單',
+  'help.article.keyboard-shortcuts.map.list':
+    '在地圖集中，國家清單只佔一個 Tab 停靠位。當清單中的某個國家取得焦點時：',
+  'help.article.keyboard-shortcuts.map.arrows':
+    '在清單中上下移動，每次一個國家。',
+  'help.article.keyboard-shortcuts.map.page':
+    '向上移動五個國家。Page Down 向下移動五個。',
+  'help.article.keyboard-shortcuts.map.home':
+    '前往第一個國家。End 前往最後一個。',
+  'help.article.keyboard-shortcuts.map.type':
+    '輸入國家名稱的開頭即可跳到該國家。',
+  'help.article.keyboard-shortcuts.map.bars':
+    '地圖上方的類別篩選和地圖的控制項都是工具列。當其中某個按鈕取得焦點時：',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    '在按鈕之間移動：沿著篩選列，或在控制項中上下移動。',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    '前往第一個按鈕。End 前往最後一個。',
+  'help.article.getting-started.next.shortcuts.label': '鍵盤快速鍵',
+  'help.article.getting-started.next.shortcuts.description':
+    '了解哪些按鍵可以替你輸入、移動和瀏覽。',
+  'help.article.plans-and-billing.title': '方案與帳單',
+  'help.article.plans-and-billing.summary':
+    '查看工作區的方案與上限、更換方案，並管理付款。',
+  'help.article.plans-and-billing.intro':
+    '方案屬於工作區，而不是個人。這些都在「設定」裡的「帳務」頁面。',
+  'help.article.plans-and-billing.read.heading': '查看方案及其上限',
+  'help.article.plans-and-billing.read.body':
+    '頁面頂部寫明目前的方案，以及是續訂還是到期。下方的用量顯示工作區已用掉每項上限的多少：成員、行程、儲存空間和地點。',
+  'help.article.plans-and-billing.read.live':
+    '用量是即時統計的，並依目前生效的方案計算。額度用完時，以及方案沒有上限時，計量條都會說明。',
+  'help.article.plans-and-billing.read.role.title': '只有擁有者和管理員能變更',
+  'help.article.plans-and-billing.read.role.body':
+    '如果你是工作區成員，可以查看「帳務」頁面，但不能變更。',
+  'help.article.plans-and-billing.change.heading': '更換方案',
+  'help.article.plans-and-billing.change.interval.title': '選擇按月或按年',
+  'help.article.plans-and-billing.change.interval.detail':
+    '使用方案上方的「計費週期」開關。',
+  'help.article.plans-and-billing.change.members.title': '設定成員數',
+  'help.article.plans-and-billing.change.members.detail':
+    '依成員計費的方案要先選成員數，不能少於工作區裡已有的人數。',
+  'help.article.plans-and-billing.change.choose.title': '選擇方案',
+  'help.article.plans-and-billing.change.choose.detail':
+    '按下你想要的方案上的按鈕。視變更而定，你會前往 Polar 付款，或變更直接生效並回到這裡。',
+  'help.article.plans-and-billing.change.confirm':
+    '接著頁面會確認新方案，或說明變更已排定及生效日期。如果仍在等待，請使用「重新整理」。',
+  'help.article.plans-and-billing.change.code':
+    '有優惠碼嗎？開啟方案上方的「有促銷碼嗎？」並輸入。它從下次續訂起生效。',
+  'help.article.plans-and-billing.pay.heading': '管理付款',
+  'help.article.plans-and-billing.pay.body':
+    '「管理帳單」會開啟我們的付款服務商 Polar 的帳單入口。信用卡、帳單地址和收據都在那裡管理，取消訂閱也是。',
+  'help.article.plans-and-billing.pay.none':
+    '工作區選擇付費方案之前沒有帳單檔案，「管理帳單」處於關閉狀態。選擇付費方案後會建立檔案。',
+  'help.article.plans-and-billing.pay.orders':
+    '頁面更下方的「訂單」依新到舊列出工作區的訂單。',
+  'help.article.plans-and-billing.pay.failed':
+    '如果上一次付款沒有成功，頂部的方案區塊會說明。請在入口網站更新信用卡。',
+  'help.article.getting-started.next.billing.label': '方案與帳單',
+  'help.article.getting-started.next.billing.description':
+    '查看方案與上限、更換方案，並管理付款。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

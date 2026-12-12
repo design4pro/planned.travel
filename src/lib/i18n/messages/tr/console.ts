@@ -539,6 +539,30 @@ const messages = {
   'providers.edit.critical': 'Alarm eşiği (%)',
   'providers.edit.thresholds.hint':
     'Göstergenin sarıya ve kırmızıya döndüğü yer. Uyarı, alarmın üstünde olamaz.',
+
+  'nav.workspaces': 'Üyesiz çalışma alanları',
+  'nav.workspaces.description': 'İçlerinde kimse kalmadı',
+  'workspaces.title': 'Üyesiz çalışma alanları',
+  'workspaces.description':
+    'Silinen hesaplardan geriye kalan, kimsenin üyesi olmadığı çalışma alanları. Gezileri ve dosyaları hâlâ saklanıyor.',
+  'workspaces.error.title': 'Çalışma alanları yüklenemedi',
+  'workspaces.empty.title': 'Üyesiz çalışma alanı yok',
+  'workspaces.empty.body': 'Her çalışma alanında en az bir üye var.',
+  'workspaces.created': 'Oluşturulma: {date}',
+  'workspaces.subscription.none': 'Abonelik yok',
+  'workspaces.more': 'Daha fazla göster',
+  'workspaces.delete': 'Sil',
+  'workspaces.delete.label': '{id} çalışma alanını sil',
+  'workspaces.delete.title': 'Bu çalışma alanı kalıcı olarak silinsin mi?',
+  'workspaces.delete.body':
+    '{id} çalışma alanı, gezileri ve dosyalarıyla birlikte kalıcı olarak silinir. Geri alınamaz ve öncesinde hiçbir şey dışa aktarılmaz.',
+  'workspaces.delete.confirm': 'Kalıcı olarak sil',
+  'workspaces.delete.id': 'Onaylamak için çalışma alanı kimliğini yazın',
+  'workspaces.delete.ref': 'Talep referansı',
+  'workspaces.delete.ref.hint':
+    'Bir bilet numarası veya benzeri, en fazla 280 karakter. Ad, e-posta adresi veya başka kişisel veri yazmayın.',
+  'workspaces.delete.started':
+    'Silme başladı. Tamamlandığında çalışma alanı bu listeden çıkar.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

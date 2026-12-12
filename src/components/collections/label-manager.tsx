@@ -19,10 +19,13 @@ import {
   MAX_LABELS_PER_COLLECTION,
   MAX_LABELS_PER_PLACE,
   MAX_LABEL_NAME_LENGTH,
+  foldLabelName,
 } from '#/lib/collections/labels'
 import { useTranslate } from '#/lib/i18n'
 import { REQUIRED_DEFAULT, REQUIRED_SWATCHES } from '#/lib/swatches'
 import { hasVisibleCharacter } from '#/lib/workspace-name'
+import { previewLabels } from './label-preview'
+import type { LabelChange, LabelPreview } from './label-preview'
 import type { CollectionLabelView, LabelResult } from './label-types'
 
 export interface LabelManagerProps {
@@ -43,6 +46,8 @@ export interface LabelManagerProps {
   }) => Promise<LabelResult>
   remove: (input: { collectionId: string; labelId: string }) => Promise<unknown>
   onChanged: () => Promise<void>
+  /** The change being written, for whatever else on the screen lists the labels. */
+  onPreview?: (preview: LabelPreview | null) => void
   onClose: () => void
   returnFocus: () => void
 }
@@ -61,6 +66,7 @@ export function LabelManager({
   update,
   remove,
   onChanged,
+  onPreview,
   onClose,
   returnFocus,
 }: LabelManagerProps) {
@@ -77,6 +83,7 @@ export function LabelManager({
   const [busy, setBusy] = useState(false)
   const [full, setFull] = useState(false)
   const [announcement, setAnnouncement] = useState('')
+  const [drawn, setDrawn] = useState<LabelPreview | null>(null)
   const lock = useRef(false)
   const addInput = useRef<HTMLInputElement>(null)
   const renameInput = useRef<HTMLInputElement>(null)
@@ -88,7 +95,23 @@ export function LabelManager({
     readonly present?: string
   } | null>(null)
 
-  const atLimit = full || labels.length >= MAX_LABELS_PER_COLLECTION
+  const shown = previewLabels(labels, drawn)
+  const renamingAhead = drawn?.base === labels && drawn.change.kind === 'rename'
+  const atLimit = full || shown.length >= MAX_LABELS_PER_COLLECTION
+
+  function draw(change: LabelChange | null) {
+    const next = change === null ? null : { change, base: labels }
+    setDrawn(next)
+    onPreview?.(next)
+  }
+
+  /** A name another label already has will be refused, so there is nothing to draw ahead. */
+  function nameTaken(value: string, ownId?: string) {
+    const folded = foldLabelName(value)
+    return labels.some(
+      (label) => label.id !== ownId && foldLabelName(label.name) === folded,
+    )
+  }
 
   function control(key: string) {
     return (node: HTMLElement | null) => {
@@ -106,7 +129,7 @@ export function LabelManager({
     const target = controls.current.get(focusNext.key) ?? addInput.current
     target?.focus()
     setFocusNext(null)
-  }, [focusNext, labels, confirming, renaming])
+  }, [focusNext, labels, confirming, renaming, drawn])
 
   function validate(value: string): string | undefined {
     if (!hasVisibleCharacter(value))
@@ -119,15 +142,21 @@ export function LabelManager({
   }
 
   /** One write at a time. A failure keeps what was typed and offers the same write again. */
-  async function run(pending: Pending, write: () => Promise<void>) {
+  async function run(
+    pending: Pending,
+    write: () => Promise<void>,
+    change: LabelChange | null = null,
+  ) {
     if (lock.current) return
     lock.current = true
     setBusy(true)
+    draw(change)
     setFailed(null)
     setAnnouncement('')
     try {
       await write()
     } catch {
+      draw(null)
       setFailed(pending)
       // The write may have landed, or the label may be gone: show what is stored.
       await onChanged().catch(() => undefined)
@@ -150,9 +179,13 @@ export function LabelManager({
       addInput.current?.focus()
       return
     }
-    void run({ kind: 'create' }, async () => {
+    const ahead: LabelChange | null = nameTaken(trimmed)
+      ? null
+      : { kind: 'create', name: trimmed, colour }
+    const write = async () => {
       const result = await create({ collectionId, name: trimmed, colour })
       if (!result.ok) {
+        draw(null)
         if (result.reason === 'duplicate') {
           setNameError(t('modules.collections.manager.duplicate'))
           addInput.current?.focus()
@@ -172,7 +205,8 @@ export function LabelManager({
         const { id } = result.label
         setFocusNext({ key: `rename:${id}`, present: id })
       }
-    })
+    }
+    void run({ kind: 'create' }, write, ahead)
   }
 
   /** A failed rename belongs to its open field: it goes when the field does. */
@@ -201,16 +235,24 @@ export function LabelManager({
       renameInput.current?.focus()
       return
     }
-    void run({ kind: 'rename', id }, async () => {
+    if (lock.current) return
+    const ahead: LabelChange | null = nameTaken(trimmed, id)
+      ? null
+      : { kind: 'rename', id, name: trimmed }
+    // The field closes now; a refusal brings it back with what was typed.
+    if (ahead) setFocusNext({ key: `rename:${id}` })
+    const write = async () => {
       const result = await update({ collectionId, labelId: id, name: trimmed })
       if (!result.ok) {
+        draw(null)
         setRenameError(t('modules.collections.manager.duplicate'))
         renameInput.current?.focus()
         return
       }
       await saved()
       stopRenaming(id)
-    })
+    }
+    void run({ kind: 'rename', id }, write, ahead)
   }
 
   function recolour(id: string, next: string) {
@@ -231,15 +273,27 @@ export function LabelManager({
       setFocusNext({ key: 'add' })
       return
     }
+    if (lock.current) return
     const next = labels[index + 1]
-    void run({ kind: 'delete', id }, async () => {
-      await remove({ collectionId, labelId: id })
+    const after = next ? `delete:${next.id}` : 'add'
+    const asked = confirming === id
+    // The row goes now, so focus has to leave it now.
+    setFocusNext({ key: after })
+    const write = async () => {
+      try {
+        await remove({ collectionId, labelId: id })
+      } catch (error) {
+        // The row is back: so is the focus, on what was pressed.
+        setFocusNext({ key: asked ? `confirm:${id}` : `delete:${id}` })
+        throw error
+      }
       setFull(false)
       await onChanged()
       setConfirming(null)
       setAnnouncement(t('modules.collections.manager.deleted'))
-      setFocusNext({ key: next ? `delete:${next.id}` : 'add', gone: id })
-    })
+      setFocusNext({ key: after, gone: id })
+    }
+    void run({ kind: 'delete', id }, write, { kind: 'delete', id })
   }
 
   function askToDelete(id: string) {
@@ -326,7 +380,7 @@ export function LabelManager({
             </Alert>
           ) : null}
 
-          {labels.length === 0 ? (
+          {shown.length === 0 ? (
             <div className="rounded-lg bg-surface-2 p-4 text-center">
               <p className="text-label font-semibold text-ink">
                 {t('modules.collections.manager.empty.title')}
@@ -337,9 +391,9 @@ export function LabelManager({
             </div>
           ) : (
             <ul className="divide-y divide-edge-faint">
-              {labels.map((label) => (
+              {shown.map((label) => (
                 <li key={label.id} className="space-y-3 py-3">
-                  {renaming?.id === label.id ? (
+                  {renaming?.id === label.id && !renamingAhead ? (
                     <form
                       data-label-edit={label.id}
                       noValidate

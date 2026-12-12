@@ -32,6 +32,7 @@
  * | `storage-admission` | `storage_objects`; shared byte/object reservations, retained usage and cleanup |
  * | `collab`        | `collab_messages`, `collab_message_reactions`, `collab_notes`, `collab_polls`, `collab_poll_votes`, `check_ins` |
  * | `collections`   | `collections`, `collection_places`, `collection_labels`, `collection_place_labels` |
+ * | `saved-places`  | — counts `places` and `collection_places` as the one saved-place figure the `places` quota and the admin meter share; imports no repository |
  * | `journey`       | `journeys`, `journey_entries`, `journey_photos`, `journey_moods` |
  * | `atlas`         | `visited_countries`, `visited_regions`, `travel_stats`, `bucket_list_items` |
  * | `vacay`         | `vacay_plans`, `vacay_plan_members`, `vacay_years`, `vacay_user_years`, `vacay_entries`, `vacay_company_holidays`, `vacay_holiday_calendars`, `vacay_user_colours` |
@@ -72,13 +73,13 @@ export * from './files'
 export * from './storage-admission'
 export * from './invites'
 export * from './itinerary'
-export * from './journal-policy'
 export * from './journey'
 export * from './lists'
 export * from './members'
 export * from './notifications'
 export * from './participants'
 export * from './places'
+export * from './saved-places'
 export { listTripPlacePhotos, readPlacePhoto } from './place-photos'
 export * from './rates'
 export * from './reservations'

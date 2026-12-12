@@ -1,7 +1,8 @@
 import { usePlaceImage } from '#/lib/use-place-image'
 import type { PlacePhoto } from '#/lib/place-photo'
 import * as React from 'react'
-import { Check } from 'lucide-react'
+import { Check, Lightbulb, CalendarDays, Star, X } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import { cva } from 'class-variance-authority'
 
 import { cn } from '#/lib/cn'
@@ -168,6 +169,21 @@ const placePinVariants = cva([...shell, 'overflow-visible'], {
 
 const glyphSizes: Readonly<Record<PinSize, number>> = { sm: 12, md: 15, lg: 18 }
 
+/**
+ * A glyph that carries a place's status where the ring colour cannot (WCAG 1.4.1). One shape per
+ * status, so the five stay distinguishable without colour.
+ */
+export type PinStatusGlyph =
+  'idea' | 'shortlisted' | 'planned' | 'visited' | 'rejected'
+
+const STATUS_GLYPHS: Readonly<Record<PinStatusGlyph, LucideIcon>> = {
+  idea: Lightbulb,
+  shortlisted: Star,
+  planned: CalendarDays,
+  visited: Check,
+  rejected: X,
+}
+
 export interface PlacePinProps
   extends
     Omit<PinShellProps, 'children' | 'label' | 'interactive'>,
@@ -183,6 +199,8 @@ export interface PlacePinProps
   /** Adds the day numeral badge. */
   readonly dayNumber?: number | null
   readonly visited?: boolean
+  /** Draws the status glyph at the pin's inline-start, bottom corner. Decorative: the name says it. */
+  readonly statusGlyph?: PinStatusGlyph | null
   /** Full accessible name. Defaults to the place name. */
   readonly label?: string
   readonly interactive?: boolean
@@ -202,6 +220,7 @@ export const PlacePin = React.forwardRef<HTMLButtonElement, PlacePinProps>(
       colour,
       dayNumber,
       visited = false,
+      statusGlyph = null,
       selected,
       size = 'md',
       label,
@@ -261,11 +280,26 @@ export const PlacePin = React.forwardRef<HTMLButtonElement, PlacePinProps>(
             <Check size={9} strokeWidth={3.5} />
           </span>
         ) : null}
+
+        {statusGlyph === null ? null : <StatusBadge status={statusGlyph} />}
       </PinShell>
     )
   },
 )
 PlacePin.displayName = 'PlacePin'
+
+function StatusBadge({ status }: { readonly status: PinStatusGlyph }) {
+  const Glyph = STATUS_GLYPHS[status]
+  return (
+    <span
+      aria-hidden="true"
+      data-pin-status={status}
+      className="absolute -start-1 -bottom-1 grid size-4 place-items-center rounded-full bg-ink text-surface ring-2 ring-surface"
+    >
+      <Glyph size={9} strokeWidth={3} />
+    </span>
+  )
+}
 
 /* -------------------------------------------------------------------------------------------------
  * Cluster pin

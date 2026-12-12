@@ -13,6 +13,15 @@ import { settle } from '../helpers/settle.ts'
 const test = browserTest()
 
 /**
+ * Polls, because a closing dialog returns focus from a timer after it has left the DOM, so one read
+ * can still find `<body>`. Focus that stays there fails at the assertion timeout.
+ */
+const expectFocusOffBody = (page: Page) =>
+  expect
+    .poll(() => page.evaluate(() => document.activeElement === document.body))
+    .toBe(false)
+
+/**
  * `08-S1` - a traveller sets their own allowance on the leave planner (plan stage 08-S1, ticket
  * 08-S1a).
  *
@@ -57,6 +66,16 @@ const OPENING: RouteCase = {
 const WIDE = 2560
 
 const TILE = /^Edit days, currently \d+$/
+
+/**
+ * Settle a collection's detail page. It draws a live map only when some place
+ * has a position, so the declaration follows what the page rendered.
+ */
+async function settleDetail(page: Page, route: RouteCase) {
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  const mapped = (await page.locator('[data-map-ready]').count()) > 0
+  await settle(page, mapped ? { ...route, map: true } : route)
+}
 
 function tile(page: Page) {
   return page.getByRole('button', { name: TILE })
@@ -900,7 +919,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       await warning.getByRole('button', { name: 'Discard and leave' }).click()
       await expect(page).toHaveURL(/\/collections$/)
       await page.goto(detail)
-      await settle(page, routeCase)
+      await settleDetail(page, { ...routeCase, path: detail })
       await openEditor()
       await expect(
         page.getByRole('textbox', { name: 'Name', exact: true }),
@@ -914,7 +933,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         void dialog.accept()
       })
       await page.reload()
-      await settle(page, routeCase)
+      await settleDetail(page, { ...routeCase, path: detail })
       await openEditor()
       await expect(
         page.getByRole('textbox', { name: 'Name', exact: true }),
@@ -1011,7 +1030,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           .toBe(originalId)
         await expect(page.getByRole('dialog')).toHaveCount(0)
         await page.goto(detail)
-        await settle(page, { ...routeCase, path: detail })
+        await settleDetail(page, { ...routeCase, path: detail })
         await openEditor()
         await expect(
           page.getByRole('textbox', { name: 'Name', exact: true }),
@@ -1123,7 +1142,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           page.getByRole('status').filter({ hasText: 'hidden by the filter' }),
         ).toContainText(nextStatus)
         await page.goto(detailPath)
-        await settle(page, {
+        await settleDetail(page, {
           name: 'collection-detail',
           path: detailPath,
           ready: 'main',
@@ -1132,7 +1151,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
       } finally {
         await page.keyboard.press('Escape')
         await page.goto(detailPath)
-        await settle(page, {
+        await settleDetail(page, {
           name: 'collection-detail',
           path: detailPath,
           ready: 'main',
@@ -1143,6 +1162,225 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           await status(originalStatus)
       }
       expect(watched().fatal).toEqual([])
+    },
+  )
+
+  test(
+    '1133 - adds a place by hand, reads it in its sheet and removes it',
+    { timeout: 90_000 },
+    async ({ page }) => {
+      const routeCase: RouteCase = {
+        name: 'collection-add-place',
+        path: '/collections',
+        ready: 'main',
+      }
+      const watched = watchConsole(page, routeCase)
+      await visit(page, routeCase, 'light')
+      await page.locator('main a[href^="/collections/"]').first().click()
+      await expect(
+        page.getByRole('button', { name: /^Actions for / }),
+      ).toBeVisible()
+      const detailPath = new URL(page.url()).pathname
+      const name = `e2e by hand ${Date.now()}`
+
+      const add = page.locator('[data-part="collection-add-place"]')
+      await add.click()
+      const dialog = page.getByRole('dialog')
+      await expect(dialog.getByRole('textbox', { name: /^Name/ })).toBeFocused()
+      // An empty name is named, not swallowed.
+      await dialog.getByRole('button', { name: 'Save place' }).click()
+      await expect(dialog.getByText('Enter a name.')).toBeVisible()
+      await dialog.getByRole('textbox', { name: /^Name/ }).fill(name)
+      await dialog.getByRole('textbox', { name: 'City' }).fill('Kyoto')
+      // A pasted position fills both halves.
+      await dialog.getByRole('textbox', { name: 'Latitude' }).fill('35.0116')
+      await dialog.getByRole('textbox', { name: 'Longitude' }).fill('135.7681')
+      await dialog.getByRole('button', { name: 'Save place' }).click()
+
+      // The dialog closes and the new place's sheet opens.
+      const sheet = page.locator('[data-part="place-sheet"]')
+      await expect(sheet).toBeVisible()
+      await expect(sheet.getByRole('heading', { name })).toBeVisible()
+      await expect(
+        page
+          .getByRole('status')
+          .filter({ hasText: `${name} added to this collection.` }),
+      ).toHaveCount(1)
+      await expectFocusOffBody(page)
+
+      try {
+        await page.keyboard.press('Escape')
+        await expect(sheet).toHaveCount(0)
+        await expectFocusOffBody(page)
+
+        // The card's name opens the same sheet.
+        const open = page
+          .locator('[data-part="collection-place-open"]')
+          .filter({ hasText: name })
+        await open.click()
+        await expect(sheet).toBeVisible()
+        await sheet.getByRole('button', { name: 'Remove place' }).click()
+        await page
+          .getByRole('dialog')
+          .getByRole('button', { name: 'Remove', exact: true })
+          .click()
+        await expect(sheet).toHaveCount(0)
+        await expect(open).toHaveCount(0)
+        await expectFocusOffBody(page)
+      } finally {
+        await page.goto(detailPath)
+        await settleDetail(page, {
+          name: 'collection-detail',
+          path: detailPath,
+          ready: 'main',
+        })
+        const leftover = page
+          .locator('[data-part="collection-place-open"]')
+          .filter({ hasText: name })
+        if ((await leftover.count()) > 0) {
+          await leftover.click()
+          await page
+            .locator('[data-part="place-sheet"]')
+            .getByRole('button', { name: 'Remove place' })
+            .click()
+          await page
+            .getByRole('dialog')
+            .getByRole('button', { name: 'Remove', exact: true })
+            .click()
+        }
+      }
+      expect(watched().fatal).toEqual([])
+    },
+  )
+
+  test(
+    '1134 - adds places from a trip, then saves one to another collection',
+    { timeout: 120_000 },
+    async ({ page }) => {
+      const routeCase: RouteCase = {
+        name: 'collection-from-trip',
+        path: '/collections',
+        ready: 'main',
+      }
+      const watched = watchConsole(page, routeCase)
+      await visit(page, routeCase, 'light')
+      await page.locator('main a[href^="/collections/"]').first().click()
+      await expect(
+        page.getByRole('button', { name: /^Actions for / }),
+      ).toBeVisible()
+      const detailPath = new URL(page.url()).pathname
+      const status = (text: string | RegExp) =>
+        page.getByRole('status').filter({ hasText: text })
+
+      await page.locator('[data-part="collection-add-from-trip"]').click()
+      const dialog = page.getByRole('dialog')
+      const trips = dialog.locator('[data-part="from-trip-trips"] button')
+      await expect(trips.first()).toBeVisible()
+      // A trip with no places is listed but cannot be chosen; take the first that can.
+      const trip = dialog
+        .locator(
+          '[data-part="from-trip-trips"] button:not([aria-disabled="true"])',
+        )
+        .first()
+      await trip.click()
+      await expect(
+        dialog.getByRole('heading', { name: /^Places in / }),
+      ).toBeFocused()
+      const boxes = dialog.locator(
+        '[data-part="from-trip-place"] [role="checkbox"]:not([aria-disabled="true"])',
+      )
+      // Everything may already be here from an earlier run: then there is nothing to add.
+      if ((await boxes.count()) === 0) {
+        await page.keyboard.press('Escape')
+        await expect(dialog).toHaveCount(0)
+        await expectFocusOffBody(page)
+        expect(watched().fatal).toEqual([])
+        return
+      }
+      await boxes.first().click()
+      const add = dialog.locator('[data-part="from-trip-add"]')
+      await expect(add).toHaveText(/Add 1 place/)
+      await add.click()
+      await expect(dialog).toHaveCount(0)
+      await expect(status(/1 place added\./)).toHaveCount(1)
+      await expectFocusOffBody(page)
+
+      // Save a card to another collection from its sheet.
+      await page.locator('[data-part="collection-place-open"]').first().click()
+      const sheet = page.locator('[data-part="place-sheet"]')
+      await expect(sheet).toBeVisible()
+      await sheet.locator('[data-part="place-save-to"]').click()
+      const choices = sheet.locator(
+        '[data-part="save-to-collection"] [role="checkbox"]:not([aria-disabled="true"])',
+      )
+      await expect(sheet.locator('[data-part="save-to-panel"]')).toBeVisible()
+      if ((await choices.count()) > 0) {
+        await choices.first().click()
+        await sheet.locator('[data-part="save-to-submit"]').click()
+        await expect(status(/Saved to 1 collection\./)).toHaveCount(1)
+        await expectFocusOffBody(page)
+      }
+      await page.keyboard.press('Escape')
+      await expect(sheet).toHaveCount(0)
+      await expectFocusOffBody(page)
+      await page.goto(detailPath)
+      expect(watched().fatal).toEqual([])
+    },
+  )
+
+  test(
+    '1136 - selects two saved places and copies them to another collection',
+    { timeout: 90_000 },
+    async ({ page }) => {
+      const routeCase: RouteCase = {
+        name: 'collection-bulk',
+        path: '/collections',
+        ready: 'main',
+      }
+      const watched = watchConsole(page, routeCase)
+      await visit(page, routeCase, 'light')
+      await page.locator('main a[href^="/collections/"]').first().click()
+      await expect(
+        page.getByRole('button', { name: /^Actions for / }),
+      ).toBeVisible()
+      const status = (text: string | RegExp) =>
+        page.getByRole('status').filter({ hasText: text })
+      const boxes = page.locator('[data-part="collection-place-select"]')
+      const bar = page.locator('[data-part="collection-bulk-bar"]')
+
+      // Fewer than two saved places leaves nothing to select across: the journey needs two.
+      if ((await boxes.count()) < 2) {
+        expect(watched().fatal).toEqual([])
+        return
+      }
+      await expect(bar).toHaveCount(0)
+      await boxes.nth(0).click()
+      await boxes.nth(1).click()
+      await expect(bar).toBeVisible()
+      await expect(
+        bar.locator('[data-part="collection-bulk-count"]'),
+      ).toHaveText(/^2 selected/)
+      await expectFocusOffBody(page)
+
+      await bar.locator('[data-part="collection-bulk-copy"]').click()
+      const choices = page.locator(
+        '[data-part="save-to-collection"] [role="checkbox"]:not([aria-disabled="true"])',
+      )
+      await expect(page.locator('[data-part="save-to-panel"]')).toBeVisible()
+      if ((await choices.count()) > 0) {
+        await choices.first().click()
+        await page.locator('[data-part="save-to-submit"]').click()
+        await expect(status(/collection/)).not.toHaveCount(0)
+        await expectFocusOffBody(page)
+      } else {
+        await page.keyboard.press('Escape')
+      }
+
+      // Clearing leaves the keyboard on a card's checkbox, not on the page body.
+      await bar.locator('[data-part="collection-bulk-clear"]').click()
+      await expect(bar).toHaveCount(0)
+      await expectFocusOffBody(page)
+      expect(watched().fatal, 'the console must be clean').toEqual([])
     },
   )
 
@@ -1190,7 +1428,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         await share('Everyone in this workspace')
       } finally {
         await page.goto(detail)
-        await settle(page, {
+        await settleDetail(page, {
           name: 'collection-detail',
           path: detail,
           ready: 'main',
@@ -1198,6 +1436,56 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         if ((await audience.innerText()).trim() === 'Only you')
           await share('Everyone in this workspace')
       }
+      expect(watched().fatal, 'the console must be clean').toEqual([])
+    },
+  )
+
+  test(
+    '08-S5 - the collection list and its map agree and stay still',
+    { timeout: 90_000 },
+    async ({ page }) => {
+      const routeCase: RouteCase = {
+        name: 'collection-map',
+        path: '/collections',
+        ready: 'main',
+      }
+      const watched = watchConsole(page, routeCase)
+      await visit(page, routeCase, 'light')
+      await page.locator('main a[href^="/collections/"]').first().click()
+      await expect(
+        page.getByRole('button', { name: /^Actions for / }),
+      ).toBeVisible()
+      const opens = page.locator('[data-part="collection-place-open"]')
+      await expect.poll(() => opens.count()).toBeGreaterThan(0)
+      const map = page.locator('[data-part="collection-map"]')
+      const empty = page.locator('[data-part="collection-map-empty"]')
+      // A collection with nothing placed says so in words instead of an empty map.
+      await expect(map.or(empty)).toBeVisible()
+      if ((await map.count()) > 0) {
+        await expect(map.locator('[data-map-ready]')).toHaveAttribute(
+          'data-map-ready',
+          'true',
+          { timeout: 30_000 },
+        )
+      }
+      const shifts = await page.evaluate(
+        () =>
+          new Promise<number>((resolve) => {
+            let total = 0
+            new PerformanceObserver((list) => {
+              for (const entry of list.getEntries() as unknown as Array<{
+                value: number
+                hadRecentInput: boolean
+              }>)
+                if (!entry.hadRecentInput) total += entry.value
+            }).observe({ type: 'layout-shift', buffered: true })
+            setTimeout(() => resolve(total), 1000)
+          }),
+      )
+      expect(
+        shifts,
+        'the map and the list must not shift once drawn',
+      ).toBeLessThan(0.1)
       expect(watched().fatal, 'the console must be clean').toEqual([])
     },
   )
@@ -1233,18 +1521,38 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
         /** Shifts nobody asked for, counted from the moment this is called. */
         const watchShifts = () =>
           page.evaluate(() => {
-            const held = window as unknown as { shifts: number }
+            const held = window as unknown as {
+              shifts: number
+              sources: Array<string>
+            }
             held.shifts = 0
+            held.sources = []
             new PerformanceObserver((list) => {
               for (const entry of list.getEntries() as unknown as Array<{
                 value: number
                 hadRecentInput: boolean
-              }>)
-                if (!entry.hadRecentInput) held.shifts += entry.value
+                sources?: Array<{ node: Node | null }>
+              }>) {
+                if (entry.hadRecentInput) continue
+                held.shifts += entry.value
+                for (const source of entry.sources ?? []) {
+                  const node = source.node
+                  if (node instanceof Element)
+                    held.sources.push(
+                      `${entry.value.toFixed(4)} ${node.tagName.toLowerCase()}[${node.getAttribute('data-part') ?? node.className.toString().slice(0, 60)}]`,
+                    )
+                }
+              }
             }).observe({ type: 'layout-shift' })
           })
         const shifts = () =>
           page.evaluate(() => (window as unknown as { shifts: number }).shifts)
+        const shiftSources = () =>
+          page.evaluate(() =>
+            (window as unknown as { sources: Array<string> }).sources.join(
+              '; ',
+            ),
+          )
 
         async function assign(place: string, label: string, on: boolean) {
           await page.getByRole('button', { name: place, exact: true }).click()
@@ -1274,10 +1582,16 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           await expect(manage).toBeFocused()
         }
 
+        // Later than the 500 ms in which a shift is excused as the answer to input.
+        await page.route('**/_serverFn/**', async (route) => {
+          if (route.request().method() === 'POST')
+            await new Promise((resolve) => setTimeout(resolve, 900))
+          await route.fallback()
+        })
+
         try {
           await manage.click()
           await expect(dialog).toBeVisible()
-          await watchShifts()
           const field = dialog
             .getByRole('textbox', { name: 'Label name' })
             .last()
@@ -1309,13 +1623,26 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
             await expect(
               dialog.getByRole('button', { name: `Rename ${to}`, exact: true }),
             ).toBeFocused()
+            // The row is redrawn at once; the dialog refuses to close until the write settles.
+            await expect(dialog.getByRole('status')).toHaveText('Label saved')
           }
           await page.keyboard.press('Escape')
           await expect(manage).toBeFocused()
 
+          // The manager is not measured: creating or renaming a label resizes its list, and a
+          // write that answers over 500ms after the keypress counts that as a shift (#2081).
+          // Assigning must move nothing, so every write is held past that window.
+          const holdWrites = '**/_serverFn/**'
+          await page.route(holdWrites, async (route) => {
+            if (route.request().method() === 'POST')
+              await new Promise((done) => setTimeout(done, 700))
+            await route.fallback()
+          })
+          await watchShifts()
           await assign(places[0]!, names[0]!, true)
           await assign(places[1]!, names[1]!, true)
-          expect(await shifts()).toBe(0)
+          expect(await shifts(), await shiftSources()).toBe(0)
+          await page.unroute(holdWrites)
 
           const filter = page.getByRole('group', { name: 'Filter by label' })
           for (const name of names) {
@@ -1351,7 +1678,7 @@ test.describe('08-S1 - a traveller sets their own allowance', () => {
           await expect(triggers).toHaveCount(total)
         } finally {
           await page.goto(detailPath)
-          await settle(page, { ...routeCase, path: detailPath })
+          await settleDetail(page, { ...routeCase, path: detailPath })
           await removeLabels()
         }
         expect(watched().fatal).toEqual([])
@@ -1636,6 +1963,83 @@ test.describe('08-S2a - region loading and both hosts', () => {
       }
     })
   }
+})
+
+/**
+ * `08-S3a` - a journal's owner shelves it and brings it back (#1098).
+ *
+ * The walk uses the seeded draft journal, because a restore always returns to draft: archiving and
+ * restoring it leaves the fixture as it was.
+ */
+const JOURNAL: RouteCase = { name: 'journal', path: '/journey', ready: 'main' }
+const DRAFT_JOURNAL = 'A week on a roof in Marrakech'
+
+test.describe('08-S3a - an owner archives and restores a journal', () => {
+  test.skip(
+    ({ browserName }) => browserName !== 'chromium',
+    'the walk writes a seeded journal, which two projects would race on',
+  )
+
+  test.beforeEach(async ({ context, page, baseURL }) => {
+    await useSession(context, page, baseURL)
+    expect(await hasSession(page)).toBe(true)
+  })
+
+  test(
+    'archives into the collapsed section and restores as a draft @chromium-only',
+    { timeout: 90_000 },
+    async ({ page }) => {
+      const watched = watchConsole(page, JOURNAL)
+      await visit(page, JOURNAL, 'light')
+
+      const trigger = page.getByRole('button', {
+        name: `Actions for ${DRAFT_JOURNAL}`,
+      })
+      const summary = page.locator('summary', { hasText: /^Archived \(1\)$/ })
+      const item = (name: string) => page.getByRole('menuitem', { name })
+      let archived = false
+      try {
+        await trigger.focus()
+        await trigger.press('Enter')
+        await item('Archive').press('Enter')
+        archived = true
+        await expect(summary).toBeFocused()
+        await expect(trigger).toBeHidden()
+
+        await summary.press('Enter')
+        await trigger.press('Enter')
+        await item('Restore').press('Enter')
+        archived = false
+        await expect(summary).toHaveCount(0)
+        await expect(trigger).toBeFocused()
+
+        // The story page offers the same pair, and focus stays on the trigger.
+        await page
+          .locator('[data-journey] > a', { hasText: DRAFT_JOURNAL })
+          .click()
+        await expect(
+          page.getByRole('heading', { level: 1, name: DRAFT_JOURNAL }),
+        ).toBeVisible()
+        await trigger.click()
+        await item('Archive').click()
+        archived = true
+        await expect(trigger).toBeFocused()
+        await trigger.press('Enter')
+        await item('Restore').press('Enter')
+        archived = false
+        await expect(trigger).toBeFocused()
+        expect(watched().fatal).toEqual([])
+      } finally {
+        if (archived) {
+          await visit(page, JOURNAL, 'light')
+          await summary.click()
+          await trigger.click()
+          await item('Restore').click()
+          await expect(summary).toHaveCount(0)
+        }
+      }
+    },
+  )
 })
 
 test.finish()

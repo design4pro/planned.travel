@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import {
-  ForbiddenError,
+  JourneyWriterError,
   addTripMember,
   archiveTrip,
   createEntry,
@@ -68,8 +68,8 @@ describe('journal entry writers (#2142)', () => {
   })
 
   it('refuses a trip viewer and a member who is not on the trip', async () => {
-    await expect(write(viewer)).rejects.toBeInstanceOf(ForbiddenError)
-    await expect(write(outsider)).rejects.toBeInstanceOf(ForbiddenError)
+    await expect(write(viewer)).rejects.toBeInstanceOf(JourneyWriterError)
+    await expect(write(outsider)).rejects.toBeInstanceOf(JourneyWriterError)
     expect(await listJourneyEntries(owner, journeyId)).toEqual([])
   })
 
@@ -90,7 +90,7 @@ describe('journal entry writers (#2142)', () => {
     const journal = await createJourney(editor, { title: 'Walks' })
     const input = { journeyId: journal.id, entryDate: '2026-04-10' }
     await expect(createEntry(owner, input)).rejects.toBeInstanceOf(
-      ForbiddenError,
+      JourneyWriterError,
     )
     await expect(createEntry(editor, input)).resolves.toBeDefined()
   })
@@ -107,9 +107,9 @@ describe('journal entry writers (#2142)', () => {
 
     await expect(
       updateEntry(second, entry.id, { title: 'Theirs' }),
-    ).rejects.toBeInstanceOf(ForbiddenError)
+    ).rejects.toBeInstanceOf(JourneyWriterError)
     await expect(deleteEntry(second, entry.id)).rejects.toBeInstanceOf(
-      ForbiddenError,
+      JourneyWriterError,
     )
     await expect(
       updateEntry(editor, entry.id, { title: 'Mine' }),
@@ -122,7 +122,7 @@ describe('journal entry writers (#2142)', () => {
     const entry = await write(editor)
     await expect(
       updateEntry(owner, entry.id, { title: 'Rewritten' }),
-    ).rejects.toBeInstanceOf(ForbiddenError)
+    ).rejects.toBeInstanceOf(JourneyWriterError)
     await deleteEntry(owner, entry.id)
     expect(await listJourneyEntries(owner, journeyId)).toEqual([])
   })
@@ -132,9 +132,9 @@ describe('journal entry writers (#2142)', () => {
     await removeTripMember(owner, editorMemberId)
     await expect(
       updateEntry(editor, entry.id, { title: 'Still mine' }),
-    ).rejects.toBeInstanceOf(ForbiddenError)
+    ).rejects.toBeInstanceOf(JourneyWriterError)
     await expect(deleteEntry(editor, entry.id)).rejects.toBeInstanceOf(
-      ForbiddenError,
+      JourneyWriterError,
     )
   })
 
@@ -142,10 +142,10 @@ describe('journal entry writers (#2142)', () => {
     await expect(getJournalWriter(editor, journeyId)).resolves.toEqual({
       userId: editor.ctx.userId,
       journalOwnerUserId: owner.ctx.userId,
-      tripRole: 'editor',
+      isTripWriter: true,
     })
     await expect(getJournalWriter(outsider, journeyId)).resolves.toMatchObject({
-      tripRole: null,
+      isTripWriter: false,
     })
   })
 

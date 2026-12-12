@@ -201,6 +201,14 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Je čas zkontrolovat seznam věcí a rezervace.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} bude smazána za {days} den',
+    few: '{tripTitle} bude smazána za {days} dny',
+    many: '{tripTitle} bude smazána za {days} dne',
+    other: '{tripTitle} bude smazána za {days} dní',
+  },
+  'notification.trip.deletion_due.body':
+    'V archivu je už rok. Pokud si ji chcete nechat, obnovte ji.',
   'notification.trip.copied.title': '{tripTitle} je připravená',
   'notification.trip.copied.body': {
     one: 'Přeneseno: {days} den',
@@ -236,6 +244,10 @@ const messages = {
     'Zůstatek u cesty {tripTitle} je zaplacený.',
   'notification.list.assigned.title': 'Úkol od {actorName}',
   'notification.list.assigned.body': '{title} u cesty {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} vás požádal(a), abyste zabalil(a) {categoryName}',
+  'notification.list.category_assigned.body':
+    'V seznamu {listName} pro {tripTitle}.',
   'notification.collab.message.title':
     'Nová zpráva od {actorName} v {tripTitle}',
   'notification.collab.message.body': '„{preview}“',
@@ -632,7 +644,19 @@ const messages = {
     'Přidání osoby {name} se nepodařilo potvrdit. Zkontrolujte na obrazovce Lidé, zda se přidala.',
   'newTrip.peopleContinue': 'Pokračovat',
   'newTrip.peopleRetry': 'Zkusit znovu',
-  'newTrip.coverRetryOnly': 'Zkusit znovu s titulním obrázkem',
+  'newTrip.coverRetryOnly': 'Zkusit znovu jen titulní obrázek',
+  'newTrip.peopleOpen': 'Otevřít Lidé',
+  'newTrip.createdBodyPeople':
+    'Na obrazovce Lidé zkontrolujte, kdo byl přidán.',
+  'newTrip.peopleAdding': 'Přidávání lidí · {done} z {total}',
+  'newTrip.peopleAddingOne': 'Přidávání lidí',
+  'newTrip.peopleAddingStarted': {
+    one: 'Přidává se {count} člověk',
+    few: 'Přidávají se {count} lidé',
+    many: 'Přidává se {count} člověka',
+    other: 'Přidává se {count} lidí',
+  },
+  'newTrip.peopleAddingDone': 'Přidávání lidí je dokončeno',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Akce pro {title}',

@@ -78,6 +78,8 @@ const messages = {
   'combobox.search': 'Keresés',
   'combobox.empty': 'Nincs találat',
   'combobox.clear': 'Választás törlése',
+  'combobox.remove': '{label} eltávolítása',
+  'combobox.removed': '{label} eltávolítva',
 
   /* --------------------------------------------------------- date picker */
   'datePicker.placeholder': 'Dátum megadása',

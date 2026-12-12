@@ -70,6 +70,8 @@ const messages = {
   'combobox.search': 'Tìm kiếm',
   'combobox.empty': 'Không có kết quả',
   'combobox.clear': 'Bỏ lựa chọn',
+  'combobox.remove': 'Xóa {label}',
+  'combobox.removed': 'Đã xóa {label}',
   'datePicker.placeholder': 'Chọn ngày',
   'datePicker.clear': 'Xóa ngày',
   'dateRange.placeholder': 'Chọn khoảng',

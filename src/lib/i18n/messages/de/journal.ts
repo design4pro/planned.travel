@@ -82,6 +82,19 @@ const messages = {
     one: '{authors} Autor',
     other: '{authors} Autoren',
   },
+  'actions.trigger': 'Aktionen für {title}',
+  'actions.archive': 'Archivieren',
+  'actions.archiveHint':
+    'Wird beiseitegelegt und zählt weiterhin zum Reiselimit Ihres Tarifs.',
+  'actions.restore': 'Wiederherstellen',
+  'status.archived': 'Archiviert',
+  'status.archivedBody': 'Zählt weiterhin zum Reiselimit Ihres Tarifs.',
+  'status.restored': 'Als Entwurf wiederhergestellt',
+  'status.error': 'Das wurde nicht geändert. Versuchen Sie es erneut.',
+  'index.archived': {
+    one: 'Archiviert ({count})',
+    other: 'Archiviert ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

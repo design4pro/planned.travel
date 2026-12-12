@@ -903,6 +903,438 @@ const messages = {
   'taxonomy.colourInvalid': 'Adj meg egy hexadecimális színt, például #3b82f6.',
   'taxonomy.categoryRemoved':
     'Ezt a kategóriát eltávolították. Válassz másikat, vagy hagyd a helyet kategória nélkül.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Kézikönyv',
+  'help.eyebrow': 'Kézikönyv',
+  'help.title': 'A planned.travel használata',
+  'help.description':
+    'Hogyan kapcsolódnak egymáshoz a képernyők, egyszerű szavakkal.',
+  'help.search.label': 'Cikk keresése cím alapján',
+  'help.search.placeholder': 'Keresés cím szerint',
+  'help.search.count': {
+    one: '{count} cikk',
+    other: '{count} cikk',
+  },
+  'help.search.clear': 'Keresés törlése',
+  'help.empty.title': 'Nincs találat',
+  'help.empty.body':
+    'Próbálkozz rövidebb szóval, vagy töröld a keresést, hogy minden cikket láss.',
+  'help.contents': 'Tartalom',
+  'help.contents.label': 'A kézikönyv tartalma',
+  'help.next': 'Következő: {title}',
+  'help.anchor.copy': 'Hivatkozás másolása ehhez: {section}',
+  'help.anchor.copied': 'Hivatkozás másolva',
+  'help.anchor.failed':
+    'A hivatkozást nem sikerült másolni. A címsor most erre a szakaszra mutat.',
+  'help.notFound.title': 'Ez a cikk nem létezik',
+  'help.notFound.body':
+    'A hivatkozás lehet régi vagy elgépelt. Az aktuális lista a kézikönyvben található.',
+  'help.notFound.back': 'Vissza a kézikönyvhöz',
+  'help.error': 'A kézikönyv nem töltődött be',
+  'help.article.getting-started.title': 'Első lépések',
+  'help.article.getting-started.summary':
+    'A munkaterületed, az első utazásod és hogy mit hol találsz.',
+  'help.article.getting-started.intro':
+    'A planned.travel egy helyen tartja az utazást: a napokat, a foglalásokat, a csomagolást és a pénzt.',
+  'help.article.getting-started.workspace.heading':
+    'A munkaterületed és az utazásaid',
+  'help.article.getting-started.workspace.body':
+    'Minden, amit tervezel, egy munkaterületen van, és minden utazás pontosan egyhez tartozik. Egy új utazást csak a tagjai látnak, amíg a láthatóságát meg nem változtatják.',
+  'help.article.getting-started.workspace.switch':
+    'Egyszerre egy munkaterületen dolgozol. A fiókmenü felsorolja azokat, amelyeknek tagja vagy, így válthatsz közöttük, vagy létrehozhatsz egy újat.',
+  'help.article.getting-started.trip.heading': 'Utazás indítása',
+  'help.article.getting-started.trip.open.title': 'Nyisd meg az utazásaidat',
+  'help.article.getting-started.trip.open.detail':
+    'Válaszd a navigációban az Utazásaim, majd az Összes utazás lehetőséget. Ha még nincs utazásod, az első képernyő felajánlja, hogy indíts egyet.',
+  'help.article.getting-started.trip.new.title':
+    'Válaszd az Új utazás lehetőséget',
+  'help.article.getting-started.trip.new.detail':
+    'Adj nevet az utazásnak. Ennyi elég: az úti cél, a dátumok és a költségvetés pénzneme ráér.',
+  'help.article.getting-started.trip.create.title': 'Hozd létre az utazást',
+  'help.article.getting-started.trip.create.detail':
+    'Válaszd az Utazás létrehozása gombot. Ha megadtál dátumokat, ezekből épül fel a napokra bontott terv.',
+  'help.article.getting-started.trip.undated.title': 'Még nincsenek dátumok?',
+  'help.article.getting-started.trip.undated.body':
+    'A dátum nélküli utazásnak is vannak számozott napjai, így már azelőtt tervezhetsz, hogy bármit lefoglalnál.',
+  'help.article.getting-started.around.heading': 'Eligazodás',
+  'help.article.getting-started.around.body':
+    'Négy szakasz mindig ott van a navigációban: széles képernyőn felül, telefonon alul:',
+  'help.article.getting-started.around.trips':
+    'Utazásaim: ami hamarosan következik, és minden utazás, amelyet tervezel.',
+  'help.article.getting-started.around.vacay':
+    'Szabadság: a napok, amikor távol vagy, mindenki más napjai mellett.',
+  'help.article.getting-started.around.atlas':
+    'Atlasz: térkép azokról az országokról, ahol már jártál.',
+  'help.article.getting-started.around.journey':
+    'Napló: az utazásaidból készülő útinapló.',
+  'help.article.getting-started.around.tabs':
+    'Egy utazáson belül ezek a fülek vannak: Terv, Közlekedés, Foglalás, Listák, Költségek, Fájlok és Csapat.',
+  'help.article.getting-started.around.menu':
+    'A profilképed mögötti fiókmenüben találod a Beállítások, valamint a Csomag és számlázás menüpontot, és ezt a kézikönyvet.',
+  'help.article.getting-started.next.heading': 'Merre tovább',
+  'help.article.getting-started.next.trips.label': 'Az utazásaid',
+  'help.article.getting-started.next.trips.description':
+    'Nézd meg az összes utazást, vagy indíts újat.',
+  'help.article.getting-started.next.settings.label': 'Beállítások',
+  'help.article.getting-started.next.settings.description':
+    'A profilod, a nyelv, a megjelenés és az értesítések.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Utazás tervezése napról napra',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Adj hozzá helyeket, oszd be őket napokra, és tartsd mellettük a jegyzeteket és az utakat.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Egy utazás Terv füle napról napra mutatja az utat, mellette egy térképpel és az összegyűjtött helyek paneljével.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Napok és megállók',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Minden napnak egy listája van, abban a sorrendben, ahogyan haladni fogsz: megállók, jegyzetek és utak. A megálló egy olyan hely, amelyet betettél valamelyik napra.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'A nap nélküli hely a Helyek panelen vár, amíg napot nem adsz neki.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Ki módosíthatja a tervet',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Az utazás tulajdonosa és szerkesztői módosíthatják. Mindenki más csak olvashatja, az archivált utazás pedig csak olvasható.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Hely hozzáadása',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Válaszd a Hely hozzáadása gombot',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Megnyílik az új hely űrlapja.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Adj nevet neki',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Kezdésnek elég egy név. A helyzetét később is megadhatod.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Válassz napot, vagy hagyd tervezetlenül',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Ha napot adsz meg, megálló lesz belőle azon a napon. Nap nélkül a Helyek panelen marad.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Ha inkább a térképről indulnál, nyisd meg a Hely hozzáadása gomb melletti menüt, válaszd az Elhelyezés a térképen lehetőséget, és jelöld ki a pontot.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Áthelyezés a napok között',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Húzd a megállót vagy a jegyzetet a fogantyújánál fogva, ha át szeretnéd rendezni, vagy másik napra vinnéd. A megálló menüjében az Áthelyezés másik napra és a Vissza a tervezetlenek közé lehetőség is megtalálható.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Egy hely egy napon csak egyszer szerepelhet, a jegyzet pedig mindig tartozik valamelyik naphoz.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Ha az átrendező fogantyún van a fókusz: vedd fel az elemet, mozgasd a nyílbillentyűkkel, majd nyomd meg újra a letételhez. Az Escape visszateszi a helyére.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Időponttal rendelkező megállók',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Ha az új hely ellentmond az elemen lévő időpontnak, előbb megkérdezünk. Az áthelyezés törli az időpontot.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Jegyzetek',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Egy napnál válaszd a Jegyzet hozzáadása lehetőséget mindenhez, ami nem hely, például egy emlékeztetőhöz, hogy vedd át a jegyeket.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'A nap a jegyzet egyetlen sorát mutatja. Hosszabb részleteket, időpontot és ikont is hozzáadhatsz.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Foglalások és közlekedés a napon belül',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Válassz ki egy napot, hogy együtt lásd a szállásait, jegyzeteit és foglalásait. Szállást is hozzáadhatsz onnan.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'A Közlekedés fülön hozzáadott utak azokon a napokon jelennek meg, amikor megtörténnek. Az út napja a dátumaiból következik, ezért azokat azon a fülön módosítsd.',
+  'help.article.getting-started.next.planning.label':
+    'Utazás tervezése napról napra',
+  'help.article.getting-started.next.planning.description':
+    'Adj hozzá helyeket, rendezd a napjaidat, és vezess jegyzeteket.',
+  'help.article.money-and-who-owes-what.title': 'Pénz, és ki kinek tartozik',
+  'help.article.money-and-who-owes-what.summary':
+    'Jegyezd fel, mibe kerül egy utazás, oszd el, és nézd meg, ki kinek tartozik.',
+  'help.article.money-and-who-owes-what.intro':
+    'Nyiss meg egy utazást, és válaszd a Költségek lapot. Ott vannak az utazás kiadásai, és hogy ki mennyivel tartozik, illetve mennyi jár neki.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Kiadás rögzítése',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Válaszd a Kiadás hozzáadása gombot',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'A gomb a Költségek lap tetején van.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Írd le, mire ment',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Adj neki nevet és összeget. Megadhatod a kategóriát és a dátumot is, és fűzhetsz hozzá jegyzetet.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Válaszd ki, ki fizetett',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'A Fizette mező kezdetben a Még senki értéken áll. Válaszd ki, ki fizetett, hogy a többiek neki tartozzanak, majd válaszd a Kiadás hozzáadása gombot.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'A kiadást a saját sorában szerkesztheted vagy törölheted. A törlés nem vonható vissza.',
+  'help.article.money-and-who-owes-what.split.heading': 'Elosztás',
+  'help.article.money-and-who-owes-what.split.body':
+    'Az új kiadás egyenlően oszlik el az utazás minden résztvevője között. Vedd ki a pipát annál, akit nem érint, vagy válassz másik elosztást.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Egyenlően: mindenki, aki benne van, ugyanannyit fizet.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Pontosan: beírod, ki mennyivel tartozik, és az összegeknek ki kell adniuk a végösszeget.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Részek: súlyozod az elosztást, például 2 rész egy párnak, 1 rész mindenki másnak.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Százalék: mindenkinek adsz egy százalékot, és ezeknek 100-at kell kiadniuk.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Pénznemek',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Minden utazásnak van költségvetési pénzneme, amelyet a létrehozásakor választanak ki. Az összesítések és az egyenlegek ebben vannak.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Ha más pénznemben fizettél, válaszd ki a kiadásnál, és írd be, mennyi lett a költségvetés pénznemében a számlakivonatod szerint. Mindkét összeg megmarad, és a köztük lévő árfolyam nem változik a piaci árfolyamokkal. Ha az utazásnak már van árfolyama erre a pénznemre, az űrlap javasol egy összeget, amelyet átírhatsz.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'A Megjelenítési pénznem egy második, hozzávetőleges értéket mutat a választott pénznemben, csak neked. A rögzített árfolyam nélküli érték Nincs átváltva jelölést kap.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'A költségvetés pénznemének módosítása',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Ezt csak az utazás tulajdonosa teheti meg a Költségek lapon. A tulajdonos megerősít egy árfolyamot, és ezen váltódnak át az összesítések és az egyenlegek.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Elszámolás egymással',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Az Elszámolás javaslatot tesz arra, ki kinek fizessen, hogy mindenki kvitt legyen. Az Egyenlegek megmutatja, ki hol tart.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Ha valaki fizetett, válaszd a javaslat melletti Elszámolás gombot, ellenőrizd az adatokat, és rögzítsd a fizetést. Bármely más fizetéshez válaszd a Fizetés hozzáadása gombot.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'A fizetés nem szerkeszthető. Ha hibás, töröld, és rögzítsd újra.',
+  'help.article.money-and-who-owes-what.settle.money.title': 'Pénz nem mozog',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'A fizetés rögzítése csak az egyenlegeket frissíti. A pénzt te küldöd el, például átutalással vagy készpénzben.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Ki módosíthatja a költségeket',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Az utazás tulajdonosai és szerkesztői adhatnak hozzá, szerkeszthetnek és törölhetnek kiadásokat, és rögzíthetnek fizetéseket.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'A megtekintők, valamint a munkaterület azon tagjai, akik látják az utazást, de nem résztvevői, olvashatják a költségeket, de nem módosíthatják. Archivált utazásnál senki sem módosíthatja őket, amíg vissza nem állítják.',
+  'help.article.getting-started.next.money.label': 'Pénz, és ki kinek tartozik',
+  'help.article.getting-started.next.money.description':
+    'Rögzítsd a költségeket, oszd el őket, és számoljatok el.',
+  'help.article.packing-lists.title': 'Csomagolási listák',
+  'help.article.packing-lists.summary':
+    'Készítsen csomagolási és tennivalólistákat, pipálja ki a tételeket, és másoljon utazást.',
+  'help.article.packing-lists.intro':
+    'Nyisson meg egy utazást, és válassza a Listák fület. Itt vannak az utazás csomagolási listái és tennivalói.',
+  'help.article.packing-lists.packs.heading': 'Csomagolás és tennivalók',
+  'help.article.packing-lists.packs.add.title': 'Válassza az Új lista gombot',
+  'help.article.packing-lists.packs.add.detail':
+    'A gomb a Listák fül tetején található.',
+  'help.article.packing-lists.packs.shape.title': 'Adja meg, mire való a lista',
+  'help.article.packing-lists.packs.shape.detail':
+    'Nevezze el, és válassza ki a fajtáját: Csomagolás, Tennivalók, Bevásárlás vagy Iratok. Az Ehhez tartozik mezőben hagyja a Mindenki az úton értéket, vagy válasszon egy személyt.',
+  'help.article.packing-lists.packs.items.title': 'Vegye fel a tételeket',
+  'help.article.packing-lists.packs.items.detail':
+    'Írjon be egy tételt a lista alatti mezőbe, és nyomja meg az Enter billentyűt. A mező melletti gomb megnyitja a teljes űrlapot, ahol súlyt, csoportot vagy felelőst adhat meg.',
+  'help.article.packing-lists.packs.groups':
+    'A Csoport hozzáadása gombbal a tételeket címsorok alá rendezheti, például Ruházat. Az üres csomagolási lista A kezdőcsomag hozzáadása lehetőséget is kínálja, gyakori dolgokkal a kezdéshez.',
+  'help.article.packing-lists.packs.templates':
+    'Ha egy listát újra használna, válassza a menüjében a Mentés sablonként pontot. A sablont a munkaterület minden tagja látja, a Sablonból gomb pedig új listát ad belőle egy utazáshoz.',
+  'help.article.packing-lists.packs.roles.title': 'Ki módosíthatja a listákat',
+  'help.article.packing-lists.packs.roles.body':
+    'A listákat az utazás tulajdonosa és szerkesztői módosíthatják. Mások, akik látják az utazást, olvashatják őket. Archivált utazásnál a visszaállításig senki sem módosíthatja őket.',
+  'help.article.packing-lists.ticking.heading': 'Kipipálás',
+  'help.article.packing-lists.ticking.body':
+    'Pipálja ki a tétel melletti jelölőnégyzetet, ha becsomagolta vagy elintézte. A listát megnyitók mind ugyanazt a pipát látják, és a folyamatjelző is halad.',
+  'help.article.packing-lists.ticking.filters':
+    'A Még hátravan és a Kész a pipa szerint szűri a tételeket. A Közös az úton lévő mindenki listáit mutatja, a Sajátom pedig az Önhöz tartozókat.',
+  'help.article.packing-lists.ticking.all':
+    'A lista menüjében ott a Mindet kipipálom, a Minden pipa levétele és a Visszaállítás a következő útra, amely megtartja a tételeket, és leveszi a pipákat.',
+  'help.article.packing-lists.copy.heading': 'Utazás másolása',
+  'help.article.packing-lists.copy.body':
+    'Az Utazásaim oldalon nyissa meg egy utazás menüjét, és válassza a Másolás pontot. Nevezze el a másolatot, adja meg a dátumokat, vagy válassza a Másolás dátumok nélkül lehetőséget, majd az Utazás másolása gombot. Aki látja az utazást, lemásolhatja, és a másolat az övé lesz.',
+  'help.article.packing-lists.copy.carries':
+    'Átkerülnek a napok, a helyek, a jegyzetek és a listák, a tennivalólisták kivételével. A lemásolt listán semmi nincs kipipálva, és senki nincs hozzárendelve.',
+  'help.article.packing-lists.copy.stays.title': 'Ami nem kerül át',
+  'help.article.packing-lists.copy.stays.body':
+    'A foglalások, a közlekedés, a szállások, a kiadások, a fájlok és az utazás résztvevői nem másolódnak.',
+  'help.article.getting-started.next.packing.label': 'Csomagolási listák',
+  'help.article.getting-started.next.packing.description':
+    'Csomagoljon, pipáljon ki, és másoljon utazást.',
+  'help.article.sharing-a-trip.title': 'Utazás megosztása',
+  'help.article.sharing-a-trip.summary':
+    'Adj hozzá embereket egy utazáshoz, válaszd ki, mit tehetnek, és döntsd el, ki láthatja.',
+  'help.article.sharing-a-trip.intro':
+    'Az utazás tetején lévő Megosztás gomb az Emberek képernyőt nyitja meg. Itt látszik, ki vesz részt az utazáson, és ki találhatja meg.',
+  'help.article.sharing-a-trip.members.heading':
+    'Az utazás tagjai és szerepeik',
+  'help.article.sharing-a-trip.members.body':
+    'Az utazás tagja olyan fiókkal rendelkező személy, aki részt vesz az utazásban. Minden tagnak egy szerepe van.',
+  'help.article.sharing-a-trip.members.owner':
+    'Tulajdonos: mindent megtehet, amit a szerkesztő, és ezen felül módosítja az utazás adatait, archiválja vagy törli, és kezeli a résztvevőket.',
+  'help.article.sharing-a-trip.members.editor':
+    'Szerkesztő: módosítja a tervet és a költségeket, és részt vesz az utazás beszélgetésében, jegyzeteiben és szavazásaiban.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Megtekintő: olvashatja az utazást a költségekkel és a beszélgetéssel együtt, de semmit sem módosít.',
+  'help.article.sharing-a-trip.members.add':
+    'Valaki hozzáadásához a tulajdonos a Valaki hozzáadása részben megkeres egy személyt a munkaterületről, az Így csatlakozik mezőben szerepet választ, majd a Hozzáadás az utazáshoz gombot választja.',
+  'help.article.sharing-a-trip.members.change':
+    'A tulajdonos megváltoztathatja egy tag szerepét, vagy eltávolíthatja a listáról. Egy utazásnak több tulajdonosa is lehet.',
+  'help.article.sharing-a-trip.members.link':
+    'A tulajdonos meghívóhivatkozást is létrehozhat. A munkaterület tagjai, akik megnyitják, megtekintőként vagy szerkesztőként csatlakozhatnak, tulajdonosként soha. Ha a hivatkozást lecserélik vagy kikapcsolják, a korábban elküldött példányok nem működnek tovább.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Valaki a munkaterületen kívülről',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Az utazásnak csak a munkaterületed tagjai lehetnek tagjai. Új embert először a munkaterület tulajdonosa vagy adminisztrátora hív meg a Beállításokban.',
+  'help.article.sharing-a-trip.guests.heading': 'Vendégek',
+  'help.article.sharing-a-trip.guests.body':
+    'A vendég veled utazik, de nincs fiókja. A vendég csak egy név: nem tud bejelentkezni, és nem kap értesítéseket.',
+  'help.article.sharing-a-trip.guests.add':
+    'Vendég hozzáadásához a tulajdonos beír egy nevet a Veled utaznak részben, majd a Vendég hozzáadása gombot választja. Egy utazáson két vendégnek nem lehet ugyanaz a neve, és legfeljebb 50 vendég lehet.',
+  'help.article.sharing-a-trip.guests.manage':
+    'A tulajdonos átnevezhet vagy eltávolíthat egy vendéget. Ha az illető később tagként csatlakozik, a tulajdonos összevonhatja a vendéget ezzel a taggal. Ez nem vonható vissza.',
+  'help.article.sharing-a-trip.visibility.heading': 'Ki láthat egy utazást',
+  'help.article.sharing-a-trip.visibility.private':
+    'Az új utazás privát: csak a tagjai látják.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'A Ki találhatja meg ezt az utazást részben a tulajdonos bekapcsolhatja a Látható a munkaterület minden tagjának beállítást. Ekkor a munkaterületen bárki megnyithatja és olvashatja, de a tervet csak a tulajdonosok és a szerkesztők módosíthatják.',
+  'help.article.sharing-a-trip.leaving.heading': 'Kilépés egy utazásból',
+  'help.article.sharing-a-trip.leaving.body':
+    'Bármelyik tag kiléphet: az Emberek képernyőn a neved mellett válaszd a Kilépés az utazásból lehetőséget, és erősítsd meg.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Amit hozzáadtál, az utazásban marad. Privát utazást csak akkor nyithatsz meg újra, ha ismét hozzáadnak. Ha az utazás látható a munkaterületen, továbbra is olvashatod.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'A kilépés nem törli a részedet a költségekből: a részesedéseid megmaradnak, a rendezetlen összegek pedig az egyenlegekben maradnak.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Az utolsó tulajdonos',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Egy utazásnak mindig van legalább egy tulajdonosa. Ha te vagy az egyetlen, előbb tégy valaki mást tulajdonossá.',
+  'help.article.getting-started.next.sharing.label': 'Utazás megosztása',
+  'help.article.getting-started.next.sharing.description':
+    'Adj hozzá embereket, ossz ki szerepeket, és válaszd ki, ki látja.',
+  'help.article.your-account-and-security.title': 'A fiókod és a biztonság',
+  'help.article.your-account-and-security.summary':
+    'A profilod, a megjelenés és az értesítések, a bejelentkezés és a munkaterületed.',
+  'help.article.your-account-and-security.intro':
+    'A fiókmenüben a(z) „Beállítások” gyűjti össze a fiókod és a munkaterületed beállításait.',
+  'help.article.your-account-and-security.profile.heading': 'A profilod',
+  'help.article.your-account-and-security.profile.body':
+    'A(z) „Profil” oldal mutatja a neved, az e-mail-címed és a szerepedet a munkaterületen. A név és az e-mail-cím abból a fiókból származik, amellyel bejelentkezel.',
+  'help.article.your-account-and-security.profile.regional':
+    'A(z) „Dátumok, összegek és mértékegységek” részben saját időzónát, pénznemet, dátumformátumot, hétkezdő napot és távolságegységet választhatsz. Ami a munkaterület alapértékén marad, azt követi. A választásod a(z) „Változtatások mentése” gombbal marad meg.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Nyelv, megjelenés és értesítések',
+  'help.article.your-account-and-security.preferences.language':
+    'A(z) „Nyelv” oldalon választhatod ki, milyen nyelven olvasod a terméket. A választás csak rád vonatkozik, minden eszközön, ahol bejelentkezel. A(z) „A munkaterületet követi” visszaállít a munkaterület nyelvére.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'A(z) „Megjelenés” oldalon a következőket teheted:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Választhatsz a(z) „Világos”, a(z) „Sötét” és a(z) „Rendszer” téma közül. A(z) „Rendszer” az eszközödet követi.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Bekapcsolhatod a(z) „Széles elrendezés” lehetőséget, hogy az alkalmazás teljes szélességét használd. Ez csak ebben a böngészőben mentődik.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Bekapcsolhatod a(z) „Kevesebb mozgás” lehetőséget az animációk visszafogásához.',
+  'help.article.your-account-and-security.preferences.map':
+    'A(z) „Térkép stílusa” alatt kiválaszthatod a tervező és az atlasz térképét.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Bekapcsolhatod a(z) „Visszaigazolási kódok elrejtése, amíg meg nem nézem őket” lehetőséget, így a foglalások és közlekedések visszaigazoló kódjai rejtve maradnak, amíg rá nem kattintasz vagy koppintasz egyre.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'A(z) „Értesítések” oldalon minden eseménytípusnak saját kapcsolói vannak, köztük a(z) „Alkalmazásban” és az „E-mail”. Csak rád vonatkoznak: egy kikapcsolása azt változtatja meg, miről értesülsz, nem azt, ami történik.',
+  'help.article.your-account-and-security.security.heading':
+    'Bejelentkezés és biztonság',
+  'help.article.your-account-and-security.security.body':
+    'A(z) „Biztonság” oldal mutatja, hogy az e-mail-címed igazolt-e, és hogyan jelentkezel be.',
+  'help.article.your-account-and-security.security.password':
+    'Új jelszóhoz válaszd a(z) „Jelszó módosítása”, majd a(z) „Új hivatkozás kérése” lehetőséget. E-mailben kapsz egy linket, amely egyszer használható és egy óra múlva lejár.',
+  'help.article.your-account-and-security.security.two-factor':
+    'A(z) „Kétfaktoros hitelesítés” e-mail-cím és jelszó használatakor egy hitelesítő alkalmazás kódját kéri. Válaszd a(z) „Bekapcsolás” gombot, erősítsd meg a jelszavad, add hozzá a beállítókulcsot az alkalmazáshoz, és írd be a megjelenő kódot.',
+  'help.article.your-account-and-security.security.passkeys':
+    'A(z) „Belépési kulcsok kezelése” alatt jelkulcsokat adhatsz hozzá, nevezhetsz át és törölhetsz; ezekkel ujjlenyomattal, arccal vagy biztonsági kulccsal jelentkezhetsz be.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Őrizd meg a tartalék kódokat',
+  'help.article.your-account-and-security.security.backup.body':
+    'A kétlépcsős azonosítás bekapcsolásakor tartalék kódokat kapsz, amelyek csak akkor jelennek meg. Mindegyik egyszer használható, ha nem éred el a hitelesítő alkalmazást.',
+  'help.article.your-account-and-security.security.sessions':
+    'A(z) „Kijelentkezés” az ebben a böngészőben futó munkamenetet zárja le, a többi eszköz bejelentkezve marad. Azokhoz válaszd a(z) „Más eszközök kijelentkeztetése” lehetőséget, ha elérhető.',
+  'help.article.your-account-and-security.workspace.heading':
+    'A munkaterületed',
+  'help.article.your-account-and-security.workspace.body':
+    'Egy munkaterületnek saját utazásai, helyei és tagjai vannak. Ha több is van, a fiókmenüben válthatsz köztük.',
+  'help.article.your-account-and-security.workspace.settings':
+    'A(z) „Beállítások” alatti „Munkaterület” oldal mutatja a tagokat és szerepüket, a foglalt helyeket és a függő meghívókat. A(z) „Közös alapértékek” részben a munkaterület tulajdonosa vagy adminisztrátora adja meg a pénznemet, nyelvet, időzónát, dátumformátumot, hétkezdő napot és távolságegységet, amellyel a tagok indulnak.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Meghíváshoz a tulajdonos vagy adminisztrátor a fiókmenüben megnyitja az „Adminisztráció”, majd a(z) „Tagok” oldalt.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Kilépéshez válaszd a taglistában a neved mellett a(z) „Munkaterület elhagyása” lehetőséget, és erősítsd meg. Elveszíted a hozzáférést a munkaterülethez. A fiókod megmarad, ahogy a munkaterület utazásai és költségbejegyzései is.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Az utolsó tulajdonos',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Egy munkaterületnek mindig van legalább egy tulajdonosa. Ha te vagy az egyetlen, nem léphetsz ki.',
+  'help.article.getting-started.next.account.label': 'A fiókod és a biztonság',
+  'help.article.getting-started.next.account.description':
+    'Állítsd be a nyelvet és a témát, kezeld a bejelentkezést, és nézd meg a munkaterületed.',
+  'help.article.keyboard-shortcuts.title': 'Billentyűparancsok',
+  'help.article.keyboard-shortcuts.summary':
+    'A billentyűk, amelyek beszélgetésben íráskor, a tervező elemeinek mozgatásakor, valamint a térkép és listái használatakor működnek.',
+  'help.article.keyboard-shortcuts.intro':
+    'Ez a termék összes billentyűparancsa. Egyik sem működik mindenhol: mindegyik csak ott érvényes, ahol le van írva.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Írás egy beszélgetésben',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Egy beszélgetés üzenetmezőjében, egérrel vagy érintőpaddal rendelkező eszközön:',
+  'help.article.keyboard-shortcuts.conv.send': 'Elküldi az üzenetet.',
+  'help.article.keyboard-shortcuts.conv.line': 'Új sort ad hozzá.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Megszakítja az üzenet szerkesztését vagy a válaszadást.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Érintőképernyőn az Enter új sort ad hozzá. Küldéshez használd a küldés gombot.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Elemek mozgatása a tervezőben',
+  'help.article.keyboard-shortcuts.planner.body':
+    'A nap minden megállójának, jegyzetének és szállításának van egy átrendezési fogantyúja. Fókuszban lévő fogantyúval:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Felveszi az elemet, és amíg fogod, arra a napra ejti le, amely fölött van. Az Enter ugyanezt teszi.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'A fogott elemet az útitervben fel és le, valamint napok között mozgatja.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'A fogott elemet visszateszi oda, ahol volt.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Ha semmi sincs fogva, előbb abbahagyja a térképi tű elhelyezését, majd törli a kijelölést.',
+  'help.article.keyboard-shortcuts.map.heading': 'A térkép és listái',
+  'help.article.keyboard-shortcuts.map.list':
+    'Az atlaszban az országlista egyetlen állomás a Tab billentyűnek. Ha a lista egy országa van fókuszban:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Fel és le lép a listában, egyszerre egy országot.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Öt országgal feljebb lép. A Page Down öttel lejjebb.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Az első országra lép. Az End az utolsóra.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Egy ország nevének elejét begépelve odaugrik.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'A térkép feletti kategóriaszűrő és a térkép vezérlői eszköztárak. Ha az egyikben egy gomb van fókuszban:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Gombok között lép: a szűrő mentén, vagy fel és le a vezérlőkön.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Az első gombra lép. Az End az utolsóra.',
+  'help.article.getting-started.next.shortcuts.label': 'Billentyűparancsok',
+  'help.article.getting-started.next.shortcuts.description':
+    'Nézd meg, mely billentyűk írnak, mozgatnak és lapoznak helyetted.',
+  'help.article.plans-and-billing.title': 'Csomagok és számlázás',
+  'help.article.plans-and-billing.summary':
+    'Olvasd le a munkaterület csomagját és korlátait, válts csomagot, és kezeld a fizetést.',
+  'help.article.plans-and-billing.intro':
+    'A csomag egy munkaterülethez tartozik, nem egy személyhez. Minden a Beállítások „Számlázás” képernyőjén van.',
+  'help.article.plans-and-billing.read.heading':
+    'A csomag és a korlátok leolvasása',
+  'help.article.plans-and-billing.read.body':
+    'A képernyő teteje megnevezi a jelenlegi csomagot, és hogy megújul-e vagy lejár. Alatta a használat mutatja, hogy a munkaterület az egyes korlátokból mennyit használt: tagokat, utakat, tárhelyet és helyeket.',
+  'help.article.plans-and-billing.read.live':
+    'A használatot élőben számoljuk, és az éppen érvényes csomagot követi. A mérő jelzi, ha a korlát elfogyott, és ha a csomagnak nincs korlátja.',
+  'help.article.plans-and-billing.read.role.title':
+    'Csak tulajdonosok és adminok módosíthatnak',
+  'help.article.plans-and-billing.read.role.body':
+    'Ha a munkaterület tagja vagy, a „Számlázás” képernyőt elolvashatod, de nem módosíthatod.',
+  'help.article.plans-and-billing.change.heading': 'Csomagváltás',
+  'help.article.plans-and-billing.change.interval.title':
+    'Válassz havit vagy évit',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Használd a csomagok feletti „Számlázási időszak” kapcsolót.',
+  'help.article.plans-and-billing.change.members.title': 'A tagok beállítása',
+  'help.article.plans-and-billing.change.members.detail':
+    'A tagonként számlázott csomagnál előbb válaszd ki a tagok számát. Nem lehet kevesebb, mint ahány ember már a munkaterületen van.',
+  'help.article.plans-and-billing.change.choose.title': 'A csomag kiválasztása',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Nyomd meg a kívánt csomag gombját. A változástól függően a Polarhoz mész fizetni, vagy a változás életbe lép, és visszajössz ide.',
+  'help.article.plans-and-billing.change.confirm':
+    'A képernyő ezután megerősíti az új csomagot, vagy jelzi, hogy a váltás ütemezett, és mikortól él. Ha még vár, használd a „Frissítés” gombot.',
+  'help.article.plans-and-billing.change.code':
+    'Van promóciós kódod? Nyisd meg a „Van promóciós kódod?” részt a csomagok felett, és írd be. A következő megújulástól érvényes.',
+  'help.article.plans-and-billing.pay.heading': 'A fizetés kezelése',
+  'help.article.plans-and-billing.pay.body':
+    'A „Számlázás kezelése” megnyitja a Polar számlázási portálját, a fizetési szolgáltatónkét. A kártyát, a számlázási címet és a nyugtákat ott kezeled, a lemondást is.',
+  'help.article.plans-and-billing.pay.none':
+    'Amíg egy munkaterület nem választott fizetős csomagot, nincs számlázási profilja, és a „Számlázás kezelése” ki van kapcsolva. A fizetős csomag kiválasztása létrehozza.',
+  'help.article.plans-and-billing.pay.orders':
+    'A „Megrendelések” lejjebb a képernyőn a munkaterület rendeléseit listázza, legújabbal kezdve.',
+  'help.article.plans-and-billing.pay.failed':
+    'Ha az utolsó fizetés nem ment át, a felül lévő csomagblokk jelzi. Frissítsd a kártyádat a portálon.',
+  'help.article.getting-started.next.billing.label': 'Csomagok és számlázás',
+  'help.article.getting-started.next.billing.description':
+    'Olvasd le a csomagot és a korlátokat, válts csomagot, és kezeld a fizetést.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

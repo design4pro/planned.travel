@@ -99,8 +99,7 @@ const messages = {
   'role.curator.withheld.accounts': 'كل ما يمسّ حسابًا أو جلسة',
   'role.curator.withheld.tokens': 'إصدار بيانات اعتماد الآلات وإبطالها',
   'role.user': 'مستخدم',
-  'role.user.summary':
-    'لا صلاحية على المنصّة إطلاقًا. وهذا يعني الجميع تقريبًا.',
+  'role.user.summary': 'لا صلاحية على المنصّة إطلاقًا. وهذا يعني الجميع تقريبًا.',
   'role.user.withheld.everything': 'كل صلاحية على المنصّة، دون استثناء',
 
   /* ------------------------------------------------------------ حساب واحد -- */
@@ -147,8 +146,7 @@ const messages = {
     two: 'في هذا العرض حسابان، أي {pages}. الصفحة {page} بعد ذلك الحدّ.',
     few: 'في هذا العرض {total} حسابات، أي {pages}. الصفحة {page} بعد ذلك الحدّ.',
     many: 'في هذا العرض {total} حسابًا، أي {pages}. الصفحة {page} بعد ذلك الحدّ.',
-    other:
-      'في هذا العرض {total} حساب، أي {pages}. الصفحة {page} بعد ذلك الحدّ.',
+    other: 'في هذا العرض {total} حساب، أي {pages}. الصفحة {page} بعد ذلك الحدّ.',
   },
   'users.pastEnd.pages': {
     zero: 'لا صفحة',
@@ -287,8 +285,7 @@ const messages = {
 
   'create.button': 'حساب جديد',
   'create.title': 'أنشئ حسابًا',
-  'create.body':
-    'لا يُؤكَّد العنوان ولا يخرج أي بريد — سلِّم كلمة المرور بنفسك.',
+  'create.body': 'لا يُؤكَّد العنوان ولا يخرج أي بريد — سلِّم كلمة المرور بنفسك.',
   'create.confirm': 'أنشئ الحساب',
   'create.name.placeholder': 'ليلى منصور',
   'create.email': 'عنوان البريد',
@@ -334,8 +331,7 @@ const messages = {
     'استعمل هذا لإعادة أحدهم إلى حساب أُغلق دونه، أو لقطع مهاجم عن حساب استولى عليه.',
   'action.password.confirm': 'عيِّن كلمة المرور',
   'action.password.field': 'كلمة مرور جديدة',
-  'action.password.hint.self':
-    'ما إن تُعيَّن حتى تنتهي كل الجلسات — وجلستك منها.',
+  'action.password.hint.self': 'ما إن تُعيَّن حتى تنتهي كل الجلسات — وجلستك منها.',
   'action.password.hint': 'ما إن تُعيَّن حتى تنتهي كل جلسة يحملها الحساب.',
   'action.password.done': 'عُيِّنت كلمة المرور',
   'action.password.done.body': 'أُخرج {name} من كل جهاز.',
@@ -343,8 +339,7 @@ const messages = {
   'action.sessions.item': 'أنهِ كل الجلسات',
   'action.sessions.body.self':
     'هذا يُخرجك من كل جهازٍ لك، بما فيه الجهاز الذي تقرأ عليه هذا.',
-  'action.sessions.body':
-    'سيُخرَج {name} من كل جهاز وسيضطرّ إلى الدخول من جديد.',
+  'action.sessions.body': 'سيُخرَج {name} من كل جهاز وسيضطرّ إلى الدخول من جديد.',
   'action.sessions.confirm': 'أنهِ الجلسات',
   'action.sessions.done': 'أُنهيت الجلسات',
   'action.sessions.done.body': {
@@ -388,8 +383,7 @@ const messages = {
     'يستطيع الحساب الدخول من المحاولة التالية. ولا تعود أي جلسة سابقة.',
   'action.unban.confirm': 'ارفع الإيقاف',
   'action.unban.done': 'رُفع الإيقاف',
-  'action.unban.done.body':
-    'يستطيع {name} الدخول من جديد. ولم تُستعَد أي جلسة.',
+  'action.unban.done.body': 'يستطيع {name} الدخول من جديد. ولم تُستعَد أي جلسة.',
 
   'action.delete.item': 'احذف الحساب',
   'action.delete.self': 'ليس على حسابك — لا رجعة من هناك.',
@@ -556,6 +550,30 @@ const messages = {
   'providers.edit.critical': 'الإنذار عند (%)',
   'providers.edit.thresholds.hint':
     'حيث يتحوّل المؤشّر إلى الكهرماني ثم الأحمر. لا يجوز أن يعلو التنبيه على الإنذار.',
+
+  'nav.workspaces': 'مساحات عمل بلا أعضاء',
+  'nav.workspaces.description': 'لم يبقَ فيها أحد',
+  'workspaces.title': 'مساحات عمل بلا أعضاء',
+  'workspaces.description':
+    'مساحات عمل لا ينتمي إليها أحد، تركتها حسابات محذوفة. ما زالت رحلاتها وملفاتها مخزَّنة.',
+  'workspaces.error.title': 'تعذّر تحميل مساحات العمل',
+  'workspaces.empty.title': 'لا توجد مساحات عمل بلا أعضاء',
+  'workspaces.empty.body': 'لكل مساحة عمل عضو واحد على الأقل.',
+  'workspaces.created': 'أُنشئت في {date}',
+  'workspaces.subscription.none': 'لا يوجد اشتراك',
+  'workspaces.more': 'عرض المزيد',
+  'workspaces.delete': 'حذف',
+  'workspaces.delete.label': 'حذف مساحة العمل {id}',
+  'workspaces.delete.title': 'هل تريد حذف مساحة العمل هذه نهائيًا؟',
+  'workspaces.delete.body':
+    'سيؤدي هذا إلى حذف مساحة العمل {id} نهائيًا مع رحلاتها وملفاتها. لا يمكن التراجع عن ذلك، ولن يُصدَّر أي شيء قبل الحذف.',
+  'workspaces.delete.confirm': 'حذف نهائي',
+  'workspaces.delete.id': 'اكتب معرّف مساحة العمل للتأكيد',
+  'workspaces.delete.ref': 'مرجع الطلب',
+  'workspaces.delete.ref.hint':
+    'رقم تذكرة أو ما شابهه، بحد أقصى 280 حرفًا. دون أسماء أو عناوين بريد إلكتروني أو أي بيانات شخصية أخرى.',
+  'workspaces.delete.started':
+    'بدأ الحذف. ستختفي مساحة العمل من هذه القائمة عند اكتماله.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

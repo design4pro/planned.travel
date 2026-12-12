@@ -536,6 +536,31 @@ const messages = {
   'providers.edit.critical': '重警告 (%)',
   'providers.edit.thresholds.hint':
     'メーターが黄色と赤に変わる位置です。警告は重警告を上回れません。',
+
+  'nav.workspaces': 'メンバーのいないワークスペース',
+  'nav.workspaces.description': '誰も残っていません',
+  'workspaces.title': 'メンバーのいないワークスペース',
+  'workspaces.description':
+    '削除されたアカウントが残した、誰も所属していないワークスペースです。旅行とファイルは保存されたままです。',
+  'workspaces.error.title': 'ワークスペースを読み込めませんでした',
+  'workspaces.empty.title': 'メンバーのいないワークスペースはありません',
+  'workspaces.empty.body':
+    'すべてのワークスペースに少なくとも 1 人のメンバーがいます。',
+  'workspaces.created': '作成日: {date}',
+  'workspaces.subscription.none': 'サブスクリプションなし',
+  'workspaces.more': 'さらに表示',
+  'workspaces.delete': '削除',
+  'workspaces.delete.label': 'ワークスペース {id} を削除',
+  'workspaces.delete.title': 'このワークスペースを完全に削除しますか？',
+  'workspaces.delete.body':
+    'ワークスペース {id} を旅行やファイルとともに完全に削除します。この操作は取り消せず、事前のエクスポートも行われません。',
+  'workspaces.delete.confirm': '完全に削除',
+  'workspaces.delete.id': '確認のためワークスペース ID を入力してください',
+  'workspaces.delete.ref': '依頼の参照番号',
+  'workspaces.delete.ref.hint':
+    'チケット番号など、280 文字以内。氏名、メールアドレス、その他の個人情報は入力しないでください。',
+  'workspaces.delete.started':
+    '削除を開始しました。完了するとワークスペースはこの一覧から消えます。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

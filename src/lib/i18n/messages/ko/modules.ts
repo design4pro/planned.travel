@@ -383,12 +383,67 @@ const messages = {
   'lists.template.error.load': '템플릿을 불러오지 못했습니다',
   'lists.template.empty.title': '아직 템플릿이 없습니다',
   'lists.template.empty.body':
-    '똑같이 다시 만들 목록이 생기면 템플릿으로 저장하세요. 이후 모든 여행에서 여기에 나타납니다.',
+    '목록에서 “{menu}”을(를) 선택하면 앞으로의 모든 여행에서 여기에 표시됩니다.',
   'lists.template.applying': '템플릿 적용 중',
   'lists.template.dialogTitle': '템플릿에서 시작',
   'lists.template.loading': '템플릿 불러오는 중',
   'lists.template.apply': '템플릿 적용',
   'lists.template.from': '템플릿에서',
+  'lists.template.save.menu': '템플릿으로 저장',
+  'lists.template.save.title': '템플릿으로 저장',
+  'lists.template.save.disclosure':
+    '워크스페이스의 모든 사람이 이 템플릿과 그 내용을 보고, 이를 바탕으로 목록을 만들 수 있습니다.',
+  'lists.template.save.nameLabel': '템플릿 이름',
+  'lists.template.save.submit': '템플릿 저장',
+  'lists.template.save.saving': '템플릿을 저장하는 중',
+  'lists.template.save.toast': '템플릿을 저장했습니다',
+  'lists.template.save.toastBody':
+    '“{name}”(으)로 저장했습니다. 어느 여행에서든 “{from}”로 이 템플릿에서 목록을 시작하세요.',
+  'lists.template.save.toastFailed': '템플릿을 저장하지 못했습니다',
+  'lists.template.save.failed':
+    '템플릿을 저장하지 못했습니다. 연결을 확인하고 다시 시도하세요.',
+  'lists.template.save.forbidden':
+    '여행의 목록을 템플릿으로 저장할 수 있는 사람은 여행의 소유자와 편집자뿐입니다.',
+  'lists.template.save.conflict.title':
+    '워크스페이스에 “{name}”(이)라는 템플릿이 이미 있습니다',
+  'lists.template.save.conflict.body':
+    '다른 이름을 고르거나 “{suggested}”(으)로 저장해 둘 다 보관하세요.',
+  'lists.template.save.conflict.copy': '“{suggested}”(으)로 저장',
+  'lists.template.save.replace.action': '바꾸기',
+  'lists.template.save.replace.title': '“{name}”을(를) 바꾸시겠어요?',
+  'lists.template.save.replace.body':
+    '워크스페이스의 모든 사람에게 이 템플릿이 이 목록으로 교체됩니다. 이미 이 템플릿으로 만든 목록은 그대로입니다. 되돌릴 수 없습니다.',
+  'lists.template.save.replace.confirm': '템플릿 바꾸기',
+  'lists.template.save.replace.busy': '템플릿을 바꾸는 중',
+  'lists.template.save.limit.templates':
+    '워크스페이스에는 템플릿을 최대 {max}개까지 보관할 수 있습니다. 더 이상 쓰지 않는 템플릿을 하나 삭제한 다음 이 템플릿을 저장하세요.',
+  'lists.template.save.limit.items':
+    '템플릿에는 항목을 최대 {max}개까지 담을 수 있는데, 이 목록은 그보다 많습니다.',
+  'lists.template.delete.label': '“{name}” 삭제',
+  'lists.template.delete.title': '“{name}”을(를) 삭제할까요?',
+  'lists.template.delete.body':
+    '이 템플릿과 항목 {value}개가 워크스페이스의 모든 사람에게서 삭제됩니다. 이 템플릿으로 이미 만든 목록은 그대로 유지됩니다. 이 작업은 되돌릴 수 없습니다.',
+  'lists.template.delete.confirm': '템플릿 삭제',
+  'lists.template.delete.done': '“{name}”을(를) 삭제했습니다.',
+  'lists.template.delete.toastFailed': '템플릿이 삭제되지 않았습니다',
+  'lists.template.delete.failed':
+    '해당 템플릿이 삭제되지 않았습니다. 연결을 확인하고 다시 시도해 주세요.',
+  'lists.template.delete.forbidden':
+    '이 템플릿은 저장한 사람이나 워크스페이스 관리자만 삭제할 수 있습니다.',
+  'lists.template.rename.label': '“{name}” 이름 바꾸기',
+  'lists.template.rename.title': '템플릿 이름 바꾸기',
+  'lists.template.rename.body':
+    '워크스페이스의 모든 사람에게 새 이름이 표시됩니다. 템플릿 내용은 그대로입니다.',
+  'lists.template.rename.submit': '이름 바꾸기',
+  'lists.template.rename.saving': '템플릿 이름을 바꾸는 중',
+  'lists.template.rename.done': '이름을 “{name}”(으)로 바꿨습니다.',
+  'lists.template.rename.conflict':
+    '워크스페이스에 “{name}”(이)라는 템플릿이 이미 있습니다. 다른 이름을 선택해 주세요.',
+  'lists.template.rename.toastFailed': '템플릿 이름이 바뀌지 않았습니다',
+  'lists.template.rename.failed':
+    '템플릿 이름이 바뀌지 않았습니다. 연결을 확인하고 다시 시도해 주세요.',
+  'lists.template.rename.forbidden':
+    '이 템플릿의 이름은 저장한 사람이나 워크스페이스 관리자만 바꿀 수 있습니다.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': '담당 없음',
@@ -471,6 +526,38 @@ const messages = {
     '순서를 저장하지 못했습니다. 그룹은 그대로입니다.',
   'lists.group.toast.reorderFailedBody': '잠시 후 다시 시도해 주세요.',
   'lists.group.toggle': '{name}의 항목',
+  'lists.starter.action': '스타터 세트 추가',
+  'lists.starter.preview': {
+    other: '서류, 의류, 세면도구, 전자기기, 건강. 시작용 항목 수: {count}.',
+  },
+  'lists.starter.toast': '스타터 세트를 추가했습니다',
+  'lists.starter.failed':
+    '스타터 세트를 추가하지 못했습니다. 변경된 것은 없습니다.',
+  'lists.starter.group.documents': '서류',
+  'lists.starter.group.clothing': '의류',
+  'lists.starter.group.toiletries': '세면도구',
+  'lists.starter.group.tech': '전자기기',
+  'lists.starter.group.health': '건강',
+  'lists.starter.item.passport': '여권 또는 신분증',
+  'lists.starter.item.insurance': '여행자 보험',
+  'lists.starter.item.tickets': '티켓과 예약',
+  'lists.starter.item.cards': '은행 카드와 현금',
+  'lists.starter.item.tshirts': '티셔츠',
+  'lists.starter.item.underwear': '속옷과 양말',
+  'lists.starter.item.jacket': '재킷',
+  'lists.starter.item.shoes': '편한 신발',
+  'lists.starter.item.toothbrush': '칫솔과 치약',
+  'lists.starter.item.shampoo': '샴푸와 비누',
+  'lists.starter.item.deodorant': '데오도란트',
+  'lists.starter.item.sunscreen': '자외선 차단제',
+  'lists.starter.item.charger': '휴대폰 충전기',
+  'lists.starter.item.powerbank': '보조 배터리',
+  'lists.starter.item.adapter': '여행용 어댑터',
+  'lists.starter.item.headphones': '헤드폰',
+  'lists.starter.item.medication': '처방약',
+  'lists.starter.item.firstAid': '구급상자',
+  'lists.starter.item.painkillers': '진통제',
+  'lists.starter.item.sanitizer': '손 소독제',
   'lists.group.remove.title': '‘{name}’을(를) 삭제할까요?',
   'lists.group.remove.confirm': '그룹 삭제',
   'lists.group.remove.body': {
@@ -490,7 +577,15 @@ const messages = {
   'lists.group.legacy.action': '그룹으로 만들기',
   'lists.group.legacy.actionAria': '{list}의 제목을 그룹으로 만들기',
   'lists.group.legacy.done':
-    '이제 이름을 바꾸고, 삭제하고, 접고, 그룹 사이에서 항목을 옮길 수 있습니다.',
+    '이제 이름을 바꾸고, 삭제하고, 접고, 그룹 사이에서 항목을 옮기고, 누가 챙길지 정할 수 있습니다.',
+  'lists.group.people.title': '챙길 사람',
+  'lists.group.people.done': '완료',
+  'lists.group.peopleAria': '{name}을(를) 챙길 사람 선택, 현재: {people}',
+  'lists.group.peopleNone': '아직 없음',
+  'lists.group.toast.peopleSaved': '{name}을(를) 챙길 사람을 저장했습니다',
+  'lists.group.toast.peopleFailed':
+    '챙길 사람을 저장하지 못했습니다. 변경된 내용은 없습니다.',
+  'lists.group.toast.peopleFailedBody': '잠시 후 다시 시도해 주세요.',
   'lists.group.legacy.ceiling':
     '이미 있는 그룹과 합치면 그룹 한도 {max}개를 넘습니다.',
   'lists.group.legacy.failed':
@@ -541,7 +636,7 @@ const messages = {
   'lists.item.dialog.body':
     '이름 말고는 모두 선택 사항입니다. 무게를 넣으면 짐 총무게가 정확해지고, 그룹을 고르면 제목 아래에 모입니다.',
   'lists.template.dialogBody':
-    '템플릿은 전에 저장해 둔 목록입니다. 적용하면 이 여행의 새 목록으로 복사되고, 원본은 그대로 남습니다.',
+    '템플릿은 워크스페이스가 보관한 목록입니다. 적용하면 이 여행에 새 목록으로 복사되며, 원본은 그대로 남습니다.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': '‘{name}’을(를) 삭제할까요?',
@@ -1355,12 +1450,133 @@ const messages = {
   'collections.page.ownerLeft': '소유자: 이전 멤버',
   'collections.empty.title': '아직 저장한 장소가 없습니다',
   'collections.empty.body':
-    '지도, 다른 여행 또는 추천에서 장소를 저장하면 이 컬렉션에 추가됩니다.',
+    '직접 장소를 추가하거나 여행에서 장소를 추가해 보세요.',
+  'collections.fromTrip.button': '여행에서 추가',
+  'collections.fromTrip.title': '여행에서 장소 추가',
+  'collections.fromTrip.loading': '불러오는 중',
+  'collections.fromTrip.tripsLoadFailed': '여행을 불러오지 못했습니다.',
+  'collections.fromTrip.placesLoadFailed':
+    '이 여행의 장소를 불러오지 못했습니다.',
+  'collections.fromTrip.noTrips': '장소를 추가할 수 있는 여행이 아직 없습니다.',
+  'collections.fromTrip.tripEmpty': '이 여행에는 추가할 장소가 없습니다.',
+  'collections.fromTrip.back': '여행으로 돌아가기',
+  'collections.fromTrip.placesTitle': '{trip}의 장소',
+  'collections.fromTrip.alreadyIn': '이미 이 컬렉션에 있음',
+  'collections.fromTrip.addNone': '장소 추가',
+  'collections.fromTrip.noneTicked': '추가할 장소를 선택하세요.',
+  'collections.fromTrip.privateNote':
+    '이 여행은 워크스페이스와 공유되지 않으므로 메모와 설명은 복사되지 않습니다.',
+  'collections.fromTrip.addedNone': '추가된 장소가 없습니다.',
+  'collections.fromTrip.failed':
+    '이 장소들을 추가하지 못했습니다. 아무것도 추가되지 않았습니다.',
+  'collections.fromTrip.unconfirmed':
+    '장소가 추가되었는지 확인하지 못했습니다. 다시 시도하기 전에 컬렉션을 확인하세요.',
+  'collections.saveTo.button': '다른 컬렉션에 저장',
+  'collections.saveTo.title': '다른 컬렉션에 저장',
+  'collections.saveTo.loadFailed': '컬렉션을 불러오지 못했습니다.',
+  'collections.saveTo.empty': '이 장소를 저장할 다른 컬렉션이 없습니다.',
+  'collections.saveTo.alreadySaved': '이미 저장됨',
+  'collections.saveTo.saveNone': '저장',
+  'collections.saveTo.noneChecked': '저장할 컬렉션을 선택하세요.',
+  'collections.saveTo.failed':
+    '이 장소를 저장하지 못했습니다. 아무것도 저장되지 않았습니다.',
+  'collections.saveTo.unconfirmed':
+    '장소가 저장되었는지 확인하지 못했습니다. 다시 시도하기 전에 컬렉션을 확인하세요.',
+  'collections.fromTrip.tripPlaces': {
+    other: '장소 {count}곳',
+  },
+  'collections.fromTrip.capped': {
+    other: '{count}곳 선택됨, 한 번에 추가할 수 있는 최대 개수입니다',
+  },
+  'collections.fromTrip.footer': {
+    other: '장소 {count}곳이 추가됩니다',
+  },
+  'collections.fromTrip.add': {
+    other: '장소 {count}곳 추가',
+  },
+  'collections.fromTrip.added': {
+    other: '장소 {count}곳을 추가했습니다.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    other: '{count}곳은 이미 있었습니다.',
+  },
+  'collections.saveTo.cap': {
+    other: '장소 하나는 한 번에 최대 {count}개의 컬렉션에 저장할 수 있습니다.',
+  },
+  'collections.saveTo.save': {
+    other: '컬렉션 {count}개에 저장',
+  },
+  'collections.saveTo.saved': {
+    other: '컬렉션 {count}개에 저장했습니다.',
+  },
+  'collections.bulk.region': '선택한 장소',
+  'collections.bulk.selected': {
+    other: '{count}개 선택됨',
+  },
+  'collections.bulk.select': '{name} 선택',
+  'collections.bulk.cap': {
+    other: '{count}개 선택됨 - 한 번에 처리할 수 있는 최대 개수입니다.',
+  },
+  'collections.bulk.status': '상태 설정',
+  'collections.bulk.label': '라벨 추가',
+  'collections.bulk.noLabels': '아직 라벨이 없습니다',
+  'collections.bulk.labelFull': {
+    other:
+      '장소 {count}곳에 이미 라벨이 최대 개수로 있습니다. 변경된 내용은 없습니다.',
+  },
+  'collections.bulk.copy': '다른 컬렉션에 복사',
+  'collections.bulk.remove': '제거',
+  'collections.bulk.clear': '선택 해제',
+  'collections.bulk.removeConfirm': {
+    other: '이 컬렉션에서 장소 {count}곳을 제거할까요? 되돌릴 수 없습니다.',
+  },
+  'collections.bulk.removeConfirmButton': '제거',
+  'collections.bulk.removed': {
+    other: '장소 {count}곳을 제거했습니다.',
+  },
+  'collections.bulk.statusSet': {
+    other: '장소 {count}곳의 상태를 {status}(으)로 설정했습니다.',
+  },
+  'collections.bulk.labelAdded': {
+    other: '장소 {count}곳에 {label} 라벨을 추가했습니다.',
+  },
+  'collections.bulk.hiddenNow': {
+    other: '장소 {count}곳이 더 이상 이 필터에 맞지 않습니다.',
+  },
+  'collections.bulk.removeFailed':
+    '장소를 제거하지 못했습니다. 변경된 내용은 없습니다. 다시 시도할 수 있습니다.',
+  'collections.bulk.statusFailed':
+    '상태를 변경하지 못했습니다. 변경된 내용은 없습니다. 다시 시도할 수 있습니다.',
+  'collections.bulk.labelFailed':
+    '라벨을 추가하지 못했습니다. 변경된 내용은 없습니다. 다시 시도할 수 있습니다.',
+  'collections.bulk.unconfirmed':
+    '결과를 확인하지 못했습니다. 다시 시도하기 전에 컬렉션을 확인하세요.',
   'collections.filtered.title': '이 필터에 맞는 것이 없습니다',
   'collections.filtered.body':
     '다른 상태를 선택하거나 필터링 중인 라벨을 해제하세요.',
   'collections.filtered.reset': '필터 초기화',
   'collections.filtered.showing': { other: '표시된 저장 장소: {count}개' },
+  'collections.map.label': '이 컬렉션 장소의 지도',
+  'collections.map.toggle': '지도',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': '{name}에 위치 추가',
+  'collections.map.openFailed': '이 장소를 열 수 없습니다.',
+  'collections.list.showMore': '더 보기',
+  'collections.list.loading': '장소를 더 불러오는 중',
+  'collections.list.retry': '다시 시도',
+  'collections.list.loadFailed': '장소를 더 불러오지 못했습니다.',
+  'collections.map.empty': {
+    other: '아직 위치가 없는 장소: {count}곳',
+  },
+  'collections.map.partial': {
+    other: '지도에 없는 장소: {count}곳',
+  },
+  'collections.map.truncated': {
+    other: '표시된 처음 핀: {count}개',
+  },
+  'collections.list.loaded': {
+    other: '추가로 불러온 장소: {count}곳',
+  },
   'collections.filters.statusGroup': '상태로 필터링',
   'collections.labels.filterGroup': '라벨로 필터링',
   'collections.labels.panel': '이 컬렉션의 라벨',
@@ -1440,6 +1656,73 @@ const messages = {
   'collections.edit.nameRequired': '컬렉션 이름을 입력하세요.',
   'collections.edit.nameTooLong': { other: '이름의 최대 글자 수: {count}' },
   'collections.edit.currentColour': '현재 색상',
+  'collections.discard.title': '변경 사항을 버릴까요?',
+  'collections.discard.confirm': '버리기',
+  'collections.discard.keep': '계속 편집',
+  'collections.add.button': '장소 추가',
+  'collections.add.title': '장소 추가',
+  'collections.add.name': '이름',
+  'collections.add.city': '도시',
+  'collections.add.country': '국가',
+  'collections.add.address': '주소',
+  'collections.add.website': '웹사이트',
+  'collections.add.phone': '전화번호',
+  'collections.add.notes': '메모',
+  'collections.add.price': '가격',
+  'collections.add.currency': '통화',
+  'collections.add.position': '위치(선택)',
+  'collections.add.position.hint':
+    '지도에서 위치를 붙여넣으면 두 입력란이 모두 채워집니다.',
+  'collections.add.latitude': '위도',
+  'collections.add.longitude': '경도',
+  'collections.add.position.pair':
+    '위도와 경도를 모두 입력하거나 둘 다 비워 두세요.',
+  'collections.add.name.required': '이름을 입력하세요.',
+  'collections.add.name.tooLong': {
+    other: '{count}자 이하로 입력하세요.',
+  },
+  'collections.add.price.invalid': '올바른 가격을 입력하세요.',
+  'collections.add.currency.required': '이 가격의 통화를 선택하세요.',
+  'collections.add.website.invalid':
+    'https://로 시작하는 웹 주소를 입력하세요.',
+  'collections.add.latitude.range': '위도는 -90에서 90 사이여야 합니다.',
+  'collections.add.longitude.range': '경도는 -180에서 180 사이여야 합니다.',
+  'collections.add.save': '장소 저장',
+  'collections.add.saved': '{name}을(를) 이 컬렉션에 추가했습니다.',
+  'collections.add.failed':
+    '이 장소를 저장하지 못했습니다. 입력한 내용은 그대로 남아 있습니다.',
+  'collections.add.unconfirmed':
+    '이 장소가 저장되었는지 확인하지 못했습니다. 다시 추가하기 전에 컬렉션을 확인하세요.',
+  'collections.sheet.close': '닫기',
+  'collections.sheet.edit': '편집',
+  'collections.sheet.cancelEdit': '편집 취소',
+  'collections.sheet.remove': '장소 삭제',
+  'collections.sheet.removeHint':
+    '{owner} 또는 관리자만 장소를 삭제할 수 있습니다.',
+  'collections.sheet.removeHintAdminOnly':
+    '관리자만 장소를 삭제할 수 있습니다.',
+  'collections.sheet.save': '변경 사항 저장',
+  'collections.sheet.notes': '메모',
+  'collections.sheet.noNotes': '아직 메모가 없습니다',
+  'collections.sheet.phone': '전화번호',
+  'collections.sheet.website': '웹사이트',
+  'collections.sheet.savedBy': '{name}님이 저장함',
+  'collections.sheet.provenance': '{trip}에서 저장함, {month}',
+  'collections.sheet.provenance.noDate': '{trip}에서 저장함',
+  'collections.sheet.provenance.unknown': '여행에서 저장함',
+  'collections.sheet.saved': '변경 사항을 저장했습니다.',
+  'collections.sheet.failed':
+    '변경 사항을 저장하지 못했습니다. 입력한 내용은 그대로 남아 있습니다.',
+  'collections.sheet.unconfirmed':
+    '변경 사항이 저장되었는지 확인하지 못했습니다. 다시 시도하기 전에 장소를 확인하세요.',
+  'collections.sheet.removeConfirm':
+    '이 컬렉션에서 {name}을(를) 삭제할까요? 되돌릴 수 없습니다.',
+  'collections.sheet.removeConfirmButton': '삭제',
+  'collections.sheet.removed': '이 컬렉션에서 {name}을(를) 삭제했습니다.',
+  'collections.sheet.removeFailed':
+    '이 장소를 삭제하지 못했습니다. 변경된 내용은 없습니다.',
+  'collections.sheet.removeUnconfirmed':
+    '이 장소가 삭제되었는지 확인하지 못했습니다. 컬렉션을 확인하세요.',
   'collections.delete.title': '{name}을(를) 삭제할까요?',
   'collections.delete.loading': '컬렉션 내용 불러오는 중',
   'collections.delete.loadErrorTitle': '컬렉션을 확인하지 못했습니다',

@@ -915,6 +915,440 @@ const messages = {
   'taxonomy.colourInvalid': 'Voer een hexadecimale kleur in, zoals #3b82f6.',
   'taxonomy.categoryRemoved':
     'Deze categorie is verwijderd. Kies een andere of laat de plaats zonder categorie.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Handboek',
+  'help.eyebrow': 'Handboek',
+  'help.title': 'planned.travel gebruiken',
+  'help.description': 'Hoe de schermen samenhangen, in gewone woorden.',
+  'help.search.label': 'Zoek een artikel op titel',
+  'help.search.placeholder': 'Zoeken op titel',
+  'help.search.count': {
+    one: '{count} artikel',
+    other: '{count} artikelen',
+  },
+  'help.search.clear': 'Zoekopdracht wissen',
+  'help.empty.title': 'Niets gevonden',
+  'help.empty.body':
+    'Probeer een korter woord, of wis de zoekopdracht om alle artikelen te zien.',
+  'help.contents': 'Inhoud',
+  'help.contents.label': 'Inhoud van het handboek',
+  'help.next': 'Volgende: {title}',
+  'help.anchor.copy': 'Link naar {section} kopiëren',
+  'help.anchor.copied': 'Link gekopieerd',
+  'help.anchor.failed':
+    'De link kon niet worden gekopieerd. De adresbalk verwijst nu naar dit onderdeel.',
+  'help.notFound.title': 'Dat artikel bestaat niet',
+  'help.notFound.body':
+    'De link is misschien oud of verkeerd getypt. In het handboek staat de actuele lijst.',
+  'help.notFound.back': 'Terug naar het handboek',
+  'help.error': 'Het handboek is niet geladen',
+  'help.article.getting-started.title': 'Aan de slag',
+  'help.article.getting-started.summary':
+    'Je werkruimte, je eerste reis en waar je alles vindt.',
+  'help.article.getting-started.intro':
+    'planned.travel houdt een reis op één plek bij: de dagen, de reserveringen, het inpakken en het geld.',
+  'help.article.getting-started.workspace.heading':
+    'Je werkruimte en je reizen',
+  'help.article.getting-started.workspace.body':
+    'Alles wat je plant, staat in een werkruimte, en elke reis hoort bij precies één werkruimte. Een nieuwe reis is alleen zichtbaar voor de leden ervan totdat de zichtbaarheid wordt gewijzigd.',
+  'help.article.getting-started.workspace.switch':
+    'Je werkt in één werkruimte tegelijk. In het accountmenu staan de werkruimtes waar je bij hoort, zodat je kunt wisselen of een nieuwe kunt maken.',
+  'help.article.getting-started.trip.heading': 'Een reis beginnen',
+  'help.article.getting-started.trip.open.title': 'Open je reizen',
+  'help.article.getting-started.trip.open.detail':
+    'Kies Mijn reizen in de navigatie en daarna Alle reizen. Heb je nog geen reizen, dan stelt het eerste scherm voor er een te beginnen.',
+  'help.article.getting-started.trip.new.title': 'Kies Nieuwe reis',
+  'help.article.getting-started.trip.new.detail':
+    'Geef de reis een naam. Meer is niet nodig: de bestemming, de data en de valuta van het budget kunnen wachten.',
+  'help.article.getting-started.trip.create.title': 'Maak de reis aan',
+  'help.article.getting-started.trip.create.detail':
+    'Kies Reis aanmaken. Als je data hebt ingevuld, wordt daarmee de planning per dag opgebouwd.',
+  'help.article.getting-started.trip.undated.title': 'Nog geen data?',
+  'help.article.getting-started.trip.undated.body':
+    'Een reis zonder data heeft toch genummerde dagen, zodat je kunt gaan plannen voordat je iets boekt.',
+  'help.article.getting-started.around.heading': 'De weg vinden',
+  'help.article.getting-started.around.body':
+    'Vier onderdelen staan altijd in de navigatie, bovenaan op een breed scherm en onderaan op een telefoon:',
+  'help.article.getting-started.around.trips':
+    'Mijn reizen: wat eraan komt en elke reis die je aan het plannen bent.',
+  'help.article.getting-started.around.vacay':
+    'Vakantie: de dagen dat je weg bent, naast die van alle anderen.',
+  'help.article.getting-started.around.atlas':
+    'Wereldkaart: een kaart van de landen waar je bent geweest.',
+  'help.article.getting-started.around.journey':
+    'Dagboek: een reisdagboek dat uit je reizen wordt opgebouwd.',
+  'help.article.getting-started.around.tabs':
+    'Binnen een reis zijn de tabbladen Dagplan, Vervoer, Boeken, Lijsten, Kosten, Bestanden en Overleg.',
+  'help.article.getting-started.around.menu':
+    'Het accountmenu, achter je foto, bevat Instellingen, Abonnement en facturen, en dit handboek.',
+  'help.article.getting-started.next.heading': 'Waar je nu heen kunt',
+  'help.article.getting-started.next.trips.label': 'Je reizen',
+  'help.article.getting-started.next.trips.description':
+    'Bekijk al je reizen of begin een nieuwe.',
+  'help.article.getting-started.next.settings.label': 'Instellingen',
+  'help.article.getting-started.next.settings.description':
+    'Je profiel, taal, weergave en meldingen.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Een reis dag voor dag plannen',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Voeg plekken toe, geef ze een dag en houd er notities en trajecten bij.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Het tabblad Dagplan van een reis zet de reis dag voor dag uiteen, naast een kaart en een paneel met de plekken die je hebt verzameld.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Dagen en stops',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Elke dag heeft één lijst in de volgorde die je gaat volgen: stops, notities en trajecten. Een stop is een plek die je op een dag hebt gezet.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Een plek zonder dag wacht in het paneel Plekken tot je er een dag aan geeft.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Wie de planning kan wijzigen',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'De eigenaar en de bewerkers van de reis kunnen de planning wijzigen. Alle anderen kunnen haar lezen, en een gearchiveerde reis is alleen-lezen.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Een plek toevoegen',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Kies Plek toevoegen',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Er opent een formulier voor de nieuwe plek.',
+  'help.article.planning-a-trip-day-by-day.add.name.title':
+    'Geef de plek een naam',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Een naam is genoeg om te beginnen. De locatie kun je later instellen.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Kies een dag of laat de plek ongepland',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Met een dag wordt het daar een stop. Zonder dag blijft de plek in het paneel Plekken.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Wil je liever vanaf de kaart beginnen, open dan het menu naast Plek toevoegen, kies Op de kaart plaatsen en wijs de locatie aan.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Dingen tussen dagen verplaatsen',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Sleep een stop of notitie aan de greep om de volgorde te wijzigen of om die naar een andere dag te verplaatsen. Het menu van een stop biedt ook Naar een andere dag verplaatsen en Terug naar ongepland.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Een plek kan maar één keer op een dag staan, en een notitie hoort altijd bij een dag.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Met de focus op een sleepgreep: pak het item op, verplaats het met de pijltjestoetsen en druk nogmaals om het neer te zetten. Met Escape zet je het terug.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Stops met een tijd',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Als een nieuwe positie in strijd is met de tijd van een item, vragen we het je eerst. Bij verplaatsen wordt de tijd gewist.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Notities',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Kies Notitie toevoegen bij een dag voor alles wat geen plek is, zoals een herinnering om tickets op te halen.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'De dag toont de ene regel van de notitie. Je kunt uitgebreidere details, een tijd en een pictogram toevoegen.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Reserveringen en vervoer in de dag',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Selecteer een dag om de verblijven, notities en reserveringen bij elkaar te zien. Van daaruit kun je een verblijf toevoegen.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Trajecten die je op het tabblad Vervoer toevoegt, verschijnen op de dagen waarop ze plaatsvinden. De dag van een traject volgt uit de datums, dus pas die op dat tabblad aan.',
+  'help.article.getting-started.next.planning.label':
+    'Een reis dag voor dag plannen',
+  'help.article.getting-started.next.planning.description':
+    'Voeg plekken toe, orden je dagen en houd notities bij.',
+  'help.article.money-and-who-owes-what.title': 'Geld en wie wat moet betalen',
+  'help.article.money-and-who-owes-what.summary':
+    'Houd bij wat een reis kost, verdeel het en zie wie wie nog moet betalen.',
+  'help.article.money-and-who-owes-what.intro':
+    'Open een reis en kies Kosten. Daar staan de uitgaven van de reis, met wat iedereen moet betalen en nog krijgt.',
+  'help.article.money-and-who-owes-what.expense.heading':
+    'Een uitgave vastleggen',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Kies Uitgave toevoegen',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'De knop staat bovenaan het tabblad Kosten.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Zeg waar het voor was',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Geef een naam en een bedrag. Je kunt ook de categorie en de datum instellen en een notitie toevoegen.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Kies wie betaald heeft',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Betaald door staat eerst op Nog niemand. Kies wie heeft betaald, zodat de anderen die persoon iets verschuldigd zijn, en kies daarna Uitgave toevoegen.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Je kunt een uitgave in zijn rij bewerken of verwijderen. Verwijderen kan niet ongedaan worden gemaakt.',
+  'help.article.money-and-who-owes-what.split.heading': 'Verdelen',
+  'help.article.money-and-who-owes-what.split.body':
+    'Een nieuwe uitgave wordt gelijk verdeeld over iedereen op de reis. Vink uit wie er niets mee te maken heeft, of kies een andere verdeling.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Gelijk: iedereen die meedoet betaalt hetzelfde.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Exact: je typt wat iedereen moet betalen, en de bedragen moeten samen het totaal zijn.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Delen: je weegt de verdeling, bijvoorbeeld 2 delen voor een stel en 1 voor ieder ander.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Procent: je geeft iedereen een percentage, en samen moet dat 100 zijn.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Valuta',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Elke reis heeft een budgetvaluta, gekozen bij het aanmaken. Totalen en saldi staan in die valuta.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Heb je in een andere valuta betaald, kies die dan bij de uitgave en vul in wat het volgens je afschrift in de budgetvaluta was. Beide bedragen worden bewaard, en de koers ertussen verandert niet als de wisselkoersen veranderen. Heeft de reis al een koers voor die valuta, dan stelt het formulier een bedrag voor dat je kunt aanpassen.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Weergavevaluta voegt een tweede, geschat bedrag toe in een valuta die je zelf kiest, alleen voor jou. Een bedrag zonder vastgelegde koers is gemarkeerd als Niet omgerekend.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'De budgetvaluta wijzigen',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Alleen de eigenaar van de reis kan dat, op het tabblad Kosten. De eigenaar bevestigt één wisselkoers, en daarmee worden totalen en saldi omgerekend.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Afrekenen',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Afrekenen stelt voor wie wie moet betalen zodat iedereen quitte staat. Saldi laat zien hoe iedereen ervoor staat.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Heeft iemand betaald, kies dan Afrekenen naast het voorstel, controleer de gegevens en leg de betaling vast. Kies voor elke andere betaling Betaling toevoegen.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Een betaling kun je niet bewerken. Klopt ze niet, verwijder ze dan en leg ze opnieuw vast.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Er wordt geen geld overgemaakt',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Een betaling vastleggen werkt alleen de saldi bij. Het geld maak je zelf over, bijvoorbeeld per bank of contant.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Wie de kosten kan wijzigen',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Eigenaren en bewerkers van de reis kunnen uitgaven toevoegen, bewerken en verwijderen en betalingen vastleggen.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Kijkers, en leden van de werkruimte die de reis kunnen zien zonder eraan deel te nemen, kunnen de kosten lezen maar niet wijzigen. Bij een gearchiveerde reis kan niemand ze wijzigen tot ze is hersteld.',
+  'help.article.getting-started.next.money.label':
+    'Geld en wie wat moet betalen',
+  'help.article.getting-started.next.money.description':
+    'Leg kosten vast, verdeel ze en reken af.',
+  'help.article.packing-lists.title': 'Paklijsten',
+  'help.article.packing-lists.summary':
+    'Maak paklijsten en to-do’s, vink ze af en kopieer een reis.',
+  'help.article.packing-lists.intro':
+    'Open een reis en kies Lijsten. Daar staan de paklijsten en to-do’s van de reis.',
+  'help.article.packing-lists.packs.heading': 'Inpakken en to-do’s',
+  'help.article.packing-lists.packs.add.title': 'Kies Nieuwe lijst',
+  'help.article.packing-lists.packs.add.detail':
+    'De knop staat bovenaan het tabblad Lijsten.',
+  'help.article.packing-lists.packs.shape.title':
+    'Bepaal waar de lijst voor is',
+  'help.article.packing-lists.packs.shape.detail':
+    'Geef de lijst een naam en kies de soort: Inpakken, Te doen, Boodschappen of Documenten. Laat bij Hoort bij de keuze Iedereen op de reis staan of kies één persoon.',
+  'help.article.packing-lists.packs.items.title': 'Voeg items toe',
+  'help.article.packing-lists.packs.items.detail':
+    'Typ een item in het veld onder de lijst en druk op Enter. De knop naast het veld opent het volledige formulier, waar je een gewicht, groep of verantwoordelijke kiest.',
+  'help.article.packing-lists.packs.groups':
+    'Kies Groep toevoegen om items onder kopjes zoals Kleding te zetten. Een lege paklijst biedt ook Startset toevoegen, met veelgebruikte spullen om mee te beginnen.',
+  'help.article.packing-lists.packs.templates':
+    'Wil je een lijst opnieuw gebruiken, kies dan Opslaan als sjabloon in het menu. Iedereen in je werkruimte ziet het sjabloon, en Uit een sjabloon voegt daarmee een nieuwe lijst aan een reis toe.',
+  'help.article.packing-lists.packs.roles.title': 'Wie lijsten kan wijzigen',
+  'help.article.packing-lists.packs.roles.body':
+    'De eigenaar en bewerkers van de reis kunnen lijsten wijzigen. Anderen die de reis zien, kunnen ze lezen. Bij een gearchiveerde reis kan niemand ze wijzigen tot de reis is hersteld.',
+  'help.article.packing-lists.ticking.heading': 'Dingen afvinken',
+  'help.article.packing-lists.ticking.body':
+    'Vink het vakje naast een item aan als het is ingepakt of gedaan. Iedereen die de lijst opent, ziet hetzelfde vinkje, en de voortgangsbalk schuift mee.',
+  'help.article.packing-lists.ticking.filters':
+    'Nog te doen en Klaar filteren de items op hun vinkje. Gedeeld toont de lijsten voor iedereen op de reis, Van mij de lijsten die van jou zijn.',
+  'help.article.packing-lists.ticking.all':
+    'Het menu van een lijst heeft Alles afvinken, Alle vinkjes weghalen en Opnieuw instellen voor de volgende reis, waarbij de items blijven en de vinkjes verdwijnen.',
+  'help.article.packing-lists.copy.heading': 'Een reis kopiëren',
+  'help.article.packing-lists.copy.body':
+    'Open bij Mijn reizen het menu van een reis en kies Kopiëren. Geef de kopie een naam, stel de datums in of kies Kopiëren zonder datums, en kies dan Reis kopiëren. Iedereen die een reis kan zien, kan die kopiëren, en de kopie is van die persoon.',
+  'help.article.packing-lists.copy.carries':
+    'Dagen, plaatsen, notities en lijsten gaan mee, behalve to-dolijsten. In een gekopieerde lijst is niets afgevinkt en niemand toegewezen.',
+  'help.article.packing-lists.copy.stays.title': 'Wat achterblijft',
+  'help.article.packing-lists.copy.stays.body':
+    'Reserveringen, vervoer, verblijven, uitgaven, bestanden en de mensen op de reis worden niet gekopieerd.',
+  'help.article.getting-started.next.packing.label': 'Paklijsten',
+  'help.article.getting-started.next.packing.description':
+    'Pak in, vink af en kopieer een reis.',
+  'help.article.sharing-a-trip.title': 'Een reis delen',
+  'help.article.sharing-a-trip.summary':
+    'Voeg mensen toe aan een reis, kies wat ze mogen doen en bepaal wie de reis kan zien.',
+  'help.article.sharing-a-trip.intro':
+    'Delen, bovenaan een reis, opent het scherm Personen. Daar zie je wie er meegaat en wie de reis kan vinden.',
+  'help.article.sharing-a-trip.members.heading': 'Reisleden en hun rollen',
+  'help.article.sharing-a-trip.members.body':
+    'Een reislid is iemand met een account die bij de reis hoort. Elk lid heeft één rol.',
+  'help.article.sharing-a-trip.members.owner':
+    'Eigenaar: kan alles wat een bewerker kan en wijzigt ook de gegevens van de reis, archiveert of verwijdert haar en beheert de personen.',
+  'help.article.sharing-a-trip.members.editor':
+    'Bewerker: wijzigt de planning en de kosten en doet mee aan het gesprek, de notities en de peilingen van de reis.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Lezer: leest de reis, ook de kosten en het gesprek, maar wijzigt niets.',
+  'help.article.sharing-a-trip.members.add':
+    'Om iemand toe te voegen gaat een eigenaar naar Iemand toevoegen, zoekt een persoon uit de werkruimte, kiest een rol bij Doet mee als en daarna Aan de reis toevoegen.',
+  'help.article.sharing-a-trip.members.change':
+    'Een eigenaar kan de rol van een lid wijzigen of het lid uit de lijst verwijderen. Een reis kan meerdere eigenaren hebben.',
+  'help.article.sharing-a-trip.members.link':
+    'Een eigenaar kan ook een uitnodigingslink maken. Mensen uit de werkruimte die de link openen, kunnen meedoen als lezer of bewerker, nooit als eigenaar. Als de link wordt vervangen of uitgezet, werken eerder verstuurde kopieën niet meer.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Iemand buiten de werkruimte',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Alleen mensen uit je werkruimte kunnen reislid worden. Een eigenaar of beheerder van de werkruimte nodigt een nieuw persoon eerst uit bij Instellingen.',
+  'help.article.sharing-a-trip.guests.heading': 'Gasten',
+  'help.article.sharing-a-trip.guests.body':
+    'Een gast is iemand die meereist en geen account heeft. Een gast is alleen een naam: die kan niet inloggen en krijgt geen meldingen.',
+  'help.article.sharing-a-trip.guests.add':
+    'Om een gast toe te voegen typt een eigenaar een naam bij Reizen met je mee en kiest Gast toevoegen. Twee gasten van een reis kunnen niet dezelfde naam hebben, en een reis heeft plaats voor 50 gasten.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Een eigenaar kan een gast hernoemen of verwijderen. Doet die persoon later als lid mee, dan kan een eigenaar de gast samenvoegen met dat lid. Dit kan niet ongedaan worden gemaakt.',
+  'help.article.sharing-a-trip.visibility.heading': 'Wie een reis kan zien',
+  'help.article.sharing-a-trip.visibility.private':
+    'Een nieuwe reis is privé: alleen de leden zien haar.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Onder Wie deze reis kan vinden kan een eigenaar Zichtbaar voor iedereen in de werkruimte aanzetten. Dan kan iedereen daar de reis openen en lezen, maar alleen eigenaren en bewerkers kunnen de planning wijzigen.',
+  'help.article.sharing-a-trip.leaving.heading': 'Een reis verlaten',
+  'help.article.sharing-a-trip.leaving.body':
+    'Elk lid kan vertrekken: kies op het scherm Personen naast je naam Deze reis verlaten en bevestig.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Wat je hebt toegevoegd, blijft in de reis. Een privéreis kun je niet meer openen, tenzij je opnieuw wordt toegevoegd. Is de reis zichtbaar voor de werkruimte, dan kun je haar nog lezen.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Vertrekken wist je aandeel in de kosten niet: je aandelen blijven staan en niet verrekend geld blijft in de saldo’s.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'De laatste eigenaar',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Een reis houdt altijd minstens één eigenaar. Ben jij de enige, maak dan eerst iemand anders eigenaar.',
+  'help.article.getting-started.next.sharing.label': 'Een reis delen',
+  'help.article.getting-started.next.sharing.description':
+    'Voeg mensen toe, geef rollen en kies wie de reis ziet.',
+  'help.article.your-account-and-security.title': 'Je account en beveiliging',
+  'help.article.your-account-and-security.summary':
+    'Je profiel, weergave en meldingen, inloggen en je werkruimte.',
+  'help.article.your-account-and-security.intro':
+    '‘Instellingen’ in het accountmenu bevat de opties voor je account en je werkruimte.',
+  'help.article.your-account-and-security.profile.heading': 'Je profiel',
+  'help.article.your-account-and-security.profile.body':
+    '‘Profiel’ toont je naam, je e-mailadres en je rol in de werkruimte. Naam en e-mailadres komen van het account waarmee je inlogt.',
+  'help.article.your-account-and-security.profile.regional':
+    'Onder ‘Data, bedragen en eenheden’ kies je zelf je tijdzone, valuta, datumnotatie, eerste dag van de week en afstandseenheid. Wat op de standaard van de werkruimte blijft, volgt de werkruimte. Kies ‘Wijzigingen opslaan’ om je keuzes te bewaren.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Taal, weergave en meldingen',
+  'help.article.your-account-and-security.preferences.language':
+    'Kies bij ‘Taal’ de taal waarin je het product leest. De keuze geldt alleen voor jou, op elk apparaat waarop je inlogt. Met ‘De werkruimte volgen’ ga je terug naar de taal van de werkruimte.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'Bij ‘Weergave’ kun je:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Het thema ‘Licht’, ‘Donker’ of ‘Systeem’ kiezen. ‘Systeem’ volgt je apparaat.',
+  'help.article.your-account-and-security.preferences.layout':
+    '‘Brede indeling’ aanzetten om de volle breedte van de app te gebruiken. Dit wordt alleen in deze browser bewaard.',
+  'help.article.your-account-and-security.preferences.motion':
+    '‘Beweging beperken’ aanzetten om animaties te beperken.',
+  'help.article.your-account-and-security.preferences.map':
+    'Bij ‘Kaartstijl’ de kaart voor de planner en de atlas kiezen.',
+  'help.article.your-account-and-security.preferences.codes':
+    '‘Bevestigingscodes verbergen tot ik erom vraag’ aanzetten, zodat bevestigingscodes bij reserveringen en vervoer verborgen blijven tot je er een aanklikt of aantikt.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'Bij ‘Meldingen’ heeft elk soort gebeurtenis eigen schakelaars, waaronder ‘In de app’ en ‘E-mail’. Ze gelden alleen voor jou: er een uitzetten verandert wat je te horen krijgt, niet wat er gebeurt.',
+  'help.article.your-account-and-security.security.heading':
+    'Inloggen en beveiliging',
+  'help.article.your-account-and-security.security.body':
+    '‘Beveiliging’ laat zien of je e-mailadres geverifieerd is en hoe je inlogt.',
+  'help.article.your-account-and-security.security.password':
+    'Kies voor een nieuw wachtwoord ‘Wachtwoord wijzigen’ en daarna ‘Vraag een nieuwe link aan’. Je krijgt per e-mail een link die één keer werkt en na een uur verloopt.',
+  'help.article.your-account-and-security.security.two-factor':
+    '‘Tweestapsverificatie’ vraagt een code uit een authenticator-app als je met e-mail en wachtwoord inlogt. Kies ‘Aanzetten’, bevestig je wachtwoord, voeg de installatiesleutel toe aan de app en voer de getoonde code in.',
+  'help.article.your-account-and-security.security.passkeys':
+    'Bij ‘Toegangssleutels beheren’ voeg je passkeys toe, hernoem en verwijder je ze. Ermee log je in met je vingerafdruk, je gezicht of een beveiligingssleutel.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Bewaar je back-upcodes',
+  'help.article.your-account-and-security.security.backup.body':
+    'Als je tweestapsverificatie aanzet, krijg je back-upcodes die alleen dan getoond worden. Elke code werkt één keer als je je authenticator-app niet kunt gebruiken.',
+  'help.article.your-account-and-security.security.sessions':
+    '‘Uitloggen’ beëindigt de sessie in deze browser; andere apparaten blijven ingelogd. Kies ‘Andere apparaten afmelden’, als dat wordt aangeboden, om die uit te loggen.',
+  'help.article.your-account-and-security.workspace.heading': 'Je werkruimte',
+  'help.article.your-account-and-security.workspace.body':
+    'Een werkruimte heeft eigen reizen, plekken en mensen. Hoor je bij meer dan één, dan wissel je in het accountmenu.',
+  'help.article.your-account-and-security.workspace.settings':
+    '‘Werkruimte’ onder ‘Instellingen’ toont de leden en hun rollen, de gebruikte plaatsen en openstaande uitnodigingen. Onder ‘Gedeelde standaarden’ stelt een eigenaar of beheerder van de werkruimte de valuta, taal, tijdzone, datumnotatie, eerste dag van de week en afstandseenheid in waarmee leden beginnen.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Om iemand uit te nodigen opent een eigenaar of beheerder ‘Beheer’ in het accountmenu en daarna ‘Leden’.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Wil je vertrekken, kies dan ‘Werkruimte verlaten’ naast je naam in de ledenlijst en bevestig. Je verliest de toegang tot de werkruimte. Je account blijft bestaan, net als de reizen en kostenposten van de werkruimte.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'De laatste eigenaar',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Een werkruimte houdt altijd minstens één eigenaar. Ben jij de enige, dan kun je niet vertrekken.',
+  'help.article.getting-started.next.account.label':
+    'Je account en beveiliging',
+  'help.article.getting-started.next.account.description':
+    'Stel taal en thema in, beheer hoe je inlogt en bekijk je werkruimte.',
+  'help.article.keyboard-shortcuts.title': 'Sneltoetsen',
+  'help.article.keyboard-shortcuts.summary':
+    'De toetsen die werken als je in een gesprek schrijft, dingen verplaatst in de planner en de kaart en de lijsten gebruikt.',
+  'help.article.keyboard-shortcuts.intro':
+    'Dit zijn alle sneltoetsen van het product. Geen enkele werkt overal: elke geldt alleen waar die beschreven staat.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Schrijven in een gesprek',
+  'help.article.keyboard-shortcuts.conv.body':
+    'In het berichtvak van een gesprek, op een apparaat met muis of trackpad:',
+  'help.article.keyboard-shortcuts.conv.send': 'Verstuurt het bericht.',
+  'help.article.keyboard-shortcuts.conv.line': 'Voegt een nieuwe regel toe.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Annuleert terwijl je een bericht bewerkt of erop antwoordt.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Op een touchscreen voegt Enter een regel toe. Gebruik de verzendknop om te versturen.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Dingen verplaatsen in de planner',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Elke stop, notitie en transportregel van een dag heeft een greep om te herschikken. Met een greep in focus:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Pakt het item op en laat het, zolang je het vasthoudt, vallen op de dag waarboven het hangt. Enter doet hetzelfde.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Verplaatst het vastgehouden item omhoog en omlaag in de route en over dagen heen.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Zet het vastgehouden item terug waar het was.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Als er niets wordt vastgehouden, stopt eerst het plaatsen van een speld op de kaart en wist daarna de selectie.',
+  'help.article.keyboard-shortcuts.map.heading': 'De kaart en de lijsten',
+  'help.article.keyboard-shortcuts.map.list':
+    'In de atlas is de lijst met landen één stop voor de Tab-toets. Met een land in de lijst in focus:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Gaat omhoog en omlaag door de lijst, één land per keer.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Gaat vijf landen omhoog. Page Down gaat er vijf omlaag.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Gaat naar het eerste land. End gaat naar het laatste.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Het begin van een landnaam typen springt naar dat land.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Het categoriefilter boven een kaart en de bediening van de kaart zijn werkbalken. Met een knop daarin in focus:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Gaat tussen de knoppen: langs het filter, of omhoog en omlaag door de bediening.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Gaat naar de eerste knop. End gaat naar de laatste.',
+  'help.article.getting-started.next.shortcuts.label': 'Sneltoetsen',
+  'help.article.getting-started.next.shortcuts.description':
+    'Zie welke toetsen voor je schrijven, verplaatsen en bladeren.',
+  'help.article.plans-and-billing.title': 'Abonnementen en betaling',
+  'help.article.plans-and-billing.summary':
+    'Lees het abonnement en de limieten van je werkruimte, wissel van abonnement en beheer de betaling.',
+  'help.article.plans-and-billing.intro':
+    'Een abonnement hoort bij een werkruimte, niet bij een persoon. Alles hier staat op het scherm ‘Facturering’ in Instellingen.',
+  'help.article.plans-and-billing.read.heading':
+    'Je abonnement en de limieten lezen',
+  'help.article.plans-and-billing.read.body':
+    'Bovenaan het scherm staat het huidige abonnement en of het wordt verlengd of eindigt. Daaronder laat het gebruik zien hoeveel van elke limiet de werkruimte heeft gebruikt: leden, reizen, opslag en plaatsen.',
+  'help.article.plans-and-billing.read.live':
+    'Het gebruik wordt live geteld en volgt het abonnement dat nu geldt. Een meter meldt wanneer de limiet op is en wanneer het abonnement geen limiet heeft.',
+  'help.article.plans-and-billing.read.role.title':
+    'Alleen eigenaren en beheerders kunnen iets wijzigen',
+  'help.article.plans-and-billing.read.role.body':
+    'Als je lid van de werkruimte bent, kun je het scherm ‘Facturering’ lezen maar niet wijzigen.',
+  'help.article.plans-and-billing.change.heading': 'Van abonnement wisselen',
+  'help.article.plans-and-billing.change.interval.title':
+    'Maandelijks of jaarlijks kiezen',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Gebruik de schakelaar ‘Facturatieritme’ boven de abonnementen.',
+  'help.article.plans-and-billing.change.members.title': 'De leden instellen',
+  'help.article.plans-and-billing.change.members.detail':
+    'Kies bij een abonnement dat per lid wordt gefactureerd eerst het aantal leden. Het mag niet lager zijn dan het aantal mensen in de werkruimte.',
+  'help.article.plans-and-billing.change.choose.title': 'Het abonnement kiezen',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Druk op de knop bij het abonnement dat je wilt. Afhankelijk van de wijziging ga je naar Polar om te betalen, of de wijziging wordt toegepast en kom je hier terug.',
+  'help.article.plans-and-billing.change.confirm':
+    'Het scherm bevestigt dan het nieuwe abonnement, of meldt dat de wijziging gepland is en wanneer die ingaat. Wacht het nog, gebruik dan ‘Vernieuwen’.',
+  'help.article.plans-and-billing.change.code':
+    'Heb je een actiecode? Open ‘Heb je een promotiecode?’ boven de abonnementen en voer hem in. Hij geldt vanaf je volgende verlenging.',
+  'help.article.plans-and-billing.pay.heading': 'De betaling beheren',
+  'help.article.plans-and-billing.pay.body':
+    '‘Facturatie beheren’ opent het factureringsportaal van Polar, onze betaalprovider. Je kaart, factuuradres en bonnen beheer je daar, en daar zeg je ook op.',
+  'help.article.plans-and-billing.pay.none':
+    'Zolang een werkruimte geen betaald abonnement heeft gekozen, is er geen factureringsprofiel en staat ‘Facturatie beheren’ uit. Een betaald abonnement kiezen maakt er een aan.',
+  'help.article.plans-and-billing.pay.orders':
+    '‘Bestellingen’, lager op het scherm, toont de bestellingen van de werkruimte, nieuwste eerst.',
+  'help.article.plans-and-billing.pay.failed':
+    'Is de laatste betaling niet gelukt, dan staat dat in het abonnementsblok bovenaan. Werk je kaart bij in het portaal.',
+  'help.article.getting-started.next.billing.label': 'Abonnementen en betaling',
+  'help.article.getting-started.next.billing.description':
+    'Lees je abonnement en de limieten, wissel van abonnement en beheer de betaling.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

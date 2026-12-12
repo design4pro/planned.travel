@@ -153,6 +153,8 @@ export interface PlanBoardStop {
   readonly endTime: string | null
   readonly durationMinutes: number | null
   readonly reservationStatus: PlanReservationStatus
+  /** How the traveller arrives at this stop; absent or `null` when nobody said. */
+  readonly transportMode?: string | null
   readonly notes: string | null
 }
 
@@ -309,6 +311,7 @@ export async function readPlanBoard(
         startTime: stop.assignment.startTime,
         endTime: stop.assignment.endTime,
         durationMinutes: stop.assignment.durationMinutes,
+        transportMode: stop.assignment.transportMode,
         reservationStatus: asReservationStatus(
           stop.assignment.reservationStatus,
         ),

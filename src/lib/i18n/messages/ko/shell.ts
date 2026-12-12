@@ -155,6 +155,11 @@ const messages = {
     other: '{tripTitle} 출발까지 {days}일',
   },
   'notification.trip.starting_soon.body': '준비물 목록과 예약을 확인할 때예요.',
+  'notification.trip.deletion_due.title': {
+    other: '{tripTitle} 삭제까지 {days}일',
+  },
+  'notification.trip.deletion_due.body':
+    '보관한 지 1년이 지났어요. 남기려면 복원하세요.',
   'notification.trip.copied.title': '{tripTitle} 준비 완료',
   'notification.trip.copied.body': {
     other: '{days}일이 넘어왔습니다',
@@ -180,6 +185,9 @@ const messages = {
   'notification.expense.settled.body': '{tripTitle}의 잔액이 지급됐어요.',
   'notification.list.assigned.title': '{actorName} 님이 할 일을 맡겼어요',
   'notification.list.assigned.body': '{tripTitle}의 {title}.',
+  'notification.list.category_assigned.title':
+    '{actorName}님이 {categoryName}을(를) 챙겨 달라고 요청했습니다',
+  'notification.list.category_assigned.body': '{tripTitle}의 {listName}에서.',
   'notification.collab.message.title':
     '{actorName} 님이 {tripTitle}에 글을 남겼어요',
   /**
@@ -500,6 +508,14 @@ const messages = {
   'newTrip.peopleContinue': '계속',
   'newTrip.peopleRetry': '다시 시도',
   'newTrip.coverRetryOnly': '커버 다시 시도',
+  'newTrip.peopleOpen': '참여자 열기',
+  'newTrip.createdBodyPeople': '참여자 화면에서 누가 추가되었는지 확인하세요.',
+  'newTrip.peopleAdding': '참여자 추가 중 · {done}/{total}',
+  'newTrip.peopleAddingOne': '참여자 추가 중',
+  'newTrip.peopleAddingStarted': {
+    other: '{count}명을 추가하는 중',
+  },
+  'newTrip.peopleAddingDone': '참여자 추가를 마쳤습니다',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': '{title} 작업',

@@ -70,6 +70,8 @@ const messages = {
   'combobox.search': '검색',
   'combobox.empty': '일치 항목 없음',
   'combobox.clear': '선택 해제',
+  'combobox.remove': '{label} 제거',
+  'combobox.removed': '{label} 제거됨',
   'datePicker.placeholder': '날짜 고르기',
   'datePicker.clear': '날짜 지우기',
   'dateRange.placeholder': '기간 고르기',

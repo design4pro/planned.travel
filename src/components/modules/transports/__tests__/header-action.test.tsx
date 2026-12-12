@@ -10,6 +10,7 @@ import { NewTransportAction } from '../leg-dialog'
 // The real modules reach `cloudflare:workers`, which has no meaning in jsdom.
 // Neither button calls a server function, so the mocks stay empty.
 vi.mock('#/server/fns/lists', () => ({}))
+vi.mock('#/server/fns/list-templates', () => ({}))
 vi.mock('#/server/fns/transports', () => ({}))
 
 afterEach(cleanup)

@@ -216,9 +216,10 @@ slices that matter.
   fenced ones, are untouched. The deletion driver uses `checkWorkspaceDeletionBilling`:
   the local mirror and all validated Polar pages must permit deletion, with the same blocking-status
   vocabulary as the atomic SQL guard. `unpaid` is non-blocking; unreadable provider state refuses.
-- **Transactional email** → ten React Email templates in `src/server/email/templates/`, rendered
-  by `renderEmailBody()` (`src/server/email/render.ts`) into `{ html, text }`, described by
-  `src/server/auth/email.ts`, and POSTed to the Resend-compatible endpoint by
+- **Transactional email** → eleven React Email templates in `src/server/email/templates/`, rendered
+  by `renderEmailBody()` (`src/server/email/render.ts`) into `{ html, text }`, ten of them
+  described by `src/server/auth/email.ts` and `workspace-deleted` by
+  `src/server/workspace-deletion/delivery.ts`, and POSTed to the Resend-compatible endpoint by
   `src/server/queue/handlers/email.ts` with a provider-side idempotency key. The renderer is
   behind a dynamic `import()` because its workerd build statically pulls ~540 kB of
   `prettier/standalone`, `prettier/plugins/html` and `html-to-text`, and this module is reachable
@@ -694,6 +695,13 @@ One extraction is taken as ~3 000 input and ~500 output tokens against
 file and ~575 a user; a cheaper quantised model roughly halves it. Geoapify's cold row has no
 figure because ADR 0013 records only the **first** paid tier — a million lookups a month needs
 a larger one, and its price is a number to fetch before it is needed, not to guess here.
+
+**HERE routing (ADR 0019) is a fourth call and has no row yet, because it cannot be made yet:**
+the `routing_requests_per_month` allowance is 0 on every plan until the maintainer agrees the
+figures and the spend. When it opens, one opened day costs up to one request per segment (25 at
+most), per member. Its rate is unmeasured, and its cached column must assume no sharing between
+members and, until the caching headers of a live Routing v8 response are recorded, no caching at
+all. The ledger counts it under the same `here` slug as transit, as `routing.calculate`.
 
 What that table says, and it is the reason this section exists:
 

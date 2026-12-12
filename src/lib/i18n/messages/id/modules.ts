@@ -397,12 +397,67 @@ const messages = {
   'lists.template.error.load': 'Templat tidak termuat',
   'lists.template.empty.title': 'Belum ada templat',
   'lists.template.empty.body':
-    'Simpan sebuah daftar sebagai templat begitu kamu punya satu yang akan kamu susun sama lagi, dan ia akan muncul di sini untuk setiap perjalanan berikutnya.',
+    'Pilih “{menu}” pada sebuah daftar dan templat itu akan ada di sini untuk setiap perjalanan berikutnya.',
   'lists.template.applying': 'Menerapkan templat',
   'lists.template.dialogTitle': 'Mulai dari templat',
   'lists.template.loading': 'Memuat templat',
   'lists.template.apply': 'Terapkan templat',
   'lists.template.from': 'Dari templat',
+  'lists.template.save.menu': 'Simpan sebagai templat',
+  'lists.template.save.title': 'Simpan sebagai templat',
+  'lists.template.save.disclosure':
+    'Semua orang di ruang kerja Anda dapat melihat templat ini beserta isinya, dan memulai daftar darinya.',
+  'lists.template.save.nameLabel': 'Nama templat',
+  'lists.template.save.submit': 'Simpan templat',
+  'lists.template.save.saving': 'Menyimpan templat',
+  'lists.template.save.toast': 'Templat disimpan',
+  'lists.template.save.toastBody':
+    'Disimpan sebagai “{name}”. Mulai daftar darinya dengan “{from}” di perjalanan mana pun.',
+  'lists.template.save.toastFailed': 'Templat tidak disimpan',
+  'lists.template.save.failed':
+    'Templat tidak disimpan. Periksa koneksi Anda dan coba lagi.',
+  'lists.template.save.forbidden':
+    'Hanya pemilik dan editor perjalanan yang dapat menyimpan daftarnya sebagai templat.',
+  'lists.template.save.conflict.title':
+    'Ruang kerja Anda sudah punya templat bernama “{name}”',
+  'lists.template.save.conflict.body':
+    'Pilih nama lain, atau simpan keduanya dengan menyimpan ini sebagai “{suggested}”.',
+  'lists.template.save.conflict.copy': 'Simpan sebagai “{suggested}”',
+  'lists.template.save.replace.action': 'Ganti',
+  'lists.template.save.replace.title': 'Ganti “{name}”?',
+  'lists.template.save.replace.body':
+    'Templat diganti dengan daftar ini untuk semua orang di ruang kerja Anda. Daftar yang sudah dibuat darinya tidak berubah. Tindakan ini tidak dapat dibatalkan.',
+  'lists.template.save.replace.confirm': 'Ganti templat',
+  'lists.template.save.replace.busy': 'Mengganti templat',
+  'lists.template.save.limit.templates':
+    'Ruang kerja Anda menyimpan paling banyak {max} templat. Hapus satu yang tidak lagi Anda gunakan, lalu simpan yang ini.',
+  'lists.template.save.limit.items':
+    'Sebuah templat memuat paling banyak {max} item, dan daftar ini punya lebih banyak.',
+  'lists.template.delete.label': 'Hapus “{name}”',
+  'lists.template.delete.title': 'Hapus “{name}”?',
+  'lists.template.delete.body':
+    'Templat dan {value} itemnya dihapus untuk semua orang di ruang kerja Anda. Daftar yang sudah dibuat darinya tidak berubah. Tindakan ini tidak dapat dibatalkan.',
+  'lists.template.delete.confirm': 'Hapus templat',
+  'lists.template.delete.done': '“{name}” dihapus.',
+  'lists.template.delete.toastFailed': 'Templat tidak dihapus',
+  'lists.template.delete.failed':
+    'Templat itu tidak dihapus. Periksa koneksi Anda dan coba lagi.',
+  'lists.template.delete.forbidden':
+    'Hanya orang yang menyimpannya, atau admin ruang kerja, yang dapat menghapus templat ini.',
+  'lists.template.rename.label': 'Ganti nama “{name}”',
+  'lists.template.rename.title': 'Ganti nama templat',
+  'lists.template.rename.body':
+    'Semua orang di ruang kerja Anda akan melihat nama baru. Isi templat tidak berubah.',
+  'lists.template.rename.submit': 'Ganti nama templat',
+  'lists.template.rename.saving': 'Mengganti nama templat',
+  'lists.template.rename.done': 'Nama diganti menjadi “{name}”.',
+  'lists.template.rename.conflict':
+    'Ruang kerja Anda sudah punya templat bernama “{name}”. Pilih nama lain.',
+  'lists.template.rename.toastFailed': 'Nama templat tidak diganti',
+  'lists.template.rename.failed':
+    'Nama templat tidak diganti. Periksa koneksi Anda dan coba lagi.',
+  'lists.template.rename.forbidden':
+    'Hanya orang yang menyimpannya, atau admin ruang kerja, yang dapat mengganti nama templat ini.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Belum ada penanggung jawab',
@@ -485,6 +540,38 @@ const messages = {
     'Urutan itu tidak tersimpan. Grup tetap seperti semula.',
   'lists.group.toast.reorderFailedBody': 'Coba lagi sebentar lagi.',
   'lists.group.toggle': 'Barang di {name}',
+  'lists.starter.action': 'Tambahkan set awal',
+  'lists.starter.preview': {
+    other:
+      'Dokumen, pakaian, perlengkapan mandi, teknologi, dan kesehatan. Jumlah item untuk memulai: {count}.',
+  },
+  'lists.starter.toast': 'Set awal ditambahkan',
+  'lists.starter.failed': 'Set awal tidak ditambahkan. Tidak ada yang berubah.',
+  'lists.starter.group.documents': 'Dokumen',
+  'lists.starter.group.clothing': 'Pakaian',
+  'lists.starter.group.toiletries': 'Perlengkapan mandi',
+  'lists.starter.group.tech': 'Teknologi',
+  'lists.starter.group.health': 'Kesehatan',
+  'lists.starter.item.passport': 'Paspor atau KTP',
+  'lists.starter.item.insurance': 'Asuransi perjalanan',
+  'lists.starter.item.tickets': 'Tiket dan reservasi',
+  'lists.starter.item.cards': 'Kartu bank dan uang tunai',
+  'lists.starter.item.tshirts': 'Kaus',
+  'lists.starter.item.underwear': 'Pakaian dalam dan kaus kaki',
+  'lists.starter.item.jacket': 'Jaket',
+  'lists.starter.item.shoes': 'Sepatu yang nyaman',
+  'lists.starter.item.toothbrush': 'Sikat dan pasta gigi',
+  'lists.starter.item.shampoo': 'Sampo dan sabun',
+  'lists.starter.item.deodorant': 'Deodoran',
+  'lists.starter.item.sunscreen': 'Tabir surya',
+  'lists.starter.item.charger': 'Pengisi daya ponsel',
+  'lists.starter.item.powerbank': 'Power bank',
+  'lists.starter.item.adapter': 'Adaptor colokan',
+  'lists.starter.item.headphones': 'Headphone',
+  'lists.starter.item.medication': 'Obat resep',
+  'lists.starter.item.firstAid': 'Kotak P3K',
+  'lists.starter.item.painkillers': 'Obat pereda nyeri',
+  'lists.starter.item.sanitizer': 'Cairan pembersih tangan',
   'lists.group.remove.title': 'Hapus “{name}”?',
   'lists.group.remove.confirm': 'Hapus grup',
   'lists.group.remove.body': {
@@ -504,7 +591,16 @@ const messages = {
   'lists.group.legacy.action': 'Jadikan grup',
   'lists.group.legacy.actionAria': 'Jadikan grup judul-judul di {list}',
   'lists.group.legacy.done':
-    'Sekarang Anda bisa mengganti nama, menghapus, melipat, dan memindahkan barang di antaranya.',
+    'Sekarang Anda bisa mengganti nama, menghapus, melipat, memindahkan barang di antaranya, dan menentukan siapa yang mengemasnya.',
+  'lists.group.people.title': 'Siapa yang mengemas',
+  'lists.group.people.done': 'Selesai',
+  'lists.group.peopleAria':
+    'Pilih siapa yang mengemas {name}, saat ini: {people}',
+  'lists.group.peopleNone': 'Belum ada',
+  'lists.group.toast.peopleSaved': 'Tersimpan siapa yang mengemas {name}',
+  'lists.group.toast.peopleFailed':
+    'Siapa yang mengemas tidak tersimpan. Tidak ada yang berubah.',
+  'lists.group.toast.peopleFailedBody': 'Coba lagi sebentar lagi.',
   'lists.group.legacy.ceiling':
     'Bersama grup yang sudah ada, ini akan melewati batas {max} grup.',
   'lists.group.legacy.failed':
@@ -556,7 +652,7 @@ const messages = {
   'lists.item.dialog.body':
     'Semua selain nama bersifat opsional — berat membuat total bawaan jadi nyata, dan grup menaruh barang di bawah judul.',
   'lists.template.dialogBody':
-    'Templat adalah daftar yang pernah kamu simpan. Menerapkannya menyalin daftar itu jadi daftar baru di perjalanan ini — aslinya dibiarkan.',
+    'Templat adalah daftar yang disimpan ruang kerja Anda. Menerapkannya menyalinnya sebagai daftar baru di perjalanan ini — aslinya tidak diubah.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Hapus “{name}”?',
@@ -1401,13 +1497,139 @@ const messages = {
   'collections.page.ownerLeft': 'Pemilik: mantan anggota',
   'collections.empty.title': 'Belum ada tempat tersimpan',
   'collections.empty.body':
-    'Simpan tempat dari peta, perjalanan lain, atau rekomendasi untuk menambahkannya ke koleksi ini.',
+    'Tambahkan tempat sendiri, atau tambahkan tempat dari salah satu perjalananmu.',
+  'collections.fromTrip.button': 'Tambah dari perjalanan',
+  'collections.fromTrip.title': 'Tambah tempat dari perjalanan',
+  'collections.fromTrip.loading': 'Memuat',
+  'collections.fromTrip.tripsLoadFailed': 'Perjalananmu tidak dapat dimuat.',
+  'collections.fromTrip.placesLoadFailed':
+    'Tempat di perjalanan ini tidak dapat dimuat.',
+  'collections.fromTrip.noTrips':
+    'Kamu belum punya perjalanan untuk menambahkan tempat.',
+  'collections.fromTrip.tripEmpty':
+    'Perjalanan ini tidak punya tempat untuk ditambahkan.',
+  'collections.fromTrip.back': 'Kembali ke perjalanan',
+  'collections.fromTrip.placesTitle': 'Tempat di {trip}',
+  'collections.fromTrip.alreadyIn': 'Sudah ada di koleksi ini',
+  'collections.fromTrip.addNone': 'Tambah tempat',
+  'collections.fromTrip.noneTicked': 'Centang tempat yang ingin ditambahkan.',
+  'collections.fromTrip.privateNote':
+    'Perjalanan ini tidak dibagikan ke ruang kerjamu, jadi catatan dan deskripsinya tidak disalin.',
+  'collections.fromTrip.addedNone': 'Tidak ada tempat yang ditambahkan.',
+  'collections.fromTrip.failed':
+    'Tempat tersebut tidak dapat ditambahkan. Tidak ada yang ditambahkan.',
+  'collections.fromTrip.unconfirmed':
+    'Kami tidak dapat memastikan tempat sudah ditambahkan. Periksa koleksi sebelum mencoba lagi.',
+  'collections.saveTo.button': 'Simpan ke koleksi lain',
+  'collections.saveTo.title': 'Simpan ke koleksi lain',
+  'collections.saveTo.loadFailed': 'Koleksimu tidak dapat dimuat.',
+  'collections.saveTo.empty':
+    'Kamu tidak punya koleksi lain untuk menyimpan tempat ini.',
+  'collections.saveTo.alreadySaved': 'Sudah tersimpan',
+  'collections.saveTo.saveNone': 'Simpan',
+  'collections.saveTo.noneChecked': 'Pilih koleksi tujuan penyimpanan.',
+  'collections.saveTo.failed':
+    'Tempat ini tidak dapat disimpan. Tidak ada yang tersimpan.',
+  'collections.saveTo.unconfirmed':
+    'Kami tidak dapat memastikan tempat sudah disimpan. Periksa koleksimu sebelum mencoba lagi.',
+  'collections.fromTrip.tripPlaces': {
+    other: '{count} tempat',
+  },
+  'collections.fromTrip.capped': {
+    other: '{count} dipilih, jumlah terbanyak yang dapat ditambahkan sekaligus',
+  },
+  'collections.fromTrip.footer': {
+    other: '{count} tempat akan ditambahkan',
+  },
+  'collections.fromTrip.add': {
+    other: 'Tambah {count} tempat',
+  },
+  'collections.fromTrip.added': {
+    other: '{count} tempat ditambahkan.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    other: '{count} sudah ada.',
+  },
+  'collections.saveTo.cap': {
+    other:
+      'Satu tempat dapat disimpan ke paling banyak {count} koleksi sekaligus.',
+  },
+  'collections.saveTo.save': {
+    other: 'Simpan ke {count} koleksi',
+  },
+  'collections.saveTo.saved': {
+    other: 'Tersimpan di {count} koleksi.',
+  },
+  'collections.bulk.region': 'Tempat terpilih',
+  'collections.bulk.selected': {
+    other: '{count} dipilih',
+  },
+  'collections.bulk.select': 'Pilih {name}',
+  'collections.bulk.cap': {
+    other: '{count} dipilih – batas maksimum untuk satu tindakan sekaligus.',
+  },
+  'collections.bulk.status': 'Atur status',
+  'collections.bulk.label': 'Tambah label',
+  'collections.bulk.noLabels': 'Belum ada label',
+  'collections.bulk.labelFull': {
+    other:
+      '{count} tempat sudah memiliki jumlah label maksimum. Tidak ada yang diubah.',
+  },
+  'collections.bulk.copy': 'Salin ke koleksi lain',
+  'collections.bulk.remove': 'Hapus',
+  'collections.bulk.clear': 'Hapus pilihan',
+  'collections.bulk.removeConfirm': {
+    other:
+      'Hapus {count} tempat dari koleksi ini? Tindakan ini tidak dapat dibatalkan.',
+  },
+  'collections.bulk.removeConfirmButton': 'Hapus',
+  'collections.bulk.removed': {
+    other: '{count} tempat dihapus.',
+  },
+  'collections.bulk.statusSet': {
+    other: 'Status {count} tempat diubah menjadi {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    other: '{label} ditambahkan ke {count} tempat.',
+  },
+  'collections.bulk.hiddenNow': {
+    other: '{count} tempat tidak lagi cocok dengan filter ini.',
+  },
+  'collections.bulk.removeFailed':
+    'Tempat-tempat ini tidak dapat dihapus. Tidak ada yang diubah. Anda dapat mencoba lagi.',
+  'collections.bulk.statusFailed':
+    'Status tidak dapat diubah. Tidak ada yang diubah. Anda dapat mencoba lagi.',
+  'collections.bulk.labelFailed':
+    'Label tidak dapat ditambahkan. Tidak ada yang diubah. Anda dapat mencoba lagi.',
+  'collections.bulk.unconfirmed':
+    'Hasilnya tidak dapat dikonfirmasi. Periksa koleksi sebelum mencoba lagi.',
   'collections.filtered.title': 'Tidak ada yang cocok dengan filter itu',
   'collections.filtered.body':
     'Coba status lain atau hapus label yang Anda gunakan untuk memfilter.',
   'collections.filtered.reset': 'Setel ulang filter',
   'collections.filtered.showing': {
     other: 'Tempat tersimpan yang ditampilkan: {count}',
+  },
+  'collections.map.label': 'Peta tempat dalam koleksi ini',
+  'collections.map.toggle': 'Peta',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Tambahkan posisi untuk {name}',
+  'collections.map.openFailed': 'Kami tidak dapat membuka tempat ini.',
+  'collections.list.showMore': 'Tampilkan lebih banyak',
+  'collections.list.loading': 'Memuat tempat lainnya',
+  'collections.list.retry': 'Coba lagi',
+  'collections.list.loadFailed': 'Kami tidak dapat memuat tempat lainnya.',
+  'collections.map.empty': {
+    other: 'Tempat yang belum punya posisi: {count}',
+  },
+  'collections.map.partial': {
+    other: 'Tempat yang tidak ada di peta: {count}',
+  },
+  'collections.map.truncated': {
+    other: 'Pin pertama yang ditampilkan: {count}',
+  },
+  'collections.list.loaded': {
+    other: 'Tempat tambahan yang dimuat: {count}',
   },
   'collections.filters.statusGroup': 'Filter menurut status',
   'collections.labels.filterGroup': 'Filter menurut label',
@@ -1490,6 +1712,73 @@ const messages = {
     other: 'Panjang nama maksimum dalam karakter: {count}',
   },
   'collections.edit.currentColour': 'Warna saat ini',
+  'collections.discard.title': 'Buang perubahan Anda?',
+  'collections.discard.confirm': 'Buang',
+  'collections.discard.keep': 'Lanjutkan mengedit',
+  'collections.add.button': 'Tambah tempat',
+  'collections.add.title': 'Tambah tempat',
+  'collections.add.name': 'Nama',
+  'collections.add.city': 'Kota',
+  'collections.add.country': 'Negara',
+  'collections.add.address': 'Alamat',
+  'collections.add.website': 'Situs web',
+  'collections.add.phone': 'Telepon',
+  'collections.add.notes': 'Catatan',
+  'collections.add.price': 'Harga',
+  'collections.add.currency': 'Mata uang',
+  'collections.add.position': 'Posisi (opsional)',
+  'collections.add.position.hint':
+    'Tempel posisi dari peta: kedua kolom terisi otomatis.',
+  'collections.add.latitude': 'Lintang',
+  'collections.add.longitude': 'Bujur',
+  'collections.add.position.pair':
+    'Masukkan lintang dan bujur, atau kosongkan keduanya.',
+  'collections.add.name.required': 'Masukkan nama.',
+  'collections.add.name.tooLong': {
+    other: 'Gunakan paling banyak {count} karakter.',
+  },
+  'collections.add.price.invalid': 'Masukkan harga yang valid.',
+  'collections.add.currency.required': 'Pilih mata uang untuk harga ini.',
+  'collections.add.website.invalid':
+    'Masukkan alamat web yang diawali https://.',
+  'collections.add.latitude.range': 'Lintang harus antara -90 dan 90.',
+  'collections.add.longitude.range': 'Bujur harus antara -180 dan 180.',
+  'collections.add.save': 'Simpan tempat',
+  'collections.add.saved': '{name} ditambahkan ke koleksi ini.',
+  'collections.add.failed':
+    'Kami tidak dapat menyimpan tempat ini. Isian Anda masih ada.',
+  'collections.add.unconfirmed':
+    'Kami tidak dapat memastikan tempat ini tersimpan. Periksa koleksi sebelum menambahkannya lagi.',
+  'collections.sheet.close': 'Tutup',
+  'collections.sheet.edit': 'Edit',
+  'collections.sheet.cancelEdit': 'Batalkan pengeditan',
+  'collections.sheet.remove': 'Hapus tempat',
+  'collections.sheet.removeHint':
+    'Hanya {owner} atau admin yang dapat menghapus tempat.',
+  'collections.sheet.removeHintAdminOnly':
+    'Hanya admin yang dapat menghapus tempat.',
+  'collections.sheet.save': 'Simpan perubahan',
+  'collections.sheet.notes': 'Catatan',
+  'collections.sheet.noNotes': 'Belum ada catatan',
+  'collections.sheet.phone': 'Telepon',
+  'collections.sheet.website': 'Situs web',
+  'collections.sheet.savedBy': 'Disimpan oleh {name}',
+  'collections.sheet.provenance': 'Disimpan dari {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Disimpan dari {trip}',
+  'collections.sheet.provenance.unknown': 'Disimpan dari sebuah perjalanan',
+  'collections.sheet.saved': 'Perubahan disimpan.',
+  'collections.sheet.failed':
+    'Kami tidak dapat menyimpan perubahan Anda. Isian Anda masih ada.',
+  'collections.sheet.unconfirmed':
+    'Kami tidak dapat memastikan perubahan Anda tersimpan. Periksa tempat ini sebelum mencoba lagi.',
+  'collections.sheet.removeConfirm':
+    'Hapus {name} dari koleksi ini? Tindakan ini tidak dapat dibatalkan.',
+  'collections.sheet.removeConfirmButton': 'Hapus',
+  'collections.sheet.removed': '{name} dihapus dari koleksi ini.',
+  'collections.sheet.removeFailed':
+    'Kami tidak dapat menghapus tempat ini. Tidak ada yang berubah.',
+  'collections.sheet.removeUnconfirmed':
+    'Kami tidak dapat memastikan tempat ini terhapus. Periksa koleksi.',
   'collections.delete.title': 'Hapus {name}?',
   'collections.delete.loading': 'Memuat isi koleksi',
   'collections.delete.loadErrorTitle': 'Tidak dapat memeriksa koleksi',

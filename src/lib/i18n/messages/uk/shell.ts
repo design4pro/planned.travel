@@ -199,6 +199,14 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Час перевірити список речей і броні.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} буде видалено через {days} день',
+    few: '{tripTitle} буде видалено через {days} дні',
+    many: '{tripTitle} буде видалено через {days} днів',
+    other: '{tripTitle} буде видалено через {days} дня',
+  },
+  'notification.trip.deletion_due.body':
+    'Вона в архіві вже рік. Відновіть її, щоб зберегти.',
   'notification.trip.copied.title': '{tripTitle} готова',
   'notification.trip.copied.body': {
     one: 'Перенесено {days} день',
@@ -233,6 +241,10 @@ const messages = {
   'notification.expense.settled.body': 'Баланс у поїздці {tripTitle} закрито.',
   'notification.list.assigned.title': 'Завдання від {actorName}',
   'notification.list.assigned.body': '{title} у поїздці {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} просить вас зібрати «{categoryName}»',
+  'notification.list.category_assigned.body':
+    'У списку {listName} для {tripTitle}.',
   'notification.collab.message.title':
     'Нове повідомлення від {actorName} у {tripTitle}',
   'notification.collab.message.body': '«{preview}»',
@@ -635,7 +647,18 @@ const messages = {
     'Не вдалося підтвердити додавання: {name}. Перевірте на екрані «Учасники», чи додавання відбулося.',
   'newTrip.peopleContinue': 'Продовжити',
   'newTrip.peopleRetry': 'Повторити',
-  'newTrip.coverRetryOnly': 'Повторити з обкладинкою',
+  'newTrip.coverRetryOnly': 'Повторити лише обкладинку',
+  'newTrip.peopleOpen': 'Відкрити «Учасники»',
+  'newTrip.createdBodyPeople': 'Перевірте на екрані «Учасники», кого додано.',
+  'newTrip.peopleAdding': 'Додавання учасників · {done} з {total}',
+  'newTrip.peopleAddingOne': 'Додавання учасників',
+  'newTrip.peopleAddingStarted': {
+    one: 'Додається {count} учасник',
+    few: 'Додаються {count} учасники',
+    many: 'Додається {count} учасників',
+    other: 'Додається {count} учасника',
+  },
+  'newTrip.peopleAddingDone': 'Додавання учасників завершено',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Дії для «{title}»',

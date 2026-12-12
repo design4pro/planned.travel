@@ -159,6 +159,11 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     '持ち物リストと予約を確かめるころあいです。',
+  'notification.trip.deletion_due.title': {
+    other: '{tripTitle}はあと{days}日で削除されます',
+  },
+  'notification.trip.deletion_due.body':
+    'アーカイブしてから1年がたちました。残すには復元してください。',
   'notification.trip.copied.title': '{tripTitle} の準備ができました',
   'notification.trip.copied.body': {
     other: '{days} 日分を引き継ぎました',
@@ -185,6 +190,9 @@ const messages = {
   'notification.list.assigned.title':
     '{actorName}さんがあなたに項目を割り当てました',
   'notification.list.assigned.body': '{tripTitle}の{title}。',
+  'notification.list.category_assigned.title':
+    '{actorName}さんが{categoryName}の準備をあなたに依頼しました',
+  'notification.list.category_assigned.body': '{tripTitle}の{listName}。',
   'notification.collab.message.title':
     '{actorName}さんが{tripTitle}に書き込みました',
   /**
@@ -514,6 +522,15 @@ const messages = {
   'newTrip.peopleContinue': '続ける',
   'newTrip.peopleRetry': 'もう一度試す',
   'newTrip.coverRetryOnly': 'カバーをもう一度試す',
+  'newTrip.peopleOpen': 'メンバーを開く',
+  'newTrip.createdBodyPeople':
+    '追加されたメンバーは「メンバー」画面で確認してください。',
+  'newTrip.peopleAdding': 'メンバーを追加中 · {done}/{total}',
+  'newTrip.peopleAddingOne': 'メンバーを追加中',
+  'newTrip.peopleAddingStarted': {
+    other: '{count}人を追加しています',
+  },
+  'newTrip.peopleAddingDone': 'メンバーの追加が完了しました',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': '{title} の操作',

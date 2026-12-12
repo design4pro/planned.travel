@@ -93,6 +93,8 @@ const messages = {
   'combobox.search': 'Поиск',
   'combobox.empty': 'Ничего не найдено',
   'combobox.clear': 'Сбросить выбор',
+  'combobox.remove': 'Убрать {label}',
+  'combobox.removed': '{label} убран',
 
   /* --------------------------------------------------------- date picker */
   'datePicker.placeholder': 'Укажите дату',

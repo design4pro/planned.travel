@@ -5,7 +5,18 @@
  * from it, and {@link listUnscheduledPlaces} is what fills the "ideas" column.
  */
 
-import { and, asc, count, desc, eq, inArray, isNotNull, like, notInArray, or } from 'drizzle-orm'
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  inArray,
+  isNotNull,
+  like,
+  notInArray,
+  or,
+} from 'drizzle-orm'
 import { z } from 'zod'
 import {
   PLACE_SOURCES,
@@ -16,12 +27,23 @@ import {
   tags,
 } from '#/server/db/schema'
 import { UNLIMITED } from '#/server/db/types'
-import { assertQuota, createTenantRepository, createTenantTableAccess, resolveQuotas, tenantFilter } from './base'
+import { assertSavedPlaceQuota, countSavedPlaces } from './saved-places'
+import {
+  createTenantRepository,
+  createTenantTableAccess,
+  resolveQuotas,
+  tenantFilter,
+} from './base'
 import { runBatch } from './batch'
 import { updateLegacyPlacePhoto } from './place-photos'
 import { categoriesRepository } from './categories'
 import { NotFoundError } from './context'
-import { TRIP_WRITE_ROLES, assertExpectedTripCurrency, assertTripRole, requireTrip } from './trips'
+import {
+  TRIP_WRITE_ROLES,
+  assertExpectedTripCurrency,
+  assertTripRole,
+  requireTrip,
+} from './trips'
 import {
   countryCodeSchema,
   currencySchema,
@@ -71,10 +93,13 @@ export interface PlacesMeter {
   readonly limit: number | null
 }
 
-/** Organisation-wide usage and the live ceiling read by the places write guard. */
+/**
+ * Organisation-wide usage and the live ceiling read by the places write guard. `used` is the saved-place
+ * count, places in trips and in collections, so the meter shows the number the quota enforces.
+ */
 export async function placesMeter(scope: TenantScope): Promise<PlacesMeter> {
   const [used, { limits }] = await Promise.all([
-    placesRepository.count(scope),
+    countSavedPlaces(scope),
     resolveQuotas(scope),
   ])
   return { used, limit: limits.places === UNLIMITED ? null : limits.places }
@@ -173,13 +198,25 @@ export async function listTripPlaces(
   }
   if (options.search) {
     const needle = `%${options.search.toLowerCase()}%`
-    parts.push(or(like(places.name, needle), like(places.address, needle), like(places.city, needle)))
+    parts.push(
+      or(
+        like(places.name, needle),
+        like(places.address, needle),
+        like(places.city, needle),
+      ),
+    )
   }
   if (options.tagIds && options.tagIds.length > 0) {
     const tagged = await scope.db
       .select({ placeId: placeTags.placeId })
       .from(placeTags)
-      .where(tenantFilter(scope, placeTags, inArray(placeTags.tagId, [...options.tagIds])))
+      .where(
+        tenantFilter(
+          scope,
+          placeTags,
+          inArray(placeTags.tagId, [...options.tagIds]),
+        ),
+      )
     const ids = tagged.map((row) => row.placeId)
     if (ids.length === 0) {
       return []
@@ -212,7 +249,10 @@ export async function requirePlaceOfTrip(
   return place
 }
 
-export async function getPlace(scope: TenantScope, placeId: string): Promise<Place | null> {
+export async function getPlace(
+  scope: TenantScope,
+  placeId: string,
+): Promise<Place | null> {
   return placesRepository.findById(scope, placeId)
 }
 
@@ -227,7 +267,9 @@ export async function listUnscheduledPlaces(
   const assigned = await scope.db
     .select({ placeId: dayAssignments.placeId })
     .from(dayAssignments)
-    .where(tenantFilter(scope, dayAssignments, eq(dayAssignments.tripId, tripId)))
+    .where(
+      tenantFilter(scope, dayAssignments, eq(dayAssignments.tripId, tripId)),
+    )
   const assignedIds = assigned.map((row) => row.placeId)
 
   return placesRepository.findMany(scope, {
@@ -313,7 +355,10 @@ export async function countTripPlacesByCategory(
   return rows
 }
 
-export async function countTripPlaces(scope: TenantScope, tripId: string): Promise<number> {
+export async function countTripPlaces(
+  scope: TenantScope,
+  tripId: string,
+): Promise<number> {
   return placesRepository.count(scope, eq(places.tripId, tripId))
 }
 
@@ -325,21 +370,28 @@ export async function countTripPlaces(scope: TenantScope, tripId: string): Promi
  * Adds a place to a trip's inventory. Without an explicit `sortOrder` it goes to the end of the board,
  * so places added in the same millisecond keep a stable, meaningful order.
  */
-export async function createPlace(scope: TenantScope, input: CreatePlaceInput): Promise<Place> {
+export async function createPlace(
+  scope: TenantScope,
+  input: CreatePlaceInput,
+): Promise<Place> {
   const { expectedTripCurrency, ...values } = createPlaceInput.parse(input)
   await requirePlaceWriteRole(scope, values.tripId, expectedTripCurrency)
   if (values.categoryId) {
     await categoriesRepository.requireById(scope, values.categoryId)
   }
-  await assertQuota(scope, 'places', await placesRepository.count(scope))
+  await assertSavedPlaceQuota(scope, 1)
   return placesRepository.insert(scope, {
     ...values,
-    sortOrder: values.sortOrder ?? (await nextPlaceSortOrder(scope, values.tripId)),
+    sortOrder:
+      values.sortOrder ?? (await nextPlaceSortOrder(scope, values.tripId)),
   })
 }
 
 /** One past the highest `sort_order` on the trip. */
-async function nextPlaceSortOrder(scope: TenantScope, tripId: string): Promise<number> {
+async function nextPlaceSortOrder(
+  scope: TenantScope,
+  tripId: string,
+): Promise<number> {
   const rows = await placesRepository.findMany(scope, {
     where: eq(places.tripId, tripId),
     orderBy: [desc(places.sortOrder)],
@@ -384,7 +436,10 @@ export async function setPlaceVisited(
  * instead, which places the day's journeys in the same batch; this one would leave them where the
  * deleted stop's neighbours used to be.
  */
-export async function deletePlace(scope: TenantScope, placeId: string): Promise<void> {
+export async function deletePlace(
+  scope: TenantScope,
+  placeId: string,
+): Promise<void> {
   await requireEditablePlace(scope, placeId)
   await placesRepository.requireRemove(scope, placeId)
 }
@@ -434,14 +489,18 @@ export async function setPlaceTags(
   tagIds: ReadonlyArray<string>,
 ): Promise<Array<string>> {
   await requireEditablePlace(scope, placeId)
-  const parsed = z.array(idSchema).max(50).parse([...tagIds])
+  const parsed = z
+    .array(idSchema)
+    .max(50)
+    .parse([...tagIds])
   const known =
     parsed.length === 0
       ? []
-      : (await scope.db
-          .select({ id: tags.id })
-          .from(tags)
-          .where(tenantFilter(scope, tags, inArray(tags.id, parsed)))
+      : (
+          await scope.db
+            .select({ id: tags.id })
+            .from(tags)
+            .where(tenantFilter(scope, tags, inArray(tags.id, parsed)))
         ).map((row) => row.id)
 
   await placeTagsAccess.removeWhere(scope, eq(placeTags.placeId, placeId))
@@ -458,6 +517,8 @@ export async function listPlaceTagIds(
   scope: TenantScope,
   placeId: string,
 ): Promise<Array<string>> {
-  const rows = await placeTagsAccess.findMany(scope, { where: eq(placeTags.placeId, placeId) })
+  const rows = await placeTagsAccess.findMany(scope, {
+    where: eq(placeTags.placeId, placeId),
+  })
   return rows.map((row) => row.tagId)
 }

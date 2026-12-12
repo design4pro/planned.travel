@@ -189,6 +189,12 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Ώρα να δείτε τη λίστα αποσκευών και τις κρατήσεις.',
+  'notification.trip.deletion_due.title': {
+    one: 'Το {tripTitle} θα διαγραφεί σε {days} ημέρα',
+    other: 'Το {tripTitle} θα διαγραφεί σε {days} ημέρες',
+  },
+  'notification.trip.deletion_due.body':
+    'Βρίσκεται στο αρχείο εδώ και έναν χρόνο. Επαναφέρετέ το για να το κρατήσετε.',
   'notification.trip.copied.title': 'Το {tripTitle} είναι έτοιμο',
   'notification.trip.copied.body': {
     one: 'Πέρασε {days} ημέρα',
@@ -218,6 +224,10 @@ const messages = {
   'notification.expense.settled.body': 'Το υπόλοιπο στο {tripTitle} πληρώθηκε.',
   'notification.list.assigned.title': '{actorName} σας ανέθεσε ένα στοιχείο',
   'notification.list.assigned.body': '{title} στο {tripTitle}.',
+  'notification.list.category_assigned.title':
+    'Ο/Η {actorName} σου ζήτησε να πακετάρεις «{categoryName}»',
+  'notification.list.category_assigned.body':
+    'Στη λίστα {listName} για {tripTitle}.',
   'notification.collab.message.title': '{actorName} έγραψε στο {tripTitle}',
   'notification.collab.message.body': '«{preview}»',
   'notification.collab.poll.title': 'Άνοιξε ψηφοφορία στο {tripTitle}',
@@ -586,6 +596,15 @@ const messages = {
   'newTrip.peopleContinue': 'Συνέχεια',
   'newTrip.peopleRetry': 'Δοκίμασε ξανά',
   'newTrip.coverRetryOnly': 'Δοκίμασε ξανά το εξώφυλλο',
+  'newTrip.peopleOpen': 'Άνοιγμα της σελίδας Άτομα',
+  'newTrip.createdBodyPeople': 'Έλεγξε στη σελίδα Άτομα ποιοι προστέθηκαν.',
+  'newTrip.peopleAdding': 'Προσθήκη ατόμων · {done} από {total}',
+  'newTrip.peopleAddingOne': 'Προσθήκη ατόμων',
+  'newTrip.peopleAddingStarted': {
+    one: 'Προστίθεται {count} άτομο',
+    other: 'Προστίθενται {count} άτομα',
+  },
+  'newTrip.peopleAddingDone': 'Η προσθήκη ατόμων ολοκληρώθηκε',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Ενέργειες για {title}',

@@ -1,4 +1,5 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
+import type { ComponentProps } from 'react'
 import {
   BookOpen,
   Camera,
@@ -9,6 +10,10 @@ import {
 } from 'lucide-react'
 
 import { useLocale, useTranslate } from '#/lib/i18n'
+import {
+  JourneyShelf,
+  NewJourneyDialog as JourneyDialog,
+} from '#/components/journey'
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
 import { PageHeader } from '#/components/layout/page-header'
@@ -23,8 +28,10 @@ import { cn } from '#/lib/cn'
 import {
   loadJournalOverview,
   loadJourneyTripOptions,
+  createJourneyFn,
   loadJourneys,
 } from '../-server/library'
+import { setJourneyStatusFn } from '../-server/journal'
 import {
   daysUntil,
   formatDate,
@@ -36,7 +43,6 @@ import {
 import { JOURNEY_STATUS_TONE, TRIP_STATUS_TONE, toneFor } from '../-lib/tone'
 import { CoverArt, seedFrom } from '../-ui/cover-art'
 import { moodName } from './-lib/entry'
-import { NewJourneyDialog } from '../-ui/create-dialogs'
 import {
   CardsSkeleton,
   HeaderSkeleton,
@@ -77,6 +83,18 @@ function coverFor(id: string): JourneyCover {
       ink: 'text-ink/15',
     }
   )
+}
+
+const createJourney = (input: Parameters<typeof createJourneyFn>[0]['data']) =>
+  createJourneyFn({ data: input })
+
+const setStatus = (input: Parameters<typeof setJourneyStatusFn>[0]['data']) =>
+  setJourneyStatusFn({ data: input })
+
+function NewJourneyDialog(
+  props: Omit<ComponentProps<typeof JourneyDialog>, 'create'>,
+) {
+  return <JourneyDialog {...props} create={createJourney} />
 }
 
 /** The glyph an entry gets when the writer recorded no mood for that day. */
@@ -126,7 +144,10 @@ function JourneysPage() {
   const published = data.journeys.filter(
     (row) => row.status === 'published',
   ).length
-  const drafts = data.journeys.length - published
+  const archived = data.journeys.filter(
+    (row) => row.status === 'archived',
+  ).length
+  const drafts = data.journeys.length - published - archived
   const entries = data.journeys.reduce(
     (total, row) => total + row.entryCount,
     0,
@@ -228,23 +249,23 @@ function JourneysPage() {
             />
           </Card>
         ) : (
-          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {data.journeys.map((journey) => (
-              <li key={journey.id} className="min-w-0">
-                <JourneyTile journey={journey} />
+          <JourneyShelf
+            journeys={data.journeys}
+            setStatus={setStatus}
+            renderTile={(journey) => <JourneyTile journey={journey} />}
+            tail={
+              /* Closes the row two journals leave open, and puts the next thing
+                 to do where the eye already is. */
+              <li className="min-w-0">
+                <AddTile
+                  icon={<NotebookPen />}
+                  title="Write the next one"
+                  description="Pick a trip and turn its days into entries, with the photographs and the weather already attached."
+                  action={<NewJourneyDialog trips={tripOptions} size="md" />}
+                />
               </li>
-            ))}
-            {/* Closes the row two journals leave open, and puts the next thing
-                to do where the eye already is. */}
-            <li className="min-w-0">
-              <AddTile
-                icon={<NotebookPen />}
-                title="Write the next one"
-                description="Pick a trip and turn its days into entries, with the photographs and the weather already attached."
-                action={<NewJourneyDialog trips={tripOptions} size="md" />}
-              />
-            </li>
-          </ul>
+            }
+          />
         )}
 
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-8">
@@ -571,20 +592,20 @@ function JourneyTile({ journey }: { journey: JourneyCard }) {
               className="size-full object-cover"
             />
           )}
-          <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+          <div className="absolute start-3 top-3">
             <Badge
               tone={toneFor(JOURNEY_STATUS_TONE, journey.status)}
               size="sm"
             >
               {humaniseToken(journey.status)}
             </Badge>
-            {journey.photoCount === 0 ? null : (
-              <span className="inline-flex items-center gap-1 rounded-full bg-surface/85 px-2 py-0.5 text-caption font-semibold tabular-nums text-ink-2 backdrop-blur-sm">
-                <Camera aria-hidden className="size-3" />
-                {formatNumber(journey.photoCount, locale)}
-              </span>
-            )}
           </div>
+          {journey.photoCount === 0 ? null : (
+            <span className="absolute end-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-surface/85 px-2 py-0.5 text-caption font-semibold tabular-nums text-ink-2 backdrop-blur-sm">
+              <Camera aria-hidden className="size-3" />
+              {formatNumber(journey.photoCount, locale)}
+            </span>
+          )}
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col gap-2 p-5">

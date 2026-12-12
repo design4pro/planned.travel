@@ -230,19 +230,37 @@ describes what `security.tsx` does today and makes no security or compliance cla
 Features whose specs are merged but not built are not written about. Each is one follow-up paragraph plus its keys, owned by this spec, so
 no other stage's spec or file list is touched and the help content has one owner (`docs/SPEC.md` §8).
 
-| Feature                               | Plan stage / spec                                                  | Article                     | Anchor (new heading or existing)        |
-| ------------------------------------- | ------------------------------------------------------------------ | --------------------------- | --------------------------------------- |
-| Passkeys                              | 09-S1, `2026-10-11-a-passkey-you-can-add-name-and-take-away.md`    | `your-account-and-security` | `signing-in-and-security`               |
-| Turning on two-factor from settings   | 09-S2, `2026-10-11-turn-on-two-factor-from-settings.md`            | `your-account-and-security` | `signing-in-and-security`               |
-| Password, email, photo and leaving    | 09-S3 (no spec yet)                                                | `your-account-and-security` | `your-profile`                          |
-| Installing the app                    | 09-S4, `2026-10-11-installable-and-honest-about-what-it-caches.md` | `getting-started`           | `finding-your-way-around`               |
-| Choosing a language before signing in | 09-S5, `2026-10-11-choose-a-language-before-you-sign-in.md`        | `your-account-and-security` | `language-appearance-and-notifications` |
-| The trip invite link                  | 07-S10, `2026-10-08-the-trip-invite-link.md`                       | `sharing-a-trip`            | `trip-members-and-their-roles`          |
-| Keeping a list as a template          | `2026-10-04-keep-a-list-as-a-template.md`                          | `packing-lists`             | `packs-and-to-dos`                      |
-| Packing groups as records             | `2026-10-04-packing-groups-become-records.md`                      | `packing-lists`             | `packs-and-to-dos`                      |
-| Showing where the money went          | `2026-10-04-show-where-the-money-went.md`                          | `money-and-who-owes-what`   | `recording-an-expense`                  |
-| Switching collaboration sections      | `2026-10-05-switch-collaboration-sections-per-trip.md`             | `sharing-a-trip`            | `who-can-see-a-trip`                    |
-| The whole-trip conversation composer  | `2026-10-05-the-whole-trip-conversation.md`                        | `keyboard-shortcuts`        | `writing-in-a-conversation`             |
+| Feature                                          | Article                      | Anchor                                  | State at #1627           | Follow-up |
+| ------------------------------------------------ | ---------------------------- | --------------------------------------- | ------------------------ | --------- |
+| Passkeys                                         | `your-account-and-security`  | `signing-in-and-security`               | merged                   | #2113     |
+| Turning on two-factor from settings              | `your-account-and-security`  | `signing-in-and-security`               | merged                   | #2114     |
+| Password, email, photo and leaving               | `your-account-and-security`  | `your-profile`                          | not merged               | #2115     |
+| Installing the app                               | `getting-started`            | `finding-your-way-around`               | not merged               | #2116     |
+| Choosing a language before signing in            | `your-account-and-security`  | `language-appearance-and-notifications` | merged                   | #2117     |
+| The trip invite link                             | `sharing-a-trip`             | `trip-members-and-their-roles`          | merged                   | #2118     |
+| Keeping a list as a template                     | `packing-lists`              | `packs-and-to-dos`                      | merged                   | #2119     |
+| Packing groups as records                        | `packing-lists`              | `packs-and-to-dos`                      | merged in part           | #2120     |
+| Showing where the money went                     | `money-and-who-owes-what`    | `recording-an-expense`                  | merged                   | #2121     |
+| Switching collaboration sections                 | `sharing-a-trip`             | `who-can-see-a-trip`                    | merged                   | #2122     |
+| The whole-trip conversation composer             | `keyboard-shortcuts`         | `writing-in-a-conversation`             | merged                   | #2123     |
+| Carrying a paid plan across workspaces           | `plans-and-billing`          | `reading-your-plan-and-its-limits`      | not merged               | #2124     |
+| Deleting a workspace you own                     | `your-account-and-security`  | `your-workspace`                        | merged                   | #2125     |
+| Release history in settings                      | `your-account-and-security`  | `your-workspace`                        | merged                   | #2126     |
+| Place categories in workspace settings           | `your-account-and-security`  | `your-workspace`                        | merged                   | #2127     |
+| Two-factor hardening                             | `your-account-and-security`  | `signing-in-and-security`               | merged in part           | #2128     |
+| Undoing a planner change                         | `planning-a-trip-day-by-day` | `moving-things-between-days`            | not merged               | #2129     |
+| Editable planner place photos                    | `planning-a-trip-day-by-day` | `adding-a-place`                        | merged in part           | #2130     |
+| Editable saved day routes                        | `planning-a-trip-day-by-day` | `days-and-stops`                        | merged                   | #2131     |
+| Dropping a pin to make a place                   | `planning-a-trip-day-by-day` | `adding-a-place`                        | merged                   | #2132     |
+| The trip calendar file and feed                  | `planning-a-trip-day-by-day` | `days-and-stops`                        | merged                   | #2133     |
+| Importing a booking confirmation                 | `planning-a-trip-day-by-day` | `reservations-and-transport-in-the-day` | merged                   | #2134     |
+| The dashboard currency converter                 | `money-and-who-owes-what`    | `currencies`                            | merged                   | #2135     |
+| A role change reaching open screens              | `sharing-a-trip`             | `trip-members-and-their-roles`          | not merged               | #2136     |
+| The people picker and new-trip dialog follow-ups | `getting-started`            | `starting-a-trip`                       | merged in part           | #2137     |
+| Bounded recorded weather                         | `planning-a-trip-day-by-day` | `days-and-stops`                        | not merged               | #2138     |
+| Discount (promotion) codes                       | `plans-and-billing`          | `changing-plan`                         | merged, written in #1627 | none      |
+
+Rebuilt by #1627 from every spec at `ready` or `in-progress`; each row has a follow-up issue titled `09-S6 follow-up: handbook paragraph for <feature>`. Its state is the one found in the code at #1627's base. Rows already merged are tracked rather than written in #1627, which writes the last article only.
 
 The table is the list known when this spec was written. Ticket 8 **rebuilds it** from every spec under `.ai/specs/` at `ready` or
 `in-progress` whose design changes what one of the eight articles describes (grep the specs for the screens and terms of each article),

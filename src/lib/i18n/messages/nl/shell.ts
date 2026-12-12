@@ -196,6 +196,12 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Tijd om de paklijst en de boekingen na te lopen.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} wordt over {days} dag verwijderd',
+    other: '{tripTitle} wordt over {days} dagen verwijderd',
+  },
+  'notification.trip.deletion_due.body':
+    'De reis staat al een jaar in het archief. Zet hem terug om hem te bewaren.',
   'notification.trip.copied.title': '{tripTitle} is klaar',
   'notification.trip.copied.body': {
     one: 'Meegekomen: {days} dag',
@@ -226,6 +232,9 @@ const messages = {
     'Het openstaande bedrag op {tripTitle} is betaald.',
   'notification.list.assigned.title': '{actorName} heeft jou een taak gegeven',
   'notification.list.assigned.body': '{title} op {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} vraagt je om {categoryName} in te pakken',
+  'notification.list.category_assigned.body': 'In {listName} voor {tripTitle}.',
   'notification.collab.message.title':
     '{actorName} schreef iets bij {tripTitle}',
   /**
@@ -604,6 +613,16 @@ const messages = {
   'newTrip.peopleContinue': 'Verder',
   'newTrip.peopleRetry': 'Opnieuw proberen',
   'newTrip.coverRetryOnly': 'Omslag opnieuw proberen',
+  'newTrip.peopleOpen': 'Personen openen',
+  'newTrip.createdBodyPeople':
+    'Controleer op het scherm Personen wie is toegevoegd.',
+  'newTrip.peopleAdding': 'Personen toevoegen · {done} van {total}',
+  'newTrip.peopleAddingOne': 'Personen toevoegen',
+  'newTrip.peopleAddingStarted': {
+    one: '{count} persoon toevoegen',
+    other: '{count} personen toevoegen',
+  },
+  'newTrip.peopleAddingDone': 'Klaar met personen toevoegen',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Acties voor {title}',

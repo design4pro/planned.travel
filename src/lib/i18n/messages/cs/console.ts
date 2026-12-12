@@ -554,6 +554,30 @@ const messages = {
   'providers.edit.critical': 'Alarm při (%)',
   'providers.edit.thresholds.hint':
     'Kde ukazatel zežloutne a zčervená. Varování nesmí být nad alarmem.',
+
+  'nav.workspaces': 'Pracovní prostory bez členů',
+  'nav.workspaces.description': 'Nikdo v nich nezůstal',
+  'workspaces.title': 'Pracovní prostory bez členů',
+  'workspaces.description':
+    'Pracovní prostory, do kterých nikdo nepatří; zůstaly po smazaných účtech. Jejich cesty a soubory jsou stále uložené.',
+  'workspaces.error.title': 'Pracovní prostory se nepodařilo načíst',
+  'workspaces.empty.title': 'Žádné pracovní prostory bez členů',
+  'workspaces.empty.body': 'Každý pracovní prostor má alespoň jednoho člena.',
+  'workspaces.created': 'Vytvořeno {date}',
+  'workspaces.subscription.none': 'Bez předplatného',
+  'workspaces.more': 'Zobrazit další',
+  'workspaces.delete': 'Smazat',
+  'workspaces.delete.label': 'Smazat pracovní prostor {id}',
+  'workspaces.delete.title': 'Trvale smazat tento pracovní prostor?',
+  'workspaces.delete.body':
+    'Tím se trvale smaže pracovní prostor {id} včetně jeho cest a souborů. Nelze to vrátit zpět a nic se předem neexportuje.',
+  'workspaces.delete.confirm': 'Trvale smazat',
+  'workspaces.delete.id': 'Pro potvrzení napište ID pracovního prostoru',
+  'workspaces.delete.ref': 'Označení požadavku',
+  'workspaces.delete.ref.hint':
+    'Číslo tiketu nebo podobný údaj, nejvýše 280 znaků. Žádná jména, e-mailové adresy ani jiné osobní údaje.',
+  'workspaces.delete.started':
+    'Mazání bylo zahájeno. Po dokončení pracovní prostor ze seznamu zmizí.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

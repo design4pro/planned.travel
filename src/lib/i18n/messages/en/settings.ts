@@ -970,6 +970,433 @@ const messages = {
   'taxonomy.colourInvalid': 'Enter a hex color, such as #3b82f6.',
   'taxonomy.categoryRemoved':
     'This category was removed. Choose another category or leave the place uncategorized.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Handbook',
+  'help.eyebrow': 'Handbook',
+  'help.title': 'Using planned.travel',
+  'help.description': 'How the screens fit together, in plain words.',
+  'help.search.label': 'Find an article by title',
+  'help.search.placeholder': 'Search by title',
+  'help.search.count': {
+    one: '{count} article',
+    other: '{count} articles',
+  },
+  'help.search.clear': 'Clear search',
+  'help.empty.title': 'Nothing matches that',
+  'help.empty.body':
+    'Try a shorter word, or clear the search to see every article.',
+  'help.contents': 'Contents',
+  'help.contents.label': 'Handbook contents',
+  'help.next': 'Next: {title}',
+  'help.anchor.copy': 'Copy link to {section}',
+  'help.anchor.copied': 'Link copied',
+  'help.anchor.failed':
+    'The link could not be copied. The address bar now points at this section.',
+  'help.notFound.title': 'That article does not exist',
+  'help.notFound.body':
+    'The link may be old or mistyped. The handbook has the current list.',
+  'help.notFound.back': 'Back to the handbook',
+  'help.error': 'The handbook did not load',
+  'help.article.getting-started.title': 'Getting started',
+  'help.article.getting-started.summary':
+    'Your workspace, your first trip and where everything is.',
+  'help.article.getting-started.intro':
+    'planned.travel keeps a trip in one place: the days, the reservations, the packing and the money.',
+  'help.article.getting-started.workspace.heading':
+    'Your workspace and your trips',
+  'help.article.getting-started.workspace.body':
+    'Everything you plan lives in a workspace, and each trip belongs to exactly one. A new trip is private to its members until its visibility is changed.',
+  'help.article.getting-started.workspace.switch':
+    'You work in one workspace at a time. The account menu lists the ones you belong to, so you can switch between them or create another.',
+  'help.article.getting-started.trip.heading': 'Starting a trip',
+  'help.article.getting-started.trip.open.title': 'Open your trips',
+  'help.article.getting-started.trip.open.detail':
+    'Choose My trips in the navigation, then All trips. If you have no trips yet, the first screen offers to start one.',
+  'help.article.getting-started.trip.new.title': 'Choose New trip',
+  'help.article.getting-started.trip.new.detail':
+    'Give the trip a name. That is all it needs: the destination, dates and budget currency can wait.',
+  'help.article.getting-started.trip.create.title': 'Create the trip',
+  'help.article.getting-started.trip.create.detail':
+    'Choose Create trip. If you entered dates, they build its day-by-day plan.',
+  'help.article.getting-started.trip.undated.title': 'No dates yet?',
+  'help.article.getting-started.trip.undated.body':
+    'A trip without dates still has numbered days, so you can start planning before you book anything.',
+  'help.article.getting-started.around.heading': 'Finding your way around',
+  'help.article.getting-started.around.body':
+    'Four sections are always in the navigation, along the top of a wide screen and along the foot of a phone:',
+  'help.article.getting-started.around.trips':
+    'My trips: what is coming up and every trip you are planning.',
+  'help.article.getting-started.around.vacay':
+    'Vacay: the days you are away, set against everyone else’s.',
+  'help.article.getting-started.around.atlas':
+    'Atlas: a map of the countries you have been to.',
+  'help.article.getting-started.around.journey':
+    'Journey: a travel journal made from your trips.',
+  'help.article.getting-started.around.tabs':
+    'Inside a trip, the tabs are Plan, Transports, Book, Lists, Costs, Files and Collab.',
+  'help.article.getting-started.around.menu':
+    'The account menu, behind your picture, holds Settings, Plan and billing, and this handbook.',
+  'help.article.getting-started.next.heading': 'Where to go next',
+  'help.article.getting-started.next.trips.label': 'Your trips',
+  'help.article.getting-started.next.trips.description':
+    'See every trip, or start a new one.',
+  'help.article.getting-started.next.settings.label': 'Settings',
+  'help.article.getting-started.next.settings.description':
+    'Your profile, language, appearance and notifications.',
+  'help.article.planning-a-trip-day-by-day.title': 'Planning a trip day by day',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Add places, give them a day, and keep notes and journeys alongside them.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'The Plan tab of a trip lays it out one day at a time, next to a map and a panel of the places you have collected.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Days and stops',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Each day holds one list in the order you will follow it: stops, notes and journeys. A stop is a place you have put on a day.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'A place without a day waits in the Places panel until you give it one.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Who can change the plan',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'The trip’s owner and editors can change it. Everyone else can read it, and an archived trip is read-only.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Adding a place',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Choose Add a place',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'It opens a form for the new place.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Name it',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'A name is enough to start. You can set its position later.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Pick a day, or leave it unplanned',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'With a day it becomes a stop there. Without one it stays in the Places panel.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'To start from the map instead, open the menu beside Add a place, choose Place it on the map and pick the spot.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Moving things between days',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Drag a stop or a note by its handle to reorder it or to move it to another day. A stop’s menu also offers Move to day and Back to unplanned.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'A place can appear only once on a day, and a note always belongs to a day.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'With a reorder handle focused: pick the item up, move it with the arrow keys, then press again to drop it. Escape puts it back.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Stops with a time',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'If a new position contradicts the time on an item, you are asked first. Moving it clears the time.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Notes',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Choose Add a note on a day for anything that is not a place, such as a reminder to collect tickets.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'The note’s one line is what the day shows. You can add longer details, a time and an icon.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Reservations and transport in the day',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Select a day to see its stays, notes and reservations together. You can add a stay from there.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Journeys you add on the Transports tab appear on the days they happen. A journey’s day comes from its dates, so change those on that tab.',
+  'help.article.getting-started.next.planning.label':
+    'Planning a trip day by day',
+  'help.article.getting-started.next.planning.description':
+    'Add places, order your days and keep notes.',
+  'help.article.money-and-who-owes-what.title': 'Money and who owes what',
+  'help.article.money-and-who-owes-what.summary':
+    'Record what a trip costs, split it, and see who owes whom.',
+  'help.article.money-and-who-owes-what.intro':
+    'Open a trip and choose Costs. The trip’s expenses are listed there, with what each person owes and is owed.',
+  'help.article.money-and-who-owes-what.expense.heading':
+    'Recording an expense',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Choose Add expense',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'The button is at the top of the Costs tab.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Say what it was for',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Give it a name and an amount. You can also set the category and the date, and add a note.',
+  'help.article.money-and-who-owes-what.expense.payer.title': 'Choose who paid',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Paid by starts at Nobody yet. Pick the person who paid, so that the others owe them, then choose Add expense.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'You can edit or delete an expense from its row. Deleting one cannot be undone.',
+  'help.article.money-and-who-owes-what.split.heading': 'Splitting it',
+  'help.article.money-and-who-owes-what.split.body':
+    'A new expense is split equally between everyone on the trip. Untick anyone it does not concern, or choose another way to divide it.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Equally: everyone included pays the same.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Exact: you type what each person owes, and the amounts must add up to the total.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Shares: you weight the split, for example 2 shares for a couple and 1 for everyone else.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Percent: you give each person a percentage, and the percentages must add up to 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Currencies',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Every trip has a budget currency, chosen when the trip is made. Totals and balances are in that currency.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'If you paid in another currency, choose it on the expense and enter what it came to in the budget currency on your statement. Both amounts are kept, and the rate between them does not move when exchange rates do. If the trip already has a rate for that currency, the form suggests an amount that you can change.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Display currency adds a second, approximate figure in a currency you choose, just for you. A figure with no recorded rate is marked Not converted.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Changing the budget currency',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Only the trip’s owner can do it, from the Costs tab. The owner confirms one exchange rate, and the totals and balances are converted at it.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Settling up',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Settle up suggests who should pay whom so that everyone is square. Balances shows where each person stands.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'When someone has paid, choose Settle next to the suggestion, check the details and record the payment. For any other payment, choose Add payment.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'A payment cannot be edited. If one is wrong, delete it and record it again.',
+  'help.article.money-and-who-owes-what.settle.money.title': 'No money moves',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Recording a payment only updates the balances. You send the money yourself, for example by bank transfer or in cash.',
+  'help.article.money-and-who-owes-what.roles.heading': 'Who can change costs',
+  'help.article.money-and-who-owes-what.roles.write':
+    'The trip’s owners and editors can add, edit and delete expenses and record payments.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Viewers, and workspace members who can see the trip without being on it, can read the costs but not change them. On an archived trip nobody can change them until it is restored.',
+  'help.article.getting-started.next.money.label': 'Money and who owes what',
+  'help.article.getting-started.next.money.description':
+    'Record costs, split them and settle up.',
+  'help.article.packing-lists.title': 'Packing lists',
+  'help.article.packing-lists.summary':
+    'Make packing lists and to-dos, tick things off and copy a trip.',
+  'help.article.packing-lists.intro':
+    'Open a trip and choose Lists. The trip’s packing lists and to-dos are there.',
+  'help.article.packing-lists.packs.heading': 'Packs and to-dos',
+  'help.article.packing-lists.packs.add.title': 'Choose New list',
+  'help.article.packing-lists.packs.add.detail':
+    'The button is at the top of the Lists tab.',
+  'help.article.packing-lists.packs.shape.title': 'Say what the list is for',
+  'help.article.packing-lists.packs.shape.detail':
+    'Name it and pick its kind: Packing, To-do, Shopping or Documents. A packing list is also called a pack. Under Belongs to, keep Everyone on the trip or pick one person.',
+  'help.article.packing-lists.packs.items.title': 'Add what goes on it',
+  'help.article.packing-lists.packs.items.detail':
+    'Type an item in the field under the list and press Enter. The button beside the field opens the full form, where you can set a weight, a group or an owner.',
+  'help.article.packing-lists.packs.groups':
+    'Choose Add a group to put items under headings such as Clothing. An empty packing list also offers Add the starter set, with common things to start from.',
+  'help.article.packing-lists.packs.templates':
+    'To use a list again, choose Save as template in its menu. Everyone in your workspace can see the template, and From a template adds a new list from it to a trip.',
+  'help.article.packing-lists.packs.roles.title': 'Who can change lists',
+  'help.article.packing-lists.packs.roles.body':
+    'The trip’s owner and editors can change lists. Others who can see the trip can read them. On an archived trip nobody can change them until it is restored.',
+  'help.article.packing-lists.ticking.heading': 'Ticking things off',
+  'help.article.packing-lists.ticking.body':
+    'Tick the box beside an item when it is packed or done. Everyone who opens the list sees the same tick, and the progress bar moves with it.',
+  'help.article.packing-lists.ticking.filters':
+    'Still to do and Done filter the items by their tick. Shared shows the lists for everyone on the trip, and Mine shows the ones that belong to you.',
+  'help.article.packing-lists.ticking.all':
+    'A list’s menu has Tick everything, Untick everything and Reset for the next trip, which keeps the items and removes their ticks.',
+  'help.article.packing-lists.copy.heading': 'Copying a trip',
+  'help.article.packing-lists.copy.body':
+    'On My trips, open a trip’s menu and choose Copy. Name the copy, set its dates or choose Copy without dates, then choose Copy trip. Anyone who can see a trip can copy it, and the copy is theirs.',
+  'help.article.packing-lists.copy.carries':
+    'Days, places, notes and lists come across, except to-do lists. A copied list arrives with nothing ticked and nobody assigned.',
+  'help.article.packing-lists.copy.stays.title': 'What stays behind',
+  'help.article.packing-lists.copy.stays.body':
+    'Reservations, transport, stays, expenses, files and the people on the trip are not copied.',
+  'help.article.getting-started.next.packing.label': 'Packing lists',
+  'help.article.getting-started.next.packing.description':
+    'Pack, tick things off and copy a trip.',
+  'help.article.sharing-a-trip.title': 'Sharing a trip',
+  'help.article.sharing-a-trip.summary':
+    'Add people to a trip, choose what they can do and decide who can see it.',
+  'help.article.sharing-a-trip.intro':
+    'Share, at the top of a trip, opens the People screen. It shows who is on the trip and who can find it.',
+  'help.article.sharing-a-trip.members.heading': 'Trip members and their roles',
+  'help.article.sharing-a-trip.members.body':
+    'A trip member is a person with an account who is on the trip. Each member has one role.',
+  'help.article.sharing-a-trip.members.owner':
+    'Owner: does everything an editor does, and also changes the trip’s details, archives or deletes it, and manages its people.',
+  'help.article.sharing-a-trip.members.editor':
+    'Editor: changes the plan and the costs, and takes part in the trip’s conversation, notes and polls.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Viewer: reads the trip, including its costs and conversation, but changes nothing.',
+  'help.article.sharing-a-trip.members.add':
+    'To add someone, an owner goes to Add somebody, finds a person in the workspace, chooses a role under They join as, then chooses Add to trip.',
+  'help.article.sharing-a-trip.members.change':
+    'An owner can change a member’s role or remove them from the list. A trip can have several owners.',
+  'help.article.sharing-a-trip.members.link':
+    'An owner can also create an Invite link. People in the workspace who open it can join as viewers or editors, never as owners. Replacing the link or switching it off stops copies already sent from working.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Someone outside the workspace',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Only people in your workspace can become trip members. An owner or admin of the workspace invites someone new in Settings first.',
+  'help.article.sharing-a-trip.guests.heading': 'Guests',
+  'help.article.sharing-a-trip.guests.body':
+    'A guest is someone travelling with you who has no account. A guest is only a name: they cannot sign in and get no notifications.',
+  'help.article.sharing-a-trip.guests.add':
+    'To add one, an owner types a name under Travelling with you, then chooses Add a guest. Two guests on a trip cannot share a name, and a trip holds up to 50 guests.',
+  'help.article.sharing-a-trip.guests.manage':
+    'An owner can rename or remove a guest. If the person later joins the trip as a member, an owner can merge the guest into that member. This cannot be undone.',
+  'help.article.sharing-a-trip.visibility.heading': 'Who can see a trip',
+  'help.article.sharing-a-trip.visibility.private':
+    'A new trip is private: only its members can see it.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Under Who can find this trip, an owner can turn on Visible to everyone in the workspace. Everyone there can then open and read the trip, but only its owners and editors can change the plan.',
+  'help.article.sharing-a-trip.leaving.heading': 'Leaving a trip',
+  'help.article.sharing-a-trip.leaving.body':
+    'Any member can leave: on the People screen, choose Leave this trip beside your name and confirm.',
+  'help.article.sharing-a-trip.leaving.private':
+    'What you added stays on the trip. You can no longer open a private trip unless you are added again. If the trip is visible to the workspace, you can still read it.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Leaving does not erase your part in the costs: your shares are kept, and money not yet settled stays in the balances.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'The last owner',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'A trip always keeps at least one owner. If you are the only one, make someone else an owner before you leave.',
+  'help.article.getting-started.next.sharing.label': 'Sharing a trip',
+  'help.article.getting-started.next.sharing.description':
+    'Add people, give them roles and choose who can see a trip.',
+  'help.article.your-account-and-security.title': 'Your account and security',
+  'help.article.your-account-and-security.summary':
+    'Your profile, how the product looks and what it tells you, signing in and your workspace.',
+  'help.article.your-account-and-security.intro':
+    'Settings, in the account menu, holds the options for your account and your workspace.',
+  'help.article.your-account-and-security.profile.heading': 'Your profile',
+  'help.article.your-account-and-security.profile.body':
+    'Profile shows your name, your email address and your role in the workspace. Your name and email come from the account you sign in with.',
+  'help.article.your-account-and-security.profile.regional':
+    'Under Dates, money and units you can choose your own time zone, currency, date format, first day of the week and distance unit. Each one left on the workspace default follows the workspace. Choose Save changes to keep your choices.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Language, appearance and notifications',
+  'help.article.your-account-and-security.preferences.language':
+    'In Language, pick the language you read the product in. Your choice applies to you alone, on every device you sign in from. Follow the workspace takes you back to the workspace’s language.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'In Appearance you can:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Choose the Light, Dark or System theme. System follows your device.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Turn on Wide layout to use the full width of the app. This is saved in this browser only.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Turn on Reduce motion to tone down animations.',
+  'help.article.your-account-and-security.preferences.map':
+    'Pick a Map style for the planner and the atlas.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Turn on Hide confirmation codes until I ask to keep confirmation codes on reservations and transports masked until you click or tap one.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'In Notifications, each kind of event has its own switches, including In app and Email. They apply to you alone: turning one off changes what you are told, not what happens.',
+  'help.article.your-account-and-security.security.heading':
+    'Signing in and security',
+  'help.article.your-account-and-security.security.body':
+    'Security shows whether your email address is verified and how you sign in.',
+  'help.article.your-account-and-security.security.password':
+    'To set a new password, choose Change password, then Request a new link. You are sent a link by email that works once and expires after an hour.',
+  'help.article.your-account-and-security.security.two-factor':
+    'Two-factor authentication asks for a code from an authenticator app when you sign in with your email and password. Choose Turn on, confirm your password, add the setup key to the app and enter the code it shows.',
+  'help.article.your-account-and-security.security.passkeys':
+    'Manage passkeys is where you add, rename and remove passkeys, which let you sign in with your fingerprint, your face or a security key.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Keep your backup codes',
+  'help.article.your-account-and-security.security.backup.body':
+    'When you turn on two-factor you are given backup codes, and they are shown only then. Each one works once if you cannot use your authenticator app.',
+  'help.article.your-account-and-security.security.sessions':
+    'Sign out ends the session in the browser you are using, and other devices stay signed in. To end those, choose Sign out other devices where it is offered.',
+  'help.article.your-account-and-security.workspace.heading': 'Your workspace',
+  'help.article.your-account-and-security.workspace.body':
+    'A workspace holds its own trips, places and people. If you belong to more than one, switch between them in the account menu.',
+  'help.article.your-account-and-security.workspace.settings':
+    'Workspace, in Settings, shows the members and their roles, the seats used and the invitations still waiting. Under Shared defaults, an owner or admin of the workspace sets the currency, language, time zone, date format, first day of the week and distance unit that members start with.',
+  'help.article.your-account-and-security.workspace.invite':
+    'To invite someone, an owner or admin opens Admin in the account menu, then Members.',
+  'help.article.your-account-and-security.workspace.leave':
+    'To leave, choose Leave workspace beside your name in the list of members and confirm. You lose access to the workspace. Your account stays, and so do the workspace’s trips and cost records.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'The last owner',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'A workspace always keeps at least one owner. If you are the only one, you cannot leave it.',
+  'help.article.getting-started.next.account.label':
+    'Your account and security',
+  'help.article.getting-started.next.account.description':
+    'Set your language and theme, manage how you sign in and see your workspace.',
+  'help.article.keyboard-shortcuts.title': 'Keyboard shortcuts',
+  'help.article.keyboard-shortcuts.summary':
+    'The keys that work when you write in a conversation, move things in the planner, and use the map and its lists.',
+  'help.article.keyboard-shortcuts.intro':
+    'These are all the keyboard shortcuts the product has. None of them works everywhere: each applies only where it is described.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Writing in a conversation',
+  'help.article.keyboard-shortcuts.conv.body':
+    'In the message box of a conversation, on a device with a mouse or trackpad:',
+  'help.article.keyboard-shortcuts.conv.send': 'Sends the message.',
+  'help.article.keyboard-shortcuts.conv.line': 'Adds a new line.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Cancels while you are editing a message or replying to one.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'On a touchscreen, Enter adds a line. Use the send button to send.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Moving things in the planner',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Every stop, note and transport on a day has a reorder handle. With a handle focused:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Picks up the item and, while it is held, drops it on the day it is over. Enter does the same.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Moves the held item up and down the itinerary and across days.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Puts the held item back where it was.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'When nothing is held, first stops placing a pin on the map, then clears the selection.',
+  'help.article.keyboard-shortcuts.map.heading': 'The map and its lists',
+  'help.article.keyboard-shortcuts.map.list':
+    'In the atlas, the list of countries is a single stop for Tab. With a country in the list focused:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Moves up and down the list, one country at a time.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Moves five countries up. Page Down moves five down.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Goes to the first country. End goes to the last.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Typing the start of a country’s name jumps to it.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'The category filter above a map and the map’s controls are toolbars. With a button in one focused:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Moves between the buttons: along the filter, or up and down the controls.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Goes to the first button. End goes to the last.',
+  'help.article.getting-started.next.shortcuts.label': 'Keyboard shortcuts',
+  'help.article.getting-started.next.shortcuts.description':
+    'See which keys write, move and browse for you.',
+  'help.article.plans-and-billing.title': 'Plans and billing',
+  'help.article.plans-and-billing.summary':
+    'Read your workspace’s plan and limits, change plan, and manage payment.',
+  'help.article.plans-and-billing.intro':
+    'A plan belongs to a workspace, not to a person. Everything here is on the Billing screen in Settings.',
+  'help.article.plans-and-billing.read.heading':
+    'Reading your plan and its limits',
+  'help.article.plans-and-billing.read.body':
+    'The top of the screen names the current plan and says whether it renews or ends. Usage below it shows how much of each limit the workspace has used: members, trips, storage and places.',
+  'help.article.plans-and-billing.read.live':
+    'Usage is counted live and follows the plan in force right now. A meter says when its limit is used up, and when the plan has no limit.',
+  'help.article.plans-and-billing.read.role.title':
+    'Only owners and admins can change anything',
+  'help.article.plans-and-billing.read.role.body':
+    'If you are a member of the workspace, you can read the Billing screen but not change it.',
+  'help.article.plans-and-billing.change.heading': 'Changing plan',
+  'help.article.plans-and-billing.change.interval.title':
+    'Choose monthly or yearly',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Use the Billing interval switch above the plans.',
+  'help.article.plans-and-billing.change.members.title': 'Set the members',
+  'help.article.plans-and-billing.change.members.detail':
+    'On a plan that bills by member, pick the number of members first. It cannot be fewer than the people already in the workspace.',
+  'help.article.plans-and-billing.change.choose.title': 'Choose the plan',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Press the button on the plan you want. Depending on the change, you go to Polar to pay, or the change is applied and you come back here.',
+  'help.article.plans-and-billing.change.confirm':
+    'The screen then confirms the new plan, or says the change is scheduled and gives the date it takes effect. If it is still waiting, use Refresh.',
+  'help.article.plans-and-billing.change.code':
+    'Have a promotion code? Open “Have a promotion code?” above the plans and enter it. It applies from your next renewal.',
+  'help.article.plans-and-billing.pay.heading': 'Managing payment',
+  'help.article.plans-and-billing.pay.body':
+    'Manage billing opens the billing portal of Polar, our payment provider. Your card, billing address and receipts are managed there, and so is cancelling.',
+  'help.article.plans-and-billing.pay.none':
+    'Until a workspace has chosen a paid plan it has no billing profile, and Manage billing is switched off. Choosing a paid plan creates one.',
+  'help.article.plans-and-billing.pay.orders':
+    'Orders, further down the screen, lists the workspace’s orders, newest first.',
+  'help.article.plans-and-billing.pay.failed':
+    'If the last payment did not go through, the plan block at the top says so. Update your card in the portal.',
+  'help.article.getting-started.next.billing.label': 'Plans and billing',
+  'help.article.getting-started.next.billing.description':
+    'Read your plan and its limits, change plan and manage payment.',
 } as const satisfies NamespaceMessages
 
 export default messages

@@ -504,6 +504,29 @@ const messages = {
   'providers.edit.critical': '嚴重門檻（%）',
   'providers.edit.thresholds.hint':
     '進度條轉黃與轉紅的位置。警告不能高於嚴重。',
+
+  'nav.workspaces': '沒有成員的工作區',
+  'nav.workspaces.description': '裡面已經沒有任何人',
+  'workspaces.title': '沒有成員的工作區',
+  'workspaces.description':
+    '沒有任何成員的工作區，是帳號刪除後遺留下來的。其中的行程和檔案仍在儲存中。',
+  'workspaces.error.title': '無法載入工作區',
+  'workspaces.empty.title': '沒有無成員的工作區',
+  'workspaces.empty.body': '每個工作區都至少有一位成員。',
+  'workspaces.created': '建立於 {date}',
+  'workspaces.subscription.none': '無訂閱',
+  'workspaces.more': '顯示更多',
+  'workspaces.delete': '刪除',
+  'workspaces.delete.label': '刪除工作區 {id}',
+  'workspaces.delete.title': '要永久刪除此工作區嗎？',
+  'workspaces.delete.body':
+    '這會永久刪除工作區 {id} 及其行程和檔案。此操作無法復原，刪除前也不會匯出任何內容。',
+  'workspaces.delete.confirm': '永久刪除',
+  'workspaces.delete.id': '輸入工作區 ID 以確認',
+  'workspaces.delete.ref': '請求編號',
+  'workspaces.delete.ref.hint':
+    '工單號碼或類似編號，最多 280 個字元。請勿填寫姓名、電子郵件地址或其他個人資料。',
+  'workspaces.delete.started': '已開始刪除。完成後此工作區會從清單中移除。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

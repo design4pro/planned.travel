@@ -205,6 +205,14 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Пора проверить список вещей и брони.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} будет удалена через {days} день',
+    few: '{tripTitle} будет удалена через {days} дня',
+    many: '{tripTitle} будет удалена через {days} дней',
+    other: '{tripTitle} будет удалена через {days} дня',
+  },
+  'notification.trip.deletion_due.body':
+    'Она в архиве уже год. Восстановите её, чтобы сохранить.',
   'notification.trip.copied.title': '{tripTitle} готова',
   'notification.trip.copied.body': {
     one: 'Перенесён {days} день',
@@ -239,6 +247,10 @@ const messages = {
   'notification.expense.settled.body': 'Баланс в поездке {tripTitle} закрыт.',
   'notification.list.assigned.title': 'Задача от {actorName}',
   'notification.list.assigned.body': '{title} в поездке {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} просит вас собрать «{categoryName}»',
+  'notification.list.category_assigned.body':
+    'В списке {listName} для {tripTitle}.',
   'notification.collab.message.title':
     'Новое сообщение от {actorName} в {tripTitle}',
   'notification.collab.message.body': '«{preview}»',
@@ -643,7 +655,18 @@ const messages = {
     'Не удалось подтвердить добавление: {name}. Проверьте на экране «Участники», добавлен ли человек.',
   'newTrip.peopleContinue': 'Продолжить',
   'newTrip.peopleRetry': 'Повторить',
-  'newTrip.coverRetryOnly': 'Повторить с обложкой',
+  'newTrip.coverRetryOnly': 'Повторить только обложку',
+  'newTrip.peopleOpen': 'Открыть «Участники»',
+  'newTrip.createdBodyPeople': 'Проверьте на экране «Участники», кто добавлен.',
+  'newTrip.peopleAdding': 'Добавление участников · {done} из {total}',
+  'newTrip.peopleAddingOne': 'Добавление участников',
+  'newTrip.peopleAddingStarted': {
+    one: 'Добавляется {count} участник',
+    few: 'Добавляются {count} участника',
+    many: 'Добавляется {count} участников',
+    other: 'Добавляется {count} участника',
+  },
+  'newTrip.peopleAddingDone': 'Добавление участников завершено',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Действия для «{title}»',

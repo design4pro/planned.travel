@@ -34,6 +34,7 @@ const harness = vi.hoisted(() => {
       .mockResolvedValue({ listed: 0, deleted: 0, drained: true }),
     objectPrune: vi.fn().mockResolvedValue(undefined),
     sweep: vi.fn(),
+    archiveSweep: vi.fn(),
     securitySweep: vi.fn(),
     deletionPrune: vi.fn().mockResolvedValue(0),
     deletionRecover: vi.fn().mockResolvedValue([]),
@@ -68,6 +69,9 @@ vi.mock('../audit/retention', () => ({
 }))
 
 vi.mock('../queue/reminders', () => ({ sweepReminders: harness.sweep }))
+vi.mock('../queue/trip-retention', () => ({
+  sweepArchivedTrips: harness.archiveSweep,
+}))
 vi.mock('../community/expiry', () => ({
   sweepGalleryPreviews: harness.gallerySweep,
 }))
@@ -191,6 +195,7 @@ describe('the weekly retention slot', () => {
         expect(harness.prune).toHaveBeenCalled()
         expect(harness.rollUp).toHaveBeenCalled()
         expect(harness.deadLetters).toHaveBeenCalled()
+        expect(harness.archiveSweep).toHaveBeenCalled()
       } finally {
         harness.objectPrune.mockReset().mockResolvedValue(undefined)
       }

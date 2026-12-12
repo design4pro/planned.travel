@@ -24,6 +24,12 @@ import {
 } from 'drizzle-orm'
 import { z } from 'zod'
 import {
+  canDeleteEntry,
+  canEditEntry,
+  canManageJourney,
+  canWriteJournal,
+} from '#/lib/journal/policy'
+import {
   COLLECTION_VISIBILITIES,
   JOURNEY_ENTRY_TYPES,
   JOURNEY_STATUSES,
@@ -42,13 +48,7 @@ import {
   tenantFilter,
 } from './base'
 import { runAtomicBatch } from './batch'
-import {
-  ForbiddenError,
-  NotFoundError,
-  RepositoryError,
-  assertCanAdminister,
-} from './context'
-import { canDeleteEntry, canEditEntry, canWriteJournal } from './journal-policy'
+import { NotFoundError, RepositoryError, assertCanAdminister } from './context'
 import { checkInsRepository } from './collab'
 import { stillInWorkspace } from './members'
 import { placesRepository, requirePlaceOfTrip } from './places'
@@ -58,6 +58,7 @@ import {
   requireTrip,
   tripRoleFor,
 } from './trips'
+import { isTripWriteRole } from './trip-roles'
 import {
   colourSchema,
   dateSchema,
@@ -78,7 +79,7 @@ import {
 } from './validation'
 import type { SQL } from 'drizzle-orm'
 import type { SQLiteColumn } from 'drizzle-orm/sqlite-core'
-import type { JournalWriter } from './journal-policy'
+import type { JournalWriter } from '#/lib/journal/policy'
 import type {
   Journey,
   JourneyEntry,
@@ -331,6 +332,42 @@ async function requireJourney(
   return journey
 }
 
+/**
+ * Thrown when a reader who is not the owner tries to change a journal. Deliberately not authored
+ * copy: the menu is not rendered for them, so this answers a forged request and the screen shows the
+ * action's generic failure.
+ */
+export class JourneyOwnerError extends RepositoryError {
+  constructor() {
+    super('Only the journal’s owner may change it.', 'FORBIDDEN')
+  }
+}
+
+/**
+ * Thrown when a reader may not write in a journal, or may not change an entry somebody else wrote.
+ * Not authored copy, for {@link JourneyOwnerError}'s reason: no control is rendered for them.
+ */
+export class JourneyWriterError extends RepositoryError {
+  constructor() {
+    super('You may not write or change this journal entry.', 'FORBIDDEN')
+  }
+}
+
+/**
+ * A journey the caller may change. Readability is asked first, so an id the caller cannot read is
+ * the same `NotFoundError` a missing one is and only a reader learns that there is an owner.
+ */
+async function requireOwnedJourney(
+  scope: TenantScope,
+  journeyId: string,
+): Promise<Journey> {
+  const journey = await requireJourney(scope, journeyId)
+  if (!canManageJourney(journey, scope.ctx.userId)) {
+    throw new JourneyOwnerError()
+  }
+  return journey
+}
+
 async function requireEntry(
   scope: TenantScope,
   entryId: string,
@@ -536,7 +573,15 @@ export async function listRecentEntries(
       journeys,
       tenantFilter(scope, journeys, eq(journeys.id, journeyEntries.journeyId)),
     )
-    .where(tenantFilter(scope, journeyEntries, readableJourneyFilter(scope)))
+    .where(
+      tenantFilter(
+        scope,
+        journeyEntries,
+        readableJourneyFilter(scope),
+        // An archived journal has left the default lists, and this strip is one.
+        ne(journeys.status, 'archived'),
+      ),
+    )
     .orderBy(desc(journeyEntries.entryDate), desc(journeyEntries.createdAt))
     .limit(options.limit ?? 6)
 
@@ -780,7 +825,7 @@ export async function updateJourney(
   input: UpdateJourneyInput,
 ): Promise<Journey> {
   const values = definedOnly(updateJourneyInput.parse(input))
-  const existing = await requireJourney(scope, journeyId)
+  const existing = await requireOwnedJourney(scope, journeyId)
   const slug =
     values.slug === undefined || values.slug === existing.slug
       ? undefined
@@ -788,6 +833,10 @@ export async function updateJourney(
   return journeysRepository.requireUpdate(scope, journeyId, {
     ...values,
     ...(slug === undefined ? {} : { slug }),
+    // An archived journal is never reachable by a link.
+    ...((values.status ?? existing.status) === 'archived'
+      ? { publicToken: null }
+      : {}),
   })
 }
 
@@ -797,7 +846,7 @@ export async function publishJourney(
   journeyId: string,
   publicToken: string,
 ): Promise<Journey> {
-  await requireJourney(scope, journeyId)
+  await requireOwnedJourney(scope, journeyId)
   return journeysRepository.requireUpdate(scope, journeyId, {
     status: 'published',
     publicToken: z.string().trim().min(16).max(64).parse(publicToken),
@@ -809,10 +858,35 @@ export async function unpublishJourney(
   scope: TenantScope,
   journeyId: string,
 ): Promise<Journey> {
-  await requireJourney(scope, journeyId)
+  await requireOwnedJourney(scope, journeyId)
   return journeysRepository.requireUpdate(scope, journeyId, {
     status: 'draft',
     publicToken: null,
+  })
+}
+
+/** Shelves a journal and clears its public token in one update. It still counts toward the quota. */
+export async function archiveJourney(
+  scope: TenantScope,
+  journeyId: string,
+): Promise<Journey> {
+  const journey = await requireOwnedJourney(scope, journeyId)
+  if (journey.status === 'archived') return journey
+  return journeysRepository.requireUpdate(scope, journeyId, {
+    status: 'archived',
+    publicToken: null,
+  })
+}
+
+/** Returns an archived journal to draft, never to published; anything else is left as it is. */
+export async function restoreJourney(
+  scope: TenantScope,
+  journeyId: string,
+): Promise<Journey> {
+  const journey = await requireOwnedJourney(scope, journeyId)
+  if (journey.status !== 'archived') return journey
+  return journeysRepository.requireUpdate(scope, journeyId, {
+    status: 'draft',
   })
 }
 
@@ -820,7 +894,7 @@ export async function deleteJourney(
   scope: TenantScope,
   journeyId: string,
 ): Promise<void> {
-  await requireJourney(scope, journeyId)
+  await requireOwnedJourney(scope, journeyId)
   await journeysRepository.requireRemove(scope, journeyId)
 }
 
@@ -868,16 +942,17 @@ async function writerOf(
   return {
     userId: scope.ctx.userId,
     journalOwnerUserId: journey.ownerUserId,
-    tripRole:
-      journey.tripId === null
-        ? null
-        : await tripRoleFor(scope, journey.tripId, scope.ctx.userId),
+    isTripWriter:
+      journey.tripId !== null &&
+      isTripWriteRole(
+        await tripRoleFor(scope, journey.tripId, scope.ctx.userId),
+      ),
   }
 }
 
 /**
  * Who the acting user is to a journal they can read. A screen puts it to the same functions the
- * writes below do (`journal-policy.ts`), so what it offers and what is accepted cannot differ.
+ * writes below do (`lib/journal/policy.ts`), so what it offers and what is accepted cannot differ.
  */
 export async function getJournalWriter(
   scope: TenantScope,
@@ -918,7 +993,7 @@ async function requireChangeableEntry(
     await requireJourney(scope, entry.journeyId),
   )
   if (!allowed(writer, entry.authorUserId)) {
-    throw new ForbiddenError('change this journal entry', ['owner'])
+    throw new JourneyWriterError()
   }
   return entry
 }
@@ -933,7 +1008,7 @@ export async function createEntry(
     await requireJourney(scope, values.journeyId),
   )
   if (!canWriteJournal(writer)) {
-    throw new ForbiddenError('write in this journal', ['owner'])
+    throw new JourneyWriterError()
   }
   if (values.moodId) {
     await journeyMoodsRepository.requireById(scope, values.moodId)

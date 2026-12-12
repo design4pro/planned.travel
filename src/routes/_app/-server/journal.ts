@@ -1,13 +1,38 @@
-/** The journal's entry writes (#2142). Who may make each one is decided in the repository. */
+/**
+ * The journal's write boundary. The repository owns the rule about who may write; this only names
+ * what a browser may ask for.
+ */
 import { createServerFn } from '@tanstack/react-start'
-import { createEntry, deleteEntry, updateEntry } from '#/server/repos'
+import { z } from 'zod'
 
+import {
+  archiveJourney,
+  createEntry,
+  deleteEntry,
+  restoreJourney,
+  updateEntry,
+} from '#/server/repos/journey'
+import { idSchema } from '#/server/repos/validation'
 import { appScope } from './context'
 import {
   createJournalEntrySchema,
   journalEntryIdSchema,
   updateJournalEntrySchema,
 } from './journal-wire'
+
+const setJourneyStatusInput = z.strictObject({
+  journeyId: idSchema,
+  status: z.enum(['archived', 'draft']),
+})
+
+export const setJourneyStatusFn = createServerFn({ method: 'POST' })
+  .validator(setJourneyStatusInput)
+  .handler(async ({ data }): Promise<{ readonly status: string }> => {
+    const scope = await appScope()
+    const change = data.status === 'archived' ? archiveJourney : restoreJourney
+    const journey = await change(scope, data.journeyId)
+    return { status: journey.status }
+  })
 
 interface EntryFields {
   readonly entryDate: string

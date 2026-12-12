@@ -888,6 +888,435 @@ const messages = {
   'taxonomy.colourInvalid': 'Nhập màu thập lục phân, chẳng hạn #3b82f6.',
   'taxonomy.categoryRemoved':
     'Danh mục này đã bị xóa. Chọn danh mục khác hoặc để địa điểm chưa phân loại.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Cẩm nang',
+  'help.eyebrow': 'Cẩm nang',
+  'help.title': 'Cách dùng planned.travel',
+  'help.description':
+    'Các màn hình liên kết với nhau ra sao, giải thích dễ hiểu.',
+  'help.search.label': 'Tìm bài viết theo tiêu đề',
+  'help.search.placeholder': 'Tìm theo tiêu đề',
+  'help.search.count': { other: '{count} bài viết' },
+  'help.search.clear': 'Xóa tìm kiếm',
+  'help.empty.title': 'Không có kết quả phù hợp',
+  'help.empty.body':
+    'Thử một từ ngắn hơn, hoặc xóa tìm kiếm để xem mọi bài viết.',
+  'help.contents': 'Mục lục',
+  'help.contents.label': 'Mục lục cẩm nang',
+  'help.next': 'Tiếp theo: {title}',
+  'help.anchor.copy': 'Sao chép liên kết đến mục {section}',
+  'help.anchor.copied': 'Đã sao chép liên kết',
+  'help.anchor.failed':
+    'Không sao chép được liên kết. Thanh địa chỉ hiện đã trỏ đến mục này.',
+  'help.notFound.title': 'Bài viết đó không tồn tại',
+  'help.notFound.body':
+    'Liên kết có thể đã cũ hoặc gõ sai. Cẩm nang có danh sách mới nhất.',
+  'help.notFound.back': 'Quay lại cẩm nang',
+  'help.error': 'Chưa tải được cẩm nang',
+  'help.article.getting-started.title': 'Bắt đầu',
+  'help.article.getting-started.summary':
+    'Không gian làm việc, chuyến đi đầu tiên và vị trí của mọi thứ.',
+  'help.article.getting-started.intro':
+    'planned.travel gom cả chuyến đi vào một nơi: các ngày, đặt chỗ, hành lý và tiền bạc.',
+  'help.article.getting-started.workspace.heading':
+    'Không gian làm việc và chuyến đi của bạn',
+  'help.article.getting-started.workspace.body':
+    'Mọi thứ bạn lên kế hoạch đều nằm trong một không gian làm việc, và mỗi chuyến đi chỉ thuộc về đúng một không gian. Chuyến đi mới chỉ hiển thị với thành viên của nó cho đến khi chế độ hiển thị được thay đổi.',
+  'help.article.getting-started.workspace.switch':
+    'Mỗi lúc bạn làm việc trong một không gian. Menu tài khoản liệt kê các không gian bạn tham gia, để bạn chuyển qua lại hoặc tạo thêm.',
+  'help.article.getting-started.trip.heading': 'Bắt đầu một chuyến đi',
+  'help.article.getting-started.trip.open.title': 'Mở các chuyến đi của bạn',
+  'help.article.getting-started.trip.open.detail':
+    'Chọn Chuyến đi của tôi trên thanh điều hướng, rồi chọn Tất cả chuyến đi. Nếu bạn chưa có chuyến nào, màn hình đầu tiên sẽ gợi ý tạo một chuyến.',
+  'help.article.getting-started.trip.new.title': 'Chọn Chuyến đi mới',
+  'help.article.getting-started.trip.new.detail':
+    'Đặt tên cho chuyến đi. Chỉ cần vậy thôi: điểm đến, ngày và tiền tệ của ngân sách có thể để sau.',
+  'help.article.getting-started.trip.create.title': 'Tạo chuyến đi',
+  'help.article.getting-started.trip.create.detail':
+    'Chọn Tạo chuyến đi. Nếu bạn đã nhập ngày, lịch trình từng ngày sẽ được dựng theo đó.',
+  'help.article.getting-started.trip.undated.title': 'Chưa có ngày?',
+  'help.article.getting-started.trip.undated.body':
+    'Chuyến đi chưa có ngày vẫn có các ngày được đánh số, nên bạn có thể lên kế hoạch trước khi đặt bất cứ thứ gì.',
+  'help.article.getting-started.around.heading': 'Làm quen với giao diện',
+  'help.article.getting-started.around.body':
+    'Bốn mục luôn có trên thanh điều hướng, nằm ở đầu màn hình rộng và ở cuối màn hình điện thoại:',
+  'help.article.getting-started.around.trips':
+    'Chuyến đi của tôi: những gì sắp tới và mọi chuyến đi bạn đang lên kế hoạch.',
+  'help.article.getting-started.around.vacay':
+    'Kỳ nghỉ: những ngày bạn đi vắng, đặt cạnh ngày của mọi người.',
+  'help.article.getting-started.around.atlas':
+    'Bản đồ thế giới: bản đồ các quốc gia bạn đã đến.',
+  'help.article.getting-started.around.journey':
+    'Nhật ký: nhật ký du lịch tạo từ các chuyến đi của bạn.',
+  'help.article.getting-started.around.tabs':
+    'Bên trong một chuyến đi có các thẻ Lịch trình, Di chuyển, Đặt chỗ, Danh sách, Chi phí, Tệp và Cùng nhau.',
+  'help.article.getting-started.around.menu':
+    'Menu tài khoản, mở từ ảnh của bạn, chứa Cài đặt, Gói và thanh toán và cẩm nang này.',
+  'help.article.getting-started.next.heading': 'Xem tiếp',
+  'help.article.getting-started.next.trips.label': 'Chuyến đi của bạn',
+  'help.article.getting-started.next.trips.description':
+    'Xem mọi chuyến đi, hoặc bắt đầu chuyến mới.',
+  'help.article.getting-started.next.settings.label': 'Cài đặt',
+  'help.article.getting-started.next.settings.description':
+    'Hồ sơ, ngôn ngữ, giao diện và thông báo của bạn.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Lên kế hoạch chuyến đi theo từng ngày',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Thêm địa điểm, xếp chúng vào ngày và giữ ghi chú cùng các chặng di chuyển bên cạnh.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Thẻ Lịch trình của chuyến đi trình bày từng ngày một, bên cạnh bản đồ và bảng các địa điểm bạn đã thu thập.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Ngày và điểm dừng',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Mỗi ngày có một danh sách theo đúng thứ tự bạn sẽ thực hiện: điểm dừng, ghi chú và chặng di chuyển. Điểm dừng là địa điểm bạn đã xếp vào một ngày.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Địa điểm chưa có ngày sẽ chờ trong bảng Địa điểm cho đến khi bạn chọn ngày cho nó.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Ai có thể thay đổi lịch trình',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Chủ chuyến đi và người chỉnh sửa có thể thay đổi. Những người khác chỉ có thể xem, và chuyến đi đã lưu trữ thì chỉ đọc.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Thêm địa điểm',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Chọn Thêm địa điểm',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Một biểu mẫu cho địa điểm mới sẽ mở ra.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Đặt tên',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Chỉ cần tên là đủ để bắt đầu. Bạn có thể đặt vị trí sau.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Chọn ngày, hoặc để chưa lên kế hoạch',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Nếu chọn ngày, địa điểm trở thành điểm dừng trong ngày đó. Nếu không, nó vẫn nằm trong bảng Địa điểm.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Nếu muốn bắt đầu từ bản đồ, hãy mở menu bên cạnh Thêm địa điểm, chọn Đặt lên bản đồ rồi chọn vị trí.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Di chuyển mục giữa các ngày',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Kéo điểm dừng hoặc ghi chú bằng tay cầm để sắp xếp lại hoặc chuyển sang ngày khác. Menu của điểm dừng cũng có Chuyển sang ngày khác và Đưa về chưa lên kế hoạch.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Mỗi địa điểm chỉ xuất hiện một lần trong một ngày, và ghi chú luôn thuộc về một ngày.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Khi tay cầm sắp xếp đang được chọn: nhấc mục lên, di chuyển bằng các phím mũi tên, rồi nhấn lần nữa để thả. Phím Escape đưa mục về chỗ cũ.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Điểm dừng có giờ',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Nếu vị trí mới mâu thuẫn với giờ của một mục, bạn sẽ được hỏi trước. Việc di chuyển sẽ xóa giờ đó.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Ghi chú',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Chọn Thêm ghi chú trong một ngày cho những gì không phải địa điểm, chẳng hạn lời nhắc đi lấy vé.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Ngày chỉ hiển thị một dòng của ghi chú. Bạn có thể thêm chi tiết dài hơn, giờ và biểu tượng.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Đặt chỗ và di chuyển trong ngày',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Chọn một ngày để xem chung nơi lưu trú, ghi chú và đặt chỗ của ngày đó. Bạn có thể thêm nơi lưu trú từ đó.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Các chặng bạn thêm ở thẻ Di chuyển sẽ hiện vào những ngày chúng diễn ra. Ngày của một chặng được lấy từ ngày giờ của nó, nên hãy thay đổi ở thẻ đó.',
+  'help.article.getting-started.next.planning.label':
+    'Lên kế hoạch chuyến đi theo từng ngày',
+  'help.article.getting-started.next.planning.description':
+    'Thêm địa điểm, sắp xếp các ngày và lưu ghi chú.',
+  'help.article.money-and-who-owes-what.title': 'Tiền bạc và ai nợ ai',
+  'help.article.money-and-who-owes-what.summary':
+    'Ghi lại chi phí chuyến đi, chia ra và xem ai nợ ai.',
+  'help.article.money-and-who-owes-what.intro':
+    'Mở một chuyến đi và chọn Chi phí. Ở đó có các khoản chi của chuyến đi, cùng số tiền mỗi người nợ và được nhận lại.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Ghi một khoản chi',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Chọn Thêm khoản chi',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Nút này ở đầu thẻ Chi phí.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Ghi rõ chi cho việc gì',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Đặt tên và nhập số tiền. Bạn cũng có thể chọn danh mục, ngày và thêm ghi chú.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Chọn người đã trả',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Mục Người trả ban đầu là Chưa có ai. Hãy chọn người đã trả để những người khác nợ người đó, rồi chọn Thêm khoản chi.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Bạn có thể sửa hoặc xóa một khoản chi ngay trên dòng của nó. Đã xóa thì không hoàn tác được.',
+  'help.article.money-and-who-owes-what.split.heading': 'Chia khoản chi',
+  'help.article.money-and-who-owes-what.split.body':
+    'Khoản chi mới được chia đều cho mọi người trong chuyến đi. Bỏ chọn người không liên quan, hoặc chọn cách chia khác.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Chia đều: mọi người được tính đều trả như nhau.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Đúng số tiền: bạn nhập số mỗi người nợ, và tổng phải khớp với số tiền của khoản chi.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Phần: bạn chia theo trọng số, ví dụ 2 phần cho một cặp đôi và 1 phần cho mỗi người còn lại.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Phần trăm: bạn gán tỷ lệ cho từng người, và tổng phải bằng 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Tiền tệ',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Mỗi chuyến đi có một tiền tệ ngân sách, được chọn khi tạo chuyến đi. Tổng và số dư tính bằng tiền tệ đó.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Nếu bạn trả bằng tiền tệ khác, hãy chọn nó trong khoản chi và nhập số tiền quy ra tiền tệ ngân sách theo sao kê của bạn. Cả hai số tiền được lưu, và tỷ giá giữa chúng không đổi khi tỷ giá thị trường thay đổi. Nếu chuyến đi đã có tỷ giá cho tiền tệ đó, biểu mẫu sẽ gợi ý một số tiền mà bạn có thể sửa.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Tiền tệ hiển thị thêm một con số ước chừng bằng tiền tệ bạn chọn, chỉ dành cho bạn. Con số không có tỷ giá được ghi lại sẽ được đánh dấu Chưa quy đổi.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Đổi tiền tệ của ngân sách',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Chỉ chủ chuyến đi làm được việc này, từ thẻ Chi phí. Chủ chuyến đi xác nhận một tỷ giá, rồi tổng và số dư được quy đổi theo tỷ giá đó.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Thanh toán cho nhau',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Quyết toán gợi ý ai nên trả cho ai để mọi người hết nợ. Số dư cho biết tình hình của từng người.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Khi ai đó đã trả, chọn Quyết toán bên cạnh gợi ý, kiểm tra thông tin rồi ghi lại khoản trả. Với khoản trả khác, chọn Thêm khoản trả.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Không thể sửa một khoản trả. Nếu sai, hãy xóa và ghi lại.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Không có tiền nào được chuyển',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Ghi một khoản trả chỉ cập nhật số dư. Bạn tự chuyển tiền, ví dụ qua ngân hàng hoặc bằng tiền mặt.',
+  'help.article.money-and-who-owes-what.roles.heading': 'Ai được sửa chi phí',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Chủ và người chỉnh sửa chuyến đi có thể thêm, sửa, xóa khoản chi và ghi khoản trả.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Người xem, và thành viên không gian làm việc xem được chuyến đi mà không tham gia, có thể đọc chi phí nhưng không sửa được. Với chuyến đi đã lưu trữ, không ai sửa được cho đến khi khôi phục.',
+  'help.article.getting-started.next.money.label': 'Tiền bạc và ai nợ ai',
+  'help.article.getting-started.next.money.description':
+    'Ghi chi phí, chia ra và thanh toán cho nhau.',
+  'help.article.packing-lists.title': 'Danh sách hành lý',
+  'help.article.packing-lists.summary':
+    'Lập danh sách hành lý và việc cần làm, đánh dấu và sao chép chuyến đi.',
+  'help.article.packing-lists.intro':
+    'Mở một chuyến đi và chọn Danh sách. Danh sách hành lý và việc cần làm của chuyến đi nằm ở đó.',
+  'help.article.packing-lists.packs.heading': 'Hành lý và việc cần làm',
+  'help.article.packing-lists.packs.add.title': 'Chọn Danh sách mới',
+  'help.article.packing-lists.packs.add.detail': 'Nút nằm ở đầu thẻ Danh sách.',
+  'help.article.packing-lists.packs.shape.title':
+    'Xác định danh sách dùng để làm gì',
+  'help.article.packing-lists.packs.shape.detail':
+    'Đặt tên và chọn loại: Xếp hành lý, Việc cần làm, Mua sắm hoặc Giấy tờ. Ở mục Thuộc về, giữ Mọi người trong chuyến đi hoặc chọn một người.',
+  'help.article.packing-lists.packs.items.title': 'Thêm các mục',
+  'help.article.packing-lists.packs.items.detail':
+    'Nhập một mục vào ô dưới danh sách rồi nhấn Enter. Nút cạnh ô mở biểu mẫu đầy đủ, nơi bạn đặt trọng lượng, nhóm hoặc người phụ trách.',
+  'help.article.packing-lists.packs.groups':
+    'Chọn Thêm nhóm để xếp các mục dưới những tiêu đề như Quần áo. Danh sách hành lý trống còn có Thêm bộ khởi đầu, gồm những món thường dùng để bắt đầu.',
+  'help.article.packing-lists.packs.templates':
+    'Để dùng lại một danh sách, chọn Lưu làm mẫu trong menu của nó. Mọi người trong không gian làm việc đều thấy mẫu, và Từ một mẫu thêm danh sách mới từ mẫu đó vào chuyến đi.',
+  'help.article.packing-lists.packs.roles.title': 'Ai được sửa danh sách',
+  'help.article.packing-lists.packs.roles.body':
+    'Chủ chuyến đi và người chỉnh sửa có thể sửa danh sách. Những người khác xem được chuyến đi thì đọc được. Với chuyến đi đã lưu trữ, không ai sửa được cho đến khi nó được khôi phục.',
+  'help.article.packing-lists.ticking.heading': 'Đánh dấu',
+  'help.article.packing-lists.ticking.body':
+    'Tích vào ô cạnh một mục khi đã xếp hoặc đã làm xong. Ai mở danh sách cũng thấy cùng dấu tích đó, và thanh tiến độ tăng theo.',
+  'help.article.packing-lists.ticking.filters':
+    'Vẫn còn phải làm và Xong lọc các mục theo dấu tích. Dùng chung hiện danh sách cho mọi người trong chuyến đi, còn Của tôi hiện danh sách thuộc về bạn.',
+  'help.article.packing-lists.ticking.all':
+    'Menu của danh sách có Tích hết, Bỏ tích hết và Đặt lại cho chuyến sau, giữ nguyên các mục và bỏ dấu tích.',
+  'help.article.packing-lists.copy.heading': 'Sao chép chuyến đi',
+  'help.article.packing-lists.copy.body':
+    'Ở Chuyến đi của tôi, mở menu của một chuyến đi và chọn Sao chép. Đặt tên bản sao, chọn ngày hoặc chọn Sao chép không kèm ngày, rồi chọn Sao chép chuyến đi. Ai xem được chuyến đi đều có thể sao chép, và bản sao thuộc về người đó.',
+  'help.article.packing-lists.copy.carries':
+    'Các ngày, địa điểm, ghi chú và danh sách được chép sang, trừ danh sách việc cần làm. Danh sách được sao chép không có mục nào được tích và không giao cho ai.',
+  'help.article.packing-lists.copy.stays.title': 'Những gì không được chép',
+  'help.article.packing-lists.copy.stays.body':
+    'Đặt chỗ, phương tiện, chỗ ở, chi phí, tệp và những người trong chuyến đi không được sao chép.',
+  'help.article.getting-started.next.packing.label': 'Danh sách hành lý',
+  'help.article.getting-started.next.packing.description':
+    'Xếp đồ, đánh dấu và sao chép chuyến đi.',
+  'help.article.sharing-a-trip.title': 'Chia sẻ chuyến đi',
+  'help.article.sharing-a-trip.summary':
+    'Thêm người vào chuyến đi, chọn việc họ được làm và quyết định ai xem được chuyến đi.',
+  'help.article.sharing-a-trip.intro':
+    'Nút Chia sẻ ở đầu chuyến đi mở màn hình Người tham gia. Màn hình này cho biết ai đang tham gia và ai tìm thấy được chuyến đi.',
+  'help.article.sharing-a-trip.members.heading':
+    'Thành viên chuyến đi và vai trò của họ',
+  'help.article.sharing-a-trip.members.body':
+    'Thành viên chuyến đi là người có tài khoản và tham gia chuyến đi. Mỗi thành viên có một vai trò.',
+  'help.article.sharing-a-trip.members.owner':
+    'Chủ sở hữu: làm được mọi việc của người chỉnh sửa, đồng thời thay đổi thông tin chuyến đi, lưu trữ hoặc xóa chuyến đi và quản lý người tham gia.',
+  'help.article.sharing-a-trip.members.editor':
+    'Người chỉnh sửa: thay đổi kế hoạch và chi phí, tham gia trò chuyện, ghi chú và bình chọn của chuyến đi.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Người xem: đọc chuyến đi, kể cả chi phí và cuộc trò chuyện, nhưng không thay đổi gì.',
+  'help.article.sharing-a-trip.members.add':
+    'Để thêm người, chủ sở hữu vào Thêm người, tìm một người trong không gian làm việc, chọn vai trò ở Tham gia với vai trò, rồi chọn Thêm vào chuyến đi.',
+  'help.article.sharing-a-trip.members.change':
+    'Chủ sở hữu có thể đổi vai trò của thành viên hoặc xóa họ khỏi danh sách. Một chuyến đi có thể có nhiều chủ sở hữu.',
+  'help.article.sharing-a-trip.members.link':
+    'Chủ sở hữu cũng có thể tạo liên kết mời. Người trong không gian làm việc mở liên kết có thể tham gia với vai trò người xem hoặc người chỉnh sửa, không bao giờ là chủ sở hữu. Khi liên kết bị thay thế hoặc tắt, các bản đã gửi sẽ không còn dùng được.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Người ngoài không gian làm việc',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Chỉ người trong không gian làm việc của bạn mới trở thành thành viên chuyến đi. Trước hết, chủ sở hữu hoặc quản trị viên của không gian mời người mới trong phần Cài đặt.',
+  'help.article.sharing-a-trip.guests.heading': 'Khách',
+  'help.article.sharing-a-trip.guests.body':
+    'Khách là người đi cùng bạn nhưng không có tài khoản. Khách chỉ là một cái tên: họ không đăng nhập được và không nhận thông báo.',
+  'help.article.sharing-a-trip.guests.add':
+    'Để thêm khách, chủ sở hữu nhập tên ở mục Đi cùng bạn rồi chọn Thêm khách. Hai khách trong một chuyến đi không được trùng tên, và mỗi chuyến đi có tối đa 50 khách.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Chủ sở hữu có thể đổi tên hoặc xóa khách. Nếu sau này người đó tham gia với tư cách thành viên, chủ sở hữu có thể gộp khách vào thành viên đó. Thao tác này không hoàn tác được.',
+  'help.article.sharing-a-trip.visibility.heading': 'Ai xem được chuyến đi',
+  'help.article.sharing-a-trip.visibility.private':
+    'Chuyến đi mới là riêng tư: chỉ thành viên mới xem được.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Ở mục Ai có thể tìm thấy chuyến đi này, chủ sở hữu có thể bật Hiển thị với mọi người trong không gian. Khi đó mọi người trong không gian đều mở và đọc được chuyến đi, nhưng chỉ chủ sở hữu và người chỉnh sửa mới đổi được kế hoạch.',
+  'help.article.sharing-a-trip.leaving.heading': 'Rời chuyến đi',
+  'help.article.sharing-a-trip.leaving.body':
+    'Thành viên nào cũng có thể rời đi: trên màn hình Người tham gia, chọn Rời chuyến đi này cạnh tên bạn rồi xác nhận.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Những gì bạn đã thêm vẫn ở lại chuyến đi. Bạn không mở được chuyến đi riêng tư nữa trừ khi được thêm lại. Nếu chuyến đi hiển thị với không gian làm việc, bạn vẫn đọc được.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Rời đi không xóa phần của bạn trong chi phí: các phần chia được giữ nguyên và tiền chưa thanh toán vẫn nằm trong số dư.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Chủ sở hữu cuối cùng',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Chuyến đi luôn có ít nhất một chủ sở hữu. Nếu bạn là người duy nhất, hãy đặt người khác làm chủ sở hữu trước.',
+  'help.article.getting-started.next.sharing.label': 'Chia sẻ chuyến đi',
+  'help.article.getting-started.next.sharing.description':
+    'Thêm người, giao vai trò và chọn ai xem được chuyến đi.',
+  'help.article.your-account-and-security.title':
+    'Tài khoản và bảo mật của bạn',
+  'help.article.your-account-and-security.summary':
+    'Hồ sơ, giao diện và thông báo, đăng nhập và không gian làm việc của bạn.',
+  'help.article.your-account-and-security.intro':
+    '“Cài đặt” trong menu tài khoản gom các tùy chọn cho tài khoản và không gian làm việc của bạn.',
+  'help.article.your-account-and-security.profile.heading': 'Hồ sơ của bạn',
+  'help.article.your-account-and-security.profile.body':
+    '“Hồ sơ” hiển thị tên, địa chỉ email và vai trò của bạn trong không gian làm việc. Tên và email lấy từ tài khoản bạn dùng để đăng nhập.',
+  'help.article.your-account-and-security.profile.regional':
+    'Trong “Ngày tháng, tiền bạc và đơn vị”, bạn có thể tự chọn múi giờ, tiền tệ, định dạng ngày, ngày đầu tuần và đơn vị khoảng cách. Mục nào để mặc định sẽ theo không gian làm việc. Chọn “Lưu thay đổi” để giữ lựa chọn của bạn.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Ngôn ngữ, giao diện và thông báo',
+  'help.article.your-account-and-security.preferences.language':
+    'Trong “Ngôn ngữ”, hãy chọn ngôn ngữ bạn dùng để đọc sản phẩm. Lựa chọn chỉ áp dụng cho bạn, trên mọi thiết bị bạn đăng nhập. “Theo không gian làm việc” đưa bạn trở lại ngôn ngữ của không gian làm việc.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'Trong “Giao diện”, bạn có thể:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Chọn giao diện “Sáng”, “Tối” hoặc “Hệ thống”. “Hệ thống” theo thiết bị của bạn.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Bật “Bố cục rộng” để dùng toàn bộ chiều rộng ứng dụng. Chỉ được lưu trên trình duyệt này.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Bật “Giảm chuyển động” để giảm hiệu ứng chuyển động.',
+  'help.article.your-account-and-security.preferences.map':
+    'Chọn bản đồ cho trình lập kế hoạch và atlas ở “Kiểu bản đồ”.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Bật “Ẩn mã xác nhận cho đến khi tôi yêu cầu” để ẩn mã xác nhận của đặt chỗ và phương tiện cho đến khi bạn bấm hoặc chạm vào một mã.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'Trong “Thông báo”, mỗi loại sự kiện có công tắc riêng, gồm “Ứng dụng” và “Thư điện tử”. Chúng chỉ áp dụng cho bạn: tắt một công tắc thay đổi điều bạn được báo, không thay đổi điều xảy ra.',
+  'help.article.your-account-and-security.security.heading':
+    'Đăng nhập và bảo mật',
+  'help.article.your-account-and-security.security.body':
+    '“Bảo mật” cho biết email của bạn đã được xác minh chưa và bạn đăng nhập bằng cách nào.',
+  'help.article.your-account-and-security.security.password':
+    'Để đặt mật khẩu mới, chọn “Đổi mật khẩu” rồi “Xin liên kết mới”. Bạn sẽ nhận qua email một liên kết chỉ dùng được một lần và hết hạn sau một giờ.',
+  'help.article.your-account-and-security.security.two-factor':
+    '“Xác thực hai bước” yêu cầu mã từ ứng dụng xác thực khi bạn đăng nhập bằng email và mật khẩu. Chọn “Bật lên”, xác nhận mật khẩu, thêm khóa thiết lập vào ứng dụng rồi nhập mã hiển thị.',
+  'help.article.your-account-and-security.security.passkeys':
+    'Tại “Quản lý khóa truy cập”, bạn thêm, đổi tên và xóa khóa truy cập, giúp đăng nhập bằng vân tay, khuôn mặt hoặc khóa bảo mật.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Giữ mã dự phòng',
+  'help.article.your-account-and-security.security.backup.body':
+    'Khi bật xác thực hai yếu tố, bạn nhận các mã dự phòng chỉ hiển thị đúng lúc đó. Mỗi mã dùng được một lần nếu bạn không dùng được ứng dụng xác thực.',
+  'help.article.your-account-and-security.security.sessions':
+    '“Đăng xuất” kết thúc phiên trên trình duyệt bạn đang dùng, các thiết bị khác vẫn đăng nhập. Để kết thúc chúng, chọn “Đăng xuất các thiết bị khác” khi tùy chọn này có sẵn.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Không gian làm việc của bạn',
+  'help.article.your-account-and-security.workspace.body':
+    'Mỗi không gian làm việc có chuyến đi, địa điểm và thành viên riêng. Nếu bạn thuộc nhiều không gian, hãy chuyển đổi trong menu tài khoản.',
+  'help.article.your-account-and-security.workspace.settings':
+    '“Không gian làm việc” trong “Cài đặt” hiển thị thành viên và vai trò, số chỗ đã dùng và lời mời đang chờ. Trong “Thiết lập chung”, chủ sở hữu hoặc quản trị viên đặt tiền tệ, ngôn ngữ, múi giờ, định dạng ngày, ngày đầu tuần và đơn vị khoảng cách ban đầu cho thành viên.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Để mời ai đó, chủ sở hữu hoặc quản trị viên mở “Quản trị” trong menu tài khoản, rồi “Thành viên”.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Để rời đi, chọn “Rời không gian làm việc” cạnh tên bạn trong danh sách thành viên rồi xác nhận. Bạn mất quyền truy cập không gian làm việc. Tài khoản của bạn vẫn còn, cũng như các chuyến đi và bản ghi chi phí của không gian.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Chủ sở hữu cuối cùng',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Không gian làm việc luôn có ít nhất một chủ sở hữu. Nếu bạn là người duy nhất, bạn không thể rời đi.',
+  'help.article.getting-started.next.account.label':
+    'Tài khoản và bảo mật của bạn',
+  'help.article.getting-started.next.account.description':
+    'Đặt ngôn ngữ và giao diện, quản lý cách đăng nhập và xem không gian làm việc.',
+  'help.article.keyboard-shortcuts.title': 'Phím tắt',
+  'help.article.keyboard-shortcuts.summary':
+    'Các phím hoạt động khi bạn viết trong cuộc trò chuyện, di chuyển mục trong trình lập kế hoạch, và dùng bản đồ cùng các danh sách của nó.',
+  'help.article.keyboard-shortcuts.intro':
+    'Đây là toàn bộ phím tắt của sản phẩm. Không phím nào hoạt động ở mọi nơi: mỗi phím chỉ áp dụng ở nơi được mô tả.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Viết trong cuộc trò chuyện',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Trong ô tin nhắn của một cuộc trò chuyện, trên thiết bị có chuột hoặc bàn di chuột:',
+  'help.article.keyboard-shortcuts.conv.send': 'Gửi tin nhắn.',
+  'help.article.keyboard-shortcuts.conv.line': 'Thêm một dòng mới.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Hủy khi bạn đang sửa một tin nhắn hoặc trả lời một tin nhắn.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Trên màn hình cảm ứng, Enter thêm một dòng. Hãy dùng nút gửi để gửi.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Di chuyển mục trong trình lập kế hoạch',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Mỗi điểm dừng, ghi chú và phương tiện di chuyển trong một ngày đều có tay nắm để sắp xếp lại. Khi một tay nắm đang được tiêu điểm:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Nhấc mục lên và, khi đang giữ, thả nó vào ngày mà nó đang nằm trên. Enter cũng làm vậy.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Di chuyển mục đang giữ lên xuống trong hành trình và giữa các ngày.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Đặt mục đang giữ về chỗ cũ.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Khi không giữ gì, trước tiên dừng việc đặt ghim trên bản đồ, rồi bỏ chọn.',
+  'help.article.keyboard-shortcuts.map.heading': 'Bản đồ và các danh sách',
+  'help.article.keyboard-shortcuts.map.list':
+    'Trong atlas, danh sách quốc gia là một điểm dừng duy nhất cho phím Tab. Khi một quốc gia trong danh sách đang được tiêu điểm:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Di chuyển lên xuống trong danh sách, mỗi lần một quốc gia.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Lên năm quốc gia. Page Down xuống năm quốc gia.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Đến quốc gia đầu tiên. End đến quốc gia cuối cùng.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Gõ phần đầu tên một quốc gia sẽ nhảy đến quốc gia đó.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Bộ lọc danh mục phía trên bản đồ và các nút điều khiển bản đồ là thanh công cụ. Khi một nút trong đó đang được tiêu điểm:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Di chuyển giữa các nút: dọc theo bộ lọc, hoặc lên xuống trong các nút điều khiển.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Đến nút đầu tiên. End đến nút cuối cùng.',
+  'help.article.getting-started.next.shortcuts.label': 'Phím tắt',
+  'help.article.getting-started.next.shortcuts.description':
+    'Xem những phím nào viết, di chuyển và duyệt thay bạn.',
+  'help.article.plans-and-billing.title': 'Gói và thanh toán',
+  'help.article.plans-and-billing.summary':
+    'Xem gói và giới hạn của không gian làm việc, đổi gói và quản lý thanh toán.',
+  'help.article.plans-and-billing.intro':
+    'Gói thuộc về một không gian làm việc, không thuộc về một người. Mọi thứ nằm ở màn hình “Thanh toán” trong Cài đặt.',
+  'help.article.plans-and-billing.read.heading': 'Xem gói và giới hạn',
+  'help.article.plans-and-billing.read.body':
+    'Đầu màn hình nêu gói hiện tại và cho biết gói sẽ gia hạn hay kết thúc. Bên dưới, mức sử dụng cho thấy không gian đã dùng bao nhiêu mỗi giới hạn: thành viên, chuyến đi, dung lượng và địa điểm.',
+  'help.article.plans-and-billing.read.live':
+    'Mức sử dụng được đếm trực tiếp và theo gói đang có hiệu lực. Thước đo cho biết khi giới hạn đã hết và khi gói không có giới hạn.',
+  'help.article.plans-and-billing.read.role.title':
+    'Chỉ chủ sở hữu và quản trị viên mới đổi được',
+  'help.article.plans-and-billing.read.role.body':
+    'Nếu bạn là thành viên của không gian làm việc, bạn đọc được màn hình “Thanh toán” nhưng không đổi được.',
+  'help.article.plans-and-billing.change.heading': 'Đổi gói',
+  'help.article.plans-and-billing.change.interval.title':
+    'Chọn theo tháng hoặc theo năm',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Dùng công tắc “Chu kỳ thanh toán” phía trên các gói.',
+  'help.article.plans-and-billing.change.members.title': 'Đặt số thành viên',
+  'help.article.plans-and-billing.change.members.detail':
+    'Với gói tính theo thành viên, hãy chọn số thành viên trước. Số này không được ít hơn số người đã có trong không gian.',
+  'help.article.plans-and-billing.change.choose.title': 'Chọn gói',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Nhấn nút của gói bạn muốn. Tùy thay đổi, bạn sang Polar để thanh toán, hoặc thay đổi được áp dụng và bạn quay lại đây.',
+  'help.article.plans-and-billing.change.confirm':
+    'Sau đó màn hình xác nhận gói mới, hoặc cho biết thay đổi đã được lên lịch và ngày có hiệu lực. Nếu vẫn đang chờ, hãy dùng “Làm mới”.',
+  'help.article.plans-and-billing.change.code':
+    'Có mã khuyến mãi? Mở “Bạn có mã khuyến mãi?” phía trên các gói và nhập mã. Mã áp dụng từ kỳ gia hạn tiếp theo.',
+  'help.article.plans-and-billing.pay.heading': 'Quản lý thanh toán',
+  'help.article.plans-and-billing.pay.body':
+    '“Quản lý thanh toán” mở cổng thanh toán của Polar, nhà cung cấp thanh toán của chúng tôi. Thẻ, địa chỉ thanh toán và biên nhận được quản lý ở đó, việc hủy cũng vậy.',
+  'help.article.plans-and-billing.pay.none':
+    'Khi không gian chưa chọn gói trả phí thì chưa có hồ sơ thanh toán và “Quản lý thanh toán” bị tắt. Chọn gói trả phí sẽ tạo hồ sơ.',
+  'help.article.plans-and-billing.pay.orders':
+    '“Đơn hàng” ở phía dưới màn hình liệt kê các đơn hàng của không gian, mới nhất trước.',
+  'help.article.plans-and-billing.pay.failed':
+    'Nếu lần thanh toán gần nhất không thành công, khối gói ở đầu màn hình sẽ nói rõ. Hãy cập nhật thẻ trong cổng.',
+  'help.article.getting-started.next.billing.label': 'Gói và thanh toán',
+  'help.article.getting-started.next.billing.description':
+    'Xem gói và giới hạn, đổi gói và quản lý thanh toán.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

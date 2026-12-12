@@ -587,6 +587,8 @@ const messages = {
   'plan.picking.lead': 'اضغط على الخريطة لوضع',
   'plan.picking.stop': 'إيقاف وضع هذا الدبوس',
   'plan.pinsHint': 'تحمل الدبابيس اليوم الذي تنتمي إليه. اسحب صفًا لنقله.',
+  'plan.route.direct': '{distance} في خط مستقيم',
+  'plan.route.road': '{time}، {distance} عبر الطريق',
   'plan.mapLabel': 'خريطة {trip}',
   'plan.workspace.resizeItinerary': 'تغيير عرض برنامج الرحلة',
   'plan.workspace.resizePlaces': 'تغيير عرض الأماكن',

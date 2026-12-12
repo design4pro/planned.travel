@@ -321,8 +321,10 @@ it.each([false, true])(
     const target = await tenant.addUser('Target', 'member')
     const id = await memberId(target)
     const db = tenant.scope.db as typeof tenant.scope.db & {
-    batch: (statements: readonly [BatchStatement, ...Array<BatchStatement>]) => Promise<Array<unknown>>
-  }
+      batch: (
+        statements: readonly [BatchStatement, ...Array<BatchStatement>],
+      ) => Promise<Array<unknown>>
+    }
     if (!('batch' in db) || typeof db.batch !== 'function')
       throw new Error('missing batch')
     const original = db.batch.bind(db)
