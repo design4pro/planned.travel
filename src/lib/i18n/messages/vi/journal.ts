@@ -145,6 +145,49 @@ const messages = {
   'journalDelete.retry': 'Thử lại',
   'journalDelete.titleLabel': 'Tiêu đề nhật ký',
   'journalDelete.summary': 'Nhật ký này có {entries}, {places} và {photos}.',
+  'figure.places': 'Địa điểm',
+  'card.places': {
+    other: '{count} địa điểm',
+  },
+  'trips.label': 'Chuyến đi',
+  'trips.empty.title': 'Nhật ký này chưa gắn với chuyến đi nào',
+  'trips.empty.body':
+    'Điểm neo là một địa điểm trong chuyến đi để bạn viết về.',
+  'trips.import': 'Nhập địa điểm của một chuyến đi',
+  'trips.dialog.title': 'Nhập địa điểm của một chuyến đi',
+  'trips.dialog.description':
+    'Mỗi địa điểm trở thành một điểm neo trong nhật ký này. Địa điểm đã có sẽ được bỏ qua.',
+  'trips.pick': 'Chuyến đi',
+  'trips.pickPlaceholder': 'Chọn chuyến đi',
+  'trips.willAdd': {
+    other: 'Thêm {count} địa điểm làm điểm neo; địa điểm đã có sẽ được bỏ qua.',
+  },
+  'trips.audience.workspace':
+    'Mọi người trong không gian làm việc này sẽ thấy các địa điểm này.',
+  'trips.audience.trip': 'Mọi người mở được {trip} sẽ thấy các địa điểm này.',
+  'trips.audience.owner': 'Chỉ bạn thấy các địa điểm này.',
+  'trips.audience.stays':
+    'Bản sao vẫn được giữ nếu sau này chuyến đi bị thay đổi hoặc xoá.',
+  'trips.submit': 'Nhập địa điểm',
+  'trips.importing': 'Đang nhập',
+  'trips.progress': {
+    other: 'Đã thêm {count} địa điểm đến giờ',
+  },
+  'trips.added': {
+    other: 'Đã thêm {count} địa điểm',
+  },
+  'trips.partial':
+    'Đã thêm {added} trong số {total}. Hãy nhập lại để thêm phần còn lại.',
+  'trips.none': 'Mọi địa điểm của chuyến đi đó đã có ở đây',
+  'trips.error': 'Chưa nhập được địa điểm. Không có gì bị thêm hai lần.',
+  'trips.cancel': 'Huỷ',
+  'trips.loading': 'Đang tải các chuyến đi của bạn',
+  'trips.loadErrorTitle': 'Không tải được chuyến đi của bạn',
+  'trips.loadError': 'Chưa nhập gì. Hãy thử lại.',
+  'trips.retry': 'Thử lại',
+  'trips.noneToImport.title': 'Không có chuyến đi để nhập',
+  'trips.noneToImport.body':
+    'Không thể thêm chuyến đi riêng tư vào nhật ký mà người khác đọc được.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

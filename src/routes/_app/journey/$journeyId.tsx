@@ -13,7 +13,11 @@ import {
   Trash2,
 } from 'lucide-react'
 
-import { JourneyActions, focusPageHeading } from '#/components/journey'
+import {
+  JourneyActions,
+  JourneyTrips,
+  focusPageHeading,
+} from '#/components/journey'
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
 import { NotFoundPanel } from '#/components/layout/not-found'
@@ -26,8 +30,11 @@ import {
   IconButton,
   Skeleton,
   isoDay,
+  staggerDelay,
 } from '#/components/ui'
 import { requireFound } from '#/lib/absence'
+import { cn } from '#/lib/cn'
+import { isAnchor } from '#/lib/journal/anchors'
 import { useLocale, useTranslate } from '#/lib/i18n'
 import { Markdown } from '#/lib/markdown/render'
 import {
@@ -50,7 +57,7 @@ import { JOURNEY_STATUS_TONE, toneFor } from '../-lib/tone'
 import { HeaderSkeleton, Panel } from '../-ui/scaffold'
 import { moodName } from './-lib/entry'
 import { preparePhoto } from './-lib/photo'
-import { journalWrites } from './-lib/writes'
+import { journalWrites, tripLinkWrites } from './-lib/writes'
 import { EntryComposer, EntryDeleteDialog } from './-ui/entry-composer'
 import { EntryPhoto } from './-ui/entry-photo'
 
@@ -93,6 +100,9 @@ function StoryPage() {
     JourneyEntryCard | 'new' | null
   >(null)
   const [deleting, setDeleting] = React.useState<string | null>(null)
+  /** The entries on screen before an import, so what it brought can be told apart. */
+  const [beforeImport, setBeforeImport] =
+    React.useState<ReadonlySet<string> | null>(null)
   const newEntry = React.useRef<HTMLButtonElement>(null)
 
   const newEntryButton = data.canWrite ? (
@@ -107,6 +117,14 @@ function StoryPage() {
       {t('journal.entry.new')}
     </Button>
   ) : null
+
+  const arrived = new Set(
+    beforeImport === null
+      ? []
+      : data.entries
+          .filter((entry) => isAnchor(entry) && !beforeImport.has(entry.id))
+          .map((entry) => entry.id),
+  )
 
   return (
     <AppFrame>
@@ -184,6 +202,10 @@ function StoryPage() {
                 value={formatNumber(journey.entryCount, locale)}
               />
               <CoverFigure
+                label={t('journal.figure.places')}
+                value={formatNumber(journey.placeCount, locale)}
+              />
+              <CoverFigure
                 label={t('journal.figure.photos')}
                 value={formatNumber(journey.photoCount, locale)}
               />
@@ -223,7 +245,23 @@ function StoryPage() {
                 )}
                 <ol className="flex flex-col gap-5">
                   {data.entries.map((entry) => (
-                    <li key={entry.id} className="min-w-0">
+                    <li
+                      key={entry.id}
+                      className={cn(
+                        'min-w-0',
+                        arrived.has(entry.id) &&
+                          'animate-anchor-in motion-reduce:animate-overlay-in',
+                      )}
+                      style={
+                        arrived.has(entry.id)
+                          ? {
+                              animationDelay: staggerDelay(
+                                [...arrived].indexOf(entry.id),
+                              ),
+                            }
+                          : undefined
+                      }
+                    >
                       <EntryCard
                         entry={entry}
                         data={data}
@@ -260,6 +298,23 @@ function StoryPage() {
                 />
               </dl>
             </Panel>
+
+            {data.trips.length === 0 && !journey.canManage ? null : (
+              <Panel label={t('journal.trips.label')}>
+                <JourneyTrips
+                  journeyId={journey.id}
+                  trips={data.trips}
+                  canManage={journey.canManage}
+                  writes={tripLinkWrites}
+                  onImported={async () => {
+                    setBeforeImport(
+                      new Set(data.entries.map((entry) => entry.id)),
+                    )
+                    await router.invalidate()
+                  }}
+                />
+              </Panel>
+            )}
 
             {data.moods.length === 0 ? null : (
               <Panel

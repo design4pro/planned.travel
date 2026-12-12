@@ -147,6 +147,51 @@ const messages = {
   'journalDelete.titleLabel': 'Judul jurnal',
   'journalDelete.summary':
     'Jurnal ini berisi {entries}, {places}, dan {photos}.',
+  'figure.places': 'Tempat',
+  'card.places': {
+    other: '{count} tempat',
+  },
+  'trips.label': 'Perjalanan',
+  'trips.empty.title': 'Jurnal ini belum terhubung ke perjalanan',
+  'trips.empty.body':
+    'Jangkar adalah tempat dari suatu perjalanan yang bisa Anda tulis.',
+  'trips.import': 'Impor tempat dari perjalanan',
+  'trips.dialog.title': 'Impor tempat dari perjalanan',
+  'trips.dialog.description':
+    'Setiap tempat menjadi jangkar di jurnal ini. Tempat yang sudah ada dilewati.',
+  'trips.pick': 'Perjalanan',
+  'trips.pickPlaceholder': 'Pilih perjalanan',
+  'trips.willAdd': {
+    other:
+      'Menambahkan {count} tempat sebagai jangkar; yang sudah ada dilewati.',
+  },
+  'trips.audience.workspace':
+    'Semua orang di ruang kerja ini akan melihat tempat-tempat ini.',
+  'trips.audience.trip':
+    'Semua orang yang bisa membuka {trip} akan melihat tempat-tempat ini.',
+  'trips.audience.owner': 'Hanya Anda yang akan melihat tempat-tempat ini.',
+  'trips.audience.stays':
+    'Salinannya tetap ada meskipun perjalanan nanti diubah atau dihapus.',
+  'trips.submit': 'Impor tempat',
+  'trips.importing': 'Mengimpor',
+  'trips.progress': {
+    other: '{count} tempat ditambahkan sejauh ini',
+  },
+  'trips.added': {
+    other: '{count} tempat ditambahkan',
+  },
+  'trips.partial':
+    '{added} dari {total} ditambahkan. Impor lagi untuk sisanya.',
+  'trips.none': 'Semua tempat dari perjalanan itu sudah ada di sini',
+  'trips.error': 'Tempat tidak diimpor. Tidak ada yang ditambahkan dua kali.',
+  'trips.cancel': 'Batal',
+  'trips.loading': 'Memuat perjalanan Anda',
+  'trips.loadErrorTitle': 'Perjalanan Anda tidak bisa dimuat',
+  'trips.loadError': 'Tidak ada yang diimpor. Coba lagi.',
+  'trips.retry': 'Coba lagi',
+  'trips.noneToImport.title': 'Tidak ada perjalanan untuk diimpor',
+  'trips.noneToImport.body':
+    'Perjalanan pribadi tidak bisa ditambahkan ke jurnal yang dapat dibaca orang lain.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

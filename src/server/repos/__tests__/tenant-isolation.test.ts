@@ -198,6 +198,9 @@ import {
   listRecentEntries,
   publishJourney,
   readJournalDeleteSummary,
+  importTripPlaceAnchors,
+  listJourneyTrips,
+  listLinkableTrips,
   restoreJourney,
   tallyMoods,
   unpublishJourney,
@@ -1309,6 +1312,58 @@ describe('tenant isolation', () => {
     harness = await createHarness()
     alpha = await seedWorld(await harness.seedTenant('alpha'))
     beta = await seedWorld(await harness.seedTenant('beta'))
+  })
+
+  describe('journal anchors (#1100)', () => {
+    it('refuses both foreign parentings and stamps every row it writes', async () => {
+      const harness = await createHarness()
+      try {
+        const a = await harness.seedTenant('anchors-a')
+        const b = await harness.seedTenant('anchors-b')
+        const seed = async (tenant: typeof a) => {
+          const trip = await createTrip(tenant.scope, {
+            title: 'Trip',
+            visibility: 'organization',
+          })
+          await createPlace(tenant.scope, { tripId: trip.id, name: 'Place' })
+          const journey = await createJourney(tenant.scope, {
+            title: 'Journal',
+          })
+          return { tripId: trip.id, journeyId: journey.id }
+        }
+        const own = await seed(a)
+        const foreign = await seed(b)
+        const counts = () =>
+          Promise.all([
+            listJourneyEntries(a.scope, own.journeyId),
+            listJourneyEntries(b.scope, foreign.journeyId),
+          ]).then((rows) => rows.map((entries) => entries.length))
+
+        await expect(
+          importTripPlaceAnchors(a.scope, own.journeyId, foreign.tripId),
+        ).rejects.toBeInstanceOf(NotFoundError)
+        await expect(
+          importTripPlaceAnchors(a.scope, foreign.journeyId, own.tripId),
+        ).rejects.toBeInstanceOf(NotFoundError)
+        await expect(
+          listJourneyTrips(a.scope, foreign.journeyId),
+        ).rejects.toBeInstanceOf(NotFoundError)
+        await expect(
+          listLinkableTrips(a.scope, foreign.journeyId),
+        ).rejects.toBeInstanceOf(NotFoundError)
+        expect(await counts()).toEqual([0, 0])
+
+        await importTripPlaceAnchors(a.scope, own.journeyId, own.tripId)
+        expect(
+          (await listJourneyEntries(a.scope, own.journeyId)).map(
+            (entry) => entry.organizationId,
+          ),
+        ).toEqual([a.organizationId])
+        expect(await counts()).toEqual([1, 0])
+      } finally {
+        harness.close()
+      }
+    })
   })
 
   describe('journey entry sources (#1407)', () => {

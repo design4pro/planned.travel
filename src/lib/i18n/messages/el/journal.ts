@@ -157,6 +157,54 @@ const messages = {
   'journalDelete.titleLabel': 'Τίτλος ημερολογίου',
   'journalDelete.summary':
     'Αυτό το ημερολόγιο περιέχει {entries}, {places} και {photos}.',
+  'figure.places': 'Μέρη',
+  'card.places': {
+    one: '{count} μέρος',
+    other: '{count} μέρη',
+  },
+  'trips.label': 'Ταξίδια',
+  'trips.empty.title': 'Αυτό το ημερολόγιο δεν συνδέεται ακόμη με ταξίδι',
+  'trips.empty.body':
+    'Άγκυρα είναι ένα μέρος από ταξίδι για το οποίο μπορείτε να γράψετε.',
+  'trips.import': 'Εισαγωγή μερών από ταξίδι',
+  'trips.dialog.title': 'Εισαγωγή μερών από ταξίδι',
+  'trips.dialog.description':
+    'Κάθε μέρος γίνεται άγκυρα σε αυτό το ημερολόγιο. Όσα υπάρχουν ήδη παραλείπονται.',
+  'trips.pick': 'Ταξίδι',
+  'trips.pickPlaceholder': 'Επιλέξτε ταξίδι',
+  'trips.willAdd': {
+    one: 'Προσθέτει {count} μέρος ως άγκυρα· όσα υπάρχουν ήδη παραλείπονται.',
+    other: 'Προσθέτει {count} μέρη ως άγκυρες· όσα υπάρχουν ήδη παραλείπονται.',
+  },
+  'trips.audience.workspace':
+    'Όλοι σε αυτόν τον χώρο εργασίας θα βλέπουν αυτά τα μέρη.',
+  'trips.audience.trip':
+    'Όλοι όσοι μπορούν να ανοίξουν το {trip} θα βλέπουν αυτά τα μέρη.',
+  'trips.audience.owner': 'Μόνο εσείς θα βλέπετε αυτά τα μέρη.',
+  'trips.audience.stays':
+    'Τα αντίγραφα παραμένουν αν το ταξίδι αλλάξει ή διαγραφεί αργότερα.',
+  'trips.submit': 'Εισαγωγή μερών',
+  'trips.importing': 'Γίνεται εισαγωγή',
+  'trips.progress': {
+    one: 'Προστέθηκε {count} μέρος μέχρι στιγμής',
+    other: 'Προστέθηκαν {count} μέρη μέχρι στιγμής',
+  },
+  'trips.added': {
+    one: 'Προστέθηκε {count} μέρος',
+    other: 'Προστέθηκαν {count} μέρη',
+  },
+  'trips.partial':
+    'Προστέθηκαν {added} από {total}. Κάντε ξανά εισαγωγή για τα υπόλοιπα.',
+  'trips.none': 'Όλα τα μέρη αυτού του ταξιδιού υπάρχουν ήδη',
+  'trips.error': 'Τα μέρη δεν εισήχθησαν. Τίποτα δεν προστέθηκε δύο φορές.',
+  'trips.cancel': 'Άκυρο',
+  'trips.loading': 'Φόρτωση των ταξιδιών σας',
+  'trips.loadErrorTitle': 'Δεν φορτώθηκαν τα ταξίδια σας',
+  'trips.loadError': 'Δεν εισήχθη τίποτα. Δοκιμάστε ξανά.',
+  'trips.retry': 'Δοκιμάστε ξανά',
+  'trips.noneToImport.title': 'Δεν υπάρχουν ταξίδια για εισαγωγή',
+  'trips.noneToImport.body':
+    'Τα ιδιωτικά ταξίδια δεν μπορούν να προστεθούν σε ημερολόγιο που διαβάζουν άλλοι.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

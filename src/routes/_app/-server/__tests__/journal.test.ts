@@ -14,6 +14,8 @@ import {
   listJourneyEntries,
   publishJourney,
 } from '#/server/repos/journey'
+import { createPlace } from '#/server/repos/places'
+import { createTrip } from '#/server/repos/trips'
 import { createHarness } from '#/server/repos/__tests__/harness'
 import { getStorageUsage } from '#/server/repos/files'
 import { fakeBucket } from '#/server/storage/__tests__/fake-bucket'
@@ -54,6 +56,8 @@ const {
   deleteJournalEntryFn,
   deleteJourneyFn,
   deleteJournalPhotoFn,
+  importTripPlacesFn,
+  journalTripLinksFn,
   uploadJournalPhotoFn,
   journalDeleteSummaryFn,
   setJourneyStatusFn,
@@ -252,6 +256,63 @@ describe('deleteJourneyFn', () => {
     expect(await refusedAtBoundary({ journeyId }, journalDeleteSummaryFn)).toBe(
       false,
     )
+  })
+})
+
+describe('importTripPlacesFn', () => {
+  const seedTrip = async () => {
+    const trip = await createTrip(tenant.scope, {
+      title: 'Lisbon',
+      visibility: 'organization',
+    })
+    await createPlace(tenant.scope, { tripId: trip.id, name: 'Castle' })
+    return trip.id
+  }
+  const importPlaces = (tripId: string) =>
+    startStorage.run(startContext(), () =>
+      importTripPlacesFn({ data: { journeyId, tripId } }),
+    )
+
+  it('writes the anchors', async () => {
+    await importPlaces(await seedTrip())
+
+    expect(
+      (await listJourneyEntries(tenant.scope, journeyId)).map(
+        (entry) => entry.title,
+      ),
+    ).toEqual(['Castle'])
+  })
+
+  it('refuses a reader who is not the owner and writes nothing', async () => {
+    const tripId = await seedTrip()
+    stubs.scope = tenant.scopeFor(await tenant.addUser('Reader'))
+
+    await expect(importPlaces(tripId)).rejects.toMatchObject({
+      code: 'FORBIDDEN',
+    })
+    expect(await listJourneyEntries(tenant.scope, journeyId)).toEqual([])
+  })
+
+  it.each([
+    ['an organization', { organizationId: 'org' }],
+    ['a user', { userId: 'somebody' }],
+    ['a date', { today: '2026-01-01' }],
+  ])('takes no %s at the boundary', async (_what, extra) => {
+    expect(
+      await refusedAtBoundary(
+        { journeyId, tripId: journeyId, ...extra },
+        importTripPlacesFn,
+      ),
+    ).toBe(true)
+  })
+
+  it('takes the journal alone to list what can be imported', async () => {
+    expect(await refusedAtBoundary({ journeyId }, journalTripLinksFn)).toBe(
+      false,
+    )
+    expect(
+      await refusedAtBoundary({ journeyId, tripId: 'x' }, journalTripLinksFn),
+    ).toBe(true)
   })
 })
 

@@ -152,6 +152,54 @@ const messages = {
   'journalDelete.retry': 'Tekrar dene',
   'journalDelete.titleLabel': 'Günlük başlığı',
   'journalDelete.summary': 'Bu günlükte {entries}, {places} ve {photos} var.',
+  'figure.places': 'Yerler',
+  'card.places': {
+    one: '{count} yer',
+    other: '{count} yer',
+  },
+  'trips.label': 'Yolculuklar',
+  'trips.empty.title': 'Bu günlük henüz bir yolculuğa bağlı değil',
+  'trips.empty.body':
+    'Çapa, bir yolculuktan hakkında yazabileceğiniz bir yerdir.',
+  'trips.import': 'Bir yolculuğun yerlerini içe aktar',
+  'trips.dialog.title': 'Bir yolculuğun yerlerini içe aktar',
+  'trips.dialog.description':
+    'Her yer bu günlükte bir çapa olur. Zaten burada olanlar atlanır.',
+  'trips.pick': 'Yolculuk',
+  'trips.pickPlaceholder': 'Bir yolculuk seçin',
+  'trips.willAdd': {
+    one: '{count} yeri çapa olarak ekler; zaten burada olanlar atlanır.',
+    other: '{count} yeri çapa olarak ekler; zaten burada olanlar atlanır.',
+  },
+  'trips.audience.workspace':
+    'Bu çalışma alanındaki herkes bu yerleri görecek.',
+  'trips.audience.trip':
+    '{trip} yolculuğunu açabilen herkes bu yerleri görecek.',
+  'trips.audience.owner': 'Bu yerleri yalnızca siz göreceksiniz.',
+  'trips.audience.stays':
+    'Yolculuk sonradan değiştirilse veya silinse de kopyalar kalır.',
+  'trips.submit': 'Yerleri içe aktar',
+  'trips.importing': 'İçe aktarılıyor',
+  'trips.progress': {
+    one: 'Şu ana kadar {count} yer eklendi',
+    other: 'Şu ana kadar {count} yer eklendi',
+  },
+  'trips.added': {
+    one: '{count} yer eklendi',
+    other: '{count} yer eklendi',
+  },
+  'trips.partial':
+    '{total} yerden {added} tanesi eklendi. Kalanlar için yeniden içe aktarın.',
+  'trips.none': 'O yolculuktaki her yer zaten burada',
+  'trips.error': 'Yerler içe aktarılmadı. Hiçbir şey iki kez eklenmedi.',
+  'trips.cancel': 'İptal',
+  'trips.loading': 'Yolculuklarınız yükleniyor',
+  'trips.loadErrorTitle': 'Yolculuklarınız yüklenemedi',
+  'trips.loadError': 'Hiçbir şey içe aktarılmadı. Tekrar deneyin.',
+  'trips.retry': 'Tekrar dene',
+  'trips.noneToImport.title': 'İçe aktarılacak yolculuk yok',
+  'trips.noneToImport.body':
+    'Özel yolculuklar, başkalarının okuyabildiği bir günlüğe eklenemez.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

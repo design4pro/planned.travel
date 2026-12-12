@@ -141,6 +141,44 @@ const messages = {
   'journalDelete.retry': '再試一次',
   'journalDelete.titleLabel': '日記標題',
   'journalDelete.summary': '這本日記包含{entries}、{places}和{photos}。',
+  'figure.places': '地點',
+  'card.places': {
+    other: '{count}個地點',
+  },
+  'trips.label': '旅程',
+  'trips.empty.title': '這本日記尚未連結任何旅程',
+  'trips.empty.body': '錨點是旅程中的一個地點，你可以圍繞它寫作。',
+  'trips.import': '匯入旅程中的地點',
+  'trips.dialog.title': '匯入旅程中的地點',
+  'trips.dialog.description':
+    '每個地點都會成為這本日記中的錨點。已在此處的地點會略過。',
+  'trips.pick': '旅程',
+  'trips.pickPlaceholder': '選擇旅程',
+  'trips.willAdd': {
+    other: '將新增{count}個地點作為錨點；已在此處的會略過。',
+  },
+  'trips.audience.workspace': '此工作區中的所有人都能看到這些地點。',
+  'trips.audience.trip': '所有能開啟 {trip} 的人都能看到這些地點。',
+  'trips.audience.owner': '只有你能看到這些地點。',
+  'trips.audience.stays': '即使日後旅程被變更或刪除，副本仍會保留。',
+  'trips.submit': '匯入地點',
+  'trips.importing': '正在匯入',
+  'trips.progress': {
+    other: '目前已新增{count}個地點',
+  },
+  'trips.added': {
+    other: '已新增{count}個地點',
+  },
+  'trips.partial': '已新增 {added}/{total}。請再次匯入其餘地點。',
+  'trips.none': '該旅程的所有地點都已在此',
+  'trips.error': '地點未匯入。沒有任何內容重複新增。',
+  'trips.cancel': '取消',
+  'trips.loading': '正在載入你的旅程',
+  'trips.loadErrorTitle': '無法載入你的旅程',
+  'trips.loadError': '沒有匯入任何內容。請再試一次。',
+  'trips.retry': '再試一次',
+  'trips.noneToImport.title': '沒有可匯入的旅程',
+  'trips.noneToImport.body': '私人旅程無法新增到他人可以閱讀的日記中。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

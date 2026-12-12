@@ -188,6 +188,56 @@ const messages = {
   'journalDelete.titleLabel': 'Journal title',
   'journalDelete.summary':
     'This journal holds {entries}, {places} and {photos}.',
+  /* ----------------------------------------------- the journal's trips */
+  /** The cover figure and card tally of places copied from trips. */
+  'figure.places': 'Places',
+  'card.places': {
+    one: '{count} place',
+    other: '{count} places',
+  },
+  'trips.label': 'Trips',
+  'trips.empty.title': 'This journal is not tied to a trip yet',
+  /** "Anchor" is the product's word for a place copied into a journal. */
+  'trips.empty.body':
+    'An anchor is a place from a trip that you can write against.',
+  'trips.import': "Import a trip's places",
+  'trips.dialog.title': "Import a trip's places",
+  'trips.dialog.description':
+    'Each place becomes an anchor in this journal. Places already here are skipped.',
+  'trips.pick': 'Trip',
+  'trips.pickPlaceholder': 'Choose a trip',
+  'trips.willAdd': {
+    one: 'Adds {count} place as an anchor; ones already here are skipped.',
+    other: 'Adds {count} places as anchors; ones already here are skipped.',
+  },
+  'trips.audience.workspace':
+    'Everyone in this workspace will see these places.',
+  /** `{trip}` is the title of the journal's own trip. */
+  'trips.audience.trip': 'Everyone who can open {trip} will see these places.',
+  'trips.audience.owner': 'Only you will see these places.',
+  'trips.audience.stays':
+    'The copies stay if the trip is later changed or deleted.',
+  'trips.submit': 'Import places',
+  'trips.importing': 'Importing',
+  'trips.progress': {
+    one: 'Added {count} place so far',
+    other: 'Added {count} places so far',
+  },
+  'trips.added': {
+    one: 'Added {count} place',
+    other: 'Added {count} places',
+  },
+  'trips.partial': 'Added {added} of {total}. Import again for the rest.',
+  'trips.none': 'Every place from that trip is already here',
+  'trips.error': 'The places were not imported. Nothing was added twice.',
+  'trips.cancel': 'Cancel',
+  'trips.loading': 'Loading your trips',
+  'trips.loadErrorTitle': 'Could not load your trips',
+  'trips.loadError': 'Nothing was imported. Try again.',
+  'trips.retry': 'Try again',
+  'trips.noneToImport.title': 'No trips to import',
+  'trips.noneToImport.body':
+    "Private trips can't be added to a journal other people can read.",
 } as const satisfies NamespaceMessages
 
 export default messages

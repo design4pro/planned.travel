@@ -8,6 +8,7 @@ import {
   canManageJourney,
   canWriteJournal,
 } from '#/lib/journal/policy'
+import { isAnchor } from '#/lib/journal/anchors'
 import { hasVisibleCharacter } from '#/lib/workspace-name'
 import { createServerFn } from '@tanstack/react-start'
 import { plainText } from '#/lib/markdown/plain-text'
@@ -41,6 +42,7 @@ import {
   listJourneysWithCounts,
   listLabels,
   listPastTrips,
+  listJourneyTrips,
   listRecentEntries,
   listTravelStats,
   listTripsWithoutJourney,
@@ -487,7 +489,9 @@ export interface JourneyCard {
   readonly coverGradient: string | null
   readonly startedOn: string | null
   readonly endedOn: string | null
+  /** What was written; anchors are counted as places. */
   readonly entryCount: number
+  readonly placeCount: number
   readonly photoCount: number
   readonly updatedAt: string
   /** Whether the reader may change this journal. A hint for the screen; the repository decides. */
@@ -512,6 +516,7 @@ export const loadJourneys = createServerFn({ method: 'GET' }).handler(
         startedOn: row.startedOn,
         endedOn: row.endedOn,
         entryCount: row.entryCount,
+        placeCount: row.placeCount,
         photoCount: row.photoCount,
         updatedAt: isoOfRequired(row.updatedAt),
         canManage: canManageJourney(row, scope.ctx.userId),
@@ -656,6 +661,11 @@ export interface JourneyEntryCard {
 export interface JourneyStoryPayload {
   readonly journey: JourneyCard
   readonly entries: ReadonlyArray<JourneyEntryCard>
+  /** The trips it draws on, those the reader can read. */
+  readonly trips: ReadonlyArray<{
+    readonly tripId: string
+    readonly title: string
+  }>
   readonly canWrite: boolean
   readonly moods: ReadonlyArray<{
     readonly id: string
@@ -682,10 +692,16 @@ export const loadJourneyStory = createServerFn({ method: 'GET' })
     ])
     if (story === null || writer === null) return ABSENT
 
-    const people = await peopleFor(
-      scope,
-      story.entries.map((entry) => entry.entry.authorUserId),
-    )
+    const [people, trips] = await Promise.all([
+      peopleFor(
+        scope,
+        story.entries.map((entry) => entry.entry.authorUserId),
+      ),
+      listJourneyTrips(scope, data.journeyId),
+    ])
+    const anchorCount = story.entries.filter(({ entry }) =>
+      isAnchor(entry),
+    ).length
 
     const photoCount = story.entries.reduce(
       (total, entry) => total + entry.photos.length,
@@ -704,6 +720,7 @@ export const loadJourneyStory = createServerFn({ method: 'GET' })
       })),
       unattachedPhotos: 0,
       people,
+      trips: trips.map(({ tripId, title }) => ({ tripId, title })),
       journey: {
         id: story.journey.id,
         title: story.journey.title,
@@ -715,7 +732,8 @@ export const loadJourneyStory = createServerFn({ method: 'GET' })
         coverGradient: story.journey.coverGradient,
         startedOn: story.journey.startedOn,
         endedOn: story.journey.endedOn,
-        entryCount: story.entries.length,
+        entryCount: story.entries.length - anchorCount,
+        placeCount: anchorCount,
         photoCount,
         updatedAt: isoOfRequired(story.journey.updatedAt),
         canManage: canManageJourney(story.journey, scope.ctx.userId),

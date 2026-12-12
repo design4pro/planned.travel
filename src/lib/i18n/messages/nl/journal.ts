@@ -155,6 +155,54 @@ const messages = {
   'journalDelete.retry': 'Opnieuw proberen',
   'journalDelete.titleLabel': 'Titel van het dagboek',
   'journalDelete.summary': 'Dit dagboek bevat {entries}, {places} en {photos}.',
+  'figure.places': 'Plaatsen',
+  'card.places': {
+    one: '{count} plaats',
+    other: '{count} plaatsen',
+  },
+  'trips.label': 'Reizen',
+  'trips.empty.title': 'Dit dagboek is nog niet aan een reis gekoppeld',
+  'trips.empty.body':
+    'Een anker is een plaats uit een reis waarover je kunt schrijven.',
+  'trips.import': 'Plaatsen van een reis importeren',
+  'trips.dialog.title': 'Plaatsen van een reis importeren',
+  'trips.dialog.description':
+    'Elke plaats wordt een anker in dit dagboek. Plaatsen die er al staan, worden overgeslagen.',
+  'trips.pick': 'Reis',
+  'trips.pickPlaceholder': 'Kies een reis',
+  'trips.willAdd': {
+    one: 'Voegt {count} plaats toe als anker; wat er al staat, wordt overgeslagen.',
+    other:
+      'Voegt {count} plaatsen toe als ankers; wat er al staat, wordt overgeslagen.',
+  },
+  'trips.audience.workspace': 'Iedereen in deze werkruimte ziet deze plaatsen.',
+  'trips.audience.trip': 'Iedereen die {trip} kan openen, ziet deze plaatsen.',
+  'trips.audience.owner': 'Alleen jij ziet deze plaatsen.',
+  'trips.audience.stays':
+    'De kopieën blijven bestaan als de reis later wordt gewijzigd of verwijderd.',
+  'trips.submit': 'Plaatsen importeren',
+  'trips.importing': 'Bezig met importeren',
+  'trips.progress': {
+    one: 'Tot nu toe {count} plaats toegevoegd',
+    other: 'Tot nu toe {count} plaatsen toegevoegd',
+  },
+  'trips.added': {
+    one: '{count} plaats toegevoegd',
+    other: '{count} plaatsen toegevoegd',
+  },
+  'trips.partial':
+    '{added} van {total} toegevoegd. Importeer opnieuw voor de rest.',
+  'trips.none': 'Alle plaatsen van die reis staan hier al',
+  'trips.error':
+    'De plaatsen zijn niet geïmporteerd. Er is niets dubbel toegevoegd.',
+  'trips.cancel': 'Annuleren',
+  'trips.loading': 'Je reizen worden geladen',
+  'trips.loadErrorTitle': 'Je reizen konden niet worden geladen',
+  'trips.loadError': 'Er is niets geïmporteerd. Probeer het opnieuw.',
+  'trips.retry': 'Opnieuw proberen',
+  'trips.noneToImport.title': 'Geen reizen om te importeren',
+  'trips.noneToImport.body':
+    'Privéreizen kunnen niet worden toegevoegd aan een dagboek dat anderen kunnen lezen.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

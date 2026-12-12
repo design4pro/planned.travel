@@ -4,6 +4,7 @@ import {
   BookOpen,
   Camera,
   Compass,
+  MapPin,
   Milestone,
   NotebookPen,
   Quote,
@@ -566,6 +567,7 @@ function Unwritten({
  * ---------------------------------------------------------------------------------------------- */
 
 function JourneyTile({ journey }: { journey: JourneyCard }) {
+  const t = useTranslate()
   const locale = useLocale()
   const range = formatDateRange(journey.startedOn, journey.endedOn, locale)
   const cover = coverFor(journey.id)
@@ -619,6 +621,12 @@ function JourneyTile({ journey }: { journey: JourneyCard }) {
               <BookOpen aria-hidden className="size-3.5 text-ink-4" />
               <span className="tabular-nums">
                 {pluralise(journey.entryCount, 'entry', 'entries')}
+              </span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin aria-hidden className="size-3.5 text-ink-4" />
+              <span className="tabular-nums">
+                {t('journal.card.places', { count: journey.placeCount })}
               </span>
             </span>
             <span className="tabular-nums">{range ?? 'Dates not set'}</span>

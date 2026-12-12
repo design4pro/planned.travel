@@ -162,6 +162,60 @@ const messages = {
   'journalDelete.titleLabel': 'Titolo del diario',
   'journalDelete.summary':
     'Questo diario contiene {entries}, {places} e {photos}.',
+  'figure.places': 'Luoghi',
+  'card.places': {
+    one: '{count} luogo',
+    many: '{count} luoghi',
+    other: '{count} luoghi',
+  },
+  'trips.label': 'Viaggi',
+  'trips.empty.title': 'Questo diario non è ancora collegato a un viaggio',
+  'trips.empty.body':
+    'Un’ancora è un luogo di un viaggio di cui puoi scrivere.',
+  'trips.import': 'Importa i luoghi di un viaggio',
+  'trips.dialog.title': 'Importa i luoghi di un viaggio',
+  'trips.dialog.description':
+    'Ogni luogo diventa un’ancora in questo diario. Quelli già presenti vengono saltati.',
+  'trips.pick': 'Viaggio',
+  'trips.pickPlaceholder': 'Scegli un viaggio',
+  'trips.willAdd': {
+    one: 'Aggiunge {count} luogo come ancora; quelli già presenti vengono saltati.',
+    many: 'Aggiunge {count} luoghi come ancore; quelli già presenti vengono saltati.',
+    other:
+      'Aggiunge {count} luoghi come ancore; quelli già presenti vengono saltati.',
+  },
+  'trips.audience.workspace':
+    'Tutti in questo spazio di lavoro vedranno questi luoghi.',
+  'trips.audience.trip':
+    'Tutti coloro che possono aprire {trip} vedranno questi luoghi.',
+  'trips.audience.owner': 'Solo tu vedrai questi luoghi.',
+  'trips.audience.stays':
+    'Le copie restano anche se in seguito il viaggio viene modificato o eliminato.',
+  'trips.submit': 'Importa luoghi',
+  'trips.importing': 'Importazione in corso',
+  'trips.progress': {
+    one: '{count} luogo aggiunto finora',
+    many: '{count} luoghi aggiunti finora',
+    other: '{count} luoghi aggiunti finora',
+  },
+  'trips.added': {
+    one: '{count} luogo aggiunto',
+    many: '{count} luoghi aggiunti',
+    other: '{count} luoghi aggiunti',
+  },
+  'trips.partial':
+    'Aggiunti {added} di {total}. Importa di nuovo per il resto.',
+  'trips.none': 'Tutti i luoghi di quel viaggio sono già qui',
+  'trips.error':
+    'I luoghi non sono stati importati. Nulla è stato aggiunto due volte.',
+  'trips.cancel': 'Annulla',
+  'trips.loading': 'Caricamento dei tuoi viaggi',
+  'trips.loadErrorTitle': 'Impossibile caricare i tuoi viaggi',
+  'trips.loadError': 'Nulla è stato importato. Riprova.',
+  'trips.retry': 'Riprova',
+  'trips.noneToImport.title': 'Nessun viaggio da importare',
+  'trips.noneToImport.body':
+    'I viaggi privati non si possono aggiungere a un diario leggibile da altre persone.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

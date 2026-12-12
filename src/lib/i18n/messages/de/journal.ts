@@ -157,6 +157,55 @@ const messages = {
   'journalDelete.titleLabel': 'Titel des Reisetagebuchs',
   'journalDelete.summary':
     'Dieses Reisetagebuch enthält {entries}, {places} und {photos}.',
+  'figure.places': 'Orte',
+  'card.places': {
+    one: '{count} Ort',
+    other: '{count} Orte',
+  },
+  'trips.label': 'Reisen',
+  'trips.empty.title':
+    'Dieses Reisetagebuch ist noch mit keiner Reise verknüpft',
+  'trips.empty.body':
+    'Ein Anker ist ein Ort aus einer Reise, zu dem Sie schreiben können.',
+  'trips.import': 'Orte einer Reise importieren',
+  'trips.dialog.title': 'Orte einer Reise importieren',
+  'trips.dialog.description':
+    'Jeder Ort wird in diesem Reisetagebuch zu einem Anker. Bereits vorhandene Orte werden übersprungen.',
+  'trips.pick': 'Reise',
+  'trips.pickPlaceholder': 'Reise auswählen',
+  'trips.willAdd': {
+    one: 'Fügt {count} Ort als Anker hinzu; bereits vorhandene werden übersprungen.',
+    other:
+      'Fügt {count} Orte als Anker hinzu; bereits vorhandene werden übersprungen.',
+  },
+  'trips.audience.workspace': 'Alle in diesem Arbeitsbereich sehen diese Orte.',
+  'trips.audience.trip': 'Alle, die {trip} öffnen können, sehen diese Orte.',
+  'trips.audience.owner': 'Nur Sie sehen diese Orte.',
+  'trips.audience.stays':
+    'Die Kopien bleiben erhalten, auch wenn die Reise später geändert oder gelöscht wird.',
+  'trips.submit': 'Orte importieren',
+  'trips.importing': 'Wird importiert',
+  'trips.progress': {
+    one: 'Bisher {count} Ort hinzugefügt',
+    other: 'Bisher {count} Orte hinzugefügt',
+  },
+  'trips.added': {
+    one: '{count} Ort hinzugefügt',
+    other: '{count} Orte hinzugefügt',
+  },
+  'trips.partial':
+    '{added} von {total} hinzugefügt. Importieren Sie erneut für den Rest.',
+  'trips.none': 'Alle Orte dieser Reise sind bereits hier',
+  'trips.error':
+    'Die Orte wurden nicht importiert. Nichts wurde doppelt hinzugefügt.',
+  'trips.cancel': 'Abbrechen',
+  'trips.loading': 'Ihre Reisen werden geladen',
+  'trips.loadErrorTitle': 'Reisen konnten nicht geladen werden',
+  'trips.loadError': 'Nichts wurde importiert. Versuchen Sie es erneut.',
+  'trips.retry': 'Erneut versuchen',
+  'trips.noneToImport.title': 'Keine Reisen zum Importieren',
+  'trips.noneToImport.body':
+    'Private Reisen können nicht in ein Reisetagebuch übernommen werden, das andere lesen können.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -154,6 +154,53 @@ const messages = {
   'journalDelete.titleLabel': 'Dagbokens titel',
   'journalDelete.summary':
     'Den här dagboken innehåller {entries}, {places} och {photos}.',
+  'figure.places': 'Platser',
+  'card.places': {
+    one: '{count} plats',
+    other: '{count} platser',
+  },
+  'trips.label': 'Resor',
+  'trips.empty.title': 'Den här dagboken är ännu inte kopplad till någon resa',
+  'trips.empty.body':
+    'Ett ankare är en plats från en resa som du kan skriva om.',
+  'trips.import': 'Importera platser från en resa',
+  'trips.dialog.title': 'Importera platser från en resa',
+  'trips.dialog.description':
+    'Varje plats blir ett ankare i dagboken. Platser som redan finns hoppas över.',
+  'trips.pick': 'Resa',
+  'trips.pickPlaceholder': 'Välj en resa',
+  'trips.willAdd': {
+    one: 'Lägger till {count} plats som ankare; de som redan finns hoppas över.',
+    other:
+      'Lägger till {count} platser som ankare; de som redan finns hoppas över.',
+  },
+  'trips.audience.workspace':
+    'Alla i den här arbetsytan kommer att se platserna.',
+  'trips.audience.trip': 'Alla som kan öppna {trip} kommer att se platserna.',
+  'trips.audience.owner': 'Bara du kommer att se platserna.',
+  'trips.audience.stays':
+    'Kopiorna finns kvar även om resan senare ändras eller tas bort.',
+  'trips.submit': 'Importera platser',
+  'trips.importing': 'Importerar',
+  'trips.progress': {
+    one: '{count} plats tillagd hittills',
+    other: '{count} platser tillagda hittills',
+  },
+  'trips.added': {
+    one: '{count} plats tillagd',
+    other: '{count} platser tillagda',
+  },
+  'trips.partial': '{added} av {total} tillagda. Importera igen för resten.',
+  'trips.none': 'Alla platser från den resan finns redan här',
+  'trips.error': 'Platserna importerades inte. Inget lades till två gånger.',
+  'trips.cancel': 'Avbryt',
+  'trips.loading': 'Läser in dina resor',
+  'trips.loadErrorTitle': 'Det gick inte att läsa in dina resor',
+  'trips.loadError': 'Inget importerades. Försök igen.',
+  'trips.retry': 'Försök igen',
+  'trips.noneToImport.title': 'Inga resor att importera',
+  'trips.noneToImport.body':
+    'Privata resor kan inte läggas till i en dagbok som andra kan läsa.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

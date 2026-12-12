@@ -165,6 +165,60 @@ const messages = {
   'journalDelete.retry': 'Спробувати ще раз',
   'journalDelete.titleLabel': 'Назва щоденника',
   'journalDelete.summary': 'Вміст щоденника: {entries}, {places} і {photos}.',
+  'figure.places': 'Місця',
+  'card.places': {
+    one: '{count} місце',
+    few: '{count} місця',
+    many: '{count} місць',
+    other: '{count} місця',
+  },
+  'trips.label': 'Подорожі',
+  'trips.empty.title': 'Цей щоденник ще не пов’язаний із подорожжю',
+  'trips.empty.body': 'Якір — це місце з подорожі, про яке можна написати.',
+  'trips.import': 'Імпортувати місця з подорожі',
+  'trips.dialog.title': 'Імпортувати місця з подорожі',
+  'trips.dialog.description':
+    'Кожне місце стане якорем у цьому щоденнику. Уже додані буде пропущено.',
+  'trips.pick': 'Подорож',
+  'trips.pickPlaceholder': 'Виберіть подорож',
+  'trips.willAdd': {
+    one: 'Додасть {count} місце як якір; уже додані буде пропущено.',
+    few: 'Додасть {count} місця як якорі; уже додані буде пропущено.',
+    many: 'Додасть {count} місць як якорі; уже додані буде пропущено.',
+    other: 'Додасть {count} місця як якорі; уже додані буде пропущено.',
+  },
+  'trips.audience.workspace':
+    'Ці місця побачать усі в цьому робочому просторі.',
+  'trips.audience.trip': 'Ці місця побачать усі, хто може відкрити {trip}.',
+  'trips.audience.owner': 'Ці місця бачитимете лише ви.',
+  'trips.audience.stays':
+    'Копії залишаться, навіть якщо подорож згодом змінять або видалять.',
+  'trips.submit': 'Імпортувати місця',
+  'trips.importing': 'Імпорт',
+  'trips.progress': {
+    one: 'Поки додано {count} місце',
+    few: 'Поки додано {count} місця',
+    many: 'Поки додано {count} місць',
+    other: 'Поки додано {count} місця',
+  },
+  'trips.added': {
+    one: 'Додано {count} місце',
+    few: 'Додано {count} місця',
+    many: 'Додано {count} місць',
+    other: 'Додано {count} місця',
+  },
+  'trips.partial':
+    'Додано {added} з {total}. Імпортуйте ще раз, щоб додати решту.',
+  'trips.none': 'Усі місця з цієї подорожі вже тут',
+  'trips.error': 'Місця не імпортовано. Нічого не додано двічі.',
+  'trips.cancel': 'Скасувати',
+  'trips.loading': 'Завантаження ваших подорожей',
+  'trips.loadErrorTitle': 'Не вдалося завантажити подорожі',
+  'trips.loadError': 'Нічого не імпортовано. Спробуйте ще раз.',
+  'trips.retry': 'Спробувати ще раз',
+  'trips.noneToImport.title': 'Немає подорожей для імпорту',
+  'trips.noneToImport.body':
+    'Приватні подорожі не можна додати до щоденника, який можуть читати інші.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

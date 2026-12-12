@@ -213,6 +213,7 @@
     both;
   --animate-tooltip-out: pt-fade-out 90ms var(--ease-in-quint) both;
   --animate-rise: pt-rise var(--duration) var(--ease-out-quint) both;
+  --animate-anchor-in: pt-anchor-in 200ms var(--ease-out-quint) both;
   --animate-fold-in: pt-fold-in var(--duration) var(--ease-out-quint) both;
   --animate-fold-out: pt-fold-out var(--duration) var(--ease-out-quint) both;
 
@@ -1083,6 +1084,18 @@
   to {
     opacity: 0;
     transform: translateY(-0.25rem);
+  }
+}
+
+/* An imported anchor arriving in a journal's list. */
+@keyframes pt-anchor-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

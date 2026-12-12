@@ -11,6 +11,8 @@ import {
   createEntry,
   deleteEntry,
   deleteJourney,
+  importTripPlaceAnchors,
+  listLinkableTrips,
   readJournalDeleteSummary,
   restoreJourney,
   updateEntry,
@@ -30,7 +32,11 @@ import {
   titleSchema,
 } from '#/server/repos/validation'
 import { appScope } from './context'
-import type { JournalDeleteSummary } from '#/server/repos/journey'
+import type {
+  AnchorImportResult,
+  JournalDeleteSummary,
+  LinkableTrips,
+} from '#/server/repos/journey'
 import {
   arrangeJournalPhotosSchema,
   createJournalEntrySchema,
@@ -111,6 +117,22 @@ export const deleteJourneyFn = createServerFn({ method: 'POST' })
     })
     await removeJournalObjects(scope, filesBucket(), keys)
     return { ok: true }
+  })
+
+/** What the import dialog offers; the owner's alone. */
+export const journalTripLinksFn = createServerFn({ method: 'GET' })
+  .validator(z.strictObject({ journeyId: idSchema }))
+  .handler(async ({ data }): Promise<LinkableTrips> => {
+    const scope = await appScope()
+    return listLinkableTrips(scope, data.journeyId)
+  })
+
+/** One call of the import; the dialog repeats it while places remain. */
+export const importTripPlacesFn = createServerFn({ method: 'POST' })
+  .validator(z.strictObject({ journeyId: idSchema, tripId: idSchema }))
+  .handler(async ({ data }): Promise<AnchorImportResult> => {
+    const scope = await appScope()
+    return importTripPlaceAnchors(scope, data.journeyId, data.tripId)
   })
 
 interface EntryFields {
