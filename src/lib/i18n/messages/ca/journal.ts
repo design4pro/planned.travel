@@ -161,6 +161,58 @@ const messages = {
   'journalDelete.retry': 'Torna-ho a provar',
   'journalDelete.titleLabel': 'Títol del diari',
   'journalDelete.summary': 'Aquest diari conté {entries}, {places} i {photos}.',
+  'figure.places': 'Llocs',
+  'card.places': {
+    one: '{count} lloc',
+    many: '{count} llocs',
+    other: '{count} llocs',
+  },
+  'trips.label': 'Viatges',
+  'trips.empty.title': 'Aquest diari encara no està vinculat a cap viatge',
+  'trips.empty.body':
+    'Una àncora és un lloc d’un viatge sobre el qual pots escriure.',
+  'trips.import': 'Importa els llocs d’un viatge',
+  'trips.dialog.title': 'Importa els llocs d’un viatge',
+  'trips.dialog.description':
+    'Cada lloc es converteix en una àncora d’aquest diari. Els llocs que ja hi són s’ometen.',
+  'trips.pick': 'Viatge',
+  'trips.pickPlaceholder': 'Tria un viatge',
+  'trips.willAdd': {
+    one: 'Afegeix {count} lloc com a àncora; els que ja hi són s’ometen.',
+    many: 'Afegeix {count} llocs com a àncores; els que ja hi són s’ometen.',
+    other: 'Afegeix {count} llocs com a àncores; els que ja hi són s’ometen.',
+  },
+  'trips.audience.workspace':
+    'Tothom d’aquest espai de treball veurà aquests llocs.',
+  'trips.audience.trip': 'Tothom qui pugui obrir {trip} veurà aquests llocs.',
+  'trips.audience.owner': 'Només tu veuràs aquests llocs.',
+  'trips.audience.stays':
+    'Les còpies es mantenen si més endavant el viatge canvia o se suprimeix.',
+  'trips.submit': 'Importa els llocs',
+  'trips.importing': 'S’està important',
+  'trips.progress': {
+    one: 'De moment s’ha afegit {count} lloc',
+    many: 'De moment s’han afegit {count} llocs',
+    other: 'De moment s’han afegit {count} llocs',
+  },
+  'trips.added': {
+    one: 'S’ha afegit {count} lloc',
+    many: 'S’han afegit {count} llocs',
+    other: 'S’han afegit {count} llocs',
+  },
+  'trips.partial':
+    'S’han afegit {added} de {total}. Torna a importar per afegir la resta.',
+  'trips.none': 'Tots els llocs d’aquest viatge ja hi són',
+  'trips.error':
+    'Els llocs no s’han importat. No s’ha afegit res dues vegades.',
+  'trips.cancel': 'Cancel·la',
+  'trips.loading': 'S’estan carregant els teus viatges',
+  'trips.loadErrorTitle': 'No s’han pogut carregar els viatges',
+  'trips.loadError': 'No s’ha importat res. Torna-ho a provar.',
+  'trips.retry': 'Torna-ho a provar',
+  'trips.noneToImport.title': 'No hi ha viatges per importar',
+  'trips.noneToImport.body':
+    'Els viatges privats no es poden afegir a un diari que altres persones poden llegir.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

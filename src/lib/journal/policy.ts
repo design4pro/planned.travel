@@ -49,3 +49,30 @@ export function canDeleteEntry(
 ): boolean {
   return isJournalOwner(writer) || canEditEntry(writer, authorUserId)
 }
+
+/** What of a journal says who reads it: the trip it names, or that its trip was deleted. */
+export interface JournalReach {
+  readonly tripId: string | null
+  readonly tripDeletedAt: Date | null
+}
+
+/** Everybody in the workspace, whoever may read the journal's trip, or the owner alone (ADR 0034). */
+export type JournalAudience = 'workspace' | 'trip' | 'owner'
+
+export function journalAudience(journal: JournalReach): JournalAudience {
+  if (journal.tripId !== null) return 'trip'
+  return journal.tripDeletedAt === null ? 'workspace' : 'owner'
+}
+
+/**
+ * Whether a trip the owner can read may be copied into the journal: only when everybody who reads
+ * the journal can already read the trip. `public` gives a signed-in member nothing, so for this
+ * question it is not `organization` (ADR 0057).
+ */
+export function canImportTrip(
+  journal: JournalReach,
+  trip: { readonly id: string; readonly visibility: string },
+): boolean {
+  if (journalAudience(journal) === 'owner') return true
+  return trip.id === journal.tripId || trip.visibility === 'organization'
+}

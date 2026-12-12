@@ -166,6 +166,61 @@ const messages = {
   'journalDelete.titleLabel': 'Название дневника',
   'journalDelete.summary':
     'Содержимое дневника: {entries}, {places} и {photos}.',
+  'figure.places': 'Места',
+  'card.places': {
+    one: '{count} место',
+    few: '{count} места',
+    many: '{count} мест',
+    other: '{count} места',
+  },
+  'trips.label': 'Путешествия',
+  'trips.empty.title': 'Этот дневник ещё не связан с путешествием',
+  'trips.empty.body':
+    'Якорь — это место из путешествия, о котором можно написать.',
+  'trips.import': 'Импортировать места из путешествия',
+  'trips.dialog.title': 'Импортировать места из путешествия',
+  'trips.dialog.description':
+    'Каждое место станет якорем в этом дневнике. Уже добавленные будут пропущены.',
+  'trips.pick': 'Путешествие',
+  'trips.pickPlaceholder': 'Выберите путешествие',
+  'trips.willAdd': {
+    one: 'Добавит {count} место как якорь; уже добавленные будут пропущены.',
+    few: 'Добавит {count} места как якоря; уже добавленные будут пропущены.',
+    many: 'Добавит {count} мест как якоря; уже добавленные будут пропущены.',
+    other: 'Добавит {count} места как якоря; уже добавленные будут пропущены.',
+  },
+  'trips.audience.workspace':
+    'Эти места увидят все в этом рабочем пространстве.',
+  'trips.audience.trip': 'Эти места увидят все, кто может открыть {trip}.',
+  'trips.audience.owner': 'Эти места увидите только вы.',
+  'trips.audience.stays':
+    'Копии останутся, даже если путешествие позже изменят или удалят.',
+  'trips.submit': 'Импортировать места',
+  'trips.importing': 'Импорт',
+  'trips.progress': {
+    one: 'Пока добавлено {count} место',
+    few: 'Пока добавлено {count} места',
+    many: 'Пока добавлено {count} мест',
+    other: 'Пока добавлено {count} места',
+  },
+  'trips.added': {
+    one: 'Добавлено {count} место',
+    few: 'Добавлено {count} места',
+    many: 'Добавлено {count} мест',
+    other: 'Добавлено {count} места',
+  },
+  'trips.partial':
+    'Добавлено {added} из {total}. Повторите импорт, чтобы добавить остальные.',
+  'trips.none': 'Все места этого путешествия уже здесь',
+  'trips.error': 'Места не импортированы. Ничего не добавлено дважды.',
+  'trips.cancel': 'Отмена',
+  'trips.loading': 'Загрузка ваших путешествий',
+  'trips.loadErrorTitle': 'Не удалось загрузить путешествия',
+  'trips.loadError': 'Ничего не импортировано. Попробуйте ещё раз.',
+  'trips.retry': 'Повторить',
+  'trips.noneToImport.title': 'Нет путешествий для импорта',
+  'trips.noneToImport.body':
+    'Закрытые путешествия нельзя добавить в дневник, который могут читать другие.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

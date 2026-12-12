@@ -146,6 +146,50 @@ const messages = {
   'journalDelete.retry': 'もう一度試す',
   'journalDelete.titleLabel': '日記のタイトル',
   'journalDelete.summary': 'この日記の内容：{entries}、{places}、{photos}。',
+  'figure.places': '場所',
+  'card.places': {
+    other: '場所{count}件',
+  },
+  'trips.label': '旅',
+  'trips.empty.title': 'この日記はまだ旅に結び付いていません',
+  'trips.empty.body': 'アンカーは、文章を書き添えられる旅の場所です。',
+  'trips.import': '旅の場所を取り込む',
+  'trips.dialog.title': '旅の場所を取り込む',
+  'trips.dialog.description':
+    '各場所はこの日記のアンカーになります。すでにある場所はスキップされます。',
+  'trips.pick': '旅',
+  'trips.pickPlaceholder': '旅を選択',
+  'trips.willAdd': {
+    other:
+      '場所{count}件をアンカーとして追加します。すでにある場所はスキップされます。',
+  },
+  'trips.audience.workspace':
+    'このワークスペースの全員にこれらの場所が表示されます。',
+  'trips.audience.trip':
+    '{trip}を開けるすべての人にこれらの場所が表示されます。',
+  'trips.audience.owner': 'これらの場所が表示されるのはあなただけです。',
+  'trips.audience.stays': '後で旅が変更または削除されても、コピーは残ります。',
+  'trips.submit': '場所を取り込む',
+  'trips.importing': '取り込み中',
+  'trips.progress': {
+    other: 'これまでに場所{count}件を追加',
+  },
+  'trips.added': {
+    other: '場所{count}件を追加しました',
+  },
+  'trips.partial':
+    '{total}件中{added}件を追加しました。残りはもう一度取り込んでください。',
+  'trips.none': 'その旅の場所はすべて追加済みです',
+  'trips.error':
+    '場所を取り込めませんでした。重複して追加されたものはありません。',
+  'trips.cancel': 'キャンセル',
+  'trips.loading': '旅を読み込み中',
+  'trips.loadErrorTitle': '旅を読み込めませんでした',
+  'trips.loadError': '何も取り込まれていません。もう一度お試しください。',
+  'trips.retry': 'もう一度試す',
+  'trips.noneToImport.title': '取り込める旅がありません',
+  'trips.noneToImport.body':
+    '非公開の旅は、他の人が読める日記には追加できません。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

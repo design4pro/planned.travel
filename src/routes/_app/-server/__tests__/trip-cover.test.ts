@@ -527,7 +527,10 @@ describe('updateTripFn reclaiming the cover it leaves behind', () => {
     const retained = await findStorageObject(tenant.scope, coverKey)
     expect(retained).toMatchObject({ state: 'garbage', storageKey: coverKey })
     expect(stubs.bucket?.remaining.has(coverKey)).toBe(true)
-    expect(await getStorageUsage(tenant.scope)).toMatchObject({ fileCount: 1, bytes: retained?.sizeBytes })
+    expect(await getStorageUsage(tenant.scope)).toMatchObject({
+      fileCount: 1,
+      bytes: retained?.sizeBytes,
+    })
     expect(stubs.warnings[0]).toEqual({
       message: 'opportunistic storage cleanup failed; usage retained for retry',
       fields: { orgId: tenant.organizationId, reservationId: retained?.id },

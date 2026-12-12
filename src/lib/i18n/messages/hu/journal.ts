@@ -153,6 +153,54 @@ const messages = {
   'journalDelete.retry': 'Próbáld újra',
   'journalDelete.titleLabel': 'A napló címe',
   'journalDelete.summary': 'A napló tartalma: {entries}, {places} és {photos}.',
+  'figure.places': 'Helyek',
+  'card.places': {
+    one: '{count} hely',
+    other: '{count} hely',
+  },
+  'trips.label': 'Utazások',
+  'trips.empty.title': 'Ez a napló még egyetlen utazáshoz sem kapcsolódik',
+  'trips.empty.body': 'A horgony egy utazás egyik helye, amelyről írhatsz.',
+  'trips.import': 'Utazás helyeinek importálása',
+  'trips.dialog.title': 'Utazás helyeinek importálása',
+  'trips.dialog.description':
+    'Minden helyből horgony lesz ebben a naplóban. A már itt lévőket kihagyjuk.',
+  'trips.pick': 'Utazás',
+  'trips.pickPlaceholder': 'Válassz utazást',
+  'trips.willAdd': {
+    one: '{count} helyet ad hozzá horgonyként; a már itt lévőket kihagyjuk.',
+    other: '{count} helyet ad hozzá horgonyként; a már itt lévőket kihagyjuk.',
+  },
+  'trips.audience.workspace':
+    'A munkaterület minden tagja látni fogja ezeket a helyeket.',
+  'trips.audience.trip':
+    'Mindenki látni fogja ezeket a helyeket, aki megnyithatja ezt: {trip}.',
+  'trips.audience.owner': 'Csak te fogod látni ezeket a helyeket.',
+  'trips.audience.stays':
+    'A másolatok megmaradnak, ha az utazás később módosul vagy törlődik.',
+  'trips.submit': 'Helyek importálása',
+  'trips.importing': 'Importálás',
+  'trips.progress': {
+    one: 'Eddig {count} hely hozzáadva',
+    other: 'Eddig {count} hely hozzáadva',
+  },
+  'trips.added': {
+    one: '{count} hely hozzáadva',
+    other: '{count} hely hozzáadva',
+  },
+  'trips.partial':
+    '{total} helyből {added} hozzáadva. A többihez importálj újra.',
+  'trips.none': 'Az utazás minden helye már itt van',
+  'trips.error':
+    'A helyek importálása nem sikerült. Semmi sem került be kétszer.',
+  'trips.cancel': 'Mégse',
+  'trips.loading': 'Utazásaid betöltése',
+  'trips.loadErrorTitle': 'Nem sikerült betölteni az utazásaidat',
+  'trips.loadError': 'Semmi sem lett importálva. Próbáld újra.',
+  'trips.retry': 'Próbáld újra',
+  'trips.noneToImport.title': 'Nincs importálható utazás',
+  'trips.noneToImport.body':
+    'Privát utazás nem adható olyan naplóhoz, amelyet mások is olvashatnak.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

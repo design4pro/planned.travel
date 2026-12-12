@@ -2267,4 +2267,113 @@ test.describe('08-S3c - a writer adds a photograph to an entry', () => {
   )
 })
 
+/**
+ * `08-S3c` - a journal draws on a trip (#1100).
+ *
+ * The journal is thrown away at the end, so a rerun on the same database drifts nothing. The trip is
+ * whichever seeded one the audience rule offers first that has a place to bring.
+ */
+test.describe('08-S3c - a journal draws on a trip', () => {
+  test.skip(
+    ({ browserName }) => browserName !== 'chromium',
+    'writes a journal for the shared traveller',
+  )
+  test.beforeEach(async ({ context, page, baseURL }) => {
+    await useSession(context, page, baseURL)
+    expect(
+      !(await hasSession(page)),
+      `${DEMO_EMAIL} has no session - run \`node scripts/seed/seed.mjs\` to provision the demo account`,
+    ).toBe(false)
+  })
+
+  test(
+    '1100 - imports a trip’s places once, and nothing the second time',
+    { timeout: 90_000 },
+    async ({ page }) => {
+      const routeCase: RouteCase = {
+        name: 'journey-anchors',
+        path: '/journey',
+        ready: 'main',
+      }
+      const watched = watchConsole(page, routeCase)
+      await visit(page, routeCase, 'light')
+      const title = `Anchors ${Date.now()}`
+      await page.getByRole('button', { name: 'New journey' }).first().click()
+      const create = page.getByRole('dialog', { name: 'Start a journey' })
+      await create.getByRole('textbox', { name: /^Title/ }).fill(title)
+      await create.getByRole('button', { name: 'Create journey' }).click()
+      await expect(create).toHaveCount(0)
+      await expect(page).toHaveURL(/\/journey\/[^/]+$/)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
+
+      try {
+        const opener = page.getByRole('button', {
+          name: "Import a trip's places",
+        })
+        const dialog = page.getByRole('dialog', {
+          name: "Import a trip's places",
+        })
+        const picker = dialog.getByRole('combobox', { name: 'Trip' })
+        const will = dialog.getByText(/^Adds \d+ places?/)
+        const submit = dialog.getByRole('button', { name: 'Import places' })
+
+        await opener.click()
+        await picker.click()
+        const options = page.getByRole('option')
+        await expect(options.first()).toBeVisible()
+        const names = await options.allInnerTexts()
+        await page.keyboard.press('Escape')
+
+        let chosen = ''
+        let toAdd = 0
+        for (const name of names) {
+          await picker.click()
+          await page.getByRole('option', { name, exact: true }).click()
+          toAdd = Number((await will.innerText()).match(/\d+/)![0])
+          if (toAdd > 0) {
+            chosen = name
+            break
+          }
+        }
+        expect(toAdd, 'a seeded trip must have places').toBeGreaterThan(0)
+        await expect(
+          dialog.getByText(/Everyone in this workspace will see these places/),
+        ).toBeVisible()
+        await submit.click()
+        await expect(dialog).toHaveCount(0)
+        await expect(opener).toBeFocused()
+        await expect(
+          page.getByRole('button', { name: /^Delete / }),
+        ).toHaveCount(toAdd)
+
+        await opener.click()
+        await picker.click()
+        await page.getByRole('option', { name: chosen, exact: true }).click()
+        await expect(will).toHaveText(/^Adds 0 places/)
+        await submit.click()
+        await expect(
+          dialog.getByText('Every place from that trip is already here'),
+        ).toBeVisible()
+        await page.keyboard.press('Escape')
+        await expect(opener).toBeFocused()
+        await expect(
+          page.getByRole('button', { name: /^Delete / }),
+        ).toHaveCount(toAdd)
+      } finally {
+        await page.getByRole('button', { name: `Actions for ${title}` }).click()
+        await page.getByRole('menuitem', { name: 'Delete...' }).click()
+        const confirm = page.getByRole('dialog', { name: `Delete ${title}?` })
+        const typed = confirm.getByRole('textbox', { name: /^Journal title/ })
+        const remove = confirm.getByRole('button', { name: 'Delete journal' })
+        // What the journal holds decides whether its title has to be typed.
+        await expect(confirm.getByRole('status')).toHaveCount(0)
+        if (await typed.isVisible()) await typed.fill(title)
+        await remove.click()
+        await expect(page).toHaveURL(/\/journey$/)
+      }
+      expect(watched().fatal, 'the console must be clean').toEqual([])
+    },
+  )
+})
+
 test.finish()

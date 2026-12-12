@@ -149,6 +149,49 @@ const messages = {
   'journalDelete.titleLabel': '일지 제목',
   'journalDelete.summary':
     '이 일지에는 {entries}, {places}, {photos}이(가) 있습니다.',
+  'figure.places': '장소',
+  'card.places': {
+    other: '장소 {count}곳',
+  },
+  'trips.label': '여행',
+  'trips.empty.title': '이 일지는 아직 여행과 연결되지 않았습니다',
+  'trips.empty.body': '앵커는 여행의 장소로, 그 위에 글을 쓸 수 있습니다.',
+  'trips.import': '여행 장소 가져오기',
+  'trips.dialog.title': '여행 장소 가져오기',
+  'trips.dialog.description':
+    '각 장소는 이 일지의 앵커가 됩니다. 이미 있는 장소는 건너뜁니다.',
+  'trips.pick': '여행',
+  'trips.pickPlaceholder': '여행 선택',
+  'trips.willAdd': {
+    other: '장소 {count}곳을 앵커로 추가합니다. 이미 있는 장소는 건너뜁니다.',
+  },
+  'trips.audience.workspace':
+    '이 워크스페이스의 모든 사람이 이 장소를 보게 됩니다.',
+  'trips.audience.trip':
+    '{trip} 여행을 열 수 있는 모든 사람이 이 장소를 보게 됩니다.',
+  'trips.audience.owner': '이 장소는 회원님만 볼 수 있습니다.',
+  'trips.audience.stays':
+    '나중에 여행이 변경되거나 삭제되어도 사본은 남습니다.',
+  'trips.submit': '장소 가져오기',
+  'trips.importing': '가져오는 중',
+  'trips.progress': {
+    other: '지금까지 장소 {count}곳 추가',
+  },
+  'trips.added': {
+    other: '장소 {count}곳을 추가했습니다',
+  },
+  'trips.partial':
+    '{total}곳 중 {added}곳을 추가했습니다. 나머지는 다시 가져오세요.',
+  'trips.none': '해당 여행의 모든 장소가 이미 있습니다',
+  'trips.error': '장소를 가져오지 못했습니다. 중복 추가된 항목은 없습니다.',
+  'trips.cancel': '취소',
+  'trips.loading': '여행을 불러오는 중',
+  'trips.loadErrorTitle': '여행을 불러올 수 없습니다',
+  'trips.loadError': '가져온 항목이 없습니다. 다시 시도하세요.',
+  'trips.retry': '다시 시도',
+  'trips.noneToImport.title': '가져올 여행이 없습니다',
+  'trips.noneToImport.body':
+    '비공개 여행은 다른 사람이 읽을 수 있는 일지에 추가할 수 없습니다.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

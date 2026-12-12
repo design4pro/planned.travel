@@ -169,6 +169,63 @@ const messages = {
   'journalDelete.titleLabel': 'Tytuł dziennika',
   'journalDelete.summary':
     'Zawartość dziennika: {entries}, {places} i {photos}.',
+  'figure.places': 'Miejsca',
+  'card.places': {
+    one: '{count} miejsce',
+    few: '{count} miejsca',
+    many: '{count} miejsc',
+    other: '{count} miejsca',
+  },
+  'trips.label': 'Podróże',
+  'trips.empty.title':
+    'Ten dziennik nie jest jeszcze powiązany z żadną podróżą',
+  'trips.empty.body': 'Kotwica to miejsce z podróży, o którym możesz pisać.',
+  'trips.import': 'Importuj miejsca z podróży',
+  'trips.dialog.title': 'Importuj miejsca z podróży',
+  'trips.dialog.description':
+    'Każde miejsce staje się kotwicą w tym dzienniku. Miejsca, które już tu są, zostaną pominięte.',
+  'trips.pick': 'Podróż',
+  'trips.pickPlaceholder': 'Wybierz podróż',
+  'trips.willAdd': {
+    one: 'Doda {count} miejsce jako kotwicę; te, które już tu są, zostaną pominięte.',
+    few: 'Doda {count} miejsca jako kotwice; te, które już tu są, zostaną pominięte.',
+    many: 'Doda {count} miejsc jako kotwice; te, które już tu są, zostaną pominięte.',
+    other:
+      'Doda {count} miejsca jako kotwice; te, które już tu są, zostaną pominięte.',
+  },
+  'trips.audience.workspace':
+    'Te miejsca zobaczą wszyscy w tym obszarze roboczym.',
+  'trips.audience.trip':
+    'Te miejsca zobaczą wszyscy, którzy mogą otworzyć {trip}.',
+  'trips.audience.owner': 'Te miejsca zobaczysz tylko Ty.',
+  'trips.audience.stays':
+    'Kopie pozostaną, nawet jeśli podróż zostanie później zmieniona lub usunięta.',
+  'trips.submit': 'Importuj miejsca',
+  'trips.importing': 'Importowanie',
+  'trips.progress': {
+    one: 'Dotąd dodano {count} miejsce',
+    few: 'Dotąd dodano {count} miejsca',
+    many: 'Dotąd dodano {count} miejsc',
+    other: 'Dotąd dodano {count} miejsca',
+  },
+  'trips.added': {
+    one: 'Dodano {count} miejsce',
+    few: 'Dodano {count} miejsca',
+    many: 'Dodano {count} miejsc',
+    other: 'Dodano {count} miejsca',
+  },
+  'trips.partial':
+    'Dodano {added} z {total}. Zaimportuj ponownie, aby dodać resztę.',
+  'trips.none': 'Wszystkie miejsca z tej podróży już tu są',
+  'trips.error': 'Nie zaimportowano miejsc. Nic nie dodano dwukrotnie.',
+  'trips.cancel': 'Anuluj',
+  'trips.loading': 'Wczytywanie Twoich podróży',
+  'trips.loadErrorTitle': 'Nie udało się wczytać podróży',
+  'trips.loadError': 'Nic nie zaimportowano. Spróbuj ponownie.',
+  'trips.retry': 'Spróbuj ponownie',
+  'trips.noneToImport.title': 'Brak podróży do zaimportowania',
+  'trips.noneToImport.body':
+    'Prywatnych podróży nie można dodać do dziennika, który mogą czytać inni.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

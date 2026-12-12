@@ -164,6 +164,60 @@ const messages = {
   'journalDelete.titleLabel': 'Titre du journal',
   'journalDelete.summary':
     'Ce journal contient {entries}, {places} et {photos}.',
+  'figure.places': 'Lieux',
+  'card.places': {
+    one: '{count} lieu',
+    many: '{count} lieux',
+    other: '{count} lieux',
+  },
+  'trips.label': 'Voyages',
+  'trips.empty.title': 'Ce journal n’est encore lié à aucun voyage',
+  'trips.empty.body':
+    'Une ancre est un lieu d’un voyage à propos duquel vous pouvez écrire.',
+  'trips.import': 'Importer les lieux d’un voyage',
+  'trips.dialog.title': 'Importer les lieux d’un voyage',
+  'trips.dialog.description':
+    'Chaque lieu devient une ancre dans ce journal. Les lieux déjà présents sont ignorés.',
+  'trips.pick': 'Voyage',
+  'trips.pickPlaceholder': 'Choisissez un voyage',
+  'trips.willAdd': {
+    one: 'Ajoute {count} lieu comme ancre ; ceux déjà présents sont ignorés.',
+    many: 'Ajoute {count} lieux comme ancres ; ceux déjà présents sont ignorés.',
+    other:
+      'Ajoute {count} lieux comme ancres ; ceux déjà présents sont ignorés.',
+  },
+  'trips.audience.workspace':
+    'Tous les membres de cet espace de travail verront ces lieux.',
+  'trips.audience.trip':
+    'Toutes les personnes qui peuvent ouvrir {trip} verront ces lieux.',
+  'trips.audience.owner': 'Vous seul verrez ces lieux.',
+  'trips.audience.stays':
+    'Les copies restent si le voyage est modifié ou supprimé par la suite.',
+  'trips.submit': 'Importer les lieux',
+  'trips.importing': 'Importation',
+  'trips.progress': {
+    one: '{count} lieu ajouté pour l’instant',
+    many: '{count} lieux ajoutés pour l’instant',
+    other: '{count} lieux ajoutés pour l’instant',
+  },
+  'trips.added': {
+    one: '{count} lieu ajouté',
+    many: '{count} lieux ajoutés',
+    other: '{count} lieux ajoutés',
+  },
+  'trips.partial':
+    '{added} sur {total} ajoutés. Relancez l’importation pour le reste.',
+  'trips.none': 'Tous les lieux de ce voyage sont déjà là',
+  'trips.error':
+    'Les lieux n’ont pas été importés. Rien n’a été ajouté deux fois.',
+  'trips.cancel': 'Annuler',
+  'trips.loading': 'Chargement de vos voyages',
+  'trips.loadErrorTitle': 'Impossible de charger vos voyages',
+  'trips.loadError': 'Rien n’a été importé. Réessayez.',
+  'trips.retry': 'Réessayer',
+  'trips.noneToImport.title': 'Aucun voyage à importer',
+  'trips.noneToImport.body':
+    'Les voyages privés ne peuvent pas être ajoutés à un journal que d’autres personnes peuvent lire.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

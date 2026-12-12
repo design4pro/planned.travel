@@ -24,10 +24,17 @@ import {
 } from 'drizzle-orm'
 import { z } from 'zod'
 import {
+  ANCHOR_ENTRY_TYPE,
+  anchorDate,
+  inAnchorOrder,
+} from '#/lib/journal/anchors'
+import {
   canDeleteEntry,
   canEditEntry,
+  canImportTrip,
   canManageJourney,
   canWriteJournal,
+  journalAudience,
 } from '#/lib/journal/policy'
 import {
   COLLECTION_VISIBILITIES,
@@ -37,6 +44,8 @@ import {
   journeyMoods,
   journeyPhotos,
   journeys,
+  newId,
+  places,
   trips,
 } from '#/server/db/schema'
 import {
@@ -50,6 +59,8 @@ import {
 import { runAtomicBatch, runBatch } from './batch'
 import { NotFoundError, RepositoryError, assertCanAdminister } from './context'
 import { checkInsRepository } from './collab'
+import { listTripDays } from './days'
+import { listTripAssignments } from './itinerary'
 import { stillInWorkspace } from './members'
 import { placesRepository, requirePlaceOfTrip } from './places'
 import {
@@ -83,7 +94,7 @@ import {
 } from './storage-admission'
 import type { SQL } from 'drizzle-orm'
 import type { SQLiteColumn } from 'drizzle-orm/sqlite-core'
-import type { JournalWriter } from '#/lib/journal/policy'
+import type { JournalAudience, JournalWriter } from '#/lib/journal/policy'
 import type {
   Journey,
   JourneyEntry,
@@ -367,6 +378,19 @@ export class JourneyWriterError extends RepositoryError {
 }
 
 /**
+ * Thrown when a trip's places would reach readers who cannot read the trip. Not authored copy, for
+ * {@link JourneyOwnerError}'s reason: such a trip is not offered.
+ */
+export class JourneyTripAudienceError extends RepositoryError {
+  constructor() {
+    super(
+      'This journal is read by people who cannot read that trip.',
+      'FORBIDDEN',
+    )
+  }
+}
+
+/**
  * A journey the caller may change. Readability is asked first, so an id the caller cannot read is
  * the same `NotFoundError` a missing one is and only a reader learns that there is an owner.
  */
@@ -469,7 +493,7 @@ export async function getJourneyBySlug(
 }
 
 /** An anchor: an entry standing for a place. The one definition of it for every count. */
-const isPlaceEntry = eq(journeyEntries.type, 'place')
+const isPlaceEntry = eq(journeyEntries.type, ANCHOR_ENTRY_TYPE)
 
 /** Entries per journal, with how many of them are anchors. */
 function tallyEntries(scope: TenantScope, where?: SQL) {
@@ -508,22 +532,24 @@ export async function readJournalDeleteSummary(
     ),
   ])
   const all = tally?.value ?? 0
-  const places = tally?.places ?? 0
+  const anchors = tally?.places ?? 0
   return {
     title: journey.title,
-    entries: all - places,
-    places,
+    entries: all - anchors,
+    places: anchors,
     photos,
     requiresTitle: all > 0 || photos > 0,
   }
 }
 
 export interface JourneySummary extends Journey {
+  /** What was written; anchors are counted as places. */
   readonly entryCount: number
+  readonly placeCount: number
   readonly photoCount: number
 }
 
-/** Journeys with their entry and photo counts — the journal index. */
+/** Journeys with their entry, place and photo counts — the journal index. */
 export async function listJourneysWithCounts(
   scope: TenantScope,
 ): Promise<Array<JourneySummary>> {
@@ -537,13 +563,14 @@ export async function listJourneysWithCounts(
       .groupBy(journeyPhotos.journeyId),
   ])
 
-  const entriesBy = new Map(
-    entryCounts.map((row) => [row.journeyId, row.value]),
-  )
+  const entriesBy = new Map(entryCounts.map((row) => [row.journeyId, row]))
   const photosBy = new Map(photoCounts.map((row) => [row.journeyId, row.value]))
   return rows.map((row) => ({
     ...row,
-    entryCount: entriesBy.get(row.id) ?? 0,
+    entryCount:
+      (entriesBy.get(row.id)?.value ?? 0) -
+      (entriesBy.get(row.id)?.places ?? 0),
+    placeCount: entriesBy.get(row.id)?.places ?? 0,
     photoCount: photosBy.get(row.id) ?? 0,
   }))
 }
@@ -653,6 +680,8 @@ export async function listRecentEntries(
         readableJourneyFilter(scope),
         // An archived journal has left the default lists, and this strip is one.
         ne(journeys.status, 'archived'),
+        // The strip is about writing, and an anchor is a copy.
+        not(isPlaceEntry),
       ),
     )
     .orderBy(desc(journeyEntries.entryDate), desc(journeyEntries.createdAt))
@@ -1466,4 +1495,317 @@ export async function listEntriesByIds(
     ),
     orderBy: [desc(journeyEntries.entryDate)],
   })
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * Drawing on trips
+ * ---------------------------------------------------------------------------------------------- */
+
+/**
+ * Anchors one call adds. D1 counts each statement of a batch as a query, and a Worker request on the
+ * free plan may issue 50; the rest of the call takes about a dozen.
+ */
+export const MAX_ANCHORS_PER_CALL = 30
+
+/** The dialog offers this many trips, newest first. */
+const MAX_LINKABLE_TRIPS = 50
+
+export interface AnchorImportResult {
+  readonly added: number
+  /** Places already anchored, or gone between the read and the write. */
+  readonly skipped: number
+  /** Places this call did not reach. */
+  readonly remaining: number
+}
+
+/** A place of this journal that already has an entry, anchor or not. */
+function writtenAbout(
+  scope: TenantScope,
+  journeyId: string,
+  placeId: SQLiteColumn | string,
+): SQL {
+  return exists(
+    scope.db
+      .select({ present: sql`1` })
+      .from(journeyEntries)
+      .where(
+        tenantFilter(
+          scope,
+          journeyEntries,
+          eq(journeyEntries.journeyId, journeyId),
+          eq(journeyEntries.sourcePlaceId, placeId),
+        ),
+      ),
+  )
+}
+
+/**
+ * Copies a trip's places into the journal as anchors, the owner's alone. Idempotent under overlap:
+ * each place is its own insert, guarded in the statement by the place still being on that trip and
+ * the journal having no entry about it, and D1 runs a batch serially and atomically. No unique index
+ * backs this on purpose — two written entries about one place are legitimate.
+ *
+ * The audience is checked once, here. The copies then belong to the journal (ADR 0057).
+ */
+export async function importTripPlaceAnchors(
+  scope: TenantScope,
+  journeyId: string,
+  tripId: string,
+  options: { readonly today?: string } = {},
+): Promise<AnchorImportResult> {
+  const journey = await requireOwnedJourney(scope, journeyId)
+  const trip = await requireTrip(scope, tripId)
+  if (!canImportTrip(journey, trip)) {
+    throw new JourneyTripAudienceError()
+  }
+
+  const [tripPlaces, anchored] = await Promise.all([
+    placesRepository.findMany(scope, { where: eq(places.tripId, tripId) }),
+    scope.db
+      .select({ placeId: journeyEntries.sourcePlaceId })
+      .from(journeyEntries)
+      .where(
+        tenantFilter(
+          scope,
+          journeyEntries,
+          eq(journeyEntries.journeyId, journeyId),
+          isNotNull(journeyEntries.sourcePlaceId),
+        ),
+      ),
+  ])
+  const written = new Set(anchored.map((row) => row.placeId))
+  const missing = tripPlaces.filter((place) => !written.has(place.id))
+  const alreadyWritten = tripPlaces.length - missing.length
+  if (missing.length === 0) {
+    return { added: 0, skipped: alreadyWritten, remaining: 0 }
+  }
+
+  const [days, assignments, [last]] = await Promise.all([
+    listTripDays(scope, tripId),
+    listTripAssignments(scope, tripId),
+    scope.db
+      .select({ sortOrder: max(journeyEntries.sortOrder) })
+      .from(journeyEntries)
+      .where(
+        tenantFilter(
+          scope,
+          journeyEntries,
+          eq(journeyEntries.journeyId, journeyId),
+        ),
+      ),
+  ])
+  const dateOfDay = new Map(days.map((day) => [day.id, day.date]))
+  const datesOfPlace = new Map<string, Array<string | null>>()
+  for (const assignment of assignments) {
+    const dates = datesOfPlace.get(assignment.placeId) ?? []
+    dates.push(dateOfDay.get(assignment.dayId) ?? null)
+    datesOfPlace.set(assignment.placeId, dates)
+  }
+  const today = options.today ?? todayIso()
+  const chunk = inAnchorOrder(
+    missing.map((place) => ({
+      id: place.id,
+      sortOrder: place.sortOrder,
+      place,
+      date: anchorDate({
+        assignedDates: datesOfPlace.get(place.id) ?? [],
+        tripStartDate: trip.startDate,
+        journalStartedOn: journey.startedOn,
+        today,
+      }),
+    })),
+  ).slice(0, MAX_ANCHORS_PER_CALL)
+
+  const firstSortOrder = (last?.sortOrder ?? 0) + 1
+  const ids = chunk.map(() => newId())
+  await runBatch(
+    scope,
+    chunk.map(({ place, date }, index) => {
+      const located = place.lat !== null && place.lng !== null
+      return prepareTenantInsert(
+        scope,
+        journeyEntries,
+        {
+          id: ids[index],
+          journeyId,
+          authorUserId: scope.ctx.userId,
+          type: ANCHOR_ENTRY_TYPE,
+          title: place.name,
+          locationName: place.name,
+          lat: located ? place.lat : null,
+          lng: located ? place.lng : null,
+          sourceTripId: tripId,
+          sourcePlaceId: place.id,
+          entryDate: date,
+          sortOrder: firstSortOrder + index,
+        },
+        allOf(
+          exists(
+            scope.db
+              .select({ present: sql`1` })
+              .from(places)
+              .where(
+                tenantFilter(
+                  scope,
+                  places,
+                  eq(places.id, place.id),
+                  eq(places.tripId, tripId),
+                ),
+              ),
+          ),
+          not(writtenAbout(scope, journeyId, place.id)),
+        ),
+      )
+    }),
+  )
+
+  const added = await journeyEntriesRepository.count(
+    scope,
+    inArray(journeyEntries.id, ids),
+  )
+  return {
+    added,
+    skipped: alreadyWritten + chunk.length - added,
+    remaining: missing.length - chunk.length,
+  }
+}
+
+export interface JourneyTripLink {
+  readonly tripId: string
+  readonly title: string
+  readonly anchorCount: number
+}
+
+/**
+ * The trips a journal draws on: the sources of its entries and the trip it was created against,
+ * those the viewer can read. A trip they cannot read gets no row and no count (ADR 0007).
+ */
+export async function listJourneyTrips(
+  scope: TenantScope,
+  journeyId: string,
+): Promise<Array<JourneyTripLink>> {
+  const journey = await requireJourney(scope, journeyId)
+  const sources = await scope.db
+    .select({
+      tripId: journeyEntries.sourceTripId,
+      anchors: sql<number>`coalesce(sum(${isPlaceEntry}), 0)`,
+    })
+    .from(journeyEntries)
+    .where(
+      tenantFilter(
+        scope,
+        journeyEntries,
+        eq(journeyEntries.journeyId, journeyId),
+        isNotNull(journeyEntries.sourceTripId),
+      ),
+    )
+    .groupBy(journeyEntries.sourceTripId)
+
+  const anchorsOf = new Map<string, number>()
+  if (journey.tripId !== null) anchorsOf.set(journey.tripId, 0)
+  for (const row of sources) {
+    if (row.tripId !== null) anchorsOf.set(row.tripId, row.anchors)
+  }
+
+  const ids = [...anchorsOf.keys()]
+  const readable: Array<{ id: string; title: string }> = []
+  for (let index = 0; index < ids.length; index += 90) {
+    readable.push(
+      ...(await readableTrips(scope).findMany({
+        where: inArray(trips.id, ids.slice(index, index + 90)),
+      })),
+    )
+  }
+  return readable
+    .sort(
+      (a, b) =>
+        Number(b.id === journey.tripId) - Number(a.id === journey.tripId) ||
+        a.title.localeCompare(b.title),
+    )
+    .map((trip) => ({
+      tripId: trip.id,
+      title: trip.title,
+      anchorCount: anchorsOf.get(trip.id) ?? 0,
+    }))
+}
+
+export interface LinkableTrip {
+  readonly tripId: string
+  readonly title: string
+  readonly startDate: string | null
+  readonly endDate: string | null
+  /** Its places the journal has no entry about. */
+  readonly toAdd: number
+}
+
+export interface LinkableTrips {
+  readonly audience: JournalAudience
+  /** The journal's own trip, whose readers are the audience; `null` for any other audience. */
+  readonly audienceTripTitle: string | null
+  readonly linkable: ReadonlyArray<LinkableTrip>
+}
+
+/** What the import dialog offers: the trips {@link importTripPlaceAnchors} would accept. */
+export async function listLinkableTrips(
+  scope: TenantScope,
+  journeyId: string,
+): Promise<LinkableTrips> {
+  const journey = await requireOwnedJourney(scope, journeyId)
+  const audience = journalAudience(journey)
+  // `canImportTrip` as a filter, so the limit applies to what it admits.
+  const admitted =
+    audience === 'owner'
+      ? undefined
+      : journey.tripId === null
+        ? eq(trips.visibility, 'organization')
+        : anyOf(
+            eq(trips.id, journey.tripId),
+            eq(trips.visibility, 'organization'),
+          )
+  const [offered, own] = await Promise.all([
+    readableTrips(scope).findMany({
+      where: allOf(isNull(trips.archivedAt), admitted),
+      orderBy: [
+        sql`${trips.startDate} is null`,
+        desc(trips.startDate),
+        asc(trips.title),
+      ],
+      limit: MAX_LINKABLE_TRIPS,
+    }),
+    journey.tripId === null
+      ? Promise.resolve(null)
+      : readableTrips(scope).findOne(eq(trips.id, journey.tripId)),
+  ])
+
+  const counts =
+    offered.length === 0
+      ? []
+      : await scope.db
+          .select({ tripId: places.tripId, value: count() })
+          .from(places)
+          .where(
+            tenantFilter(
+              scope,
+              places,
+              inArray(
+                places.tripId,
+                offered.map((trip) => trip.id),
+              ),
+              not(writtenAbout(scope, journeyId, places.id)),
+            ),
+          )
+          .groupBy(places.tripId)
+  const toAdd = new Map(counts.map((row) => [row.tripId, row.value]))
+
+  return {
+    audience,
+    audienceTripTitle: own?.title ?? null,
+    linkable: offered.map((trip) => ({
+      tripId: trip.id,
+      title: trip.title,
+      startDate: trip.startDate,
+      endDate: trip.endDate,
+      toAdd: toAdd.get(trip.id) ?? 0,
+    })),
+  }
 }

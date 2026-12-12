@@ -163,6 +163,60 @@ const messages = {
   'journalDelete.retry': 'Zkusit znovu',
   'journalDelete.titleLabel': 'Název deníku',
   'journalDelete.summary': 'Obsah deníku: {entries}, {places} a {photos}.',
+  'figure.places': 'Místa',
+  'card.places': {
+    one: '{count} místo',
+    few: '{count} místa',
+    many: '{count} místa',
+    other: '{count} míst',
+  },
+  'trips.label': 'Cesty',
+  'trips.empty.title': 'Tento deník zatím není spojen s žádnou cestou',
+  'trips.empty.body': 'Kotva je místo z cesty, ke kterému můžete psát.',
+  'trips.import': 'Importovat místa z cesty',
+  'trips.dialog.title': 'Importovat místa z cesty',
+  'trips.dialog.description':
+    'Každé místo se v tomto deníku stane kotvou. Místa, která už tu jsou, se přeskočí.',
+  'trips.pick': 'Cesta',
+  'trips.pickPlaceholder': 'Vyberte cestu',
+  'trips.willAdd': {
+    one: 'Přidá {count} místo jako kotvu; místa, která už tu jsou, se přeskočí.',
+    few: 'Přidá {count} místa jako kotvy; místa, která už tu jsou, se přeskočí.',
+    many: 'Přidá {count} místa jako kotvy; místa, která už tu jsou, se přeskočí.',
+    other:
+      'Přidá {count} míst jako kotvy; místa, která už tu jsou, se přeskočí.',
+  },
+  'trips.audience.workspace':
+    'Tato místa uvidí všichni v tomto pracovním prostoru.',
+  'trips.audience.trip': 'Tato místa uvidí všichni, kdo mohou otevřít {trip}.',
+  'trips.audience.owner': 'Tato místa uvidíte jen vy.',
+  'trips.audience.stays':
+    'Kopie zůstanou, i když se cesta později změní nebo smaže.',
+  'trips.submit': 'Importovat místa',
+  'trips.importing': 'Importuje se',
+  'trips.progress': {
+    one: 'Zatím přidáno {count} místo',
+    few: 'Zatím přidána {count} místa',
+    many: 'Zatím přidáno {count} místa',
+    other: 'Zatím přidáno {count} míst',
+  },
+  'trips.added': {
+    one: 'Přidáno {count} místo',
+    few: 'Přidána {count} místa',
+    many: 'Přidáno {count} místa',
+    other: 'Přidáno {count} míst',
+  },
+  'trips.partial': 'Přidáno {added} z {total}. Zbytek přidáte dalším importem.',
+  'trips.none': 'Všechna místa z této cesty už tu jsou',
+  'trips.error': 'Místa se neimportovala. Nic nebylo přidáno dvakrát.',
+  'trips.cancel': 'Zrušit',
+  'trips.loading': 'Načítání vašich cest',
+  'trips.loadErrorTitle': 'Cesty se nepodařilo načíst',
+  'trips.loadError': 'Nic se neimportovalo. Zkuste to znovu.',
+  'trips.retry': 'Zkusit znovu',
+  'trips.noneToImport.title': 'Žádné cesty k importu',
+  'trips.noneToImport.body':
+    'Soukromé cesty nelze přidat do deníku, který mohou číst jiní lidé.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

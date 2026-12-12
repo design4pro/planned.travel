@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest'
 import {
   canDeleteEntry,
   canEditEntry,
+  canImportTrip,
   canManageJourney,
+  journalAudience,
   canWriteJournal,
 } from '../policy'
 
@@ -46,5 +48,34 @@ describe('journal writer and author rules', () => {
     expect(canDeleteEntry(person('a', true), 'a')).toBe(true)
     expect(canDeleteEntry(person('a', true), 'b')).toBe(false)
     expect(canDeleteEntry(person('a', false), 'a')).toBe(false)
+  })
+})
+
+describe('who may read what an import copies (#1100)', () => {
+  const trip = (id: string, visibility: string) => ({ id, visibility })
+  const tripless = { tripId: null, tripDeletedAt: null }
+  const bound = { tripId: 'own', tripDeletedAt: null }
+  const orphan = { tripId: null, tripDeletedAt: new Date(0) }
+
+  it.each([
+    ['tripless', tripless, 'workspace'],
+    ['trip-bound', bound, 'trip'],
+    ['orphaned', orphan, 'owner'],
+  ] as const)('reads a %s journal as %s', (_, journal, audience) => {
+    expect(journalAudience(journal)).toBe(audience)
+  })
+
+  it.each([
+    ['tripless', tripless, trip('a', 'organization'), true],
+    ['tripless', tripless, trip('a', 'public'), false],
+    ['tripless', tripless, trip('a', 'private'), false],
+    ['trip-bound, own trip', bound, trip('own', 'private'), true],
+    ['trip-bound, other', bound, trip('a', 'organization'), true],
+    ['trip-bound, other', bound, trip('a', 'public'), false],
+    ['trip-bound, other', bound, trip('a', 'private'), false],
+    ['orphaned', orphan, trip('a', 'private'), true],
+    ['orphaned', orphan, trip('a', 'public'), true],
+  ] as const)('%s journal with %o', (_, journal, candidate, allowed) => {
+    expect(canImportTrip(journal, candidate)).toBe(allowed)
   })
 })
