@@ -53,6 +53,21 @@ const messages = {
     many: '{authors} autorów',
     other: '{authors} autora',
   },
+  'actions.trigger': 'Działania: {title}',
+  'actions.archive': 'Archiwizuj',
+  'actions.archiveHint':
+    'Odkłada ją na bok. Nadal wlicza się do limitu podróży w Twoim planie.',
+  'actions.restore': 'Przywróć',
+  'status.archived': 'Zarchiwizowano',
+  'status.archivedBody': 'Nadal wlicza się do limitu podróży w Twoim planie.',
+  'status.restored': 'Przywrócono jako szkic',
+  'status.error': 'Nie udało się tego zmienić. Spróbuj ponownie.',
+  'index.archived': {
+    one: 'Zarchiwizowane ({count})',
+    few: 'Zarchiwizowane ({count})',
+    many: 'Zarchiwizowane ({count})',
+    other: 'Zarchiwizowane ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

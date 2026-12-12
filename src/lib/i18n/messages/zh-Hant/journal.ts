@@ -44,6 +44,17 @@ const messages = {
   'authors.count': {
     other: '{authors} 位',
   },
+  'actions.trigger': '「{title}」的操作',
+  'actions.archive': '封存',
+  'actions.archiveHint': '將其收起。它仍計入你方案的旅程上限。',
+  'actions.restore': '還原',
+  'status.archived': '已封存',
+  'status.archivedBody': '它仍計入你方案的旅程上限。',
+  'status.restored': '已還原為草稿',
+  'status.error': '無法變更。請再試一次。',
+  'index.archived': {
+    other: '已封存（{count}）',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

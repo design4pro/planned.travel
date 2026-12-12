@@ -10,7 +10,7 @@ import Modules from '#/lib/i18n/messages/en/modules'
 import Settings from '#/lib/i18n/messages/en/settings'
 import Shell from '#/lib/i18n/messages/en/shell'
 import Ui from '#/lib/i18n/messages/en/ui'
-import { NewCollectionDialog } from '../create-dialogs'
+import { NewCollectionDialog } from '../new-collection-dialog'
 
 import type { Catalogue } from '#/lib/i18n'
 
@@ -21,14 +21,10 @@ const EN: Catalogue = {
   ...namespaceCatalogue('ui', Ui),
 }
 
-/** The server functions reach `cloudflare:workers`; the test only needs a write that does not settle. */
+/** The test only needs a write that does not settle. */
 const server = vi.hoisted(() => ({ create: vi.fn() }))
 const router = vi.hoisted(() => ({ invalidate: vi.fn() }))
 
-vi.mock('../../-server/library', () => ({
-  createCollectionFn: server.create,
-  createJourneyFn: vi.fn(),
-}))
 vi.mock('@tanstack/react-router', () => ({
   useRouter: () => router,
   useNavigate: () => vi.fn(),
@@ -41,7 +37,7 @@ describe('NewCollectionDialog', () => {
     const user = userEvent.setup()
     render(
       <I18nProvider locale="en" messages={EN}>
-        <NewCollectionDialog />
+        <NewCollectionDialog create={server.create} />
       </I18nProvider>,
     )
 
@@ -60,7 +56,7 @@ describe('NewCollectionDialog', () => {
     const user = userEvent.setup()
     render(
       <I18nProvider locale="en" messages={EN}>
-        <NewCollectionDialog />
+        <NewCollectionDialog create={server.create} />
       </I18nProvider>,
     )
 
@@ -69,11 +65,9 @@ describe('NewCollectionDialog', () => {
     await user.click(screen.getByRole('button', { name: 'Create collection' }))
 
     expect(server.create).toHaveBeenCalledOnce()
-    const [call] = server.create.mock.calls[0] as [
-      { data: Record<string, unknown> },
-    ]
-    expect(call.data).toMatchObject({ name: 'Someday' })
-    expect(call.data).not.toHaveProperty('visibility')
+    const [input] = server.create.mock.calls[0] as [Record<string, unknown>]
+    expect(input).toMatchObject({ name: 'Someday' })
+    expect(input).not.toHaveProperty('visibility')
   })
 })
 
@@ -82,7 +76,7 @@ it('names an invisible-only collection error and associates it with the field', 
   const user = userEvent.setup()
   render(
     <I18nProvider locale="en" messages={EN}>
-      <NewCollectionDialog />
+      <NewCollectionDialog create={server.create} />
     </I18nProvider>,
   )
   await user.click(screen.getByRole('button', { name: 'New collection' }))

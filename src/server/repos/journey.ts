@@ -22,6 +22,7 @@ import {
   sql,
 } from 'drizzle-orm'
 import { z } from 'zod'
+import { canManageJourney } from '#/lib/journal/policy'
 import {
   COLLECTION_VISIBILITIES,
   JOURNEY_ENTRY_TYPES,
@@ -316,6 +317,32 @@ async function requireJourney(
   return journey
 }
 
+/**
+ * Thrown when a reader who is not the owner tries to change a journal. Deliberately not authored
+ * copy: the menu is not rendered for them, so this answers a forged request and the screen shows the
+ * action's generic failure.
+ */
+export class JourneyOwnerError extends RepositoryError {
+  constructor() {
+    super('Only the journal’s owner may change it.', 'FORBIDDEN')
+  }
+}
+
+/**
+ * A journey the caller may change. Readability is asked first, so an id the caller cannot read is
+ * the same `NotFoundError` a missing one is and only a reader learns that there is an owner.
+ */
+async function requireOwnedJourney(
+  scope: TenantScope,
+  journeyId: string,
+): Promise<Journey> {
+  const journey = await requireJourney(scope, journeyId)
+  if (!canManageJourney(journey, scope.ctx.userId)) {
+    throw new JourneyOwnerError()
+  }
+  return journey
+}
+
 async function requireEntry(
   scope: TenantScope,
   entryId: string,
@@ -521,7 +548,15 @@ export async function listRecentEntries(
       journeys,
       tenantFilter(scope, journeys, eq(journeys.id, journeyEntries.journeyId)),
     )
-    .where(tenantFilter(scope, journeyEntries, readableJourneyFilter(scope)))
+    .where(
+      tenantFilter(
+        scope,
+        journeyEntries,
+        readableJourneyFilter(scope),
+        // An archived journal has left the default lists, and this strip is one.
+        ne(journeys.status, 'archived'),
+      ),
+    )
     .orderBy(desc(journeyEntries.entryDate), desc(journeyEntries.createdAt))
     .limit(options.limit ?? 6)
 
@@ -765,7 +800,7 @@ export async function updateJourney(
   input: UpdateJourneyInput,
 ): Promise<Journey> {
   const values = definedOnly(updateJourneyInput.parse(input))
-  const existing = await requireJourney(scope, journeyId)
+  const existing = await requireOwnedJourney(scope, journeyId)
   const slug =
     values.slug === undefined || values.slug === existing.slug
       ? undefined
@@ -773,6 +808,10 @@ export async function updateJourney(
   return journeysRepository.requireUpdate(scope, journeyId, {
     ...values,
     ...(slug === undefined ? {} : { slug }),
+    // An archived journal is never reachable by a link.
+    ...((values.status ?? existing.status) === 'archived'
+      ? { publicToken: null }
+      : {}),
   })
 }
 
@@ -782,7 +821,7 @@ export async function publishJourney(
   journeyId: string,
   publicToken: string,
 ): Promise<Journey> {
-  await requireJourney(scope, journeyId)
+  await requireOwnedJourney(scope, journeyId)
   return journeysRepository.requireUpdate(scope, journeyId, {
     status: 'published',
     publicToken: z.string().trim().min(16).max(64).parse(publicToken),
@@ -794,10 +833,35 @@ export async function unpublishJourney(
   scope: TenantScope,
   journeyId: string,
 ): Promise<Journey> {
-  await requireJourney(scope, journeyId)
+  await requireOwnedJourney(scope, journeyId)
   return journeysRepository.requireUpdate(scope, journeyId, {
     status: 'draft',
     publicToken: null,
+  })
+}
+
+/** Shelves a journal and clears its public token in one update. It still counts toward the quota. */
+export async function archiveJourney(
+  scope: TenantScope,
+  journeyId: string,
+): Promise<Journey> {
+  const journey = await requireOwnedJourney(scope, journeyId)
+  if (journey.status === 'archived') return journey
+  return journeysRepository.requireUpdate(scope, journeyId, {
+    status: 'archived',
+    publicToken: null,
+  })
+}
+
+/** Returns an archived journal to draft, never to published; anything else is left as it is. */
+export async function restoreJourney(
+  scope: TenantScope,
+  journeyId: string,
+): Promise<Journey> {
+  const journey = await requireOwnedJourney(scope, journeyId)
+  if (journey.status !== 'archived') return journey
+  return journeysRepository.requireUpdate(scope, journeyId, {
+    status: 'draft',
   })
 }
 
@@ -805,7 +869,7 @@ export async function deleteJourney(
   scope: TenantScope,
   journeyId: string,
 ): Promise<void> {
-  await requireJourney(scope, journeyId)
+  await requireOwnedJourney(scope, journeyId)
   await journeysRepository.requireRemove(scope, journeyId)
 }
 

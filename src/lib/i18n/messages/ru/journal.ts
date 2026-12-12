@@ -51,6 +51,22 @@ const messages = {
     many: '{authors} авторов',
     other: '{authors} автора',
   },
+  'actions.trigger': 'Действия: {title}',
+  'actions.archive': 'Архивировать',
+  'actions.archiveHint':
+    'Убирает в сторону. Оно по-прежнему учитывается в лимите путешествий вашего тарифа.',
+  'actions.restore': 'Восстановить',
+  'status.archived': 'В архиве',
+  'status.archivedBody':
+    'Оно по-прежнему учитывается в лимите путешествий вашего тарифа.',
+  'status.restored': 'Восстановлено как черновик',
+  'status.error': 'Изменить не удалось. Попробуйте ещё раз.',
+  'index.archived': {
+    one: 'В архиве ({count})',
+    few: 'В архиве ({count})',
+    many: 'В архиве ({count})',
+    other: 'В архиве ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

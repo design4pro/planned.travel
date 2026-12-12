@@ -1,10 +1,8 @@
 /**
- * The two "start something" dialogs behind the journal and the collections
- * index. Both follow the same contract as `NewTripDialog`: validate on the
- * client for feedback, validate again on the server for truth, invalidate the
- * router on success, then navigate into the thing that was just created.
+ * "Start a journal". It follows the same contract as `NewTripDialog`: validate on the client for
+ * feedback, validate again on the server for truth, invalidate the router on success, then navigate
+ * into the thing that was just created.
  */
-import { hasVisibleCharacter } from '#/lib/workspace-name'
 import { useState } from 'react'
 import { useNavigate, useRouter } from '@tanstack/react-router'
 import { Plus } from 'lucide-react'
@@ -24,32 +22,26 @@ import {
   Field,
   Input,
   SimpleSelect,
-  Textarea,
 } from '#/components/ui'
-import { SwatchPicker } from '#/components/modules/shared'
+import { creationError } from '#/lib/creation-error'
 import { useTranslate } from '#/lib/i18n'
-import { reopenNoticeFor } from '#/lib/workspace-claim-store'
-
-import { REQUIRED_DEFAULT, REQUIRED_SWATCHES } from '#/lib/swatches'
-import { createCollectionFn, createJourneyFn } from '../-server/library'
-
-function messageOf(error: unknown, fallback: string): string {
-  if (reopenNoticeFor(error)) return fallback
-  if (error instanceof Error && error.message.length > 0) {
-    return error.message
-  }
-  return fallback
-}
-
-/* ----------------------------------------------------------------- journeys */
+import { hasVisibleCharacter } from '#/lib/workspace-name'
 
 export function NewJourneyDialog({
+  create,
   trips,
   size = 'sm',
   trip,
   label,
   variant = 'primary',
 }: {
+  create: (input: {
+    title: string
+    subtitle: string
+    tripId: string
+    startedOn: string
+    endedOn: string
+  }) => Promise<{ readonly journeyId: string }>
   trips: ReadonlyArray<{ id: string; title: string }>
   size?: 'sm' | 'md'
   /**
@@ -104,14 +96,12 @@ export function NewJourneyDialog({
     setSaving(true)
     setError(null)
     try {
-      const { journeyId } = await createJourneyFn({
-        data: {
-          title: title.trim(),
-          subtitle: subtitle.trim(),
-          tripId: tripId === 'none' ? '' : tripId,
-          startedOn,
-          endedOn,
-        },
+      const { journeyId } = await create({
+        title: title.trim(),
+        subtitle: subtitle.trim(),
+        tripId: tripId === 'none' ? '' : tripId,
+        startedOn,
+        endedOn,
       })
       await router.invalidate()
       setOpen(false)
@@ -121,7 +111,7 @@ export function NewJourneyDialog({
       })
       await navigate({ to: '/journey/$journeyId', params: { journeyId } })
     } catch (cause) {
-      setError(messageOf(cause, t('shell.newJourney.error')))
+      setError(creationError(cause, t('shell.newJourney.error')))
     } finally {
       setSaving(false)
     }
@@ -271,171 +261,6 @@ export function NewJourneyDialog({
             loadingLabel={t('shell.newJourney.creating')}
           >
             {t('shell.newJourney.submit')}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  )
-}
-
-/* -------------------------------------------------------------- collections */
-
-export function NewCollectionDialog({ size = 'sm' }: { size?: 'sm' | 'md' }) {
-  const t = useTranslate()
-  const router = useRouter()
-  const navigate = useNavigate()
-
-  const [open, setOpen] = useState(false)
-  const [saving, setSaving] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [name, setName] = useState('')
-  const [description, setDescription] = useState('')
-  const [colour, setColour] = useState(REQUIRED_DEFAULT)
-
-  const canSave = hasVisibleCharacter(name) && !saving
-
-  function reset(): void {
-    setName('')
-    setDescription('')
-    setColour(REQUIRED_DEFAULT)
-    setError(null)
-  }
-
-  async function submit(): Promise<void> {
-    setSaving(true)
-    setError(null)
-    try {
-      const { collectionId } = await createCollectionFn({
-        data: {
-          name: name.trim(),
-          description: description.trim(),
-          colour,
-        },
-      })
-      await router.invalidate()
-      setOpen(false)
-      reset()
-      toast.success(t('shell.newCollection.created'), {
-        description: t('shell.newCollection.createdBody'),
-      })
-      await navigate({
-        to: '/collections/$collectionId',
-        params: { collectionId },
-      })
-    } catch (cause) {
-      setError(messageOf(cause, t('shell.newCollection.error')))
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        setOpen(next)
-        if (!next) {
-          reset()
-        }
-      }}
-    >
-      <DialogTrigger asChild>
-        <Button
-          variant="primary"
-          shape="pill"
-          size={size}
-          icon={<Plus aria-hidden strokeWidth={2.5} />}
-        >
-          {t('shell.newCollection.trigger')}
-        </Button>
-      </DialogTrigger>
-
-      <DialogContent size="md">
-        <DialogHeader>
-          <DialogTitle>{t('shell.newCollection.title')}</DialogTitle>
-          <DialogDescription>
-            {t('shell.newCollection.description')}
-          </DialogDescription>
-        </DialogHeader>
-
-        <DialogBody>
-          <form
-            id="new-collection-form"
-            className="flex flex-col gap-4"
-            onSubmit={(event) => {
-              event.preventDefault()
-              if (canSave) {
-                void submit()
-              }
-            }}
-          >
-            {error === null ? null : (
-              <Alert tone="danger" title={t('modules.form.saveError')}>
-                {error}
-              </Alert>
-            )}
-
-            <Field
-              label={t('modules.field.name')}
-              required
-              error={
-                name !== '' && !hasVisibleCharacter(name)
-                  ? t('shell.validation.visibleName')
-                  : undefined
-              }
-            >
-              <Input
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                placeholder={t('shell.newCollection.namePlaceholder')}
-                maxLength={120}
-                autoComplete="off"
-                required
-              />
-            </Field>
-
-            <Field label={t('modules.files.field.description')}>
-              <Textarea
-                value={description}
-                onChange={(event) => setDescription(event.target.value)}
-                placeholder={t('shell.newCollection.descriptionHint')}
-                maxLength={2000}
-                rows={3}
-              />
-            </Field>
-
-            <SwatchPicker
-              value={colour}
-              onChange={setColour}
-              legend={t('modules.colour.legend')}
-              /* `collections.colour` is `notNull`, so there is no "no colour"
-                 to offer and the palette ends on the neutral instead. */
-              swatches={REQUIRED_SWATCHES}
-            />
-          </form>
-        </DialogBody>
-
-        <DialogFooter>
-          <Button
-            type="button"
-            variant="ghost"
-            shape="pill"
-            onClick={() => {
-              setOpen(false)
-            }}
-          >
-            {t('modules.action.cancel')}
-          </Button>
-          <Button
-            type="submit"
-            form="new-collection-form"
-            variant="primary"
-            shape="pill"
-            disabled={!canSave}
-            loading={saving}
-            loadingLabel={t('shell.newCollection.creating')}
-          >
-            {t('shell.newCollection.submit')}
           </Button>
         </DialogFooter>
       </DialogContent>

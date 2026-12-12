@@ -2,6 +2,7 @@
  * Reads for the four traveller-level surfaces that are not scoped to one trip:
  * the vacation planner, the atlas, the travel journal and saved collections.
  */
+import { canManageJourney } from '#/lib/journal/policy'
 import { hasVisibleCharacter } from '#/lib/workspace-name'
 import { createServerFn } from '@tanstack/react-start'
 import { COLLECTION_PLACE_STATUSES } from '#/server/db/schema'
@@ -483,6 +484,8 @@ export interface JourneyCard {
   readonly entryCount: number
   readonly photoCount: number
   readonly updatedAt: string
+  /** Whether the reader may change this journal. A hint for the screen; the repository decides. */
+  readonly canManage: boolean
 }
 
 export const loadJourneys = createServerFn({ method: 'GET' }).handler(
@@ -505,6 +508,7 @@ export const loadJourneys = createServerFn({ method: 'GET' }).handler(
         entryCount: row.entryCount,
         photoCount: row.photoCount,
         updatedAt: isoOfRequired(row.updatedAt),
+        canManage: canManageJourney(row, scope.ctx.userId),
       })),
     }
   },
@@ -693,6 +697,7 @@ export const loadJourneyStory = createServerFn({ method: 'GET' })
         entryCount: story.entries.length,
         photoCount: photoCount + unattached.length,
         updatedAt: isoOfRequired(story.journey.updatedAt),
+        canManage: canManageJourney(story.journey, scope.ctx.userId),
       },
       entries: story.entries.map(({ entry, photos, mood }) => ({
         id: entry.id,

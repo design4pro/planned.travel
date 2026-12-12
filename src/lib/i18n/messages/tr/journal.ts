@@ -46,6 +46,20 @@ const messages = {
     one: '{authors} yazar',
     other: '{authors} yazar',
   },
+  'actions.trigger': '{title} için işlemler',
+  'actions.archive': 'Arşivle',
+  'actions.archiveHint':
+    'Kenara kaldırır. Planınızın yolculuk sınırına dahil olmaya devam eder.',
+  'actions.restore': 'Geri yükle',
+  'status.archived': 'Arşivlendi',
+  'status.archivedBody':
+    'Planınızın yolculuk sınırına dahil olmaya devam eder.',
+  'status.restored': 'Taslak olarak geri yüklendi',
+  'status.error': 'Değiştirilemedi. Tekrar deneyin.',
+  'index.archived': {
+    one: 'Arşivlenenler ({count})',
+    other: 'Arşivlenenler ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

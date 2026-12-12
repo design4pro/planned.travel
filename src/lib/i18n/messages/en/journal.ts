@@ -76,6 +76,24 @@ const messages = {
     one: '{authors} author',
     other: '{authors} authors',
   },
+  /* ------------------------------------------------- the owner's menu */
+  /** The accessible name of the icon button that opens a journal's menu. */
+  'actions.trigger': 'Actions for {title}',
+  'actions.archive': 'Archive',
+  /** Under "Archive" in the menu: archiving frees no room on the plan. */
+  'actions.archiveHint':
+    "Tucks it away. It still counts toward your plan's journal limit.",
+  'actions.restore': 'Restore',
+  /** The notice after archiving, and its second line. */
+  'status.archived': 'Archived',
+  'status.archivedBody': "It still counts toward your plan's journal limit.",
+  'status.restored': 'Restored as a draft',
+  'status.error': 'That did not change. Try again.',
+  /** The collapsed section of the journal index that holds archived journals. */
+  'index.archived': {
+    one: 'Archived ({count})',
+    other: 'Archived ({count})',
+  },
 } as const satisfies NamespaceMessages
 
 export default messages

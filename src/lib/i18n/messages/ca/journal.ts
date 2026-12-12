@@ -48,6 +48,21 @@ const messages = {
     many: '{authors} autors',
     other: '{authors} autors',
   },
+  'actions.trigger': 'Accions per a {title}',
+  'actions.archive': 'Arxiva',
+  'actions.archiveHint':
+    'El deixa de banda. Continua comptant per al límit de viatges del teu pla.',
+  'actions.restore': 'Restaura',
+  'status.archived': 'Arxivat',
+  'status.archivedBody':
+    'Continua comptant per al límit de viatges del teu pla.',
+  'status.restored': 'Restaurat com a esborrany',
+  'status.error': 'No s’ha pogut canviar. Torna-ho a provar.',
+  'index.archived': {
+    one: 'Arxivats ({count})',
+    many: 'Arxivats ({count})',
+    other: 'Arxivats ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages
