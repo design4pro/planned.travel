@@ -327,6 +327,7 @@ const messages = {
   'footer.link.createAccount': 'Створити обліковий запис',
   'footer.link.terms': 'Умови обслуговування',
   'footer.link.privacy': 'Повідомлення про приватність',
+  'footer.link.licences': 'Ліцензії відкритого ПЗ',
 
   /* Gallery browse */
   'gallery.eyebrow': 'Подорожі, які варто відкрити',

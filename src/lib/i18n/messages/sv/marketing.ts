@@ -308,6 +308,7 @@ const messages = {
   'footer.link.createAccount': 'Skapa ett konto',
   'footer.link.terms': 'Användarvillkor',
   'footer.link.privacy': 'Integritetsmeddelande',
+  'footer.link.licences': 'Licenser för öppen källkod',
 
   /* Gallery browse */
   'gallery.eyebrow': 'Resor värda att upptäcka',

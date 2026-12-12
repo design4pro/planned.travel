@@ -46,9 +46,9 @@ const messages = {
   'composer.photos': 'Fotoğraflar',
   'composer.addPhotos': 'Fotoğraf ekle',
   'composer.photoFormats':
-    'JPEG, PNG, WebP, AVIF veya GIF. GIF, hareketsiz görüntü olarak saklanır.',
+    'JPEG, PNG, WebP, AVIF, HEIC veya GIF. GIF, hareketsiz görüntü olarak saklanır.',
   'composer.photoUnsupported':
-    '{names} eklenemiyor. JPEG, PNG, WebP, AVIF veya GIF kullanın.',
+    '{names} eklenemiyor. JPEG, PNG, WebP, AVIF, HEIC veya GIF kullanın.',
   'composer.removePhoto': '{name} fotoğrafını kaldır',
   'composer.photoRemoveError': 'Fotoğraf kaldırılmadı',
   'composer.photosFailedTitle': 'Kayıt kaydedildi, ancak tüm fotoğraflar değil',

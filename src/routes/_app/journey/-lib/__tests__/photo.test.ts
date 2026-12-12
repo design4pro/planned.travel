@@ -1,13 +1,18 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { decodeHeic } from '../heic'
 import { isSupportedPhoto, preparePhoto } from '../photo'
+
+// The decoder needs a Worker and a canvas jsdom does not have.
+vi.mock('../heic', () => ({ decodeHeic: vi.fn() }))
 
 const file = (name: string, type: string) => new File(['x'], name, { type })
 
 afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
+  vi.mocked(decodeHeic).mockReset()
 })
 
 /** jsdom decodes no image and draws nothing, so both ends of the pipeline are stood in for. */
@@ -33,9 +38,17 @@ describe('isSupportedPhoto', () => {
     for (const type of ['jpeg', 'png', 'webp', 'avif', 'gif']) {
       expect(isSupportedPhoto(file('a', `image/${type}`))).toBe(true)
     }
-    for (const type of ['image/heic', 'image/svg+xml', 'application/pdf', '']) {
+    for (const type of ['image/svg+xml', 'application/pdf', '']) {
       expect(isSupportedPhoto(file('a', type))).toBe(false)
     }
+  })
+
+  // Some browsers give a HEIC file no media type at all.
+  it('takes HEIC and HEIF, by media type or by name', () => {
+    expect(isSupportedPhoto(file('a', 'image/heic'))).toBe(true)
+    expect(isSupportedPhoto(file('a', 'image/heif'))).toBe(true)
+    expect(isSupportedPhoto(file('IMG_1.HEIC', ''))).toBe(true)
+    expect(isSupportedPhoto(file('img.heif', ''))).toBe(true)
   })
 })
 
@@ -69,6 +82,31 @@ describe('preparePhoto', () => {
       height,
     )
     expect(close).toHaveBeenCalled()
+  })
+
+  it('decodes a HEIC photo with the converter before resizing it', async () => {
+    const { close } = stubImaging(1, 1)
+    vi.mocked(decodeHeic).mockResolvedValue({
+      width: 4032,
+      height: 3024,
+      close,
+    })
+    const source = file('IMG_1.HEIC', '')
+
+    const prepared = await preparePhoto(source)
+
+    expect(decodeHeic).toHaveBeenCalledWith(source)
+    expect(createImageBitmap).not.toHaveBeenCalled()
+    expect(prepared).toMatchObject({ width: 2560, height: 1920 })
+    expect(prepared.file.name).toBe('IMG_1.jpg')
+    expect(prepared.file.type).toBe('image/jpeg')
+    expect(close).toHaveBeenCalled()
+  })
+
+  it('leaves the converter alone for any other photo', async () => {
+    stubImaging(10, 10)
+    await preparePhoto(file('a.jpg', 'image/jpeg'))
+    expect(decodeHeic).not.toHaveBeenCalled()
   })
 
   it('fails when the browser cannot encode it', async () => {

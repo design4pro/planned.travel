@@ -46,9 +46,9 @@ const messages = {
   'composer.photos': '사진',
   'composer.addPhotos': '사진 추가',
   'composer.photoFormats':
-    'JPEG, PNG, WebP, AVIF 또는 GIF. GIF는 정지 이미지로 저장됩니다.',
+    'JPEG, PNG, WebP, AVIF, HEIC 또는 GIF. GIF는 정지 이미지로 저장됩니다.',
   'composer.photoUnsupported':
-    '{names}은(는) 추가할 수 없습니다. JPEG, PNG, WebP, AVIF 또는 GIF를 사용하세요.',
+    '{names}은(는) 추가할 수 없습니다. JPEG, PNG, WebP, AVIF, HEIC 또는 GIF를 사용하세요.',
   'composer.removePhoto': '{name} 제거',
   'composer.photoRemoveError': '사진을 제거하지 못했습니다',
   'composer.photosFailedTitle':

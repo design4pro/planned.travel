@@ -46,9 +46,9 @@ const messages = {
   'composer.photos': 'Φωτογραφίες',
   'composer.addPhotos': 'Προσθήκη φωτογραφιών',
   'composer.photoFormats':
-    'JPEG, PNG, WebP, AVIF ή GIF. Ένα GIF αποθηκεύεται ως ακίνητη εικόνα.',
+    'JPEG, PNG, WebP, AVIF, HEIC ή GIF. Ένα GIF αποθηκεύεται ως ακίνητη εικόνα.',
   'composer.photoUnsupported':
-    'Δεν μπορεί να προστεθεί: {names}. Χρησιμοποιήστε JPEG, PNG, WebP, AVIF ή GIF.',
+    'Δεν μπορεί να προστεθεί: {names}. Χρησιμοποιήστε JPEG, PNG, WebP, AVIF, HEIC ή GIF.',
   'composer.removePhoto': 'Αφαίρεση: {name}',
   'composer.photoRemoveError': 'Η φωτογραφία δεν αφαιρέθηκε',
   'composer.photosFailedTitle':

@@ -234,6 +234,11 @@ const FOOTER_COLUMNS: ReadonlyArray<FooterColumn> = [
         to: '/legal/privacy',
         labelKey: 'marketing.footer.link.privacy',
       },
+      {
+        kind: 'anchor',
+        href: '/licenses/heic-to.txt',
+        labelKey: 'marketing.footer.link.licences',
+      },
     ],
   },
 ]

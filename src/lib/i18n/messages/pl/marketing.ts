@@ -331,6 +331,7 @@ const messages = {
   'footer.link.createAccount': 'Utwórz konto',
   'footer.link.terms': 'Regulamin',
   'footer.link.privacy': 'Informacja o prywatności',
+  'footer.link.licences': 'Licencje open source',
 
   /* Gallery browse */
   'gallery.eyebrow': 'Podróże warte odkrycia',

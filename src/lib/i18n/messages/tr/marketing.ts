@@ -308,6 +308,7 @@ const messages = {
   'footer.link.createAccount': 'Hesap oluştur',
   'footer.link.terms': 'Hizmet koşulları',
   'footer.link.privacy': 'Gizlilik bildirimi',
+  'footer.link.licences': 'Açık kaynak lisansları',
 
   /* Gallery browse */
   'gallery.eyebrow': 'Keşfetmeye değer geziler',

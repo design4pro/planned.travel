@@ -46,9 +46,9 @@ const messages = {
   'composer.photos': 'Foto',
   'composer.addPhotos': 'Aggiungi foto',
   'composer.photoFormats':
-    'JPEG, PNG, WebP, AVIF o GIF. Una GIF viene salvata come immagine fissa.',
+    'JPEG, PNG, WebP, AVIF, HEIC o GIF. Una GIF viene salvata come immagine fissa.',
   'composer.photoUnsupported':
-    'Impossibile aggiungere {names}. Usa JPEG, PNG, WebP, AVIF o GIF.',
+    'Impossibile aggiungere {names}. Usa JPEG, PNG, WebP, AVIF, HEIC o GIF.',
   'composer.removePhoto': 'Rimuovi {name}',
   'composer.photoRemoveError': 'La foto non è stata rimossa',
   'composer.photosFailedTitle': 'La voce è salvata, ma non tutte le foto',

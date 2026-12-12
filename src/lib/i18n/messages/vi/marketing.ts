@@ -303,6 +303,7 @@ const messages = {
   'footer.link.createAccount': 'Tạo tài khoản',
   'footer.link.terms': 'Điều khoản dịch vụ',
   'footer.link.privacy': 'Thông báo về quyền riêng tư',
+  'footer.link.licences': 'Giấy phép mã nguồn mở',
 
   /* Gallery browse */
   'gallery.eyebrow': 'Những chuyến đi đáng khám phá',

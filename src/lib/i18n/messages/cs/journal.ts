@@ -47,9 +47,9 @@ const messages = {
   'composer.photos': 'Fotky',
   'composer.addPhotos': 'Přidat fotky',
   'composer.photoFormats':
-    'JPEG, PNG, WebP, AVIF nebo GIF. GIF se uloží jako statický obrázek.',
+    'JPEG, PNG, WebP, AVIF, HEIC nebo GIF. GIF se uloží jako statický obrázek.',
   'composer.photoUnsupported':
-    '{names} nelze přidat. Použijte JPEG, PNG, WebP, AVIF nebo GIF.',
+    '{names} nelze přidat. Použijte JPEG, PNG, WebP, AVIF, HEIC nebo GIF.',
   'composer.removePhoto': 'Odebrat {name}',
   'composer.photoRemoveError': 'Fotka nebyla odebrána',
   'composer.photosFailedTitle': 'Záznam je uložený, ale ne všechny fotky',

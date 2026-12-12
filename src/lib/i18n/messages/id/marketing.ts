@@ -305,6 +305,7 @@ const messages = {
   'footer.link.createAccount': 'Buat akun',
   'footer.link.terms': 'Ketentuan layanan',
   'footer.link.privacy': 'Pemberitahuan privasi',
+  'footer.link.licences': 'Lisensi sumber terbuka',
 
   /* Gallery browse */
   'gallery.eyebrow': 'Perjalanan yang layak dijelajahi',

@@ -314,6 +314,7 @@ const messages = {
   'footer.link.createAccount': 'Account aanmaken',
   'footer.link.terms': 'Servicevoorwaarden',
   'footer.link.privacy': 'Privacyverklaring',
+  'footer.link.licences': 'Opensourcelicenties',
 
   /* Gallery browse */
   'gallery.eyebrow': 'Reizen die het ontdekken waard zijn',

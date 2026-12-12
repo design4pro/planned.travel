@@ -2221,6 +2221,41 @@ test.describe('08-S3c - a writer adds a photograph to an entry', () => {
       await expect(photo).toHaveCount(0)
       expect((await page.request.get(src)).status()).toBe(404)
 
+      // HEIC is decoded in the browser (#2147): the converter is fetched only now, and a file it
+      // cannot read is named while the other one arrives.
+      const converter: Array<string> = []
+      page.on('request', (request) => {
+        if (request.url().includes('heic-to')) converter.push(request.url())
+      })
+      await page.getByRole('button', { name: 'Edit Harbour at dusk' }).click()
+      await editor.locator('input[type="file"]').setInputFiles([
+        {
+          name: 'broken.heic',
+          mimeType: 'image/heic',
+          buffer: Buffer.from('not a photograph'),
+        },
+        {
+          // 64 by 48 pixels.
+          name: 'iphone.heic',
+          mimeType: '',
+          buffer: Buffer.from(
+            'AAAAJGZ0eXBoZWljAAAAAG1pZjFNaVBybWlhZk1pSEJoZWljAAABhm1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAHBpY3QAAAAAAAAAAAAAAAAAAAAAJGRpbmYAAAAcZHJlZgAAAAAAAAABAAAADHVybCAAAAABAAAADnBpdG0AAAAAAAEAAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABodmMxAAAAAOZpcHJwAAAAxWlwY28AAAATY29scm5jbHgAAgACAAaAAAAADGNsbGkAywBAAAAAFGlzcGUAAAAAAAAAQAAAADAAAAAJaXJvdAAAAAAQcGl4aQAAAAADCAgIAAAAcWh2Y0MBA3AAAACwAAAAAAAe8AD8/fj4AAALA6AAAQAXQAEMAf//A3AAAAMAsAAAAwAAAwAecCShAAEAI0IBAQNwAAADALAAAAMAAAMAHqAUIEHBjE4h7kWVTcCAgYAgogABAAlEAcBhcshEU2QAAAAZaXBtYQAAAAAAAAABAAEGgQIDBYaEAAAAHmlsb2MAAAAARAAAAQABAAAAAQAAAboAAACfAAAAAW1kYXQAAAAAAAAArwAAAJsoAa+j14BGfgsqULj6+Yp28dBUZD7vca7BF1FU8xWc9CLsaTDZs/gf2pDeW9uBpAdW26ifoUniVNpyeeboff9URH+L9lVAP6rGGc9ETsGlrJIngY957cju6h6H0Hf6OeQCd+wwAL5APR/zENJR07gOSrvq6ircQHxDxKreFUFWm7nsiwW71s+WQcx6BlyR3YoFiubw7e/p14m3+A==',
+            'base64',
+          ),
+        },
+      ])
+      expect(converter).toEqual([])
+      await editor.getByRole('button', { name: 'Save entry' }).click()
+      await expect(editor.getByRole('alert')).toContainText('broken.heic')
+      await expect(editor.getByRole('alert')).not.toContainText('iphone.heic')
+      expect(converter).not.toEqual([])
+      await editor.getByRole('button', { name: 'Cancel' }).click()
+      await page.getByRole('button', { name: 'Discard changes' }).click()
+      await expect(photo).toHaveCount(1)
+      await expect
+        .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBe(64)
+
       await page.getByRole('button', { name: `Actions for ${title}` }).click()
       await page.getByRole('menuitem', { name: 'Delete...' }).click()
       const confirm = page.getByRole('dialog', { name: `Delete ${title}?` })

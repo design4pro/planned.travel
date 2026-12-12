@@ -46,9 +46,9 @@ const messages = {
   'composer.photos': '照片',
   'composer.addPhotos': '添加照片',
   'composer.photoFormats':
-    '支持 JPEG、PNG、WebP、AVIF 或 GIF。GIF 会保存为静态图片。',
+    '支持 JPEG、PNG、WebP、AVIF、HEIC 或 GIF。GIF 会保存为静态图片。',
   'composer.photoUnsupported':
-    '无法添加 {names}。请使用 JPEG、PNG、WebP、AVIF 或 GIF。',
+    '无法添加 {names}。请使用 JPEG、PNG、WebP、AVIF、HEIC 或 GIF。',
   'composer.removePhoto': '移除 {name}',
   'composer.photoRemoveError': '照片未移除',
   'composer.photosFailedTitle': '条目已保存，但部分照片未保存',

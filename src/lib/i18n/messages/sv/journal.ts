@@ -46,9 +46,9 @@ const messages = {
   'composer.photos': 'Foton',
   'composer.addPhotos': 'Lägg till foton',
   'composer.photoFormats':
-    'JPEG, PNG, WebP, AVIF eller GIF. En GIF sparas som stillbild.',
+    'JPEG, PNG, WebP, AVIF, HEIC eller GIF. En GIF sparas som stillbild.',
   'composer.photoUnsupported':
-    'Det går inte att lägga till {names}. Använd JPEG, PNG, WebP, AVIF eller GIF.',
+    'Det går inte att lägga till {names}. Använd JPEG, PNG, WebP, AVIF, HEIC eller GIF.',
   'composer.removePhoto': 'Ta bort {name}',
   'composer.photoRemoveError': 'Fotot togs inte bort',
   'composer.photosFailedTitle': 'Inlägget är sparat, men inte alla foton',

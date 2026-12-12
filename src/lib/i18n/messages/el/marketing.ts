@@ -313,6 +313,7 @@ const messages = {
   'footer.link.createAccount': 'Δημιουργία λογαριασμού',
   'footer.link.terms': 'Όροι υπηρεσίας',
   'footer.link.privacy': 'Ειδοποίηση απορρήτου',
+  'footer.link.licences': 'Άδειες ανοιχτού κώδικα',
 
   /* Gallery browse */
   'gallery.eyebrow': 'Ταξίδια που αξίζει να ανακαλύψετε',

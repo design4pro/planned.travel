@@ -283,6 +283,7 @@ const messages = {
   'footer.link.createAccount': '创建账户',
   'footer.link.terms': '服务条款',
   'footer.link.privacy': '隐私声明',
+  'footer.link.licences': '开源许可证',
 
   /* Gallery browse */
   'gallery.eyebrow': '值得探索的旅程',

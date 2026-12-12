@@ -46,9 +46,9 @@ const messages = {
   'composer.photos': 'Ảnh',
   'composer.addPhotos': 'Thêm ảnh',
   'composer.photoFormats':
-    'JPEG, PNG, WebP, AVIF hoặc GIF. Ảnh GIF được lưu dưới dạng ảnh tĩnh.',
+    'JPEG, PNG, WebP, AVIF, HEIC hoặc GIF. Ảnh GIF được lưu dưới dạng ảnh tĩnh.',
   'composer.photoUnsupported':
-    'Không thể thêm {names}. Hãy dùng JPEG, PNG, WebP, AVIF hoặc GIF.',
+    'Không thể thêm {names}. Hãy dùng JPEG, PNG, WebP, AVIF, HEIC hoặc GIF.',
   'composer.removePhoto': 'Xóa {name}',
   'composer.photoRemoveError': 'Chưa xóa được ảnh',
   'composer.photosFailedTitle': 'Đã lưu mục, nhưng chưa phải mọi ảnh',

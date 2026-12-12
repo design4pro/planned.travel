@@ -312,6 +312,7 @@ const messages = {
   'footer.link.createAccount': 'Fiók létrehozása',
   'footer.link.terms': 'Szolgáltatási feltételek',
   'footer.link.privacy': 'Adatvédelmi tájékoztató',
+  'footer.link.licences': 'Nyílt forráskódú licencek',
 
   /* Gallery browse */
   'gallery.eyebrow': 'Felfedezésre váró utazások',
