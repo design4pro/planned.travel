@@ -33,7 +33,7 @@ import { Markdown } from '#/lib/markdown/render'
 import { reopenNoticeFor } from '#/lib/workspace-claim-store'
 
 import { moodName, photoSrc } from '../-lib/entry'
-import { isSupportedPhoto } from '../-lib/photo'
+import { isHeicPhoto, isSupportedPhoto } from '../-lib/photo'
 import { ComposerPhotos } from './composer-photos'
 import type { ComposerPhoto, PhotoTile, PickedPhoto } from './composer-photos'
 
@@ -188,7 +188,9 @@ export function EntryComposer({
           },
     )
     const accepted = files.filter(isSupportedPhoto).map((file) => {
-      const url = URL.createObjectURL?.(file) ?? null
+      const url = isHeicPhoto(file)
+        ? null
+        : (URL.createObjectURL?.(file) ?? null)
       if (url !== null) previews.current.add(url)
       nextKey.current += 1
       return { key: `picked-${nextKey.current}`, file, url }

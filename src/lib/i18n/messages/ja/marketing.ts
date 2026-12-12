@@ -293,6 +293,7 @@ const messages = {
   'footer.link.createAccount': 'アカウントを作成',
   'footer.link.terms': '利用規約',
   'footer.link.privacy': 'プライバシーに関する通知',
+  'footer.link.licences': 'オープンソースライセンス',
 
   /* Gallery browse */
   'gallery.eyebrow': '見つけたくなる旅',

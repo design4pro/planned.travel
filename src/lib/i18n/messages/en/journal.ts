@@ -65,10 +65,10 @@ const messages = {
   'composer.photos': 'Photos',
   'composer.addPhotos': 'Add photos',
   'composer.photoFormats':
-    'JPEG, PNG, WebP, AVIF or GIF. A GIF is stored as a still image.',
+    'JPEG, PNG, WebP, AVIF, HEIC or GIF. A GIF is stored as a still image.',
   /** `{names}` is the file names picked, already joined. */
   'composer.photoUnsupported':
-    '{names} cannot be added. Use JPEG, PNG, WebP, AVIF or GIF.',
+    '{names} cannot be added. Use JPEG, PNG, WebP, AVIF, HEIC or GIF.',
   /** `{name}` is the caption or the file name. */
   'composer.removePhoto': 'Remove {name}',
   'composer.photoRemoveError': 'The photo was not removed',

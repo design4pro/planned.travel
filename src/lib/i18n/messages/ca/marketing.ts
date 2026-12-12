@@ -319,6 +319,7 @@ const messages = {
   'footer.link.createAccount': 'Crea un compte',
   'footer.link.terms': 'Condicions del servei',
   'footer.link.privacy': 'Avís de privacitat',
+  'footer.link.licences': 'Llicències de codi obert',
 
   /* Gallery browse */
   'gallery.eyebrow': 'Viatges que val la pena descobrir',

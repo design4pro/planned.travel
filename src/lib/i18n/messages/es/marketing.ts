@@ -320,6 +320,7 @@ const messages = {
   'footer.link.createAccount': 'Crear una cuenta',
   'footer.link.terms': 'Condiciones del servicio',
   'footer.link.privacy': 'Aviso de privacidad',
+  'footer.link.licences': 'Licencias de código abierto',
 
   /* Gallery browse */
   'gallery.eyebrow': 'Viajes que merece la pena descubrir',

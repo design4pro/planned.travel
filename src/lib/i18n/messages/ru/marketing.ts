@@ -328,6 +328,7 @@ const messages = {
   'footer.link.createAccount': 'Создать аккаунт',
   'footer.link.terms': 'Условия обслуживания',
   'footer.link.privacy': 'Уведомление о конфиденциальности',
+  'footer.link.licences': 'Лицензии открытого ПО',
 
   /* Gallery browse */
   'gallery.eyebrow': 'Путешествия, которые стоит открыть',

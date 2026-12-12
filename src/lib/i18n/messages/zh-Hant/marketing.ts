@@ -283,6 +283,7 @@ const messages = {
   'footer.link.createAccount': '建立帳戶',
   'footer.link.terms': '服務條款',
   'footer.link.privacy': '隱私聲明',
+  'footer.link.licences': '開放原始碼授權',
 
   /* Gallery browse */
   'gallery.eyebrow': '值得探索的旅程',

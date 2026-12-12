@@ -46,9 +46,9 @@ const messages = {
   'composer.photos': 'Fotos',
   'composer.addPhotos': 'Afegeix fotos',
   'composer.photoFormats':
-    'JPEG, PNG, WebP, AVIF o GIF. Un GIF es desa com a imatge fixa.',
+    'JPEG, PNG, WebP, AVIF, HEIC o GIF. Un GIF es desa com a imatge fixa.',
   'composer.photoUnsupported':
-    'No es pot afegir {names}. Feu servir JPEG, PNG, WebP, AVIF o GIF.',
+    'No es pot afegir {names}. Feu servir JPEG, PNG, WebP, AVIF, HEIC o GIF.',
   'composer.removePhoto': 'Elimina {name}',
   'composer.photoRemoveError': 'La foto no s’ha eliminat',
   'composer.photosFailedTitle': 'L’entrada s’ha desat, però no totes les fotos',

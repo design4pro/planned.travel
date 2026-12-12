@@ -3,7 +3,13 @@
  * stored go the moment they are removed; captions, order and newly picked files wait for Save.
  */
 import * as React from 'react'
-import { ArrowDown, ArrowUp, ImagePlus, X } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowUp,
+  Image as ImageIcon,
+  ImagePlus,
+  X,
+} from 'lucide-react'
 
 import { Badge, Button, IconButton, Input } from '#/components/ui'
 import { useLocale, useTranslate } from '#/lib/i18n'
@@ -19,7 +25,7 @@ export interface ComposerPhoto {
 export interface PickedPhoto {
   readonly key: string
   readonly file: File
-  /** An object URL for the preview; absent where the browser cannot make one. */
+  /** An object URL for the preview; absent where the browser cannot make or draw one. */
   readonly url: string | null
 }
 
@@ -97,7 +103,15 @@ export function ComposerPhotos({
             return (
               <li key={tile.key} className="flex min-w-0 gap-3">
                 <div className="size-20 shrink-0 overflow-hidden rounded-md bg-surface-inset">
-                  {tile.src === null ? null : (
+                  {tile.src === null ? (
+                    <div
+                      role="img"
+                      aria-label={name}
+                      className="grid size-full place-items-center text-ink-4"
+                    >
+                      <ImageIcon aria-hidden className="size-6" />
+                    </div>
+                  ) : (
                     <img
                       src={tile.src}
                       alt={name}

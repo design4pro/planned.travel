@@ -147,10 +147,24 @@ describe('EntryComposer photos', () => {
     await user.upload(picker(), picture('clip.svg', 'image/svg+xml'))
 
     await screen.findByText(
-      'clip.svg cannot be added. Use JPEG, PNG, WebP, AVIF or GIF.',
+      'clip.svg cannot be added. Use JPEG, PNG, WebP, AVIF, HEIC or GIF.',
     )
     await user.click(save())
     expect(onUploadPhoto).not.toHaveBeenCalled()
+  })
+
+  it('takes a HEIC photo, holding its place with no preview', async () => {
+    const onUploadPhoto = vi.fn().mockResolvedValue('p9')
+    const { user } = compose(vi.fn().mockResolvedValue('e1'), { onUploadPhoto })
+    const heic = picture('IMG_1.HEIC', '')
+
+    await user.upload(picker(), heic)
+
+    // Few browsers can draw a HEIC file, so none is asked to.
+    const tile = screen.getByRole('img', { name: 'IMG_1.HEIC' })
+    expect(tile.getAttribute('src')).toBeNull()
+    await user.click(save())
+    await waitFor(() => expect(onUploadPhoto).toHaveBeenCalledWith('e1', heic))
   })
 
   it('uploads nothing until Save, then each photo to the saved entry', async () => {

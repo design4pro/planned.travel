@@ -321,6 +321,7 @@ const messages = {
   'footer.link.createAccount': 'Vytvořit účet',
   'footer.link.terms': 'Podmínky služby',
   'footer.link.privacy': 'Oznámení o soukromí',
+  'footer.link.licences': 'Licence open source',
 
   /* Gallery browse */
   'gallery.eyebrow': 'Cesty, které stojí za objevování',

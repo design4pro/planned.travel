@@ -46,9 +46,9 @@ const messages = {
   'composer.photos': 'Foto',
   'composer.addPhotos': 'Tambah foto',
   'composer.photoFormats':
-    'JPEG, PNG, WebP, AVIF, atau GIF. GIF disimpan sebagai gambar diam.',
+    'JPEG, PNG, WebP, AVIF, HEIC, atau GIF. GIF disimpan sebagai gambar diam.',
   'composer.photoUnsupported':
-    '{names} tidak dapat ditambahkan. Gunakan JPEG, PNG, WebP, AVIF, atau GIF.',
+    '{names} tidak dapat ditambahkan. Gunakan JPEG, PNG, WebP, AVIF, HEIC, atau GIF.',
   'composer.removePhoto': 'Hapus {name}',
   'composer.photoRemoveError': 'Foto tidak terhapus',
   'composer.photosFailedTitle': 'Entri tersimpan, tetapi tidak semua foto',

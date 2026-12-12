@@ -295,6 +295,7 @@ const messages = {
   'footer.link.createAccount': '계정 만들기',
   'footer.link.terms': '서비스 약관',
   'footer.link.privacy': '개인정보 처리 고지',
+  'footer.link.licences': '오픈 소스 라이선스',
 
   /* Gallery browse */
   'gallery.eyebrow': '둘러볼 만한 여행',

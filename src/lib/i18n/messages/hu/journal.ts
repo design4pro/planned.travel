@@ -46,9 +46,9 @@ const messages = {
   'composer.photos': 'Fotók',
   'composer.addPhotos': 'Fotók hozzáadása',
   'composer.photoFormats':
-    'JPEG, PNG, WebP, AVIF vagy GIF. A GIF állóképként tárolódik.',
+    'JPEG, PNG, WebP, AVIF, HEIC vagy GIF. A GIF állóképként tárolódik.',
   'composer.photoUnsupported':
-    'Nem adható hozzá: {names}. Használj JPEG, PNG, WebP, AVIF vagy GIF formátumot.',
+    'Nem adható hozzá: {names}. Használj JPEG, PNG, WebP, AVIF, HEIC vagy GIF formátumot.',
   'composer.removePhoto': '{name} eltávolítása',
   'composer.photoRemoveError': 'A fotó nem lett eltávolítva',
   'composer.photosFailedTitle': 'A bejegyzés mentve, de nem minden fotó',

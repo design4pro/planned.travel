@@ -49,9 +49,9 @@ const messages = {
   'composer.photos': 'الصور',
   'composer.addPhotos': 'إضافة صور',
   'composer.photoFormats':
-    'JPEG أو PNG أو WebP أو AVIF أو GIF. تُحفظ صورة GIF كصورة ثابتة.',
+    'JPEG أو PNG أو WebP أو AVIF أو HEIC أو GIF. تُحفظ صورة GIF كصورة ثابتة.',
   'composer.photoUnsupported':
-    'تتعذر إضافة {names}. استخدم JPEG أو PNG أو WebP أو AVIF أو GIF.',
+    'تتعذر إضافة {names}. استخدم JPEG أو PNG أو WebP أو AVIF أو HEIC أو GIF.',
   'composer.removePhoto': 'إزالة {name}',
   'composer.photoRemoveError': 'لم تُزَل الصورة',
   'composer.photosFailedTitle': 'حُفظت المدخلة، لكن ليس كل الصور',

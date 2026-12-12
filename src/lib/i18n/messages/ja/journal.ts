@@ -46,9 +46,9 @@ const messages = {
   'composer.photos': '写真',
   'composer.addPhotos': '写真を追加',
   'composer.photoFormats':
-    'JPEG、PNG、WebP、AVIF、GIF に対応しています。GIF は静止画として保存されます。',
+    'JPEG、PNG、WebP、AVIF、HEIC、GIF に対応しています。GIF は静止画として保存されます。',
   'composer.photoUnsupported':
-    '{names} は追加できません。JPEG、PNG、WebP、AVIF、GIF を使ってください。',
+    '{names} は追加できません。JPEG、PNG、WebP、AVIF、HEIC、GIF を使ってください。',
   'composer.removePhoto': '{name} を削除',
   'composer.photoRemoveError': '写真は削除されませんでした',
   'composer.photosFailedTitle':

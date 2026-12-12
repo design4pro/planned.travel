@@ -47,9 +47,9 @@ const messages = {
   'composer.photos': 'Фотографии',
   'composer.addPhotos': 'Добавить фото',
   'composer.photoFormats':
-    'JPEG, PNG, WebP, AVIF или GIF. GIF сохраняется как неподвижное изображение.',
+    'JPEG, PNG, WebP, AVIF, HEIC или GIF. GIF сохраняется как неподвижное изображение.',
   'composer.photoUnsupported':
-    'Нельзя добавить: {names}. Используйте JPEG, PNG, WebP, AVIF или GIF.',
+    'Нельзя добавить: {names}. Используйте JPEG, PNG, WebP, AVIF, HEIC или GIF.',
   'composer.removePhoto': 'Удалить {name}',
   'composer.photoRemoveError': 'Фотография не удалена',
   'composer.photosFailedTitle': 'Запись сохранена, но не все фотографии',

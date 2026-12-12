@@ -327,6 +327,7 @@ const messages = {
   'footer.link.createAccount': 'Créer un compte',
   'footer.link.terms': 'Conditions d’utilisation',
   'footer.link.privacy': 'Avis de confidentialité',
+  'footer.link.licences': 'Licences open source',
 
   /* Gallery browse */
   'gallery.eyebrow': 'Des voyages à découvrir',

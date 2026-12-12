@@ -136,6 +136,12 @@ The application renders PDF pages and selectable text itself; its client-only re
 fonts, CMaps and decoding assets load locally on demand, never from a CDN. No other package
 addition or upgrade is authorized by this exception; the dependency freeze otherwise holds.
 
+**Named HEIC decoder exception (#2147, ADR 0056).** `heic-to@1.6.7` (LGPL-3.0) is an exactly
+pinned dependency with no transitives. It decodes HEIC and HEIF journal photos in the browser. Its
+own `csp` build is published as a separate, unmodified asset, loaded only when a HEIC photo is
+saved, and its licence is served at `/licenses/heic-to.txt`. No other package addition or upgrade
+is authorized by this exception; the dependency freeze otherwise holds.
+
 **Named security upgrade exception (2026-12-07).** The owner authorized
 upgrading `better-auth` 1.7.1 → 1.7.7, `@tanstack/react-start` 1.168.49 →
 1.168.60 and `@tanstack/react-router` 1.170.32 → 1.170.41, with their transitive
