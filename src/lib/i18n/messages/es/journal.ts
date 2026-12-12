@@ -87,6 +87,8 @@ const messages = {
   'delete.title': '¿Eliminar esta entrada?',
   'delete.body':
     'Se eliminará para todas las personas que puedan leer el diario. No se puede deshacer.',
+  'delete.placeBody':
+    'Lo escrito sobre este lugar, fotos incluidas, se eliminará para todas las personas. El lugar se queda en el diario. No se puede deshacer.',
   'delete.confirm': 'Eliminar entrada',
   'delete.error': 'No se ha eliminado la entrada',
   'entry.photos.count': {

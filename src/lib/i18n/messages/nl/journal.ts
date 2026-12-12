@@ -85,6 +85,8 @@ const messages = {
   'delete.title': 'Dit verslag verwijderen?',
   'delete.body':
     'Het wordt verwijderd voor iedereen die het dagboek kan lezen. Dit kan niet ongedaan worden gemaakt.',
+  'delete.placeBody':
+    'Wat over deze plek is geschreven, inclusief foto’s, wordt voor iedereen verwijderd. De plek blijft in het dagboek. Dit kan niet ongedaan worden gemaakt.',
   'delete.confirm': 'Verslag verwijderen',
   'delete.error': 'Het verslag is niet verwijderd',
   'entry.photos.count': {

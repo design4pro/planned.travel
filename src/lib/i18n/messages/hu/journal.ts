@@ -84,6 +84,8 @@ const messages = {
   'delete.title': 'Törli ezt a bejegyzést?',
   'delete.body':
     'Mindenki számára eltűnik, aki olvashatja a naplót. Ez nem vonható vissza.',
+  'delete.placeBody':
+    'Minden, amit erről a helyről írtak, a fényképekkel együtt, mindenki számára eltűnik. A hely a naplóban marad. Ez nem vonható vissza.',
   'delete.confirm': 'Bejegyzés törlése',
   'delete.error': 'A bejegyzést nem sikerült törölni',
   'entry.photos.count': {

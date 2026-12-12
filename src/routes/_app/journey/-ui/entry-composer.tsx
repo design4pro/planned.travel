@@ -561,9 +561,12 @@ export function EntryComposer({
 }
 
 export function EntryDeleteDialog({
+  keepsPlace = false,
   onDelete,
   onClose,
 }: {
+  /** The entry is a written place, which stays in the journal. */
+  readonly keepsPlace?: boolean
   readonly onDelete: () => Promise<void>
   readonly onClose: () => void
 }) {
@@ -593,7 +596,11 @@ export function EntryDeleteDialog({
       <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle>{t('journal.delete.title')}</DialogTitle>
-          <DialogDescription>{t('journal.delete.body')}</DialogDescription>
+          <DialogDescription>
+            {keepsPlace
+              ? t('journal.delete.placeBody')
+              : t('journal.delete.body')}
+          </DialogDescription>
         </DialogHeader>
 
         {error === null ? null : (

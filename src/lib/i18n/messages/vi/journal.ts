@@ -82,6 +82,8 @@ const messages = {
   'delete.title': 'Xoá mục này?',
   'delete.body':
     'Mục sẽ bị xoá với tất cả những ai đọc được nhật ký. Không thể hoàn tác.',
+  'delete.placeBody':
+    'Những gì đã viết về địa điểm này, kể cả ảnh, sẽ bị xoá với tất cả mọi người. Địa điểm vẫn nằm trong nhật ký. Không thể hoàn tác.',
   'delete.confirm': 'Xoá mục',
   'delete.error': 'Chưa xoá được mục',
   'entry.photos.count': {

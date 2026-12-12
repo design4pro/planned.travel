@@ -79,3 +79,18 @@ describe('who may read what an import copies (#1100)', () => {
     expect(canImportTrip(journal, candidate)).toBe(allowed)
   })
 })
+
+describe('a placeholder (#2148)', () => {
+  const writer = (userId: string, isTripWriter: boolean) => ({
+    userId,
+    journalOwnerUserId: 'owner',
+    isTripWriter,
+  })
+
+  it('is open to every writer and removed by the journal owner alone', () => {
+    expect(canEditEntry(writer('editor', true), 'owner', true)).toBe(true)
+    expect(canEditEntry(writer('viewer', false), 'owner', true)).toBe(false)
+    expect(canDeleteEntry(writer('owner', false), 'owner', true)).toBe(true)
+    expect(canDeleteEntry(writer('editor', true), 'editor', true)).toBe(false)
+  })
+})

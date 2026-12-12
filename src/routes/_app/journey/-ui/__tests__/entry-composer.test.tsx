@@ -343,6 +343,22 @@ describe('EntryComposer captions and order', () => {
 })
 
 describe('EntryDeleteDialog', () => {
+  it('says that a written place stays in the journal', () => {
+    render(
+      <I18nProvider locale="en" messages={EN}>
+        <EntryDeleteDialog
+          keepsPlace
+          onDelete={async () => {}}
+          onClose={() => {}}
+        />
+      </I18nProvider>,
+    )
+
+    expect(screen.getByRole('dialog').textContent).toContain(
+      'The place stays in the journal.',
+    )
+  })
+
   it('stays open and says why when the delete fails', async () => {
     const onClose = vi.fn()
     const user = userEvent.setup()

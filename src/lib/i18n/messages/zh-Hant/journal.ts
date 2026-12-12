@@ -80,6 +80,8 @@ const messages = {
   'discard.confirm': '捨棄變更',
   'delete.title': '要刪除這則紀錄嗎？',
   'delete.body': '所有能閱讀這本日記的人都將看不到它。此操作無法復原。',
+  'delete.placeBody':
+    '關於此地點所寫的內容（包括照片）將對所有人刪除。地點仍保留在日記中。此操作無法復原。',
   'delete.confirm': '刪除紀錄',
   'delete.error': '紀錄未能刪除',
   'entry.photos.count': {

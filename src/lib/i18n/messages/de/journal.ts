@@ -87,6 +87,8 @@ const messages = {
   'delete.title': 'Diesen Eintrag löschen?',
   'delete.body':
     'Er wird für alle entfernt, die das Reisetagebuch lesen können. Das lässt sich nicht rückgängig machen.',
+  'delete.placeBody':
+    'Alles, was zu diesem Ort geschrieben wurde, samt Fotos, wird für alle entfernt. Der Ort bleibt im Reisetagebuch. Das lässt sich nicht rückgängig machen.',
   'delete.confirm': 'Eintrag löschen',
   'delete.error': 'Der Eintrag wurde nicht gelöscht',
   'entry.photos.count': {

@@ -85,6 +85,8 @@ const messages = {
   'delete.title': 'Excluir esta entrada?',
   'delete.body':
     'Ela será removida para todos que podem ler o diário. Não é possível desfazer.',
+  'delete.placeBody':
+    'O que foi escrito sobre este lugar, incluindo as fotos, será removido para todos. O lugar continua no diário. Não é possível desfazer.',
   'delete.confirm': 'Excluir entrada',
   'delete.error': 'A entrada não foi excluída',
   'entry.photos.count': {

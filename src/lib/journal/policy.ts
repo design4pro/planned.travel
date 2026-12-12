@@ -34,19 +34,30 @@ export function canWriteJournal(writer: JournalWriter): boolean {
   return isJournalOwner(writer) || writer.isTripWriter
 }
 
-/** Only its author, and only while they are still a writer. */
+/**
+ * Only its author, and only while they are still a writer. A placeholder (#2148) is nobody's yet:
+ * any writer may fill it.
+ */
 export function canEditEntry(
   writer: JournalWriter,
   authorUserId: string,
+  isPlaceholder = false,
 ): boolean {
-  return canWriteJournal(writer) && writer.userId === authorUserId
+  return (
+    canWriteJournal(writer) && (isPlaceholder || writer.userId === authorUserId)
+  )
 }
 
-/** Whoever may edit it, and the journal owner for anybody's. */
+/**
+ * Whoever may edit it, and the journal owner for anybody's. Removing a placeholder takes the place
+ * out of the journal, which is the owner's alone.
+ */
 export function canDeleteEntry(
   writer: JournalWriter,
   authorUserId: string,
+  isPlaceholder = false,
 ): boolean {
+  if (isPlaceholder) return isJournalOwner(writer)
   return isJournalOwner(writer) || canEditEntry(writer, authorUserId)
 }
 

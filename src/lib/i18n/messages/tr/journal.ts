@@ -83,6 +83,8 @@ const messages = {
   'delete.title': 'Bu kayıt silinsin mi?',
   'delete.body':
     'Günlüğü okuyabilen herkes için kaldırılır. Bu işlem geri alınamaz.',
+  'delete.placeBody':
+    'Bu yer hakkında yazılanlar, fotoğraflar dahil, herkes için kaldırılır. Yer günlükte kalır. Bu işlem geri alınamaz.',
   'delete.confirm': 'Kaydı sil',
   'delete.error': 'Kayıt silinemedi',
   'entry.photos.count': {

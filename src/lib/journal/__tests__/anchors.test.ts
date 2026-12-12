@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { anchorDate, inAnchorOrder } from '../anchors'
+import { anchorDate, inAnchorOrder, isPlaceholder } from '../anchors'
 
 describe('the date an anchor takes (#1100)', () => {
   const none = {
@@ -52,5 +52,29 @@ describe('the date an anchor takes (#1100)', () => {
         row('a', '2026-05-01', 2),
       ]).map((place) => place.id),
     ).toEqual(['b', 'a', 'c', 'd'])
+  })
+})
+
+describe('a placeholder (#2148)', () => {
+  const imported = {
+    type: 'place',
+    title: 'Castle',
+    locationName: 'Castle',
+    body: null,
+    moodId: null,
+    entryTime: null,
+  }
+
+  it.each([
+    ['an imported place', {}, 0, true],
+    ['one emptied by a delete', { title: null }, 0, true],
+    ['one with text', { body: 'Up the hill.' }, 0, false],
+    ['one with a photograph', {}, 1, false],
+    ['one with a mood', { moodId: 'm1' }, 0, false],
+    ['one with a time', { entryTime: '09:30' }, 0, false],
+    ['one with its own title', { title: 'The castle' }, 0, false],
+    ['an empty note', { type: 'note', title: null }, 0, false],
+  ])('knows %s', (_, change, photos, expected) => {
+    expect(isPlaceholder({ ...imported, ...change }, photos)).toBe(expected)
   })
 })

@@ -10,6 +10,32 @@ export function isAnchor(entry: { readonly type: string }): boolean {
   return entry.type === ANCHOR_ENTRY_TYPE
 }
 
+/**
+ * A placeholder is an anchor nothing is written on: no text, photograph, mood, time or title of
+ * its own (the import's title is the place's name). Every writer may fill it, it counts as a place,
+ * and a written anchor counts as an entry until deleting it empties it again (#2148).
+ */
+export function isPlaceholder(
+  entry: {
+    readonly type: string
+    readonly title: string | null
+    readonly locationName: string | null
+    readonly body: string | null
+    readonly moodId: string | null
+    readonly entryTime: string | null
+  },
+  photoCount: number,
+): boolean {
+  return (
+    isAnchor(entry) &&
+    photoCount === 0 &&
+    !entry.body &&
+    !entry.moodId &&
+    !entry.entryTime &&
+    (!entry.title || entry.title === entry.locationName)
+  )
+}
+
 /** The first of: an assigned day's date, the trip's start, the journal's start, the import day. */
 export function anchorDate(known: {
   readonly assignedDates: ReadonlyArray<string | null>

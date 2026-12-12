@@ -86,6 +86,8 @@ const messages = {
   'delete.title': 'Voleu suprimir aquesta entrada?',
   'delete.body':
     'S’eliminarà per a tothom qui pugui llegir el diari. No es pot desfer.',
+  'delete.placeBody':
+    'El que s’ha escrit sobre aquest lloc, fotografies incloses, s’eliminarà per a tothom. El lloc es queda al diari. No es pot desfer.',
   'delete.confirm': 'Suprimeix l’entrada',
   'delete.error': 'No s’ha suprimit l’entrada',
   'entry.photos.count': {

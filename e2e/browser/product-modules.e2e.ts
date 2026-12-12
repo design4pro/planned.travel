@@ -2359,6 +2359,55 @@ test.describe('08-S3c - a journal draws on a trip', () => {
         await expect(
           page.getByRole('button', { name: /^Delete / }),
         ).toHaveCount(toAdd)
+
+        // #2148: writing on a place makes it an entry; deleting that keeps the place.
+        const figure = (label: string) =>
+          page
+            .locator('dt', { hasText: new RegExp(`^${label}$`) })
+            .locator('xpath=following-sibling::dd')
+        await expect(figure('Entries')).toHaveText('0')
+        await expect(figure('Places')).toHaveText(String(toAdd))
+
+        const edit = page.getByRole('button', { name: /^Edit (?!details)/ })
+        const placeName = (await edit
+          .first()
+          .getAttribute('aria-label'))!.replace(/^Edit /, '')
+        await edit.first().click()
+        const composer = page.getByRole('dialog', { name: 'Edit entry' })
+        await composer
+          .getByRole('textbox', { name: /^Text/ })
+          .fill('We stood here.')
+        await composer.locator('input[type="file"]').setInputFiles({
+          name: 'place.png',
+          mimeType: 'image/png',
+          buffer: Buffer.from(
+            'iVBORw0KGgoAAAANSUhEUgAAACgAAAAeCAIAAADRv8uKAAAAK0lEQVR42u3NMQ0AAAgDsElBIlKQjAw4mvRvqudExGKxWCwWi8VisVj8N157+0ZMBOJaOwAAAABJRU5ErkJggg==',
+            'base64',
+          ),
+        })
+        await composer.getByRole('button', { name: 'Save entry' }).click()
+        await expect(composer).toHaveCount(0)
+        await expect(figure('Entries')).toHaveText('1')
+        await expect(figure('Places')).toHaveText(String(toAdd - 1))
+        const photo = page.locator('img[src^="/api/journal/photos/"]')
+        await expect(photo).toBeVisible()
+        const src = (await photo.getAttribute('src'))!
+
+        await page
+          .getByRole('button', { name: `Delete ${placeName}`, exact: true })
+          .click()
+        const asked = page.getByRole('dialog', { name: 'Delete this entry?' })
+        await expect(asked).toContainText('The place stays in the journal.')
+        await asked.getByRole('button', { name: 'Delete entry' }).click()
+        await expect(asked).toHaveCount(0)
+        await expect(figure('Entries')).toHaveText('0')
+        await expect(figure('Places')).toHaveText(String(toAdd))
+        await expect(page.getByText('We stood here.')).toHaveCount(0)
+        await expect(photo).toHaveCount(0)
+        expect((await page.request.get(src)).status()).toBe(404)
+        await expect(
+          page.getByRole('heading', { level: 2, name: placeName }).first(),
+        ).toBeVisible()
       } finally {
         await page.getByRole('button', { name: `Actions for ${title}` }).click()
         await page.getByRole('menuitem', { name: 'Delete...' }).click()

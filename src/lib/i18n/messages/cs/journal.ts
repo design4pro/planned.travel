@@ -83,6 +83,8 @@ const messages = {
   'delete.title': 'Smazat tento zápis?',
   'delete.body':
     'Odstraní se všem, kdo mohou deník číst. Tuto akci nelze vrátit.',
+  'delete.placeBody':
+    'Vše, co je k tomuto místu napsáno, včetně fotografií, se odstraní všem. Místo v deníku zůstane. Tuto akci nelze vrátit.',
   'delete.confirm': 'Smazat zápis',
   'delete.error': 'Zápis se nepodařilo smazat',
   'entry.photos.count': {
