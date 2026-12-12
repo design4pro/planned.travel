@@ -43,6 +43,20 @@ const messages = {
   'composer.save': 'Guardar entrada',
   'composer.cancel': 'Cancelar',
   'composer.saveError': 'No se ha guardado la entrada',
+  'composer.photos': 'Fotos',
+  'composer.addPhotos': 'Añadir fotos',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF o GIF. Un GIF se guarda como imagen fija.',
+  'composer.photoUnsupported':
+    'No se puede añadir {names}. Usa JPEG, PNG, WebP, AVIF o GIF.',
+  'composer.removePhoto': 'Quitar {name}',
+  'composer.photoRemoveError': 'No se ha quitado la foto',
+  'composer.photosFailedTitle':
+    'La entrada se ha guardado, pero no todas las fotos',
+  'composer.photosFailed':
+    'Sin subir: {names}. Guarda de nuevo para reintentarlo.',
+  'composer.photoQuota':
+    'No queda espacio de almacenamiento en este espacio de trabajo.',
   'field.date': 'Fecha',
   'field.time': 'Hora',
   'field.title': 'Título',
@@ -76,7 +90,6 @@ const messages = {
   'side.status': 'Estado',
   'side.started': 'Inicio',
   'side.ended': 'Fin',
-  'side.loosePhotos': 'Fotos sueltas',
   'moods.label': 'Estados de ánimo',
   'authors.label': 'Escrito por',
   'authors.count': {

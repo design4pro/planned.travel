@@ -15,6 +15,13 @@ import {
   updateEntry,
   updateJourney,
 } from '#/server/repos/journey'
+import { QuotaExceededError } from '#/server/repos/context'
+import { filesBucket } from '#/server/fns/context'
+import {
+  removeJournalObjects,
+  removeJournalPhoto,
+  storeJournalPhoto,
+} from '#/server/storage/journal-photos'
 import {
   dateSchema,
   idSchema,
@@ -26,6 +33,8 @@ import type { JournalDeleteSummary } from '#/server/repos/journey'
 import {
   createJournalEntrySchema,
   journalEntryIdSchema,
+  journalPhotoIdSchema,
+  journalPhotoUploadSchema,
   updateJournalEntrySchema,
 } from './journal-wire'
 
@@ -95,9 +104,10 @@ export const deleteJourneyFn = createServerFn({ method: 'POST' })
       // A Zod failure, as the trip's confirmation is, so the reason reaches the caller.
       z.literal(summary.title).parse(data.confirmTitle)
     }
-    await deleteJourney(scope, data.journeyId, {
+    const keys = await deleteJourney(scope, data.journeyId, {
       onlyIfEmpty: !summary.requiresTitle,
     })
+    await removeJournalObjects(scope, filesBucket(), keys)
     return { ok: true }
   })
 
@@ -141,5 +151,36 @@ export const deleteJournalEntryFn = createServerFn({ method: 'POST' })
   .validator(journalEntryIdSchema)
   .handler(async ({ data }): Promise<void> => {
     const scope = await appScope()
-    await deleteEntry(scope, data.entryId)
+    const keys = await deleteEntry(scope, data.entryId)
+    await removeJournalObjects(scope, filesBucket(), keys)
+  })
+
+export type JournalPhotoUploadResult =
+  | { readonly ok: true; readonly photoId: string }
+  | { readonly ok: false; readonly code: 'quota' }
+
+/**
+ * One photograph at a time, so a refusal names one file and the others still arrive. The browser
+ * has already resized and re-encoded it (`journey/-lib/photo.ts`).
+ */
+export const uploadJournalPhotoFn = createServerFn({ method: 'POST' })
+  .validator(journalPhotoUploadSchema)
+  .handler(async ({ data }): Promise<JournalPhotoUploadResult> => {
+    const scope = await appScope()
+    try {
+      const photo = await storeJournalPhoto(scope, filesBucket(), data)
+      return { ok: true, photoId: photo.id }
+    } catch (cause) {
+      if (cause instanceof QuotaExceededError) {
+        return { ok: false, code: 'quota' }
+      }
+      throw cause
+    }
+  })
+
+export const deleteJournalPhotoFn = createServerFn({ method: 'POST' })
+  .validator(journalPhotoIdSchema)
+  .handler(async ({ data }): Promise<void> => {
+    const scope = await appScope()
+    await removeJournalPhoto(scope, filesBucket(), data.photoId)
   })

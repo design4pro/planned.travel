@@ -62,6 +62,20 @@ const messages = {
   'composer.save': 'Save entry',
   'composer.cancel': 'Cancel',
   'composer.saveError': 'The entry was not saved',
+  'composer.photos': 'Photos',
+  'composer.addPhotos': 'Add photos',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF or GIF. A GIF is stored as a still image.',
+  /** `{names}` is the file names picked, already joined. */
+  'composer.photoUnsupported':
+    '{names} cannot be added. Use JPEG, PNG, WebP, AVIF or GIF.',
+  /** `{name}` is the caption or the file name. */
+  'composer.removePhoto': 'Remove {name}',
+  'composer.photoRemoveError': 'The photo was not removed',
+  'composer.photosFailedTitle': 'The entry is saved, but not every photo',
+  /** `{names}` is the files that failed, already joined. */
+  'composer.photosFailed': 'Not uploaded: {names}. Save again to retry.',
+  'composer.photoQuota': 'There is no storage left in this workspace.',
   'field.date': 'Date',
   'field.time': 'Time',
   'field.title': 'Title',
@@ -100,7 +114,6 @@ const messages = {
   'side.status': 'Status',
   'side.started': 'Started',
   'side.ended': 'Ended',
-  'side.loosePhotos': 'Loose photos',
   'moods.label': 'Moods',
   'authors.label': 'Written by',
   /**

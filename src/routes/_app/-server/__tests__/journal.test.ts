@@ -14,10 +14,20 @@ import {
   publishJourney,
 } from '#/server/repos/journey'
 import { createHarness } from '#/server/repos/__tests__/harness'
+import { getStorageUsage } from '#/server/repos/files'
+import { fakeBucket } from '#/server/storage/__tests__/fake-bucket'
+import { storeJournalPhoto } from '#/server/storage/journal-photos'
+import type { FakeBucket } from '#/server/storage/__tests__/fake-bucket'
 import type { TenantScope } from '#/server/repos/base'
 import type { Harness, SeededTenant } from '#/server/repos/__tests__/harness'
 
-const stubs = vi.hoisted(() => ({ scope: null as TenantScope | null }))
+const stubs = vi.hoisted(() => ({
+  scope: null as TenantScope | null,
+  bucket: null as FakeBucket | null,
+}))
+vi.mock('#/server/fns/context', () => ({
+  filesBucket: () => stubs.bucket,
+}))
 vi.mock('../context', () => ({
   appScope: async () => {
     if (!stubs.scope) throw new Error('Unauthenticated')
@@ -39,7 +49,10 @@ const startContext = () => ({
 })
 
 const {
+  deleteJournalEntryFn,
   deleteJourneyFn,
+  deleteJournalPhotoFn,
+  uploadJournalPhotoFn,
   journalDeleteSummaryFn,
   setJourneyStatusFn,
   updateJourneyFn,
@@ -53,6 +66,7 @@ beforeEach(async () => {
   harness = await createHarness()
   tenant = await harness.seedTenant('journal')
   stubs.scope = tenant.scope
+  stubs.bucket = fakeBucket()
   journeyId = (await createJourney(tenant.scope, { title: 'A walk' })).id
 })
 
@@ -235,6 +249,72 @@ describe('deleteJourneyFn', () => {
     ).toBe(true)
     expect(await refusedAtBoundary({ journeyId }, journalDeleteSummaryFn)).toBe(
       false,
+    )
+  })
+})
+
+describe('journal photographs at the boundary', () => {
+  const entry = () =>
+    createEntry(tenant.scope, { journeyId, entryDate: '2026-04-10' })
+  const form = (entryId: string, patch: Record<string, string> = {}) => {
+    const data = new FormData()
+    const fields = { entryId, width: '20', height: '10', ...patch }
+    for (const [key, value] of Object.entries(fields)) data.set(key, value)
+    data.set(
+      'file',
+      new File([new Uint8Array([0xff, 0xd8, 0xff, 0xd9])], 'a.jpg', {
+        type: 'image/jpeg',
+      }),
+    )
+    return data
+  }
+  // A call outside a Start build skips the validator, so the fixture is stored beneath it.
+  const upload = (entryId: string) =>
+    storeJournalPhoto(tenant.scope, stubs.bucket!, {
+      entryId,
+      file: form(entryId).get('file') as File,
+      width: 20,
+      height: 10,
+    })
+  const charged = async () => (await getStorageUsage(tenant.scope)).fileCount
+
+  it('refuses a photograph wider than the limit, and a field it does not know', async () => {
+    const { id } = await entry()
+    const patches: Array<Record<string, string>> = [
+      { width: '2561' },
+      { caption: 'no' },
+    ]
+    for (const patch of patches) {
+      expect(
+        await refusedAtBoundary(form(id, patch), uploadJournalPhotoFn),
+      ).toBe(true)
+    }
+    expect(stubs.bucket!.remaining.size).toBe(0)
+  })
+
+  it.each([
+    [
+      'its entry',
+      (entryId: string) => deleteJournalEntryFn({ data: { entryId } }),
+    ],
+    [
+      'its journal',
+      () => deleteJourneyFn({ data: { journeyId, confirmTitle: 'A walk' } }),
+    ],
+  ])('removes the object and its charge with %s', async (_, remove) => {
+    const { id } = await entry()
+    await upload(id)
+    expect(await charged()).toBe(1)
+
+    await startStorage.run(startContext(), () => remove(id))
+
+    expect(stubs.bucket!.remaining.size).toBe(0)
+    expect(await charged()).toBe(0)
+  })
+
+  it('exposes photo removal', async () => {
+    expect(await refusedAtBoundary({ photoId: '' }, deleteJournalPhotoFn)).toBe(
+      true,
     )
   })
 })

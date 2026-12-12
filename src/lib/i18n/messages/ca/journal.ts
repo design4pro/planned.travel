@@ -43,6 +43,19 @@ const messages = {
   'composer.save': 'Desa l’entrada',
   'composer.cancel': 'Cancel·la',
   'composer.saveError': 'No s’ha desat l’entrada',
+  'composer.photos': 'Fotos',
+  'composer.addPhotos': 'Afegeix fotos',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF o GIF. Un GIF es desa com a imatge fixa.',
+  'composer.photoUnsupported':
+    'No es pot afegir {names}. Feu servir JPEG, PNG, WebP, AVIF o GIF.',
+  'composer.removePhoto': 'Elimina {name}',
+  'composer.photoRemoveError': 'La foto no s’ha eliminat',
+  'composer.photosFailedTitle': 'L’entrada s’ha desat, però no totes les fotos',
+  'composer.photosFailed':
+    'No s’han pujat: {names}. Torneu a desar per provar-ho de nou.',
+  'composer.photoQuota':
+    'No queda espai d’emmagatzematge en aquest espai de treball.',
   'field.date': 'Data',
   'field.time': 'Hora',
   'field.title': 'Títol',
@@ -76,7 +89,6 @@ const messages = {
   'side.status': 'Estat',
   'side.started': 'Inici',
   'side.ended': 'Fi',
-  'side.loosePhotos': 'Fotos soltes',
   'moods.label': 'Estats d’ànim',
   'authors.label': 'Escrit per',
   'authors.count': {

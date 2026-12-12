@@ -43,6 +43,18 @@ const messages = {
   'composer.save': 'Kaydı kaydet',
   'composer.cancel': 'İptal',
   'composer.saveError': 'Kayıt kaydedilemedi',
+  'composer.photos': 'Fotoğraflar',
+  'composer.addPhotos': 'Fotoğraf ekle',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF veya GIF. GIF, hareketsiz görüntü olarak saklanır.',
+  'composer.photoUnsupported':
+    '{names} eklenemiyor. JPEG, PNG, WebP, AVIF veya GIF kullanın.',
+  'composer.removePhoto': '{name} fotoğrafını kaldır',
+  'composer.photoRemoveError': 'Fotoğraf kaldırılmadı',
+  'composer.photosFailedTitle': 'Kayıt kaydedildi, ancak tüm fotoğraflar değil',
+  'composer.photosFailed':
+    'Yüklenemedi: {names}. Yeniden denemek için tekrar kaydedin.',
+  'composer.photoQuota': 'Bu çalışma alanında depolama alanı kalmadı.',
   'field.date': 'Tarih',
   'field.time': 'Saat',
   'field.title': 'Başlık',
@@ -75,7 +87,6 @@ const messages = {
   'side.status': 'Durum',
   'side.started': 'Başlangıç',
   'side.ended': 'Bitiş',
-  'side.loosePhotos': 'Bağımsız fotoğraflar',
   'moods.label': 'Ruh hâlleri',
   'authors.label': 'Yazan',
   'authors.count': {

@@ -44,6 +44,18 @@ const messages = {
   'composer.save': 'Uložit zápis',
   'composer.cancel': 'Zrušit',
   'composer.saveError': 'Zápis se nepodařilo uložit',
+  'composer.photos': 'Fotky',
+  'composer.addPhotos': 'Přidat fotky',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF nebo GIF. GIF se uloží jako statický obrázek.',
+  'composer.photoUnsupported':
+    '{names} nelze přidat. Použijte JPEG, PNG, WebP, AVIF nebo GIF.',
+  'composer.removePhoto': 'Odebrat {name}',
+  'composer.photoRemoveError': 'Fotka nebyla odebrána',
+  'composer.photosFailedTitle': 'Záznam je uložený, ale ne všechny fotky',
+  'composer.photosFailed':
+    'Nenahráno: {names}. Uložte znovu a zkuste to znovu.',
+  'composer.photoQuota': 'V tomto pracovním prostoru už není volné úložiště.',
   'field.date': 'Datum',
   'field.time': 'Čas',
   'field.title': 'Název',
@@ -77,7 +89,6 @@ const messages = {
   'side.status': 'Stav',
   'side.started': 'Začátek',
   'side.ended': 'Konec',
-  'side.loosePhotos': 'Volné fotky',
   'moods.label': 'Nálady',
   'authors.label': 'Napsali',
   'authors.count': {

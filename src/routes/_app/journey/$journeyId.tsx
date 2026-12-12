@@ -33,7 +33,9 @@ import { Markdown } from '#/lib/markdown/render'
 import {
   createJournalEntryFn,
   deleteJournalEntryFn,
+  deleteJournalPhotoFn,
   updateJournalEntryFn,
+  uploadJournalPhotoFn,
 } from '../-server/journal'
 import { loadJourneyStory } from '../-server/library'
 import {
@@ -46,8 +48,10 @@ import {
 import { JOURNEY_STATUS_TONE, toneFor } from '../-lib/tone'
 import { HeaderSkeleton, Panel } from '../-ui/scaffold'
 import { moodName } from './-lib/entry'
+import { preparePhoto } from './-lib/photo'
 import { journalWrites } from './-lib/writes'
 import { EntryComposer, EntryDeleteDialog } from './-ui/entry-composer'
+import { EntryPhoto } from './-ui/entry-photo'
 
 import type { JourneyEntryCard, JourneyStoryPayload } from '../-server/library'
 
@@ -253,10 +257,6 @@ function StoryPage() {
                     t('journal.value.notSet')
                   }
                 />
-                <SideRow
-                  label={t('journal.side.loosePhotos')}
-                  value={formatNumber(data.unattachedPhotos, locale)}
-                />
               </dl>
             </Panel>
 
@@ -329,19 +329,38 @@ function StoryPage() {
                 }
           }
           moods={data.moods}
-          onSave={async (draft) => {
-            if (composing === 'new') {
-              await createJournalEntryFn({
+          entryId={composing === 'new' ? null : composing.id}
+          savedPhotos={(entryId) =>
+            data.entries.find((entry) => entry.id === entryId)?.photos ?? []
+          }
+          onSave={async (draft, entryId) => {
+            if (entryId === null) {
+              const created = await createJournalEntryFn({
                 data: { journeyId: journey.id, ...draft },
               })
-            } else {
-              await updateJournalEntryFn({
-                data: { entryId: composing.id, ...draft },
-              })
+              return created.entryId
             }
-            // Stored: a failing refresh must not offer to save the same entry twice.
-            void router.invalidate()
+            await updateJournalEntryFn({ data: { entryId, ...draft } })
+            return entryId
           }}
+          onUploadPhoto={async (entryId, file) => {
+            const photo = await preparePhoto(file).catch(() => {
+              // The browser's own words name no file and are not translated.
+              throw new Error('')
+            })
+            const form = new FormData()
+            form.set('entryId', entryId)
+            form.set('width', String(photo.width))
+            form.set('height', String(photo.height))
+            form.set('file', photo.file)
+            const result = await uploadJournalPhotoFn({ data: form })
+            if (!result.ok) throw new Error(t('journal.composer.photoQuota'))
+          }}
+          onRemovePhoto={(photoId) =>
+            deleteJournalPhotoFn({ data: { photoId } })
+          }
+          // Stored: a failing refresh must not offer to save the same entry twice.
+          onStored={() => void router.invalidate()}
           onClose={() => setComposing(null)}
         />
       )}
@@ -517,17 +536,11 @@ function EntryCard({
         {entry.photos.length === 0 ? null : (
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {entry.photos.map((photo) => (
-              <li
-                key={photo.id}
-                className="flex aspect-4/3 min-w-0 flex-col justify-end rounded-md bg-surface-inset p-2"
-              >
-                <span className="inline-flex items-center gap-1.5 truncate text-caption text-ink-3">
-                  <Camera
-                    aria-hidden
-                    className="size-3.5 shrink-0 text-ink-4"
-                  />
-                  {photo.caption ?? t('journal.photo.untitled')}
-                </span>
+              <li key={photo.id} className="min-w-0">
+                <EntryPhoto
+                  id={photo.id}
+                  name={photo.caption ?? t('journal.photo.untitled')}
+                />
               </li>
             ))}
           </ul>

@@ -43,6 +43,19 @@ const messages = {
   'composer.save': 'Verslag opslaan',
   'composer.cancel': 'Annuleren',
   'composer.saveError': 'Het verslag is niet opgeslagen',
+  'composer.photos': 'Foto’s',
+  'composer.addPhotos': 'Foto’s toevoegen',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF of GIF. Een GIF wordt als stilstaand beeld opgeslagen.',
+  'composer.photoUnsupported':
+    '{names} kan niet worden toegevoegd. Gebruik JPEG, PNG, WebP, AVIF of GIF.',
+  'composer.removePhoto': '{name} verwijderen',
+  'composer.photoRemoveError': 'De foto is niet verwijderd',
+  'composer.photosFailedTitle':
+    'Het bericht is opgeslagen, maar niet elke foto',
+  'composer.photosFailed':
+    'Niet geüpload: {names}. Sla opnieuw op om het nog eens te proberen.',
+  'composer.photoQuota': 'Er is geen opslagruimte meer in deze werkruimte.',
   'field.date': 'Datum',
   'field.time': 'Tijd',
   'field.title': 'Titel',
@@ -74,7 +87,6 @@ const messages = {
   'side.status': 'Toestand',
   'side.started': 'Begin',
   'side.ended': 'Einde',
-  'side.loosePhotos': "Losse foto's",
   'moods.label': 'Stemmingen',
   'authors.label': 'Geschreven door',
   'authors.count': {

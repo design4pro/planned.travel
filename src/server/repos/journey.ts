@@ -77,6 +77,10 @@ import {
   titleSchema,
   urlSchema,
 } from './validation'
+import {
+  prepareStorageSettlement,
+  storageWritePredicate,
+} from './storage-admission'
 import type { SQL } from 'drizzle-orm'
 import type { SQLiteColumn } from 'drizzle-orm/sqlite-core'
 import type { JournalWriter } from '#/lib/journal/policy'
@@ -172,7 +176,7 @@ export type UpdateEntryInput = z.infer<typeof updateEntryInput>
 
 export const addPhotoInput = z.object({
   journeyId: idSchema,
-  entryId: idSchema.nullish(),
+  entryId: idSchema,
   storageKey: z.string().trim().min(1).max(512),
   thumbnailKey: z.string().trim().min(1).max(512).nullish(),
   caption: shortTextSchema.nullish(),
@@ -369,14 +373,17 @@ async function requireOwnedJourney(
 }
 
 /**
- * Who may put objects into a journal's storage. The owner only until journals have other writers
- * (#2141): readability alone would let a trip viewer spend the workspace's storage.
+ * Who may put objects into a journal's storage: its writers. Readability alone would let a trip
+ * viewer spend the workspace's storage.
  */
 export async function requireJourneyForFileWrite(
   scope: TenantScope,
   journeyId: string,
 ): Promise<void> {
-  await requireOwnedJourney(scope, journeyId)
+  const writer = await writerOf(scope, await requireJourney(scope, journeyId))
+  if (!canWriteJournal(writer)) {
+    throw new JourneyWriterError()
+  }
 }
 
 async function requireEntry(
@@ -832,21 +839,6 @@ export async function journalCoverage(
   return { trips: readable, written }
 }
 
-/** Photos not attached to an entry yet — the journey's media library. */
-export async function listUnattachedPhotos(
-  scope: TenantScope,
-  journeyId: string,
-): Promise<Array<JourneyPhoto>> {
-  return journeyPhotosRepository.findMany(scope, {
-    where: allOf(
-      eq(journeyPhotos.journeyId, journeyId),
-      isNull(journeyPhotos.entryId),
-      inReadableJourney(scope, journeyPhotos.journeyId),
-    ),
-    orderBy: [desc(journeyPhotos.takenAt)],
-  })
-}
-
 export async function listMoods(
   scope: TenantScope,
 ): Promise<Array<JourneyMood>> {
@@ -958,11 +950,12 @@ export async function deleteJourney(
   scope: TenantScope,
   journeyId: string,
   options: { readonly onlyIfEmpty?: boolean } = {},
-): Promise<void> {
+): Promise<Array<string>> {
   await requireOwnedJourney(scope, journeyId)
   if (!options.onlyIfEmpty) {
+    const keys = await photoKeys(scope, eq(journeyPhotos.journeyId, journeyId))
     await journeysRepository.requireRemove(scope, journeyId)
-    return
+    return keys
   }
   const removed = await journeysRepository.removeWhere(
     scope,
@@ -1004,6 +997,7 @@ export async function deleteJourney(
       'JOURNAL_NOT_EMPTY',
     )
   }
+  return []
 }
 
 /** Validate source links together without binding them to the journal's parent trip. */
@@ -1179,56 +1173,112 @@ export async function updateEntry(
   return journeyEntriesRepository.requireUpdate(scope, entryId, values)
 }
 
+/** The keys of the photographs a `where` selects, thumbnails included. */
+async function photoKeys(
+  scope: TenantScope,
+  where: SQL,
+): Promise<Array<string>> {
+  const rows = await journeyPhotosRepository.findMany(scope, { where })
+  return rows.flatMap((row) =>
+    row.thumbnailKey === null
+      ? [row.storageKey]
+      : [row.storageKey, row.thumbnailKey],
+  )
+}
+
+/** Returns the storage keys its photographs named, so the caller can remove the objects. */
 export async function deleteEntry(
   scope: TenantScope,
   entryId: string,
-): Promise<void> {
+): Promise<Array<string>> {
   await requireChangeableEntry(scope, entryId, canDeleteEntry)
+  const keys = await photoKeys(scope, eq(journeyPhotos.entryId, entryId))
   await journeyEntriesRepository.requireRemove(scope, entryId)
+  return keys
 }
 
+/** An entry whose photographs the caller may change: only its author, while still a writer. */
+export async function requireEntryForPhotoWrite(
+  scope: TenantScope,
+  entryId: string,
+): Promise<JourneyEntry> {
+  return requireChangeableEntry(scope, entryId, canEditEntry)
+}
+
+/** A photograph the caller may fetch: one of a journal they can read. */
+export async function getPhoto(
+  scope: TenantScope,
+  photoId: string,
+): Promise<JourneyPhoto | null> {
+  return journeyPhotosRepository.findOne(
+    scope,
+    allOf(
+      eq(journeyPhotos.id, photoId),
+      inReadableJourney(scope, journeyPhotos.journeyId),
+    ),
+  )
+}
+
+/** The place after the entry's last photograph. */
+async function nextPhotoSortOrder(
+  scope: TenantScope,
+  entryId: string,
+): Promise<number> {
+  const [row] = await scope.db
+    .select({ last: max(journeyPhotos.sortOrder) })
+    .from(journeyPhotos)
+    .where(
+      tenantFilter(scope, journeyPhotos, eq(journeyPhotos.entryId, entryId)),
+    )
+  return (row?.last ?? 0) + 1
+}
+
+/**
+ * Records a photograph on an entry. With a reservation, the row is published and the ledger settled
+ * in one batch, so the object is never charged without a row nor named without a charge.
+ */
 export async function addPhoto(
   scope: TenantScope,
   input: AddPhotoInput,
+  reservationId?: string,
 ): Promise<JourneyPhoto> {
   const values = addPhotoInput.parse(input)
-  await requireJourney(scope, values.journeyId)
-  if (values.entryId) {
-    const entry = await journeyEntriesRepository.requireById(
-      scope,
-      values.entryId,
-    )
-    if (entry.journeyId !== values.journeyId) {
-      throw new NotFoundError('journey entry', values.entryId)
-    }
+  const entry = await requireEntryForPhotoWrite(scope, values.entryId)
+  if (entry.journeyId !== values.journeyId) {
+    throw new NotFoundError('journey entry', values.entryId)
   }
   const ownedKey = z
     .string()
     .startsWith(`journeys/${scope.ctx.organizationId}/`)
   ownedKey.parse(values.storageKey)
   if (values.thumbnailKey != null) ownedKey.parse(values.thumbnailKey)
-  return journeyPhotosRepository.insert(scope, {
+  const row = {
     ...values,
+    sortOrder:
+      values.sortOrder ?? (await nextPhotoSortOrder(scope, values.entryId)),
     uploadedBy: scope.ctx.userId,
-  })
-}
-
-export async function attachPhotoToEntry(
-  scope: TenantScope,
-  photoId: string,
-  entryId: string | null,
-): Promise<JourneyPhoto> {
-  const photo = await requirePhoto(scope, photoId)
-  if (entryId !== null) {
-    const entry = await journeyEntriesRepository.requireById(
-      scope,
-      idSchema.parse(entryId),
-    )
-    if (entry.journeyId !== photo.journeyId) {
-      throw new NotFoundError('journey entry', entryId)
-    }
   }
-  return journeyPhotosRepository.requireUpdate(scope, photoId, { entryId })
+  if (reservationId === undefined) {
+    return journeyPhotosRepository.insert(scope, row)
+  }
+  const [rows] = await runAtomicBatch(scope, [
+    prepareTenantInsert(
+      scope,
+      journeyPhotos,
+      row,
+      storageWritePredicate(
+        scope,
+        reservationId,
+        values.storageKey,
+        values.sizeBytes ?? 0,
+      ),
+    ).returning(),
+    prepareStorageSettlement(scope, reservationId),
+  ])
+  if (!rows[0]) {
+    throw new NotFoundError('storage reservation', reservationId)
+  }
+  return rows[0]
 }
 
 /** Removes a photo row and returns its storage keys so the caller can sweep R2. */
@@ -1240,6 +1290,11 @@ export async function deletePhoto(
   readonly thumbnailKey: string | null
 }> {
   const photo = await requirePhoto(scope, photoId)
+  // Every photo written since #2145 names an entry; one without is nobody's to change.
+  if (photo.entryId === null) {
+    throw new JourneyWriterError()
+  }
+  await requireEntryForPhotoWrite(scope, photo.entryId)
   await journeyPhotosRepository.requireRemove(scope, photoId)
   return { storageKey: photo.storageKey, thumbnailKey: photo.thumbnailKey }
 }

@@ -43,6 +43,17 @@ const messages = {
   'composer.save': 'Lưu mục',
   'composer.cancel': 'Huỷ',
   'composer.saveError': 'Chưa lưu được mục',
+  'composer.photos': 'Ảnh',
+  'composer.addPhotos': 'Thêm ảnh',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF hoặc GIF. Ảnh GIF được lưu dưới dạng ảnh tĩnh.',
+  'composer.photoUnsupported':
+    'Không thể thêm {names}. Hãy dùng JPEG, PNG, WebP, AVIF hoặc GIF.',
+  'composer.removePhoto': 'Xóa {name}',
+  'composer.photoRemoveError': 'Chưa xóa được ảnh',
+  'composer.photosFailedTitle': 'Đã lưu mục, nhưng chưa phải mọi ảnh',
+  'composer.photosFailed': 'Chưa tải lên: {names}. Lưu lại để thử lần nữa.',
+  'composer.photoQuota': 'Không gian làm việc này đã hết dung lượng lưu trữ.',
   'field.date': 'Ngày',
   'field.time': 'Giờ',
   'field.title': 'Tiêu đề',
@@ -74,7 +85,6 @@ const messages = {
   'side.status': 'Trạng thái',
   'side.started': 'Bắt đầu',
   'side.ended': 'Kết thúc',
-  'side.loosePhotos': 'Ảnh rời',
   'moods.label': 'Tâm trạng',
   'authors.label': 'Người viết',
   'authors.count': {

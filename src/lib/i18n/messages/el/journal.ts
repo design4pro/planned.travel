@@ -43,6 +43,20 @@ const messages = {
   'composer.save': 'Αποθήκευση καταχώρισης',
   'composer.cancel': 'Άκυρο',
   'composer.saveError': 'Η καταχώριση δεν αποθηκεύτηκε',
+  'composer.photos': 'Φωτογραφίες',
+  'composer.addPhotos': 'Προσθήκη φωτογραφιών',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF ή GIF. Ένα GIF αποθηκεύεται ως ακίνητη εικόνα.',
+  'composer.photoUnsupported':
+    'Δεν μπορεί να προστεθεί: {names}. Χρησιμοποιήστε JPEG, PNG, WebP, AVIF ή GIF.',
+  'composer.removePhoto': 'Αφαίρεση: {name}',
+  'composer.photoRemoveError': 'Η φωτογραφία δεν αφαιρέθηκε',
+  'composer.photosFailedTitle':
+    'Η καταχώριση αποθηκεύτηκε, αλλά όχι όλες οι φωτογραφίες',
+  'composer.photosFailed':
+    'Δεν μεταφορτώθηκαν: {names}. Αποθηκεύστε ξανά για νέα προσπάθεια.',
+  'composer.photoQuota':
+    'Δεν υπάρχει άλλος αποθηκευτικός χώρος σε αυτόν τον χώρο εργασίας.',
   'field.date': 'Ημερομηνία',
   'field.time': 'Ώρα',
   'field.title': 'Τίτλος',
@@ -75,7 +89,6 @@ const messages = {
   'side.status': 'Κατάσταση',
   'side.started': 'Έναρξη',
   'side.ended': 'Λήξη',
-  'side.loosePhotos': 'Αδέσποτες φωτογραφίες',
   'moods.label': 'Διαθέσεις',
   'authors.label': 'Γράφτηκε από',
   'authors.count': {

@@ -1,7 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getStorageUsage, getTripStorageBytes, recordFile } from '../files'
 import { createTrip, deleteTrip } from '../trips'
-import { addPhoto, createJourney, deleteJourney, deletePhoto } from '../journey'
+import {
+  addPhoto,
+  createEntry,
+  createJourney,
+  deleteJourney,
+  deletePhoto,
+} from '../journey'
 import { upsertSubscription } from '../billing'
 import { createHarness, subscribeTenant } from './harness'
 import {
@@ -27,6 +33,7 @@ describe('journal objects in the storage ledger', () => {
   let tenant: SeededTenant
   let tripId: string
   let journeyId: string
+  let entryId: string
   let store: FakeBucket
 
   beforeEach(async () => {
@@ -34,6 +41,9 @@ describe('journal objects in the storage ledger', () => {
     tenant = await harness.seedTenant('journal-ledger')
     tripId = (await createTrip(tenant.scope, { title: 'Files' })).id
     journeyId = (await createJourney(tenant.scope, { title: 'Log', tripId })).id
+    entryId = (
+      await createEntry(tenant.scope, { journeyId, entryDate: '2026-04-10' })
+    ).id
     store = fakeBucket()
   })
   afterEach(() => {
@@ -72,6 +82,7 @@ describe('journal objects in the storage ledger', () => {
   const photo = (name: string, thumbnail?: string) =>
     addPhoto(tenant.scope, {
       journeyId,
+      entryId,
       storageKey: keyFor(name),
       thumbnailKey: thumbnail === undefined ? null : keyFor(thumbnail),
       contentType: 'image/jpeg',

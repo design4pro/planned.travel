@@ -175,7 +175,6 @@ import {
 import {
   addPhoto,
   archiveJourney,
-  attachPhotoToEntry,
   countEntriesByMood,
   createEntry,
   createJourney,
@@ -184,6 +183,8 @@ import {
   deleteJourney,
   deletePhoto,
   getJournalWriter,
+  getPhoto,
+  requireEntryForPhotoWrite,
   getJourney,
   getJourneyStory,
   journeyEntriesRepository,
@@ -194,7 +195,6 @@ import {
   listJourneyEntries,
   listJourneys,
   listRecentEntries,
-  listUnattachedPhotos,
   publishJourney,
   readJournalDeleteSummary,
   restoreJourney,
@@ -6631,14 +6631,14 @@ describe('tenant isolation', () => {
           }),
         () => updateEntry(scope, alpha.journeyEntryId, { title: 'Stolen' }),
         () => deleteEntry(scope, alpha.journeyEntryId),
-        () => attachPhotoToEntry(scope, alpha.journeyPhotoId, null),
+        () => requireEntryForPhotoWrite(scope, alpha.journeyEntryId),
         () => deletePhoto(scope, alpha.journeyPhotoId),
       ]) {
         expect(await captureError(attempt)).toBeInstanceOf(NotFoundError)
       }
 
       expect(await listJourneyEntries(scope, alpha.journeyId)).toEqual([])
-      expect(await listUnattachedPhotos(scope, alpha.journeyId)).toEqual([])
+      expect(await getPhoto(scope, alpha.journeyPhotoId)).toBeNull()
       expect(await countEntriesByMood(scope, alpha.journeyId)).toEqual([])
       expect(
         (

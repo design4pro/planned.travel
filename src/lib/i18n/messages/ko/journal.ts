@@ -43,6 +43,19 @@ const messages = {
   'composer.save': '기록 저장',
   'composer.cancel': '취소',
   'composer.saveError': '기록을 저장하지 못했습니다',
+  'composer.photos': '사진',
+  'composer.addPhotos': '사진 추가',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF 또는 GIF. GIF는 정지 이미지로 저장됩니다.',
+  'composer.photoUnsupported':
+    '{names}은(는) 추가할 수 없습니다. JPEG, PNG, WebP, AVIF 또는 GIF를 사용하세요.',
+  'composer.removePhoto': '{name} 제거',
+  'composer.photoRemoveError': '사진을 제거하지 못했습니다',
+  'composer.photosFailedTitle':
+    '기록은 저장되었지만 일부 사진은 저장되지 않았습니다',
+  'composer.photosFailed':
+    '업로드되지 않음: {names}. 다시 저장하면 재시도합니다.',
+  'composer.photoQuota': '이 워크스페이스에 남은 저장 공간이 없습니다.',
   'field.date': '날짜',
   'field.time': '시간',
   'field.title': '제목',
@@ -74,7 +87,6 @@ const messages = {
   'side.status': '상태',
   'side.started': '시작',
   'side.ended': '종료',
-  'side.loosePhotos': '첨부되지 않은 사진',
   'moods.label': '기분',
   'authors.label': '작성자',
   'authors.count': {

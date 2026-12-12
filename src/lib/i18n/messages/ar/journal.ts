@@ -46,6 +46,17 @@ const messages = {
   'composer.save': 'حفظ التدوينة',
   'composer.cancel': 'إلغاء',
   'composer.saveError': 'لم تُحفظ التدوينة',
+  'composer.photos': 'الصور',
+  'composer.addPhotos': 'إضافة صور',
+  'composer.photoFormats':
+    'JPEG أو PNG أو WebP أو AVIF أو GIF. تُحفظ صورة GIF كصورة ثابتة.',
+  'composer.photoUnsupported':
+    'تتعذر إضافة {names}. استخدم JPEG أو PNG أو WebP أو AVIF أو GIF.',
+  'composer.removePhoto': 'إزالة {name}',
+  'composer.photoRemoveError': 'لم تُزَل الصورة',
+  'composer.photosFailedTitle': 'حُفظت المدخلة، لكن ليس كل الصور',
+  'composer.photosFailed': 'لم تُرفع: {names}. احفظ مرة أخرى لإعادة المحاولة.',
+  'composer.photoQuota': 'لم تعد هناك مساحة تخزين في مساحة العمل هذه.',
   'field.date': 'التاريخ',
   'field.time': 'الوقت',
   'field.title': 'العنوان',
@@ -81,7 +92,6 @@ const messages = {
   'side.status': 'الحالة',
   'side.started': 'البداية',
   'side.ended': 'النهاية',
-  'side.loosePhotos': 'صور غير مرفقة',
   'moods.label': 'الحالات المزاجية',
   'authors.label': 'كتبها',
   'authors.count': {

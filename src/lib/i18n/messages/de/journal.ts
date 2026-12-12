@@ -43,6 +43,20 @@ const messages = {
   'composer.save': 'Eintrag speichern',
   'composer.cancel': 'Abbrechen',
   'composer.saveError': 'Der Eintrag wurde nicht gespeichert',
+  'composer.photos': 'Fotos',
+  'composer.addPhotos': 'Fotos hinzufügen',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF oder GIF. Ein GIF wird als Standbild gespeichert.',
+  'composer.photoUnsupported':
+    '{names} kann nicht hinzugefügt werden. Verwende JPEG, PNG, WebP, AVIF oder GIF.',
+  'composer.removePhoto': '{name} entfernen',
+  'composer.photoRemoveError': 'Das Foto wurde nicht entfernt',
+  'composer.photosFailedTitle':
+    'Der Eintrag ist gespeichert, aber nicht jedes Foto',
+  'composer.photosFailed':
+    'Nicht hochgeladen: {names}. Speichere erneut, um es noch einmal zu versuchen.',
+  'composer.photoQuota':
+    'In diesem Arbeitsbereich ist kein Speicherplatz mehr frei.',
   'field.date': 'Datum',
   'field.time': 'Uhrzeit',
   'field.title': 'Titel',
@@ -75,7 +89,6 @@ const messages = {
   'side.status': 'Zustand',
   'side.started': 'Beginn',
   'side.ended': 'Ende',
-  'side.loosePhotos': 'Lose Fotos',
   'moods.label': 'Stimmungen',
   'authors.label': 'Geschrieben von',
   'authors.count': {

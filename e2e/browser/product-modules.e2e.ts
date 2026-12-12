@@ -2109,4 +2109,89 @@ test.describe('08-S3b - an owner edits and deletes a journal', () => {
   )
 })
 
+/**
+ * `08-S3c` - a writer puts a photograph on an entry and reads it back in the story (#2145).
+ *
+ * The journal is one this walk creates and deletes, so the fixtures end as they began.
+ */
+test.describe('08-S3c - a writer adds a photograph to an entry', () => {
+  test.skip(
+    ({ browserName }) => browserName !== 'chromium',
+    'the walk stores a file, which two projects would race on',
+  )
+
+  test.beforeEach(async ({ context, page, baseURL }) => {
+    await useSession(context, page, baseURL)
+    expect(await hasSession(page)).toBe(true)
+  })
+
+  test(
+    'uploads on save, shows it in the story and removes it @chromium-only',
+    { timeout: 120_000 },
+    async ({ page }) => {
+      const watched = watchConsole(page, JOURNAL)
+      await visit(page, JOURNAL, 'light')
+
+      const title = `Photographs ${Date.now()}`
+      await page.getByRole('button', { name: 'New journey' }).first().click()
+      const create = page.getByRole('dialog', { name: 'Start a journey' })
+      await create.getByLabel('Title', { exact: false }).first().fill(title)
+      await create.getByRole('button', { name: 'Create journey' }).click()
+      await expect(
+        page.getByRole('heading', { level: 1, name: title }),
+      ).toBeVisible()
+
+      await page.getByRole('button', { name: 'New entry' }).first().click()
+      const composer = page.getByRole('dialog', { name: 'New entry' })
+      await composer
+        .getByLabel('Title', { exact: false })
+        .first()
+        .fill('Harbour at dusk')
+      const files = composer.locator('input[type="file"]')
+      await files.setInputFiles([
+        {
+          name: 'harbour.png',
+          mimeType: 'image/png',
+          buffer: Buffer.from(
+            'iVBORw0KGgoAAAANSUhEUgAAACgAAAAeCAIAAADRv8uKAAAAK0lEQVR42u3NMQ0AAAgDsElBIlKQjAw4mvRvqudExGKxWCwWi8VisVj8N157+0ZMBOJaOwAAAABJRU5ErkJggg==',
+            'base64',
+          ),
+        },
+        {
+          name: 'notes.txt',
+          mimeType: 'text/plain',
+          buffer: Buffer.from('not a photograph'),
+        },
+      ])
+      await expect(composer.getByRole('alert')).toContainText('notes.txt')
+      await composer.getByRole('button', { name: 'Save entry' }).click()
+      await expect(composer).toHaveCount(0)
+
+      const photo = page.locator('img[src^="/api/journal/photos/"]')
+      await expect(photo).toBeVisible()
+      await expect
+        .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0)
+      const src = (await photo.getAttribute('src'))!
+      expect((await page.request.get(src)).status()).toBe(200)
+
+      await page.getByRole('button', { name: 'Edit Harbour at dusk' }).click()
+      const editor = page.getByRole('dialog', { name: 'Edit entry' })
+      await editor.getByRole('button', { name: /^Remove / }).click()
+      await expect(editor.locator('img')).toHaveCount(0)
+      await editor.getByRole('button', { name: 'Cancel' }).click()
+      await expect(photo).toHaveCount(0)
+      expect((await page.request.get(src)).status()).toBe(404)
+
+      await page.getByRole('button', { name: `Actions for ${title}` }).click()
+      await page.getByRole('menuitem', { name: 'Delete...' }).click()
+      const confirm = page.getByRole('dialog', { name: `Delete ${title}?` })
+      await confirm.getByRole('textbox').fill(title)
+      await confirm.getByRole('button', { name: 'Delete journal' }).click()
+      await expect(page).toHaveURL(/\/journey$/)
+      expect(watched().fatal).toEqual([])
+    },
+  )
+})
+
 test.finish()

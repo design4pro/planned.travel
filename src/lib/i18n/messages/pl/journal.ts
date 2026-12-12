@@ -46,6 +46,18 @@ const messages = {
   'composer.save': 'Zapisz wpis',
   'composer.cancel': 'Anuluj',
   'composer.saveError': 'Nie udało się zapisać wpisu',
+  'composer.photos': 'Zdjęcia',
+  'composer.addPhotos': 'Dodaj zdjęcia',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF lub GIF. GIF jest zapisywany jako nieruchomy obraz.',
+  'composer.photoUnsupported':
+    'Nie można dodać: {names}. Użyj JPEG, PNG, WebP, AVIF lub GIF.',
+  'composer.removePhoto': 'Usuń {name}',
+  'composer.photoRemoveError': 'Zdjęcie nie zostało usunięte',
+  'composer.photosFailedTitle': 'Wpis zapisano, ale nie wszystkie zdjęcia',
+  'composer.photosFailed':
+    'Nie przesłano: {names}. Zapisz ponownie, aby spróbować jeszcze raz.',
+  'composer.photoQuota': 'W tej przestrzeni roboczej nie ma już miejsca.',
   'field.date': 'Data',
   'field.time': 'Godzina',
   'field.title': 'Tytuł',
@@ -80,7 +92,6 @@ const messages = {
   'side.status': 'Stan',
   'side.started': 'Początek',
   'side.ended': 'Koniec',
-  'side.loosePhotos': 'Luźne zdjęcia',
   'moods.label': 'Nastroje',
   'authors.label': 'Napisali',
   'authors.count': {

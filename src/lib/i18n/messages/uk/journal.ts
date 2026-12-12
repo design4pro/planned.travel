@@ -44,6 +44,18 @@ const messages = {
   'composer.save': 'Зберегти запис',
   'composer.cancel': 'Скасувати',
   'composer.saveError': 'Запис не збережено',
+  'composer.photos': 'Фото',
+  'composer.addPhotos': 'Додати фото',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF або GIF. GIF зберігається як нерухоме зображення.',
+  'composer.photoUnsupported':
+    'Не вдається додати: {names}. Використовуйте JPEG, PNG, WebP, AVIF або GIF.',
+  'composer.removePhoto': 'Вилучити {name}',
+  'composer.photoRemoveError': 'Фото не вилучено',
+  'composer.photosFailedTitle': 'Запис збережено, але не всі фото',
+  'composer.photosFailed':
+    'Не завантажено: {names}. Збережіть ще раз, щоб повторити.',
+  'composer.photoQuota': 'У цьому робочому просторі не залишилося місця.',
   'field.date': 'Дата',
   'field.time': 'Час',
   'field.title': 'Заголовок',
@@ -78,7 +90,6 @@ const messages = {
   'side.status': 'Статус',
   'side.started': 'Початок',
   'side.ended': 'Завершення',
-  'side.loosePhotos': 'Окремі фотографії',
   'moods.label': 'Настрої',
   'authors.label': 'Автори',
   'authors.count': {

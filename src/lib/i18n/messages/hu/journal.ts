@@ -43,6 +43,18 @@ const messages = {
   'composer.save': 'Bejegyzés mentése',
   'composer.cancel': 'Mégse',
   'composer.saveError': 'A bejegyzést nem sikerült menteni',
+  'composer.photos': 'Fotók',
+  'composer.addPhotos': 'Fotók hozzáadása',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF vagy GIF. A GIF állóképként tárolódik.',
+  'composer.photoUnsupported':
+    'Nem adható hozzá: {names}. Használj JPEG, PNG, WebP, AVIF vagy GIF formátumot.',
+  'composer.removePhoto': '{name} eltávolítása',
+  'composer.photoRemoveError': 'A fotó nem lett eltávolítva',
+  'composer.photosFailedTitle': 'A bejegyzés mentve, de nem minden fotó',
+  'composer.photosFailed':
+    'Nem töltődött fel: {names}. Mentsd újra az újrapróbáláshoz.',
+  'composer.photoQuota': 'Ebben a munkaterületben nincs több szabad tárhely.',
   'field.date': 'Dátum',
   'field.time': 'Időpont',
   'field.title': 'Cím',
@@ -75,7 +87,6 @@ const messages = {
   'side.status': 'Állapot',
   'side.started': 'Kezdet',
   'side.ended': 'Vége',
-  'side.loosePhotos': 'Szabad fényképek',
   'moods.label': 'Hangulatok',
   'authors.label': 'Írta',
   'authors.count': {

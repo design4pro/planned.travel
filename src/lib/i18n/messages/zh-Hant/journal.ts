@@ -43,6 +43,17 @@ const messages = {
   'composer.save': '儲存紀錄',
   'composer.cancel': '取消',
   'composer.saveError': '紀錄未能儲存',
+  'composer.photos': '相片',
+  'composer.addPhotos': '新增相片',
+  'composer.photoFormats':
+    '支援 JPEG、PNG、WebP、AVIF 或 GIF。GIF 會儲存為靜態圖片。',
+  'composer.photoUnsupported':
+    '無法新增 {names}。請使用 JPEG、PNG、WebP、AVIF 或 GIF。',
+  'composer.removePhoto': '移除 {name}',
+  'composer.photoRemoveError': '相片未移除',
+  'composer.photosFailedTitle': '記錄已儲存，但部分相片未儲存',
+  'composer.photosFailed': '未上傳：{names}。再次儲存即可重試。',
+  'composer.photoQuota': '此工作區已沒有儲存空間。',
   'field.date': '日期',
   'field.time': '時間',
   'field.title': '標題',
@@ -72,7 +83,6 @@ const messages = {
   'side.status': '狀態',
   'side.started': '開始',
   'side.ended': '結束',
-  'side.loosePhotos': '未附加的照片',
   'moods.label': '心情',
   'authors.label': '記錄者',
   'authors.count': {

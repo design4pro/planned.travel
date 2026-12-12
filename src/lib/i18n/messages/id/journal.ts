@@ -43,6 +43,18 @@ const messages = {
   'composer.save': 'Simpan entri',
   'composer.cancel': 'Batal',
   'composer.saveError': 'Entri tidak tersimpan',
+  'composer.photos': 'Foto',
+  'composer.addPhotos': 'Tambah foto',
+  'composer.photoFormats':
+    'JPEG, PNG, WebP, AVIF, atau GIF. GIF disimpan sebagai gambar diam.',
+  'composer.photoUnsupported':
+    '{names} tidak dapat ditambahkan. Gunakan JPEG, PNG, WebP, AVIF, atau GIF.',
+  'composer.removePhoto': 'Hapus {name}',
+  'composer.photoRemoveError': 'Foto tidak terhapus',
+  'composer.photosFailedTitle': 'Entri tersimpan, tetapi tidak semua foto',
+  'composer.photosFailed':
+    'Belum terunggah: {names}. Simpan lagi untuk mencoba ulang.',
+  'composer.photoQuota': 'Ruang penyimpanan di ruang kerja ini sudah habis.',
   'field.date': 'Tanggal',
   'field.time': 'Waktu',
   'field.title': 'Judul',
@@ -74,7 +86,6 @@ const messages = {
   'side.status': 'Keadaan',
   'side.started': 'Mulai',
   'side.ended': 'Selesai',
-  'side.loosePhotos': 'Foto lepas',
   'moods.label': 'Suasana hati',
   'authors.label': 'Ditulis oleh',
   'authors.count': {
