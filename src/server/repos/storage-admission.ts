@@ -3,6 +3,7 @@ import { eq, gt, inArray, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import {
   FILE_KINDS,
+  journeyPhotos,
   newId,
   storageObjects,
   tripFiles,
@@ -19,6 +20,7 @@ import {
 } from './base'
 import { NotFoundError, QuotaExceededError, RepositoryError } from './context'
 import { requireTripForFileWrite } from './files'
+import { requireJourneyForFileWrite } from './journey'
 import type { TenantScope } from './base'
 import type { SQL } from 'drizzle-orm'
 
@@ -87,12 +89,14 @@ export async function storageAdmissionPredicate(
   const { limits } = await resolveQuotas(scope)
   const usage = usageRows(scope)
   // D1 serializes Infinity as NULL, so only finite ceilings belong in bound SQL parameters.
-  const fileLimit = limits.files === UNLIMITED
-    ? sql`1`
-    : sql`(select count(*) from (${usage})) + 1 <= ${limits.files}`
-  const byteLimit = limits.storage_bytes === UNLIMITED
-    ? sql`1`
-    : sql`(select coalesce(sum(bytes), 0) from (${usage})) + ${bytes} <= ${limits.storage_bytes}`
+  const fileLimit =
+    limits.files === UNLIMITED
+      ? sql`1`
+      : sql`(select count(*) from (${usage})) + 1 <= ${limits.files}`
+  const byteLimit =
+    limits.storage_bytes === UNLIMITED
+      ? sql`1`
+      : sql`(select coalesce(sum(bytes), 0) from (${usage})) + ${bytes} <= ${limits.storage_bytes}`
   return sql`(${fileLimit}) and (${byteLimit})`
 }
 
@@ -112,38 +116,70 @@ export async function throwStorageQuota(scope: TenantScope): Promise<never> {
   )
 }
 
+/** A ledger row names one of the two; a trip object's keys and a journal's never overlap. */
+export interface StorageOwner {
+  readonly tripId?: string | null
+  readonly journeyId?: string | null
+}
+
+export function ownsStorageKey(
+  scope: TenantScope,
+  { tripId, journeyId }: StorageOwner,
+  key: string,
+): boolean {
+  const prefix = journeyId
+    ? `journeys/${scope.ctx.organizationId}/${journeyId}/`
+    : `trips/${scope.ctx.organizationId}/${tripId}/`
+  return key.startsWith(prefix) && !key.includes('..')
+}
+
 export function assertStorageKey(
   scope: TenantScope,
-  tripId: string,
+  owner: StorageOwner,
   key: string,
 ): void {
-  if (
-    !key.startsWith(`trips/${scope.ctx.organizationId}/${tripId}/`) ||
-    key.includes('..')
-  ) {
+  if (!ownsStorageKey(scope, owner, key)) {
     throw new NotFoundError('storage object', key)
   }
 }
 
+async function requireOwnerForFileWrite(
+  scope: TenantScope,
+  { tripId, journeyId }: StorageOwner,
+): Promise<void> {
+  if (journeyId) await requireJourneyForFileWrite(scope, journeyId)
+  else await requireTripForFileWrite(scope, tripId ?? '')
+}
+
+const ownerIdSchema = z.string().min(1).max(64).optional()
+
 export async function reserveStorage(
   scope: TenantScope,
   input: {
-    tripId: string
     storageKey: string
     sizeBytes: number
     kind?: (typeof FILE_KINDS)[number]
-  },
+  } & (
+    | { tripId: string; journeyId?: never }
+    | { journeyId: string; tripId?: never }
+  ),
 ): Promise<StorageReservation> {
   const values = z
     .object({
-      tripId: z.string().min(1).max(64),
+      tripId: ownerIdSchema,
+      journeyId: ownerIdSchema,
       storageKey: z.string().min(1).max(512),
       sizeBytes: z.number().int().min(0).max(MAX_FILE_BYTES),
       kind: z.enum(FILE_KINDS).default('document'),
     })
+    .refine(
+      (value) =>
+        (value.tripId === undefined) !== (value.journeyId === undefined),
+      'A storage object belongs to one trip or one journal.',
+    )
     .parse(input)
-  await requireTripForFileWrite(scope, values.tripId)
-  assertStorageKey(scope, values.tripId, values.storageKey)
+  await requireOwnerForFileWrite(scope, values)
+  assertStorageKey(scope, values, values.storageKey)
   const rows = await prepareTenantInsert(
     scope,
     storageObjects,
@@ -164,7 +200,7 @@ export async function beginStorageWrite(
   id: string,
 ): Promise<StorageReservation> {
   const row = await objects.requireById(scope, id)
-  await requireTripForFileWrite(scope, row.tripId)
+  await requireOwnerForFileWrite(scope, row)
   const changed = await objects.updateWhere(
     scope,
     allOf(
@@ -221,7 +257,7 @@ export async function settleStorage(
   id: string,
 ): Promise<void> {
   const current = await objects.requireById(scope, id)
-  await requireTripForFileWrite(scope, current.tripId)
+  await requireOwnerForFileWrite(scope, current)
   await prepareStorageSettlement(scope, id)
   const row = await objects.requireById(scope, id)
   if (row.state !== 'retained')
@@ -234,7 +270,9 @@ export async function settleStorage(
 function unreferenced(scope: TenantScope): SQL {
   return sql`not exists (select 1 from ${tripFiles} where ${tenantFilter(scope, tripFiles)} and ${tripFiles.storageKey} = ${storageObjects.storageKey})
     and not exists (select 1 from ${trips} where ${tenantFilter(scope, trips)}
-      and (${trips.coverImageKey} = ${storageObjects.storageKey} or (${trips.id} = ${storageObjects.tripId} and ${trips.copyPendingAt} is not null)))`
+      and (${trips.coverImageKey} = ${storageObjects.storageKey} or (${trips.id} = ${storageObjects.tripId} and ${trips.copyPendingAt} is not null)))
+    and not exists (select 1 from ${journeyPhotos} where ${tenantFilter(scope, journeyPhotos)}
+      and (${journeyPhotos.storageKey} = ${storageObjects.storageKey} or ${journeyPhotos.thumbnailKey} = ${storageObjects.storageKey}))`
 }
 
 /** A cancellation wins against settlement before storage is touched. */
@@ -322,6 +360,7 @@ export async function retainTripStorage(
           id: tripFiles.id,
           organizationId: tripFiles.organizationId,
           tripId: tripFiles.tripId,
+          journeyId: sql`null`.as('journey_id'),
           storageKey: tripFiles.storageKey,
           fileId: tripFiles.id,
           sizeBytes: tripFiles.sizeBytes,
@@ -383,7 +422,7 @@ export async function observeLegacyCover(
   key: string,
   size: number | null,
 ): Promise<void> {
-  assertStorageKey(scope, tripId, key)
+  assertStorageKey(scope, { tripId }, key)
   if (size !== null) z.number().int().min(0).max(MAX_FILE_BYTES).parse(size)
   await prepareTenantInsert(
     scope,
