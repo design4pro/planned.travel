@@ -59,3 +59,17 @@ fence-before-content: `firstSize: 7`, both late writes refused, both final sizes
 the installed adapter, not remote production R2. Interface tests also delay puts across cancellation,
 race mixed writers at both ceilings, retain charges through failed cleanup, and repeat settlement
 and purge under two tenant scopes.
+
+## Journal-owned objects (#2144)
+
+A ledger row is owned by a trip or by a journal, never both (`trip_id` / `journey_id`, one of them
+NULL). Journal keys live under `journeys/<organization>/<journey>/`, so workspace erasure already
+sweeps them and trip deletion never reaches them. They spend the same two ceilings. A row is
+referenced while a journal photo names its key as the object or the thumbnail; after that, ordinary
+bounded cleanup removes it. Nothing is a foreign key, so a deleted journal's rows stay charged until
+their objects are confirmed gone. Publishing a photo must insert its row and settle the reservation
+in one batch: a retained object nothing names is removable at once.
+
+The two migrations (`ADD COLUMN`, then the rebuild that lets `trip_id` be NULL) run before the new
+Worker. The previous Worker writes only trip rows, which satisfy the owner check, counts journal
+rows in usage, and skips their keys in cleanup because they match no trip prefix.

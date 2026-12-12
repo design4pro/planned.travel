@@ -343,6 +343,17 @@ async function requireOwnedJourney(
   return journey
 }
 
+/**
+ * Who may put objects into a journal's storage. The owner only until journals have other writers
+ * (#2141): readability alone would let a trip viewer spend the workspace's storage.
+ */
+export async function requireJourneyForFileWrite(
+  scope: TenantScope,
+  journeyId: string,
+): Promise<void> {
+  await requireOwnedJourney(scope, journeyId)
+}
+
 async function requireEntry(
   scope: TenantScope,
   entryId: string,

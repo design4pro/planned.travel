@@ -1860,7 +1860,9 @@ export const storageObjects = sqliteTable(
   {
     id: pk(),
     organizationId: orgRef(),
-    tripId: text('trip_id').notNull(),
+    /** Exactly one owner: a trip or a journal. Neither is a foreign key; cleanup outlives both. */
+    tripId: text('trip_id'),
+    journeyId: text('journey_id'),
     storageKey: text('storage_key').notNull(),
     fileId: text('file_id'),
     sizeBytes: integer('size_bytes').notNull(),
@@ -1883,6 +1885,10 @@ export const storageObjects = sqliteTable(
     enumCheck('storage_objects_state_chk', t.state, STORAGE_OBJECT_STATES),
     enumCheck('storage_objects_kind_chk', t.kind, FILE_KINDS),
     nonNegativeCheck('storage_objects_size_chk', t.sizeBytes),
+    check(
+      'storage_objects_owner_chk',
+      sql.raw('("trip_id" IS NULL) <> ("journey_id" IS NULL)'),
+    ),
   ],
 )
 

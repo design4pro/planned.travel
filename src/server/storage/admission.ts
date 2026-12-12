@@ -13,6 +13,7 @@ import {
   findStorageObject,
   legacyStorageCovers,
   observeLegacyCover,
+  ownsStorageKey,
   reserveStorage,
   settleStorage,
   storageCleanupCandidates,
@@ -20,7 +21,9 @@ import {
 import type { StorageReservation, TenantScope } from '#/server/repos'
 import type { ObjectStore } from './objects'
 
-const cleanupLogger = createLogger({ context: { component: 'storage-cleanup' } })
+const cleanupLogger = createLogger({
+  context: { component: 'storage-cleanup' },
+})
 
 /** A permanent empty object fences arbitrarily late create-only writes; never TTL-delete it. */
 async function fenceStorage(
@@ -28,7 +31,7 @@ async function fenceStorage(
   store: ObjectStore,
   row: StorageReservation,
 ): Promise<void> {
-  assertStorageKey(scope, row.tripId, row.storageKey)
+  assertStorageKey(scope, row, row.storageKey)
   if (!row.needsFence) {
     await store.delete(row.storageKey)
     await confirmStorageCleanup(scope, row.id)
@@ -57,28 +60,36 @@ export async function cleanupStorage(
         continue
       try {
         const object = await store.head(cover.storageKey)
-        await observeLegacyCover(scope, cover.tripId, cover.storageKey, object?.size ?? null)
+        await observeLegacyCover(
+          scope,
+          cover.tripId,
+          cover.storageKey,
+          object?.size ?? null,
+        )
       } catch {
-        cleanupLogger.warn('legacy cover observation failed; conservative usage retained', {
-          orgId: scope.ctx.organizationId, tripId: cover.tripId,
-        })
+        cleanupLogger.warn(
+          'legacy cover observation failed; conservative usage retained',
+          {
+            orgId: scope.ctx.organizationId,
+            tripId: cover.tripId,
+          },
+        )
       }
     }
   }
   for (const candidate of await storageCleanupCandidates(scope)) {
-    if (
-      !candidate.storageKey.startsWith(
-        `trips/${scope.ctx.organizationId}/${candidate.tripId}/`,
-      )
-    )
-      continue
+    if (!ownsStorageKey(scope, candidate, candidate.storageKey)) continue
     try {
       const row = await claimStorageCleanup(scope, candidate.id)
       if (row) await fenceStorage(scope, store, row)
     } catch {
-      cleanupLogger.warn('opportunistic storage cleanup failed; usage retained for retry', {
-        orgId: scope.ctx.organizationId, reservationId: candidate.id,
-      })
+      cleanupLogger.warn(
+        'opportunistic storage cleanup failed; usage retained for retry',
+        {
+          orgId: scope.ctx.organizationId,
+          reservationId: candidate.id,
+        },
+      )
     }
   }
 }
@@ -101,7 +112,7 @@ export async function writeStorageObject(
 ): Promise<void> {
   if (!store.put) throw new Error('Storage does not support writes.')
   const row = await beginStorageWrite(scope, reservation.id)
-  assertStorageKey(scope, row.tripId, row.storageKey)
+  assertStorageKey(scope, row, row.storageKey)
   const written = await store.put(row.storageKey, body, {
     ...options,
     onlyIf: { etagDoesNotMatch: '*' },
@@ -119,15 +130,18 @@ export async function copyStoredCover(
   targetKey: string,
 ): Promise<void> {
   await requireTripForFileWrite(scope, tripId)
-  assertStorageKey(scope, tripId, targetKey)
+  assertStorageKey(scope, { tripId }, targetKey)
   const sourceTripId = sourceKey.split('/')[2] ?? ''
-  assertStorageKey(scope, sourceTripId, sourceKey)
+  assertStorageKey(scope, { tripId: sourceTripId }, sourceKey)
   await requireTrip(scope, sourceTripId)
   await cleanupStorage(scope, store)
   const existing = await findStorageObject(scope, targetKey)
   if (existing?.state === 'retained') return
   if (existing?.state === 'reserved' || existing?.state === 'writing')
-    throw new RepositoryError('A cover copy is still writing.', 'STORAGE_WRITE_IN_PROGRESS')
+    throw new RepositoryError(
+      'A cover copy is still writing.',
+      'STORAGE_WRITE_IN_PROGRESS',
+    )
   if (existing) throw new Error('A cover copy already owns this storage key.')
   if (!store.get) throw new Error('Storage does not support reads.')
   const source = await store.get(sourceKey)
@@ -146,7 +160,10 @@ export async function copyStoredCover(
     const concurrent = await findStorageObject(scope, targetKey)
     if (concurrent?.state === 'retained') return
     if (concurrent?.state === 'reserved' || concurrent?.state === 'writing')
-      throw new RepositoryError('A cover copy is still writing.', 'STORAGE_WRITE_IN_PROGRESS')
+      throw new RepositoryError(
+        'A cover copy is still writing.',
+        'STORAGE_WRITE_IN_PROGRESS',
+      )
     throw cause
   }
   try {
