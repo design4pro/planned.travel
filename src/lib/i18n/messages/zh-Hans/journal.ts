@@ -89,6 +89,40 @@ const messages = {
   'index.archived': {
     other: '已归档（{count}）',
   },
+  'actions.edit': '编辑详情',
+  'actions.delete': '删除...',
+  'edit.title': '编辑日记',
+  'edit.submit': '保存更改',
+  'edit.saving': '正在保存',
+  'edit.saved': '日记已更新',
+  'edit.errorTitle': '无法保存',
+  'edit.error': '未能保存。内容没有任何更改。',
+  'edit.retry': '重试',
+  'edit.cancel': '取消',
+  'journalDelete.title': '删除{title}？',
+  'journalDelete.entries': {
+    other: '{count}条记录',
+  },
+  'journalDelete.places': {
+    other: '{count}个地点',
+  },
+  'journalDelete.photos': {
+    other: '{count}张照片',
+  },
+  'journalDelete.irreversible':
+    '此操作无法撤销。如果以后可能还需要，请改为归档。',
+  'journalDelete.typeTitle': '输入 {title} 以删除。',
+  'journalDelete.confirm': '删除日记',
+  'journalDelete.deleting': '正在删除',
+  'journalDelete.deleted': '日记已删除',
+  'journalDelete.error': '日记未能删除。没有移除任何内容。',
+  'journalDelete.cancel': '取消',
+  'journalDelete.loading': '正在加载日记内容',
+  'journalDelete.loadErrorTitle': '无法检查日记',
+  'journalDelete.loadError': '没有删除任何内容。请重试。',
+  'journalDelete.retry': '重试',
+  'journalDelete.titleLabel': '日记标题',
+  'journalDelete.summary': '这本日记包含{entries}、{places}和{photos}。',
 } satisfies TranslationOf<typeof En>
 
 export default messages

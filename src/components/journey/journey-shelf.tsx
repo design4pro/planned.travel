@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
+import { useRouter } from '@tanstack/react-router'
 
 import { focusRing } from '#/components/ui'
 import { cn } from '#/lib/cn'
 import { useTranslate } from '#/lib/i18n'
+import { focusPageHeading } from './focus'
 import { JourneyActions } from './journey-actions'
 import type { ReactNode } from 'react'
-import type { SetJourneyStatus } from './journey-actions'
+import type { JourneyWrites } from './journey-actions'
 
 interface ShelvedJourney {
   readonly id: string
   readonly title: string
   readonly status: string
+  readonly subtitle: string | null
+  readonly startedOn: string | null
+  readonly endedOn: string | null
   readonly canManage: boolean
 }
 
@@ -18,23 +23,24 @@ const GRID = 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3'
 
 /**
  * The covers: journals in the grid, the archived ones tucked into a closed disclosure after it.
- * Changing a status moves a tile from one to the other, which unmounts the menu that was used, so
- * the shelf is what knows where focus goes next.
+ * Changing a status moves a tile from one to the other, and deleting removes it; either unmounts
+ * the menu that was used, so the shelf is what knows where focus goes next.
  */
 export function JourneyShelf<TJourney extends ShelvedJourney>({
   journeys,
-  setStatus,
+  writes,
   renderTile,
   tail,
 }: {
   journeys: ReadonlyArray<TJourney>
-  setStatus: SetJourneyStatus
+  writes: JourneyWrites
   /** The card itself. The menu is its sibling, so the card stays one link. */
   renderTile: (journey: TJourney) => ReactNode
   /** The last cell of the grid. */
   tail: ReactNode
 }) {
   const t = useTranslate()
+  const router = useRouter()
   const root = useRef<HTMLDivElement>(null)
   const [moved, setMoved] = useState<{
     id: string
@@ -62,6 +68,27 @@ export function JourneyShelf<TJourney extends ShelvedJourney>({
     setMoved(null)
   }, [moved, journeys])
 
+  /** The next tile's link, else the previous one, else the page heading. */
+  function afterDeleting(journey: TJourney) {
+    const row = archived.includes(journey) ? archived : shelved
+    const at = row.indexOf(journey)
+    const neighbour = row.at(at + 1) ?? (at > 0 ? row.at(at - 1) : undefined)
+    return async () => {
+      await router.invalidate()
+      // After the closing dialog has made its own attempt at restoring focus.
+      window.setTimeout(() => {
+        const link =
+          neighbour === undefined
+            ? null
+            : document.querySelector<HTMLElement>(
+                `[data-journey="${neighbour.id}"] > a`,
+              )
+        if (link === null) focusPageHeading()
+        else link.focus()
+      }, 0)
+    }
+  }
+
   function cell(journey: TJourney): ReactNode {
     return (
       <li
@@ -73,7 +100,8 @@ export function JourneyShelf<TJourney extends ShelvedJourney>({
         {journey.canManage ? (
           <JourneyActions
             journey={journey}
-            setStatus={setStatus}
+            writes={writes}
+            whenDeleted={() => afterDeleting(journey)}
             onChanged={(status) => setMoved({ id: journey.id, status })}
             className="absolute end-3 top-3 z-10"
           />

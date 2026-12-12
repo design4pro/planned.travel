@@ -95,6 +95,44 @@ const messages = {
     one: 'Gearchiveerd ({count})',
     other: 'Gearchiveerd ({count})',
   },
+  'actions.edit': 'Gegevens bewerken',
+  'actions.delete': 'Verwijderen...',
+  'edit.title': 'Dagboek bewerken',
+  'edit.submit': 'Wijzigingen opslaan',
+  'edit.saving': 'Opslaan',
+  'edit.saved': 'Dagboek bijgewerkt',
+  'edit.errorTitle': 'Opslaan mislukt',
+  'edit.error': 'Dat is niet opgeslagen. Er is niets gewijzigd.',
+  'edit.retry': 'Opnieuw proberen',
+  'edit.cancel': 'Annuleren',
+  'journalDelete.title': '{title} verwijderen?',
+  'journalDelete.entries': {
+    one: '{count} verslag',
+    other: '{count} verslagen',
+  },
+  'journalDelete.places': {
+    one: '{count} plaats',
+    other: '{count} plaatsen',
+  },
+  'journalDelete.photos': {
+    one: '{count} foto',
+    other: '{count} foto’s',
+  },
+  'journalDelete.irreversible':
+    'Dit kan niet ongedaan worden gemaakt. Archiveer het als je het misschien terug wilt.',
+  'journalDelete.typeTitle': 'Typ {title} om het te verwijderen.',
+  'journalDelete.confirm': 'Dagboek verwijderen',
+  'journalDelete.deleting': 'Verwijderen',
+  'journalDelete.deleted': 'Dagboek verwijderd',
+  'journalDelete.error':
+    'Het dagboek is niet verwijderd. Er is niets weggehaald.',
+  'journalDelete.cancel': 'Annuleren',
+  'journalDelete.loading': 'Inhoud van het dagboek laden',
+  'journalDelete.loadErrorTitle': 'Kan het dagboek niet controleren',
+  'journalDelete.loadError': 'Er is niets verwijderd. Probeer het opnieuw.',
+  'journalDelete.retry': 'Opnieuw proberen',
+  'journalDelete.titleLabel': 'Titel van het dagboek',
+  'journalDelete.summary': 'Dit dagboek bevat {entries}, {places} en {photos}.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -92,6 +92,42 @@ const messages = {
   'index.archived': {
     other: '보관됨({count})',
   },
+  'actions.edit': '세부 정보 수정',
+  'actions.delete': '삭제...',
+  'edit.title': '일지 수정',
+  'edit.submit': '변경 사항 저장',
+  'edit.saving': '저장 중',
+  'edit.saved': '일지를 업데이트했습니다',
+  'edit.errorTitle': '저장할 수 없습니다',
+  'edit.error': '저장되지 않았습니다. 변경된 내용이 없습니다.',
+  'edit.retry': '다시 시도',
+  'edit.cancel': '취소',
+  'journalDelete.title': '{title}을(를) 삭제할까요?',
+  'journalDelete.entries': {
+    other: '기록 {count}개',
+  },
+  'journalDelete.places': {
+    other: '장소 {count}곳',
+  },
+  'journalDelete.photos': {
+    other: '사진 {count}장',
+  },
+  'journalDelete.irreversible':
+    '되돌릴 수 없습니다. 다시 필요할 수 있다면 보관하세요.',
+  'journalDelete.typeTitle': '삭제하려면 {title}을(를) 입력하세요.',
+  'journalDelete.confirm': '일지 삭제',
+  'journalDelete.deleting': '삭제 중',
+  'journalDelete.deleted': '일지를 삭제했습니다',
+  'journalDelete.error':
+    '일지를 삭제하지 못했습니다. 아무것도 제거되지 않았습니다.',
+  'journalDelete.cancel': '취소',
+  'journalDelete.loading': '일지 내용을 불러오는 중',
+  'journalDelete.loadErrorTitle': '일지를 확인할 수 없습니다',
+  'journalDelete.loadError': '삭제된 항목이 없습니다. 다시 시도하세요.',
+  'journalDelete.retry': '다시 시도',
+  'journalDelete.titleLabel': '일지 제목',
+  'journalDelete.summary':
+    '이 일지에는 {entries}, {places}, {photos}이(가) 있습니다.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -100,6 +100,48 @@ const messages = {
     many: 'Archivés ({count})',
     other: 'Archivés ({count})',
   },
+  'actions.edit': 'Modifier les détails',
+  'actions.delete': 'Supprimer...',
+  'edit.title': 'Modifier le journal',
+  'edit.submit': 'Enregistrer les modifications',
+  'edit.saving': 'Enregistrement',
+  'edit.saved': 'Journal mis à jour',
+  'edit.errorTitle': 'Enregistrement impossible',
+  'edit.error': 'L’enregistrement a échoué. Rien n’a été modifié.',
+  'edit.retry': 'Réessayer',
+  'edit.cancel': 'Annuler',
+  'journalDelete.title': 'Supprimer {title} ?',
+  'journalDelete.entries': {
+    one: '{count} entrée',
+    many: '{count} entrées',
+    other: '{count} entrées',
+  },
+  'journalDelete.places': {
+    one: '{count} lieu',
+    many: '{count} lieux',
+    other: '{count} lieux',
+  },
+  'journalDelete.photos': {
+    one: '{count} photo',
+    many: '{count} photos',
+    other: '{count} photos',
+  },
+  'journalDelete.irreversible':
+    'Cette action est irréversible. Archivez-le plutôt si vous pensez vouloir le récupérer.',
+  'journalDelete.typeTitle': 'Saisissez {title} pour le supprimer.',
+  'journalDelete.confirm': 'Supprimer le journal',
+  'journalDelete.deleting': 'Suppression',
+  'journalDelete.deleted': 'Journal supprimé',
+  'journalDelete.error':
+    'Le journal n’a pas été supprimé. Rien n’a été retiré.',
+  'journalDelete.cancel': 'Annuler',
+  'journalDelete.loading': 'Chargement du contenu du journal',
+  'journalDelete.loadErrorTitle': 'Impossible de vérifier le journal',
+  'journalDelete.loadError': 'Rien n’a été supprimé. Réessayez.',
+  'journalDelete.retry': 'Réessayer',
+  'journalDelete.titleLabel': 'Titre du journal',
+  'journalDelete.summary':
+    'Ce journal contient {entries}, {places} et {photos}.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

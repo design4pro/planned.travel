@@ -99,6 +99,48 @@ const messages = {
     many: 'Archiviati ({count})',
     other: 'Archiviati ({count})',
   },
+  'actions.edit': 'Modifica dettagli',
+  'actions.delete': 'Elimina...',
+  'edit.title': 'Modifica diario',
+  'edit.submit': 'Salva modifiche',
+  'edit.saving': 'Salvataggio',
+  'edit.saved': 'Diario aggiornato',
+  'edit.errorTitle': 'Salvataggio non riuscito',
+  'edit.error': 'Non è stato salvato. Nulla è cambiato.',
+  'edit.retry': 'Riprova',
+  'edit.cancel': 'Annulla',
+  'journalDelete.title': 'Eliminare {title}?',
+  'journalDelete.entries': {
+    one: '{count} voce',
+    many: '{count} voci',
+    other: '{count} voci',
+  },
+  'journalDelete.places': {
+    one: '{count} luogo',
+    many: '{count} luoghi',
+    other: '{count} luoghi',
+  },
+  'journalDelete.photos': {
+    one: '{count} fotografia',
+    many: '{count} fotografie',
+    other: '{count} fotografie',
+  },
+  'journalDelete.irreversible':
+    'L’operazione non si può annullare. Se potresti volerlo recuperare, archivialo.',
+  'journalDelete.typeTitle': 'Digita {title} per eliminarlo.',
+  'journalDelete.confirm': 'Elimina diario',
+  'journalDelete.deleting': 'Eliminazione',
+  'journalDelete.deleted': 'Diario eliminato',
+  'journalDelete.error':
+    'Il diario non è stato eliminato. Nulla è stato rimosso.',
+  'journalDelete.cancel': 'Annulla',
+  'journalDelete.loading': 'Caricamento del contenuto del diario',
+  'journalDelete.loadErrorTitle': 'Impossibile controllare il diario',
+  'journalDelete.loadError': 'Nulla è stato eliminato. Riprova.',
+  'journalDelete.retry': 'Riprova',
+  'journalDelete.titleLabel': 'Titolo del diario',
+  'journalDelete.summary':
+    'Questo diario contiene {entries}, {places} e {photos}.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

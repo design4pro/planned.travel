@@ -129,6 +129,44 @@ const messages = {
     one: 'Archived ({count})',
     other: 'Archived ({count})',
   },
+  'actions.edit': 'Edit details',
+  'actions.delete': 'Delete...',
+  'edit.title': 'Edit journal',
+  'edit.submit': 'Save changes',
+  'edit.saving': 'Saving',
+  'edit.saved': 'Journal updated',
+  'edit.errorTitle': 'Could not save',
+  'edit.error': 'That did not save. Nothing was changed.',
+  'edit.retry': 'Try again',
+  'edit.cancel': 'Cancel',
+  'journalDelete.title': 'Delete {title}?',
+  'journalDelete.entries': {
+    one: '{count} entry',
+    other: '{count} entries',
+  },
+  'journalDelete.places': {
+    one: '{count} place',
+    other: '{count} places',
+  },
+  'journalDelete.photos': {
+    one: '{count} photograph',
+    other: '{count} photographs',
+  },
+  'journalDelete.irreversible':
+    'This cannot be undone. Archive it instead if you might want it back.',
+  'journalDelete.typeTitle': 'Type {title} to delete it.',
+  'journalDelete.confirm': 'Delete journal',
+  'journalDelete.deleting': 'Deleting',
+  'journalDelete.deleted': 'Journal deleted',
+  'journalDelete.error': 'The journal was not deleted. Nothing was removed.',
+  'journalDelete.cancel': 'Cancel',
+  'journalDelete.loading': 'Loading what this journal holds',
+  'journalDelete.loadErrorTitle': 'Could not check the journal',
+  'journalDelete.loadError': 'Nothing was deleted. Try again.',
+  'journalDelete.retry': 'Try again',
+  'journalDelete.titleLabel': 'Journal title',
+  'journalDelete.summary':
+    'This journal holds {entries}, {places} and {photos}.',
 } as const satisfies NamespaceMessages
 
 export default messages

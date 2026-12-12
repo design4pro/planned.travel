@@ -7,8 +7,10 @@ import { AsyncLocalStorage } from 'node:async_hooks'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
+  createEntry,
   createJourney,
   journeysRepository,
+  listJourneyEntries,
   publishJourney,
 } from '#/server/repos/journey'
 import { createHarness } from '#/server/repos/__tests__/harness'
@@ -36,7 +38,12 @@ const startContext = () => ({
   handlerType: 'serverFn',
 })
 
-const { setJourneyStatusFn } = await import('../journal')
+const {
+  deleteJourneyFn,
+  journalDeleteSummaryFn,
+  setJourneyStatusFn,
+  updateJourneyFn,
+} = await import('../journal')
 
 let harness: Harness
 let tenant: SeededTenant
@@ -58,10 +65,13 @@ const setStatus = (status: 'archived' | 'draft') =>
     setJourneyStatusFn({ data: { journeyId, status } }),
   )
 
-async function refusedAtBoundary(data: unknown): Promise<boolean> {
+async function refusedAtBoundary(
+  data: unknown,
+  fn: unknown = setJourneyStatusFn,
+): Promise<boolean> {
   const outcome = (await startStorage.run(startContext(), () =>
     (
-      setJourneyStatusFn as unknown as {
+      fn as {
         __executeServer: (options: {
           method: 'POST'
           data: unknown
@@ -116,5 +126,115 @@ describe('setJourneyStatusFn', () => {
       code: 'FORBIDDEN',
     })
     expect((await row()).status).toBe('draft')
+  })
+})
+
+const details = {
+  title: 'A long walk',
+  subtitle: 'Two days',
+  startedOn: '2026-04-10',
+  endedOn: '2026-04-11',
+}
+
+describe('updateJourneyFn', () => {
+  const update = (patch: Partial<typeof details> = {}) =>
+    startStorage.run(startContext(), () =>
+      updateJourneyFn({ data: { journeyId, ...details, ...patch } }),
+    )
+
+  it('saves the four details and leaves the slug alone', async () => {
+    const { slug } = await row()
+
+    await update()
+
+    expect(await row()).toMatchObject({ ...details, slug })
+  })
+
+  it('clears a blank subtitle and blank dates', async () => {
+    await update()
+
+    await update({ subtitle: '', startedOn: '', endedOn: '' })
+
+    expect(await row()).toMatchObject({
+      subtitle: null,
+      startedOn: null,
+      endedOn: null,
+    })
+  })
+
+  it.each([
+    ['a status', { status: 'published' }],
+    ['a visibility', { visibility: 'public' }],
+    ['a slug', { slug: 'mine' }],
+    ['a cover', { coverImageUrl: 'https://example.test/a.jpg' }],
+    ['a token', { publicToken: 'forged' }],
+    ['a blank title', { title: ' ' }],
+    ['an end before the start', { endedOn: '2026-04-09' }],
+    ['a date that is not one', { startedOn: 'soon' }],
+  ])('refuses %s at the boundary', async (_what, extra) => {
+    expect(
+      await refusedAtBoundary(
+        { journeyId, ...details, ...extra },
+        updateJourneyFn,
+      ),
+    ).toBe(true)
+  })
+})
+
+describe('deleteJourneyFn', () => {
+  const remove = (confirmTitle?: string) =>
+    startStorage.run(startContext(), () =>
+      deleteJourneyFn({ data: { journeyId, confirmTitle } }),
+    )
+  const write = () =>
+    createEntry(tenant.scope, { journeyId, entryDate: '2026-04-11' })
+  const stored = () => journeysRepository.findById(tenant.scope, journeyId)
+
+  it('deletes an empty journal without a title', async () => {
+    await remove()
+
+    expect(await stored()).toBeNull()
+  })
+
+  it.each([
+    ['no title', undefined],
+    ['a wrong title', 'a walk'],
+  ])(
+    'refuses a journal that holds an entry, given %s, and removes nothing',
+    async (_what, confirmTitle) => {
+      await write()
+
+      await expect(remove(confirmTitle)).rejects.toThrow()
+
+      expect(await stored()).not.toBeNull()
+      expect(await listJourneyEntries(tenant.scope, journeyId)).toHaveLength(1)
+    },
+  )
+
+  it('deletes it and its entries given the exact title', async () => {
+    await write()
+
+    await remove('A walk')
+
+    expect(await stored()).toBeNull()
+  })
+
+  it('refuses a reader who is not the owner', async () => {
+    stubs.scope = tenant.scopeFor(await tenant.addUser('Reader'))
+
+    await expect(remove('A walk')).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    expect(await stored()).not.toBeNull()
+  })
+
+  it('takes nothing but the id and the title', async () => {
+    expect(
+      await refusedAtBoundary(
+        { journeyId, requiresTitle: false },
+        deleteJourneyFn,
+      ),
+    ).toBe(true)
+    expect(await refusedAtBoundary({ journeyId }, journalDeleteSummaryFn)).toBe(
+      false,
+    )
   })
 })

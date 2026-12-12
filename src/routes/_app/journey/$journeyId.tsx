@@ -13,7 +13,7 @@ import {
   Trash2,
 } from 'lucide-react'
 
-import { JourneyActions } from '#/components/journey'
+import { JourneyActions, focusPageHeading } from '#/components/journey'
 import { AppFrame, AppSections } from '#/components/layout/app-frame'
 import { ErrorPanel } from '#/components/layout/error-state'
 import { NotFoundPanel } from '#/components/layout/not-found'
@@ -33,7 +33,6 @@ import { Markdown } from '#/lib/markdown/render'
 import {
   createJournalEntryFn,
   deleteJournalEntryFn,
-  setJourneyStatusFn,
   updateJournalEntryFn,
 } from '../-server/journal'
 import { loadJourneyStory } from '../-server/library'
@@ -47,12 +46,10 @@ import {
 import { JOURNEY_STATUS_TONE, toneFor } from '../-lib/tone'
 import { HeaderSkeleton, Panel } from '../-ui/scaffold'
 import { moodName } from './-lib/entry'
+import { journalWrites } from './-lib/writes'
 import { EntryComposer, EntryDeleteDialog } from './-ui/entry-composer'
 
 import type { JourneyEntryCard, JourneyStoryPayload } from '../-server/library'
-
-const setStatus = (input: Parameters<typeof setJourneyStatusFn>[0]['data']) =>
-  setJourneyStatusFn({ data: input })
 
 export const Route = createFileRoute('/_app/journey/$journeyId')({
   loader: async ({ params }) =>
@@ -152,7 +149,13 @@ function StoryPage() {
                 {journey.canManage ? (
                   <JourneyActions
                     journey={journey}
-                    setStatus={setStatus}
+                    writes={journalWrites}
+                    whenDeleted={() => async () => {
+                      // The cached index still lists what was just deleted.
+                      router.clearCache()
+                      await router.navigate({ to: '/journey' })
+                      window.setTimeout(focusPageHeading, 0)
+                    }}
                     variant="inverse"
                   />
                 ) : null}

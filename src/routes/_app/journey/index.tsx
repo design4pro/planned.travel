@@ -31,7 +31,7 @@ import {
   createJourneyFn,
   loadJourneys,
 } from '../-server/library'
-import { setJourneyStatusFn } from '../-server/journal'
+import { journalWrites } from './-lib/writes'
 import {
   daysUntil,
   formatDate,
@@ -87,9 +87,6 @@ function coverFor(id: string): JourneyCover {
 
 const createJourney = (input: Parameters<typeof createJourneyFn>[0]['data']) =>
   createJourneyFn({ data: input })
-
-const setStatus = (input: Parameters<typeof setJourneyStatusFn>[0]['data']) =>
-  setJourneyStatusFn({ data: input })
 
 function NewJourneyDialog(
   props: Omit<ComponentProps<typeof JourneyDialog>, 'create'>,
@@ -251,7 +248,7 @@ function JourneysPage() {
         ) : (
           <JourneyShelf
             journeys={data.journeys}
-            setStatus={setStatus}
+            writes={journalWrites}
             renderTile={(journey) => <JourneyTile journey={journey} />}
             tail={
               /* Closes the row two journals leave open, and puts the next thing

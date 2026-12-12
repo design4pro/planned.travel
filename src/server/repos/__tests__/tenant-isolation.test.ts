@@ -196,6 +196,7 @@ import {
   listRecentEntries,
   listUnattachedPhotos,
   publishJourney,
+  readJournalDeleteSummary,
   restoreJourney,
   tallyMoods,
   unpublishJourney,
@@ -6621,6 +6622,7 @@ describe('tenant isolation', () => {
         () => archiveJourney(scope, alpha.journeyId),
         () => restoreJourney(scope, alpha.journeyId),
         () => deleteJourney(scope, alpha.journeyId),
+        () => readJournalDeleteSummary(scope, alpha.journeyId),
         () => getJournalWriter(scope, alpha.journeyId),
         () =>
           createEntry(scope, {

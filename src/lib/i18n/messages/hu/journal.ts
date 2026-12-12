@@ -95,6 +95,44 @@ const messages = {
     one: 'Archivált ({count})',
     other: 'Archivált ({count})',
   },
+  'actions.edit': 'Adatok szerkesztése',
+  'actions.delete': 'Törlés...',
+  'edit.title': 'Napló szerkesztése',
+  'edit.submit': 'Módosítások mentése',
+  'edit.saving': 'Mentés',
+  'edit.saved': 'A napló frissült',
+  'edit.errorTitle': 'Nem sikerült menteni',
+  'edit.error': 'A mentés nem sikerült. Semmi sem változott.',
+  'edit.retry': 'Próbáld újra',
+  'edit.cancel': 'Mégse',
+  'journalDelete.title': 'Törlöd ezt: {title}?',
+  'journalDelete.entries': {
+    one: '{count} bejegyzés',
+    other: '{count} bejegyzés',
+  },
+  'journalDelete.places': {
+    one: '{count} hely',
+    other: '{count} hely',
+  },
+  'journalDelete.photos': {
+    one: '{count} fénykép',
+    other: '{count} fénykép',
+  },
+  'journalDelete.irreversible':
+    'Ez nem vonható vissza. Ha még szükséged lehet rá, inkább archiváld.',
+  'journalDelete.typeTitle': 'A törléshez írd be: {title}',
+  'journalDelete.confirm': 'Napló törlése',
+  'journalDelete.deleting': 'Törlés',
+  'journalDelete.deleted': 'A napló törölve',
+  'journalDelete.error':
+    'A naplót nem sikerült törölni. Semmi sem lett eltávolítva.',
+  'journalDelete.cancel': 'Mégse',
+  'journalDelete.loading': 'A napló tartalmának betöltése',
+  'journalDelete.loadErrorTitle': 'Nem sikerült ellenőrizni a naplót',
+  'journalDelete.loadError': 'Semmi sem törlődött. Próbáld újra.',
+  'journalDelete.retry': 'Próbáld újra',
+  'journalDelete.titleLabel': 'A napló címe',
+  'journalDelete.summary': 'A napló tartalma: {entries}, {places} és {photos}.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

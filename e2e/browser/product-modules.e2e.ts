@@ -2042,4 +2042,71 @@ test.describe('08-S3a - an owner archives and restores a journal', () => {
   )
 })
 
+/**
+ * `08-S3b` - a journal's owner edits its details and deletes it (#1099).
+ *
+ * The title of the seeded draft is put back, and the journal that is deleted is one this walk
+ * created, so the fixtures end as they began.
+ */
+test.describe('08-S3b - an owner edits and deletes a journal', () => {
+  test.skip(
+    ({ browserName }) => browserName !== 'chromium',
+    'the walk writes a seeded journal, which two projects would race on',
+  )
+
+  test.beforeEach(async ({ context, page, baseURL }) => {
+    await useSession(context, page, baseURL)
+    expect(await hasSession(page)).toBe(true)
+  })
+
+  test(
+    'renames and restores a title, then creates and deletes a journal @chromium-only',
+    { timeout: 120_000 },
+    async ({ page }) => {
+      const watched = watchConsole(page, JOURNAL)
+      await visit(page, JOURNAL, 'light')
+
+      const actions = (title: string) =>
+        page.getByRole('button', { name: `Actions for ${title}` })
+      const item = (name: string) => page.getByRole('menuitem', { name })
+      const rename = async (from: string, to: string) => {
+        await actions(from).click()
+        await item('Edit details').click()
+        const sheet = page.getByRole('dialog', { name: 'Edit journal' })
+        await sheet.getByLabel('Title', { exact: false }).first().fill(to)
+        await sheet.getByRole('button', { name: 'Save changes' }).click()
+        await expect(sheet).toHaveCount(0)
+        await expect(actions(to)).toBeFocused()
+      }
+
+      const renamed = `${DRAFT_JOURNAL} (renamed)`
+      await rename(DRAFT_JOURNAL, renamed)
+      await rename(renamed, DRAFT_JOURNAL)
+
+      // A throwaway journal, deleted from its own story page.
+      const throwaway = `Throwaway ${Date.now()}`
+      await page.getByRole('button', { name: 'New journey' }).first().click()
+      const create = page.getByRole('dialog', { name: 'Start a journey' })
+      await create.getByLabel('Title', { exact: false }).first().fill(throwaway)
+      await create.getByRole('button', { name: 'Create journey' }).click()
+      await expect(
+        page.getByRole('heading', { level: 1, name: throwaway }),
+      ).toBeVisible()
+
+      await actions(throwaway).click()
+      await item('Delete...').click()
+      const dialog = page.getByRole('dialog', { name: `Delete ${throwaway}?` })
+      await expect(dialog).toContainText('This journal holds 0 entries')
+      await dialog.getByRole('button', { name: 'Delete journal' }).click()
+
+      await expect(page).toHaveURL(/\/journey$/)
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'Journey' }),
+      ).toBeFocused()
+      await expect(actions(throwaway)).toHaveCount(0)
+      expect(watched().fatal).toEqual([])
+    },
+  )
+})
+
 test.finish()
