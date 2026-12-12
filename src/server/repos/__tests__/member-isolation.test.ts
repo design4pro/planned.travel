@@ -47,6 +47,7 @@ import {
 import {
   JourneyOwnerError,
   addPhoto,
+  arrangeEntryPhotos,
   archiveJourney,
   countEntriesByMood,
   createEntry,
@@ -1496,6 +1497,10 @@ describe('member isolation', () => {
             contentType: 'image/jpeg',
           }),
         () => deletePhoto(reader, photoId),
+        () =>
+          arrangeEntryPhotos(reader, entryId, [
+            { id: photoId, caption: 'Hijacked' },
+          ]),
       ]) {
         expect(await captureError(attempt)).toBeInstanceOf(NotFoundError)
       }

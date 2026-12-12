@@ -55,6 +55,16 @@ const messages = {
     'La entrada se ha guardado, pero no todas las fotos',
   'composer.photosFailed':
     'Sin subir: {names}. Guarda de nuevo para reintentarlo.',
+  'composer.photoCaption': 'Pie de la foto {position}',
+  'composer.captionPlaceholder': 'Pie de foto (opcional)',
+  'composer.photoAt': 'Foto {position}',
+  'composer.movePhotoEarlier': 'Mover {name} antes',
+  'composer.movePhotoLater': 'Mover {name} después',
+  'composer.photoMoved':
+    '{name} se ha movido a la posición {position} de {total}.',
+  'composer.photoCover': 'Portada',
+  'composer.photosArrangeError':
+    'No se han guardado los pies ni el orden de las fotos',
   'composer.photoQuota':
     'No queda espacio de almacenamiento en este espacio de trabajo.',
   'field.date': 'Fecha',

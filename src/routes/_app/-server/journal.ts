@@ -7,6 +7,7 @@ import { z } from 'zod'
 
 import {
   archiveJourney,
+  arrangeEntryPhotos,
   createEntry,
   deleteEntry,
   deleteJourney,
@@ -31,6 +32,7 @@ import {
 import { appScope } from './context'
 import type { JournalDeleteSummary } from '#/server/repos/journey'
 import {
+  arrangeJournalPhotosSchema,
   createJournalEntrySchema,
   journalEntryIdSchema,
   journalPhotoIdSchema,
@@ -176,6 +178,13 @@ export const uploadJournalPhotoFn = createServerFn({ method: 'POST' })
       }
       throw cause
     }
+  })
+
+export const arrangeJournalPhotosFn = createServerFn({ method: 'POST' })
+  .validator(arrangeJournalPhotosSchema)
+  .handler(async ({ data }): Promise<void> => {
+    const scope = await appScope()
+    await arrangeEntryPhotos(scope, data.entryId, data.photos)
   })
 
 export const deleteJournalPhotoFn = createServerFn({ method: 'POST' })

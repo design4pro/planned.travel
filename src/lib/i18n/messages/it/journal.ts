@@ -54,6 +54,15 @@ const messages = {
   'composer.photosFailedTitle': 'La voce è salvata, ma non tutte le foto',
   'composer.photosFailed':
     'Non caricate: {names}. Salva di nuovo per riprovare.',
+  'composer.photoCaption': 'Didascalia della foto {position}',
+  'composer.captionPlaceholder': 'Didascalia (facoltativa)',
+  'composer.photoAt': 'Foto {position}',
+  'composer.movePhotoEarlier': 'Sposta {name} prima',
+  'composer.movePhotoLater': 'Sposta {name} dopo',
+  'composer.photoMoved': '{name} spostata in posizione {position} di {total}.',
+  'composer.photoCover': 'Copertina',
+  'composer.photosArrangeError':
+    'Le didascalie e l’ordine delle foto non sono stati salvati',
   'composer.photoQuota':
     'In questo spazio di lavoro non c’è più spazio di archiviazione.',
   'field.date': 'Data',

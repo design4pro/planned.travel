@@ -174,6 +174,7 @@ import {
 } from '../itinerary'
 import {
   addPhoto,
+  arrangeEntryPhotos,
   archiveJourney,
   countEntriesByMood,
   createEntry,
@@ -6633,6 +6634,10 @@ describe('tenant isolation', () => {
         () => deleteEntry(scope, alpha.journeyEntryId),
         () => requireEntryForPhotoWrite(scope, alpha.journeyEntryId),
         () => deletePhoto(scope, alpha.journeyPhotoId),
+        () =>
+          arrangeEntryPhotos(scope, alpha.journeyEntryId, [
+            { id: alpha.journeyPhotoId, caption: 'Stolen' },
+          ]),
       ]) {
         expect(await captureError(attempt)).toBeInstanceOf(NotFoundError)
       }

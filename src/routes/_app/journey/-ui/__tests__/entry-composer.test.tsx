@@ -37,7 +37,14 @@ type Props = React.ComponentProps<typeof EntryComposer>
 function compose(
   onSave: Props['onSave'],
   photos: Partial<
-    Pick<Props, 'entryId' | 'savedPhotos' | 'onUploadPhoto' | 'onRemovePhoto'>
+    Pick<
+      Props,
+      | 'entryId'
+      | 'savedPhotos'
+      | 'onUploadPhoto'
+      | 'onRemovePhoto'
+      | 'onArrangePhotos'
+    >
   > = {},
 ) {
   const onClose = vi.fn()
@@ -51,7 +58,8 @@ function compose(
         entryId={null}
         onSave={onSave}
         savedPhotos={() => []}
-        onUploadPhoto={async () => {}}
+        onUploadPhoto={async (_id, file) => file.name}
+        onArrangePhotos={async () => {}}
         onRemovePhoto={async () => {}}
         onStored={() => {}}
         {...photos}
@@ -146,7 +154,7 @@ describe('EntryComposer photos', () => {
   })
 
   it('uploads nothing until Save, then each photo to the saved entry', async () => {
-    const onUploadPhoto = vi.fn().mockResolvedValue(undefined)
+    const onUploadPhoto = vi.fn().mockResolvedValue('p9')
     const { user, onClose } = compose(vi.fn().mockResolvedValue('e1'), {
       onUploadPhoto,
     })
@@ -210,6 +218,113 @@ describe('EntryComposer photos', () => {
     await user.click(screen.getByRole('button', { name: 'Cancel' }))
     await screen.findByText('Discard your changes?')
     expect(onClose).not.toHaveBeenCalled()
+  })
+})
+
+describe('EntryComposer captions and order', () => {
+  const two = {
+    entryId: 'e1',
+    savedPhotos: () => [
+      { id: 'p1', caption: 'Harbour' },
+      { id: 'p2', caption: null },
+    ],
+  }
+  const caption = (position: number) =>
+    screen.getByLabelText<HTMLInputElement>(`Caption for photo ${position}`)
+  const button = (name: string) =>
+    screen.getByRole<HTMLButtonElement>('button', { name })
+
+  it('saves the captions typed, with the order shown', async () => {
+    const onArrangePhotos = vi.fn().mockResolvedValue(undefined)
+    const { user, onClose } = compose(vi.fn().mockResolvedValue('e1'), {
+      ...two,
+      onArrangePhotos,
+    })
+
+    await user.type(caption(2), 'Tram 28')
+    await user.click(save())
+
+    await waitFor(() => expect(onClose).toHaveBeenCalled())
+    expect(onArrangePhotos).toHaveBeenCalledWith('e1', [
+      { id: 'p1', caption: 'Harbour' },
+      { id: 'p2', caption: 'Tram 28' },
+    ])
+  })
+
+  it('leaves the photographs alone when neither was touched', async () => {
+    const onArrangePhotos = vi.fn()
+    const { user, onClose } = compose(vi.fn().mockResolvedValue('e1'), {
+      ...two,
+      onArrangePhotos,
+    })
+    await user.click(save())
+    await waitFor(() => expect(onClose).toHaveBeenCalled())
+    expect(onArrangePhotos).not.toHaveBeenCalled()
+  })
+
+  it('moves a photo by keyboard, announces where it went and keeps the focus on it', async () => {
+    const onArrangePhotos = vi.fn().mockResolvedValue(undefined)
+    const { user } = compose(vi.fn().mockResolvedValue('e1'), {
+      ...two,
+      onArrangePhotos,
+    })
+
+    button('Move Photo 2 earlier').focus()
+    await user.keyboard('{Enter}')
+
+    expect(screen.getByRole('status').textContent).toBe(
+      'Photo 2 moved to position 1 of 2.',
+    )
+    expect(caption(2).value).toBe('Harbour')
+    // First now, so "earlier" is spent and the keyboard stays on the same photo.
+    await waitFor(() =>
+      expect(document.activeElement).toBe(button('Move Photo 1 later')),
+    )
+    await user.click(save())
+    expect(onArrangePhotos).toHaveBeenCalledWith('e1', [
+      { id: 'p2', caption: '' },
+      { id: 'p1', caption: 'Harbour' },
+    ])
+  })
+
+  it('orders and captions photos before they are uploaded', async () => {
+    const onArrangePhotos = vi.fn().mockResolvedValue(undefined)
+    const onUploadPhoto = vi
+      .fn()
+      .mockImplementation(async (_id: string, file: File) => `id-${file.name}`)
+    const { user } = compose(vi.fn().mockResolvedValue('e1'), {
+      onUploadPhoto,
+      onArrangePhotos,
+    })
+
+    await user.upload(picker(), [picture('a.jpg'), picture('b.jpg')])
+    await user.type(caption(2), 'Sea')
+    await user.click(button('Move Sea earlier'))
+    await user.click(save())
+
+    await waitFor(() =>
+      expect(onArrangePhotos).toHaveBeenCalledWith('e1', [
+        { id: 'id-b.jpg', caption: 'Sea' },
+        { id: 'id-a.jpg', caption: '' },
+      ]),
+    )
+  })
+
+  it('keeps what was typed when the captions are not saved', async () => {
+    const onArrangePhotos = vi.fn().mockRejectedValue(new Error('Offline.'))
+    const { user, onClose } = compose(vi.fn().mockResolvedValue('e1'), {
+      ...two,
+      onArrangePhotos,
+    })
+
+    await user.type(caption(1), ' wall')
+    await user.click(save())
+
+    await screen.findByText('The captions and photo order were not saved')
+    expect(onClose).not.toHaveBeenCalled()
+    expect(caption(1).value).toBe('Harbour wall')
+    await user.click(button('Cancel'))
+    await screen.findByText('Discard your changes?')
   })
 })
 

@@ -54,6 +54,16 @@ const messages = {
   'composer.photosFailedTitle': 'L’entrada s’ha desat, però no totes les fotos',
   'composer.photosFailed':
     'No s’han pujat: {names}. Torneu a desar per provar-ho de nou.',
+  'composer.photoCaption': 'Peu de la foto {position}',
+  'composer.captionPlaceholder': 'Peu de foto (opcional)',
+  'composer.photoAt': 'Foto {position}',
+  'composer.movePhotoEarlier': 'Mou {name} abans',
+  'composer.movePhotoLater': 'Mou {name} després',
+  'composer.photoMoved':
+    '{name} s’ha mogut a la posició {position} de {total}.',
+  'composer.photoCover': 'Portada',
+  'composer.photosArrangeError':
+    'Els peus i l’ordre de les fotos no s’han desat',
   'composer.photoQuota':
     'No queda espai d’emmagatzematge en aquest espai de treball.',
   'field.date': 'Data',

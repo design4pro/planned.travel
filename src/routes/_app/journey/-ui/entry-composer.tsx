@@ -32,10 +32,23 @@ import { useTranslate } from '#/lib/i18n'
 import { Markdown } from '#/lib/markdown/render'
 import { reopenNoticeFor } from '#/lib/workspace-claim-store'
 
-import { moodName } from '../-lib/entry'
+import { moodName, photoSrc } from '../-lib/entry'
 import { isSupportedPhoto } from '../-lib/photo'
 import { ComposerPhotos } from './composer-photos'
-import type { ComposerPhoto, PickedPhoto } from './composer-photos'
+import type { ComposerPhoto, PhotoTile, PickedPhoto } from './composer-photos'
+
+/** `tiles` in the order the writer chose; any it does not name follow as they came. */
+function inOrder(
+  tiles: ReadonlyArray<PhotoTile>,
+  order: ReadonlyArray<string> | null,
+): ReadonlyArray<PhotoTile> {
+  if (order === null) return tiles
+  const place = (tile: PhotoTile) => {
+    const index = order.indexOf(tile.key)
+    return index === -1 ? order.length : index
+  }
+  return [...tiles].sort((left, right) => place(left) - place(right))
+}
 
 /** What the composer holds. Blank means absent. */
 export interface EntryDraft {
@@ -71,6 +84,7 @@ export function EntryComposer({
   onSave,
   onUploadPhoto,
   onRemovePhoto,
+  onArrangePhotos,
   onStored,
   onClose,
 }: {
@@ -85,9 +99,14 @@ export function EntryComposer({
     draft: EntryDraft,
     entryId: string | null,
   ) => Promise<string>
-  /** Rejects when this photograph was not stored; its message says why. */
-  readonly onUploadPhoto: (entryId: string, file: File) => Promise<void>
+  /** Rejects when this photograph was not stored; its message says why. Resolves to its id. */
+  readonly onUploadPhoto: (entryId: string, file: File) => Promise<string>
   readonly onRemovePhoto: (photoId: string) => Promise<void>
+  /** Every stored photograph of the entry, first to last, each with its caption. */
+  readonly onArrangePhotos: (
+    entryId: string,
+    photos: ReadonlyArray<{ readonly id: string; readonly caption: string }>,
+  ) => Promise<void>
   /** Something was written; the page behind should read again. */
   readonly onStored: () => void
   readonly onClose: () => void
@@ -105,6 +124,11 @@ export function EntryComposer({
     readonly title: string
     readonly detail: string
   } | null>(null)
+  // What the writer typed and chose, until Save; untouched ones follow what is stored.
+  const [captions, setCaptions] = React.useState<ReadonlyMap<string, string>>(
+    new Map(),
+  )
+  const [order, setOrder] = React.useState<ReadonlyArray<string> | null>(null)
   const previews = React.useRef(new Set<string>())
   const nextKey = React.useRef(0)
 
@@ -115,8 +139,33 @@ export function EntryComposer({
     }
   }, [])
 
+  const stored = (entryId === null ? [] : savedPhotos(entryId)).filter(
+    (photo) => !removed.has(photo.id),
+  )
+  const unsorted: ReadonlyArray<PhotoTile> = [
+    ...stored.map((photo) => ({
+      key: photo.id,
+      src: photoSrc(photo.id),
+      fileName: null,
+      caption: captions.get(photo.id) ?? photo.caption ?? '',
+    })),
+    ...picked.map((photo) => ({
+      key: photo.key,
+      src: photo.url,
+      fileName: photo.file.name,
+      caption: captions.get(photo.key) ?? '',
+    })),
+  ]
+  const tiles = inOrder(unsorted, order)
+
   const dirty =
     picked.length > 0 ||
+    stored.some(
+      (photo) =>
+        (captions.get(photo.id) ?? photo.caption ?? '') !==
+        (photo.caption ?? ''),
+    ) ||
+    tiles.some((tile, index) => tile.key !== unsorted[index]?.key) ||
     (Object.keys(opened) as Array<keyof EntryDraft>).some(
       (field) => draft[field] !== opened[field],
     )
@@ -161,30 +210,85 @@ export function EntryComposer({
     }
   }
 
-  /** One at a time, so each failure names its file and the rest still arrive. */
-  async function uploadPicked(id: string): Promise<boolean> {
+  function move(key: string, step: -1 | 1): void {
+    const keys = tiles.map((tile) => tile.key)
+    const from = keys.indexOf(key)
+    ;[keys[from], keys[from + step]] = [keys[from + step]!, key]
+    setOrder(keys)
+  }
+
+  /**
+   * One at a time, so each failure names its file and the rest still arrive. A file that arrives is
+   * known by its photograph's id from then on, which carries its caption and place with it.
+   */
+  async function uploadPicked(id: string): Promise<{
+    readonly uploaded: ReadonlyMap<string, string>
+    readonly failure: { title: string; detail: string } | null
+  }> {
+    const uploaded = new Map<string, string>()
     const failed: Array<string> = []
     let reason = ''
     for (const photo of picked) {
       try {
-        await onUploadPhoto(id, photo.file)
+        const photoId = await onUploadPhoto(id, photo.file)
+        uploaded.set(photo.key, photoId)
         setPicked((current) => current.filter((row) => row.key !== photo.key))
+        setOrder(
+          (current) =>
+            current?.map((key) => (key === photo.key ? photoId : key)) ?? null,
+        )
+        setCaptions((current) => {
+          const typed = current.get(photo.key)
+          return typed === undefined
+            ? current
+            : new Map(current).set(photoId, typed)
+        })
       } catch (cause) {
         failed.push(photo.file.name)
         reason = messageOf(cause, '')
       }
     }
-    if (failed.length === 0) return true
-    setPhotoError({
-      title: t('journal.composer.photosFailedTitle'),
-      detail: [
-        t('journal.composer.photosFailed', { names: failed.join(', ') }),
-        reason,
-      ]
-        .filter(Boolean)
-        .join(' '),
+    return {
+      uploaded,
+      failure:
+        failed.length === 0
+          ? null
+          : {
+              title: t('journal.composer.photosFailedTitle'),
+              detail: [
+                t('journal.composer.photosFailed', {
+                  names: failed.join(', '),
+                }),
+                reason,
+              ]
+                .filter(Boolean)
+                .join(' '),
+            },
+    }
+  }
+
+  /** Uploads what was picked, then stores captions and order where either was touched. */
+  async function savePhotos(id: string): Promise<boolean> {
+    const { uploaded, failure } = await uploadPicked(id)
+    setPhotoError(failure)
+    if (captions.size === 0 && order === null) return failure === null
+    const arranged = tiles.flatMap((tile) => {
+      const photoId = tile.fileName === null ? tile.key : uploaded.get(tile.key)
+      return photoId === undefined
+        ? []
+        : [{ id: photoId, caption: tile.caption }]
     })
-    return false
+    if (arranged.length === 0) return failure === null
+    try {
+      await onArrangePhotos(id, arranged)
+    } catch (cause) {
+      setPhotoError({
+        title: t('journal.composer.photosArrangeError'),
+        detail: messageOf(cause, ''),
+      })
+      return false
+    }
+    return failure === null
   }
 
   const blocker = useBlocker({
@@ -217,7 +321,7 @@ export function EntryComposer({
     }
     setEntryId(id)
     setOpened(draft)
-    const complete = await uploadPicked(id)
+    const complete = await savePhotos(id)
     onStored()
     if (complete) onClose()
     else setSaving(false)
@@ -325,18 +429,22 @@ export function EntryComposer({
               </Tabs>
 
               <ComposerPhotos
-                saved={(entryId === null ? [] : savedPhotos(entryId)).filter(
-                  (photo) => !removed.has(photo.id),
-                )}
-                picked={picked}
+                tiles={tiles}
                 disabled={saving}
                 onPick={pick}
-                onDrop={(key) =>
-                  setPicked((current) =>
-                    current.filter((photo) => photo.key !== key),
-                  )
+                onCaption={(key, caption) =>
+                  setCaptions((current) => new Map(current).set(key, caption))
                 }
-                onRemove={(photoId) => void removeSaved(photoId)}
+                onMove={move}
+                onRemove={(key) => {
+                  if (picked.some((photo) => photo.key === key)) {
+                    setPicked((current) =>
+                      current.filter((photo) => photo.key !== key),
+                    )
+                  } else {
+                    void removeSaved(key)
+                  }
+                }}
               />
               {photoError === null ? null : (
                 <div ref={reveal}>

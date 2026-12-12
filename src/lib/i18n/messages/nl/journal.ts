@@ -55,6 +55,16 @@ const messages = {
     'Het bericht is opgeslagen, maar niet elke foto',
   'composer.photosFailed':
     'Niet geüpload: {names}. Sla opnieuw op om het nog eens te proberen.',
+  'composer.photoCaption': 'Bijschrift bij foto {position}',
+  'composer.captionPlaceholder': 'Bijschrift (optioneel)',
+  'composer.photoAt': 'Foto {position}',
+  'composer.movePhotoEarlier': '{name} naar voren verplaatsen',
+  'composer.movePhotoLater': '{name} naar achteren verplaatsen',
+  'composer.photoMoved':
+    '{name} is verplaatst naar positie {position} van {total}.',
+  'composer.photoCover': 'Omslag',
+  'composer.photosArrangeError':
+    'De bijschriften en de fotovolgorde zijn niet opgeslagen',
   'composer.photoQuota': 'Er is geen opslagruimte meer in deze werkruimte.',
   'field.date': 'Datum',
   'field.time': 'Tijd',

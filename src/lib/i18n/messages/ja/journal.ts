@@ -55,6 +55,15 @@ const messages = {
     '記録は保存されましたが、一部の写真は保存されていません',
   'composer.photosFailed':
     'アップロードできませんでした: {names}。もう一度保存すると再試行します。',
+  'composer.photoCaption': '写真{position}のキャプション',
+  'composer.captionPlaceholder': 'キャプション（任意）',
+  'composer.photoAt': '写真{position}',
+  'composer.movePhotoEarlier': '{name}を前へ移動',
+  'composer.movePhotoLater': '{name}を後ろへ移動',
+  'composer.photoMoved': '{name}を{total}件中{position}番目に移動しました。',
+  'composer.photoCover': 'カバー',
+  'composer.photosArrangeError':
+    'キャプションと写真の順序は保存されませんでした',
   'composer.photoQuota': 'このワークスペースには空き容量がありません。',
   'field.date': '日付',
   'field.time': '時刻',

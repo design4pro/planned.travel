@@ -57,6 +57,15 @@ const messages = {
   'composer.photosFailedTitle': 'Wpis zapisano, ale nie wszystkie zdjęcia',
   'composer.photosFailed':
     'Nie przesłano: {names}. Zapisz ponownie, aby spróbować jeszcze raz.',
+  'composer.photoCaption': 'Podpis zdjęcia {position}',
+  'composer.captionPlaceholder': 'Podpis (opcjonalny)',
+  'composer.photoAt': 'Zdjęcie {position}',
+  'composer.movePhotoEarlier': 'Przesuń {name} wcześniej',
+  'composer.movePhotoLater': 'Przesuń {name} później',
+  'composer.photoMoved':
+    '{name}: przeniesiono na pozycję {position} z {total}.',
+  'composer.photoCover': 'Okładka',
+  'composer.photosArrangeError': 'Nie zapisano podpisów i kolejności zdjęć',
   'composer.photoQuota': 'W tej przestrzeni roboczej nie ma już miejsca.',
   'field.date': 'Data',
   'field.time': 'Godzina',

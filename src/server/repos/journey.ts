@@ -47,7 +47,7 @@ import {
   prepareTenantInsert,
   tenantFilter,
 } from './base'
-import { runAtomicBatch } from './batch'
+import { runAtomicBatch, runBatch } from './batch'
 import { NotFoundError, RepositoryError, assertCanAdminister } from './context'
 import { checkInsRepository } from './collab'
 import { stillInWorkspace } from './members'
@@ -190,6 +190,15 @@ export const addPhotoInput = z.object({
   sortOrder: sortOrderSchema.optional(),
 })
 export type AddPhotoInput = z.infer<typeof addPhotoInput>
+
+/** One entry's photographs in the order to show them, each with its caption; blank is none. */
+export const arrangePhotosInput = z.array(
+  z.object({
+    id: idSchema,
+    caption: shortTextSchema.nullable().transform((value) => value || null),
+  }),
+)
+export type ArrangePhotosInput = z.input<typeof arrangePhotosInput>
 
 export const createMoodInput = z.object({
   key: slugSchema,
@@ -1282,6 +1291,42 @@ export async function addPhoto(
 }
 
 /** Removes a photo row and returns its storage keys so the caller can sweep R2. */
+/**
+ * Captions an entry's photographs and sets their order; the first is the cover. The last save wins:
+ * an id that is no longer on the entry is passed over, and a photograph the list does not name
+ * keeps its caption and follows those it does.
+ */
+export async function arrangeEntryPhotos(
+  scope: TenantScope,
+  entryId: string,
+  input: ArrangePhotosInput,
+): Promise<void> {
+  const wanted = arrangePhotosInput.parse(input)
+  await requireChangeableEntry(scope, entryId, canEditEntry)
+  const held = await journeyPhotosRepository.findMany(scope, {
+    where: eq(journeyPhotos.entryId, entryId),
+    orderBy: [asc(journeyPhotos.sortOrder), asc(journeyPhotos.id)],
+  })
+  const unplaced = new Map(held.map((photo) => [photo.id, photo.caption]))
+  const arranged = wanted.filter((photo) => unplaced.delete(photo.id))
+  const statements = [
+    ...arranged,
+    ...[...unplaced].map(([id, caption]) => ({ id, caption })),
+  ].map(({ id, caption }, index) =>
+    scope.db
+      .update(journeyPhotos)
+      .set({ caption, sortOrder: index + 1 })
+      .where(
+        tenantFilter(
+          scope,
+          journeyPhotos,
+          allOf(eq(journeyPhotos.id, id), eq(journeyPhotos.entryId, entryId)),
+        ),
+      ),
+  )
+  await runBatch(scope, statements)
+}
+
 export async function deletePhoto(
   scope: TenantScope,
   photoId: string,

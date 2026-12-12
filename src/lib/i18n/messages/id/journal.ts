@@ -54,6 +54,15 @@ const messages = {
   'composer.photosFailedTitle': 'Entri tersimpan, tetapi tidak semua foto',
   'composer.photosFailed':
     'Belum terunggah: {names}. Simpan lagi untuk mencoba ulang.',
+  'composer.photoCaption': 'Keterangan untuk foto {position}',
+  'composer.captionPlaceholder': 'Keterangan (opsional)',
+  'composer.photoAt': 'Foto {position}',
+  'composer.movePhotoEarlier': 'Pindahkan {name} ke depan',
+  'composer.movePhotoLater': 'Pindahkan {name} ke belakang',
+  'composer.photoMoved':
+    '{name} dipindahkan ke posisi {position} dari {total}.',
+  'composer.photoCover': 'Sampul',
+  'composer.photosArrangeError': 'Keterangan dan urutan foto tidak tersimpan',
   'composer.photoQuota': 'Ruang penyimpanan di ruang kerja ini sudah habis.',
   'field.date': 'Tanggal',
   'field.time': 'Waktu',
