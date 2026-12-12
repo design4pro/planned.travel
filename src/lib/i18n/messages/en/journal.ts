@@ -103,6 +103,8 @@ const messages = {
   'delete.title': 'Delete this entry?',
   'delete.body':
     'It is removed for everyone who can read the journal. This cannot be undone.',
+  'delete.placeBody':
+    'What was written about this place, photographs included, is removed for everyone. The place stays in the journal. This cannot be undone.',
   'delete.confirm': 'Delete entry',
   'delete.error': 'The entry was not deleted',
   /**

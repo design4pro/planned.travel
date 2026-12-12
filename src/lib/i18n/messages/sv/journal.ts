@@ -85,6 +85,8 @@ const messages = {
   'delete.title': 'Ta bort det här inlägget?',
   'delete.body':
     'Det tas bort för alla som kan läsa dagboken. Det går inte att ångra.',
+  'delete.placeBody':
+    'Det som skrivits om den här platsen, även foton, tas bort för alla. Platsen finns kvar i dagboken. Det går inte att ångra.',
   'delete.confirm': 'Ta bort inlägg',
   'delete.error': 'Inlägget togs inte bort',
   'entry.photos.count': {

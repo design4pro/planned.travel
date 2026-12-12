@@ -80,6 +80,8 @@ const messages = {
   'discard.confirm': '放弃更改',
   'delete.title': '要删除这条记录吗？',
   'delete.body': '所有能阅读这本日记的人都将看不到它。此操作无法撤销。',
+  'delete.placeBody':
+    '关于此地点所写的内容（包括照片）将对所有人删除。地点仍保留在日记中。此操作无法撤销。',
   'delete.confirm': '删除记录',
   'delete.error': '记录未能删除',
   'entry.photos.count': {

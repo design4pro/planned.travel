@@ -99,7 +99,7 @@ function StoryPage() {
   const [composing, setComposing] = React.useState<
     JourneyEntryCard | 'new' | null
   >(null)
-  const [deleting, setDeleting] = React.useState<string | null>(null)
+  const [deleting, setDeleting] = React.useState<JourneyEntryCard | null>(null)
   /** The entries on screen before an import, so what it brought can be told apart. */
   const [beforeImport, setBeforeImport] =
     React.useState<ReadonlySet<string> | null>(null)
@@ -266,7 +266,7 @@ function StoryPage() {
                         entry={entry}
                         data={data}
                         onEdit={() => setComposing(entry)}
-                        onDelete={() => setDeleting(entry.id)}
+                        onDelete={() => setDeleting(entry)}
                       />
                     </li>
                   ))}
@@ -427,8 +427,9 @@ function StoryPage() {
 
       {deleting === null ? null : (
         <EntryDeleteDialog
+          keepsPlace={deleting.keepsPlaceOnDelete}
           onDelete={async () => {
-            await deleteJournalEntryFn({ data: { entryId: deleting } })
+            await deleteJournalEntryFn({ data: { entryId: deleting.id } })
             await router.invalidate()
             // The button that opened the question went with the entry.
             window.setTimeout(() => newEntry.current?.focus(), 0)
@@ -482,6 +483,8 @@ function EntryCard({
   )
   const heading =
     entry.title ??
+    // A place emptied by a delete has no title of its own left (#2148).
+    (isAnchor(entry) ? entry.locationName : null) ??
     (entry.type === 'note'
       ? t('journal.entry.untitled')
       : humaniseToken(entry.type))

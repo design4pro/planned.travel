@@ -87,6 +87,8 @@ const messages = {
   'delete.title': 'Usunąć ten wpis?',
   'delete.body':
     'Zniknie dla wszystkich, którzy mogą czytać ten dziennik. Tego nie można cofnąć.',
+  'delete.placeBody':
+    'To, co napisano o tym miejscu, razem ze zdjęciami, zniknie dla wszystkich. Miejsce zostaje w dzienniku. Tego nie można cofnąć.',
   'delete.confirm': 'Usuń wpis',
   'delete.error': 'Nie udało się usunąć wpisu',
   'entry.photos.count': {

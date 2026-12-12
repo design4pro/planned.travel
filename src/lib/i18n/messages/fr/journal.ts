@@ -87,6 +87,8 @@ const messages = {
   'delete.title': 'Supprimer cette entrée ?',
   'delete.body':
     'Elle sera supprimée pour toutes les personnes qui peuvent lire le journal. Cette action est irréversible.',
+  'delete.placeBody':
+    'Ce qui a été écrit sur ce lieu, photos comprises, sera supprimé pour tout le monde. Le lieu reste dans le journal. Cette action est irréversible.',
   'delete.confirm': 'Supprimer l’entrée',
   'delete.error': 'L’entrée n’a pas été supprimée',
   'entry.photos.count': {

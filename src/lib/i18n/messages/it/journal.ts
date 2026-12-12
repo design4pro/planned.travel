@@ -85,6 +85,8 @@ const messages = {
   'delete.title': 'Eliminare questa voce?',
   'delete.body':
     'Viene rimossa per tutti coloro che possono leggere il diario. L’operazione non si può annullare.',
+  'delete.placeBody':
+    'Ciò che è stato scritto su questo luogo, foto comprese, viene rimosso per tutti. Il luogo resta nel diario. L’operazione non si può annullare.',
   'delete.confirm': 'Elimina voce',
   'delete.error': 'La voce non è stata eliminata',
   'entry.photos.count': {

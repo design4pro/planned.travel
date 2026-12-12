@@ -85,6 +85,8 @@ const messages = {
   'delete.title': '이 기록을 삭제할까요?',
   'delete.body':
     '일지를 읽을 수 있는 모든 사람에게서 삭제됩니다. 되돌릴 수 없습니다.',
+  'delete.placeBody':
+    '이 장소에 대해 작성한 내용은 사진을 포함해 모든 사람에게서 삭제됩니다. 장소는 일지에 남습니다. 되돌릴 수 없습니다.',
   'delete.confirm': '기록 삭제',
   'delete.error': '기록을 삭제하지 못했습니다',
   'entry.photos.count': {

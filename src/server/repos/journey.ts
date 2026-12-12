@@ -27,6 +27,8 @@ import {
   ANCHOR_ENTRY_TYPE,
   anchorDate,
   inAnchorOrder,
+  isAnchor,
+  isPlaceholder,
 } from '#/lib/journal/anchors'
 import {
   canDeleteEntry,
@@ -492,8 +494,36 @@ export async function getJourneyBySlug(
   )
 }
 
-/** An anchor: an entry standing for a place. The one definition of it for every count. */
-const isPlaceEntry = eq(journeyEntries.type, ANCHOR_ENTRY_TYPE)
+/** An anchor: an entry standing for a place. */
+const isAnchorEntry = eq(journeyEntries.type, ANCHOR_ENTRY_TYPE)
+
+/**
+ * `isPlaceholder` (`lib/journal/anchors.ts`) as SQL: what every count calls a place rather than an
+ * entry.
+ */
+function placeholderEntry(scope: TenantScope): SQL<number> {
+  return sql<number>`${allOf(
+    isAnchorEntry,
+    sql`coalesce(${journeyEntries.body}, '') = ''`,
+    isNull(journeyEntries.moodId),
+    isNull(journeyEntries.entryTime),
+    sql`coalesce(${journeyEntries.title}, '') in ('', ${journeyEntries.locationName})`,
+    not(
+      exists(
+        scope.db
+          .select({ present: sql`1` })
+          .from(journeyPhotos)
+          .where(
+            tenantFilter(
+              scope,
+              journeyPhotos,
+              eq(journeyPhotos.entryId, journeyEntries.id),
+            ),
+          ),
+      ),
+    ),
+  )}`
+}
 
 /** Entries per journal, with how many of them are anchors. */
 function tallyEntries(scope: TenantScope, where?: SQL) {
@@ -501,7 +531,7 @@ function tallyEntries(scope: TenantScope, where?: SQL) {
     .select({
       journeyId: journeyEntries.journeyId,
       value: count(),
-      places: sql<number>`coalesce(sum(${isPlaceEntry}), 0)`,
+      places: sql<number>`coalesce(sum(${placeholderEntry(scope)}), 0)`,
     })
     .from(journeyEntries)
     .where(tenantFilter(scope, journeyEntries, where))
@@ -680,8 +710,8 @@ export async function listRecentEntries(
         readableJourneyFilter(scope),
         // An archived journal has left the default lists, and this strip is one.
         ne(journeys.status, 'archived'),
-        // The strip is about writing, and an anchor is a copy.
-        not(isPlaceEntry),
+        // The strip is about writing, and a placeholder is a copy.
+        not(placeholderEntry(scope)),
       ),
     )
     .orderBy(desc(journeyEntries.entryDate), desc(journeyEntries.createdAt))
@@ -1138,6 +1168,32 @@ async function requireChangeableEntry(
   return entry
 }
 
+/** An anchor with what deciding whether it is still a placeholder needs. */
+async function readEntryState(
+  scope: TenantScope,
+  entryId: string,
+): Promise<{
+  readonly entry: JourneyEntry
+  readonly writer: JournalWriter
+  readonly journalOwnerUserId: string
+  readonly placeholder: boolean
+}> {
+  const entry = await requireEntry(scope, entryId)
+  const journey = await requireJourney(scope, entry.journeyId)
+  const [writer, photos] = await Promise.all([
+    writerOf(scope, journey),
+    isAnchor(entry)
+      ? journeyPhotosRepository.count(scope, eq(journeyPhotos.entryId, entryId))
+      : 0,
+  ])
+  return {
+    entry,
+    writer,
+    journalOwnerUserId: journey.ownerUserId,
+    placeholder: isPlaceholder(entry, photos),
+  }
+}
+
 export async function createEntry(
   scope: TenantScope,
   input: CreateEntryInput,
@@ -1169,7 +1225,15 @@ export async function updateEntry(
   input: UpdateEntryInput,
 ): Promise<JourneyEntry> {
   const patch = definedOnly(updateEntryInput.parse(input))
-  const entry = await requireChangeableEntry(scope, entryId, canEditEntry)
+  const { entry, writer, placeholder } = await readEntryState(scope, entryId)
+  if (!canEditEntry(writer, entry.authorUserId, placeholder)) {
+    throw new JourneyWriterError()
+  }
+  // Whoever saves a placeholder becomes its author, which is what lets them add photographs to it.
+  // Guarded in the statement, so two writers filling one place cannot both win.
+  const claiming = placeholder && entry.authorUserId !== scope.ctx.userId
+  const claim = claiming ? { authorUserId: scope.ctx.userId } : {}
+  const stillOpen = claiming ? placeholderEntry(scope) : undefined
   // Moving to another day puts it last there; saving the same day keeps its place.
   const movedTo =
     patch.entryDate === entry.entryDate ? undefined : patch.entryDate
@@ -1197,8 +1261,9 @@ export async function updateEntry(
         sql`${journeyEntries.sourceTripId} is ${entry.sourceTripId}`,
         sql`${journeyEntries.sourcePlaceId} is ${entry.sourcePlaceId}`,
         sql`${journeyEntries.checkInId} is ${entry.checkInId}`,
+        stillOpen,
       ),
-      values,
+      { ...values, ...claim },
     )
     if (!updated) {
       throw new RepositoryError(
@@ -1207,6 +1272,15 @@ export async function updateEntry(
       )
     }
     return updated
+  }
+  if (claiming) {
+    const [claimed] = await journeyEntriesRepository.updateWhere(
+      scope,
+      allOf(eq(journeyEntries.id, entryId), stillOpen),
+      { ...values, ...claim },
+    )
+    if (!claimed) throw new JourneyWriterError()
+    return claimed
   }
   return journeyEntriesRepository.requireUpdate(scope, entryId, values)
 }
@@ -1224,14 +1298,45 @@ async function photoKeys(
   )
 }
 
-/** Returns the storage keys its photographs named, so the caller can remove the objects. */
+/**
+ * Deletes an entry. A written anchor is emptied instead and goes back to being a placeholder of the
+ * journal owner's (#2148); deleting the placeholder removes it.
+ *
+ * Returns the storage keys its photographs named, so the caller can remove the objects.
+ */
 export async function deleteEntry(
   scope: TenantScope,
   entryId: string,
 ): Promise<Array<string>> {
-  await requireChangeableEntry(scope, entryId, canDeleteEntry)
+  const { entry, writer, journalOwnerUserId, placeholder } =
+    await readEntryState(scope, entryId)
+  if (!canDeleteEntry(writer, entry.authorUserId, placeholder)) {
+    throw new JourneyWriterError()
+  }
   const keys = await photoKeys(scope, eq(journeyPhotos.entryId, entryId))
-  await journeyEntriesRepository.requireRemove(scope, entryId)
+  if (!isAnchor(entry) || placeholder) {
+    await journeyEntriesRepository.requireRemove(scope, entryId)
+    return keys
+  }
+  await runBatch(scope, [
+    scope.db
+      .delete(journeyPhotos)
+      .where(
+        tenantFilter(scope, journeyPhotos, eq(journeyPhotos.entryId, entryId)),
+      ),
+    scope.db
+      .update(journeyEntries)
+      .set({
+        authorUserId: journalOwnerUserId,
+        entryTime: null,
+        title: null,
+        body: null,
+        moodId: null,
+      })
+      .where(
+        tenantFilter(scope, journeyEntries, eq(journeyEntries.id, entryId)),
+      ),
+  ])
   return keys
 }
 
@@ -1688,7 +1793,7 @@ export async function listJourneyTrips(
   const sources = await scope.db
     .select({
       tripId: journeyEntries.sourceTripId,
-      anchors: sql<number>`coalesce(sum(${isPlaceEntry}), 0)`,
+      anchors: sql<number>`coalesce(sum(${isAnchorEntry}), 0)`,
     })
     .from(journeyEntries)
     .where(

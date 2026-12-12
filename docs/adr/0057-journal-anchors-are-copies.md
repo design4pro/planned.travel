@@ -25,3 +25,10 @@ This is a reader rule beyond ADR 0007, 0020 and 0034.
 - Publishing a journal re-checks the audience rule: a token would make the anchors public.
 - A journal delete now cascades entries other members wrote, so its confirmation says so.
 - A change that stores objects for a journal purges them in the same operation as the delete.
+
+## Writing on an anchor (#2148)
+
+Whether an anchor has been written on is read from what it holds, not stored: `type = 'place'` stays
+on it for life, so a delete can empty it even after the source place is gone, and no migration or
+second marker can drift from the content. The predicate lives in `lib/journal/anchors.ts` and, for
+counts and for the guarded claim, as SQL in the journal repository; the two must change together.

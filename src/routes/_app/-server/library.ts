@@ -8,7 +8,7 @@ import {
   canManageJourney,
   canWriteJournal,
 } from '#/lib/journal/policy'
-import { isAnchor } from '#/lib/journal/anchors'
+import { isAnchor, isPlaceholder } from '#/lib/journal/anchors'
 import { hasVisibleCharacter } from '#/lib/workspace-name'
 import { createServerFn } from '@tanstack/react-start'
 import { plainText } from '#/lib/markdown/plain-text'
@@ -642,6 +642,8 @@ export interface JourneyEntryCard {
   readonly authorUserId: string
   readonly canEdit: boolean
   readonly canDelete: boolean
+  /** A written anchor: deleting it empties it and the place stays (#2148). */
+  readonly keepsPlaceOnDelete: boolean
   readonly mood: {
     readonly id: string
     readonly key: string
@@ -699,9 +701,11 @@ export const loadJourneyStory = createServerFn({ method: 'GET' })
       ),
       listJourneyTrips(scope, data.journeyId),
     ])
-    const anchorCount = story.entries.filter(({ entry }) =>
-      isAnchor(entry),
-    ).length
+    const placeholders = new Set(
+      story.entries
+        .filter(({ entry, photos }) => isPlaceholder(entry, photos.length))
+        .map(({ entry }) => entry.id),
+    )
 
     const photoCount = story.entries.reduce(
       (total, entry) => total + entry.photos.length,
@@ -732,8 +736,8 @@ export const loadJourneyStory = createServerFn({ method: 'GET' })
         coverGradient: story.journey.coverGradient,
         startedOn: story.journey.startedOn,
         endedOn: story.journey.endedOn,
-        entryCount: story.entries.length - anchorCount,
-        placeCount: anchorCount,
+        entryCount: story.entries.length - placeholders.size,
+        placeCount: placeholders.size,
         photoCount,
         updatedAt: isoOfRequired(story.journey.updatedAt),
         canManage: canManageJourney(story.journey, scope.ctx.userId),
@@ -750,8 +754,17 @@ export const loadJourneyStory = createServerFn({ method: 'GET' })
         temperatureCelsius: entry.temperatureCelsius,
         tags: entry.tags ?? [],
         authorUserId: entry.authorUserId,
-        canEdit: canEditEntry(writer, entry.authorUserId),
-        canDelete: canDeleteEntry(writer, entry.authorUserId),
+        canEdit: canEditEntry(
+          writer,
+          entry.authorUserId,
+          placeholders.has(entry.id),
+        ),
+        canDelete: canDeleteEntry(
+          writer,
+          entry.authorUserId,
+          placeholders.has(entry.id),
+        ),
+        keepsPlaceOnDelete: isAnchor(entry) && !placeholders.has(entry.id),
         mood:
           mood === null
             ? null

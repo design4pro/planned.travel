@@ -84,6 +84,8 @@ const messages = {
   'delete.title': 'Hapus entri ini?',
   'delete.body':
     'Entri dihapus untuk semua orang yang bisa membaca jurnal. Tindakan ini tidak bisa dibatalkan.',
+  'delete.placeBody':
+    'Yang ditulis tentang tempat ini, termasuk foto, dihapus untuk semua orang. Tempatnya tetap ada di jurnal. Tindakan ini tidak bisa dibatalkan.',
   'delete.confirm': 'Hapus entri',
   'delete.error': 'Entri tidak terhapus',
   'entry.photos.count': {

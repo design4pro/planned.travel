@@ -10,6 +10,7 @@ import {
   Quote,
 } from 'lucide-react'
 
+import { ANCHOR_ENTRY_TYPE } from '#/lib/journal/anchors'
 import { useLocale, useTranslate } from '#/lib/i18n'
 import {
   JourneyShelf,
@@ -312,7 +313,10 @@ function LatestEntries({ recent }: { recent: JournalOverview['recent'] }) {
         <ul>
           {recent.map((entry) => {
             const Glyph = ENTRY_ICON[entry.type] ?? BookOpen
-            const heading = entry.title ?? `${humaniseToken(entry.type)} entry`
+            const heading =
+              entry.title ??
+              (entry.type === ANCHOR_ENTRY_TYPE ? entry.locationName : null) ??
+              `${humaniseToken(entry.type)} entry`
 
             return (
               <li

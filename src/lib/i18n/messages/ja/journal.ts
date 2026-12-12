@@ -84,6 +84,8 @@ const messages = {
   'delete.title': 'この記録を削除しますか？',
   'delete.body':
     '日記を読めるすべての人から削除されます。元に戻すことはできません。',
+  'delete.placeBody':
+    'この場所について書かれた内容は、写真も含めてすべての人から削除されます。場所は日記に残ります。元に戻すことはできません。',
   'delete.confirm': '記録を削除',
   'delete.error': '記録を削除できませんでした',
   'entry.photos.count': {
