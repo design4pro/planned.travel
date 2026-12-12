@@ -138,7 +138,8 @@ in an ADR:
   Reverse lookup for MAP-01, type-ahead and share-link resolution for MAP-02, address completion for
   MAP-03. The ADR carries the argument; this file carries only what follows from it, which is three
   stages that build and three constraints they inherit.
-- **Gate B — routing. STILL OPEN.** Segment times and day travel totals for MAP-08, road-following
+- **Gate B — routing. CLOSED by `docs/adr/0019-here-for-road-routing.md`** (the text below records it
+  as it stood). Segment times and day travel totals for MAP-08, road-following
   lines for MAP-09. `11-S3` recorded Gate B as an adjacent decision taken with Gate A or immediately
   after it; it was not. ADR 0013 says so explicitly and declines to take it, because a route is
   consumed rather than stored and the retention term that decided Gate A does not obviously bite on
@@ -594,7 +595,10 @@ One thing the closure does **not** hand out: a licence to call the provider from
 #281 minted the one server-side proxy, `src/server/geo/`, and `02-S4`, `02-S11`, `02-S13` and
 `03-reservations-and-transport.md`'s `03-S7` call it.
 
-#### Gate B — routing. OPEN.
+#### Gate B — routing. CLOSED by ADR 0019.
+
+HERE Routing v8, behind a server-side proxy (#662). The routed allowance is 0 on every plan until
+the maintainer agrees the figures and the spend. The paragraph below records the question as it stood.
 
 **No provider chosen, no budget agreed.** Owner: `11-S3`, which recorded routing as an adjacent
 decision to Gate A, "taken with it or immediately after it". It was not taken with it, and ADR 0013
@@ -1418,9 +1422,9 @@ response is discarded.
   catalogue metric — `src/server/db/types.ts:43` (free 150), `:50` (starter 1,500), `:57` (pro
   20,000) and `:64` (unlimited). It is deliberately absent from `CATALOGUE_METRICS`, so nothing here
   restates a tier number.
-- Call site: `assertQuota(scope, 'places', await placesRepository.count(scope))` at
-  `src/server/repos/places.ts:269`, inside `createPlace`, **before** the insert. This stage adds no
-  second call site and introduces no path that reaches the table without passing it — which is the
+- Call site: `assertSavedPlaceQuota(scope, 1)` (`src/server/repos/saved-places.ts`, which counts
+  places in trips and in collections together) inside `createPlace`, **before** the insert. This
+  stage adds no second call site and introduces no path that reaches the table without passing it — which is the
   entire reason the drop reuses `createPlanPlaceFn` instead of getting its own server function.
 - No R2 object is written, so the object-first ordering does not apply.
 
@@ -1887,7 +1891,7 @@ wrong.**
   `:64` — and resolved through `resolveLimits()` in `src/server/billing/limits.ts` like every other
   ceiling. No metric is added, so no case is needed in
   `src/server/billing/__tests__/limits.test.ts` and no foundations stage is required.
-- Call site: `assertQuota(scope, 'places', currentCount + drafts.length - 1)` inside the new
+- Call site: `assertSavedPlaceQuota(scope, drafts.length)` inside the new
   `createPlaces` in `src/server/repos/places.ts`, **before** `runBatch`, so the whole import is
   refused as a unit rather than truncated. The existing per-row call at `src/server/repos/places.ts:269`
   inside `createPlace` is untouched and stays the single-create path.
@@ -2802,7 +2806,7 @@ The six items of `docs/SPEC.md` §7 apply unchanged.
 
 ### Blockers
 
-- **Gate B — routing.** No routed segment time, no road distance, and therefore no claim that any
+- **Gate B — routing. Closed by ADR 0019; the routed half is #662.** No routed segment time, no road distance, and therefore no claim that any
   number on this screen is a travel time. Recorded in `02-S1`, owned by
   `docs/plans/11-boundaries-and-blockers.md` (`11-S3`). Disposition: **defer**. The stage ships
   great-circle distance, which is arithmetic and needs nobody's permission, and the pill is shaped so
@@ -3599,7 +3603,7 @@ stage: it owns no contended file, so an edit to `plan-screen.tsx`, `plan-model.t
 
 ### Blockers
 
-- **Gate B — routing.** No road-following geometry; every leg is an arc, and nothing claims
+- **Gate B — routing. Closed by ADR 0019; the routed half is #662.** No road-following geometry; every leg is an arc, and nothing claims
   otherwise. Recorded in `02-S1`, owned by `docs/plans/11-boundaries-and-blockers.md` (`11-S3`).
   Disposition: **defer**. No provider is named and no client is written for one.
 - **BKG-06, `docs/plans/03-reservations-and-transport.md`, wave 1 — the transport record.** Its rows

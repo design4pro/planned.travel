@@ -4,12 +4,20 @@ PRs #1868 and #1939 retain compatible dependency updates while deferring upgrade
 that need application migrations. PR #1939 reproduced the Start request-context
 export and route-typing failures, and Better Auth 1.7.22 again failed account
 authority during real account creation. The coordinated sets below remain pinned.
+
+The table is a historical record, not a live inventory: its versions are the ones
+retained when #1868 (baseline) and later PRs (#1939, #2011) settled these sets, and
+they are kept as evidence for the findings beside them. Versions can move without
+this table being rewritten (Vite 8.2.1 in the #1868 baseline became 8.2.4 in #1939).
+For what is installed today, read `package.json` and `pnpm-lock.yaml`; this document
+deliberately keeps no second copy of the current versions.
+
 `package.json` pins the selected versions exactly; `pnpm-lock.yaml` records the
 resolved graph, including refreshed compatible transitive dependencies. Install with
 `pnpm install --frozen-lockfile`; regenerating the lockfile from scratch is not a
 compatibility proof.
 
-| Set                        | Retained versions                                                                                                | Regression evidence required before upgrading                                                                                                                                                                                                                                                                                                                                                                                            |
+| Set                        | Versions when retained                                                                                           | Regression evidence required before upgrading                                                                                                                                                                                                                                                                                                                                                                                            |
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TanStack routing and Start | React Start 1.168.60, React Router 1.170.41, Router Devtools 1.167.1, Router CLI 1.167.31                        | Typecheck, framework request-context tests, generated routes and production build. Start 1.169.5 removed the consumed `requestHandler` export. Router 1.170.41 types route errors as `unknown`.                                                                                                                                                                                                                                          |
 | Authentication             | Better Auth 1.7.7                                                                                                | Real sign-up, sessions, passkeys, account authority and tenant isolation tests. 1.7.18 failed account creation and changed the upstream access dictionary from the documented 27 statements to 28. Preserve fail-closed authority; an auth migration needs its own security review. Since 1.7.3 the library no longer writes `account.issuer`; `src/server/auth/account-issuer.ts` does, and a new sign-in provider must be added there. |

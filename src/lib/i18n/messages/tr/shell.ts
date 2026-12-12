@@ -195,6 +195,12 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Valiz listesine ve rezervasyonlara bakma vakti.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} {days} gün sonra silinecek',
+    other: '{tripTitle} {days} gün sonra silinecek',
+  },
+  'notification.trip.deletion_due.body':
+    'Bir yıldır arşivde. Saklamak için geri yükleyin.',
   'notification.trip.copied.title': '{tripTitle} hazır',
   'notification.trip.copied.body': {
     one: '{days} gün geldi',
@@ -223,6 +229,10 @@ const messages = {
   'notification.expense.settled.body': '{tripTitle} gezisindeki bakiye ödendi.',
   'notification.list.assigned.title': '{actorName} size bir madde atadı',
   'notification.list.assigned.body': '{tripTitle} gezisinde {title}.',
+  'notification.list.category_assigned.title':
+    '{actorName} sizden {categoryName} grubunu hazırlamanızı istedi',
+  'notification.list.category_assigned.body':
+    '{tripTitle} için {listName} listesinde.',
   'notification.collab.message.title':
     '{actorName}, {tripTitle} gezisine yazdı',
   'notification.collab.message.body': '“{preview}”',
@@ -582,6 +592,16 @@ const messages = {
   'newTrip.peopleContinue': 'Devam',
   'newTrip.peopleRetry': 'Tekrar dene',
   'newTrip.coverRetryOnly': 'Kapağı tekrar dene',
+  'newTrip.peopleOpen': 'Kişiler’i aç',
+  'newTrip.createdBodyPeople':
+    'Kimlerin eklendiğini Kişiler ekranından kontrol edin.',
+  'newTrip.peopleAdding': 'Kişiler ekleniyor · {done}/{total}',
+  'newTrip.peopleAddingOne': 'Kişiler ekleniyor',
+  'newTrip.peopleAddingStarted': {
+    one: '{count} kişi ekleniyor',
+    other: '{count} kişi ekleniyor',
+  },
+  'newTrip.peopleAddingDone': 'Kişileri ekleme tamamlandı',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': '{title} için işlemler',

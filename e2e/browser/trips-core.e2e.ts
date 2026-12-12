@@ -2095,9 +2095,79 @@ test.describe('01-S8c — Initial members on trip creation', () => {
   }
 
   /**
+   * The dialog is centred, so any change of height when the roster arrives moves its top edge. The
+   * read is held so the loading state can be measured. The long name is written into a chosen tag
+   * because no seeded colleague has one; the claim is the field's CSS, which jsdom cannot make.
+   * Nothing is saved.
+   */
+  test('the dialog does not move when the people arrive, and a long name stays inside the field', async ({
+    page,
+  }) => {
+    let release = (): void => {}
+    const held = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    await page.route(
+      (url) => callsServerFn(url, 'loadWorkspaceRoster'),
+      async (route) => {
+        await held
+        await route.continue()
+      },
+    )
+    await visit(page, TRIPS, 'light')
+    const create = page
+      .getByRole('button', { name: 'New trip' })
+      .filter({ visible: true })
+      .first()
+    test.skip(
+      !(await create.isEnabled()),
+      'the plan has no room for another trip',
+    )
+    await create.click()
+
+    const dialog = page.getByRole('dialog')
+    const loading = dialog.getByRole('status', {
+      name: 'Loading the people in your workspace',
+    })
+    await expect(loading).toBeVisible()
+    // Past the entrance animation, which moves the dialog on its own.
+    await dialog.evaluate((node) =>
+      Promise.all(
+        node
+          .getAnimations()
+          .map((animation) => animation.finished.catch(() => undefined)),
+      ),
+    )
+    const before = await dialog.boundingBox()
+
+    release()
+    const picker = dialog.getByRole('button', { name: 'People', exact: true })
+    await expect(picker).toBeVisible()
+    const after = await dialog.boundingBox()
+
+    expect(Math.abs((after?.y ?? 0) - (before?.y ?? 0))).toBeLessThan(1)
+    expect(Math.abs((after?.height ?? 0) - (before?.height ?? 0))).toBeLessThan(
+      1,
+    )
+
+    await picker.click()
+    await page.getByRole('option').first().click()
+    await page.keyboard.press('Escape')
+    const overflow = await dialog.locator('li span[title]').evaluate((tag) => {
+      tag.textContent = 'W'.repeat(200)
+      const field = tag.closest('ul')?.parentElement
+      return field ? field.scrollWidth - field.clientWidth : null
+    })
+    expect(overflow).toBe(0)
+  })
+
+  /**
    * Creates a trip with two of the workspace's people - the first as an editor, the second as a
    * viewer - and reads both back on the trip's People screen. This one saves, because the claim is
    * the write; the trip is deleted at the end.
+   *
+   * Precondition: the demo workspace seeds at least two colleagues. With fewer the test skips and
+   * says how many it found.
    */
   test(
     'a trip created with an editor and a viewer lists both on its People screen',
@@ -2122,11 +2192,25 @@ test.describe('01-S8c — Initial members on trip creation', () => {
       await dialog.getByLabel(/Trip name/).fill(title)
 
       const picker = dialog.getByRole('button', { name: 'People', exact: true })
-      await picker.click()
+      // A workspace with nobody else has a line of text where the picker would be.
+      const nobodyElse = dialog.getByText(
+        'You are the only person in this workspace so far.',
+      )
+      await expect(picker.or(nobodyElse)).toBeVisible()
       const options = page.getByRole('option')
-      await expect(options.nth(1)).toBeVisible()
-      const editor = (await options.nth(0).innerText()).split('\n')[0]
-      const viewer = (await options.nth(1).innerText()).split('\n')[0]
+      let colleagues = 0
+      if (await picker.isVisible()) {
+        await picker.click()
+        await expect(options.first()).toBeVisible()
+        colleagues = await options.count()
+      }
+      test.skip(
+        colleagues < 2,
+        `the workspace has fewer than two colleagues (found ${colleagues})`,
+      )
+      const label = '[data-part="option-label"]'
+      const editor = await options.nth(0).locator(label).innerText()
+      const viewer = await options.nth(1).locator(label).innerText()
       await options.nth(0).click()
       await options.nth(1).click()
       await page.keyboard.press('Escape')

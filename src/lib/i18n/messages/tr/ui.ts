@@ -77,6 +77,8 @@ const messages = {
   'combobox.search': 'Ara',
   'combobox.empty': 'Eşleşme yok',
   'combobox.clear': 'Seçimi temizle',
+  'combobox.remove': '{label} öğesini kaldır',
+  'combobox.removed': '{label} kaldırıldı',
 
   /* --------------------------------------------------------- date picker */
   'datePicker.placeholder': 'Tarih belirleyin',

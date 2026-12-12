@@ -871,8 +871,18 @@ export async function appendWorkspaceDeletionAudit(
       before: { plan, subscriptionStatus, trips, fileRows },
       after: {
         r2ObjectsDeleted: r2ObjectsDeleted ?? 0,
-        initiator: deletion.initiator,
+        initiator:
+          deletion.requestRef == null ? deletion.initiator : 'operator',
         deletionId: deletion.id,
+        // A console deletion: ids, a date, a reference and counts. Never a name or an address.
+        ...(deletion.requestRef == null
+          ? {}
+          : {
+              organizationId: deletion.organizationId,
+              workspaceCreatedAt: deletion.snapshot.workspaceCreatedAt,
+              requestRef: deletion.requestRef,
+              objects: deletion.snapshot.objects,
+            }),
       },
     },
   }).row

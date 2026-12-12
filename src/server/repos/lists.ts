@@ -17,8 +17,10 @@ import {
   count,
   desc,
   eq,
+  inArray,
   isNotNull,
   isNull,
+  lte,
   ne,
   sql,
   sum,
@@ -47,8 +49,8 @@ import {
 } from '#/server/db/schema'
 import { allOf, createTenantRepository, tenantFilter } from './base'
 import { boundParametersPerRow, chunkFor, runBatch } from './batch'
-import { NotFoundError, RepositoryError } from './context'
-import { registerTripCopier, requireTrip } from './trips'
+import { ForbiddenError, NotFoundError, RepositoryError } from './context'
+import { listTripMembers, registerTripCopier, requireTrip } from './trips'
 import {
   colourSchema,
   dateSchema,
@@ -149,6 +151,31 @@ export const updateListItemInput = z.object({
 })
 export type UpdateListItemInput = z.infer<typeof updateListItemInput>
 
+/** The most templates one workspace keeps. A repository ceiling, not a plan quota: no metric behind it. */
+export const MAX_TEMPLATES_PER_WORKSPACE = 100
+
+/** The most items one template holds. */
+export const MAX_TEMPLATE_ITEMS = 500
+
+/**
+ * Thrown when a save would pass {@link MAX_TEMPLATES_PER_WORKSPACE} or {@link MAX_TEMPLATE_ITEMS}.
+ * Read-then-write, so simultaneous saves can overshoot the template count by their number, as
+ * `TripGuestLimitError` does. Deliberately not a `QuotaExceededError`: no usage metric stands behind it.
+ */
+export class TemplateLimitError extends RepositoryError {
+  constructor(
+    readonly limit: 'templates' | 'items',
+    readonly max: number,
+  ) {
+    super(
+      limit === 'templates'
+        ? `A workspace keeps at most ${max} templates.`
+        : `A template holds at most ${max} items.`,
+      'TEMPLATE_LIMIT',
+    )
+  }
+}
+
 export const createTemplateInput = z.object({
   name: titleSchema,
   description: longTextSchema.nullish(),
@@ -164,7 +191,7 @@ export const createTemplateInput = z.object({
         sortOrder: sortOrderSchema.optional(),
       }),
     )
-    .max(500)
+    .max(MAX_TEMPLATE_ITEMS)
     .optional(),
 })
 export type CreateTemplateInput = z.infer<typeof createTemplateInput>
@@ -527,6 +554,111 @@ export async function createListCategory(
   })
 }
 
+export interface StarterGroupInput {
+  readonly name: string
+  readonly items: ReadonlyArray<{
+    readonly name: string
+    readonly quantity: number
+  }>
+}
+
+/**
+ * Seeds an empty packing list with groups and the rows on them, in one batch. Refuses a list that is
+ * not a packing list and a list that already has a group or an item, and counts both ceilings before
+ * it writes. Two overlapping calls can both pass the emptiness check: the group insert ignores a name
+ * that is already taken, so the loser's rows then point at ids that were never written and its whole
+ * batch rolls back on the foreign key, leaving the winner's set alone.
+ */
+export async function seedStarterCategories(
+  scope: TenantScope,
+  tripId: string,
+  listId: string,
+  groups: ReadonlyArray<StarterGroupInput>,
+): Promise<{ readonly categories: number; readonly items: number }> {
+  const list = await requireTripList(scope, tripId, listId)
+  if (list.kind !== 'packing') {
+    throw new RepositoryError(
+      'The starter set is for packing lists only',
+      'INVALID',
+    )
+  }
+  const names = groups.map((group) => group.name.trim())
+  if (
+    names.some((name) => name.length === 0 || name.length > GROUP_NAME_MAX) ||
+    new Set(names.map(foldGroupName)).size !== names.length
+  ) {
+    throw new RepositoryError(
+      `Group names must be distinct and 1 to ${GROUP_NAME_MAX} characters`,
+      'INVALID',
+    )
+  }
+  const total = groups.reduce((sum, group) => sum + group.items.length, 0)
+  if (groups.length > MAX_CATEGORIES_PER_LIST) {
+    throw groupLimit()
+  }
+  if (total > MAX_ITEMS_PER_LIST) {
+    throw itemLimit()
+  }
+  const heldGroups = await packingCategoriesRepository.count(
+    scope,
+    eq(packingCategories.listId, listId),
+  )
+  const heldItems = await packingItemsRepository.count(
+    scope,
+    eq(packingItems.listId, listId),
+  )
+  if (heldGroups > 0 || heldItems > 0) {
+    throw new RepositoryError('The list is not empty', 'INVALID')
+  }
+
+  const organizationId = scope.ctx.organizationId
+  const categoryRows = groups.map((group, index) => ({
+    id: newId(),
+    organizationId,
+    tripId,
+    listId,
+    name: names[index] ?? group.name,
+    sortOrder: index,
+  }))
+  let rank = 0
+  const itemRows = groups.flatMap((group, index) =>
+    group.items.map((item) => ({
+      organizationId,
+      tripId,
+      listId,
+      name: titleSchema.parse(item.name),
+      quantity: z.number().int().min(1).max(10_000).parse(item.quantity),
+      categoryId: categoryRows[index]?.id ?? null,
+      category: categoryRows[index]?.name ?? null,
+      sortOrder: rank++,
+    })),
+  )
+
+  const statements: Array<BatchStatement> = []
+  const categorySize = chunkFor(boundParametersPerRow(packingCategories))
+  for (let start = 0; start < categoryRows.length; start += categorySize) {
+    statements.push(
+      scope.db
+        .insert(packingCategories)
+        .values(categoryRows.slice(start, start + categorySize))
+        .onConflictDoNothing({
+          target: [packingCategories.listId, packingCategories.name],
+        }),
+    )
+  }
+  const itemSize = chunkFor(boundParametersPerRow(packingItems))
+  for (let start = 0; start < itemRows.length; start += itemSize) {
+    statements.push(
+      scope.db
+        .insert(packingItems)
+        .values(itemRows.slice(start, start + itemSize)),
+    )
+  }
+  await runBatch(scope, statements)
+
+  return { categories: categoryRows.length, items: itemRows.length }
+}
+
 /** Resolves a group under the authorised trip (I2); the group must belong to that trip's list. */
 async function requireCategoryForTrip(
   scope: TenantScope,
@@ -606,6 +738,129 @@ export async function renameListCategory(
       ),
   ])
   return { ...category, name: trimmed }
+}
+
+/** The most people one group can be for. */
+export const CATEGORY_ASSIGNEES_MAX = 50
+
+/** One sentence for every refused id: it never says whether the id exists in the workspace. */
+const ASSIGNEE_REFUSAL = 'Choose people who are on this trip'
+
+/**
+ * Says who a group is for: the stored people are replaced in one batch and the ids that were
+ * **added** come back, so the caller notifies exactly those and no diff is re-derived at the call
+ * site. The group is tied to the authorised trip before the membership is read; an empty
+ * membership is "not your trip"; any id that is not a member of that trip rejects the whole call
+ * (a silently dropped person is indistinguishable from a saved one). Ids are de-duplicated and
+ * capped at {@link CATEGORY_ASSIGNEES_MAX}. Guests are not assignable here.
+ */
+export async function setCategoryAssignees(
+  scope: TenantScope,
+  tripId: string,
+  categoryId: string,
+  userIds: ReadonlyArray<string>,
+): Promise<Array<string>> {
+  await requireCategoryForTrip(scope, tripId, categoryId)
+  const wanted = [...new Set(userIds.map((id) => idSchema.parse(id)))]
+  const members = new Set(
+    (await listTripMembers(scope, tripId)).map((row) => row.userId),
+  )
+  if (members.size === 0) {
+    throw new NotFoundError('list category', categoryId)
+  }
+  if (
+    wanted.length > CATEGORY_ASSIGNEES_MAX ||
+    wanted.some((id) => !members.has(id))
+  ) {
+    throw new RepositoryError(ASSIGNEE_REFUSAL, 'INVALID')
+  }
+
+  const current = await scope.db
+    .select({ userId: packingCategoryMembers.userId })
+    .from(packingCategoryMembers)
+    .where(
+      tenantFilter(
+        scope,
+        packingCategoryMembers,
+        eq(packingCategoryMembers.categoryId, categoryId),
+      ),
+    )
+  const before = new Set(current.map((row) => row.userId))
+  const added = wanted.filter((id) => !before.has(id))
+
+  const statements: Array<BatchStatement> = [
+    scope.db
+      .delete(packingCategoryMembers)
+      .where(
+        tenantFilter(
+          scope,
+          packingCategoryMembers,
+          eq(packingCategoryMembers.categoryId, categoryId),
+        ),
+      ),
+  ]
+  if (wanted.length > 0) {
+    statements.push(
+      scope.db.insert(packingCategoryMembers).values(
+        wanted.map((userId) => ({
+          organizationId: scope.ctx.organizationId,
+          categoryId,
+          userId,
+        })),
+      ),
+    )
+  }
+  await runBatch(scope, statements)
+  return added
+}
+
+/**
+ * The people each group of a trip is for, by group id. Only people who are still on the trip are
+ * shown: a stale row of someone who left is harmless and comes back if they rejoin, until the
+ * group's people are next saved.
+ */
+export async function listCategoryAssignees(
+  scope: TenantScope,
+  tripId: string,
+): Promise<Map<string, Array<string>>> {
+  const groups = await listTripCategories(scope, tripId)
+  const result = new Map<string, Array<string>>()
+  if (groups.length === 0) {
+    return result
+  }
+  const members = new Set(
+    (await listTripMembers(scope, tripId)).map((row) => row.userId),
+  )
+  const rows = await scope.db
+    .select({
+      categoryId: packingCategoryMembers.categoryId,
+      userId: packingCategoryMembers.userId,
+    })
+    .from(packingCategoryMembers)
+    .where(
+      tenantFilter(
+        scope,
+        packingCategoryMembers,
+        inArray(
+          packingCategoryMembers.categoryId,
+          groups.map((group) => group.id),
+        ),
+      ),
+    )
+    .orderBy(
+      asc(packingCategoryMembers.createdAt),
+      asc(packingCategoryMembers.id),
+    )
+  for (const row of rows) {
+    // A person whose account is gone keeps no user id; there is nobody to show.
+    if (row.userId !== null && members.has(row.userId)) {
+      result.set(row.categoryId, [
+        ...(result.get(row.categoryId) ?? []),
+        row.userId,
+      ])
+    }
+  }
+  return result
 }
 
 /**
@@ -850,6 +1105,67 @@ export async function listTemplates(
   })
 }
 
+/** How many item names the template library shows under each template. */
+export const TEMPLATE_SAMPLE_SIZE = 4
+
+export interface TemplateSummary {
+  readonly template: PackingTemplate
+  readonly itemCount: number
+  /** The first {@link TEMPLATE_SAMPLE_SIZE} item names, in the order the template lists them. */
+  readonly sample: ReadonlyArray<string>
+}
+
+/**
+ * What the template library shows: every template by name, with its item count and first few
+ * items. Two statements however many templates there are; the database ranks the items and sends
+ * back only the sample rows, each carrying its template's total.
+ */
+export async function listTemplateSummaries(
+  scope: TenantScope,
+): Promise<Array<TemplateSummary>> {
+  const ranked = scope.db
+    .select({
+      templateId: packingTemplateItems.templateId,
+      name: packingTemplateItems.name,
+      position:
+        sql<number>`row_number() over (partition by ${packingTemplateItems.templateId} order by ${packingTemplateItems.sortOrder}, ${packingTemplateItems.id})`.as(
+          'position',
+        ),
+      total:
+        sql<number>`count(*) over (partition by ${packingTemplateItems.templateId})`.as(
+          'total',
+        ),
+    })
+    .from(packingTemplateItems)
+    .where(tenantFilter(scope, packingTemplateItems))
+    .as('ranked')
+
+  const [templates, rows] = await Promise.all([
+    listTemplates(scope),
+    scope.db
+      .select()
+      .from(ranked)
+      .where(lte(ranked.position, TEMPLATE_SAMPLE_SIZE))
+      .orderBy(asc(ranked.templateId), asc(ranked.position)),
+  ])
+
+  const byTemplate = new Map<string, { total: number; sample: Array<string> }>()
+  for (const row of rows) {
+    const entry = byTemplate.get(row.templateId)
+    if (entry) {
+      entry.sample.push(row.name)
+    } else {
+      byTemplate.set(row.templateId, { total: row.total, sample: [row.name] })
+    }
+  }
+
+  return templates.map((template) => ({
+    template,
+    itemCount: byTemplate.get(template.id)?.total ?? 0,
+    sample: byTemplate.get(template.id)?.sample ?? [],
+  }))
+}
+
 export async function listTemplateItems(
   scope: TenantScope,
   templateId: string,
@@ -872,18 +1188,55 @@ export async function createTemplate(
   scope: TenantScope,
   input: CreateTemplateInput,
 ): Promise<PackingTemplate> {
+  return writeTemplate(scope, input, null)
+}
+
+/**
+ * The one writer behind {@link createTemplate} and {@link replaceTemplate}. With `replacedId` the
+ * old template's delete is the first statement of the same batch, so the count does not change and
+ * a failing statement rolls the delete back with the rest; the item cascade removes the old items.
+ * The delete is scoped to the workspace like every raw statement here.
+ */
+async function writeTemplate(
+  scope: TenantScope,
+  input: CreateTemplateInput,
+  replacedId: string | null,
+): Promise<PackingTemplate> {
+  if ((input.items?.length ?? 0) > MAX_TEMPLATE_ITEMS) {
+    throw new TemplateLimitError('items', MAX_TEMPLATE_ITEMS)
+  }
   const { items, ...values } = createTemplateInput.parse(input)
+  if (
+    replacedId === null &&
+    (await packingTemplatesRepository.count(scope)) >=
+      MAX_TEMPLATES_PER_WORKSPACE
+  ) {
+    throw new TemplateLimitError('templates', MAX_TEMPLATES_PER_WORKSPACE)
+  }
   const organizationId = scope.ctx.organizationId
   const templateId = newId()
 
-  const statements: Array<BatchStatement> = [
+  const statements: Array<BatchStatement> = []
+  if (replacedId !== null) {
+    statements.push(
+      scope.db
+        .delete(packingTemplates)
+        .where(
+          and(
+            eq(packingTemplates.id, replacedId),
+            eq(packingTemplates.organizationId, organizationId),
+          ),
+        ),
+    )
+  }
+  statements.push(
     scope.db.insert(packingTemplates).values({
       ...values,
       id: templateId,
       organizationId,
       createdBy: scope.ctx.userId,
     }),
-  ]
+  )
   const rows = (items ?? []).map((item, index) => ({
     ...item,
     templateId,
@@ -903,11 +1256,71 @@ export async function createTemplate(
   return packingTemplatesRepository.requireById(scope, templateId)
 }
 
+/**
+ * Removes a template and, by cascade, its items. The author rule lives here rather than in a handler
+ * so it holds for the next caller: a plain member removes only what they saved, while an `owner` or
+ * `admin` removes any, including a template whose author has left (`created_by` is a plain user id).
+ * A foreign workspace's id is `NotFoundError`.
+ */
 export async function deleteTemplate(
   scope: TenantScope,
   templateId: string,
 ): Promise<void> {
+  await requireTemplateAuthority(scope, templateId)
   await packingTemplatesRepository.requireRemove(scope, templateId)
+}
+
+/** The longest name a rename accepts: the ceiling Save holds names to. */
+const renamedTemplateName = titleSchema.pipe(z.string().max(120))
+
+/**
+ * Renames a template, and only that: items and visibility are untouched. The delete rule applies
+ * (author, admin or owner, else `ForbiddenError`; a foreign or missing id is `NotFoundError`). A
+ * name another template of the workspace holds exactly is refused by the unique index.
+ */
+export async function renameTemplate(
+  scope: TenantScope,
+  templateId: string,
+  name: string,
+): Promise<PackingTemplate> {
+  const parsed = renamedTemplateName.parse(name)
+  await requireTemplateAuthority(scope, templateId)
+  return packingTemplatesRepository.requireUpdate(scope, templateId, {
+    name: parsed,
+  })
+}
+
+/** The author rule shared by delete, replace and rename: a member touches only what they saved. */
+async function requireTemplateAuthority(
+  scope: TenantScope,
+  templateId: string,
+): Promise<PackingTemplate> {
+  const template = await packingTemplatesRepository.requireById(
+    scope,
+    templateId,
+  )
+  if (scope.ctx.role === 'member' && template.createdBy !== scope.ctx.userId) {
+    throw new ForbiddenError('change another traveller’s template', [
+      'owner',
+      'admin',
+    ])
+  }
+  return template
+}
+
+/**
+ * Swaps a template for a new one in one batch: the old template is deleted and the new template and
+ * its chunked items written, so the workspace never holds neither. The delete rule applies (author,
+ * admin or owner, else `ForbiddenError`; a foreign or missing id is `NotFoundError`); the template
+ * ceiling does not, since the count is unchanged, but the item ceiling does.
+ */
+export async function replaceTemplate(
+  scope: TenantScope,
+  templateId: string,
+  input: CreateTemplateInput,
+): Promise<PackingTemplate> {
+  await requireTemplateAuthority(scope, templateId)
+  return writeTemplate(scope, input, templateId)
 }
 
 export interface AppliedTemplate {
@@ -1007,17 +1420,16 @@ export async function applyTemplateToTrip(
   }
 }
 
-/** Turns an existing trip list into a reusable template. */
-export async function createTemplateFromList(
+async function templateInputFromList(
   scope: TenantScope,
   listId: string,
   name?: string,
-): Promise<PackingTemplate> {
+): Promise<CreateTemplateInput> {
   const list = await packingListsRepository.requireById(scope, listId)
   const items = await listItems(scope, listId)
   const groups = await listPackingCategories(scope, listId)
   const groupNames = new Map(groups.map((group) => [group.id, group.name]))
-  return createTemplate(scope, {
+  return {
     name: name ? titleSchema.parse(name) : list.name,
     kind: listKindSchema.catch('packing').parse(list.kind),
     icon: list.icon,
@@ -1030,7 +1442,30 @@ export async function createTemplateFromList(
       quantity: item.quantity,
       sortOrder: index,
     })),
-  })
+  }
+}
+
+/** Turns an existing trip list into a reusable template. */
+export async function createTemplateFromList(
+  scope: TenantScope,
+  listId: string,
+  name?: string,
+): Promise<PackingTemplate> {
+  return createTemplate(scope, await templateInputFromList(scope, listId, name))
+}
+
+/** Replaces a template with a trip list, atomically: see {@link replaceTemplate}. */
+export async function replaceTemplateFromList(
+  scope: TenantScope,
+  templateId: string,
+  listId: string,
+  name?: string,
+): Promise<PackingTemplate> {
+  return replaceTemplate(
+    scope,
+    templateId,
+    await templateInputFromList(scope, listId, name),
+  )
 }
 
 /* -------------------------------------------------------------------------------------------------

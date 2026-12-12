@@ -410,12 +410,71 @@ const messages = {
   'lists.template.error.load': 'Os modelos não carregaram',
   'lists.template.empty.title': 'Ainda não há modelos',
   'lists.template.empty.body':
-    'Salve uma lista como modelo quando tiver uma que você montaria de novo igual, e ela vai aparecer aqui em toda viagem futura.',
+    'Escolha “{menu}” em uma lista e ele estará aqui para todas as próximas viagens.',
   'lists.template.applying': 'Aplicando o modelo',
   'lists.template.dialogTitle': 'Começar de um modelo',
   'lists.template.loading': 'Carregando modelos',
   'lists.template.apply': 'Aplicar o modelo',
   'lists.template.from': 'De um modelo',
+  'lists.template.save.menu': 'Salvar como modelo',
+  'lists.template.save.title': 'Salvar como modelo',
+  'lists.template.save.disclosure':
+    'Todos no seu espaço poderão ver este modelo, incluindo o que há nele, e começar uma lista a partir dele.',
+  'lists.template.save.nameLabel': 'Nome do modelo',
+  'lists.template.save.submit': 'Salvar modelo',
+  'lists.template.save.saving': 'Salvando o modelo',
+  'lists.template.save.toast': 'Modelo salvo',
+  'lists.template.save.toastBody':
+    'Salvo como “{name}”. Comece uma lista com “{from}” em qualquer viagem.',
+  'lists.template.save.toastFailed': 'O modelo não foi salvo',
+  'lists.template.save.failed':
+    'O modelo não foi salvo. Verifique sua conexão e tente novamente.',
+  'lists.template.save.forbidden':
+    'Só o dono e os editores da viagem podem salvar as listas dela como modelos.',
+  'lists.template.save.conflict.title':
+    'Seu espaço já tem um modelo chamado “{name}”',
+  'lists.template.save.conflict.body':
+    'Escolha outro nome, ou mantenha os dois salvando este como “{suggested}”.',
+  'lists.template.save.conflict.copy': 'Salvar como “{suggested}”',
+  'lists.template.save.replace.action': 'Substituir',
+  'lists.template.save.replace.title': 'Substituir “{name}”?',
+  'lists.template.save.replace.body':
+    'O modelo é trocado por esta lista para todos no seu espaço de trabalho. As listas já criadas a partir dele não mudam. Isso não pode ser desfeito.',
+  'lists.template.save.replace.confirm': 'Substituir modelo',
+  'lists.template.save.replace.busy': 'Substituindo o modelo',
+  'lists.template.save.limit.templates':
+    'Seu espaço guarda no máximo {max} modelos. Exclua um que você não usa mais e depois salve este.',
+  'lists.template.save.limit.items':
+    'Um modelo guarda no máximo {max} itens, e esta lista tem mais.',
+  'lists.template.delete.label': 'Excluir “{name}”',
+  'lists.template.delete.title': 'Excluir “{name}”?',
+  'lists.template.delete.body': {
+    one: 'O modelo e o {value} item dele são removidos para todos no seu espaço. As listas já criadas a partir dele não são alteradas. Isso não pode ser desfeito.',
+    many: 'O modelo e os {value} itens dele são removidos para todos no seu espaço. As listas já criadas a partir dele não são alteradas. Isso não pode ser desfeito.',
+    other:
+      'O modelo e os {value} itens dele são removidos para todos no seu espaço. As listas já criadas a partir dele não são alteradas. Isso não pode ser desfeito.',
+  },
+  'lists.template.delete.confirm': 'Excluir modelo',
+  'lists.template.delete.done': '“{name}” excluído.',
+  'lists.template.delete.toastFailed': 'O modelo não foi excluído',
+  'lists.template.delete.failed':
+    'Esse modelo não foi excluído. Verifique sua conexão e tente novamente.',
+  'lists.template.delete.forbidden':
+    'Somente quem o salvou, ou um administrador do espaço, pode excluir este modelo.',
+  'lists.template.rename.label': 'Renomear “{name}”',
+  'lists.template.rename.title': 'Renomear modelo',
+  'lists.template.rename.body':
+    'Todos no seu espaço verão o novo nome. O conteúdo do modelo continua igual.',
+  'lists.template.rename.submit': 'Renomear modelo',
+  'lists.template.rename.saving': 'Renomeando o modelo',
+  'lists.template.rename.done': 'Renomeado para “{name}”.',
+  'lists.template.rename.conflict':
+    'Seu espaço já tem um modelo chamado “{name}”. Escolha outro nome.',
+  'lists.template.rename.toastFailed': 'O modelo não foi renomeado',
+  'lists.template.rename.failed':
+    'O modelo não foi renomeado. Verifique sua conexão e tente novamente.',
+  'lists.template.rename.forbidden':
+    'Somente quem o salvou, ou um administrador do espaço, pode renomear este modelo.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Sem responsável',
@@ -497,6 +556,40 @@ const messages = {
     'Essa ordem não foi salva. Os grupos continuam como estavam.',
   'lists.group.toast.reorderFailedBody': 'Tente de novo daqui a pouco.',
   'lists.group.toggle': 'Itens de {name}',
+  'lists.starter.action': 'Adicionar o kit inicial',
+  'lists.starter.preview': {
+    one: 'Documentos, roupas, higiene, tecnologia e saúde. Itens para começar: {count}.',
+    many: 'Documentos, roupas, higiene, tecnologia e saúde. Itens para começar: {count}.',
+    other:
+      'Documentos, roupas, higiene, tecnologia e saúde. Itens para começar: {count}.',
+  },
+  'lists.starter.toast': 'Kit inicial adicionado',
+  'lists.starter.failed': 'O kit inicial não foi adicionado. Nada mudou.',
+  'lists.starter.group.documents': 'Documentos',
+  'lists.starter.group.clothing': 'Roupas',
+  'lists.starter.group.toiletries': 'Higiene',
+  'lists.starter.group.tech': 'Tecnologia',
+  'lists.starter.group.health': 'Saúde',
+  'lists.starter.item.passport': 'Passaporte ou RG',
+  'lists.starter.item.insurance': 'Seguro viagem',
+  'lists.starter.item.tickets': 'Passagens e reservas',
+  'lists.starter.item.cards': 'Cartões e dinheiro',
+  'lists.starter.item.tshirts': 'Camisetas',
+  'lists.starter.item.underwear': 'Roupa íntima e meias',
+  'lists.starter.item.jacket': 'Casaco',
+  'lists.starter.item.shoes': 'Calçados confortáveis',
+  'lists.starter.item.toothbrush': 'Escova e pasta de dente',
+  'lists.starter.item.shampoo': 'Xampu e sabonete',
+  'lists.starter.item.deodorant': 'Desodorante',
+  'lists.starter.item.sunscreen': 'Protetor solar',
+  'lists.starter.item.charger': 'Carregador do celular',
+  'lists.starter.item.powerbank': 'Carregador portátil',
+  'lists.starter.item.adapter': 'Adaptador de tomada',
+  'lists.starter.item.headphones': 'Fones de ouvido',
+  'lists.starter.item.medication': 'Remédios com receita',
+  'lists.starter.item.firstAid': 'Kit de primeiros socorros',
+  'lists.starter.item.painkillers': 'Analgésicos',
+  'lists.starter.item.sanitizer': 'Álcool em gel',
   'lists.group.remove.title': 'Excluir “{name}”?',
   'lists.group.remove.confirm': 'Excluir grupo',
   'lists.group.remove.body': {
@@ -518,7 +611,15 @@ const messages = {
   'lists.group.legacy.action': 'Transformar em grupos',
   'lists.group.legacy.actionAria': 'Transformar em grupos os títulos de {list}',
   'lists.group.legacy.done':
-    'Agora você pode renomeá-los, excluí-los, recolhê-los e mover itens entre eles.',
+    'Agora você pode renomeá-los, excluí-los, recolhê-los, mover itens entre eles e dizer quem os arruma.',
+  'lists.group.people.title': 'Quem arruma',
+  'lists.group.people.done': 'Concluir',
+  'lists.group.peopleAria': 'Escolha quem arruma {name}, agora: {people}',
+  'lists.group.peopleNone': 'Ninguém ainda',
+  'lists.group.toast.peopleSaved': 'Salvo quem arruma {name}',
+  'lists.group.toast.peopleFailed':
+    'Não foi possível salvar quem arruma. Nada mudou.',
+  'lists.group.toast.peopleFailedBody': 'Tente de novo daqui a pouco.',
   'lists.group.legacy.ceiling':
     'Junto com os grupos já existentes, eles passariam do limite de {max} grupos.',
   'lists.group.legacy.failed': 'Os títulos não foram convertidos. Nada mudou.',
@@ -574,7 +675,7 @@ const messages = {
   'lists.item.dialog.body':
     'Tudo, menos o nome, é opcional — o peso torna o total da bagagem real, e o grupo coloca o item sob um título.',
   'lists.template.dialogBody':
-    'Um modelo é uma lista que você já salvou. Aplicar um copia ela como uma lista nova nesta viagem: o original fica intacto.',
+    'Um modelo é uma lista que seu espaço guardou. Aplicá-lo copia a lista como nova nesta viagem — o original fica intacto.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Remover “{name}”?',
@@ -1501,7 +1602,145 @@ const messages = {
   'collections.page.ownerLeft': 'Proprietário: um ex-membro',
   'collections.empty.title': 'Ainda não há locais guardados',
   'collections.empty.body':
-    'Guarda um local do mapa, de outra viagem ou de uma recomendação para o adicionar a esta coleção.',
+    'Adicione um lugar você mesmo ou adicione lugares de uma das suas viagens.',
+  'collections.fromTrip.button': 'Adicionar de uma viagem',
+  'collections.fromTrip.title': 'Adicionar lugares de uma viagem',
+  'collections.fromTrip.loading': 'Carregando',
+  'collections.fromTrip.tripsLoadFailed':
+    'Não foi possível carregar suas viagens.',
+  'collections.fromTrip.placesLoadFailed':
+    'Não foi possível carregar os lugares desta viagem.',
+  'collections.fromTrip.noTrips':
+    'Você ainda não tem viagens de onde adicionar lugares.',
+  'collections.fromTrip.tripEmpty':
+    'Esta viagem não tem lugares para adicionar.',
+  'collections.fromTrip.back': 'Voltar às viagens',
+  'collections.fromTrip.placesTitle': 'Lugares em {trip}',
+  'collections.fromTrip.alreadyIn': 'Já está nesta coleção',
+  'collections.fromTrip.addNone': 'Adicionar lugares',
+  'collections.fromTrip.noneTicked': 'Marque os lugares que quer adicionar.',
+  'collections.fromTrip.privateNote':
+    'Esta viagem não é compartilhada com seu espaço de trabalho, então as notas e descrições dela não são copiadas.',
+  'collections.fromTrip.addedNone': 'Nenhum lugar foi adicionado.',
+  'collections.fromTrip.failed':
+    'Não foi possível adicionar esses lugares. Nada foi adicionado.',
+  'collections.fromTrip.unconfirmed':
+    'Não foi possível confirmar que os lugares foram adicionados. Confira a coleção antes de tentar novamente.',
+  'collections.saveTo.button': 'Salvar em outras coleções',
+  'collections.saveTo.title': 'Salvar em outras coleções',
+  'collections.saveTo.loadFailed': 'Não foi possível carregar suas coleções.',
+  'collections.saveTo.empty':
+    'Você não tem outra coleção para salvar este lugar.',
+  'collections.saveTo.alreadySaved': 'Já salvo',
+  'collections.saveTo.saveNone': 'Salvar',
+  'collections.saveTo.noneChecked': 'Escolha as coleções em que salvar.',
+  'collections.saveTo.failed':
+    'Não foi possível salvar este lugar. Nada foi salvo.',
+  'collections.saveTo.unconfirmed':
+    'Não foi possível confirmar que o lugar foi salvo. Confira suas coleções antes de tentar novamente.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} local',
+    many: '{count} locais',
+    other: '{count} locais',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} selecionado, o máximo que você pode adicionar de uma vez',
+    many: '{count} selecionados, o máximo que você pode adicionar de uma vez',
+    other: '{count} selecionados, o máximo que você pode adicionar de uma vez',
+  },
+  'collections.fromTrip.footer': {
+    one: '{count} local será adicionado',
+    many: '{count} locais serão adicionados',
+    other: '{count} locais serão adicionados',
+  },
+  'collections.fromTrip.add': {
+    one: 'Adicionar {count} local',
+    many: 'Adicionar {count} locais',
+    other: 'Adicionar {count} locais',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} local adicionado.',
+    many: '{count} locais adicionados.',
+    other: '{count} locais adicionados.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} já estava lá.',
+    many: '{count} já estavam lá.',
+    other: '{count} já estavam lá.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Um lugar pode ser salvo em no máximo {count} coleção por vez.',
+    many: 'Um lugar pode ser salvo em no máximo {count} coleções por vez.',
+    other: 'Um lugar pode ser salvo em no máximo {count} coleções por vez.',
+  },
+  'collections.saveTo.save': {
+    one: 'Salvar em {count} coleção',
+    many: 'Salvar em {count} coleções',
+    other: 'Salvar em {count} coleções',
+  },
+  'collections.saveTo.saved': {
+    one: 'Salvo em {count} coleção.',
+    many: 'Salvo em {count} coleções.',
+    other: 'Salvo em {count} coleções.',
+  },
+  'collections.bulk.region': 'Lugares selecionados',
+  'collections.bulk.selected': {
+    one: '{count} selecionado',
+    many: '{count} selecionados',
+    other: '{count} selecionados',
+  },
+  'collections.bulk.select': 'Selecionar {name}',
+  'collections.bulk.cap': {
+    one: '{count} selecionado – o máximo com que pode atuar de uma só vez.',
+    many: '{count} selecionados – o máximo com que pode atuar de uma só vez.',
+    other: '{count} selecionados – o máximo com que pode atuar de uma só vez.',
+  },
+  'collections.bulk.status': 'Definir estado',
+  'collections.bulk.label': 'Adicionar etiqueta',
+  'collections.bulk.noLabels': 'Ainda não há etiquetas',
+  'collections.bulk.labelFull': {
+    one: '{count} lugar já tem o máximo de etiquetas. Nada foi alterado.',
+    many: '{count} lugares já têm o máximo de etiquetas. Nada foi alterado.',
+    other: '{count} lugares já têm o máximo de etiquetas. Nada foi alterado.',
+  },
+  'collections.bulk.copy': 'Copiar para outras coleções',
+  'collections.bulk.remove': 'Remover',
+  'collections.bulk.clear': 'Limpar seleção',
+  'collections.bulk.removeConfirm': {
+    one: 'Remover {count} lugar desta coleção? Esta ação não pode ser desfeita.',
+    many: 'Remover {count} lugares desta coleção? Esta ação não pode ser desfeita.',
+    other:
+      'Remover {count} lugares desta coleção? Esta ação não pode ser desfeita.',
+  },
+  'collections.bulk.removeConfirmButton': 'Remover',
+  'collections.bulk.removed': {
+    one: '{count} lugar removido.',
+    many: '{count} lugares removidos.',
+    other: '{count} lugares removidos.',
+  },
+  'collections.bulk.statusSet': {
+    one: '{count} lugar definido como {status}.',
+    many: '{count} lugares definidos como {status}.',
+    other: '{count} lugares definidos como {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    one: '{label} adicionada a {count} lugar.',
+    many: '{label} adicionada a {count} lugares.',
+    other: '{label} adicionada a {count} lugares.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} lugar já não corresponde a este filtro.',
+    many: '{count} lugares já não correspondem a este filtro.',
+    other: '{count} lugares já não correspondem a este filtro.',
+  },
+  'collections.bulk.removeFailed':
+    'Não foi possível remover estes lugares. Nada foi alterado. Você pode tentar novamente.',
+  'collections.bulk.statusFailed':
+    'Não foi possível alterar o estado. Nada foi alterado. Você pode tentar novamente.',
+  'collections.bulk.labelFailed':
+    'Não foi possível adicionar a etiqueta. Nada foi alterado. Você pode tentar novamente.',
+  'collections.bulk.unconfirmed':
+    'Não foi possível confirmar o resultado. Confira a coleção antes de tentar novamente.',
   'collections.filtered.title': 'Nada corresponde a esse filtro',
   'collections.filtered.body':
     'Experimenta outro estado ou remove as etiquetas pelas quais estás a filtrar.',
@@ -1510,6 +1749,35 @@ const messages = {
     one: 'Locais guardados visíveis: {count}',
     many: 'Locais guardados visíveis: {count}',
     other: 'Locais guardados visíveis: {count}',
+  },
+  'collections.map.label': 'Mapa dos lugares desta coleção',
+  'collections.map.toggle': 'Mapa',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Adicionar uma posição a {name}',
+  'collections.map.openFailed': 'Não conseguimos abrir este lugar.',
+  'collections.list.showMore': 'Mostrar mais',
+  'collections.list.loading': 'Carregando mais lugares',
+  'collections.list.retry': 'Tentar novamente',
+  'collections.list.loadFailed': 'Não conseguimos carregar mais lugares.',
+  'collections.map.empty': {
+    one: 'Lugares ainda sem posição: {count}',
+    many: 'Lugares ainda sem posição: {count}',
+    other: 'Lugares ainda sem posição: {count}',
+  },
+  'collections.map.partial': {
+    one: 'Lugares fora do mapa: {count}',
+    many: 'Lugares fora do mapa: {count}',
+    other: 'Lugares fora do mapa: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Primeiros pinos exibidos: {count}',
+    many: 'Primeiros pinos exibidos: {count}',
+    other: 'Primeiros pinos exibidos: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Mais lugares carregados: {count}',
+    many: 'Mais lugares carregados: {count}',
+    other: 'Mais lugares carregados: {count}',
   },
   'collections.filters.statusGroup': 'Filtrar por estado',
   'collections.labels.filterGroup': 'Filtrar por etiqueta',
@@ -1608,6 +1876,75 @@ const messages = {
     other: 'Comprimento máximo do nome em caracteres: {count}',
   },
   'collections.edit.currentColour': 'Cor atual',
+  'collections.discard.title': 'Descartar as alterações?',
+  'collections.discard.confirm': 'Descartar',
+  'collections.discard.keep': 'Continuar editando',
+  'collections.add.button': 'Adicionar um lugar',
+  'collections.add.title': 'Adicionar um lugar',
+  'collections.add.name': 'Nome',
+  'collections.add.city': 'Cidade',
+  'collections.add.country': 'País',
+  'collections.add.address': 'Endereço',
+  'collections.add.website': 'Site',
+  'collections.add.phone': 'Telefone',
+  'collections.add.notes': 'Anotações',
+  'collections.add.price': 'Preço',
+  'collections.add.currency': 'Moeda',
+  'collections.add.position': 'Posição (opcional)',
+  'collections.add.position.hint':
+    'Cole uma posição de um mapa: os dois campos são preenchidos.',
+  'collections.add.latitude': 'Latitude',
+  'collections.add.longitude': 'Longitude',
+  'collections.add.position.pair':
+    'Informe a latitude e a longitude, ou deixe as duas vazias.',
+  'collections.add.name.required': 'Informe um nome.',
+  'collections.add.name.tooLong': {
+    one: 'Use no máximo {count} caracteres.',
+    many: 'Use no máximo {count} caracteres.',
+    other: 'Use no máximo {count} caracteres.',
+  },
+  'collections.add.price.invalid': 'Informe um preço válido.',
+  'collections.add.currency.required': 'Escolha uma moeda para este preço.',
+  'collections.add.website.invalid':
+    'Informe um endereço da web que comece com https://.',
+  'collections.add.latitude.range': 'A latitude deve estar entre -90 e 90.',
+  'collections.add.longitude.range': 'A longitude deve estar entre -180 e 180.',
+  'collections.add.save': 'Salvar lugar',
+  'collections.add.saved': '{name} foi adicionado a esta coleção.',
+  'collections.add.failed':
+    'Não foi possível salvar este lugar. Suas informações continuam aqui.',
+  'collections.add.unconfirmed':
+    'Não foi possível confirmar que este lugar foi salvo. Confira a coleção antes de adicioná-lo de novo.',
+  'collections.sheet.close': 'Fechar',
+  'collections.sheet.edit': 'Editar',
+  'collections.sheet.cancelEdit': 'Cancelar edição',
+  'collections.sheet.remove': 'Remover lugar',
+  'collections.sheet.removeHint':
+    'Somente {owner} ou um administrador pode remover lugares.',
+  'collections.sheet.removeHintAdminOnly':
+    'Somente um administrador pode remover lugares.',
+  'collections.sheet.save': 'Salvar alterações',
+  'collections.sheet.notes': 'Anotações',
+  'collections.sheet.noNotes': 'Ainda não há anotações',
+  'collections.sheet.phone': 'Telefone',
+  'collections.sheet.website': 'Site',
+  'collections.sheet.savedBy': 'Salvo por {name}',
+  'collections.sheet.provenance': 'Salvo de {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Salvo de {trip}',
+  'collections.sheet.provenance.unknown': 'Salvo de uma viagem',
+  'collections.sheet.saved': 'Alterações salvas.',
+  'collections.sheet.failed':
+    'Não foi possível salvar suas alterações. Suas informações continuam aqui.',
+  'collections.sheet.unconfirmed':
+    'Não foi possível confirmar que suas alterações foram salvas. Confira o lugar antes de tentar de novo.',
+  'collections.sheet.removeConfirm':
+    'Remover {name} desta coleção? Isso não pode ser desfeito.',
+  'collections.sheet.removeConfirmButton': 'Remover',
+  'collections.sheet.removed': '{name} foi removido desta coleção.',
+  'collections.sheet.removeFailed':
+    'Não foi possível remover este lugar. Nada foi alterado.',
+  'collections.sheet.removeUnconfirmed':
+    'Não foi possível confirmar que este lugar foi removido. Confira a coleção.',
   'collections.delete.title': 'Eliminar {name}?',
   'collections.delete.loading': 'A carregar o conteúdo da coleção',
   'collections.delete.loadErrorTitle': 'Não foi possível verificar a coleção',

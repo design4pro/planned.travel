@@ -473,7 +473,7 @@ test.describe('07-S10 - The owner controls the trip invite link', () => {
         await settle(page, {
           name: 'created-plan',
           path: new URL(page.url()).pathname,
-          ready: 'main',
+          ready: '[data-plan-loaded]',
           map: true,
         })
         await visit(page, { name: 'people', path, ready: 'main' }, 'light')

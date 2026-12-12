@@ -550,6 +550,30 @@ const messages = {
   'providers.edit.critical': 'Alarm bij (%)',
   'providers.edit.thresholds.hint':
     'Waar de meter oranje en rood wordt. De waarschuwing mag niet boven het alarm liggen.',
+
+  'nav.workspaces': 'Werkruimtes zonder leden',
+  'nav.workspaces.description': 'Niemand zit er nog in',
+  'workspaces.title': 'Werkruimtes zonder leden',
+  'workspaces.description':
+    'Werkruimtes waar niemand bij hoort, achtergebleven na verwijderde accounts. De reizen en bestanden worden nog bewaard.',
+  'workspaces.error.title': 'De werkruimtes konden niet worden geladen',
+  'workspaces.empty.title': 'Geen werkruimtes zonder leden',
+  'workspaces.empty.body': 'Elke werkruimte heeft minstens één lid.',
+  'workspaces.created': 'Aangemaakt op {date}',
+  'workspaces.subscription.none': 'Geen abonnement',
+  'workspaces.more': 'Meer tonen',
+  'workspaces.delete': 'Verwijderen',
+  'workspaces.delete.label': 'Werkruimte {id} verwijderen',
+  'workspaces.delete.title': 'Deze werkruimte definitief verwijderen?',
+  'workspaces.delete.body':
+    'Hiermee wordt werkruimte {id} met de reizen en bestanden definitief verwijderd. Dit kan niet ongedaan worden gemaakt en er wordt vooraf niets geëxporteerd.',
+  'workspaces.delete.confirm': 'Definitief verwijderen',
+  'workspaces.delete.id': 'Typ de id van de werkruimte om te bevestigen',
+  'workspaces.delete.ref': 'Referentie van het verzoek',
+  'workspaces.delete.ref.hint':
+    'Een ticketnummer of iets dergelijks, maximaal 280 tekens. Geen namen, e-mailadressen of andere persoonsgegevens.',
+  'workspaces.delete.started':
+    'Het verwijderen is gestart. De werkruimte verdwijnt uit deze lijst zodra het klaar is.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

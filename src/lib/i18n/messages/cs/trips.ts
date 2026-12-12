@@ -574,6 +574,8 @@ const messages = {
   'plan.picking.stop': 'Zastavit umísťování tohoto špendlíku',
   'plan.pinsHint':
     'Špendlíky patří ke dni, ke kterému náleží. Přetažením řádku ho přesunete.',
+  'plan.route.direct': '{distance} vzdušnou čarou',
+  'plan.route.road': '{time}, {distance} po silnici',
   'plan.mapLabel': 'Mapa: {trip}',
   'plan.workspace.resizeItinerary': 'Změnit šířku itineráře',
   'plan.workspace.resizePlaces': 'Změnit šířku míst',

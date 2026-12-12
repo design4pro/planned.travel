@@ -912,6 +912,444 @@ const messages = {
   'taxonomy.colourInvalid': 'Εισαγάγετε δεκαεξαδικό χρώμα, όπως #3b82f6.',
   'taxonomy.categoryRemoved':
     'Αυτή η κατηγορία αφαιρέθηκε. Επιλέξτε άλλη ή αφήστε τον τόπο χωρίς κατηγορία.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Οδηγός',
+  'help.eyebrow': 'Οδηγός',
+  'help.title': 'Πώς να χρησιμοποιείτε το planned.travel',
+  'help.description': 'Πώς συνδέονται οι οθόνες μεταξύ τους, με απλά λόγια.',
+  'help.search.label': 'Βρείτε ένα άρθρο από τον τίτλο του',
+  'help.search.placeholder': 'Αναζήτηση με τίτλο',
+  'help.search.count': {
+    one: '{count} άρθρο',
+    other: '{count} άρθρα',
+  },
+  'help.search.clear': 'Απαλοιφή αναζήτησης',
+  'help.empty.title': 'Δεν βρέθηκε κάτι σχετικό',
+  'help.empty.body':
+    'Δοκιμάστε μια πιο σύντομη λέξη ή απαλείψτε την αναζήτηση για να δείτε όλα τα άρθρα.',
+  'help.contents': 'Περιεχόμενα',
+  'help.contents.label': 'Περιεχόμενα του οδηγού',
+  'help.next': 'Επόμενο: {title}',
+  'help.anchor.copy': 'Αντιγραφή συνδέσμου προς την ενότητα {section}',
+  'help.anchor.copied': 'Ο σύνδεσμος αντιγράφηκε',
+  'help.anchor.failed':
+    'Δεν ήταν δυνατή η αντιγραφή του συνδέσμου. Η γραμμή διευθύνσεων δείχνει πλέον σε αυτήν την ενότητα.',
+  'help.notFound.title': 'Αυτό το άρθρο δεν υπάρχει',
+  'help.notFound.body':
+    'Ο σύνδεσμος μπορεί να είναι παλιός ή λανθασμένος. Η τρέχουσα λίστα βρίσκεται στον οδηγό.',
+  'help.notFound.back': 'Πίσω στον οδηγό',
+  'help.error': 'Ο οδηγός δεν φορτώθηκε',
+  'help.article.getting-started.title': 'Τα πρώτα βήματα',
+  'help.article.getting-started.summary':
+    'Ο χώρος εργασίας σας, το πρώτο σας ταξίδι και πού βρίσκεται το καθετί.',
+  'help.article.getting-started.intro':
+    'Το planned.travel κρατά ένα ταξίδι σε ένα μέρος: τις ημέρες, τις κρατήσεις, τις αποσκευές και τα χρήματα.',
+  'help.article.getting-started.workspace.heading':
+    'Ο χώρος εργασίας και τα ταξίδια σας',
+  'help.article.getting-started.workspace.body':
+    'Ό,τι σχεδιάζετε βρίσκεται σε έναν χώρο εργασίας, και κάθε ταξίδι ανήκει σε έναν ακριβώς. Ένα νέο ταξίδι είναι ιδιωτικό για τα μέλη του μέχρι να αλλάξει η ορατότητά του.',
+  'help.article.getting-started.workspace.switch':
+    'Εργάζεστε σε έναν χώρο εργασίας κάθε φορά. Το μενού λογαριασμού εμφανίζει όσους ανήκετε, ώστε να αλλάζετε μεταξύ τους ή να δημιουργήσετε νέο.',
+  'help.article.getting-started.trip.heading': 'Ξεκινώντας ένα ταξίδι',
+  'help.article.getting-started.trip.open.title': 'Ανοίξτε τα ταξίδια σας',
+  'help.article.getting-started.trip.open.detail':
+    'Επιλέξτε «Τα ταξίδια μου» στην πλοήγηση και μετά «Όλα τα ταξίδια». Αν δεν έχετε ακόμη ταξίδια, η πρώτη οθόνη σας προτείνει να ξεκινήσετε ένα.',
+  'help.article.getting-started.trip.new.title': 'Επιλέξτε «Νέο ταξίδι»',
+  'help.article.getting-started.trip.new.detail':
+    'Δώστε ένα όνομα στο ταξίδι. Δεν χρειάζεται τίποτε άλλο: ο προορισμός, οι ημερομηνίες και το νόμισμα προϋπολογισμού μπορούν να περιμένουν.',
+  'help.article.getting-started.trip.create.title': 'Δημιουργήστε το ταξίδι',
+  'help.article.getting-started.trip.create.detail':
+    'Επιλέξτε «Δημιουργία ταξιδιού». Αν βάλατε ημερομηνίες, από αυτές φτιάχνεται το πρόγραμμα ημέρα προς ημέρα.',
+  'help.article.getting-started.trip.undated.title':
+    'Δεν έχετε ακόμη ημερομηνίες;',
+  'help.article.getting-started.trip.undated.body':
+    'Και ένα ταξίδι χωρίς ημερομηνίες έχει αριθμημένες ημέρες, οπότε μπορείτε να αρχίσετε τον σχεδιασμό πριν κλείσετε οτιδήποτε.',
+  'help.article.getting-started.around.heading': 'Πώς να προσανατολιστείτε',
+  'help.article.getting-started.around.body':
+    'Τέσσερις ενότητες βρίσκονται πάντα στην πλοήγηση, στο πάνω μέρος μιας πλατιάς οθόνης και στο κάτω μέρος ενός κινητού:',
+  'help.article.getting-started.around.trips':
+    'Τα ταξίδια μου: τι έρχεται και κάθε ταξίδι που σχεδιάζετε.',
+  'help.article.getting-started.around.vacay':
+    'Άδειες: οι ημέρες που λείπετε, δίπλα στις ημέρες όλων των άλλων.',
+  'help.article.getting-started.around.atlas':
+    'Άτλαντας: ένας χάρτης με τις χώρες όπου έχετε πάει.',
+  'help.article.getting-started.around.journey':
+    'Χρονικό: ένα ταξιδιωτικό ημερολόγιο από τα ταξίδια σας.',
+  'help.article.getting-started.around.tabs':
+    'Μέσα σε ένα ταξίδι, οι καρτέλες είναι Πρόγραμμα, Μετακινήσεις, Κρατήσεις, Λίστες, Κόστη, Αρχεία και Ομάδα.',
+  'help.article.getting-started.around.menu':
+    'Το μενού λογαριασμού, πίσω από τη φωτογραφία σας, περιέχει τις «Ρυθμίσεις», το «Πλάνο και χρεώσεις» και αυτόν τον οδηγό.',
+  'help.article.getting-started.next.heading': 'Πού να πάτε μετά',
+  'help.article.getting-started.next.trips.label': 'Τα ταξίδια σας',
+  'help.article.getting-started.next.trips.description':
+    'Δείτε όλα τα ταξίδια ή ξεκινήστε ένα νέο.',
+  'help.article.getting-started.next.settings.label': 'Ρυθμίσεις',
+  'help.article.getting-started.next.settings.description':
+    'Το προφίλ σας, η γλώσσα, η εμφάνιση και οι ειδοποιήσεις.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Σχεδιασμός ταξιδιού ημέρα προς ημέρα',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Προσθέστε τοποθεσίες, δώστε τους μια ημέρα και κρατήστε δίπλα τους σημειώσεις και μετακινήσεις.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Η καρτέλα «Πρόγραμμα» ενός ταξιδιού το παρουσιάζει ημέρα προς ημέρα, δίπλα σε έναν χάρτη και έναν πίνακα με τις τοποθεσίες που έχετε συγκεντρώσει.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Ημέρες και στάσεις',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Κάθε ημέρα έχει μία λίστα με τη σειρά που θα ακολουθήσετε: στάσεις, σημειώσεις και μετακινήσεις. Στάση είναι μια τοποθεσία που έχετε βάλει σε μια ημέρα.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Μια τοποθεσία χωρίς ημέρα περιμένει στον πίνακα «Τοποθεσίες» μέχρι να της δώσετε μία.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Ποιος μπορεί να αλλάξει το πρόγραμμα',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Ο ιδιοκτήτης του ταξιδιού και οι συντάκτες μπορούν να το αλλάξουν. Όλοι οι άλλοι μπορούν να το διαβάσουν, ενώ ένα αρχειοθετημένο ταξίδι είναι μόνο για ανάγνωση.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Προσθήκη τοποθεσίας',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Επιλέξτε «Προσθήκη τοποθεσίας»',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Ανοίγει μια φόρμα για τη νέα τοποθεσία.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Δώστε της όνομα',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Ένα όνομα αρκεί για αρχή. Τη θέση της μπορείτε να την ορίσετε αργότερα.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Διαλέξτε ημέρα ή αφήστε τη χωρίς προγραμματισμό',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Με ημέρα, γίνεται στάση σε αυτήν. Χωρίς ημέρα, μένει στον πίνακα «Τοποθεσίες».',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Για να ξεκινήσετε από τον χάρτη, ανοίξτε το μενού δίπλα στην «Προσθήκη τοποθεσίας», επιλέξτε «Τοποθέτηση στον χάρτη» και διαλέξτε το σημείο.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Μετακίνηση στοιχείων μεταξύ ημερών',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Σύρετε μια στάση ή μια σημείωση από τη λαβή της για να αλλάξετε τη σειρά της ή να τη μεταφέρετε σε άλλη ημέρα. Το μενού μιας στάσης προσφέρει επίσης τις επιλογές «Μετακίνηση σε άλλη ημέρα» και «Επιστροφή στα μη προγραμματισμένα».',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Μια τοποθεσία μπορεί να εμφανίζεται μόνο μία φορά σε μια ημέρα, και μια σημείωση ανήκει πάντα σε κάποια ημέρα.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Με την εστίαση σε μια λαβή αναδιάταξης: σηκώστε το στοιχείο, μετακινήστε το με τα πλήκτρα βέλους και πατήστε ξανά για να το αφήσετε. Το Escape το επαναφέρει στη θέση του.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title': 'Στάσεις με ώρα',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Αν μια νέα θέση έρχεται σε αντίθεση με την ώρα ενός στοιχείου, ερωτάστε πρώτα. Η μετακίνησή του σβήνει την ώρα.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Σημειώσεις',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Επιλέξτε «Προσθήκη σημείωσης» σε μια ημέρα για οτιδήποτε δεν είναι τοποθεσία, όπως μια υπενθύμιση να παραλάβετε τα εισιτήρια.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Στην ημέρα εμφανίζεται η μία γραμμή της σημείωσης. Μπορείτε να προσθέσετε περισσότερες λεπτομέρειες, ώρα και εικονίδιο.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Κρατήσεις και μετακινήσεις μέσα στην ημέρα',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Επιλέξτε μια ημέρα για να δείτε μαζί τις διαμονές, τις σημειώσεις και τις κρατήσεις της. Από εκεί μπορείτε να προσθέσετε διαμονή.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Οι μετακινήσεις που προσθέτετε στην καρτέλα «Μετακινήσεις» εμφανίζονται στις ημέρες που γίνονται. Η ημέρα μιας μετακίνησης προκύπτει από τις ημερομηνίες της, οπότε αλλάξτε τες σε εκείνη την καρτέλα.',
+  'help.article.getting-started.next.planning.label':
+    'Σχεδιασμός ταξιδιού ημέρα προς ημέρα',
+  'help.article.getting-started.next.planning.description':
+    'Προσθέστε τοποθεσίες, βάλτε τις ημέρες σας σε σειρά και κρατήστε σημειώσεις.',
+  'help.article.money-and-who-owes-what.title': 'Χρήματα και ποιος χρωστάει τι',
+  'help.article.money-and-who-owes-what.summary':
+    'Καταγράψτε τι κοστίζει ένα ταξίδι, μοιράστε το και δείτε ποιος χρωστάει σε ποιον.',
+  'help.article.money-and-who-owes-what.intro':
+    'Ανοίξτε ένα ταξίδι και επιλέξτε Κόστη. Εκεί βρίσκονται τα έξοδα του ταξιδιού, με το τι χρωστάει και τι του χρωστούν στον καθένα.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Καταγραφή εξόδου',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Επιλέξτε Προσθήκη εξόδου',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Το κουμπί είναι στο πάνω μέρος της καρτέλας Κόστη.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Πείτε για τι ήταν',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Δώστε όνομα και ποσό. Μπορείτε επίσης να ορίσετε κατηγορία και ημερομηνία και να προσθέσετε σημείωση.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Επιλέξτε ποιος πλήρωσε',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Το πεδίο Πλήρωσε ξεκινά με την τιμή Κανείς ακόμη. Διαλέξτε το άτομο που πλήρωσε, ώστε να του χρωστούν οι άλλοι, και μετά επιλέξτε Προσθήκη εξόδου.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Μπορείτε να επεξεργαστείτε ή να διαγράψετε ένα έξοδο από τη γραμμή του. Η διαγραφή δεν αναιρείται.',
+  'help.article.money-and-who-owes-what.split.heading': 'Μοίρασμα',
+  'help.article.money-and-who-owes-what.split.body':
+    'Ένα νέο έξοδο μοιράζεται ισόποσα σε όλους στο ταξίδι. Ξεμαρκάρετε όποιον δεν αφορά ή διαλέξτε άλλον τρόπο μοιρασιάς.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Ισόποσα: όλοι όσοι συμπεριλαμβάνονται πληρώνουν το ίδιο.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Ακριβώς: γράφετε τι χρωστάει ο καθένας, και τα ποσά πρέπει να δίνουν το σύνολο.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Μερίδες: δίνετε βάρος στη μοιρασιά, για παράδειγμα 2 μερίδες για ένα ζευγάρι και 1 για κάθε άλλον.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Ποσοστό: δίνετε σε καθέναν ένα ποσοστό, και τα ποσοστά πρέπει να δίνουν 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Νομίσματα',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Κάθε ταξίδι έχει νόμισμα προϋπολογισμού, που επιλέγεται όταν δημιουργείται. Τα σύνολα και τα υπόλοιπα είναι σε αυτό.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Αν πληρώσατε σε άλλο νόμισμα, διαλέξτε το στο έξοδο και γράψτε πόσο ήταν στο νόμισμα προϋπολογισμού σύμφωνα με το αντίγραφο κίνησης. Κρατούνται και τα δύο ποσά, και η ισοτιμία μεταξύ τους δεν αλλάζει όταν αλλάζουν οι ισοτιμίες της αγοράς. Αν το ταξίδι έχει ήδη ισοτιμία για αυτό το νόμισμα, η φόρμα προτείνει ποσό που μπορείτε να αλλάξετε.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Το Νόμισμα εμφάνισης προσθέτει ένα δεύτερο, κατά προσέγγιση ποσό σε νόμισμα της επιλογής σας, μόνο για εσάς. Ποσό χωρίς καταγεγραμμένη ισοτιμία σημειώνεται ως Χωρίς μετατροπή.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Αλλαγή νομίσματος προϋπολογισμού',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Μόνο ο ιδιοκτήτης του ταξιδιού μπορεί να το κάνει, από την καρτέλα Κόστη. Επιβεβαιώνει μία ισοτιμία, και με αυτήν μετατρέπονται τα σύνολα και τα υπόλοιπα.',
+  'help.article.money-and-who-owes-what.settle.heading':
+    'Τακτοποίηση λογαριασμών',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Η Τακτοποίηση προτείνει ποιος πρέπει να πληρώσει ποιον ώστε να είναι όλοι πάτσι. Τα Υπόλοιπα δείχνουν πού βρίσκεται ο καθένας.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Όταν κάποιος πληρώσει, επιλέξτε Τακτοποίηση δίπλα στην πρόταση, ελέγξτε τα στοιχεία και καταγράψτε την πληρωμή. Για οποιαδήποτε άλλη πληρωμή, επιλέξτε Προσθήκη πληρωμής.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Μια πληρωμή δεν επεξεργάζεται. Αν είναι λάθος, διαγράψτε την και καταγράψτε την ξανά.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Δεν μετακινούνται χρήματα',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Η καταγραφή πληρωμής ενημερώνει μόνο τα υπόλοιπα. Τα χρήματα τα στέλνετε εσείς, για παράδειγμα με τραπεζική μεταφορά ή μετρητά.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Ποιος μπορεί να αλλάξει τα κόστη',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Οι ιδιοκτήτες και οι συντάκτες του ταξιδιού μπορούν να προσθέτουν, να επεξεργάζονται και να διαγράφουν έξοδα και να καταγράφουν πληρωμές.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Οι αναγνώστες, και τα μέλη του χώρου εργασίας που βλέπουν το ταξίδι χωρίς να συμμετέχουν, μπορούν να διαβάζουν τα κόστη αλλά όχι να τα αλλάζουν. Σε αρχειοθετημένο ταξίδι δεν μπορεί να τα αλλάξει κανείς μέχρι να επαναφερθεί.',
+  'help.article.getting-started.next.money.label':
+    'Χρήματα και ποιος χρωστάει τι',
+  'help.article.getting-started.next.money.description':
+    'Καταγράψτε κόστη, μοιράστε τα και τακτοποιηθείτε.',
+  'help.article.packing-lists.title': 'Λίστες βαλίτσας',
+  'help.article.packing-lists.summary':
+    'Φτιάξτε λίστες βαλίτσας και εκκρεμοτήτων, τσεκάρετε και αντιγράψτε ένα ταξίδι.',
+  'help.article.packing-lists.intro':
+    'Ανοίξτε ένα ταξίδι και επιλέξτε Λίστες. Εκεί βρίσκονται οι λίστες βαλίτσας και οι εκκρεμότητες του ταξιδιού.',
+  'help.article.packing-lists.packs.heading': 'Βαλίτσα και εκκρεμότητες',
+  'help.article.packing-lists.packs.add.title': 'Επιλέξτε Νέα λίστα',
+  'help.article.packing-lists.packs.add.detail':
+    'Το κουμπί βρίσκεται στο πάνω μέρος της καρτέλας Λίστες.',
+  'help.article.packing-lists.packs.shape.title':
+    'Ορίστε σε τι χρησιμεύει η λίστα',
+  'help.article.packing-lists.packs.shape.detail':
+    'Δώστε της όνομα και διαλέξτε είδος: Βαλίτσα, Εκκρεμότητες, Ψώνια ή Έγγραφα. Στο Ανήκει σε, αφήστε το Όλοι στο ταξίδι ή διαλέξτε ένα άτομο.',
+  'help.article.packing-lists.packs.items.title': 'Προσθέστε αντικείμενα',
+  'help.article.packing-lists.packs.items.detail':
+    'Γράψτε ένα αντικείμενο στο πεδίο κάτω από τη λίστα και πατήστε Enter. Το κουμπί δίπλα στο πεδίο ανοίγει την πλήρη φόρμα, όπου ορίζετε βάρος, ομάδα ή υπεύθυνο.',
+  'help.article.packing-lists.packs.groups':
+    'Με την Προσθήκη ομάδας βάζετε τα αντικείμενα κάτω από επικεφαλίδες, όπως Ρούχα. Μια άδεια λίστα βαλίτσας προσφέρει επίσης την Προσθήκη του βασικού συνόλου, με συνηθισμένα πράγματα για αρχή.',
+  'help.article.packing-lists.packs.templates':
+    'Για να ξαναχρησιμοποιήσετε μια λίστα, επιλέξτε Αποθήκευση ως πρότυπο στο μενού της. Όλοι στον χώρο εργασίας σας βλέπουν το πρότυπο, και το Από πρότυπο προσθέτει από αυτό μια νέα λίστα σε ένα ταξίδι.',
+  'help.article.packing-lists.packs.roles.title':
+    'Ποιος μπορεί να αλλάξει τις λίστες',
+  'help.article.packing-lists.packs.roles.body':
+    'Ο κάτοχος και οι συντάκτες του ταξιδιού μπορούν να αλλάξουν τις λίστες. Οι υπόλοιποι που βλέπουν το ταξίδι μπορούν να τις διαβάσουν. Σε αρχειοθετημένο ταξίδι δεν τις αλλάζει κανείς μέχρι να αποκατασταθεί.',
+  'help.article.packing-lists.ticking.heading': 'Τσεκάρισμα',
+  'help.article.packing-lists.ticking.body':
+    'Τσεκάρετε το κουτάκι δίπλα σε ένα αντικείμενο όταν το πακετάρετε ή το ολοκληρώσετε. Όλοι όσοι ανοίγουν τη λίστα βλέπουν το ίδιο τσεκ, και η μπάρα προόδου προχωρά.',
+  'help.article.packing-lists.ticking.filters':
+    'Τα Μένουν ακόμη και Έτοιμο φιλτράρουν τα αντικείμενα ανάλογα με το τσεκ. Το Κοινές δείχνει τις λίστες για όλους στο ταξίδι και το Δικές μου όσες σας ανήκουν.',
+  'help.article.packing-lists.ticking.all':
+    'Το μενού μιας λίστας έχει τα Τσέκαρε όλα, Ξετσέκαρε όλα και Μηδενισμός για το επόμενο ταξίδι, που κρατά τα αντικείμενα και αφαιρεί τα τσεκ.',
+  'help.article.packing-lists.copy.heading': 'Αντιγραφή ταξιδιού',
+  'help.article.packing-lists.copy.body':
+    'Στα Τα ταξίδια μου, ανοίξτε το μενού ενός ταξιδιού και επιλέξτε Αντιγραφή. Ονομάστε το αντίγραφο, ορίστε ημερομηνίες ή επιλέξτε Αντιγραφή χωρίς ημερομηνίες και μετά Αντιγραφή ταξιδιού. Όποιος βλέπει ένα ταξίδι μπορεί να το αντιγράψει, και το αντίγραφο είναι δικό του.',
+  'help.article.packing-lists.copy.carries':
+    'Μεταφέρονται οι ημέρες, τα μέρη, οι σημειώσεις και οι λίστες, εκτός από τις λίστες εκκρεμοτήτων. Μια αντιγραμμένη λίστα έρχεται χωρίς τσεκ και χωρίς ανατεθειμένα άτομα.',
+  'help.article.packing-lists.copy.stays.title': 'Τι δεν αντιγράφεται',
+  'help.article.packing-lists.copy.stays.body':
+    'Δεν αντιγράφονται οι κρατήσεις, οι μετακινήσεις, οι διαμονές, τα έξοδα, τα αρχεία και τα άτομα του ταξιδιού.',
+  'help.article.getting-started.next.packing.label': 'Λίστες βαλίτσας',
+  'help.article.getting-started.next.packing.description':
+    'Φτιάξτε βαλίτσα, τσεκάρετε και αντιγράψτε ένα ταξίδι.',
+  'help.article.sharing-a-trip.title': 'Κοινή χρήση ταξιδιού',
+  'help.article.sharing-a-trip.summary':
+    'Προσθέστε άτομα σε ένα ταξίδι, ορίστε τι μπορούν να κάνουν και ποιοι το βλέπουν.',
+  'help.article.sharing-a-trip.intro':
+    'Η Κοινή χρήση, στο πάνω μέρος ενός ταξιδιού, ανοίγει την οθόνη Άτομα. Δείχνει ποιοι συμμετέχουν και ποιοι μπορούν να βρουν το ταξίδι.',
+  'help.article.sharing-a-trip.members.heading':
+    'Τα μέλη του ταξιδιού και οι ρόλοι τους',
+  'help.article.sharing-a-trip.members.body':
+    'Μέλος του ταξιδιού είναι ένα άτομο με λογαριασμό που συμμετέχει σε αυτό. Κάθε μέλος έχει έναν ρόλο.',
+  'help.article.sharing-a-trip.members.owner':
+    'Ιδιοκτήτης: κάνει ό,τι και ο συντάκτης, και επιπλέον αλλάζει τα στοιχεία του ταξιδιού, το αρχειοθετεί ή το διαγράφει και διαχειρίζεται τα άτομα.',
+  'help.article.sharing-a-trip.members.editor':
+    'Συντάκτης: αλλάζει το πρόγραμμα και τα έξοδα και συμμετέχει στη συζήτηση, στις σημειώσεις και στις ψηφοφορίες του ταξιδιού.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Αναγνώστης: διαβάζει το ταξίδι, μαζί με τα έξοδα και τη συζήτηση, χωρίς να αλλάζει τίποτα.',
+  'help.article.sharing-a-trip.members.add':
+    'Για να προσθέσει κάποιον, ένας ιδιοκτήτης πηγαίνει στην Προσθήκη ατόμου, βρίσκει ένα άτομο του χώρου εργασίας, επιλέγει ρόλο στο Συμμετέχει ως και μετά Προσθήκη στο ταξίδι.',
+  'help.article.sharing-a-trip.members.change':
+    'Ένας ιδιοκτήτης μπορεί να αλλάξει τον ρόλο ενός μέλους ή να το αφαιρέσει από τη λίστα. Ένα ταξίδι μπορεί να έχει πολλούς ιδιοκτήτες.',
+  'help.article.sharing-a-trip.members.link':
+    'Ένας ιδιοκτήτης μπορεί επίσης να δημιουργήσει σύνδεσμο πρόσκλησης. Όσοι ανήκουν στον χώρο εργασίας και τον ανοίξουν μπορούν να συμμετάσχουν ως αναγνώστες ή συντάκτες, ποτέ ως ιδιοκτήτες. Αν ο σύνδεσμος αντικατασταθεί ή απενεργοποιηθεί, τα αντίγραφα που έχουν ήδη σταλεί παύουν να λειτουργούν.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Κάποιος εκτός του χώρου εργασίας',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Μέλη ενός ταξιδιού μπορούν να γίνουν μόνο άτομα του χώρου εργασίας σας. Ένας ιδιοκτήτης ή διαχειριστής του χώρου προσκαλεί πρώτα το νέο άτομο από τις Ρυθμίσεις.',
+  'help.article.sharing-a-trip.guests.heading': 'Καλεσμένοι',
+  'help.article.sharing-a-trip.guests.body':
+    'Καλεσμένος είναι κάποιος που ταξιδεύει μαζί σας χωρίς λογαριασμό. Είναι μόνο ένα όνομα: δεν μπορεί να συνδεθεί και δεν λαμβάνει ειδοποιήσεις.',
+  'help.article.sharing-a-trip.guests.add':
+    'Για να προσθέσει έναν, ο ιδιοκτήτης γράφει ένα όνομα στο Ταξιδεύουν μαζί σου και επιλέγει Προσθήκη καλεσμένου. Δύο καλεσμένοι του ίδιου ταξιδιού δεν μπορούν να έχουν το ίδιο όνομα, και ένα ταξίδι χωρά έως 50 καλεσμένους.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Ένας ιδιοκτήτης μπορεί να μετονομάσει ή να αφαιρέσει έναν καλεσμένο. Αν το άτομο γίνει αργότερα μέλος, ο ιδιοκτήτης μπορεί να συγχωνεύσει τον καλεσμένο με αυτό το μέλος. Αυτό δεν αναιρείται.',
+  'help.article.sharing-a-trip.visibility.heading': 'Ποιοι βλέπουν ένα ταξίδι',
+  'help.article.sharing-a-trip.visibility.private':
+    'Ένα νέο ταξίδι είναι ιδιωτικό: το βλέπουν μόνο τα μέλη του.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Στο Ποιοι μπορούν να βρουν αυτό το ταξίδι, ένας ιδιοκτήτης μπορεί να ενεργοποιήσει το Ορατό σε όλους στον χώρο εργασίας. Τότε όλοι εκεί μπορούν να το ανοίξουν και να το διαβάσουν, αλλά το πρόγραμμα το αλλάζουν μόνο ιδιοκτήτες και συντάκτες.',
+  'help.article.sharing-a-trip.leaving.heading': 'Αποχώρηση από ταξίδι',
+  'help.article.sharing-a-trip.leaving.body':
+    'Κάθε μέλος μπορεί να αποχωρήσει: στην οθόνη Άτομα, επιλέξτε Αποχώρηση από το ταξίδι δίπλα στο όνομά σας και επιβεβαιώστε.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Ό,τι προσθέσατε μένει στο ταξίδι. Ένα ιδιωτικό ταξίδι δεν μπορείτε πια να το ανοίξετε, εκτός αν σας προσθέσουν ξανά. Αν το ταξίδι είναι ορατό στον χώρο εργασίας, μπορείτε ακόμη να το διαβάζετε.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Η αποχώρηση δεν σβήνει τη συμμετοχή σας στα έξοδα: τα μερίδιά σας διατηρούνται και τα ποσά που δεν έχουν τακτοποιηθεί μένουν στα υπόλοιπα.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Ο τελευταίος ιδιοκτήτης',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Ένα ταξίδι έχει πάντα τουλάχιστον έναν ιδιοκτήτη. Αν είστε ο μόνος, κάντε πρώτα ιδιοκτήτη κάποιον άλλον.',
+  'help.article.getting-started.next.sharing.label': 'Κοινή χρήση ταξιδιού',
+  'help.article.getting-started.next.sharing.description':
+    'Προσθέστε άτομα, δώστε ρόλους και ορίστε ποιοι βλέπουν το ταξίδι.',
+  'help.article.your-account-and-security.title':
+    'Ο λογαριασμός σας και η ασφάλεια',
+  'help.article.your-account-and-security.summary':
+    'Το προφίλ, η εμφάνιση και οι ειδοποιήσεις, η σύνδεση και ο χώρος εργασίας σας.',
+  'help.article.your-account-and-security.intro':
+    'Η ενότητα «Ρυθμίσεις», στο μενού λογαριασμού, συγκεντρώνει τις επιλογές του λογαριασμού και του χώρου εργασίας σας.',
+  'help.article.your-account-and-security.profile.heading': 'Το προφίλ σας',
+  'help.article.your-account-and-security.profile.body':
+    'Η ενότητα «Προφίλ» δείχνει το όνομα, το email και τον ρόλο σας στον χώρο εργασίας. Το όνομα και το email προέρχονται από τον λογαριασμό με τον οποίο συνδέεστε.',
+  'help.article.your-account-and-security.profile.regional':
+    'Στο «Ημερομηνίες, ποσά και μονάδες» μπορείτε να επιλέξετε δική σας ζώνη ώρας, νόμισμα, μορφή ημερομηνίας, πρώτη ημέρα της εβδομάδας και μονάδα απόστασης. Ό,τι μένει στην προεπιλογή ακολουθεί τον χώρο εργασίας. Επιλέξτε «Αποθήκευση αλλαγών» για να κρατήσετε τις επιλογές σας.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Γλώσσα, εμφάνιση και ειδοποιήσεις',
+  'help.article.your-account-and-security.preferences.language':
+    'Στην ενότητα «Γλώσσα» επιλέξτε τη γλώσσα στην οποία διαβάζετε το προϊόν. Η επιλογή ισχύει μόνο για εσάς, σε κάθε συσκευή όπου συνδέεστε. Το «Ακολούθησε τον χώρο εργασίας» σας επιστρέφει στη γλώσσα του χώρου εργασίας.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'Στην ενότητα «Εμφάνιση» μπορείτε:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Να επιλέξετε το θέμα «Φωτεινό», «Σκούρο» ή «Σύστημα». Το «Σύστημα» ακολουθεί τη συσκευή σας.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Να ενεργοποιήσετε το «Ευρεία διάταξη» για να χρησιμοποιείται όλο το πλάτος της εφαρμογής. Αποθηκεύεται μόνο σε αυτό το πρόγραμμα περιήγησης.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Να ενεργοποιήσετε το «Λιγότερη κίνηση» για πιο ήπιες κινήσεις.',
+  'help.article.your-account-and-security.preferences.map':
+    'Να διαλέξετε στο «Στιλ χάρτη» τον χάρτη του σχεδιαστή και του άτλαντα.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Να ενεργοποιήσετε το «Απόκρυψη των κωδικών επιβεβαίωσης μέχρι να τους ζητήσω», ώστε οι κωδικοί επιβεβαίωσης σε κρατήσεις και μεταφορές να μένουν κρυμμένοι ώσπου να πατήσετε έναν.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'Στην ενότητα «Ειδοποιήσεις» κάθε είδος συμβάντος έχει δικούς του διακόπτες, όπως «Στην εφαρμογή» και «Ηλ. ταχυδρομείο». Ισχύουν μόνο για εσάς: αν κλείσετε έναν, αλλάζει το τι μαθαίνετε, όχι το τι συμβαίνει.',
+  'help.article.your-account-and-security.security.heading':
+    'Σύνδεση και ασφάλεια',
+  'help.article.your-account-and-security.security.body':
+    'Η ενότητα «Ασφάλεια» δείχνει αν το email σας είναι επαληθευμένο και πώς συνδέεστε.',
+  'help.article.your-account-and-security.security.password':
+    'Για νέο κωδικό πρόσβασης, επιλέξτε «Αλλαγή κωδικού» και μετά «Ζητήστε νέο σύνδεσμο». Θα λάβετε με email έναν σύνδεσμο που λειτουργεί μία φορά και λήγει σε μία ώρα.',
+  'help.article.your-account-and-security.security.two-factor':
+    'Η επιλογή «Ταυτοποίηση δύο παραγόντων» ζητά κωδικό από εφαρμογή ελέγχου ταυτότητας όταν συνδέεστε με email και κωδικό πρόσβασης. Επιλέξτε «Ενεργοποίηση», επιβεβαιώστε τον κωδικό σας, προσθέστε το κλειδί ρύθμισης στην εφαρμογή και πληκτρολογήστε τον κωδικό που δείχνει.',
+  'help.article.your-account-and-security.security.passkeys':
+    'Στο «Διαχείριση κλειδιών πρόσβασης» προσθέτετε, μετονομάζετε και αφαιρείτε κλειδιά πρόσβασης, με τα οποία συνδέεστε με δακτυλικό αποτύπωμα, πρόσωπο ή κλειδί ασφαλείας.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Φυλάξτε τους εφεδρικούς κωδικούς',
+  'help.article.your-account-and-security.security.backup.body':
+    'Όταν ενεργοποιείτε τον έλεγχο δύο παραγόντων, λαμβάνετε εφεδρικούς κωδικούς που εμφανίζονται μόνο τότε. Καθένας λειτουργεί μία φορά αν δεν μπορείτε να χρησιμοποιήσετε την εφαρμογή.',
+  'help.article.your-account-and-security.security.sessions':
+    'Το «Αποσύνδεση» τερματίζει τη συνεδρία σε αυτό το πρόγραμμα περιήγησης, ενώ οι άλλες συσκευές μένουν συνδεδεμένες. Για να τις αποσυνδέσετε, επιλέξτε «Αποσύνδεση άλλων συσκευών» όπου προσφέρεται.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Ο χώρος εργασίας σας',
+  'help.article.your-account-and-security.workspace.body':
+    'Ένας χώρος εργασίας έχει δικά του ταξίδια, μέρη και άτομα. Αν ανήκετε σε περισσότερους, αλλάζετε από το μενού λογαριασμού.',
+  'help.article.your-account-and-security.workspace.settings':
+    'Η ενότητα «Χώρος εργασίας», στις «Ρυθμίσεις», δείχνει τα μέλη και τους ρόλους τους, τις θέσεις σε χρήση και τις εκκρεμείς προσκλήσεις. Στο «Κοινές προεπιλογές», ένας ιδιοκτήτης ή διαχειριστής του χώρου ορίζει νόμισμα, γλώσσα, ζώνη ώρας, μορφή ημερομηνίας, πρώτη ημέρα της εβδομάδας και μονάδα απόστασης με τα οποία ξεκινούν τα μέλη.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Για να προσκαλέσει κάποιον, ένας ιδιοκτήτης ή διαχειριστής ανοίγει το «Διαχείριση» στο μενού λογαριασμού και μετά το «Μέλη».',
+  'help.article.your-account-and-security.workspace.leave':
+    'Για να αποχωρήσετε, επιλέξτε «Αποχώρηση από τον χώρο εργασίας» δίπλα στο όνομά σας στη λίστα μελών και επιβεβαιώστε. Χάνετε την πρόσβαση στον χώρο εργασίας. Ο λογαριασμός σας παραμένει, όπως και τα ταξίδια και οι εγγραφές εξόδων του χώρου.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Ο τελευταίος ιδιοκτήτης',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Ένας χώρος εργασίας έχει πάντα τουλάχιστον έναν ιδιοκτήτη. Αν είστε ο μόνος, δεν μπορείτε να αποχωρήσετε.',
+  'help.article.getting-started.next.account.label':
+    'Ο λογαριασμός σας και η ασφάλεια',
+  'help.article.getting-started.next.account.description':
+    'Ρυθμίστε γλώσσα και θέμα, διαχειριστείτε τη σύνδεση και δείτε τον χώρο εργασίας σας.',
+  'help.article.keyboard-shortcuts.title': 'Συντομεύσεις πληκτρολογίου',
+  'help.article.keyboard-shortcuts.summary':
+    'Τα πλήκτρα που λειτουργούν όταν γράφετε σε μια συζήτηση, μετακινείτε στοιχεία στον προγραμματιστή και χρησιμοποιείτε τον χάρτη και τις λίστες του.',
+  'help.article.keyboard-shortcuts.intro':
+    'Αυτές είναι όλες οι συντομεύσεις πληκτρολογίου του προϊόντος. Καμία δεν λειτουργεί παντού: κάθε μία ισχύει μόνο εκεί όπου περιγράφεται.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Γράφοντας σε μια συζήτηση',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Στο πλαίσιο μηνύματος μιας συζήτησης, σε συσκευή με ποντίκι ή trackpad:',
+  'help.article.keyboard-shortcuts.conv.send': 'Στέλνει το μήνυμα.',
+  'help.article.keyboard-shortcuts.conv.line': 'Προσθέτει μια νέα γραμμή.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Ακυρώνει όσο επεξεργάζεστε ένα μήνυμα ή απαντάτε σε ένα.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Σε οθόνη αφής, το Enter προσθέτει γραμμή. Για αποστολή χρησιμοποιήστε το κουμπί αποστολής.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Μετακίνηση στοιχείων στον προγραμματιστή',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Κάθε στάση, σημείωση και μεταφορά μιας ημέρας έχει μια λαβή αναδιάταξης. Με εστιασμένη λαβή:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Σηκώνει το στοιχείο και, όσο κρατιέται, το αφήνει στην ημέρα πάνω από την οποία βρίσκεται. Το Enter κάνει το ίδιο.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Μετακινεί το κρατημένο στοιχείο πάνω και κάτω στο δρομολόγιο και ανάμεσα στις ημέρες.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Επαναφέρει το κρατημένο στοιχείο εκεί που ήταν.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Όταν δεν κρατιέται τίποτα, πρώτα σταματά την τοποθέτηση καρφίτσας στον χάρτη και μετά καθαρίζει την επιλογή.',
+  'help.article.keyboard-shortcuts.map.heading': 'Ο χάρτης και οι λίστες του',
+  'help.article.keyboard-shortcuts.map.list':
+    'Στον άτλαντα, η λίστα χωρών είναι μία στάση για το πλήκτρο Tab. Με εστιασμένη μια χώρα της λίστας:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Κινείται πάνω και κάτω στη λίστα, μία χώρα τη φορά.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Ανεβαίνει πέντε χώρες. Το Page Down κατεβαίνει πέντε.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Πηγαίνει στην πρώτη χώρα. Το End στην τελευταία.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Η πληκτρολόγηση της αρχής του ονόματος μιας χώρας μεταβαίνει σε αυτήν.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Το φίλτρο κατηγοριών πάνω από έναν χάρτη και τα χειριστήρια του χάρτη είναι γραμμές εργαλείων. Με εστιασμένο ένα κουμπί σε μία από αυτές:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Μετακινείται ανάμεσα στα κουμπιά: κατά μήκος του φίλτρου ή πάνω και κάτω στα χειριστήρια.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Πηγαίνει στο πρώτο κουμπί. Το End στο τελευταίο.',
+  'help.article.getting-started.next.shortcuts.label':
+    'Συντομεύσεις πληκτρολογίου',
+  'help.article.getting-started.next.shortcuts.description':
+    'Δείτε ποια πλήκτρα γράφουν, μετακινούν και περιηγούνται για εσάς.',
+  'help.article.plans-and-billing.title': 'Πλάνα και χρέωση',
+  'help.article.plans-and-billing.summary':
+    'Δες το πλάνο και τα όρια του χώρου εργασίας, άλλαξε πλάνο και διαχειρίσου την πληρωμή.',
+  'help.article.plans-and-billing.intro':
+    'Ένα πλάνο ανήκει σε χώρο εργασίας, όχι σε άτομο. Όλα βρίσκονται στην οθόνη «Χρεώσεις» των Ρυθμίσεων.',
+  'help.article.plans-and-billing.read.heading':
+    'Ανάγνωση του πλάνου και των ορίων του',
+  'help.article.plans-and-billing.read.body':
+    'Η κορυφή της οθόνης δείχνει το τρέχον πλάνο και αν ανανεώνεται ή λήγει. Από κάτω, η χρήση δείχνει πόσο από κάθε όριο έχει καταναλώσει ο χώρος: μέλη, ταξίδια, αποθήκευση και μέρη.',
+  'help.article.plans-and-billing.read.live':
+    'Η χρήση μετριέται ζωντανά και ακολουθεί το πλάνο που ισχύει τώρα. Ένας μετρητής λέει πότε εξαντλείται το όριό του και πότε το πλάνο δεν έχει όριο.',
+  'help.article.plans-and-billing.read.role.title':
+    'Μόνο οι ιδιοκτήτες και οι διαχειριστές μπορούν να αλλάξουν κάτι',
+  'help.article.plans-and-billing.read.role.body':
+    'Αν είσαι μέλος του χώρου εργασίας, μπορείς να διαβάσεις την οθόνη «Χρεώσεις» αλλά όχι να την αλλάξεις.',
+  'help.article.plans-and-billing.change.heading': 'Αλλαγή πλάνου',
+  'help.article.plans-and-billing.change.interval.title':
+    'Επίλεξε μηνιαία ή ετήσια',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Χρησιμοποίησε τον διακόπτη «Περίοδος χρέωσης» πάνω από τα πλάνα.',
+  'help.article.plans-and-billing.change.members.title': 'Όρισε τα μέλη',
+  'help.article.plans-and-billing.change.members.detail':
+    'Σε πλάνο που χρεώνεται ανά μέλος, επίλεξε πρώτα τον αριθμό των μελών. Δεν μπορεί να είναι μικρότερος από τα άτομα που ήδη υπάρχουν στον χώρο.',
+  'help.article.plans-and-billing.change.choose.title': 'Επίλεξε το πλάνο',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Πάτησε το κουμπί του πλάνου που θες. Ανάλογα με την αλλαγή, πας στην Polar για να πληρώσεις ή η αλλαγή εφαρμόζεται και επιστρέφεις εδώ.',
+  'help.article.plans-and-billing.change.confirm':
+    'Η οθόνη επιβεβαιώνει μετά το νέο πλάνο ή λέει ότι η αλλαγή είναι προγραμματισμένη και πότε ισχύει. Αν περιμένει ακόμη, χρησιμοποίησε «Ανανέωση».',
+  'help.article.plans-and-billing.change.code':
+    'Έχεις κωδικό προσφοράς; Άνοιξε «Έχετε κωδικό προσφοράς;» πάνω από τα πλάνα και γράψ’ τον. Ισχύει από την επόμενη ανανέωση.',
+  'help.article.plans-and-billing.pay.heading': 'Διαχείριση πληρωμής',
+  'help.article.plans-and-billing.pay.body':
+    'Το «Διαχείριση χρεώσεων» ανοίγει την πύλη χρέωσης της Polar, του παρόχου πληρωμών μας. Εκεί διαχειρίζεσαι κάρτα, διεύθυνση χρέωσης και αποδείξεις, καθώς και την ακύρωση.',
+  'help.article.plans-and-billing.pay.none':
+    'Όσο ένας χώρος δεν έχει επιλέξει επί πληρωμή πλάνο, δεν έχει προφίλ χρέωσης και το «Διαχείριση χρεώσεων» είναι απενεργοποιημένο. Η επιλογή επί πληρωμή πλάνου το δημιουργεί.',
+  'help.article.plans-and-billing.pay.orders':
+    'Το «Παραγγελίες», πιο κάτω στην οθόνη, παραθέτει τις παραγγελίες του χώρου, τις νεότερες πρώτα.',
+  'help.article.plans-and-billing.pay.failed':
+    'Αν η τελευταία πληρωμή δεν πέρασε, το λέει το μπλοκ του πλάνου στην κορυφή. Ενημέρωσε την κάρτα σου στην πύλη.',
+  'help.article.getting-started.next.billing.label': 'Πλάνα και χρέωση',
+  'help.article.getting-started.next.billing.description':
+    'Δες το πλάνο και τα όρια, άλλαξε πλάνο και διαχειρίσου την πληρωμή.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

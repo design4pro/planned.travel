@@ -113,7 +113,7 @@ Specifically:
 | Background work   | Queues + Cron Triggers                                                                                                                                                                                                                                                       |
 | Auth              | Better Auth on D1 (email+password, social, passkeys, TOTP)                                                                                                                                                                                                                   |
 | Billing           | Polar.sh (Checkout + Customer Portal + webhooks)                                                                                                                                                                                                                             |
-| Email             | Resend-compatible REST: `EMAIL_API_URL` var + `EMAIL_API_KEY` secret. Ten React Email templates in `src/server/email/templates/**`, the message contract and subject lines in `src/server/auth/email.ts`, delivery in `src/server/queue/handlers/email.ts`                   |
+| Email             | Resend-compatible REST: `EMAIL_API_URL` var + `EMAIL_API_KEY` secret. Eleven React Email templates in `src/server/email/templates/**`, the message contract and subject lines in `src/server/auth/email.ts`, delivery in `src/server/queue/handlers/email.ts`                |
 | Maps              | MapLibre GL + Protomaps `.pmtiles` from R2                                                                                                                                                                                                                                   |
 | Server state      | TanStack Query + Start server functions                                                                                                                                                                                                                                      |
 | Forms             | TanStack Form + Zod v4                                                                                                                                                                                                                                                       |
@@ -211,12 +211,16 @@ now reads `worker-configuration.d.ts` itself.
 Phase A rewrote the bodies as React components and left the transport untouched, so the pipeline
 now has three parts and one seam between each:
 
-1. **Ten templates** under `src/server/email/templates/`, one file each, all re-exported from
-   `src/server/email/index.ts`. Five carry the account lifecycle - `verify-email`,
-   `reset-password`, `email-changed`, `delete-account`, `organization-invitation` - and four are
-   phase A's billing set: `subscription-confirmed`, `plan-changed`, `payment-failed`,
-   `pack-purchased`. `passkey-changed` serves both account passkey notices (#1186). Nothing in that
-   directory touches a Worker binding; product identity arrives as an `EmailBrand` prop, which is what lets every template render under plain Node in a test.
+1. **Eleven templates** under `src/server/email/templates/`, one file each. Ten serve
+   `TransactionalEmailMessage` and are re-exported from `src/server/email/index.ts`. Five carry the
+   account lifecycle - `verify-email`, `reset-password`, `email-changed`, `delete-account`,
+   `organization-invitation` - and four are phase A's billing set: `subscription-confirmed`,
+   `plan-changed`, `payment-failed`, `pack-purchased`. `passkey-changed` serves both account
+   passkey notices (#1186). The eleventh, `workspace-deleted`, carries the workspace deletion
+   receipt and refusal notice; `src/server/workspace-deletion/delivery.ts` imports it directly,
+   renders it and enqueues it without `queueAuthEmail()`. Nothing in that directory touches a
+   Worker binding; product identity arrives as an `EmailBrand` prop, which is what lets every
+   template render under plain Node in a test.
 2. **`renderEmailBody()`** in `src/server/email/render.ts` turns one element into
    `{ html, text }`. Both halves come from `@react-email/components`, which re-exports
    `@react-email/render`'s `render()` and `toPlainText()`; nothing imports the `react-email` CLI,
@@ -229,7 +233,8 @@ now has three parts and one seam between each:
    pulls `prettier/standalone`, `prettier/plugins/html` and `html-to-text`, about 540 kB that would
    otherwise land on the cold start of every authenticated request, because this module is
    reachable from Better Auth.
-3. **`src/server/auth/email.ts`** owns the message union, the subject lines and the analytics tags,
+3. **`src/server/auth/email.ts`** owns the message union, the subject lines and the analytics tags
+   (the workspace deletion mail takes its subject from the catalogue in its own delivery module),
    and `src/server/queue/handlers/email.ts` POSTs the rendered message to the Resend-compatible
    endpoint named by `EMAIL_API_URL` using the `EMAIL_API_KEY` secret, with an idempotency key.
    The handler fails loudly when the key is unset.
@@ -364,7 +369,7 @@ Every domain row is scoped by `organization_id`. A user belongs to one or more o
 through `member`. **Every** query goes through a scoped repository in `src/server/repos/**`
 that takes an explicit tenant context — never a raw `db.select()` from a route or component.
 Tenant isolation is enforced in the repository layer and covered by tests. The bounded
-`…Unscoped` shape below, four closed catalog members, identity-table provisioning, bounded account-auth capability and seven-table content/release repositories (§6, ADR 0051) are the explicit exceptions to the tenant-context argument.
+`…Unscoped` shape below, six closed catalog members, identity-table provisioning, bounded account-auth capability and seven-table content/release repositories (§6, ADR 0051) are the explicit exceptions to the tenant-context argument.
 
 Erasure repository primitives use `createErasureScope` (`server/erasure/scope.ts`), the single
 factory for the reserved `system:erasure` owner actor. It binds one organization and no session;
@@ -436,12 +441,15 @@ test lists the importers and fails on a third. The decision is made once, by `ap
 #### Global-catalogue carve-out
 
 "Every domain row is scoped by `organization_id`" and "every query goes through a scoped
-repository" have a carve-out with exactly four members, and this section states all four. The
+repository" have a carve-out with exactly six members, and this section states all six. The
 first is a set of tables, excepted from both rules and stated immediately below. The second is a
 single query over rows that do carry an `organization_id`, excepted from the repository rule alone
 and admitted by amendment at the end of this section. The third is the erasure catalog: ids-only discovery and narrowly named system-actor cleanup
 primitives, admitted by amendments below.
 The fourth discovers only organisation ids for the weekly tenant audit retention sweep.
+The fifth discovers only organisation and trip ids for the weekly archived trip retention sweep
+(ADR 0055). The sixth lists workspaces that have no member, for the platform console, and records
+the deletion of one of them.
 
 Thirteen tables are platform content or recovery state rather than tenant data:
 
@@ -729,7 +737,27 @@ query capacity for sibling jobs. `created_at` is the only retention criterion, n
 written, and `drained: false` is logged at error level. The catalog module-graph guard forbids
 reaching repositories from discovery. `TENANT_AUDIT_RETENTION_DAYS = 400` is owner confirms.
 
-Four members, and that list is closed as firmly as the thirteen names are. A fifth exception —
+The fifth member is `catalog/trip-retention.ts` (ADR 0055), reached only from
+`queue/trip-retention.ts` in the same weekly cron. Its two discovery queries return organisation
+and trip ids only, are filtered on the 12-month archive cutoff and the 30-day notice cutoff, are
+read-only and bounded (10 trips each per run). The notice runs under a `TenantScope` built from a
+member of the trip, as a reminder does; the delete runs under role `member` and the reserved
+placeholder `system:trip-retention` through `repos/trip-retention.ts`, whose every statement repeats
+the retention predicate, so a restored trip is kept. A trip with no member left in the workspace is
+never scheduled: nothing is deleted without a notice.
+
+The sixth member is `catalog/memberless-workspaces.ts`, reached from the console functions in
+`server/fns/console/workspaces.ts` (`workspace:list`, `workspace:delete`, docs/ACCESS.md §2.3d) and
+from the deletion driver's invitation re-check. `listMemberlessWorkspaces` is read-only and
+keyset-paged and returns organisation id, creation date, subscription plan and status, only for
+organisations with no `member` row: no name, person, address, content, count or provider id.
+`hasPendingInvitation` answers one boolean for one organisation. `admitMemberlessWorkspaceDeletion`
+writes one `workspace_deletions` row in a single `INSERT` that repeats every refusal (a member, a
+pending unexpired invitation, a live paid subscription), and reads row counts into that row's
+snapshot for the audit. It deletes nothing and builds no `TenantScope`; the deletion, and its
+`platform.workspace.deleted` audit row, belong to the workspace-deletion driver (ADR 0048).
+
+Six members, and that list is closed as firmly as the thirteen names are. A seventh exception —
 another cross-tenant read, another module handed a plain `Database`, other than an `…Unscoped`
 repos function of the FU-3 shape above — is an amendment to this section, not something a builder
 takes on the way past.
@@ -897,7 +925,7 @@ Rules:
 - All SQL lives in `server/repos`, normally through the tenant-scoped base repository; the closed account-auth boundary above and FU-3
   permits the bounded `…Unscoped` shape above with a plain `Database`; the fifth exception admits only the seven-table content/release boundary (ADR 0051). Routes call server functions; server functions call repos.
 - The account-auth repository is the fourth exception (ADR 0049), and the bounded content/release repositories are the fifth (ADR 0051). The original three remain closed: the bounded `…Unscoped` shape above, `server/catalog`
-  and the identity-table access of the auth provisioning module. §5 states `server/catalog` as a closed list of four. The
+  and the identity-table access of the auth provisioning module. §5 states `server/catalog` as a closed list of six. The
   first member is thirteen global tables: eleven carry no `organization_id`, while
   `provider_usage` and `workspace_deletions` carry attribution only, so none of them can pass through the tenant
   repository, and every path that mutates or serves that platform content is guarded instead by an
@@ -915,8 +943,12 @@ Rules:
   Deletes use a member `TenantScope` with the reserved `system:tenant-audit-retention` placeholder,
   through `repos/audit.ts`, by `created_at` alone: 400 days, 200 ids per batch, at most 250 batches
   shared across the run (200 in the shared weekly invocation), no self-audit, error on
-  `drained: false`. Four, and closed; a fifth one changes
-  this contract.
+  `drained: false`. The fifth is `catalog/trip-retention.ts` (ADR 0055): a session-less, ids-only,
+  cutoff-filtered, read-only, bounded discovery read called only by `queue/trip-retention.ts`, with
+  every other read and write going through a `TenantScope`. The sixth is
+  `catalog/memberless-workspaces.ts`: the console's closed projection of workspaces with no member,
+  plus the one guarded ledger insert that records a deletion of one. Six, and closed; a seventh one
+  changes this contract.
 - The third stated exception is `src/server/auth/provisioning.ts` (workspace creation and sign-up
   provisioning). It reads `user` and reads and writes `organization` and `member`, all Better Auth
   identity tables imported from `server/db/auth-schema` and never from the tenant schema; a create
@@ -948,7 +980,7 @@ Rules:
   `requirePermission` the console uses and reaches data through `server/catalog`; it never grows
   a second authorisation path or a second query layer.
 - Transactional mail is three directories, not one, and §3 describes the seams between them.
-  `server/email` holds the ten templates and `renderEmailBody()`; it touches no Worker binding
+  `server/email` holds the eleven templates and `renderEmailBody()`; it touches no Worker binding
   and takes product identity as a prop, which is what lets it render under plain Node in a test.
   `server/auth/email.ts` owns the message union, the subject lines and the analytics tags.
   `server/queue/handlers/email.ts` delivers. A template that imports a binding, or an `auth/`

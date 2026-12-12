@@ -34,6 +34,12 @@ const fields = () =>
 const field = () => fields().at(-1)!
 
 type ManagerProps = ComponentProps<typeof LabelManager>
+const never = () => new Promise<never>(() => undefined)
+/** The listed names, top to bottom. */
+const names = () =>
+  screen
+    .getAllByRole('button', { name: /^Rename / })
+    .map((node) => node.getAttribute('aria-label')!.slice('Rename '.length))
 
 /** The manager over a list that changes the way the screen's reload would change it. */
 function Manager({
@@ -143,7 +149,8 @@ describe('LabelManager', () => {
       labelId: 'food',
       name: 'Eat',
     })
-    await waitFor(() => expect(focused()).toBe(button('Rename Food')))
+    // This harness never reads the labels again, so the row keeps the name that was sent.
+    await waitFor(() => expect(focused()).toBe(button('Rename Eat')))
 
     const swatches = screen.getByRole('group', { name: 'Colour of Rain' })
     await user.click(swatches.querySelectorAll('button')[1]!)
@@ -238,6 +245,65 @@ describe('LabelManager', () => {
     const user = userEvent.setup()
     await user.type(field(), 'Last{Enter}')
     await waitFor(() => expect(focused()).toBe(button('Rename Last')))
+  })
+
+  // A write can answer long after the keystroke that sent it. Whatever it will change in the
+  // layout is drawn at once, so nothing moves under the reader when the answer lands.
+  it('draws a new label where it will be listed before the write answers', async () => {
+    const onPreview = vi.fn()
+    const user = manager({ create: () => never(), onPreview }, [
+      { ...food, sortOrder: 1 },
+      rain,
+    ])
+    await user.type(field(), 'View{Enter}')
+    expect(names()).toEqual(['Rain', 'View', 'Food'])
+    expect(onPreview).toHaveBeenLastCalledWith({
+      change: {
+        kind: 'create',
+        name: 'View',
+        colour: expect.stringMatching(/^#/),
+      },
+      base: expect.any(Array),
+    })
+  })
+
+  // The router reports a reload done before the new labels have rendered.
+  it('keeps the new label drawn until the stored labels arrive', async () => {
+    const user = manager({
+      create: async () => ({ ok: true, label: label('view', 'View') }),
+    })
+    await user.type(field(), 'View{Enter}')
+    await waitFor(() => expect(screen.getByText('Label saved')).toBeTruthy())
+    expect(names()).toEqual(['Food', 'Rain', 'View'])
+  })
+
+  it('closes the rename field before the write answers', async () => {
+    const user = manager({ update: () => never() })
+    await user.click(button('Rename Food'))
+    await user.clear(fields()[0]!)
+    await user.type(fields()[0]!, 'Zoo{Enter}')
+    expect(fields()).toHaveLength(1)
+    expect(names()).toEqual(['Rain', 'Zoo'])
+    expect(focused()).toBe(button('Rename Zoo'))
+  })
+
+  it('takes a deleted row away before the write answers', async () => {
+    const user = manager({ remove: () => never() })
+    await user.click(button('Delete Food'))
+    await user.click(button('Delete label'))
+    expect(names()).toEqual(['Rain'])
+    expect(focused()).toBe(button('Delete Rain'))
+  })
+
+  it('puts the rename field back, with what was typed, when the write is refused', async () => {
+    const onPreview = vi.fn()
+    const update = vi.fn().mockRejectedValue(new Error('offline'))
+    const user = manager({ update, onPreview })
+    await user.click(button('Rename Food'))
+    await user.type(fields()[0]!, 's{Enter}')
+    await waitFor(() => expect(button('Try again')).toBeTruthy())
+    expect(fields()[0]!.value).toBe('Foods')
+    expect(onPreview).toHaveBeenLastCalledWith(null)
   })
 
   it('withdraws the retry of a failed delete once the label is kept', async () => {

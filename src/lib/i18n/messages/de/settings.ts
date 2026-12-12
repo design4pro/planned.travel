@@ -921,6 +921,443 @@ const messages = {
   'taxonomy.colourInvalid': 'Gib eine Hex-Farbe ein, etwa #3b82f6.',
   'taxonomy.categoryRemoved':
     'Diese Kategorie wurde entfernt. Wähle eine andere oder lasse den Ort ohne Kategorie.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Handbuch',
+  'help.eyebrow': 'Handbuch',
+  'help.title': 'So nutzt du planned.travel',
+  'help.description': 'Wie die Ansichten zusammenhängen, einfach erklärt.',
+  'help.search.label': 'Artikel nach Titel finden',
+  'help.search.placeholder': 'Nach Titel suchen',
+  'help.search.count': {
+    one: '{count} Artikel gefunden',
+    other: '{count} Artikel gefunden',
+  },
+  'help.search.clear': 'Suche löschen',
+  'help.empty.title': 'Dazu passt nichts',
+  'help.empty.body':
+    'Versuch es mit einem kürzeren Wort oder lösche die Suche, um alle Artikel zu sehen.',
+  'help.contents': 'Inhalt',
+  'help.contents.label': 'Inhalt des Handbuchs',
+  'help.next': 'Weiter: {title}',
+  'help.anchor.copy': 'Link zu {section} kopieren',
+  'help.anchor.copied': 'Link kopiert',
+  'help.anchor.failed':
+    'Der Link konnte nicht kopiert werden. Die Adresszeile zeigt jetzt auf diesen Abschnitt.',
+  'help.notFound.title': 'Diesen Artikel gibt es nicht',
+  'help.notFound.body':
+    'Der Link ist vielleicht veraltet oder falsch geschrieben. Im Handbuch steht die aktuelle Liste.',
+  'help.notFound.back': 'Zurück zum Handbuch',
+  'help.error': 'Das Handbuch wurde nicht geladen',
+  'help.article.getting-started.title': 'Erste Schritte',
+  'help.article.getting-started.summary':
+    'Dein Arbeitsbereich, deine erste Reise und wo du alles findest.',
+  'help.article.getting-started.intro':
+    'planned.travel hält eine Reise an einem Ort zusammen: die Tage, die Reservierungen, das Gepäck und das Geld.',
+  'help.article.getting-started.workspace.heading':
+    'Dein Arbeitsbereich und deine Reisen',
+  'help.article.getting-started.workspace.body':
+    'Alles, was du planst, liegt in einem Arbeitsbereich, und jede Reise gehört zu genau einem. Eine neue Reise ist nur für ihre Mitglieder sichtbar, bis die Sichtbarkeit geändert wird.',
+  'help.article.getting-started.workspace.switch':
+    'Du arbeitest immer in einem Arbeitsbereich. Das Kontomenü listet alle auf, zu denen du gehörst, damit du zwischen ihnen wechseln oder einen neuen anlegen kannst.',
+  'help.article.getting-started.trip.heading': 'Eine Reise beginnen',
+  'help.article.getting-started.trip.open.title': 'Öffne deine Reisen',
+  'help.article.getting-started.trip.open.detail':
+    'Wähle in der Navigation Meine Reisen und dann Alle Reisen. Wenn du noch keine Reise hast, bietet dir der erste Bildschirm an, eine zu beginnen.',
+  'help.article.getting-started.trip.new.title': 'Wähle Neue Reise',
+  'help.article.getting-started.trip.new.detail':
+    'Gib der Reise einen Namen. Mehr braucht es nicht: Ziel, Daten und Budgetwährung können warten.',
+  'help.article.getting-started.trip.create.title': 'Lege die Reise an',
+  'help.article.getting-started.trip.create.detail':
+    'Wähle Reise anlegen. Wenn du Daten eingegeben hast, entsteht daraus der Ablauf Tag für Tag.',
+  'help.article.getting-started.trip.undated.title': 'Noch keine Daten?',
+  'help.article.getting-started.trip.undated.body':
+    'Auch eine Reise ohne Daten hat nummerierte Tage, sodass du planen kannst, bevor du etwas buchst.',
+  'help.article.getting-started.around.heading': 'Dich zurechtfinden',
+  'help.article.getting-started.around.body':
+    'Vier Bereiche sind immer in der Navigation, auf einem breiten Bildschirm oben und auf dem Telefon unten:',
+  'help.article.getting-started.around.trips':
+    'Meine Reisen: was als Nächstes ansteht und jede Reise, die du planst.',
+  'help.article.getting-started.around.vacay':
+    'Urlaub: die Tage, an denen du weg bist, neben denen aller anderen.',
+  'help.article.getting-started.around.atlas':
+    'Weltkarte: eine Karte der Länder, in denen du warst.',
+  'help.article.getting-started.around.journey':
+    'Tagebuch: ein Reisetagebuch aus deinen Reisen.',
+  'help.article.getting-started.around.tabs':
+    'Innerhalb einer Reise gibt es die Tabs Ablauf, Transfers, Buchen, Listen, Kosten, Dateien und Austausch.',
+  'help.article.getting-started.around.menu':
+    'Im Kontomenü hinter deinem Bild findest du Einstellungen, Tarif und Abrechnung und dieses Handbuch.',
+  'help.article.getting-started.next.heading': 'Wie es weitergeht',
+  'help.article.getting-started.next.trips.label': 'Deine Reisen',
+  'help.article.getting-started.next.trips.description':
+    'Sieh dir alle Reisen an oder beginne eine neue.',
+  'help.article.getting-started.next.settings.label': 'Einstellungen',
+  'help.article.getting-started.next.settings.description':
+    'Dein Profil, Sprache, Darstellung und Benachrichtigungen.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Eine Reise Tag für Tag planen',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Füge Orte hinzu, gib ihnen einen Tag und behalte Notizen und Transfers gleich daneben.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Der Tab Ablauf einer Reise zeigt sie Tag für Tag, neben einer Karte und einem Bereich mit den Orten, die du gesammelt hast.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Tage und Stopps',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Jeder Tag hat eine Liste in der Reihenfolge, in der du ihn erlebst: Stopps, Notizen und Transfers. Ein Stopp ist ein Ort, den du auf einen Tag gelegt hast.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Ein Ort ohne Tag wartet im Bereich Orte, bis du ihm einen gibst.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Wer den Plan ändern kann',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Der Inhaber der Reise und die Bearbeiter können ihn ändern. Alle anderen können ihn lesen, und eine archivierte Reise ist schreibgeschützt.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Einen Ort hinzufügen',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Wähle Ort hinzufügen',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Damit öffnet sich ein Formular für den neuen Ort.',
+  'help.article.planning-a-trip-day-by-day.add.name.title':
+    'Gib ihm einen Namen',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Ein Name reicht für den Anfang. Die Position kannst du später festlegen.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Wähle einen Tag oder lass ihn ungeplant',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Mit einem Tag wird er dort zu einem Stopp. Ohne Tag bleibt er im Bereich Orte.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Wenn du lieber auf der Karte beginnst, öffne das Menü neben Ort hinzufügen, wähle Auf der Karte platzieren und markiere die Stelle.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Zwischen Tagen verschieben',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Ziehe einen Stopp oder eine Notiz am Griff, um die Reihenfolge zu ändern oder den Eintrag auf einen anderen Tag zu legen. Im Menü eines Stopps findest du auch Auf einen anderen Tag verschieben und Zurück zu ungeplant.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Ein Ort kann an einem Tag nur einmal vorkommen, und eine Notiz gehört immer zu einem Tag.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Wenn ein Griff zum Umsortieren den Fokus hat: Nimm den Eintrag auf, bewege ihn mit den Pfeiltasten und drücke erneut, um ihn abzulegen. Escape setzt ihn zurück.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Stopps mit Uhrzeit',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Widerspricht eine neue Position der Uhrzeit eines Eintrags, wirst du vorher gefragt. Beim Verschieben wird die Uhrzeit entfernt.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Notizen',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Wähle an einem Tag Notiz hinzufügen für alles, was kein Ort ist, etwa eine Erinnerung, Tickets abzuholen.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Im Tag erscheint die eine Zeile der Notiz. Du kannst ausführlichere Angaben, eine Uhrzeit und ein Symbol ergänzen.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Reservierungen und Transport im Tag',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Wähle einen Tag aus, um Übernachtungen, Notizen und Reservierungen zusammen zu sehen. Von dort aus kannst du eine Übernachtung hinzufügen.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Transfers, die du im Tab Transfers hinzufügst, erscheinen an den Tagen, an denen sie stattfinden. Der Tag eines Transfers ergibt sich aus seinen Daten, ändere sie also in diesem Tab.',
+  'help.article.getting-started.next.planning.label':
+    'Eine Reise Tag für Tag planen',
+  'help.article.getting-started.next.planning.description':
+    'Orte hinzufügen, Tage ordnen und Notizen festhalten.',
+  'help.article.money-and-who-owes-what.title': 'Geld und wer wem was schuldet',
+  'help.article.money-and-who-owes-what.summary':
+    'Halte fest, was eine Reise kostet, teile es auf und sieh, wer wem etwas schuldet.',
+  'help.article.money-and-who-owes-what.intro':
+    'Öffne eine Reise und wähle Kosten. Dort stehen die Ausgaben der Reise und was jede Person schuldet und bekommt.',
+  'help.article.money-and-who-owes-what.expense.heading':
+    'Eine Ausgabe erfassen',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Ausgabe hinzufügen wählen',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Die Schaltfläche steht oben im Tab Kosten.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Sagen, wofür es war',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Gib einen Namen und einen Betrag ein. Du kannst auch Kategorie und Datum setzen und eine Notiz hinzufügen.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Wählen, wer bezahlt hat',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Bezahlt von steht zunächst auf Noch niemand. Wähle die Person, die bezahlt hat, damit die anderen ihr etwas schulden, und dann Ausgabe hinzufügen.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Eine Ausgabe kannst du in ihrer Zeile bearbeiten oder löschen. Das Löschen lässt sich nicht rückgängig machen.',
+  'help.article.money-and-who-owes-what.split.heading': 'Aufteilen',
+  'help.article.money-and-who-owes-what.split.body':
+    'Eine neue Ausgabe wird gleichmäßig auf alle in der Reise aufgeteilt. Entferne den Haken bei allen, die es nicht betrifft, oder wähle eine andere Aufteilung.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Gleichmäßig: Alle Beteiligten zahlen gleich viel.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Genau: Du trägst ein, was jede Person schuldet, und die Beträge müssen die Gesamtsumme ergeben.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Anteile: Du gewichtest die Aufteilung, zum Beispiel 2 Anteile für ein Paar und 1 für alle anderen.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Prozent: Du gibst jeder Person einen Prozentsatz, und zusammen müssen es 100 sein.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Währungen',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Jede Reise hat eine Budgetwährung, die beim Anlegen gewählt wird. Summen und Salden stehen in dieser Währung.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Hast du in einer anderen Währung bezahlt, wähle sie bei der Ausgabe und trage ein, was es laut Kontoauszug in der Budgetwährung war. Beide Beträge werden gespeichert, und der Kurs dazwischen ändert sich nicht, wenn sich die Wechselkurse ändern. Hat die Reise für diese Währung schon einen Kurs, schlägt das Formular einen Betrag vor, den du ändern kannst.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Die Anzeigewährung ergänzt einen zweiten, ungefähren Wert in einer Währung deiner Wahl, nur für dich. Ein Wert ohne erfassten Kurs ist als Nicht umgerechnet markiert.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Budgetwährung ändern',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Das kann nur der Inhaber der Reise, im Tab Kosten. Er bestätigt einen Wechselkurs, und zu diesem werden Summen und Salden umgerechnet.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Abrechnen',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Unter Ausgleich steht, wer wem zahlen sollte, damit alle quitt sind. Salden zeigt, wie jede Person steht.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Wenn jemand bezahlt hat, wähle beim Vorschlag Ausgleichen, prüfe die Angaben und erfasse die Zahlung. Für jede andere Zahlung wähle Zahlung erfassen.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Eine Zahlung lässt sich nicht bearbeiten. Ist sie falsch, lösche sie und erfasse sie neu.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Es fließt kein Geld',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Eine erfasste Zahlung aktualisiert nur die Salden. Das Geld schickst du selbst, zum Beispiel per Überweisung oder bar.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Wer die Kosten ändern kann',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Inhaber und Bearbeiter der Reise können Ausgaben hinzufügen, bearbeiten und löschen sowie Zahlungen erfassen.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Betrachter und Mitglieder des Arbeitsbereichs, die die Reise sehen, ohne dabei zu sein, können die Kosten lesen, aber nicht ändern. Bei einer archivierten Reise kann sie niemand ändern, bis sie wiederhergestellt ist.',
+  'help.article.getting-started.next.money.label':
+    'Geld und wer wem was schuldet',
+  'help.article.getting-started.next.money.description':
+    'Kosten erfassen, aufteilen und abrechnen.',
+  'help.article.packing-lists.title': 'Packlisten',
+  'help.article.packing-lists.summary':
+    'Packlisten und Aufgaben anlegen, abhaken und eine Reise kopieren.',
+  'help.article.packing-lists.intro':
+    'Öffne eine Reise und wähle Listen. Dort stehen die Packlisten und Aufgaben der Reise.',
+  'help.article.packing-lists.packs.heading': 'Packlisten und Aufgaben',
+  'help.article.packing-lists.packs.add.title': 'Neue Liste wählen',
+  'help.article.packing-lists.packs.add.detail':
+    'Die Schaltfläche steht oben im Tab Listen.',
+  'help.article.packing-lists.packs.shape.title':
+    'Den Zweck der Liste festlegen',
+  'help.article.packing-lists.packs.shape.detail':
+    'Gib ihr einen Namen und wähle die Art: Packen, Zu tun, Einkäufe oder Dokumente. Lass unter Gehört zu die Auswahl Alle auf der Reise stehen oder wähle eine Person.',
+  'help.article.packing-lists.packs.items.title': 'Einträge hinzufügen',
+  'help.article.packing-lists.packs.items.detail':
+    'Tippe einen Eintrag in das Feld unter der Liste und drücke Enter. Die Schaltfläche neben dem Feld öffnet das ganze Formular, in dem du Gewicht, Gruppe oder zuständige Person angibst.',
+  'help.article.packing-lists.packs.groups':
+    'Mit Gruppe hinzufügen ordnest du Einträge unter Überschriften wie Kleidung. Eine leere Packliste bietet außerdem Starterset hinzufügen an, mit üblichen Dingen für den Anfang.',
+  'help.article.packing-lists.packs.templates':
+    'Um eine Liste wiederzuverwenden, wähle in ihrem Menü Als Vorlage speichern. Alle in deinem Arbeitsbereich sehen die Vorlage, und Aus einer Vorlage fügt einer Reise daraus eine neue Liste hinzu.',
+  'help.article.packing-lists.packs.roles.title': 'Wer Listen ändern kann',
+  'help.article.packing-lists.packs.roles.body':
+    'Wer die Reise besitzt oder bearbeiten darf, kann Listen ändern. Alle anderen, die die Reise sehen, können sie lesen. Bei einer archivierten Reise kann sie niemand ändern, bis sie wiederhergestellt ist.',
+  'help.article.packing-lists.ticking.heading': 'Dinge abhaken',
+  'help.article.packing-lists.ticking.body':
+    'Hake das Kästchen neben einem Eintrag ab, wenn er eingepackt oder erledigt ist. Alle, die die Liste öffnen, sehen denselben Haken, und der Fortschrittsbalken wächst mit.',
+  'help.article.packing-lists.ticking.filters':
+    'Noch zu tun und Fertig filtern die Einträge nach ihrem Haken. Geteilt zeigt die Listen für alle auf der Reise, Meine die, die dir gehören.',
+  'help.article.packing-lists.ticking.all':
+    'Das Menü einer Liste bietet Alles abhaken, Alle Häkchen entfernen und Für die nächste Reise zurücksetzen, wobei die Einträge bleiben und die Haken verschwinden.',
+  'help.article.packing-lists.copy.heading': 'Eine Reise kopieren',
+  'help.article.packing-lists.copy.body':
+    'Öffne unter Meine Reisen das Menü einer Reise und wähle Kopieren. Benenne die Kopie, setze die Daten oder wähle Ohne Daten kopieren und dann Reise kopieren. Wer eine Reise sehen kann, kann sie kopieren, und die Kopie gehört dieser Person.',
+  'help.article.packing-lists.copy.carries':
+    'Tage, Orte, Notizen und Listen werden übernommen, Aufgabenlisten ausgenommen. In einer kopierten Liste ist nichts abgehakt und niemand zugewiesen.',
+  'help.article.packing-lists.copy.stays.title': 'Was zurückbleibt',
+  'help.article.packing-lists.copy.stays.body':
+    'Reservierungen, Transporte, Aufenthalte, Ausgaben, Dateien und die Personen der Reise werden nicht kopiert.',
+  'help.article.getting-started.next.packing.label': 'Packlisten',
+  'help.article.getting-started.next.packing.description':
+    'Packen, abhaken und eine Reise kopieren.',
+  'help.article.sharing-a-trip.title': 'Eine Reise teilen',
+  'help.article.sharing-a-trip.summary':
+    'Füge Personen zu einer Reise hinzu, lege fest, was sie dürfen, und wer sie sehen kann.',
+  'help.article.sharing-a-trip.intro':
+    'Über Teilen oben in einer Reise öffnest du die Seite Personen. Sie zeigt, wer dabei ist und wer die Reise finden kann.',
+  'help.article.sharing-a-trip.members.heading':
+    'Reisemitglieder und ihre Rollen',
+  'help.article.sharing-a-trip.members.body':
+    'Ein Reisemitglied ist eine Person mit Konto, die zur Reise gehört. Jedes Mitglied hat genau eine Rolle.',
+  'help.article.sharing-a-trip.members.owner':
+    'Inhaber: darf alles, was ein Bearbeiter darf, und ändert außerdem die Angaben zur Reise, archiviert oder löscht sie und verwaltet ihre Personen.',
+  'help.article.sharing-a-trip.members.editor':
+    'Bearbeiter: ändert den Plan und die Kosten und beteiligt sich an Unterhaltung, Notizen und Umfragen der Reise.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Betrachter: liest die Reise samt Kosten und Unterhaltung, ändert aber nichts.',
+  'help.article.sharing-a-trip.members.add':
+    'Um jemanden hinzuzufügen, sucht ein Inhaber unter Jemanden hinzufügen eine Person aus dem Arbeitsbereich aus, wählt bei Kommt dazu als eine Rolle und dann Zur Reise hinzufügen.',
+  'help.article.sharing-a-trip.members.change':
+    'Ein Inhaber kann die Rolle eines Mitglieds ändern oder es aus der Liste entfernen. Eine Reise kann mehrere Inhaber haben.',
+  'help.article.sharing-a-trip.members.link':
+    'Ein Inhaber kann auch einen Einladungslink erstellen. Wer zum Arbeitsbereich gehört und ihn öffnet, kann als Betrachter oder Bearbeiter beitreten, nie als Inhaber. Wird der Link ersetzt oder ausgeschaltet, funktionieren bereits verschickte Kopien nicht mehr.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Jemand außerhalb des Arbeitsbereichs',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Nur Personen aus deinem Arbeitsbereich können Reisemitglieder werden. Neue Personen lädt zuerst ein Inhaber oder Admin des Arbeitsbereichs in den Einstellungen ein.',
+  'help.article.sharing-a-trip.guests.heading': 'Gäste',
+  'help.article.sharing-a-trip.guests.body':
+    'Ein Gast ist jemand, der mitreist und kein Konto hat. Ein Gast ist nur ein Name: Er kann sich nicht anmelden und erhält keine Benachrichtigungen.',
+  'help.article.sharing-a-trip.guests.add':
+    'Dafür trägt ein Inhaber unter Reisen mit dir einen Namen ein und wählt Gast hinzufügen. Zwei Gäste einer Reise können nicht denselben Namen haben, und eine Reise fasst bis zu 50 Gäste.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Ein Inhaber kann einen Gast umbenennen oder entfernen. Tritt die Person später als Mitglied bei, kann ein Inhaber den Gast mit diesem Mitglied zusammenführen. Das lässt sich nicht rückgängig machen.',
+  'help.article.sharing-a-trip.visibility.heading': 'Wer eine Reise sehen kann',
+  'help.article.sharing-a-trip.visibility.private':
+    'Eine neue Reise ist privat: Nur ihre Mitglieder sehen sie.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Unter Wer diese Reise finden kann kann ein Inhaber Für alle im Arbeitsbereich sichtbar einschalten. Dann können alle dort die Reise öffnen und lesen, den Plan ändern aber nur Inhaber und Bearbeiter.',
+  'help.article.sharing-a-trip.leaving.heading': 'Eine Reise verlassen',
+  'help.article.sharing-a-trip.leaving.body':
+    'Jedes Mitglied kann gehen: Wähle auf der Seite Personen neben deinem Namen Diese Reise verlassen und bestätige.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Was du hinzugefügt hast, bleibt in der Reise. Eine private Reise kannst du erst wieder öffnen, wenn du erneut hinzugefügt wirst. Ist die Reise für den Arbeitsbereich sichtbar, kannst du sie weiterhin lesen.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Das Verlassen löscht deinen Anteil an den Kosten nicht: Deine Anteile bleiben, und noch nicht beglichenes Geld bleibt in den Salden.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Der letzte Inhaber',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Eine Reise behält immer mindestens einen Inhaber. Bist du der einzige, mache zuerst jemand anderen zum Inhaber.',
+  'help.article.getting-started.next.sharing.label': 'Eine Reise teilen',
+  'help.article.getting-started.next.sharing.description':
+    'Personen hinzufügen, Rollen vergeben und die Sichtbarkeit wählen.',
+  'help.article.your-account-and-security.title':
+    'Dein Konto und die Sicherheit',
+  'help.article.your-account-and-security.summary':
+    'Dein Profil, das Aussehen und die Benachrichtigungen, die Anmeldung und dein Arbeitsbereich.',
+  'help.article.your-account-and-security.intro':
+    'Unter „Einstellungen“ im Kontomenü findest du die Optionen für dein Konto und deinen Arbeitsbereich.',
+  'help.article.your-account-and-security.profile.heading': 'Dein Profil',
+  'help.article.your-account-and-security.profile.body':
+    '„Profil“ zeigt deinen Namen, deine E-Mail-Adresse und deine Rolle im Arbeitsbereich. Name und E-Mail-Adresse stammen aus dem Konto, mit dem du dich anmeldest.',
+  'help.article.your-account-and-security.profile.regional':
+    'Unter „Datum, Geld und Einheiten“ kannst du Zeitzone, Währung, Datumsformat, Wochenbeginn und Entfernungseinheit selbst wählen. Was auf der Vorgabe des Arbeitsbereichs bleibt, folgt dem Arbeitsbereich. Mit „Änderungen speichern“ behältst du deine Auswahl.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Sprache, Aussehen und Benachrichtigungen',
+  'help.article.your-account-and-security.preferences.language':
+    'Unter „Sprache“ wählst du die Sprache, in der du das Produkt liest. Die Wahl gilt nur für dich, auf jedem Gerät, auf dem du dich anmeldest. Mit „Dem Arbeitsbereich folgen“ gilt wieder die Sprache des Arbeitsbereichs.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'Unter „Darstellung“ kannst du:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Das Design „Hell“, „Dunkel“ oder „Automatisch“ wählen. „Automatisch“ folgt deinem Gerät.',
+  'help.article.your-account-and-security.preferences.layout':
+    '„Breites Layout“ einschalten, um die ganze Breite der App zu nutzen. Das wird nur in diesem Browser gespeichert.',
+  'help.article.your-account-and-security.preferences.motion':
+    '„Bewegung reduzieren“ einschalten, um Animationen zurückzunehmen.',
+  'help.article.your-account-and-security.preferences.map':
+    'Unter „Kartenstil“ die Karte für den Planer und den Atlas wählen.',
+  'help.article.your-account-and-security.preferences.codes':
+    '„Bestätigungscodes verbergen, bis ich sie sehen möchte“ einschalten, damit Bestätigungscodes bei Reservierungen und Transporten verdeckt bleiben, bis du einen anklickst oder antippst.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'Unter „Mitteilungen“ hat jede Art von Ereignis eigene Schalter, darunter „In der App“ und „E-Mail“. Sie gelten nur für dich: Ein ausgeschalteter Schalter ändert, was dir mitgeteilt wird, nicht was passiert.',
+  'help.article.your-account-and-security.security.heading':
+    'Anmeldung und Sicherheit',
+  'help.article.your-account-and-security.security.body':
+    '„Sicherheit“ zeigt, ob deine E-Mail-Adresse bestätigt ist und wie du dich anmeldest.',
+  'help.article.your-account-and-security.security.password':
+    'Für ein neues Passwort wähle „Passwort ändern“ und dann „Neuen Link anfordern“. Du erhältst per E-Mail einen Link, der nur einmal funktioniert und nach einer Stunde abläuft.',
+  'help.article.your-account-and-security.security.two-factor':
+    '„Zwei-Faktor-Anmeldung“ verlangt bei der Anmeldung mit E-Mail-Adresse und Passwort einen Code aus einer Authenticator-App. Wähle „Einschalten“, bestätige dein Passwort, füge den Einrichtungsschlüssel in der App hinzu und gib den angezeigten Code ein.',
+  'help.article.your-account-and-security.security.passkeys':
+    'Unter „Zugangsschlüssel verwalten“ fügst du Passkeys hinzu, benennst sie um und entfernst sie. Mit ihnen meldest du dich per Fingerabdruck, Gesicht oder Sicherheitsschlüssel an.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Bewahre deine Backup-Codes auf',
+  'help.article.your-account-and-security.security.backup.body':
+    'Wenn du die Zwei-Faktor-Anmeldung einschaltest, bekommst du Backup-Codes, die nur dann angezeigt werden. Jeder funktioniert einmal, falls du deine Authenticator-App nicht nutzen kannst.',
+  'help.article.your-account-and-security.security.sessions':
+    '„Abmelden“ beendet die Sitzung in diesem Browser, andere Geräte bleiben angemeldet. Um sie abzumelden, wähle „Andere Geräte abmelden“, sofern angeboten.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Dein Arbeitsbereich',
+  'help.article.your-account-and-security.workspace.body':
+    'Ein Arbeitsbereich hat eigene Reisen, Orte und Personen. Gehörst du zu mehreren, wechselst du im Kontomenü zwischen ihnen.',
+  'help.article.your-account-and-security.workspace.settings':
+    '„Arbeitsbereich“ unter „Einstellungen“ zeigt die Mitglieder und ihre Rollen, die belegten Plätze und offene Einladungen. Unter „Gemeinsame Vorgaben“ legt ein Inhaber oder Admin des Arbeitsbereichs Währung, Sprache, Zeitzone, Datumsformat, Wochenbeginn und Entfernungseinheit fest, mit denen Mitglieder starten.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Um jemanden einzuladen, öffnet ein Inhaber oder Admin im Kontomenü „Verwaltung“ und dann „Mitglieder“.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Zum Verlassen wähle in der Mitgliederliste neben deinem Namen „Arbeitsbereich verlassen“ und bestätige. Du verlierst den Zugriff auf den Arbeitsbereich. Dein Konto bleibt bestehen, ebenso die Reisen und Kosteneinträge des Arbeitsbereichs.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Der letzte Inhaber',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Ein Arbeitsbereich behält immer mindestens einen Inhaber. Bist du der einzige, kannst du ihn nicht verlassen.',
+  'help.article.getting-started.next.account.label':
+    'Dein Konto und die Sicherheit',
+  'help.article.getting-started.next.account.description':
+    'Sprache und Design einstellen, die Anmeldung verwalten und den Arbeitsbereich ansehen.',
+  'help.article.keyboard-shortcuts.title': 'Tastenkürzel',
+  'help.article.keyboard-shortcuts.summary':
+    'Die Tasten, die beim Schreiben in einer Unterhaltung, beim Verschieben im Planer sowie auf der Karte und in ihren Listen funktionieren.',
+  'help.article.keyboard-shortcuts.intro':
+    'Das sind alle Tastenkürzel des Produkts. Keines gilt überall: Jedes wirkt nur dort, wo es beschrieben ist.',
+  'help.article.keyboard-shortcuts.conv.heading':
+    'In einer Unterhaltung schreiben',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Im Nachrichtenfeld einer Unterhaltung, auf einem Gerät mit Maus oder Trackpad:',
+  'help.article.keyboard-shortcuts.conv.send': 'Sendet die Nachricht.',
+  'help.article.keyboard-shortcuts.conv.line': 'Fügt eine neue Zeile ein.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Bricht ab, solange du eine Nachricht bearbeitest oder auf eine antwortest.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Auf einem Touchscreen fügt Enter eine Zeile ein. Zum Senden nutzt du die Senden-Schaltfläche.',
+  'help.article.keyboard-shortcuts.planner.heading': 'Im Planer verschieben',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Jeder Halt, jede Notiz und jeder Transport eines Tages hat einen Griff zum Umsortieren. Mit fokussiertem Griff:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Hebt das Element an und legt es, solange es gehalten wird, auf dem Tag ab, über dem es steht. Enter macht dasselbe.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Bewegt das gehaltene Element in der Route nach oben und unten und über Tage hinweg.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Legt das gehaltene Element wieder dorthin, wo es war.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Wenn nichts gehalten wird, beendet es zuerst das Setzen einer Markierung auf der Karte und hebt dann die Auswahl auf.',
+  'help.article.keyboard-shortcuts.map.heading': 'Die Karte und ihre Listen',
+  'help.article.keyboard-shortcuts.map.list':
+    'Im Atlas ist die Länderliste ein einziger Halt für die Tab-Taste. Mit einem fokussierten Land in der Liste:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Geht in der Liste nach oben und unten, ein Land nach dem anderen.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Geht fünf Länder nach oben. Page Down geht fünf nach unten.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Geht zum ersten Land. End geht zum letzten.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Wer den Anfang eines Ländernamens tippt, springt zu diesem Land.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Der Kategoriefilter über einer Karte und die Steuerelemente der Karte sind Werkzeugleisten. Mit einer fokussierten Schaltfläche darin:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Wechselt zwischen den Schaltflächen: entlang des Filters oder nach oben und unten durch die Steuerelemente.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Geht zur ersten Schaltfläche. End geht zur letzten.',
+  'help.article.getting-started.next.shortcuts.label': 'Tastenkürzel',
+  'help.article.getting-started.next.shortcuts.description':
+    'Sieh, welche Tasten für dich schreiben, verschieben und durchblättern.',
+  'help.article.plans-and-billing.title': 'Tarife und Abrechnung',
+  'help.article.plans-and-billing.summary':
+    'Lies den Tarif und die Grenzen deines Arbeitsbereichs, wechsle den Tarif und verwalte die Zahlung.',
+  'help.article.plans-and-billing.intro':
+    'Ein Tarif gehört zu einem Arbeitsbereich, nicht zu einer Person. Alles hier steht auf dem Bildschirm „Abrechnung“ in den Einstellungen.',
+  'help.article.plans-and-billing.read.heading': 'Tarif und Grenzen lesen',
+  'help.article.plans-and-billing.read.body':
+    'Oben auf dem Bildschirm steht der aktuelle Tarif und ob er sich verlängert oder endet. Darunter zeigt die Nutzung, wie viel von jeder Grenze der Arbeitsbereich verbraucht hat: Mitglieder, Reisen, Speicher und Orte.',
+  'help.article.plans-and-billing.read.live':
+    'Die Nutzung wird live gezählt und folgt dem Tarif, der gerade gilt. Eine Anzeige sagt, wenn ihre Grenze aufgebraucht ist und wenn der Tarif keine Grenze hat.',
+  'help.article.plans-and-billing.read.role.title':
+    'Nur Inhaber und Admins können etwas ändern',
+  'help.article.plans-and-billing.read.role.body':
+    'Als Mitglied des Arbeitsbereichs kannst du den Bildschirm „Abrechnung“ lesen, aber nicht ändern.',
+  'help.article.plans-and-billing.change.heading': 'Tarif wechseln',
+  'help.article.plans-and-billing.change.interval.title':
+    'Monatlich oder jährlich wählen',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Nutze den Schalter „Abrechnungsintervall“ über den Tarifen.',
+  'help.article.plans-and-billing.change.members.title':
+    'Die Mitglieder festlegen',
+  'help.article.plans-and-billing.change.members.detail':
+    'Bei einem Tarif, der pro Mitglied abgerechnet wird, wähle zuerst die Zahl der Mitglieder. Sie darf nicht unter der Zahl der Personen im Arbeitsbereich liegen.',
+  'help.article.plans-and-billing.change.choose.title': 'Den Tarif wählen',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Drücke die Schaltfläche beim gewünschten Tarif. Je nach Änderung gehst du zu Polar, um zu zahlen, oder die Änderung wird angewendet und du kommst hierher zurück.',
+  'help.article.plans-and-billing.change.confirm':
+    'Der Bildschirm bestätigt dann den neuen Tarif oder nennt das Datum, an dem die geplante Änderung gilt. Wartet er noch, nutze „Aktualisieren“.',
+  'help.article.plans-and-billing.change.code':
+    'Du hast einen Aktionscode? Öffne „Haben Sie einen Aktionscode?“ über den Tarifen und gib ihn ein. Er gilt ab deiner nächsten Verlängerung.',
+  'help.article.plans-and-billing.pay.heading': 'Zahlung verwalten',
+  'help.article.plans-and-billing.pay.body':
+    '„Abrechnung verwalten“ öffnet das Abrechnungsportal von Polar, unserem Zahlungsanbieter. Karte, Rechnungsadresse und Belege verwaltest du dort, und dort kündigst du auch.',
+  'help.article.plans-and-billing.pay.none':
+    'Solange ein Arbeitsbereich keinen kostenpflichtigen Tarif gewählt hat, gibt es kein Abrechnungsprofil, und „Abrechnung verwalten“ ist ausgeschaltet. Ein kostenpflichtiger Tarif legt eines an.',
+  'help.article.plans-and-billing.pay.orders':
+    '„Bestellungen“ weiter unten listet die Bestellungen des Arbeitsbereichs, die neueste zuerst.',
+  'help.article.plans-and-billing.pay.failed':
+    'Ging die letzte Zahlung nicht durch, sagt das der Tarifblock oben. Aktualisiere deine Karte im Portal.',
+  'help.article.getting-started.next.billing.label': 'Tarife und Abrechnung',
+  'help.article.getting-started.next.billing.description':
+    'Tarif und Grenzen lesen, den Tarif wechseln und die Zahlung verwalten.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

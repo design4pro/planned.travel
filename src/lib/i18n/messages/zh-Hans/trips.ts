@@ -503,6 +503,8 @@ const messages = {
   'plan.picking.lead': '点击地图以放置',
   'plan.picking.stop': '停止放置此标记',
   'plan.pinsHint': '标记会归属于其所在的那一天。拖动一行即可移动。',
+  'plan.route.direct': '直线距离 {distance}',
+  'plan.route.road': '{time}，道路距离 {distance}',
   'plan.mapLabel': '{trip}地图',
   'plan.workspace.resizeItinerary': '调整行程宽度',
   'plan.workspace.resizePlaces': '调整地点宽度',

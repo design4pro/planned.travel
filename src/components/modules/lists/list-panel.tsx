@@ -21,6 +21,7 @@ import {
   GripVertical,
   ListChecks,
   ListTree,
+  Layers,
   Pencil,
   RotateCcw,
   ShoppingBag,
@@ -54,6 +55,8 @@ import { useItemMoves } from './use-item-moves'
 import { ItemRow, ROW_DIVIDER } from './item-row'
 import { ListToolbar } from './list-toolbar'
 import { InlineItemComposer } from './item-composer'
+import { StarterSetAction } from './starter-set-action'
+import { SaveTemplateDialog } from './save-template-dialog'
 
 import type { DragEndEvent } from '@dnd-kit/core'
 import type { LucideIcon } from 'lucide-react'
@@ -129,6 +132,8 @@ export function ListPanel(props: ListPanelProps) {
 
   const [mode, setMode] = useState<'grouped' | 'order'>('grouped')
   const [addingGroup, setAddingGroup] = useState(false)
+  const [savingTemplate, setSavingTemplate] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
 
   const root = useRef<HTMLDivElement>(null)
   const moves = useItemMoves({ tripId: props.tripId, list, root })
@@ -207,6 +212,10 @@ export function ListPanel(props: ListPanelProps) {
         group={group}
         rows={rows}
         people={people}
+        assigneeIds={
+          management.categories.find((category) => category.id === group.id)
+            ?.assigneeUserIds ?? []
+        }
         canWrite={canWrite}
         tripId={props.tripId}
         listId={list.id}
@@ -258,6 +267,13 @@ export function ListPanel(props: ListPanelProps) {
           false,
         )
       },
+    },
+    {
+      label: t('modules.lists.template.save.menu'),
+      icon: <Layers aria-hidden />,
+      disabled: rendered.length === 0,
+      part: 'template-save',
+      onSelect: () => setSavingTemplate(true),
     },
     {
       label: t('modules.lists.menu.reset'),
@@ -339,6 +355,7 @@ export function ListPanel(props: ListPanelProps) {
               <RowMenu
                 label={t('modules.actionsFor', { name: list.name })}
                 items={menuItems}
+                triggerRef={menuButton}
               />
             ) : null}
           </>
@@ -377,18 +394,26 @@ export function ListPanel(props: ListPanelProps) {
               }
               action={
                 canWrite ? (
-                  <Button
-                    data-add-group=""
-                    variant="subtle"
-                    size="sm"
-                    shape="pill"
-                    aria-label={t('modules.lists.group.addAria', {
-                      list: list.name,
-                    })}
-                    onClick={openAddGroup}
-                  >
-                    {t('modules.lists.group.add')}
-                  </Button>
+                  <div className="flex flex-col items-center gap-4">
+                    <Button
+                      data-add-group=""
+                      variant="subtle"
+                      size="sm"
+                      shape="pill"
+                      aria-label={t('modules.lists.group.addAria', {
+                        list: list.name,
+                      })}
+                      onClick={openAddGroup}
+                    >
+                      {t('modules.lists.group.add')}
+                    </Button>
+                    {list.kind === 'packing' ? (
+                      <StarterSetAction
+                        tripId={props.tripId}
+                        listId={list.id}
+                      />
+                    ) : null}
+                  </div>
                 ) : undefined
               }
             />
@@ -459,6 +484,16 @@ export function ListPanel(props: ListPanelProps) {
               ...headings,
             ]}
             onOpenChange={setAddingGroup}
+          />
+        ) : null}
+        {canWrite ? (
+          <SaveTemplateDialog
+            tripId={props.tripId}
+            listId={list.id}
+            listName={list.name}
+            open={savingTemplate}
+            onOpenChange={setSavingTemplate}
+            triggerRef={menuButton}
           />
         ) : null}
         {canWrite ? management.dialogs : null}

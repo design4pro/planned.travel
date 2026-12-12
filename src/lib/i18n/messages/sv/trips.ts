@@ -549,6 +549,8 @@ const messages = {
   'plan.picking.stop': 'Sluta placera den här nålen',
   'plan.pinsHint':
     'Nålar tillhör den dag de hör till. Dra en rad för att flytta den.',
+  'plan.route.direct': '{distance} fågelvägen',
+  'plan.route.road': '{time}, {distance} längs vägen',
   'plan.mapLabel': 'Karta över {trip}',
   'plan.workspace.resizeItinerary': 'Ändra resplanens bredd',
   'plan.workspace.resizePlaces': 'Ändra platsernas bredd',

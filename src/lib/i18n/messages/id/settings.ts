@@ -886,6 +886,439 @@ const messages = {
   'taxonomy.colourInvalid': 'Masukkan warna heksadesimal, misalnya #3b82f6.',
   'taxonomy.categoryRemoved':
     'Kategori ini telah dihapus. Pilih kategori lain atau biarkan tempat tanpa kategori.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Buku panduan',
+  'help.eyebrow': 'Buku panduan',
+  'help.title': 'Menggunakan planned.travel',
+  'help.description':
+    'Bagaimana layar-layarnya saling terhubung, dengan bahasa sederhana.',
+  'help.search.label': 'Cari artikel menurut judul',
+  'help.search.placeholder': 'Cari menurut judul',
+  'help.search.count': {
+    other: '{count} artikel',
+  },
+  'help.search.clear': 'Hapus pencarian',
+  'help.empty.title': 'Tidak ada yang cocok',
+  'help.empty.body':
+    'Coba kata yang lebih pendek, atau hapus pencarian untuk melihat semua artikel.',
+  'help.contents': 'Daftar isi',
+  'help.contents.label': 'Daftar isi buku panduan',
+  'help.next': 'Berikutnya: {title}',
+  'help.anchor.copy': 'Salin tautan ke {section}',
+  'help.anchor.copied': 'Tautan disalin',
+  'help.anchor.failed':
+    'Tautan tidak dapat disalin. Bilah alamat sekarang mengarah ke bagian ini.',
+  'help.notFound.title': 'Artikel itu tidak ada',
+  'help.notFound.body':
+    'Tautannya mungkin sudah lama atau salah ketik. Daftar terbaru ada di buku panduan.',
+  'help.notFound.back': 'Kembali ke buku panduan',
+  'help.error': 'Buku panduan tidak berhasil dimuat',
+  'help.article.getting-started.title': 'Memulai',
+  'help.article.getting-started.summary':
+    'Ruang kerja Anda, perjalanan pertama Anda, dan letak semuanya.',
+  'help.article.getting-started.intro':
+    'planned.travel menyimpan perjalanan di satu tempat: hari-harinya, reservasi, barang bawaan, dan uangnya.',
+  'help.article.getting-started.workspace.heading':
+    'Ruang kerja dan perjalanan Anda',
+  'help.article.getting-started.workspace.body':
+    'Semua yang Anda rencanakan berada di ruang kerja, dan setiap perjalanan milik tepat satu ruang kerja. Perjalanan baru hanya terlihat oleh anggotanya sampai visibilitasnya diubah.',
+  'help.article.getting-started.workspace.switch':
+    'Anda bekerja di satu ruang kerja pada satu waktu. Menu akun mencantumkan ruang kerja yang Anda ikuti, jadi Anda bisa berpindah di antaranya atau membuat yang baru.',
+  'help.article.getting-started.trip.heading': 'Memulai perjalanan',
+  'help.article.getting-started.trip.open.title': 'Buka perjalanan Anda',
+  'help.article.getting-started.trip.open.detail':
+    'Pilih Perjalanan saya di navigasi, lalu Semua perjalanan. Jika Anda belum punya perjalanan, layar pertama menawarkan untuk memulainya.',
+  'help.article.getting-started.trip.new.title': 'Pilih Perjalanan baru',
+  'help.article.getting-started.trip.new.detail':
+    'Beri nama perjalanan. Hanya itu yang diperlukan: tujuan, tanggal, dan mata uang anggaran bisa menyusul.',
+  'help.article.getting-started.trip.create.title': 'Buat perjalanannya',
+  'help.article.getting-started.trip.create.detail':
+    'Pilih Buat perjalanan. Jika Anda mengisi tanggal, rencana per harinya disusun dari tanggal tersebut.',
+  'help.article.getting-started.trip.undated.title': 'Belum ada tanggal?',
+  'help.article.getting-started.trip.undated.body':
+    'Perjalanan tanpa tanggal tetap memiliki hari bernomor, jadi Anda bisa mulai merencanakan sebelum memesan apa pun.',
+  'help.article.getting-started.around.heading': 'Mengenal tata letak',
+  'help.article.getting-started.around.body':
+    'Empat bagian selalu ada di navigasi, di bagian atas pada layar lebar dan di bagian bawah pada ponsel:',
+  'help.article.getting-started.around.trips':
+    'Perjalanan saya: apa yang akan datang dan setiap perjalanan yang sedang Anda rencanakan.',
+  'help.article.getting-started.around.vacay':
+    'Liburan: hari-hari saat Anda pergi, disandingkan dengan hari orang lain.',
+  'help.article.getting-started.around.atlas':
+    'Peta dunia: peta negara-negara yang pernah Anda kunjungi.',
+  'help.article.getting-started.around.journey':
+    'Jurnal: catatan perjalanan yang disusun dari perjalanan Anda.',
+  'help.article.getting-started.around.tabs':
+    'Di dalam perjalanan, tabnya adalah Rencana, Transportasi, Pesan, Daftar, Biaya, Berkas, dan Bersama.',
+  'help.article.getting-started.around.menu':
+    'Menu akun, di balik foto Anda, berisi Pengaturan, Paket dan tagihan, serta buku panduan ini.',
+  'help.article.getting-started.next.heading': 'Langkah selanjutnya',
+  'help.article.getting-started.next.trips.label': 'Perjalanan Anda',
+  'help.article.getting-started.next.trips.description':
+    'Lihat semua perjalanan, atau mulai yang baru.',
+  'help.article.getting-started.next.settings.label': 'Pengaturan',
+  'help.article.getting-started.next.settings.description':
+    'Profil, bahasa, tampilan, dan notifikasi Anda.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Merencanakan perjalanan hari demi hari',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Tambahkan tempat, beri harinya, dan simpan catatan serta perjalanan di sampingnya.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Tab Rencana pada sebuah perjalanan menyajikannya satu hari demi satu hari, di samping peta dan panel berisi tempat yang sudah Anda kumpulkan.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Hari dan perhentian',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Setiap hari memuat satu daftar sesuai urutan yang akan Anda ikuti: perhentian, catatan, dan perjalanan. Perhentian adalah tempat yang sudah Anda masukkan ke suatu hari.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Tempat tanpa hari menunggu di panel Tempat sampai Anda memberinya hari.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Siapa yang bisa mengubah rencana',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Pemilik dan editor perjalanan bisa mengubahnya. Orang lain hanya bisa membacanya, dan perjalanan yang diarsipkan hanya bisa dibaca.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Menambahkan tempat',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Pilih Tambahkan tempat',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Formulir untuk tempat baru akan terbuka.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Beri nama',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Nama saja sudah cukup untuk memulai. Posisinya bisa diatur nanti.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Pilih hari, atau biarkan belum dijadwalkan',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Jika diberi hari, tempat itu menjadi perhentian di hari tersebut. Tanpa hari, ia tetap di panel Tempat.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Jika ingin memulai dari peta, buka menu di samping Tambahkan tempat, pilih Letakkan di peta, lalu pilih titiknya.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Memindahkan antarhari',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Seret perhentian atau catatan pada pegangannya untuk mengubah urutan atau memindahkannya ke hari lain. Menu perhentian juga menyediakan Pindahkan ke hari lain dan Kembali ke belum dijadwalkan.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Sebuah tempat hanya bisa muncul sekali dalam satu hari, dan catatan selalu milik suatu hari.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Saat fokus berada pada pegangan pengurutan: angkat itemnya, pindahkan dengan tombol panah, lalu tekan lagi untuk meletakkannya. Escape mengembalikannya.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Perhentian dengan waktu',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Jika posisi baru bertentangan dengan waktu pada suatu item, Anda akan ditanya dulu. Memindahkannya akan menghapus waktunya.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Catatan',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Pilih Tambahkan catatan pada suatu hari untuk apa pun yang bukan tempat, misalnya pengingat untuk mengambil tiket.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Satu baris catatan itulah yang ditampilkan pada hari tersebut. Anda bisa menambahkan rincian lebih panjang, waktu, dan ikon.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Reservasi dan transportasi dalam sehari',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Pilih suatu hari untuk melihat penginapan, catatan, dan reservasinya sekaligus. Anda bisa menambahkan penginapan dari sana.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Perjalanan yang Anda tambahkan di tab Transportasi muncul pada hari berlangsungnya. Hari sebuah perjalanan berasal dari tanggalnya, jadi ubah tanggalnya di tab tersebut.',
+  'help.article.getting-started.next.planning.label':
+    'Merencanakan perjalanan hari demi hari',
+  'help.article.getting-started.next.planning.description':
+    'Tambahkan tempat, urutkan hari Anda, dan simpan catatan.',
+  'help.article.money-and-who-owes-what.title': 'Uang dan siapa berutang apa',
+  'help.article.money-and-who-owes-what.summary':
+    'Catat biaya perjalanan, bagi, dan lihat siapa berutang kepada siapa.',
+  'help.article.money-and-who-owes-what.intro':
+    'Buka perjalanan dan pilih Biaya. Di sana tercantum pengeluaran perjalanan, beserta utang dan piutang setiap orang.',
+  'help.article.money-and-who-owes-what.expense.heading':
+    'Mencatat pengeluaran',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Pilih Tambah pengeluaran',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Tombolnya ada di bagian atas tab Biaya.',
+  'help.article.money-and-who-owes-what.expense.what.title': 'Tulis untuk apa',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Beri nama dan jumlah. Anda juga bisa mengatur kategori dan tanggal, serta menambahkan catatan.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Pilih siapa yang membayar',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Dibayar oleh awalnya berisi Belum ada. Pilih orang yang membayar agar yang lain berutang kepadanya, lalu pilih Tambah pengeluaran.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Anda bisa mengedit atau menghapus pengeluaran dari barisnya. Penghapusan tidak bisa dibatalkan.',
+  'help.article.money-and-who-owes-what.split.heading': 'Membaginya',
+  'help.article.money-and-who-owes-what.split.body':
+    'Pengeluaran baru dibagi rata di antara semua orang dalam perjalanan. Hilangkan centang pada orang yang tidak terkait, atau pilih cara pembagian lain.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Rata: setiap orang yang disertakan membayar sama besar.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Tepat: Anda mengetik utang setiap orang, dan jumlahnya harus sama dengan total.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Bagian: Anda memberi bobot, misalnya 2 bagian untuk pasangan dan 1 untuk setiap orang lain.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Persen: Anda memberi persentase kepada setiap orang, dan totalnya harus 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Mata uang',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Setiap perjalanan punya mata uang anggaran yang dipilih saat perjalanan dibuat. Total dan saldo memakai mata uang itu.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Jika Anda membayar dalam mata uang lain, pilih di pengeluaran dan masukkan nilainya dalam mata uang anggaran sesuai rekening koran Anda. Kedua jumlah disimpan, dan kurs di antaranya tidak berubah saat kurs pasar berubah. Jika perjalanan sudah punya kurs untuk mata uang itu, formulir menyarankan jumlah yang bisa Anda ubah.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Mata uang tampilan menambahkan angka kedua, perkiraan, dalam mata uang pilihan Anda, hanya untuk Anda. Angka tanpa kurs yang tercatat ditandai Belum dikonversi.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Mengubah mata uang anggaran',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Hanya pemilik perjalanan yang bisa melakukannya, dari tab Biaya. Pemilik mengonfirmasi satu kurs, lalu total dan saldo dikonversi dengan kurs itu.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Menyelesaikan utang',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Penyelesaian menyarankan siapa membayar siapa agar semua impas. Saldo menunjukkan posisi setiap orang.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Setelah seseorang membayar, pilih Selesaikan di samping saran, periksa rinciannya, dan catat pembayarannya. Untuk pembayaran lain, pilih Tambah pembayaran.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Pembayaran tidak bisa diedit. Jika salah, hapus lalu catat lagi.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Tidak ada uang yang berpindah',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Mencatat pembayaran hanya memperbarui saldo. Anda sendiri yang mengirim uangnya, misalnya lewat transfer bank atau tunai.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Siapa yang bisa mengubah biaya',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Pemilik dan editor perjalanan bisa menambah, mengedit, dan menghapus pengeluaran serta mencatat pembayaran.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Pelihat, dan anggota ruang kerja yang bisa melihat perjalanan tanpa ikut di dalamnya, bisa membaca biaya tetapi tidak mengubahnya. Pada perjalanan yang diarsipkan, tidak ada yang bisa mengubahnya sampai dipulihkan.',
+  'help.article.getting-started.next.money.label':
+    'Uang dan siapa berutang apa',
+  'help.article.getting-started.next.money.description':
+    'Catat biaya, bagi, dan selesaikan utang.',
+  'help.article.packing-lists.title': 'Daftar berkemas',
+  'help.article.packing-lists.summary':
+    'Buat daftar berkemas dan daftar tugas, centang, dan salin perjalanan.',
+  'help.article.packing-lists.intro':
+    'Buka perjalanan lalu pilih Daftar. Daftar berkemas dan daftar tugas perjalanan ada di sana.',
+  'help.article.packing-lists.packs.heading': 'Berkemas dan daftar tugas',
+  'help.article.packing-lists.packs.add.title': 'Pilih Daftar baru',
+  'help.article.packing-lists.packs.add.detail':
+    'Tombolnya ada di bagian atas tab Daftar.',
+  'help.article.packing-lists.packs.shape.title': 'Tentukan kegunaan daftar',
+  'help.article.packing-lists.packs.shape.detail':
+    'Beri nama dan pilih jenisnya: Berkemas, Daftar tugas, Belanja, atau Dokumen. Di Milik, biarkan Semua orang di perjalanan atau pilih satu orang.',
+  'help.article.packing-lists.packs.items.title': 'Tambahkan isinya',
+  'help.article.packing-lists.packs.items.detail':
+    'Ketik satu item di kolom di bawah daftar lalu tekan Enter. Tombol di samping kolom membuka formulir lengkap, tempat Anda bisa mengisi berat, grup, atau penanggung jawab.',
+  'help.article.packing-lists.packs.groups':
+    'Pilih Tambah grup untuk menaruh item di bawah judul seperti Pakaian. Daftar berkemas yang kosong juga menawarkan Tambahkan set awal, berisi barang umum untuk memulai.',
+  'help.article.packing-lists.packs.templates':
+    'Untuk memakai daftar lagi, pilih Simpan sebagai templat di menunya. Semua orang di ruang kerja Anda dapat melihat templat itu, dan Dari templat menambahkan daftar baru darinya ke perjalanan.',
+  'help.article.packing-lists.packs.roles.title':
+    'Siapa yang bisa mengubah daftar',
+  'help.article.packing-lists.packs.roles.body':
+    'Pemilik dan editor perjalanan dapat mengubah daftar. Orang lain yang dapat melihat perjalanan bisa membacanya. Pada perjalanan yang diarsipkan, tak seorang pun dapat mengubahnya sampai dipulihkan.',
+  'help.article.packing-lists.ticking.heading': 'Mencentang',
+  'help.article.packing-lists.ticking.body':
+    'Centang kotak di samping item saat sudah dikemas atau selesai. Semua orang yang membuka daftar melihat centang yang sama, dan bilah kemajuan ikut bergerak.',
+  'help.article.packing-lists.ticking.filters':
+    'Masih harus dikerjakan dan Selesai menyaring item menurut centangnya. Bersama menampilkan daftar untuk semua orang di perjalanan, dan Milikku menampilkan milik Anda.',
+  'help.article.packing-lists.ticking.all':
+    'Menu daftar berisi Centang semua, Lepas semua centang, dan Setel ulang untuk perjalanan berikutnya, yang mempertahankan item dan menghapus centangnya.',
+  'help.article.packing-lists.copy.heading': 'Menyalin perjalanan',
+  'help.article.packing-lists.copy.body':
+    'Di Perjalanan saya, buka menu perjalanan lalu pilih Salin. Beri nama salinan, atur tanggalnya atau pilih Salin tanpa tanggal, lalu pilih Salin perjalanan. Siapa pun yang dapat melihat perjalanan bisa menyalinnya, dan salinan itu menjadi miliknya.',
+  'help.article.packing-lists.copy.carries':
+    'Hari, tempat, catatan, dan daftar ikut disalin, kecuali daftar tugas. Daftar salinan tiba tanpa centang dan tanpa orang yang ditugaskan.',
+  'help.article.packing-lists.copy.stays.title': 'Yang tidak ikut',
+  'help.article.packing-lists.copy.stays.body':
+    'Reservasi, transportasi, penginapan, pengeluaran, berkas, dan orang-orang di perjalanan tidak disalin.',
+  'help.article.getting-started.next.packing.label': 'Daftar berkemas',
+  'help.article.getting-started.next.packing.description':
+    'Berkemas, centang, dan salin perjalanan.',
+  'help.article.sharing-a-trip.title': 'Membagikan perjalanan',
+  'help.article.sharing-a-trip.summary':
+    'Tambahkan orang ke perjalanan, pilih apa yang bisa mereka lakukan, dan tentukan siapa yang bisa melihatnya.',
+  'help.article.sharing-a-trip.intro':
+    'Bagikan, di bagian atas perjalanan, membuka layar Orang. Layar itu menunjukkan siapa yang ikut dan siapa yang bisa menemukan perjalanan.',
+  'help.article.sharing-a-trip.members.heading':
+    'Anggota perjalanan dan perannya',
+  'help.article.sharing-a-trip.members.body':
+    'Anggota perjalanan adalah orang yang memiliki akun dan ikut dalam perjalanan. Setiap anggota punya satu peran.',
+  'help.article.sharing-a-trip.members.owner':
+    'Pemilik: bisa melakukan semua yang bisa dilakukan penyunting, dan juga mengubah detail perjalanan, mengarsipkan atau menghapusnya, serta mengelola orang-orangnya.',
+  'help.article.sharing-a-trip.members.editor':
+    'Bisa mengedit: mengubah rencana dan biaya, serta ikut dalam percakapan, catatan, dan jajak pendapat perjalanan.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Bisa melihat: membaca perjalanan, termasuk biaya dan percakapannya, tetapi tidak mengubah apa pun.',
+  'help.article.sharing-a-trip.members.add':
+    'Untuk menambahkan seseorang, pemilik membuka Tambahkan orang, mencari orang di ruang kerja, memilih peran di Bergabung sebagai, lalu memilih Tambahkan ke perjalanan.',
+  'help.article.sharing-a-trip.members.change':
+    'Pemilik bisa mengubah peran anggota atau mengeluarkannya dari daftar. Satu perjalanan bisa punya beberapa pemilik.',
+  'help.article.sharing-a-trip.members.link':
+    'Pemilik juga bisa membuat tautan undangan. Orang di ruang kerja yang membukanya bisa bergabung untuk melihat atau mengedit, tidak pernah sebagai pemilik. Jika tautan diganti atau dimatikan, salinan yang sudah dikirim tidak berfungsi lagi.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Orang di luar ruang kerja',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Hanya orang di ruang kerja Anda yang bisa menjadi anggota perjalanan. Pemilik atau admin ruang kerja harus mengundang orang baru dari Pengaturan terlebih dahulu.',
+  'help.article.sharing-a-trip.guests.heading': 'Tamu',
+  'help.article.sharing-a-trip.guests.body':
+    'Tamu adalah orang yang bepergian bersama Anda dan tidak punya akun. Tamu hanya sebuah nama: ia tidak bisa masuk dan tidak menerima notifikasi.',
+  'help.article.sharing-a-trip.guests.add':
+    'Untuk menambahkannya, pemilik mengetik nama di Bepergian bersamamu, lalu memilih Tambah tamu. Dua tamu dalam satu perjalanan tidak boleh bernama sama, dan satu perjalanan menampung hingga 50 tamu.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Pemilik bisa mengganti nama atau menghapus tamu. Jika orang itu kemudian bergabung sebagai anggota, pemilik bisa menggabungkan tamu ke anggota tersebut. Tindakan ini tidak bisa dibatalkan.',
+  'help.article.sharing-a-trip.visibility.heading':
+    'Siapa yang bisa melihat perjalanan',
+  'help.article.sharing-a-trip.visibility.private':
+    'Perjalanan baru bersifat pribadi: hanya anggotanya yang bisa melihatnya.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Di Siapa yang bisa menemukan perjalanan ini, pemilik bisa menyalakan Terlihat oleh semua orang di ruang kerja. Semua orang di sana lalu bisa membuka dan membacanya, tetapi hanya pemilik dan penyunting yang bisa mengubah rencana.',
+  'help.article.sharing-a-trip.leaving.heading': 'Keluar dari perjalanan',
+  'help.article.sharing-a-trip.leaving.body':
+    'Setiap anggota bisa keluar: di layar Orang, pilih Keluar dari perjalanan ini di sebelah nama Anda, lalu konfirmasi.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Yang Anda tambahkan tetap ada di perjalanan. Anda tidak bisa lagi membuka perjalanan pribadi kecuali ditambahkan kembali. Jika perjalanan terlihat oleh ruang kerja, Anda masih bisa membacanya.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Keluar tidak menghapus bagian Anda dalam biaya: porsi Anda tetap disimpan, dan uang yang belum dilunasi tetap ada di saldo.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Pemilik terakhir',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'Perjalanan selalu memiliki setidaknya satu pemilik. Jika Anda satu-satunya, jadikan orang lain pemilik terlebih dahulu.',
+  'help.article.getting-started.next.sharing.label': 'Membagikan perjalanan',
+  'help.article.getting-started.next.sharing.description':
+    'Tambahkan orang, beri peran, dan pilih siapa yang melihat perjalanan.',
+  'help.article.your-account-and-security.title': 'Akun dan keamanan Anda',
+  'help.article.your-account-and-security.summary':
+    'Profil, tampilan dan notifikasi, masuk, serta ruang kerja Anda.',
+  'help.article.your-account-and-security.intro':
+    '“Pengaturan” di menu akun memuat pilihan untuk akun dan ruang kerja Anda.',
+  'help.article.your-account-and-security.profile.heading': 'Profil Anda',
+  'help.article.your-account-and-security.profile.body':
+    '“Profil” menampilkan nama, alamat email, dan peran Anda di ruang kerja. Nama dan email berasal dari akun yang Anda pakai untuk masuk.',
+  'help.article.your-account-and-security.profile.regional':
+    'Di “Tanggal, uang dan satuan” Anda dapat memilih zona waktu, mata uang, format tanggal, hari pertama minggu, dan satuan jarak sendiri. Yang dibiarkan pada bawaan mengikuti ruang kerja. Pilih “Simpan perubahan” untuk menyimpan pilihan Anda.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Bahasa, tampilan, dan notifikasi',
+  'help.article.your-account-and-security.preferences.language':
+    'Di “Bahasa”, pilih bahasa yang Anda pakai untuk membaca produk. Pilihan ini hanya berlaku untuk Anda, di setiap perangkat tempat Anda masuk. “Ikuti ruang kerja” mengembalikan Anda ke bahasa ruang kerja.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'Di “Tampilan” Anda dapat:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Memilih tema “Terang”, “Gelap”, atau “Sistem”. “Sistem” mengikuti perangkat Anda.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Menyalakan “Tata letak lebar” untuk memakai seluruh lebar aplikasi. Hanya disimpan di peramban ini.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Menyalakan “Kurangi gerak” untuk meredam animasi.',
+  'help.article.your-account-and-security.preferences.map':
+    'Memilih peta untuk perencana dan atlas di “Gaya peta”.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Menyalakan “Sembunyikan kode konfirmasi sampai saya memintanya” agar kode konfirmasi pada reservasi dan transportasi tetap tersembunyi sampai Anda mengklik atau mengetuk salah satunya.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'Di “Notifikasi”, setiap jenis peristiwa memiliki sakelarnya sendiri, termasuk “Aplikasi” dan “Surel”. Sakelar ini hanya berlaku untuk Anda: mematikannya mengubah apa yang diberitahukan kepada Anda, bukan apa yang terjadi.',
+  'help.article.your-account-and-security.security.heading':
+    'Masuk dan keamanan',
+  'help.article.your-account-and-security.security.body':
+    '“Keamanan” menunjukkan apakah email Anda sudah diverifikasi dan bagaimana Anda masuk.',
+  'help.article.your-account-and-security.security.password':
+    'Untuk membuat kata sandi baru, pilih “Ubah kata sandi”, lalu “Minta tautan baru”. Anda dikirimi tautan lewat email yang hanya berlaku sekali dan kedaluwarsa dalam satu jam.',
+  'help.article.your-account-and-security.security.two-factor':
+    '“Autentikasi dua langkah” meminta kode dari aplikasi autentikator saat Anda masuk dengan email dan kata sandi. Pilih “Aktifkan”, konfirmasi kata sandi, tambahkan kunci penyiapan ke aplikasi, lalu masukkan kode yang ditampilkan.',
+  'help.article.your-account-and-security.security.passkeys':
+    'Di “Kelola kunci sandi” Anda menambah, mengganti nama, dan menghapus kunci sandi, sehingga bisa masuk dengan sidik jari, wajah, atau kunci keamanan.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Simpan kode cadangan Anda',
+  'help.article.your-account-and-security.security.backup.body':
+    'Saat menyalakan verifikasi dua langkah, Anda mendapat kode cadangan yang hanya ditampilkan saat itu. Setiap kode berlaku sekali jika Anda tidak bisa memakai aplikasi autentikator.',
+  'help.article.your-account-and-security.security.sessions':
+    '“Keluar” mengakhiri sesi di peramban yang Anda pakai, sementara perangkat lain tetap masuk. Untuk mengakhirinya, pilih “Keluar dari perangkat lain” bila tersedia.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Ruang kerja Anda',
+  'help.article.your-account-and-security.workspace.body':
+    'Setiap ruang kerja memiliki perjalanan, tempat, dan orangnya sendiri. Jika Anda tergabung di lebih dari satu, beralihlah lewat menu akun.',
+  'help.article.your-account-and-security.workspace.settings':
+    '“Ruang kerja” di “Pengaturan” menampilkan anggota dan perannya, kursi terpakai, dan undangan yang masih menunggu. Di “Setelan bersama”, pemilik atau admin ruang kerja menetapkan mata uang, bahasa, zona waktu, format tanggal, hari pertama minggu, dan satuan jarak awal bagi anggota.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Untuk mengundang seseorang, pemilik atau admin membuka “Administrator” di menu akun, lalu “Anggota”.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Untuk keluar, pilih “Keluar dari ruang kerja” di samping nama Anda dalam daftar anggota, lalu konfirmasi. Anda kehilangan akses ke ruang kerja. Akun Anda tetap ada, begitu juga perjalanan dan catatan biaya ruang kerja.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Pemilik terakhir',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'Ruang kerja selalu memiliki setidaknya satu pemilik. Jika Anda satu-satunya, Anda tidak bisa keluar.',
+  'help.article.getting-started.next.account.label': 'Akun dan keamanan Anda',
+  'help.article.getting-started.next.account.description':
+    'Atur bahasa dan tema, kelola cara masuk, dan lihat ruang kerja Anda.',
+  'help.article.keyboard-shortcuts.title': 'Pintasan keyboard',
+  'help.article.keyboard-shortcuts.summary':
+    'Tombol yang berfungsi saat Anda menulis di percakapan, memindahkan item di perencana, serta memakai peta dan daftarnya.',
+  'help.article.keyboard-shortcuts.intro':
+    'Inilah semua pintasan keyboard produk ini. Tidak ada yang berlaku di mana-mana: masing-masing hanya berlaku di tempat yang dijelaskan.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Menulis di percakapan',
+  'help.article.keyboard-shortcuts.conv.body':
+    'Di kotak pesan percakapan, pada perangkat dengan mouse atau trackpad:',
+  'help.article.keyboard-shortcuts.conv.send': 'Mengirim pesan.',
+  'help.article.keyboard-shortcuts.conv.line': 'Menambahkan baris baru.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Membatalkan saat Anda mengedit pesan atau membalas pesan.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'Di layar sentuh, Enter menambahkan baris. Gunakan tombol kirim untuk mengirim.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Memindahkan item di perencana',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Setiap pemberhentian, catatan, dan transportasi pada satu hari punya gagang pengurut ulang. Dengan gagang terfokus:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Mengangkat item dan, selama dipegang, menjatuhkannya di hari tempat item berada. Enter melakukan hal yang sama.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Memindahkan item yang dipegang naik dan turun di itinerari dan antarhari.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Mengembalikan item yang dipegang ke tempat semula.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Saat tidak ada yang dipegang, pertama menghentikan penempatan pin di peta, lalu menghapus pilihan.',
+  'help.article.keyboard-shortcuts.map.heading': 'Peta dan daftarnya',
+  'help.article.keyboard-shortcuts.map.list':
+    'Di atlas, daftar negara adalah satu perhentian untuk tombol Tab. Dengan sebuah negara di daftar terfokus:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Bergerak naik dan turun di daftar, satu negara setiap kali.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Naik lima negara. Page Down turun lima.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Ke negara pertama. End ke negara terakhir.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Mengetik awal nama negara melompat ke negara itu.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Filter kategori di atas peta dan kontrol peta adalah bilah alat. Dengan sebuah tombol di salah satunya terfokus:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Berpindah antartombol: sepanjang filter, atau naik dan turun di kontrol.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Ke tombol pertama. End ke tombol terakhir.',
+  'help.article.getting-started.next.shortcuts.label': 'Pintasan keyboard',
+  'help.article.getting-started.next.shortcuts.description':
+    'Lihat tombol mana yang menulis, memindahkan, dan menelusuri untuk Anda.',
+  'help.article.plans-and-billing.title': 'Paket dan penagihan',
+  'help.article.plans-and-billing.summary':
+    'Baca paket dan batas ruang kerja, ganti paket, dan kelola pembayaran.',
+  'help.article.plans-and-billing.intro':
+    'Paket milik ruang kerja, bukan milik seseorang. Semuanya ada di layar “Tagihan” di Pengaturan.',
+  'help.article.plans-and-billing.read.heading': 'Membaca paket dan batasnya',
+  'help.article.plans-and-billing.read.body':
+    'Bagian atas layar menyebut paket saat ini dan apakah diperpanjang atau berakhir. Di bawahnya, penggunaan menunjukkan berapa banyak tiap batas yang sudah dipakai ruang kerja: anggota, perjalanan, penyimpanan, dan tempat.',
+  'help.article.plans-and-billing.read.live':
+    'Penggunaan dihitung langsung dan mengikuti paket yang berlaku sekarang. Sebuah meter memberi tahu saat batasnya habis dan saat paket tidak punya batas.',
+  'help.article.plans-and-billing.read.role.title':
+    'Hanya pemilik dan admin yang dapat mengubah',
+  'help.article.plans-and-billing.read.role.body':
+    'Jika kamu anggota ruang kerja, kamu bisa membaca layar “Tagihan” tetapi tidak bisa mengubahnya.',
+  'help.article.plans-and-billing.change.heading': 'Mengganti paket',
+  'help.article.plans-and-billing.change.interval.title':
+    'Pilih bulanan atau tahunan',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Gunakan sakelar “Selang penagihan” di atas paket.',
+  'help.article.plans-and-billing.change.members.title': 'Tetapkan anggota',
+  'help.article.plans-and-billing.change.members.detail':
+    'Pada paket yang ditagih per anggota, pilih jumlah anggota lebih dulu. Jumlahnya tidak boleh kurang dari orang yang sudah ada di ruang kerja.',
+  'help.article.plans-and-billing.change.choose.title': 'Pilih paket',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Tekan tombol pada paket yang kamu mau. Tergantung perubahannya, kamu menuju Polar untuk membayar, atau perubahan diterapkan dan kamu kembali ke sini.',
+  'help.article.plans-and-billing.change.confirm':
+    'Layar lalu mengonfirmasi paket baru, atau menyebut perubahan dijadwalkan beserta tanggal berlakunya. Jika masih menunggu, gunakan “Segarkan”.',
+  'help.article.plans-and-billing.change.code':
+    'Punya kode promosi? Buka “Punya kode promo?” di atas paket dan masukkan. Berlaku mulai perpanjangan berikutnya.',
+  'help.article.plans-and-billing.pay.heading': 'Mengelola pembayaran',
+  'help.article.plans-and-billing.pay.body':
+    '“Kelola penagihan” membuka portal penagihan Polar, penyedia pembayaran kami. Kartu, alamat penagihan, dan tanda terima dikelola di sana, begitu juga pembatalan.',
+  'help.article.plans-and-billing.pay.none':
+    'Sebelum ruang kerja memilih paket berbayar, belum ada profil penagihan dan “Kelola penagihan” nonaktif. Memilih paket berbayar membuatnya.',
+  'help.article.plans-and-billing.pay.orders':
+    '“Pesanan”, di bagian bawah layar, mencantumkan pesanan ruang kerja, terbaru lebih dulu.',
+  'help.article.plans-and-billing.pay.failed':
+    'Jika pembayaran terakhir tidak berhasil, blok paket di atas memberi tahu. Perbarui kartumu di portal.',
+  'help.article.getting-started.next.billing.label': 'Paket dan penagihan',
+  'help.article.getting-started.next.billing.description':
+    'Baca paket dan batas, ganti paket, dan kelola pembayaran.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

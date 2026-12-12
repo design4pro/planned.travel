@@ -536,6 +536,8 @@ const messages = {
   'plan.picking.lead': '지도를 탭해서 핀 놓기',
   'plan.picking.stop': '이 핀 놓기 중지',
   'plan.pinsHint': '핀은 속한 날짜를 따릅니다. 행을 끌어서 옮기세요.',
+  'plan.route.direct': '직선거리 {distance}',
+  'plan.route.road': '{time}, 도로 {distance}',
   'plan.mapLabel': '{trip} 지도',
   'plan.workspace.resizeItinerary': '일정 너비 조절',
   'plan.workspace.resizePlaces': '장소 너비 조절',

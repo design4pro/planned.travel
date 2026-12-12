@@ -930,6 +930,439 @@ const messages = {
   'taxonomy.colourInvalid': 'Введите шестнадцатеричный цвет, например #3b82f6.',
   'taxonomy.categoryRemoved':
     'Эта категория удалена. Выберите другую или оставьте место без категории.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Справочник',
+  'help.eyebrow': 'Справочник',
+  'help.title': 'Как пользоваться planned.travel',
+  'help.description': 'Простыми словами о том, как экраны связаны между собой.',
+  'help.search.label': 'Найти статью по названию',
+  'help.search.placeholder': 'Поиск по названию',
+  'help.search.count': {
+    one: '{count} статья',
+    few: '{count} статьи',
+    many: '{count} статей',
+    other: '{count} статьи',
+  },
+  'help.search.clear': 'Очистить поиск',
+  'help.empty.title': 'Ничего не нашлось',
+  'help.empty.body':
+    'Попробуйте слово покороче или очистите поиск, чтобы увидеть все статьи.',
+  'help.contents': 'Содержание',
+  'help.contents.label': 'Содержание справочника',
+  'help.next': 'Далее: {title}',
+  'help.anchor.copy': 'Скопировать ссылку на раздел «{section}»',
+  'help.anchor.copied': 'Ссылка скопирована',
+  'help.anchor.failed':
+    'Не удалось скопировать ссылку. Адресная строка теперь указывает на этот раздел.',
+  'help.notFound.title': 'Такой статьи нет',
+  'help.notFound.body':
+    'Возможно, ссылка устарела или в ней опечатка. Актуальный список есть в справочнике.',
+  'help.notFound.back': 'Назад в справочник',
+  'help.error': 'Справочник не загрузился',
+  'help.article.getting-started.title': 'Первые шаги',
+  'help.article.getting-started.summary':
+    'Ваше пространство, первая поездка и где что находится.',
+  'help.article.getting-started.intro':
+    'planned.travel хранит всю поездку в одном месте: дни, брони, сборы и деньги.',
+  'help.article.getting-started.workspace.heading':
+    'Ваше пространство и поездки',
+  'help.article.getting-started.workspace.body':
+    'Всё, что вы планируете, находится в пространстве, и каждая поездка принадлежит только одному. Новую поездку видят только её участники, пока вы не измените видимость.',
+  'help.article.getting-started.workspace.switch':
+    'Вы работаете в одном пространстве за раз. В меню аккаунта перечислены все ваши пространства: между ними можно переключаться или создать новое.',
+  'help.article.getting-started.trip.heading': 'Как начать поездку',
+  'help.article.getting-started.trip.open.title': 'Откройте свои поездки',
+  'help.article.getting-started.trip.open.detail':
+    'Выберите «Мои поездки» в навигации, затем «Все поездки». Если поездок ещё нет, первый экран предложит начать первую.',
+  'help.article.getting-started.trip.new.title': 'Нажмите «Новая поездка»',
+  'help.article.getting-started.trip.new.detail':
+    'Дайте поездке название. Больше ничего не требуется: направление, даты и валюту бюджета можно указать позже.',
+  'help.article.getting-started.trip.create.title': 'Создайте поездку',
+  'help.article.getting-started.trip.create.detail':
+    'Нажмите «Создать поездку». Если вы указали даты, по ним составится план по дням.',
+  'help.article.getting-started.trip.undated.title': 'Дат пока нет?',
+  'help.article.getting-started.trip.undated.body':
+    'В поездке без дат всё равно есть пронумерованные дни, так что планировать можно ещё до того, как вы что-то забронируете.',
+  'help.article.getting-started.around.heading': 'Где что находится',
+  'help.article.getting-started.around.body':
+    'Четыре раздела всегда есть в навигации: на широком экране сверху, на телефоне снизу:',
+  'help.article.getting-started.around.trips':
+    'Мои поездки: ближайшие планы и все поездки, которые вы готовите.',
+  'help.article.getting-started.around.vacay':
+    'Отпуска: дни вашего отсутствия рядом с днями остальных.',
+  'help.article.getting-started.around.atlas':
+    'Атлас: карта стран, где вы побывали.',
+  'help.article.getting-started.around.journey':
+    'Дневник: путевые записи, составленные из ваших поездок.',
+  'help.article.getting-started.around.tabs':
+    'Внутри поездки есть вкладки «План», «Транспорт», «Брони», «Списки», «Расходы», «Файлы» и «Общение».',
+  'help.article.getting-started.around.menu':
+    'В меню аккаунта, которое открывается по вашему фото, находятся «Настройки», «Тариф и оплата» и этот справочник.',
+  'help.article.getting-started.next.heading': 'Куда дальше',
+  'help.article.getting-started.next.trips.label': 'Ваши поездки',
+  'help.article.getting-started.next.trips.description':
+    'Посмотрите все поездки или начните новую.',
+  'help.article.getting-started.next.settings.label': 'Настройки',
+  'help.article.getting-started.next.settings.description':
+    'Ваш профиль, язык, оформление и уведомления.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Планирование поездки по дням',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Добавляйте места, назначайте им день и держите рядом заметки и переезды.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Вкладка «План» показывает поездку по дням, рядом с картой и панелью собранных вами мест.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Дни и остановки',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'В каждом дне один список в том порядке, в котором вы будете ему следовать: остановки, заметки и переезды. Остановка — это место, назначенное на какой-либо день.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'Место без дня ждёт на панели «Места», пока вы не назначите ему день.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Кто может менять план',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Менять его могут владелец поездки и редакторы. Остальные могут только читать, а архивная поездка доступна только для чтения.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Как добавить место',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Нажмите «Добавить место»',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Откроется форма нового места.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Дайте название',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Для начала достаточно названия. Положение на карте можно указать позже.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Выберите день или оставьте без плана',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Если выбрать день, место станет остановкой в этот день. Без дня оно останется на панели «Места».',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Чтобы начать с карты, откройте меню рядом с кнопкой «Добавить место», выберите «Поставить на карту» и укажите точку.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Перемещение между днями',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Перетащите остановку или заметку за маркер, чтобы изменить порядок или перенести на другой день. В меню остановки также есть пункты «Переместить на другой день» и «Вернуть в места без плана».',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'Место может встречаться в одном дне только один раз, а заметка всегда относится к какому-то дню.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'Когда маркер перемещения в фокусе: возьмите элемент, двигайте его клавишами со стрелками, затем нажмите ещё раз, чтобы отпустить. Escape вернёт его на место.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Остановки со временем',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Если новое положение противоречит времени элемента, сначала появится запрос подтверждения. При перемещении время удаляется.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Заметки',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Нажмите «Добавить заметку» в нужном дне для всего, что не является местом, — например, чтобы напомнить себе забрать билеты.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'В дне отображается одна строка заметки. Можно добавить подробное описание, время и значок.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Брони и транспорт в плане дня',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Выберите день, чтобы увидеть вместе его проживание, заметки и брони. Оттуда же можно добавить проживание.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Переезды, добавленные на вкладке «Транспорт», появляются в те дни, когда они происходят. День переезда определяется его датами, поэтому меняйте их на той вкладке.',
+  'help.article.getting-started.next.planning.label':
+    'Планирование поездки по дням',
+  'help.article.getting-started.next.planning.description':
+    'Добавляйте места, выстраивайте дни и храните заметки.',
+  'help.article.money-and-who-owes-what.title': 'Деньги и кто кому должен',
+  'help.article.money-and-who-owes-what.summary':
+    'Записывайте, сколько стоит поездка, делите расходы и смотрите, кто кому должен.',
+  'help.article.money-and-who-owes-what.intro':
+    'Откройте поездку и выберите «Расходы». Там перечислены траты поездки и то, сколько каждый должен и сколько должны ему.',
+  'help.article.money-and-who-owes-what.expense.heading': 'Как записать трату',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Выберите «Добавить трату»',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Кнопка находится вверху вкладки «Расходы».',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Укажите, на что это',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Введите название и сумму. Можно также задать категорию и дату и добавить заметку.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Выберите, кто платил',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'В поле «Оплатил» сначала стоит «Пока никто». Выберите того, кто платил, чтобы остальные были должны ему, затем нажмите «Добавить трату».',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Трату можно изменить или удалить в её строке. Удаление нельзя отменить.',
+  'help.article.money-and-who-owes-what.split.heading': 'Как разделить',
+  'help.article.money-and-who-owes-what.split.body':
+    'Новая трата делится поровну между всеми участниками поездки. Снимите отметку с тех, кого она не касается, или выберите другой способ деления.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Поровну: все включённые платят одинаково.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Точно: вы вводите, сколько должен каждый, и суммы должны давать общий итог.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Доли: вы задаёте вес, например 2 доли на пару и 1 на каждого из остальных.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Проценты: вы назначаете каждому процент, и в сумме должно быть 100.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Валюты',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'У каждой поездки есть валюта бюджета, её выбирают при создании. Итоги и балансы показаны в ней.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Если вы платили в другой валюте, выберите её в трате и введите, сколько это составило в валюте бюджета по выписке. Сохраняются обе суммы, и курс между ними не меняется вслед за рыночным. Если в поездке уже есть курс для этой валюты, форма предложит сумму, которую можно изменить.',
+  'help.article.money-and-who-owes-what.currency.display':
+    '«Валюта отображения» добавляет вторую, приблизительную сумму в выбранной вами валюте, только для вас. Сумма без записанного курса помечена «Не пересчитано».',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Смена валюты бюджета',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Это может сделать только владелец поездки на вкладке «Расходы». Он подтверждает один курс, и по нему пересчитываются итоги и балансы.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Как рассчитаться',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Блок «Расчёты» подсказывает, кто кому должен заплатить, чтобы все были в расчёте. «Балансы» показывают положение каждого.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'Когда кто-то заплатил, нажмите «Рассчитаться» рядом с подсказкой, проверьте данные и запишите платёж. Для любого другого платежа нажмите «Добавить платёж».',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'Платёж нельзя изменить. Если он неверен, удалите его и запишите заново.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Деньги не переводятся',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Запись платежа только обновляет балансы. Деньги вы переводите сами, например банковским переводом или наличными.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Кто может менять расходы',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Владельцы поездки и редакторы могут добавлять, изменять и удалять траты и записывать платежи.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Читатели, а также участники рабочего пространства, которые видят поездку, но не участвуют в ней, могут только читать расходы. В архивной поездке никто не может их менять, пока она не восстановлена.',
+  'help.article.getting-started.next.money.label': 'Деньги и кто кому должен',
+  'help.article.getting-started.next.money.description':
+    'Записывайте расходы, делите их и рассчитывайтесь.',
+  'help.article.packing-lists.title': 'Списки вещей',
+  'help.article.packing-lists.summary':
+    'Составляйте списки вещей и дел, отмечайте пункты и копируйте поездки.',
+  'help.article.packing-lists.intro':
+    'Откройте поездку и выберите «Списки». Там находятся списки вещей и дел этой поездки.',
+  'help.article.packing-lists.packs.heading': 'Сборы и дела',
+  'help.article.packing-lists.packs.add.title': 'Выберите «Новый список»',
+  'help.article.packing-lists.packs.add.detail':
+    'Кнопка находится вверху вкладки «Списки».',
+  'help.article.packing-lists.packs.shape.title':
+    'Укажите, для чего нужен список',
+  'help.article.packing-lists.packs.shape.detail':
+    'Назовите его и выберите вид: «Сборы», «Дела», «Покупки» или «Документы». В поле «Принадлежит» оставьте «Все в поездке» или выберите одного человека.',
+  'help.article.packing-lists.packs.items.title': 'Добавьте пункты',
+  'help.article.packing-lists.packs.items.detail':
+    'Введите пункт в поле под списком и нажмите Enter. Кнопка рядом с полем открывает полную форму, где можно указать вес, группу или ответственного.',
+  'help.article.packing-lists.packs.groups':
+    'Выберите «Добавить группу», чтобы разложить пункты под заголовками, например «Одежда». В пустом списке вещей есть также «Добавить стартовый набор» с обычными вещами для начала.',
+  'help.article.packing-lists.packs.templates':
+    'Чтобы использовать список снова, выберите в его меню «Сохранить как шаблон». Шаблон видят все в вашем рабочем пространстве, а «Из шаблона» добавляет в поездку новый список на его основе.',
+  'help.article.packing-lists.packs.roles.title': 'Кто может менять списки',
+  'help.article.packing-lists.packs.roles.body':
+    'Списки могут менять владелец и редакторы поездки. Остальные, кто видит поездку, могут их читать. В архивной поездке их никто не может менять, пока она не восстановлена.',
+  'help.article.packing-lists.ticking.heading': 'Отметки',
+  'help.article.packing-lists.ticking.body':
+    'Отметьте пункт, когда вещь уложена или дело сделано. Все, кто открывает список, видят одну и ту же отметку, и полоса прогресса продвигается.',
+  'help.article.packing-lists.ticking.filters':
+    '«Ещё осталось» и «Готово» отбирают пункты по отметке. «Общие» показывает списки для всех в поездке, а «Мои» — те, что принадлежат вам.',
+  'help.article.packing-lists.ticking.all':
+    'В меню списка есть «Отметить всё», «Снять все отметки» и «Сбросить к следующей поездке»: пункты остаются, а отметки снимаются.',
+  'help.article.packing-lists.copy.heading': 'Копирование поездки',
+  'help.article.packing-lists.copy.body':
+    'На странице «Мои поездки» откройте меню поездки и выберите «Копировать». Назовите копию, задайте даты или выберите «Копировать без дат», затем «Копировать поездку». Скопировать поездку может любой, кто её видит, и копия принадлежит ему.',
+  'help.article.packing-lists.copy.carries':
+    'Переносятся дни, места, заметки и списки, кроме списков дел. В скопированном списке нет отметок и никто не назначен.',
+  'help.article.packing-lists.copy.stays.title': 'Что не копируется',
+  'help.article.packing-lists.copy.stays.body':
+    'Бронирования, транспорт, проживание, расходы, файлы и участники поездки не копируются.',
+  'help.article.getting-started.next.packing.label': 'Списки вещей',
+  'help.article.getting-started.next.packing.description':
+    'Соберите вещи, отмечайте их и копируйте поездки.',
+  'help.article.sharing-a-trip.title': 'Как поделиться поездкой',
+  'help.article.sharing-a-trip.summary':
+    'Добавляйте людей в поездку, выбирайте, что им можно, и решайте, кто её видит.',
+  'help.article.sharing-a-trip.intro':
+    'Кнопка «Поделиться» вверху поездки открывает экран «Участники». На нём видно, кто едет и кто может найти поездку.',
+  'help.article.sharing-a-trip.members.heading': 'Участники поездки и их роли',
+  'help.article.sharing-a-trip.members.body':
+    'Участник поездки — это человек с учётной записью, добавленный в поездку. У каждого участника одна роль.',
+  'help.article.sharing-a-trip.members.owner':
+    'Владелец: может всё, что может редактор, а также меняет данные поездки, архивирует или удаляет её и управляет людьми.',
+  'help.article.sharing-a-trip.members.editor':
+    'Редактор: меняет план и расходы, участвует в обсуждении, заметках и опросах поездки.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Читатель: видит поездку, включая расходы и обсуждение, но ничего не меняет.',
+  'help.article.sharing-a-trip.members.add':
+    'Чтобы добавить человека, владелец в разделе «Добавить человека» находит его в пространстве, выбирает роль в поле «Присоединяется как» и нажимает «Добавить в поездку».',
+  'help.article.sharing-a-trip.members.change':
+    'Владелец может изменить роль участника или убрать его из списка. У поездки может быть несколько владельцев.',
+  'help.article.sharing-a-trip.members.link':
+    'Владелец также может создать ссылку-приглашение. Люди из пространства, открывшие её, могут присоединиться читателями или редакторами, но не владельцами. Если заменить или отключить ссылку, отправленные ранее копии перестанут работать.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Человек не из пространства',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Участниками поездки могут быть только люди из вашего пространства. Нового человека сначала приглашает в настройках владелец или администратор пространства.',
+  'help.article.sharing-a-trip.guests.heading': 'Гости',
+  'help.article.sharing-a-trip.guests.body':
+    'Гость — это тот, кто едет с вами и не имеет учётной записи. Гость — только имя: он не может войти и не получает уведомлений.',
+  'help.article.sharing-a-trip.guests.add':
+    'Чтобы добавить гостя, владелец вводит имя в разделе «Путешествуют с вами» и нажимает «Добавить гостя». У двух гостей поездки не может быть одинаковых имён, а всего гостей может быть до 50.',
+  'help.article.sharing-a-trip.guests.manage':
+    'Владелец может переименовать или убрать гостя. Если этот человек позже станет участником, владелец может объединить гостя с этим участником. Отменить это нельзя.',
+  'help.article.sharing-a-trip.visibility.heading': 'Кто видит поездку',
+  'help.article.sharing-a-trip.visibility.private':
+    'Новая поездка приватна: её видят только участники.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'В разделе «Кто может найти эту поездку» владелец может включить «Видна всем в пространстве». Тогда любой из пространства сможет открыть и читать поездку, но менять план смогут только владельцы и редакторы.',
+  'help.article.sharing-a-trip.leaving.heading': 'Как покинуть поездку',
+  'help.article.sharing-a-trip.leaving.body':
+    'Выйти может любой участник: на экране «Участники» нажмите «Покинуть поездку» рядом со своим именем и подтвердите.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Всё, что вы добавили, останется в поездке. Приватную поездку вы не сможете открыть, пока вас не добавят снова. Если поездка видна всему пространству, читать её по-прежнему можно.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Выход не стирает ваше участие в расходах: ваши доли сохраняются, а нерассчитанные суммы остаются в балансах.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Последний владелец',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'У поездки всегда есть хотя бы один владелец. Если это только вы, сначала назначьте владельцем кого-то ещё.',
+  'help.article.getting-started.next.sharing.label': 'Как поделиться поездкой',
+  'help.article.getting-started.next.sharing.description':
+    'Добавляйте людей, назначайте роли и выбирайте, кто видит поездку.',
+  'help.article.your-account-and-security.title': 'Ваш аккаунт и безопасность',
+  'help.article.your-account-and-security.summary':
+    'Профиль, оформление и уведомления, вход и ваше рабочее пространство.',
+  'help.article.your-account-and-security.intro':
+    'Раздел «Настройки» в меню аккаунта содержит настройки аккаунта и рабочего пространства.',
+  'help.article.your-account-and-security.profile.heading': 'Ваш профиль',
+  'help.article.your-account-and-security.profile.body':
+    'Раздел «Профиль» показывает ваше имя, адрес электронной почты и роль в пространстве. Имя и адрес берутся из аккаунта, с которым вы входите.',
+  'help.article.your-account-and-security.profile.regional':
+    'В блоке «Даты, деньги и единицы» можно выбрать свой часовой пояс, валюту, формат даты, первый день недели и единицу расстояния. Всё, что оставлено по умолчанию, следует настройкам пространства. Нажмите «Сохранить изменения», чтобы сохранить выбор.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Язык, оформление и уведомления',
+  'help.article.your-account-and-security.preferences.language':
+    'В разделе «Язык» выберите язык, на котором вы читаете продукт. Выбор действует только для вас, на каждом устройстве, где вы входите. «Как в пространстве» возвращает язык пространства.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'В разделе «Оформление» можно:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Выбрать тему «Светлая», «Тёмная» или «Системная». «Системная» следует настройкам устройства.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Включить «Широкий макет», чтобы использовать всю ширину приложения. Сохраняется только в этом браузере.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Включить «Меньше анимации», чтобы приглушить анимацию.',
+  'help.article.your-account-and-security.preferences.map':
+    'Выбрать в поле «Стиль карты» карту для планировщика и атласа.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Включить «Скрывать коды подтверждения, пока я не попрошу», чтобы коды подтверждения в бронированиях и переездах оставались скрытыми, пока вы не нажмёте на один из них.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'В разделе «Уведомления» у каждого вида событий свои переключатели, в том числе «В приложении» и «Эл. почта». Они действуют только для вас: выключение меняет то, о чём вам сообщают, а не то, что происходит.',
+  'help.article.your-account-and-security.security.heading':
+    'Вход и безопасность',
+  'help.article.your-account-and-security.security.body':
+    'Раздел «Безопасность» показывает, подтверждён ли ваш адрес и как вы входите.',
+  'help.article.your-account-and-security.security.password':
+    'Чтобы задать новый пароль, нажмите «Сменить пароль», затем «Запросить новую ссылку». На почту придёт ссылка, которая срабатывает один раз и действует час.',
+  'help.article.your-account-and-security.security.two-factor':
+    '«Двухфакторная аутентификация» требует код из приложения-аутентификатора при входе по почте и паролю. Нажмите «Включить», подтвердите пароль, добавьте ключ настройки в приложение и введите показанный код.',
+  'help.article.your-account-and-security.security.passkeys':
+    'В разделе «Управлять ключами» можно добавлять, переименовывать и удалять ключи доступа, с которыми вход выполняется по отпечатку, лицу или ключу безопасности.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Сохраните резервные коды',
+  'help.article.your-account-and-security.security.backup.body':
+    'При включении двухфакторной защиты вы получаете резервные коды, которые показываются только в этот момент. Каждый срабатывает один раз, если приложение-аутентификатор недоступно.',
+  'help.article.your-account-and-security.security.sessions':
+    '«Выйти» завершает сеанс в этом браузере, а на других устройствах вход сохраняется. Чтобы завершить и их, нажмите «Выйти на других устройствах», если эта возможность доступна.',
+  'help.article.your-account-and-security.workspace.heading':
+    'Ваше рабочее пространство',
+  'help.article.your-account-and-security.workspace.body':
+    'У рабочего пространства свои поездки, места и люди. Если их несколько, переключайтесь между ними в меню аккаунта.',
+  'help.article.your-account-and-security.workspace.settings':
+    'Раздел «Пространство» в «Настройки» показывает участников и их роли, занятые места и ожидающие приглашения. В блоке «Общие настройки» владелец или администратор пространства задаёт валюту, язык, часовой пояс, формат даты, первый день недели и единицу расстояния, с которыми начинают участники.',
+  'help.article.your-account-and-security.workspace.invite':
+    'Чтобы пригласить человека, владелец или администратор открывает в меню аккаунта «Администрирование», затем «Участники».',
+  'help.article.your-account-and-security.workspace.leave':
+    'Чтобы выйти, нажмите «Покинуть рабочее пространство» рядом со своим именем в списке участников и подтвердите. Вы потеряете доступ к пространству. Аккаунт останется, как и поездки и записи о расходах пространства.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Последний владелец',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'В пространстве всегда есть хотя бы один владелец. Если это только вы, выйти нельзя.',
+  'help.article.getting-started.next.account.label':
+    'Ваш аккаунт и безопасность',
+  'help.article.getting-started.next.account.description':
+    'Настройте язык и тему, управляйте входом и посмотрите своё пространство.',
+  'help.article.keyboard-shortcuts.title': 'Сочетания клавиш',
+  'help.article.keyboard-shortcuts.summary':
+    'Клавиши, которые работают, когда вы пишете в беседе, переносите элементы в планировщике и пользуетесь картой и её списками.',
+  'help.article.keyboard-shortcuts.intro':
+    'Это все сочетания клавиш продукта. Ни одно не работает везде: каждое действует только там, где описано.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Письмо в беседе',
+  'help.article.keyboard-shortcuts.conv.body':
+    'В поле сообщения беседы, на устройстве с мышью или трекпадом:',
+  'help.article.keyboard-shortcuts.conv.send': 'Отправляет сообщение.',
+  'help.article.keyboard-shortcuts.conv.line': 'Добавляет новую строку.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Отменяет, пока вы редактируете сообщение или отвечаете на него.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'На сенсорном экране Enter добавляет строку. Чтобы отправить, нажмите кнопку отправки.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Перенос элементов в планировщике',
+  'help.article.keyboard-shortcuts.planner.body':
+    'У каждой остановки, заметки и перевозки в дне есть ручка перестановки. Когда ручка в фокусе:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Берёт элемент и, пока он удерживается, опускает его на день, над которым он находится. Enter делает то же самое.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Перемещает удерживаемый элемент вверх и вниз по маршруту и между днями.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Возвращает удерживаемый элемент на прежнее место.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'Когда ничего не удерживается, сначала прекращает установку метки на карте, затем снимает выделение.',
+  'help.article.keyboard-shortcuts.map.heading': 'Карта и её списки',
+  'help.article.keyboard-shortcuts.map.list':
+    'В атласе список стран — одна остановка для клавиши Tab. Когда в фокусе страна из списка:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Идёт вверх и вниз по списку, по одной стране.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Поднимается на пять стран. Page Down опускается на пять.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Переходит к первой стране. End — к последней.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Ввод начала названия страны переходит к ней.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Фильтр категорий над картой и элементы управления картой — это панели инструментов. Когда в фокусе кнопка в одной из них:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Переходит между кнопками: вдоль фильтра или вверх и вниз по элементам управления.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Переходит к первой кнопке. End — к последней.',
+  'help.article.getting-started.next.shortcuts.label': 'Сочетания клавиш',
+  'help.article.getting-started.next.shortcuts.description':
+    'Узнайте, какие клавиши пишут, переносят и листают за вас.',
+  'help.article.plans-and-billing.title': 'Тарифы и оплата',
+  'help.article.plans-and-billing.summary':
+    'Узнайте тариф и лимиты рабочего пространства, смените тариф и управляйте оплатой.',
+  'help.article.plans-and-billing.intro':
+    'Тариф принадлежит рабочему пространству, а не человеку. Всё это находится на экране «Оплата» в настройках.',
+  'help.article.plans-and-billing.read.heading': 'Как читать тариф и лимиты',
+  'help.article.plans-and-billing.read.body':
+    'Вверху экрана указан текущий тариф и то, продлевается он или заканчивается. Ниже показано использование: сколько каждого лимита занято в пространстве — участников, поездок, хранилища и мест.',
+  'help.article.plans-and-billing.read.live':
+    'Использование считается в реальном времени и следует тарифу, действующему сейчас. Индикатор сообщает, когда лимит исчерпан и когда у тарифа лимита нет.',
+  'help.article.plans-and-billing.read.role.title':
+    'Менять могут только владельцы и администраторы',
+  'help.article.plans-and-billing.read.role.body':
+    'Если вы участник рабочего пространства, экран «Оплата» можно читать, но нельзя менять.',
+  'help.article.plans-and-billing.change.heading': 'Смена тарифа',
+  'help.article.plans-and-billing.change.interval.title':
+    'Выберите месяц или год',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Используйте переключатель «Период оплаты» над тарифами.',
+  'help.article.plans-and-billing.change.members.title': 'Укажите участников',
+  'help.article.plans-and-billing.change.members.detail':
+    'В тарифе с оплатой за участника сначала выберите их число. Оно не может быть меньше числа людей, уже состоящих в пространстве.',
+  'help.article.plans-and-billing.change.choose.title': 'Выберите тариф',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Нажмите кнопку нужного тарифа. В зависимости от изменения вы перейдёте в Polar для оплаты или изменение применится, и вы вернётесь сюда.',
+  'help.article.plans-and-billing.change.confirm':
+    'Затем экран подтвердит новый тариф или сообщит, что изменение запланировано, и укажет дату вступления в силу. Если он всё ещё ждёт, нажмите «Обновить».',
+  'help.article.plans-and-billing.change.code':
+    'Есть промокод? Откройте «Есть промокод?» над тарифами и введите его. Он действует со следующего продления.',
+  'help.article.plans-and-billing.pay.heading': 'Управление оплатой',
+  'help.article.plans-and-billing.pay.body':
+    '«Управление оплатой» открывает портал оплаты Polar, нашего платёжного провайдера. Карта, платёжный адрес и квитанции управляются там, как и отмена.',
+  'help.article.plans-and-billing.pay.none':
+    'Пока пространство не выбрало платный тариф, платёжного профиля нет, а «Управление оплатой» отключено. Выбор платного тарифа создаёт его.',
+  'help.article.plans-and-billing.pay.orders':
+    '«Заказы» ниже на экране перечисляет заказы пространства, сначала новые.',
+  'help.article.plans-and-billing.pay.failed':
+    'Если последний платёж не прошёл, об этом сообщает блок тарифа вверху. Обновите карту на портале.',
+  'help.article.getting-started.next.billing.label': 'Тарифы и оплата',
+  'help.article.getting-started.next.billing.description':
+    'Узнайте тариф и лимиты, смените тариф и управляйте оплатой.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

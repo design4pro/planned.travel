@@ -47,6 +47,8 @@ export interface RowMenuItem {
   readonly disabled?: boolean
   /** Starts a new group above this item. */
   readonly separated?: boolean
+  /** A stable `data-part` hook for the visual capture and the tests. */
+  readonly part?: string
 }
 
 export function RowMenu({
@@ -54,12 +56,15 @@ export function RowMenu({
   items,
   size = 'sm',
   className,
+  triggerRef,
 }: {
   /** The accessible name — "Actions for Toothpaste", never just "Actions". */
   label: string
   items: ReadonlyArray<RowMenuItem>
   size?: 'sm' | 'md'
   className?: string
+  /** The trigger button, for a caller that returns focus to it after a dialog the menu opened. */
+  triggerRef?: React.Ref<HTMLButtonElement>
 }) {
   const enabled = items.filter((item) => item.disabled !== true)
   if (enabled.length === 0) {
@@ -70,6 +75,7 @@ export function RowMenu({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <IconButton
+          ref={triggerRef}
           variant="ghost"
           size={size}
           shape="pill"
@@ -86,6 +92,7 @@ export function RowMenu({
               icon={item.icon}
               disabled={item.disabled}
               destructive={item.tone === 'danger'}
+              data-part={item.part}
               onSelect={item.onSelect}
             >
               {item.label}
@@ -225,6 +232,7 @@ export function ConfirmDialog({
   busyLabel,
   cancelLabel,
   onCloseAutoFocus,
+  onClosed,
 }: {
   request: ConfirmRequest | null
   onOpenChange: (open: boolean) => void
@@ -234,6 +242,12 @@ export function ConfirmDialog({
   onCloseAutoFocus?: React.ComponentProps<
     typeof DialogContent
   >['onCloseAutoFocus']
+  /**
+   * Runs once the dialog has fully closed, after its exit animation (Radix fires
+   * `onCloseAutoFocus` on unmount), however it closed: confirmed, cancelled or Escape.
+   * The place to announce or move focus without talking over the closing dialog.
+   */
+  onClosed?: () => void
 }) {
   // `useUiCopy` rather than `useTranslate`: the atlas and map suites render
   // this dialog with no provider above it, and `src/components/ui/copy.ts`
@@ -243,9 +257,17 @@ export function ConfirmDialog({
 
   return (
     <Dialog open={request !== null} onOpenChange={onOpenChange}>
-      <DialogContent size="sm" onCloseAutoFocus={onCloseAutoFocus}>
+      <DialogContent
+        size="sm"
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event)
+          onClosed?.()
+        }}
+      >
         <DialogHeader>
-          <DialogTitle>{request?.title ?? ''}</DialogTitle>
+          <DialogTitle className="[overflow-wrap:anywhere]">
+            {request?.title ?? ''}
+          </DialogTitle>
           <DialogDescription>{request?.description ?? ''}</DialogDescription>
         </DialogHeader>
         <DialogFooter>

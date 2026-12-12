@@ -27,6 +27,7 @@ import { getAuth } from '#/server/auth'
 import { getSession } from '#/server/auth/session'
 import { getDb } from '#/server/db/client'
 import { loggerFromEnv } from '#/server/observability'
+import { workspaceDeletionActivated } from '#/server/workspace-deletion/activation'
 import {
   createSessionPageReader,
   readAccountMemberships,
@@ -77,6 +78,15 @@ export async function currentSession(): Promise<AuthSession | null> {
  */
 export function platformDb(): Database {
   return getDb()
+}
+
+/** What recording a workspace deletion needs: the release latch, the queue and the bucket. */
+export function workspaceDeletionBindings() {
+  return {
+    activated: workspaceDeletionActivated(),
+    tasks: env.TASKS,
+    files: env.FILES,
+  }
 }
 
 /** Better Auth's in-process API. The fifteen HTTP paths behind it answer `404`. */

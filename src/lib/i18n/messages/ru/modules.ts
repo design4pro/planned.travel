@@ -411,12 +411,72 @@ const messages = {
   'lists.template.error.load': 'Шаблоны не загрузились',
   'lists.template.empty.title': 'Пока нет шаблонов',
   'lists.template.empty.body':
-    'Сохраните список как шаблон, когда получится такой, который вы собрали бы снова, — он появится здесь для каждой будущей поездки.',
+    'Выберите «{menu}» в списке, и шаблон будет здесь для каждой следующей поездки.',
   'lists.template.applying': 'Применение шаблона',
   'lists.template.dialogTitle': 'Начать с шаблона',
   'lists.template.loading': 'Загрузка шаблонов',
   'lists.template.apply': 'Применить шаблон',
   'lists.template.from': 'Из шаблона',
+  'lists.template.save.menu': 'Сохранить как шаблон',
+  'lists.template.save.title': 'Сохранить как шаблон',
+  'lists.template.save.disclosure':
+    'Все в вашем пространстве смогут видеть этот шаблон вместе с его содержимым и начинать по нему список.',
+  'lists.template.save.nameLabel': 'Название шаблона',
+  'lists.template.save.submit': 'Сохранить шаблон',
+  'lists.template.save.saving': 'Шаблон сохраняется',
+  'lists.template.save.toast': 'Шаблон сохранён',
+  'lists.template.save.toastBody':
+    'Сохранено как «{name}». Начните по нему список через «{from}» в любой поездке.',
+  'lists.template.save.toastFailed': 'Шаблон не сохранён',
+  'lists.template.save.failed':
+    'Шаблон не сохранён. Проверьте соединение и попробуйте ещё раз.',
+  'lists.template.save.forbidden':
+    'Сохранять списки поездки как шаблоны могут только её владелец и редакторы.',
+  'lists.template.save.conflict.title':
+    'В вашем пространстве уже есть шаблон «{name}»',
+  'lists.template.save.conflict.body':
+    'Выберите другое название или оставьте оба, сохранив этот как «{suggested}».',
+  'lists.template.save.conflict.copy': 'Сохранить как «{suggested}»',
+  'lists.template.save.replace.action': 'Заменить',
+  'lists.template.save.replace.title': 'Заменить «{name}»?',
+  'lists.template.save.replace.body':
+    'Шаблон будет заменён этим списком для всех в вашем рабочем пространстве. Списки, уже созданные из него, не изменятся. Это нельзя отменить.',
+  'lists.template.save.replace.confirm': 'Заменить шаблон',
+  'lists.template.save.replace.busy': 'Шаблон заменяется',
+  'lists.template.save.limit.templates':
+    'В вашем пространстве хранится не более {max} шаблонов. Удалите ненужный шаблон, затем сохраните этот.',
+  'lists.template.save.limit.items':
+    'В шаблоне не более {max} пунктов, а в этом списке их больше.',
+  'lists.template.delete.label': 'Удалить «{name}»',
+  'lists.template.delete.title': 'Удалить «{name}»?',
+  'lists.template.delete.body': {
+    one: 'Шаблон и его {value} пункт будут удалены для всех в вашем пространстве. Списки, уже созданные из него, не изменятся. Это действие нельзя отменить.',
+    few: 'Шаблон и его {value} пункта будут удалены для всех в вашем пространстве. Списки, уже созданные из него, не изменятся. Это действие нельзя отменить.',
+    many: 'Шаблон и его {value} пунктов будут удалены для всех в вашем пространстве. Списки, уже созданные из него, не изменятся. Это действие нельзя отменить.',
+    other:
+      'Шаблон и его {value} пункта будут удалены для всех в вашем пространстве. Списки, уже созданные из него, не изменятся. Это действие нельзя отменить.',
+  },
+  'lists.template.delete.confirm': 'Удалить шаблон',
+  'lists.template.delete.done': '«{name}» удалён.',
+  'lists.template.delete.toastFailed': 'Шаблон не удалён',
+  'lists.template.delete.failed':
+    'Этот шаблон не был удалён. Проверьте подключение и повторите попытку.',
+  'lists.template.delete.forbidden':
+    'Удалить этот шаблон может только тот, кто его сохранил, или администратор пространства.',
+  'lists.template.rename.label': 'Переименовать «{name}»',
+  'lists.template.rename.title': 'Переименовать шаблон',
+  'lists.template.rename.body':
+    'Новое название увидят все в вашем пространстве. Содержимое шаблона не изменится.',
+  'lists.template.rename.submit': 'Переименовать шаблон',
+  'lists.template.rename.saving': 'Шаблон переименовывается',
+  'lists.template.rename.done': 'Новое название: «{name}».',
+  'lists.template.rename.conflict':
+    'В вашем пространстве уже есть шаблон «{name}». Выберите другое название.',
+  'lists.template.rename.toastFailed': 'Шаблон не переименован',
+  'lists.template.rename.failed':
+    'Шаблон не был переименован. Проверьте подключение и повторите попытку.',
+  'lists.template.rename.forbidden':
+    'Переименовать этот шаблон может только тот, кто его сохранил, или администратор пространства.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Без назначения',
@@ -500,6 +560,41 @@ const messages = {
     'Порядок не сохранился. Группы остались как были.',
   'lists.group.toast.reorderFailedBody': 'Повторите попытку чуть позже.',
   'lists.group.toggle': 'Позиции в группе {name}',
+  'lists.starter.action': 'Добавить стартовый набор',
+  'lists.starter.preview': {
+    one: 'Документы, одежда, гигиена, техника и здоровье. Позиций для начала: {count}.',
+    few: 'Документы, одежда, гигиена, техника и здоровье. Позиций для начала: {count}.',
+    many: 'Документы, одежда, гигиена, техника и здоровье. Позиций для начала: {count}.',
+    other:
+      'Документы, одежда, гигиена, техника и здоровье. Позиций для начала: {count}.',
+  },
+  'lists.starter.toast': 'Стартовый набор добавлен',
+  'lists.starter.failed': 'Стартовый набор не добавлен. Ничего не изменилось.',
+  'lists.starter.group.documents': 'Документы',
+  'lists.starter.group.clothing': 'Одежда',
+  'lists.starter.group.toiletries': 'Гигиена',
+  'lists.starter.group.tech': 'Техника',
+  'lists.starter.group.health': 'Здоровье',
+  'lists.starter.item.passport': 'Паспорт или удостоверение',
+  'lists.starter.item.insurance': 'Туристическая страховка',
+  'lists.starter.item.tickets': 'Билеты и бронирования',
+  'lists.starter.item.cards': 'Банковские карты и наличные',
+  'lists.starter.item.tshirts': 'Футболки',
+  'lists.starter.item.underwear': 'Бельё и носки',
+  'lists.starter.item.jacket': 'Куртка',
+  'lists.starter.item.shoes': 'Удобная обувь',
+  'lists.starter.item.toothbrush': 'Зубная щётка и паста',
+  'lists.starter.item.shampoo': 'Шампунь и мыло',
+  'lists.starter.item.deodorant': 'Дезодорант',
+  'lists.starter.item.sunscreen': 'Солнцезащитный крем',
+  'lists.starter.item.charger': 'Зарядка для телефона',
+  'lists.starter.item.powerbank': 'Пауэрбанк',
+  'lists.starter.item.adapter': 'Адаптер для розетки',
+  'lists.starter.item.headphones': 'Наушники',
+  'lists.starter.item.medication': 'Рецептурные лекарства',
+  'lists.starter.item.firstAid': 'Аптечка',
+  'lists.starter.item.painkillers': 'Обезболивающее',
+  'lists.starter.item.sanitizer': 'Антисептик для рук',
   'lists.group.remove.title': 'Удалить «{name}»?',
   'lists.group.remove.confirm': 'Удалить группу',
   'lists.group.remove.body': {
@@ -522,7 +617,15 @@ const messages = {
   'lists.group.legacy.action': 'Сделать группами',
   'lists.group.legacy.actionAria': 'Сделать группами заголовки списка {list}',
   'lists.group.legacy.done':
-    'Теперь их можно переименовывать, удалять, сворачивать и переносить между ними позиции.',
+    'Теперь их можно переименовывать, удалять, сворачивать, переносить между ними позиции и указывать, кто их собирает.',
+  'lists.group.people.title': 'Кто собирает',
+  'lists.group.people.done': 'Готово',
+  'lists.group.peopleAria': 'Выберите, кто собирает «{name}», сейчас: {people}',
+  'lists.group.peopleNone': 'Пока никого',
+  'lists.group.toast.peopleSaved': 'Сохранено, кто собирает «{name}»',
+  'lists.group.toast.peopleFailed':
+    'Не удалось сохранить, кто собирает. Ничего не изменилось.',
+  'lists.group.toast.peopleFailedBody': 'Повторите попытку чуть позже.',
   'lists.group.legacy.ceiling':
     'Вместе с уже существующими группами они превысят предел в {max} групп.',
   'lists.group.legacy.failed':
@@ -582,7 +685,7 @@ const messages = {
   'lists.item.dialog.body':
     'Всё, кроме названия, необязательно: вес делает общий вес багажа настоящим, а группа ставит позицию под заголовок.',
   'lists.template.dialogBody':
-    'Шаблон — это список, который вы уже сохранили. Применение копирует его как новый список в этой поездке; исходный остаётся нетронутым.',
+    'Шаблон — это список, который сохранило ваше пространство. При применении он копируется как новый список в этой поездке — оригинал не меняется.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Удалить «{name}»?',
@@ -1533,7 +1636,162 @@ const messages = {
   'collections.page.ownerLeft': 'Владелец: бывший участник',
   'collections.empty.title': 'Здесь пока нет сохранённых мест',
   'collections.empty.body':
-    'Сохраните место с карты, из другой поездки или из рекомендации, чтобы добавить его в коллекцию.',
+    'Добавьте место самостоятельно или добавьте места из одной из ваших поездок.',
+  'collections.fromTrip.button': 'Добавить из поездки',
+  'collections.fromTrip.title': 'Добавить места из поездки',
+  'collections.fromTrip.loading': 'Загрузка',
+  'collections.fromTrip.tripsLoadFailed': 'Не удалось загрузить ваши поездки.',
+  'collections.fromTrip.placesLoadFailed':
+    'Не удалось загрузить места из этой поездки.',
+  'collections.fromTrip.noTrips':
+    'У вас пока нет поездок, из которых можно добавить места.',
+  'collections.fromTrip.tripEmpty': 'В этой поездке нет мест для добавления.',
+  'collections.fromTrip.back': 'Назад к поездкам',
+  'collections.fromTrip.placesTitle': 'Места в поездке «{trip}»',
+  'collections.fromTrip.alreadyIn': 'Уже в этой коллекции',
+  'collections.fromTrip.addNone': 'Добавить места',
+  'collections.fromTrip.noneTicked': 'Отметьте места, которые нужно добавить.',
+  'collections.fromTrip.privateNote':
+    'Эта поездка не открыта для вашего рабочего пространства, поэтому её заметки и описания не копируются.',
+  'collections.fromTrip.addedNone': 'Ни одно место не добавлено.',
+  'collections.fromTrip.failed':
+    'Не удалось добавить эти места. Ничего не добавлено.',
+  'collections.fromTrip.unconfirmed':
+    'Не удалось подтвердить, что места добавлены. Проверьте коллекцию, прежде чем повторять попытку.',
+  'collections.saveTo.button': 'Сохранить в другие коллекции',
+  'collections.saveTo.title': 'Сохранить в другие коллекции',
+  'collections.saveTo.loadFailed': 'Не удалось загрузить ваши коллекции.',
+  'collections.saveTo.empty':
+    'У вас нет другой коллекции, в которую можно сохранить это место.',
+  'collections.saveTo.alreadySaved': 'Уже сохранено',
+  'collections.saveTo.saveNone': 'Сохранить',
+  'collections.saveTo.noneChecked':
+    'Выберите коллекции, в которые нужно сохранить.',
+  'collections.saveTo.failed':
+    'Не удалось сохранить это место. Ничего не сохранено.',
+  'collections.saveTo.unconfirmed':
+    'Не удалось подтвердить, что место сохранено. Проверьте свои коллекции, прежде чем повторять попытку.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} место',
+    few: '{count} места',
+    many: '{count} мест',
+    other: '{count} места',
+  },
+  'collections.fromTrip.capped': {
+    one: 'Выбрано: {count}, больше за один раз добавить нельзя',
+    few: 'Выбрано: {count}, больше за один раз добавить нельзя',
+    many: 'Выбрано: {count}, больше за один раз добавить нельзя',
+    other: 'Выбрано: {count}, больше за один раз добавить нельзя',
+  },
+  'collections.fromTrip.footer': {
+    one: 'Будет добавлено {count} место',
+    few: 'Будет добавлено {count} места',
+    many: 'Будет добавлено {count} мест',
+    other: 'Будет добавлено {count} места',
+  },
+  'collections.fromTrip.add': {
+    one: 'Добавить {count} место',
+    few: 'Добавить {count} места',
+    many: 'Добавить {count} мест',
+    other: 'Добавить {count} места',
+  },
+  'collections.fromTrip.added': {
+    one: 'Добавлено {count} место.',
+    few: 'Добавлено {count} места.',
+    many: 'Добавлено {count} мест.',
+    other: 'Добавлено {count} места.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} уже было в коллекции.',
+    few: '{count} уже были в коллекции.',
+    many: '{count} уже было в коллекции.',
+    other: '{count} уже было в коллекции.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Место можно сохранить сразу не более чем в {count} коллекцию.',
+    few: 'Место можно сохранить сразу не более чем в {count} коллекции.',
+    many: 'Место можно сохранить сразу не более чем в {count} коллекций.',
+    other: 'Место можно сохранить сразу не более чем в {count} коллекции.',
+  },
+  'collections.saveTo.save': {
+    one: 'Сохранить в {count} коллекцию',
+    few: 'Сохранить в {count} коллекции',
+    many: 'Сохранить в {count} коллекций',
+    other: 'Сохранить в {count} коллекции',
+  },
+  'collections.saveTo.saved': {
+    one: 'Сохранено в {count} коллекцию.',
+    few: 'Сохранено в {count} коллекции.',
+    many: 'Сохранено в {count} коллекций.',
+    other: 'Сохранено в {count} коллекции.',
+  },
+  'collections.bulk.region': 'Выбранные места',
+  'collections.bulk.selected': {
+    one: 'Выбрано: {count}',
+    few: 'Выбрано: {count}',
+    many: 'Выбрано: {count}',
+    other: 'Выбрано: {count}',
+  },
+  'collections.bulk.select': 'Выбрать: {name}',
+  'collections.bulk.cap': {
+    one: 'Выбрано: {count} — это максимум, с которым можно работать за один раз.',
+    few: 'Выбрано: {count} — это максимум, с которым можно работать за один раз.',
+    many: 'Выбрано: {count} — это максимум, с которым можно работать за один раз.',
+    other:
+      'Выбрано: {count} — это максимум, с которым можно работать за один раз.',
+  },
+  'collections.bulk.status': 'Задать статус',
+  'collections.bulk.label': 'Добавить метку',
+  'collections.bulk.noLabels': 'Меток пока нет',
+  'collections.bulk.labelFull': {
+    one: 'У {count} места уже максимум меток. Ничего не изменено.',
+    few: 'У {count} мест уже максимум меток. Ничего не изменено.',
+    many: 'У {count} мест уже максимум меток. Ничего не изменено.',
+    other: 'У {count} места уже максимум меток. Ничего не изменено.',
+  },
+  'collections.bulk.copy': 'Копировать в другие коллекции',
+  'collections.bulk.remove': 'Убрать',
+  'collections.bulk.clear': 'Сбросить выбор',
+  'collections.bulk.removeConfirm': {
+    one: 'Убрать из этой коллекции {count} место? Это действие нельзя отменить.',
+    few: 'Убрать из этой коллекции {count} места? Это действие нельзя отменить.',
+    many: 'Убрать из этой коллекции {count} мест? Это действие нельзя отменить.',
+    other:
+      'Убрать из этой коллекции {count} места? Это действие нельзя отменить.',
+  },
+  'collections.bulk.removeConfirmButton': 'Убрать',
+  'collections.bulk.removed': {
+    one: 'Убрано {count} место.',
+    few: 'Убрано {count} места.',
+    many: 'Убрано {count} мест.',
+    other: 'Убрано {count} места.',
+  },
+  'collections.bulk.statusSet': {
+    one: 'Статус {status} задан для {count} места.',
+    few: 'Статус {status} задан для {count} мест.',
+    many: 'Статус {status} задан для {count} мест.',
+    other: 'Статус {status} задан для {count} места.',
+  },
+  'collections.bulk.labelAdded': {
+    one: 'Метка {label} добавлена к {count} месту.',
+    few: 'Метка {label} добавлена к {count} местам.',
+    many: 'Метка {label} добавлена к {count} местам.',
+    other: 'Метка {label} добавлена к {count} места.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} место больше не соответствует этому фильтру.',
+    few: '{count} места больше не соответствуют этому фильтру.',
+    many: '{count} мест больше не соответствуют этому фильтру.',
+    other: '{count} места больше не соответствует этому фильтру.',
+  },
+  'collections.bulk.removeFailed':
+    'Не удалось убрать эти места. Ничего не изменено. Можно попробовать ещё раз.',
+  'collections.bulk.statusFailed':
+    'Не удалось изменить статус. Ничего не изменено. Можно попробовать ещё раз.',
+  'collections.bulk.labelFailed':
+    'Не удалось добавить метку. Ничего не изменено. Можно попробовать ещё раз.',
+  'collections.bulk.unconfirmed':
+    'Не удалось подтвердить результат. Проверьте коллекцию, прежде чем повторять попытку.',
   'collections.filtered.title': 'Под этот фильтр ничего не подходит',
   'collections.filtered.body':
     'Выберите другой статус или уберите метки, по которым фильтруете.',
@@ -1543,6 +1801,39 @@ const messages = {
     few: 'Показано сохранённых мест: {count}',
     many: 'Показано сохранённых мест: {count}',
     other: 'Показано сохранённых мест: {count}',
+  },
+  'collections.map.label': 'Карта мест в этой коллекции',
+  'collections.map.toggle': 'Карта',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Добавить положение для «{name}»',
+  'collections.map.openFailed': 'Не удалось открыть это место.',
+  'collections.list.showMore': 'Показать ещё',
+  'collections.list.loading': 'Загружаем ещё места',
+  'collections.list.retry': 'Повторить',
+  'collections.list.loadFailed': 'Не удалось загрузить ещё места.',
+  'collections.map.empty': {
+    one: 'Места пока без положения: {count}',
+    few: 'Места пока без положения: {count}',
+    many: 'Места пока без положения: {count}',
+    other: 'Места пока без положения: {count}',
+  },
+  'collections.map.partial': {
+    one: 'Места не на карте: {count}',
+    few: 'Места не на карте: {count}',
+    many: 'Места не на карте: {count}',
+    other: 'Места не на карте: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Показаны первые метки: {count}',
+    few: 'Показаны первые метки: {count}',
+    many: 'Показаны первые метки: {count}',
+    other: 'Показаны первые метки: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Загружено ещё мест: {count}',
+    few: 'Загружено ещё мест: {count}',
+    many: 'Загружено ещё мест: {count}',
+    other: 'Загружено ещё мест: {count}',
   },
   'collections.filters.statusGroup': 'Фильтр по статусу',
   'collections.labels.filterGroup': 'Фильтр по метке',
@@ -1649,6 +1940,76 @@ const messages = {
     other: 'Максимальная длина названия в символах: {count}',
   },
   'collections.edit.currentColour': 'Текущий цвет',
+  'collections.discard.title': 'Отменить изменения?',
+  'collections.discard.confirm': 'Отменить изменения',
+  'collections.discard.keep': 'Продолжить редактирование',
+  'collections.add.button': 'Добавить место',
+  'collections.add.title': 'Добавить место',
+  'collections.add.name': 'Название',
+  'collections.add.city': 'Город',
+  'collections.add.country': 'Страна',
+  'collections.add.address': 'Адрес',
+  'collections.add.website': 'Сайт',
+  'collections.add.phone': 'Телефон',
+  'collections.add.notes': 'Заметки',
+  'collections.add.price': 'Цена',
+  'collections.add.currency': 'Валюта',
+  'collections.add.position': 'Координаты (необязательно)',
+  'collections.add.position.hint':
+    'Вставьте координаты с карты: оба поля заполнятся.',
+  'collections.add.latitude': 'Широта',
+  'collections.add.longitude': 'Долгота',
+  'collections.add.position.pair':
+    'Укажите и широту, и долготу или оставьте оба поля пустыми.',
+  'collections.add.name.required': 'Введите название.',
+  'collections.add.name.tooLong': {
+    one: 'Используйте не более {count} символов.',
+    few: 'Используйте не более {count} символов.',
+    many: 'Используйте не более {count} символов.',
+    other: 'Используйте не более {count} символов.',
+  },
+  'collections.add.price.invalid': 'Введите корректную цену.',
+  'collections.add.currency.required': 'Выберите валюту для этой цены.',
+  'collections.add.website.invalid':
+    'Введите адрес сайта, начинающийся с https://.',
+  'collections.add.latitude.range': 'Широта должна быть от -90 до 90.',
+  'collections.add.longitude.range': 'Долгота должна быть от -180 до 180.',
+  'collections.add.save': 'Сохранить место',
+  'collections.add.saved': 'Место «{name}» добавлено в эту коллекцию.',
+  'collections.add.failed':
+    'Не удалось сохранить это место. Введённые данные сохранены в форме.',
+  'collections.add.unconfirmed':
+    'Не удалось подтвердить, что место сохранено. Проверьте коллекцию, прежде чем добавлять его снова.',
+  'collections.sheet.close': 'Закрыть',
+  'collections.sheet.edit': 'Изменить',
+  'collections.sheet.cancelEdit': 'Отменить редактирование',
+  'collections.sheet.remove': 'Удалить место',
+  'collections.sheet.removeHint':
+    'Удалять места могут только {owner} и администраторы.',
+  'collections.sheet.removeHintAdminOnly':
+    'Удалять места могут только администраторы.',
+  'collections.sheet.save': 'Сохранить изменения',
+  'collections.sheet.notes': 'Заметки',
+  'collections.sheet.noNotes': 'Заметок пока нет',
+  'collections.sheet.phone': 'Телефон',
+  'collections.sheet.website': 'Сайт',
+  'collections.sheet.savedBy': 'Сохранил(а): {name}',
+  'collections.sheet.provenance': 'Сохранено из поездки «{trip}», {month}',
+  'collections.sheet.provenance.noDate': 'Сохранено из поездки «{trip}»',
+  'collections.sheet.provenance.unknown': 'Сохранено из поездки',
+  'collections.sheet.saved': 'Изменения сохранены.',
+  'collections.sheet.failed':
+    'Не удалось сохранить изменения. Введённые данные сохранены в форме.',
+  'collections.sheet.unconfirmed':
+    'Не удалось подтвердить, что изменения сохранены. Проверьте место, прежде чем пробовать снова.',
+  'collections.sheet.removeConfirm':
+    'Удалить «{name}» из этой коллекции? Это действие нельзя отменить.',
+  'collections.sheet.removeConfirmButton': 'Удалить',
+  'collections.sheet.removed': 'Место «{name}» удалено из этой коллекции.',
+  'collections.sheet.removeFailed':
+    'Не удалось удалить это место. Ничего не изменилось.',
+  'collections.sheet.removeUnconfirmed':
+    'Не удалось подтвердить, что место удалено. Проверьте коллекцию.',
   'collections.delete.title': 'Удалить {name}?',
   'collections.delete.loading': 'Загрузка содержимого коллекции',
   'collections.delete.loadErrorTitle': 'Не удалось проверить коллекцию',

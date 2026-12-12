@@ -897,6 +897,436 @@ const messages = {
   'taxonomy.colourInvalid': 'Ange en hexadecimal färg, till exempel #3b82f6.',
   'taxonomy.categoryRemoved':
     'Den här kategorin har tagits bort. Välj en annan eller lämna platsen utan kategori.',
+
+  /* ---------------------------------------------------------------- handbook */
+  'help.menu': 'Handbok',
+  'help.eyebrow': 'Handbok',
+  'help.title': 'Så använder du planned.travel',
+  'help.description': 'Hur skärmarna hänger ihop, enkelt förklarat.',
+  'help.search.label': 'Hitta en artikel efter rubrik',
+  'help.search.placeholder': 'Sök på rubrik',
+  'help.search.count': { one: '{count} artikel', other: '{count} artiklar' },
+  'help.search.clear': 'Rensa sökningen',
+  'help.empty.title': 'Inget matchar',
+  'help.empty.body':
+    'Prova ett kortare ord eller rensa sökningen för att se alla artiklar.',
+  'help.contents': 'Innehåll',
+  'help.contents.label': 'Handbokens innehåll',
+  'help.next': 'Nästa: {title}',
+  'help.anchor.copy': 'Kopiera länken till {section}',
+  'help.anchor.copied': 'Länken kopierades',
+  'help.anchor.failed':
+    'Länken kunde inte kopieras. Adressfältet pekar nu på det här avsnittet.',
+  'help.notFound.title': 'Artikeln finns inte',
+  'help.notFound.body':
+    'Länken kan vara gammal eller felskriven. Den aktuella listan finns i handboken.',
+  'help.notFound.back': 'Tillbaka till handboken',
+  'help.error': 'Handboken lästes inte in',
+  'help.article.getting-started.title': 'Kom igång',
+  'help.article.getting-started.summary':
+    'Din arbetsyta, din första resa och var allt finns.',
+  'help.article.getting-started.intro':
+    'planned.travel samlar en resa på ett ställe: dagarna, bokningarna, packningen och pengarna.',
+  'help.article.getting-started.workspace.heading':
+    'Din arbetsyta och dina resor',
+  'help.article.getting-started.workspace.body':
+    'Allt du planerar finns i en arbetsyta, och varje resa hör till exakt en. En ny resa är privat för sina deltagare tills synligheten ändras.',
+  'help.article.getting-started.workspace.switch':
+    'Du arbetar i en arbetsyta åt gången. Kontomenyn visar dem du är med i, så att du kan växla mellan dem eller skapa en ny.',
+  'help.article.getting-started.trip.heading': 'Börja en resa',
+  'help.article.getting-started.trip.open.title': 'Öppna dina resor',
+  'help.article.getting-started.trip.open.detail':
+    'Välj Mina resor i navigeringen och sedan Alla resor. Om du inte har några resor ännu kan du starta en direkt från den första skärmen.',
+  'help.article.getting-started.trip.new.title': 'Välj Ny resa',
+  'help.article.getting-started.trip.new.detail':
+    'Ge resan ett namn. Mer behövs inte: resmål, datum och budgetvaluta kan vänta.',
+  'help.article.getting-started.trip.create.title': 'Skapa resan',
+  'help.article.getting-started.trip.create.detail':
+    'Välj Skapa resa. Om du har angett datum byggs resans dagsplan utifrån dem.',
+  'help.article.getting-started.trip.undated.title': 'Inga datum ännu?',
+  'help.article.getting-started.trip.undated.body':
+    'En resa utan datum har ändå numrerade dagar, så du kan börja planera innan du bokar något.',
+  'help.article.getting-started.around.heading': 'Hitta rätt',
+  'help.article.getting-started.around.body':
+    'Fyra avsnitt finns alltid i navigeringen, överst på en bred skärm och längst ned på en telefon:',
+  'help.article.getting-started.around.trips':
+    'Mina resor: det som närmar sig och alla resor du planerar.',
+  'help.article.getting-started.around.vacay':
+    'Semester: dagarna du är borta, jämförda med alla andras.',
+  'help.article.getting-started.around.atlas':
+    'Världskarta: en karta över länderna du har besökt.',
+  'help.article.getting-started.around.journey':
+    'Dagbok: en resedagbok skapad från dina resor.',
+  'help.article.getting-started.around.tabs':
+    'Inne i en resa finns flikarna Dagsplan, Transporter, Boka, Listor, Kostnader, Filer och Samarbete.',
+  'help.article.getting-started.around.menu':
+    'Kontomenyn, bakom din bild, innehåller Inställningar, Abonnemang och betalning och den här handboken.',
+  'help.article.getting-started.next.heading': 'Gå vidare',
+  'help.article.getting-started.next.trips.label': 'Dina resor',
+  'help.article.getting-started.next.trips.description':
+    'Se alla resor eller starta en ny.',
+  'help.article.getting-started.next.settings.label': 'Inställningar',
+  'help.article.getting-started.next.settings.description':
+    'Din profil, språk, utseende och aviseringar.',
+  'help.article.planning-a-trip-day-by-day.title':
+    'Planera en resa dag för dag',
+  'help.article.planning-a-trip-day-by-day.summary':
+    'Lägg till platser, ge dem en dag och håll anteckningar och transporter samlade intill.',
+  'help.article.planning-a-trip-day-by-day.intro':
+    'Fliken Dagsplan visar resan en dag i taget, bredvid en karta och en panel med platserna du har samlat.',
+  'help.article.planning-a-trip-day-by-day.days.heading': 'Dagar och stopp',
+  'help.article.planning-a-trip-day-by-day.days.body':
+    'Varje dag har en enda lista i den ordning du kommer att följa den: stopp, anteckningar och transporter. Ett stopp är en plats som du har lagt på en dag.',
+  'help.article.planning-a-trip-day-by-day.days.waiting':
+    'En plats utan dag väntar i panelen Platser tills du ger den en.',
+  'help.article.planning-a-trip-day-by-day.days.roles.title':
+    'Vem som kan ändra dagsplanen',
+  'help.article.planning-a-trip-day-by-day.days.roles.body':
+    'Resans ägare och redigerare kan ändra den. Alla andra kan läsa den, och en arkiverad resa är skrivskyddad.',
+  'help.article.planning-a-trip-day-by-day.add.heading': 'Lägga till en plats',
+  'help.article.planning-a-trip-day-by-day.add.open.title':
+    'Välj Lägg till en plats',
+  'help.article.planning-a-trip-day-by-day.add.open.detail':
+    'Då öppnas ett formulär för den nya platsen.',
+  'help.article.planning-a-trip-day-by-day.add.name.title': 'Ge den ett namn',
+  'help.article.planning-a-trip-day-by-day.add.name.detail':
+    'Ett namn räcker för att börja. Du kan ange läget senare.',
+  'help.article.planning-a-trip-day-by-day.add.day.title':
+    'Välj en dag eller lämna den oplanerad',
+  'help.article.planning-a-trip-day-by-day.add.day.detail':
+    'Med en dag blir den ett stopp där. Utan dag ligger den kvar i panelen Platser.',
+  'help.article.planning-a-trip-day-by-day.add.map':
+    'Vill du i stället börja från kartan öppnar du menyn bredvid Lägg till en plats, väljer Placera den på kartan och pekar ut stället.',
+  'help.article.planning-a-trip-day-by-day.move.heading':
+    'Flytta saker mellan dagar',
+  'help.article.planning-a-trip-day-by-day.move.drag':
+    'Dra ett stopp eller en anteckning i handtaget för att ändra ordningen eller flytta till en annan dag. I menyn för ett stopp finns även Flytta till en annan dag och Tillbaka till oplanerat.',
+  'help.article.planning-a-trip-day-by-day.move.once':
+    'En plats kan bara förekomma en gång per dag, och en anteckning hör alltid till en dag.',
+  'help.article.planning-a-trip-day-by-day.move.keys':
+    'När ett flytthandtag har fokus: plocka upp objektet, flytta det med piltangenterna och tryck igen för att släppa det. Escape lägger tillbaka det.',
+  'help.article.planning-a-trip-day-by-day.move.timed.title':
+    'Stopp med klockslag',
+  'help.article.planning-a-trip-day-by-day.move.timed.body':
+    'Om en ny position strider mot klockslaget på ett objekt får du en fråga först. Om du flyttar det tas klockslaget bort.',
+  'help.article.planning-a-trip-day-by-day.notes.heading': 'Anteckningar',
+  'help.article.planning-a-trip-day-by-day.notes.body':
+    'Välj Lägg till en anteckning på en dag för allt som inte är en plats, till exempel en påminnelse om att hämta biljetter.',
+  'help.article.planning-a-trip-day-by-day.notes.fields':
+    'Dagen visar anteckningens enda rad. Du kan lägga till längre detaljer, ett klockslag och en ikon.',
+  'help.article.planning-a-trip-day-by-day.bookings.heading':
+    'Bokningar och transporter under dagen',
+  'help.article.planning-a-trip-day-by-day.bookings.detail':
+    'Markera en dag för att se dess boenden, anteckningar och bokningar tillsammans. Du kan lägga till ett boende därifrån.',
+  'help.article.planning-a-trip-day-by-day.bookings.transport':
+    'Transporter som du lägger till på fliken Transporter visas på de dagar de sker. Vilken dag en transport hamnar på styrs av dess datum, så ändra dem på den fliken.',
+  'help.article.getting-started.next.planning.label':
+    'Planera en resa dag för dag',
+  'help.article.getting-started.next.planning.description':
+    'Lägg till platser, ordna dina dagar och spara anteckningar.',
+  'help.article.money-and-who-owes-what.title':
+    'Pengar och vem som är skyldig vad',
+  'help.article.money-and-who-owes-what.summary':
+    'Anteckna vad en resa kostar, dela upp det och se vem som är skyldig vem.',
+  'help.article.money-and-who-owes-what.intro':
+    'Öppna en resa och välj Kostnader. Där finns resans utgifter och vad var och en är skyldig och ska få tillbaka.',
+  'help.article.money-and-who-owes-what.expense.heading':
+    'Registrera en utgift',
+  'help.article.money-and-who-owes-what.expense.add.title':
+    'Välj Lägg till utgift',
+  'help.article.money-and-who-owes-what.expense.add.detail':
+    'Knappen finns överst på fliken Kostnader.',
+  'help.article.money-and-who-owes-what.expense.what.title':
+    'Skriv vad det gällde',
+  'help.article.money-and-who-owes-what.expense.what.detail':
+    'Ge den ett namn och ett belopp. Du kan också ange kategori och datum och lägga till en anteckning.',
+  'help.article.money-and-who-owes-what.expense.payer.title':
+    'Välj vem som betalade',
+  'help.article.money-and-who-owes-what.expense.payer.detail':
+    'Betalad av står först på Ingen än. Välj den som betalade, så att de andra blir skyldiga den personen, och välj sedan Lägg till utgift.',
+  'help.article.money-and-who-owes-what.expense.change':
+    'Du kan redigera eller ta bort en utgift på dess rad. Det går inte att ångra en borttagning.',
+  'help.article.money-and-who-owes-what.split.heading': 'Dela upp den',
+  'help.article.money-and-who-owes-what.split.body':
+    'En ny utgift delas jämnt mellan alla på resan. Avmarkera den som inte berörs, eller välj ett annat sätt att dela.',
+  'help.article.money-and-who-owes-what.split.equal':
+    'Jämnt: alla som är med betalar lika mycket.',
+  'help.article.money-and-who-owes-what.split.exact':
+    'Exakt: du skriver vad var och en är skyldig, och beloppen måste bli totalsumman.',
+  'help.article.money-and-who-owes-what.split.shares':
+    'Andelar: du viktar uppdelningen, till exempel 2 andelar för ett par och 1 för var och en av de andra.',
+  'help.article.money-and-who-owes-what.split.percent':
+    'Procent: du ger var och en en procentsats, och de måste bli 100 tillsammans.',
+  'help.article.money-and-who-owes-what.currency.heading': 'Valutor',
+  'help.article.money-and-who-owes-what.currency.budget':
+    'Varje resa har en budgetvaluta som väljs när resan skapas. Summor och saldon visas i den valutan.',
+  'help.article.money-and-who-owes-what.currency.receipt':
+    'Om du betalade i en annan valuta, välj den på utgiften och skriv in vad det blev i budgetvalutan enligt ditt kontoutdrag. Båda beloppen sparas, och kursen mellan dem ändras inte när växelkurserna gör det. Har resan redan en kurs för valutan föreslår formuläret ett belopp som du kan ändra.',
+  'help.article.money-and-who-owes-what.currency.display':
+    'Visningsvaluta lägger till en andra, ungefärlig siffra i en valuta du väljer, bara för dig. En siffra utan registrerad kurs markeras Inte omräknat.',
+  'help.article.money-and-who-owes-what.currency.rebase.title':
+    'Ändra budgetvaluta',
+  'help.article.money-and-who-owes-what.currency.rebase.body':
+    'Bara resans ägare kan göra det, på fliken Kostnader. Ägaren bekräftar en växelkurs, och med den räknas summor och saldon om.',
+  'help.article.money-and-who-owes-what.settle.heading': 'Göra upp',
+  'help.article.money-and-who-owes-what.settle.body':
+    'Gör upp föreslår vem som bör betala vem så att alla blir kvitt. Saldon visar hur var och en ligger till.',
+  'help.article.money-and-who-owes-what.settle.record':
+    'När någon har betalat väljer du Gör upp vid förslaget, kontrollerar uppgifterna och registrerar betalningen. För andra betalningar väljer du Lägg till betalning.',
+  'help.article.money-and-who-owes-what.settle.fix':
+    'En betalning kan inte redigeras. Är den fel tar du bort den och registrerar den igen.',
+  'help.article.money-and-who-owes-what.settle.money.title':
+    'Inga pengar flyttas',
+  'help.article.money-and-who-owes-what.settle.money.body':
+    'Att registrera en betalning uppdaterar bara saldona. Pengarna skickar du själv, till exempel via banken eller kontant.',
+  'help.article.money-and-who-owes-what.roles.heading':
+    'Vem som kan ändra kostnader',
+  'help.article.money-and-who-owes-what.roles.write':
+    'Resans ägare och redigerare kan lägga till, redigera och ta bort utgifter och registrera betalningar.',
+  'help.article.money-and-who-owes-what.roles.read':
+    'Läsare, och medlemmar i arbetsytan som kan se resan utan att vara med på den, kan läsa kostnaderna men inte ändra dem. På en arkiverad resa kan ingen ändra dem förrän den återställs.',
+  'help.article.getting-started.next.money.label':
+    'Pengar och vem som är skyldig vad',
+  'help.article.getting-started.next.money.description':
+    'Registrera kostnader, dela dem och gör upp.',
+  'help.article.packing-lists.title': 'Packlistor',
+  'help.article.packing-lists.summary':
+    'Gör packlistor och att göra-listor, bocka av och kopiera en resa.',
+  'help.article.packing-lists.intro':
+    'Öppna en resa och välj Listor. Där finns resans packlistor och att göra-listor.',
+  'help.article.packing-lists.packs.heading': 'Packning och att göra',
+  'help.article.packing-lists.packs.add.title': 'Välj Ny lista',
+  'help.article.packing-lists.packs.add.detail':
+    'Knappen finns högst upp på fliken Listor.',
+  'help.article.packing-lists.packs.shape.title': 'Ange vad listan är till för',
+  'help.article.packing-lists.packs.shape.detail':
+    'Ge den ett namn och välj sort: Packning, Att göra, Inköp eller Dokument. Under Tillhör behåller du Alla på resan eller väljer en person.',
+  'help.article.packing-lists.packs.items.title': 'Lägg till saker',
+  'help.article.packing-lists.packs.items.detail':
+    'Skriv en sak i fältet under listan och tryck på Enter. Knappen bredvid fältet öppnar hela formuläret, där du kan ange vikt, grupp eller ansvarig.',
+  'help.article.packing-lists.packs.groups':
+    'Välj Lägg till en grupp för att samla saker under rubriker som Kläder. En tom packlista erbjuder även Lägg till startpaketet, med vanliga saker att börja med.',
+  'help.article.packing-lists.packs.templates':
+    'Vill du använda en lista igen väljer du Spara som mall i dess meny. Alla i din arbetsyta kan se mallen, och Från en mall lägger till en ny lista från den på en resa.',
+  'help.article.packing-lists.packs.roles.title': 'Vem som kan ändra listor',
+  'help.article.packing-lists.packs.roles.body':
+    'Resans ägare och redaktörer kan ändra listor. Andra som kan se resan kan läsa dem. På en arkiverad resa kan ingen ändra dem förrän den har återställts.',
+  'help.article.packing-lists.ticking.heading': 'Bocka av',
+  'help.article.packing-lists.ticking.body':
+    'Bocka i rutan bredvid en sak när den är packad eller klar. Alla som öppnar listan ser samma bock, och förloppsindikatorn rör sig med den.',
+  'help.article.packing-lists.ticking.filters':
+    'Kvar att göra och Klart filtrerar sakerna efter bock. Delade visar listorna för alla på resan, och Mina visar dem som tillhör dig.',
+  'help.article.packing-lists.ticking.all':
+    'En listas meny har Bocka av allt, Ta bort alla bockar och Nollställ för nästa resa, som behåller sakerna och tar bort bockarna.',
+  'help.article.packing-lists.copy.heading': 'Kopiera en resa',
+  'help.article.packing-lists.copy.body':
+    'Öppna en resas meny under Mina resor och välj Kopiera. Namnge kopian, ange datum eller välj Kopiera utan datum, och välj sedan Kopiera resan. Alla som kan se en resa kan kopiera den, och kopian blir deras.',
+  'help.article.packing-lists.copy.carries':
+    'Dagar, platser, anteckningar och listor följer med, utom att göra-listor. I en kopierad lista är inget avbockat och ingen tilldelad.',
+  'help.article.packing-lists.copy.stays.title': 'Det som inte följer med',
+  'help.article.packing-lists.copy.stays.body':
+    'Bokningar, transporter, vistelser, utgifter, filer och personerna på resan kopieras inte.',
+  'help.article.getting-started.next.packing.label': 'Packlistor',
+  'help.article.getting-started.next.packing.description':
+    'Packa, bocka av och kopiera en resa.',
+  'help.article.sharing-a-trip.title': 'Dela en resa',
+  'help.article.sharing-a-trip.summary':
+    'Lägg till personer på en resa, välj vad de får göra och bestäm vem som kan se den.',
+  'help.article.sharing-a-trip.intro':
+    'Dela, högst upp i en resa, öppnar skärmen Personer. Där ser du vilka som är med och vilka som kan hitta resan.',
+  'help.article.sharing-a-trip.members.heading':
+    'Resans medlemmar och deras roller',
+  'help.article.sharing-a-trip.members.body':
+    'En resemedlem är en person med ett konto som är med på resan. Varje medlem har en roll.',
+  'help.article.sharing-a-trip.members.owner':
+    'Ägare: kan allt som en redigerare kan, och ändrar även resans uppgifter, arkiverar eller raderar den och hanterar personerna.',
+  'help.article.sharing-a-trip.members.editor':
+    'Redigerare: ändrar planen och kostnaderna och deltar i resans konversation, anteckningar och omröstningar.',
+  'help.article.sharing-a-trip.members.viewer':
+    'Läsare: läser resan, även kostnaderna och konversationen, men ändrar ingenting.',
+  'help.article.sharing-a-trip.members.add':
+    'För att lägga till någon går en ägare till Lägg till någon, hittar en person i arbetsytan, väljer en roll under Går med som och sedan Lägg till på resan.',
+  'help.article.sharing-a-trip.members.change':
+    'En ägare kan ändra en medlems roll eller ta bort medlemmen från listan. En resa kan ha flera ägare.',
+  'help.article.sharing-a-trip.members.link':
+    'En ägare kan också skapa en inbjudningslänk. Personer i arbetsytan som öppnar den kan gå med som läsare eller redigerare, aldrig som ägare. Om länken ersätts eller stängs av slutar redan skickade kopior att fungera.',
+  'help.article.sharing-a-trip.members.workspace.title':
+    'Någon utanför arbetsytan',
+  'help.article.sharing-a-trip.members.workspace.body':
+    'Bara personer i din arbetsyta kan bli resemedlemmar. En ägare eller administratör för arbetsytan bjuder först in en ny person i Inställningar.',
+  'help.article.sharing-a-trip.guests.heading': 'Gäster',
+  'help.article.sharing-a-trip.guests.body':
+    'En gäst är någon som reser med dig och inte har något konto. En gäst är bara ett namn: gästen kan inte logga in och får inga aviseringar.',
+  'help.article.sharing-a-trip.guests.add':
+    'En ägare lägger till en gäst genom att skriva ett namn under Reser med dig och välja Lägg till gäst. Två gäster på en resa kan inte ha samma namn, och en resa rymmer upp till 50 gäster.',
+  'help.article.sharing-a-trip.guests.manage':
+    'En ägare kan byta namn på eller ta bort en gäst. Om personen senare går med som medlem kan en ägare slå ihop gästen med den medlemmen. Det går inte att ångra.',
+  'help.article.sharing-a-trip.visibility.heading': 'Vem som kan se en resa',
+  'help.article.sharing-a-trip.visibility.private':
+    'En ny resa är privat: bara medlemmarna ser den.',
+  'help.article.sharing-a-trip.visibility.workspace':
+    'Under Vilka som kan hitta resan kan en ägare slå på Synlig för alla i arbetsytan. Då kan alla där öppna och läsa resan, men bara ägare och redigerare kan ändra planen.',
+  'help.article.sharing-a-trip.leaving.heading': 'Lämna en resa',
+  'help.article.sharing-a-trip.leaving.body':
+    'Alla medlemmar kan lämna: välj Lämna resan bredvid ditt namn på skärmen Personer och bekräfta.',
+  'help.article.sharing-a-trip.leaving.private':
+    'Det du har lagt till finns kvar på resan. En privat resa kan du inte längre öppna om du inte läggs till igen. Är resan synlig för arbetsytan kan du fortfarande läsa den.',
+  'help.article.sharing-a-trip.leaving.costs':
+    'Att lämna raderar inte din del av kostnaderna: dina andelar finns kvar och pengar som inte är reglerade ligger kvar i saldona.',
+  'help.article.sharing-a-trip.leaving.owner.title': 'Den sista ägaren',
+  'help.article.sharing-a-trip.leaving.owner.body':
+    'En resa har alltid minst en ägare. Är du den enda måste du först göra någon annan till ägare.',
+  'help.article.getting-started.next.sharing.label': 'Dela en resa',
+  'help.article.getting-started.next.sharing.description':
+    'Lägg till personer, ge roller och välj vem som ser resan.',
+  'help.article.your-account-and-security.title': 'Ditt konto och säkerheten',
+  'help.article.your-account-and-security.summary':
+    'Din profil, utseende och aviseringar, inloggning och din arbetsyta.',
+  'help.article.your-account-and-security.intro':
+    '”Inställningar” i kontomenyn samlar alternativen för ditt konto och din arbetsyta.',
+  'help.article.your-account-and-security.profile.heading': 'Din profil',
+  'help.article.your-account-and-security.profile.body':
+    '”Profil” visar ditt namn, din e-postadress och din roll i arbetsytan. Namn och e-post kommer från kontot du loggar in med.',
+  'help.article.your-account-and-security.profile.regional':
+    'Under ”Datum, pengar och enheter” kan du själv välja tidszon, valuta, datumformat, veckans första dag och avståndsenhet. Det som står kvar på arbetsytans standard följer arbetsytan. Välj ”Spara ändringarna” för att behålla dina val.',
+  'help.article.your-account-and-security.preferences.heading':
+    'Språk, utseende och aviseringar',
+  'help.article.your-account-and-security.preferences.language':
+    'Under ”Språk” väljer du språket du läser produkten på. Valet gäller bara dig, på alla enheter där du loggar in. ”Följ arbetsytan” tar dig tillbaka till arbetsytans språk.',
+  'help.article.your-account-and-security.preferences.appearance':
+    'Under ”Utseende” kan du:',
+  'help.article.your-account-and-security.preferences.theme':
+    'Välja temat ”Ljust”, ”Mörkt” eller ”Automatiskt”. ”Automatiskt” följer din enhet.',
+  'help.article.your-account-and-security.preferences.layout':
+    'Slå på ”Bred layout” för att använda appens hela bredd. Det sparas bara i den här webbläsaren.',
+  'help.article.your-account-and-security.preferences.motion':
+    'Slå på ”Dämpa rörelse” för att dämpa animationer.',
+  'help.article.your-account-and-security.preferences.map':
+    'Välja karta för planeraren och atlasen under ”Kartstil”.',
+  'help.article.your-account-and-security.preferences.codes':
+    'Slå på ”Dölj bekräftelsekoder tills jag ber om dem” så att bekräftelsekoder för bokningar och transporter är dolda tills du klickar eller trycker på en.',
+  'help.article.your-account-and-security.preferences.notifications':
+    'Under ”Aviseringar” har varje typ av händelse egna reglage, bland annat ”I appen” och ”E-post”. De gäller bara dig: att stänga av ett ändrar vad du får veta, inte vad som händer.',
+  'help.article.your-account-and-security.security.heading':
+    'Inloggning och säkerhet',
+  'help.article.your-account-and-security.security.body':
+    '”Säkerhet” visar om din e-postadress är verifierad och hur du loggar in.',
+  'help.article.your-account-and-security.security.password':
+    'För ett nytt lösenord väljer du ”Byt lösenord” och sedan ”Begär en ny länk”. Du får en länk via e-post som fungerar en gång och slutar gälla efter en timme.',
+  'help.article.your-account-and-security.security.two-factor':
+    '”Tvåstegsverifiering” kräver en kod från en autentiseringsapp när du loggar in med e-post och lösenord. Välj ”Slå på”, bekräfta lösenordet, lägg till installationsnyckeln i appen och ange koden den visar.',
+  'help.article.your-account-and-security.security.passkeys':
+    'Under ”Hantera lösenordsnycklar” lägger du till, byter namn på och tar bort nycklar (passkeys), så att du kan logga in med fingeravtryck, ansikte eller säkerhetsnyckel.',
+  'help.article.your-account-and-security.security.backup.title':
+    'Spara dina reservkoder',
+  'help.article.your-account-and-security.security.backup.body':
+    'När du slår på tvåfaktorsinloggning får du reservkoder som bara visas då. Var och en fungerar en gång om du inte kan använda autentiseringsappen.',
+  'help.article.your-account-and-security.security.sessions':
+    '”Logga ut” avslutar sessionen i den här webbläsaren, medan andra enheter förblir inloggade. Välj ”Logga ut andra enheter”, när det erbjuds, för att avsluta dem.',
+  'help.article.your-account-and-security.workspace.heading': 'Din arbetsyta',
+  'help.article.your-account-and-security.workspace.body':
+    'En arbetsyta har egna resor, platser och personer. Tillhör du flera byter du mellan dem i kontomenyn.',
+  'help.article.your-account-and-security.workspace.settings':
+    '”Arbetsyta” under ”Inställningar” visar medlemmarna och deras roller, använda platser och väntande inbjudningar. Under ”Gemensamma förval” anger en ägare eller administratör för arbetsytan den valuta, det språk, den tidszon, det datumformat, den första veckodag och den avståndsenhet som medlemmar börjar med.',
+  'help.article.your-account-and-security.workspace.invite':
+    'För att bjuda in någon öppnar en ägare eller administratör ”Administration” i kontomenyn och sedan ”Medlemmar”.',
+  'help.article.your-account-and-security.workspace.leave':
+    'Vill du lämna väljer du ”Lämna arbetsytan” bredvid ditt namn i medlemslistan och bekräftar. Du förlorar åtkomsten till arbetsytan. Ditt konto finns kvar, liksom arbetsytans resor och utgiftsposter.',
+  'help.article.your-account-and-security.workspace.owner.title':
+    'Den sista ägaren',
+  'help.article.your-account-and-security.workspace.owner.body':
+    'En arbetsyta har alltid minst en ägare. Är du den enda kan du inte lämna den.',
+  'help.article.getting-started.next.account.label':
+    'Ditt konto och säkerheten',
+  'help.article.getting-started.next.account.description':
+    'Ställ in språk och tema, hantera inloggningen och se din arbetsyta.',
+  'help.article.keyboard-shortcuts.title': 'Kortkommandon',
+  'help.article.keyboard-shortcuts.summary':
+    'Tangenterna som fungerar när du skriver i en konversation, flyttar saker i planeraren och använder kartan och dess listor.',
+  'help.article.keyboard-shortcuts.intro':
+    'Det här är alla produktens kortkommandon. Inget fungerar överallt: varje kommando gäller bara där det beskrivs.',
+  'help.article.keyboard-shortcuts.conv.heading': 'Skriva i en konversation',
+  'help.article.keyboard-shortcuts.conv.body':
+    'I meddelanderutan i en konversation, på en enhet med mus eller styrplatta:',
+  'help.article.keyboard-shortcuts.conv.send': 'Skickar meddelandet.',
+  'help.article.keyboard-shortcuts.conv.line': 'Lägger till en ny rad.',
+  'help.article.keyboard-shortcuts.conv.cancel':
+    'Avbryter medan du redigerar ett meddelande eller svarar på ett.',
+  'help.article.keyboard-shortcuts.conv.touch':
+    'På en pekskärm lägger Enter till en rad. Använd skicka-knappen för att skicka.',
+  'help.article.keyboard-shortcuts.planner.heading':
+    'Flytta saker i planeraren',
+  'help.article.keyboard-shortcuts.planner.body':
+    'Varje stopp, anteckning och transport under en dag har ett handtag för omordning. Med ett handtag i fokus:',
+  'help.article.keyboard-shortcuts.planner.lift':
+    'Lyfter objektet och släpper det, så länge det hålls, på den dag det är över. Enter gör samma sak.',
+  'help.article.keyboard-shortcuts.planner.move':
+    'Flyttar det hållna objektet uppåt och nedåt i resplanen och mellan dagar.',
+  'help.article.keyboard-shortcuts.planner.putback':
+    'Lägger tillbaka det hållna objektet där det var.',
+  'help.article.keyboard-shortcuts.planner.escape':
+    'När inget hålls slutar det först placera en nål på kartan och rensar sedan markeringen.',
+  'help.article.keyboard-shortcuts.map.heading': 'Kartan och dess listor',
+  'help.article.keyboard-shortcuts.map.list':
+    'I atlasen är landlistan ett enda stopp för Tab-tangenten. Med ett land i listan i fokus:',
+  'help.article.keyboard-shortcuts.map.arrows':
+    'Går uppåt och nedåt i listan, ett land i taget.',
+  'help.article.keyboard-shortcuts.map.page':
+    'Går fem länder uppåt. Page Down går fem nedåt.',
+  'help.article.keyboard-shortcuts.map.home':
+    'Går till det första landet. End går till det sista.',
+  'help.article.keyboard-shortcuts.map.type':
+    'Att skriva början av ett lands namn hoppar till det.',
+  'help.article.keyboard-shortcuts.map.bars':
+    'Kategorifiltret ovanför en karta och kartans kontroller är verktygsfält. Med en knapp i ett av dem i fokus:',
+  'help.article.keyboard-shortcuts.map.bars.arrows':
+    'Flyttar mellan knapparna: längs filtret eller uppåt och nedåt bland kontrollerna.',
+  'help.article.keyboard-shortcuts.map.bars.ends':
+    'Går till den första knappen. End går till den sista.',
+  'help.article.getting-started.next.shortcuts.label': 'Kortkommandon',
+  'help.article.getting-started.next.shortcuts.description':
+    'Se vilka tangenter som skriver, flyttar och bläddrar åt dig.',
+  'help.article.plans-and-billing.title': 'Abonnemang och betalning',
+  'help.article.plans-and-billing.summary':
+    'Läs arbetsytans abonnemang och gränser, byt abonnemang och hantera betalningen.',
+  'help.article.plans-and-billing.intro':
+    'Ett abonnemang hör till en arbetsyta, inte till en person. Allt här finns på skärmen ”Fakturering” i Inställningar.',
+  'help.article.plans-and-billing.read.heading':
+    'Läsa ditt abonnemang och dess gränser',
+  'help.article.plans-and-billing.read.body':
+    'Överst på skärmen står det nuvarande abonnemanget och om det förnyas eller upphör. Under det visar användningen hur mycket av varje gräns arbetsytan har använt: medlemmar, resor, lagring och platser.',
+  'help.article.plans-and-billing.read.live':
+    'Användningen räknas live och följer det abonnemang som gäller just nu. En mätare säger till när gränsen är slut och när abonnemanget saknar gräns.',
+  'help.article.plans-and-billing.read.role.title':
+    'Bara ägare och administratörer kan ändra något',
+  'help.article.plans-and-billing.read.role.body':
+    'Är du medlem i arbetsytan kan du läsa skärmen ”Fakturering” men inte ändra den.',
+  'help.article.plans-and-billing.change.heading': 'Byta abonnemang',
+  'help.article.plans-and-billing.change.interval.title': 'Välj månad eller år',
+  'help.article.plans-and-billing.change.interval.detail':
+    'Använd omkopplaren ”Betalningsintervall” ovanför abonnemangen.',
+  'help.article.plans-and-billing.change.members.title': 'Ange medlemmarna',
+  'help.article.plans-and-billing.change.members.detail':
+    'Välj först antalet medlemmar på ett abonnemang som faktureras per medlem. Det kan inte vara färre än de som redan finns i arbetsytan.',
+  'help.article.plans-and-billing.change.choose.title': 'Välj abonnemang',
+  'help.article.plans-and-billing.change.choose.detail':
+    'Tryck på knappen för det abonnemang du vill ha. Beroende på ändringen går du till Polar för att betala, eller så görs ändringen direkt och du kommer tillbaka hit.',
+  'help.article.plans-and-billing.change.confirm':
+    'Skärmen bekräftar sedan det nya abonnemanget, eller säger att ändringen är schemalagd och när den gäller. Väntar den fortfarande, använd ”Uppdatera”.',
+  'help.article.plans-and-billing.change.code':
+    'Har du en kampanjkod? Öppna ”Har du en kampanjkod?” ovanför abonnemangen och skriv in den. Den gäller från nästa förnyelse.',
+  'help.article.plans-and-billing.pay.heading': 'Hantera betalningen',
+  'help.article.plans-and-billing.pay.body':
+    '”Hantera faktureringen” öppnar faktureringsportalen hos Polar, vår betalleverantör. Kort, faktureringsadress och kvitton hanteras där, liksom uppsägning.',
+  'help.article.plans-and-billing.pay.none':
+    'Tills en arbetsyta har valt ett betalt abonnemang finns ingen faktureringsprofil och ”Hantera faktureringen” är avstängd. Att välja ett betalt abonnemang skapar en.',
+  'help.article.plans-and-billing.pay.orders':
+    '”Ordrar” längre ned på skärmen listar arbetsytans ordrar, nyaste först.',
+  'help.article.plans-and-billing.pay.failed':
+    'Gick den senaste betalningen inte igenom säger abonnemangsblocket överst det. Uppdatera ditt kort i portalen.',
+  'help.article.getting-started.next.billing.label': 'Abonnemang och betalning',
+  'help.article.getting-started.next.billing.description':
+    'Läs abonnemang och gränser, byt abonnemang och hantera betalningen.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -1,7 +1,7 @@
 import * as React from 'react'
 
 import { cn } from '#/lib/cn'
-import { GEOAPIFY_CREDITS } from '#/lib/geo/credits'
+import { GEOAPIFY_CREDITS, HERE_CREDITS } from '#/lib/geo/credits'
 import { MAP_ATTRIBUTION } from '#/lib/map/style'
 import { focusRing } from '#/components/ui'
 import { useAtlasCopy } from './copy'
@@ -53,7 +53,14 @@ export function MapCreditList({ credits }: MapCreditListProps) {
   )
 }
 
-export type MapAttributionProps = React.ComponentPropsWithoutRef<'div'>
+export type MapAttributionProps = React.ComponentPropsWithoutRef<'div'> & {
+  /** A routed time or line is on screen, so HERE is credited beside it (ADR 0019). */
+  readonly routed?: boolean
+}
+
+const ROUTING_CREDITS: ReadonlyArray<MapCredit> = HERE_CREDITS.map(
+  (credit) => ({ label: credit.name, href: credit.url }),
+)
 
 /**
  * The geocoder's credits the tile credit does not already carry.
@@ -95,7 +102,7 @@ const GEOCODER_CREDITS: ReadonlyArray<MapCredit> = GEOAPIFY_CREDITS.filter(
 export const MapAttribution = React.forwardRef<
   HTMLDivElement,
   MapAttributionProps
->(({ className, ...props }, ref) => {
+>(({ className, routed = false, ...props }, ref) => {
   const t = useAtlasCopy()
   const { basemap } = useMapContext()
   useAttributionSlot()
@@ -104,7 +111,9 @@ export const MapAttribution = React.forwardRef<
   // exactly once — while a retry from `unavailable` is in flight — and there the
   // bundled outlines are still the thing being drawn, still credited by the
   // notice that is still on screen.
-  if (basemap !== 'available') return null
+  // A routed answer owes its credit whatever the basemap is doing.
+  const tiles = basemap === 'available'
+  if (!tiles && !routed) return null
 
   return (
     <div
@@ -119,17 +128,34 @@ export const MapAttribution = React.forwardRef<
       )}
       {...props}
     >
-      <span className="sr-only">{t('atlas.map.attribution.label')}</span>
-      <MapCreditList credits={MAP_ATTRIBUTION} />
-      {GEOCODER_CREDITS.length === 0 ? null : (
+      {tiles ? (
         <>
-          <span aria-hidden="true" className="mx-1 text-ink-4">
-            ·
-          </span>
-          <span className="sr-only">{t('atlas.map.attribution.geocoder')}</span>
-          <MapCreditList credits={GEOCODER_CREDITS} />
+          <span className="sr-only">{t('atlas.map.attribution.label')}</span>
+          <MapCreditList credits={MAP_ATTRIBUTION} />
+          {GEOCODER_CREDITS.length === 0 ? null : (
+            <>
+              <span aria-hidden="true" className="mx-1 text-ink-4">
+                ·
+              </span>
+              <span className="sr-only">
+                {t('atlas.map.attribution.geocoder')}
+              </span>
+              <MapCreditList credits={GEOCODER_CREDITS} />
+            </>
+          )}
         </>
-      )}
+      ) : null}
+      {routed ? (
+        <>
+          {tiles ? (
+            <span aria-hidden="true" className="mx-1 text-ink-4">
+              ·
+            </span>
+          ) : null}
+          <span className="sr-only">{t('atlas.map.attribution.routing')}</span>
+          <MapCreditList credits={ROUTING_CREDITS} />
+        </>
+      ) : null}
     </div>
   )
 })

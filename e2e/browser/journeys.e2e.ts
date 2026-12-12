@@ -15,6 +15,7 @@ import {
   visit,
   watchConsole,
 } from '../helpers/console.ts'
+import { readShifts, recordShifts } from '../helpers/layout-shift.ts'
 import { restingCamera } from '../helpers/places-and-maps.ts'
 import { callsServerFn } from '../helpers/server-fn.ts'
 import {
@@ -374,6 +375,161 @@ test.describe('authenticated routes', () => {
       }
     },
   )
+
+  /**
+   * The handbook: routing, sequential focus and real layout. Where a deep-linked
+   * heading lands under the sticky chrome is a fact only a browser has.
+   */
+  test('help: from the account menu to a section of an article', async ({
+    page,
+  }) => {
+    const route: RouteCase = { name: 'help', path: '/dashboard', ready: 'main' }
+    const reading = watchConsole(page, route)
+    await visit(page, route, 'light')
+
+    await page.getByRole('button', { name: /account menu/ }).click()
+    await page.getByRole('menuitem', { name: 'Handbook' }).click()
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Using planned.travel' }),
+    ).toBeVisible()
+
+    // A property on `window` survives a client transition and not a document load.
+    await page.evaluate(() => {
+      ;(window as unknown as { __sameDocument?: boolean }).__sameDocument = true
+    })
+    await page
+      .locator('[data-part="help-overview"]')
+      .getByRole('link', { name: /Getting started/ })
+      .click()
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Getting started' }),
+    ).toBeVisible()
+    expect(
+      await page.evaluate(
+        () =>
+          (window as unknown as { __sameDocument?: boolean }).__sameDocument,
+      ),
+    ).toBe(true)
+
+    // From the filter, Tab reaches the article, and Shift+Tab comes back.
+    const wide = (page.viewportSize()?.width ?? 0) >= 1024
+    if (wide) {
+      const filter = page.getByRole('textbox', {
+        name: 'Find an article by title',
+      })
+      await filter.focus()
+      await page.keyboard.press('Tab')
+      const contents = page
+        .getByRole('navigation', { name: 'Handbook contents' })
+        .getByRole('link')
+      await expect(
+        page
+          .getByRole('navigation', { name: 'Handbook contents' })
+          .getByRole('link', { name: 'Getting started' }),
+      ).toBeFocused()
+      // One Tab per article after the first, and one more into the article.
+      const articles = await contents.count()
+      for (let press = 0; press < articles; press++) {
+        await page.keyboard.press('Tab')
+      }
+      await expect(
+        page.getByRole('link', {
+          name: 'Copy link to Your workspace and your trips',
+        }),
+      ).toBeFocused()
+      // Back over the anchor and every article to the filter.
+      for (let press = 0; press <= articles; press++) {
+        await page.keyboard.press('Shift+Tab')
+      }
+      await expect(filter).toBeFocused()
+    }
+
+    await page.goto('/help/getting-started#finding-your-way-around')
+    const heading = page.getByRole('heading', {
+      name: 'Finding your way around',
+    })
+    await expect(heading).toBeFocused()
+    // In the viewport is not enough: it must clear whatever is stuck to the top.
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const top = document
+            .getElementById('finding-your-way-around')!
+            .getBoundingClientRect().top
+          const bar = document.querySelector('[data-part="help-contents-bar"]')
+          const stuck = [
+            document.querySelector('header'),
+            bar && getComputedStyle(bar).display !== 'none' ? bar : null,
+          ].map((node) => node?.getBoundingClientRect().bottom ?? 0)
+          return Math.round(top - Math.max(...stuck))
+        }),
+      )
+      .toBeGreaterThanOrEqual(0)
+
+    if (!wide) {
+      await page.getByRole('button', { name: 'Contents' }).click()
+      const sheet = page.getByRole('dialog', { name: 'Contents' })
+      await sheet.getByRole('link', { name: 'Getting started' }).click()
+      await expect(sheet).toBeHidden()
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'Getting started' }),
+      ).toBeFocused()
+    }
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      ),
+    ).toBeLessThanOrEqual(0)
+
+    expect(reading().fatal).toEqual([])
+
+    // The unknown slug answers with a 404 document, which the engine reports.
+    await page.goto('/help/nope')
+    await expect(
+      page.getByRole('heading', { name: 'That article does not exist' }),
+    ).toBeVisible()
+    await page.getByRole('link', { name: 'Back to the handbook' }).click()
+    await expect(page).toHaveURL(/\/help$/)
+  })
+
+  test('help: Next moves to the following article in the same document', async ({
+    page,
+    browserName,
+  }) => {
+    await page.goto('/help/getting-started', { waitUntil: 'networkidle' })
+    await page.evaluate(() => {
+      ;(window as unknown as { __sameDocument?: boolean }).__sameDocument = true
+    })
+    // Only Chromium publishes layout-shift entries; elsewhere the log stays empty.
+    const measured = browserName === 'chromium'
+    if (measured) await recordShifts(page)
+
+    await page
+      .getByRole('link', { name: 'Next: Planning a trip day by day' })
+      .click()
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: 'Planning a trip day by day',
+      }),
+    ).toBeVisible()
+    expect(
+      await page.evaluate(
+        () =>
+          (window as unknown as { __sameDocument?: boolean }).__sameDocument,
+      ),
+    ).toBe(true)
+
+    if (measured) {
+      // Past the window in which a shift is excused as the click's own.
+      await page.waitForTimeout(800)
+      expect(await readShifts(page), 'layout shift between articles').toEqual(
+        [],
+      )
+    }
+  })
 
   /**
    * The two surfaces the atlas map answers with, which no baseline can hold.

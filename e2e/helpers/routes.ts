@@ -108,6 +108,8 @@ export const APP_ROUTES: ReadonlyArray<RouteCase> = [
   { name: 'journey', path: '/journey', ready: 'main' },
   { name: 'vacay', path: `/vacay?year=${PINNED_YEAR}`, ready: 'main' },
   { name: 'settings', path: '/settings', ready: 'main' },
+  { name: 'help', path: '/help', ready: 'main' },
+  { name: 'help-article', path: '/help/getting-started', ready: 'main' },
   {
     name: 'settings-two-factor',
     path: '/settings/two-factor',

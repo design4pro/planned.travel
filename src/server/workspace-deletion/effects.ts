@@ -1,4 +1,5 @@
 import { appendWorkspaceDeletionAudit } from '#/server/catalog/audit'
+import { hasPendingInvitation } from '#/server/catalog/memberless-workspaces'
 import {
   checkWorkspaceDeletionBilling,
   reconcileWorkspaceDeletionBilling,
@@ -64,11 +65,19 @@ export function createWorkspaceDeletionEffects(
     throw error
   }
   return {
-    billing: (row: WorkspaceDeletion) =>
-      checkWorkspaceDeletionBilling({
+    billing: async (row: WorkspaceDeletion) => {
+      // Re-checked at run time for a console deletion: accepting an invitation would add a member
+      // part-way. The fence stops new invitations, so only an earlier one can be found here.
+      if (
+        row.requestRef != null &&
+        (await hasPendingInvitation(db, row.organizationId, effects.now()))
+      )
+        return 'has-other-members' as const
+      return checkWorkspaceDeletionBilling({
         runtime: { subscriptions, polar: effects.polar },
         organizationId: row.organizationId,
-      }),
+      })
+    },
     drain: async (row: WorkspaceDeletion) => {
       try {
         const {

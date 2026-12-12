@@ -264,3 +264,56 @@ describe('the tallies a copied-trip body carries', () => {
     expect(copy.body).toBe('4 days came across')
   })
 })
+
+/**
+ * The stored sentence a person gets when they are added to a packing group (#856). Rendered for a
+ * recipient in every locale with the params the writer sends: no `{` token may be left, and the
+ * stored key itself never shows.
+ */
+describe('the "added to a packing group" notification', () => {
+  const shells = import.meta.glob<{ default: Record<string, unknown> }>(
+    '#/lib/i18n/messages/*/shell.ts',
+    { eager: true },
+  )
+  const ROW: StoredNotification = {
+    titleKey: 'list.category_assigned',
+    titleParams: { categoryName: 'Toiletries' },
+    bodyKey: 'list.category_assigned',
+    bodyParams: {
+      categoryName: 'Toiletries',
+      listName: 'Beach bag',
+      tripTitle: 'Lisbon in April',
+      actorName: 'Mika Tanaka',
+    },
+  }
+
+  it('is stored in all 23 locales', () => {
+    expect(Object.keys(shells)).toHaveLength(23)
+  })
+
+  it.each(Object.entries(shells))(
+    'renders for a recipient with no unfilled token: %s',
+    (path, module) => {
+      const locale = path.split('/').at(-2) as Locale
+      const bag: Catalogue = Object.fromEntries(
+        Object.entries(module.default).map(([key, message]) => [
+          `shell.${key}`,
+          message as never,
+        ]),
+      )
+      const copy = render(
+        {
+          ...ROW,
+          titleParams: { ...ROW.titleParams, actorName: 'Mika Tanaka' },
+        },
+        locale,
+        bag,
+      )
+      expect(copy.title).toContain('Toiletries')
+      expect(copy.title).not.toMatch(/[{}]/)
+      expect(copy.title).not.toContain('category_assigned')
+      expect(copy.body ?? '').not.toMatch(/[{}]/)
+      expect(copy.body).toContain('Lisbon in April')
+    },
+  )
+})

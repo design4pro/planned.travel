@@ -544,6 +544,8 @@ const messages = {
   'plan.picking.stop': 'Berhenti menempatkan pin ini',
   'plan.pinsHint':
     'Pin mengikuti hari yang menjadi miliknya. Seret baris untuk memindahkannya.',
+  'plan.route.direct': '{distance} garis lurus',
+  'plan.route.road': '{time}, {distance} lewat jalan',
   'plan.mapLabel': 'Peta {trip}',
   'plan.workspace.resizeItinerary': 'Ubah lebar rencana perjalanan',
   'plan.workspace.resizePlaces': 'Ubah lebar tempat',

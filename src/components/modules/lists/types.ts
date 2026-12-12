@@ -29,6 +29,8 @@ export interface ListItemData {
 export interface ListCategoryData {
   readonly id: string
   readonly name: string
+  /** Who the group is for: current trip members only. Absent reads as nobody. */
+  readonly assigneeUserIds?: ReadonlyArray<string>
 }
 
 export interface ListData {

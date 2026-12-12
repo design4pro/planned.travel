@@ -402,12 +402,70 @@ const messages = {
   'lists.template.error.load': 'De sjablonen zijn niet geladen',
   'lists.template.empty.title': 'Nog geen sjablonen',
   'lists.template.empty.body':
-    'Sla een lijst op als sjabloon zodra je er een hebt die je zo weer zou maken, dan staat hij hier voor elke volgende reis.',
+    'Kies “{menu}” bij een lijst en het staat hier voor elke toekomstige reis.',
   'lists.template.applying': 'Sjabloon wordt toegepast',
   'lists.template.dialogTitle': 'Met een sjabloon beginnen',
   'lists.template.loading': 'Sjablonen worden geladen',
   'lists.template.apply': 'Sjabloon toepassen',
   'lists.template.from': 'Uit een sjabloon',
+  'lists.template.save.menu': 'Opslaan als sjabloon',
+  'lists.template.save.title': 'Opslaan als sjabloon',
+  'lists.template.save.disclosure':
+    'Iedereen in je werkruimte kan dit sjabloon en de inhoud ervan zien en er een lijst mee starten.',
+  'lists.template.save.nameLabel': 'Naam van het sjabloon',
+  'lists.template.save.submit': 'Sjabloon opslaan',
+  'lists.template.save.saving': 'Sjabloon wordt opgeslagen',
+  'lists.template.save.toast': 'Sjabloon opgeslagen',
+  'lists.template.save.toastBody':
+    'Opgeslagen als “{name}”. Start er op elke reis een lijst mee via “{from}”.',
+  'lists.template.save.toastFailed': 'Het sjabloon is niet opgeslagen',
+  'lists.template.save.failed':
+    'Het sjabloon is niet opgeslagen. Controleer je verbinding en probeer het opnieuw.',
+  'lists.template.save.forbidden':
+    'Alleen de eigenaar en de bewerkers van de reis kunnen de lijsten ervan als sjabloon opslaan.',
+  'lists.template.save.conflict.title':
+    'Je werkruimte heeft al een sjabloon met de naam “{name}”',
+  'lists.template.save.conflict.body':
+    'Kies een andere naam, of bewaar beide door dit op te slaan als “{suggested}”.',
+  'lists.template.save.conflict.copy': 'Opslaan als “{suggested}”',
+  'lists.template.save.replace.action': 'Vervang het',
+  'lists.template.save.replace.title': '“{name}” vervangen?',
+  'lists.template.save.replace.body':
+    'De sjabloon wordt voor iedereen in je werkruimte vervangen door deze lijst. Lijsten die er al van gemaakt zijn, blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.',
+  'lists.template.save.replace.confirm': 'Sjabloon vervangen',
+  'lists.template.save.replace.busy': 'Sjabloon wordt vervangen',
+  'lists.template.save.limit.templates':
+    'Je werkruimte bewaart maximaal {max} sjablonen. Verwijder er een die je niet meer gebruikt en sla dan dit sjabloon op.',
+  'lists.template.save.limit.items':
+    'Een sjabloon bevat maximaal {max} items, en deze lijst heeft er meer.',
+  'lists.template.delete.label': '“{name}” verwijderen',
+  'lists.template.delete.title': '“{name}” verwijderen?',
+  'lists.template.delete.body': {
+    one: 'Het sjabloon en het bijbehorende {value} item worden verwijderd voor iedereen in je werkruimte. Lijsten die er al van gemaakt zijn, blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.',
+    other:
+      'Het sjabloon en de bijbehorende {value} items worden verwijderd voor iedereen in je werkruimte. Lijsten die er al van gemaakt zijn, blijven ongewijzigd. Dit kan niet ongedaan worden gemaakt.',
+  },
+  'lists.template.delete.confirm': 'Sjabloon verwijderen',
+  'lists.template.delete.done': '“{name}” verwijderd.',
+  'lists.template.delete.toastFailed': 'Het sjabloon is niet verwijderd',
+  'lists.template.delete.failed':
+    'Dat sjabloon is niet verwijderd. Controleer je verbinding en probeer het opnieuw.',
+  'lists.template.delete.forbidden':
+    'Alleen wie het heeft opgeslagen, of een beheerder van de werkruimte, kan dit sjabloon verwijderen.',
+  'lists.template.rename.label': 'Naam van “{name}” wijzigen',
+  'lists.template.rename.title': 'Sjabloon hernoemen',
+  'lists.template.rename.body':
+    'Iedereen in je werkruimte ziet de nieuwe naam. De inhoud van het sjabloon blijft zoals die is.',
+  'lists.template.rename.submit': 'Sjabloon hernoemen',
+  'lists.template.rename.saving': 'Sjabloon hernoemen…',
+  'lists.template.rename.done': 'Hernoemd naar “{name}”.',
+  'lists.template.rename.conflict':
+    'Je werkruimte heeft al een sjabloon met de naam “{name}”. Kies een andere naam.',
+  'lists.template.rename.toastFailed': 'Het sjabloon is niet hernoemd',
+  'lists.template.rename.failed':
+    'Het sjabloon is niet hernoemd. Controleer je verbinding en probeer het opnieuw.',
+  'lists.template.rename.forbidden':
+    'Alleen wie het heeft opgeslagen, of een beheerder van de werkruimte, kan dit sjabloon hernoemen.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Niet toegewezen',
@@ -490,6 +548,40 @@ const messages = {
     'Die volgorde is niet opgeslagen. De groepen staan zoals ze stonden.',
   'lists.group.toast.reorderFailedBody': 'Probeer het zo nog eens.',
   'lists.group.toggle': 'Items in {name}',
+  'lists.starter.action': 'Startset toevoegen',
+  'lists.starter.preview': {
+    one: 'Documenten, kleding, toiletspullen, technologie en gezondheid. Items om mee te beginnen: {count}.',
+    other:
+      'Documenten, kleding, toiletspullen, technologie en gezondheid. Items om mee te beginnen: {count}.',
+  },
+  'lists.starter.toast': 'Startset toegevoegd',
+  'lists.starter.failed':
+    'De startset is niet toegevoegd. Er is niets veranderd.',
+  'lists.starter.group.documents': 'Documenten',
+  'lists.starter.group.clothing': 'Kleding',
+  'lists.starter.group.toiletries': 'Toiletspullen',
+  'lists.starter.group.tech': 'Technologie',
+  'lists.starter.group.health': 'Gezondheid',
+  'lists.starter.item.passport': 'Paspoort of ID-kaart',
+  'lists.starter.item.insurance': 'Reisverzekering',
+  'lists.starter.item.tickets': 'Tickets en boekingen',
+  'lists.starter.item.cards': 'Bankpassen en contant geld',
+  'lists.starter.item.tshirts': 'T-shirts',
+  'lists.starter.item.underwear': 'Ondergoed en sokken',
+  'lists.starter.item.jacket': 'Jas',
+  'lists.starter.item.shoes': 'Gemakkelijke schoenen',
+  'lists.starter.item.toothbrush': 'Tandenborstel en tandpasta',
+  'lists.starter.item.shampoo': 'Shampoo en zeep',
+  'lists.starter.item.deodorant': 'Deodorant',
+  'lists.starter.item.sunscreen': 'Zonnebrandcrème',
+  'lists.starter.item.charger': 'Telefoonlader',
+  'lists.starter.item.powerbank': 'Powerbank',
+  'lists.starter.item.adapter': 'Stekkeradapter',
+  'lists.starter.item.headphones': 'Koptelefoon',
+  'lists.starter.item.medication': 'Medicijnen op recept',
+  'lists.starter.item.firstAid': 'EHBO-set',
+  'lists.starter.item.painkillers': 'Pijnstillers',
+  'lists.starter.item.sanitizer': 'Handgel',
   'lists.group.remove.title': '‘{name}’ verwijderen?',
   'lists.group.remove.confirm': 'Groep verwijderen',
   'lists.group.remove.body': {
@@ -510,7 +602,15 @@ const messages = {
   'lists.group.legacy.action': 'Maak er groepen van',
   'lists.group.legacy.actionAria': 'Maak groepen van de kopjes in {list}',
   'lists.group.legacy.done':
-    'Nu kun je ze hernoemen, verwijderen, inklappen en items ertussen verplaatsen.',
+    'Nu kun je ze hernoemen, verwijderen, inklappen, items ertussen verplaatsen en aangeven wie ze inpakt.',
+  'lists.group.people.title': 'Wie pakt het in',
+  'lists.group.people.done': 'Klaar',
+  'lists.group.peopleAria': 'Kies wie {name} inpakt, nu: {people}',
+  'lists.group.peopleNone': 'Nog niemand',
+  'lists.group.toast.peopleSaved': 'Opgeslagen wie {name} inpakt',
+  'lists.group.toast.peopleFailed':
+    'Wie het inpakt is niet opgeslagen. Er is niets veranderd.',
+  'lists.group.toast.peopleFailedBody': 'Probeer het zo nog eens.',
   'lists.group.legacy.ceiling':
     'Samen met de groepen die er al zijn, zouden deze de limiet van {max} groepen overschrijden.',
   'lists.group.legacy.failed':
@@ -564,7 +664,7 @@ const messages = {
   'lists.item.dialog.body':
     'Alles behalve de naam is optioneel — een gewicht maakt het paktotaal echt en een groep zet het item onder een kopje.',
   'lists.template.dialogBody':
-    'Een sjabloon is een lijst die je eerder hebt opgeslagen. Er een toepassen kopieert hem als nieuwe lijst op deze reis — het origineel blijft ongemoeid.',
+    'Een sjabloon is een lijst die je werkruimte heeft bewaard. Toepassen kopieert het als nieuwe lijst naar deze reis — het origineel blijft ongemoeid.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': '„{name}” verwijderen?',
@@ -1453,7 +1553,131 @@ const messages = {
   'collections.page.ownerLeft': 'Eigenaar: een voormalig lid',
   'collections.empty.title': 'Hier zijn nog geen plaatsen opgeslagen',
   'collections.empty.body':
-    'Sla een plaats op vanaf de kaart, uit een andere reis of uit een aanbeveling om die aan deze verzameling toe te voegen.',
+    'Voeg zelf een plaats toe, of voeg plaatsen toe uit een van je reizen.',
+  'collections.fromTrip.button': 'Toevoegen vanuit een reis',
+  'collections.fromTrip.title': 'Plaatsen toevoegen vanuit een reis',
+  'collections.fromTrip.loading': 'Laden',
+  'collections.fromTrip.tripsLoadFailed': 'We konden je reizen niet laden.',
+  'collections.fromTrip.placesLoadFailed':
+    'We konden de plaatsen van deze reis niet laden.',
+  'collections.fromTrip.noTrips':
+    'Je hebt nog geen reizen om plaatsen uit toe te voegen.',
+  'collections.fromTrip.tripEmpty':
+    'Deze reis heeft geen plaatsen om toe te voegen.',
+  'collections.fromTrip.back': 'Terug naar reizen',
+  'collections.fromTrip.placesTitle': 'Plaatsen in {trip}',
+  'collections.fromTrip.alreadyIn': 'Al in deze verzameling',
+  'collections.fromTrip.addNone': 'Plaatsen toevoegen',
+  'collections.fromTrip.noneTicked':
+    'Vink de plaatsen aan die je wilt toevoegen.',
+  'collections.fromTrip.privateNote':
+    'Deze reis is niet gedeeld met je werkruimte, dus de notities en beschrijvingen worden niet meegekopieerd.',
+  'collections.fromTrip.addedNone': 'Er zijn geen plaatsen toegevoegd.',
+  'collections.fromTrip.failed':
+    'We konden die plaatsen niet toevoegen. Er is niets toegevoegd.',
+  'collections.fromTrip.unconfirmed':
+    'We konden niet bevestigen dat de plaatsen zijn toegevoegd. Controleer de verzameling voordat je het opnieuw probeert.',
+  'collections.saveTo.button': 'Opslaan in andere verzamelingen',
+  'collections.saveTo.title': 'Opslaan in andere verzamelingen',
+  'collections.saveTo.loadFailed': 'We konden je verzamelingen niet laden.',
+  'collections.saveTo.empty':
+    'Je hebt geen andere verzameling om deze plaats in op te slaan.',
+  'collections.saveTo.alreadySaved': 'Al opgeslagen',
+  'collections.saveTo.saveNone': 'Opslaan',
+  'collections.saveTo.noneChecked': 'Kies de verzamelingen om in op te slaan.',
+  'collections.saveTo.failed':
+    'We konden deze plaats niet opslaan. Er is niets opgeslagen.',
+  'collections.saveTo.unconfirmed':
+    'We konden niet bevestigen dat de plaats is opgeslagen. Controleer je verzamelingen voordat je het opnieuw probeert.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} plaats',
+    other: '{count} plaatsen',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} geselecteerd, meer kun je niet in één keer toevoegen',
+    other: '{count} geselecteerd, meer kun je niet in één keer toevoegen',
+  },
+  'collections.fromTrip.footer': {
+    one: '{count} plaats wordt toegevoegd',
+    other: '{count} plaatsen worden toegevoegd',
+  },
+  'collections.fromTrip.add': {
+    one: '{count} plaats toevoegen',
+    other: '{count} plaatsen toevoegen',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} plaats toegevoegd.',
+    other: '{count} plaatsen toegevoegd.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} stond er al in.',
+    other: '{count} stonden er al in.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Een plaats kan in hooguit {count} verzameling tegelijk worden opgeslagen.',
+    other:
+      'Een plaats kan in hooguit {count} verzamelingen tegelijk worden opgeslagen.',
+  },
+  'collections.saveTo.save': {
+    one: 'Opslaan in {count} verzameling',
+    other: 'Opslaan in {count} verzamelingen',
+  },
+  'collections.saveTo.saved': {
+    one: 'Opgeslagen in {count} verzameling.',
+    other: 'Opgeslagen in {count} verzamelingen.',
+  },
+  'collections.bulk.region': 'Geselecteerde plaatsen',
+  'collections.bulk.selected': {
+    one: '{count} geselecteerd',
+    other: '{count} geselecteerd',
+  },
+  'collections.bulk.select': '{name} selecteren',
+  'collections.bulk.cap': {
+    one: '{count} geselecteerd – het maximum waarop je in één keer kunt handelen.',
+    other:
+      '{count} geselecteerd – het maximum waarop je in één keer kunt handelen.',
+  },
+  'collections.bulk.status': 'Status instellen',
+  'collections.bulk.label': 'Label toevoegen',
+  'collections.bulk.noLabels': 'Nog geen labels',
+  'collections.bulk.labelFull': {
+    one: '{count} plaats heeft al het maximale aantal labels. Er is niets gewijzigd.',
+    other:
+      '{count} plaatsen hebben al het maximale aantal labels. Er is niets gewijzigd.',
+  },
+  'collections.bulk.copy': 'Kopiëren naar andere verzamelingen',
+  'collections.bulk.remove': 'Verwijderen',
+  'collections.bulk.clear': 'Selectie wissen',
+  'collections.bulk.removeConfirm': {
+    one: '{count} plaats uit deze verzameling verwijderen? Dit kan niet ongedaan worden gemaakt.',
+    other:
+      '{count} plaatsen uit deze verzameling verwijderen? Dit kan niet ongedaan worden gemaakt.',
+  },
+  'collections.bulk.removeConfirmButton': 'Verwijderen',
+  'collections.bulk.removed': {
+    one: '{count} plaats verwijderd.',
+    other: '{count} plaatsen verwijderd.',
+  },
+  'collections.bulk.statusSet': {
+    one: '{count} plaats ingesteld op {status}.',
+    other: '{count} plaatsen ingesteld op {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    one: '{label} toegevoegd aan {count} plaats.',
+    other: '{label} toegevoegd aan {count} plaatsen.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} plaats past niet meer bij dit filter.',
+    other: '{count} plaatsen passen niet meer bij dit filter.',
+  },
+  'collections.bulk.removeFailed':
+    'We konden deze plaatsen niet verwijderen. Er is niets gewijzigd. Je kunt het opnieuw proberen.',
+  'collections.bulk.statusFailed':
+    'We konden de status niet wijzigen. Er is niets gewijzigd. Je kunt het opnieuw proberen.',
+  'collections.bulk.labelFailed':
+    'We konden het label niet toevoegen. Er is niets gewijzigd. Je kunt het opnieuw proberen.',
+  'collections.bulk.unconfirmed':
+    'We konden het resultaat niet bevestigen. Controleer de verzameling voordat je het opnieuw probeert.',
   'collections.filtered.title': 'Niets past bij dit filter',
   'collections.filtered.body':
     'Kies een andere status of verwijder de labels waarop je filtert.',
@@ -1461,6 +1685,31 @@ const messages = {
   'collections.filtered.showing': {
     one: 'Zichtbare opgeslagen plaatsen: {count}',
     other: 'Zichtbare opgeslagen plaatsen: {count}',
+  },
+  'collections.map.label': 'Kaart van de plaatsen in deze verzameling',
+  'collections.map.toggle': 'Kaart',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Positie toevoegen aan {name}',
+  'collections.map.openFailed': 'We konden deze plaats niet openen.',
+  'collections.list.showMore': 'Meer tonen',
+  'collections.list.loading': 'Meer plaatsen laden',
+  'collections.list.retry': 'Opnieuw proberen',
+  'collections.list.loadFailed': 'We konden geen extra plaatsen laden.',
+  'collections.map.empty': {
+    one: 'Plaatsen nog zonder positie: {count}',
+    other: 'Plaatsen nog zonder positie: {count}',
+  },
+  'collections.map.partial': {
+    one: 'Plaatsen die niet op de kaart staan: {count}',
+    other: 'Plaatsen die niet op de kaart staan: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Eerste getoonde pins: {count}',
+    other: 'Eerste getoonde pins: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Extra geladen plaatsen: {count}',
+    other: 'Extra geladen plaatsen: {count}',
   },
   'collections.filters.statusGroup': 'Filteren op status',
   'collections.labels.filterGroup': 'Filteren op label',
@@ -1551,6 +1800,76 @@ const messages = {
     other: 'Maximale naamlengte in tekens: {count}',
   },
   'collections.edit.currentColour': 'Huidige kleur',
+  'collections.discard.title': 'Wijzigingen negeren?',
+  'collections.discard.confirm': 'Negeren',
+  'collections.discard.keep': 'Verder bewerken',
+  'collections.add.button': 'Plaats toevoegen',
+  'collections.add.title': 'Plaats toevoegen',
+  'collections.add.name': 'Naam',
+  'collections.add.city': 'Stad',
+  'collections.add.country': 'Land',
+  'collections.add.address': 'Adres',
+  'collections.add.website': 'Website',
+  'collections.add.phone': 'Telefoon',
+  'collections.add.notes': 'Notities',
+  'collections.add.price': 'Prijs',
+  'collections.add.currency': 'Valuta',
+  'collections.add.position': 'Positie (optioneel)',
+  'collections.add.position.hint':
+    'Plak een positie uit een kaart: beide velden worden ingevuld.',
+  'collections.add.latitude': 'Breedtegraad',
+  'collections.add.longitude': 'Lengtegraad',
+  'collections.add.position.pair':
+    'Vul zowel breedtegraad als lengtegraad in, of laat beide leeg.',
+  'collections.add.name.required': 'Vul een naam in.',
+  'collections.add.name.tooLong': {
+    one: 'Gebruik maximaal {count} tekens.',
+    other: 'Gebruik maximaal {count} tekens.',
+  },
+  'collections.add.price.invalid': 'Vul een geldige prijs in.',
+  'collections.add.currency.required': 'Kies een valuta voor deze prijs.',
+  'collections.add.website.invalid':
+    'Vul een webadres in dat met https:// begint.',
+  'collections.add.latitude.range':
+    'De breedtegraad moet tussen -90 en 90 liggen.',
+  'collections.add.longitude.range':
+    'De lengtegraad moet tussen -180 en 180 liggen.',
+  'collections.add.save': 'Plaats opslaan',
+  'collections.add.saved': '{name} is aan deze collectie toegevoegd.',
+  'collections.add.failed':
+    'We konden deze plaats niet opslaan. Je invoer staat er nog.',
+  'collections.add.unconfirmed':
+    'We konden niet bevestigen dat deze plaats is opgeslagen. Controleer de collectie voordat je hem opnieuw toevoegt.',
+  'collections.sheet.close': 'Sluiten',
+  'collections.sheet.edit': 'Bewerken',
+  'collections.sheet.cancelEdit': 'Bewerken annuleren',
+  'collections.sheet.remove': 'Plaats verwijderen',
+  'collections.sheet.removeHint':
+    'Alleen {owner} of een beheerder kan plaatsen verwijderen.',
+  'collections.sheet.removeHintAdminOnly':
+    'Alleen een beheerder kan plaatsen verwijderen.',
+  'collections.sheet.save': 'Wijzigingen opslaan',
+  'collections.sheet.notes': 'Notities',
+  'collections.sheet.noNotes': 'Nog geen notities',
+  'collections.sheet.phone': 'Telefoon',
+  'collections.sheet.website': 'Website',
+  'collections.sheet.savedBy': 'Opgeslagen door {name}',
+  'collections.sheet.provenance': 'Opgeslagen vanuit {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Opgeslagen vanuit {trip}',
+  'collections.sheet.provenance.unknown': 'Opgeslagen vanuit een reis',
+  'collections.sheet.saved': 'Wijzigingen opgeslagen.',
+  'collections.sheet.failed':
+    'We konden je wijzigingen niet opslaan. Je invoer staat er nog.',
+  'collections.sheet.unconfirmed':
+    'We konden niet bevestigen dat je wijzigingen zijn opgeslagen. Controleer de plaats voordat je het opnieuw probeert.',
+  'collections.sheet.removeConfirm':
+    '{name} uit deze collectie verwijderen? Dit kan niet ongedaan worden gemaakt.',
+  'collections.sheet.removeConfirmButton': 'Verwijderen',
+  'collections.sheet.removed': '{name} is uit deze collectie verwijderd.',
+  'collections.sheet.removeFailed':
+    'We konden deze plaats niet verwijderen. Er is niets gewijzigd.',
+  'collections.sheet.removeUnconfirmed':
+    'We konden niet bevestigen dat deze plaats is verwijderd. Controleer de collectie.',
   'collections.delete.title': '{name} verwijderen?',
   'collections.delete.loading': 'Inhoud van de verzameling laden',
   'collections.delete.loadErrorTitle':

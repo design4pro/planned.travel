@@ -196,6 +196,13 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Hora de revisar a lista de bagagem e as reservas.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} será excluída em {days} dia',
+    many: '{tripTitle} será excluída em {days} dias',
+    other: '{tripTitle} será excluída em {days} dias',
+  },
+  'notification.trip.deletion_due.body':
+    'Ela está arquivada há um ano. Restaure-a para mantê-la.',
   'notification.trip.copied.title': '{tripTitle} está pronta',
   'notification.trip.copied.body': {
     one: 'Veio junto {days} dia',
@@ -227,6 +234,9 @@ const messages = {
   'notification.expense.settled.body': 'O saldo de {tripTitle} está pago.',
   'notification.list.assigned.title': '{actorName} atribuiu um item a você',
   'notification.list.assigned.body': '{title}, em {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} pediu que você arrume {categoryName}',
+  'notification.list.category_assigned.body': 'Em {listName} para {tripTitle}.',
   'notification.collab.message.title': '{actorName} escreveu em {tripTitle}',
   'notification.collab.message.body': '“{preview}”',
   'notification.collab.poll.title': 'Há uma enquete aberta em {tripTitle}',
@@ -619,6 +629,16 @@ const messages = {
   'newTrip.peopleContinue': 'Continuar',
   'newTrip.peopleRetry': 'Tentar de novo',
   'newTrip.coverRetryOnly': 'Tentar a capa de novo',
+  'newTrip.peopleOpen': 'Abrir Pessoas',
+  'newTrip.createdBodyPeople': 'Confira na tela Pessoas quem foi adicionado.',
+  'newTrip.peopleAdding': 'Adicionando pessoas · {done} de {total}',
+  'newTrip.peopleAddingOne': 'Adicionando pessoas',
+  'newTrip.peopleAddingStarted': {
+    one: 'Adicionando {count} pessoa',
+    many: 'Adicionando {count} de pessoas',
+    other: 'Adicionando {count} pessoas',
+  },
+  'newTrip.peopleAddingDone': 'Pessoas adicionadas',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Ações de {title}',

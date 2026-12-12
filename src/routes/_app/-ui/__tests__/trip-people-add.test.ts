@@ -1,6 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { addPeople } from '../trip-people-add'
+import { ADD_TIMEOUT_MS, addPeople } from '../trip-people-add'
 
 const add = vi.hoisted(() => vi.fn())
 
@@ -53,5 +53,61 @@ describe('addPeople', () => {
       { userId: 'u-ana', name: 'Ana', reason: 'unconfirmed' },
     ])
     expect(add).toHaveBeenCalledTimes(2)
+  })
+
+  it('reports progress before the first call and after every one', async () => {
+    add
+      .mockResolvedValueOnce({ ok: true })
+      .mockRejectedValueOnce(new Error('x'))
+    const progress = vi.fn()
+
+    await addPeople('trip-1', [ana, ben], progress)
+
+    expect(progress.mock.calls).toEqual([
+      [0, 2],
+      [1, 2],
+      [2, 2],
+    ])
+  })
+
+  it('reports no progress when there is nobody to add', async () => {
+    const progress = vi.fn()
+
+    await addPeople('trip-1', [], progress)
+
+    expect(progress).not.toHaveBeenCalled()
+  })
+
+  describe('with a call that does not answer', () => {
+    beforeEach(() => {
+      vi.useFakeTimers()
+    })
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it('records the person as unconfirmed after 20 seconds and moves on', async () => {
+      let answerLate!: (value: unknown) => void
+      add
+        .mockReturnValueOnce(
+          new Promise((resolve) => {
+            answerLate = resolve
+          }),
+        )
+        .mockResolvedValueOnce({ ok: true })
+      const result = addPeople('trip-1', [ana, ben])
+
+      expect(ADD_TIMEOUT_MS).toBe(20_000)
+      await vi.advanceTimersByTimeAsync(ADD_TIMEOUT_MS - 1)
+      expect(add).toHaveBeenCalledOnce()
+      await vi.advanceTimersByTimeAsync(1)
+
+      expect(await result).toEqual([
+        { userId: 'u-ana', name: 'Ana', reason: 'unconfirmed' },
+      ])
+      expect(add).toHaveBeenCalledTimes(2)
+      answerLate({ ok: true })
+      expect(vi.getTimerCount()).toBe(0)
+    })
   })
 })

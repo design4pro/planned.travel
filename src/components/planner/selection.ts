@@ -31,6 +31,11 @@ export interface PlannerSelection {
   /** Day being read. Emphasises one route line and one rail section. */
   readonly dayId: string | null
   /**
+   * Day the reader opened with a click, which hovering never changes. Anything that costs money
+   * to show, such as road times, follows this one.
+   */
+  readonly openedDayId: string | null
+  /**
    * Increments whenever the camera should move to {@link cameraTarget}. An effect
    * keyed on this number moves the map exactly as often as the reader asked.
    */
@@ -43,6 +48,7 @@ export const initialSelection: PlannerSelection = {
   placeId: null,
   hoverId: null,
   dayId: null,
+  openedDayId: null,
   cameraToken: 0,
   cameraTarget: null,
 }
@@ -85,12 +91,13 @@ export function selectionReducer(
     case 'pin-click': {
       // A pin is a toggle: clicking the ringed pin again lets go of it.
       if (state.placeId === action.placeId) {
-        return { ...state, placeId: null, dayId: null }
+        return { ...state, placeId: null, dayId: null, openedDayId: null }
       }
       return {
         ...state,
         placeId: action.placeId,
         dayId: action.dayId ?? null,
+        openedDayId: action.dayId ?? null,
       }
     }
 
@@ -101,6 +108,7 @@ export function selectionReducer(
         return {
           ...state,
           dayId: action.dayId ?? state.dayId,
+          openedDayId: action.dayId ?? state.openedDayId,
           cameraToken: state.cameraToken + 1,
           cameraTarget: action.placeId,
         }
@@ -109,6 +117,7 @@ export function selectionReducer(
         ...state,
         placeId: action.placeId,
         dayId: action.dayId ?? null,
+        openedDayId: action.dayId ?? null,
         cameraToken: state.cameraToken + 1,
         cameraTarget: action.placeId,
       }
@@ -137,8 +146,10 @@ export function selectionReducer(
     }
 
     case 'focus-day': {
-      if (state.dayId === action.dayId) return state
-      return { ...state, dayId: action.dayId }
+      if (state.dayId === action.dayId && state.openedDayId === action.dayId) {
+        return state
+      }
+      return { ...state, dayId: action.dayId, openedDayId: action.dayId }
     }
 
     case 'recentre': {
@@ -154,11 +165,18 @@ export function selectionReducer(
       if (
         state.placeId === null &&
         state.hoverId === null &&
-        state.dayId === null
+        state.dayId === null &&
+        state.openedDayId === null
       ) {
         return state
       }
-      return { ...state, placeId: null, hoverId: null, dayId: null }
+      return {
+        ...state,
+        placeId: null,
+        hoverId: null,
+        dayId: null,
+        openedDayId: null,
+      }
     }
 
     case 'forget': {

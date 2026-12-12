@@ -399,12 +399,70 @@ const messages = {
   'lists.template.error.load': 'Mallarna lästes inte in',
   'lists.template.empty.title': 'Inga mallar än',
   'lists.template.empty.body':
-    'Spara en lista som mall när du har en du skulle bygga likadant igen, så ligger den här inför varje kommande resa.',
+    'Välj “{menu}” på en lista så finns den här för varje framtida resa.',
   'lists.template.applying': 'Tillämpar mallen',
   'lists.template.dialogTitle': 'Börja från en mall',
   'lists.template.loading': 'Läser in mallar',
   'lists.template.apply': 'Tillämpa mallen',
   'lists.template.from': 'Från en mall',
+  'lists.template.save.menu': 'Spara som mall',
+  'lists.template.save.title': 'Spara som mall',
+  'lists.template.save.disclosure':
+    'Alla i din arbetsyta kan se den här mallen och vad den innehåller, och starta en lista från den.',
+  'lists.template.save.nameLabel': 'Mallens namn',
+  'lists.template.save.submit': 'Spara mall',
+  'lists.template.save.saving': 'Sparar mallen',
+  'lists.template.save.toast': 'Mallen sparades',
+  'lists.template.save.toastBody':
+    'Sparad som “{name}”. Starta en lista från den med “{from}” på vilken resa som helst.',
+  'lists.template.save.toastFailed': 'Mallen sparades inte',
+  'lists.template.save.failed':
+    'Mallen sparades inte. Kontrollera anslutningen och försök igen.',
+  'lists.template.save.forbidden':
+    'Bara reseägaren och redaktörerna kan spara resans listor som mallar.',
+  'lists.template.save.conflict.title':
+    'Din arbetsyta har redan en mall som heter “{name}”',
+  'lists.template.save.conflict.body':
+    'Välj ett annat namn, eller behåll båda genom att spara den här som “{suggested}”.',
+  'lists.template.save.conflict.copy': 'Spara som “{suggested}”',
+  'lists.template.save.replace.action': 'Ersätt den',
+  'lists.template.save.replace.title': 'Ersätta ”{name}”?',
+  'lists.template.save.replace.body':
+    'Mallen ersätts med den här listan för alla i din arbetsyta. Listor som redan skapats från den ändras inte. Det går inte att ångra.',
+  'lists.template.save.replace.confirm': 'Ersätt mall',
+  'lists.template.save.replace.busy': 'Ersätter mallen',
+  'lists.template.save.limit.templates':
+    'Din arbetsyta rymmer högst {max} mallar. Ta bort en du inte längre använder och spara sedan den här.',
+  'lists.template.save.limit.items':
+    'En mall rymmer högst {max} poster, och den här listan har fler.',
+  'lists.template.delete.label': 'Ta bort “{name}”',
+  'lists.template.delete.title': 'Ta bort “{name}”?',
+  'lists.template.delete.body': {
+    one: 'Mallen och dess {value} post tas bort för alla i din arbetsyta. Listor som redan skapats från den påverkas inte. Det går inte att ångra.',
+    other:
+      'Mallen och dess {value} poster tas bort för alla i din arbetsyta. Listor som redan skapats från den påverkas inte. Det går inte att ångra.',
+  },
+  'lists.template.delete.confirm': 'Ta bort mall',
+  'lists.template.delete.done': '“{name}” togs bort.',
+  'lists.template.delete.toastFailed': 'Mallen togs inte bort',
+  'lists.template.delete.failed':
+    'Den mallen togs inte bort. Kontrollera anslutningen och försök igen.',
+  'lists.template.delete.forbidden':
+    'Bara den som sparade mallen, eller en administratör för arbetsytan, kan ta bort den.',
+  'lists.template.rename.label': 'Byt namn på “{name}”',
+  'lists.template.rename.title': 'Byt namn på mallen',
+  'lists.template.rename.body':
+    'Alla i din arbetsyta ser det nya namnet. Innehållet i mallen ändras inte.',
+  'lists.template.rename.submit': 'Byt namn',
+  'lists.template.rename.saving': 'Byter namn på mallen',
+  'lists.template.rename.done': 'Namnet ändrades till “{name}”.',
+  'lists.template.rename.conflict':
+    'Din arbetsyta har redan en mall som heter “{name}”. Välj ett annat namn.',
+  'lists.template.rename.toastFailed': 'Mallen bytte inte namn',
+  'lists.template.rename.failed':
+    'Mallen bytte inte namn. Kontrollera anslutningen och försök igen.',
+  'lists.template.rename.forbidden':
+    'Bara den som sparade mallen, eller en administratör för arbetsytan, kan byta namn på den.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Ingen tilldelad',
@@ -485,6 +543,39 @@ const messages = {
     'Ordningen sparades inte. Grupperna är som förut.',
   'lists.group.toast.reorderFailedBody': 'Försök igen om en stund.',
   'lists.group.toggle': 'Saker i {name}',
+  'lists.starter.action': 'Lägg till startpaketet',
+  'lists.starter.preview': {
+    one: 'Dokument, kläder, necessär, teknik och hälsa. Saker att börja med: {count}.',
+    other:
+      'Dokument, kläder, necessär, teknik och hälsa. Saker att börja med: {count}.',
+  },
+  'lists.starter.toast': 'Startpaketet har lagts till',
+  'lists.starter.failed': 'Startpaketet lades inte till. Inget har ändrats.',
+  'lists.starter.group.documents': 'Dokument',
+  'lists.starter.group.clothing': 'Kläder',
+  'lists.starter.group.toiletries': 'Necessär',
+  'lists.starter.group.tech': 'Teknik',
+  'lists.starter.group.health': 'Hälsa',
+  'lists.starter.item.passport': 'Pass eller ID-kort',
+  'lists.starter.item.insurance': 'Reseförsäkring',
+  'lists.starter.item.tickets': 'Biljetter och bokningar',
+  'lists.starter.item.cards': 'Bankkort och kontanter',
+  'lists.starter.item.tshirts': 'T-shirts',
+  'lists.starter.item.underwear': 'Underkläder och strumpor',
+  'lists.starter.item.jacket': 'Jacka',
+  'lists.starter.item.shoes': 'Bekväma skor',
+  'lists.starter.item.toothbrush': 'Tandborste och tandkräm',
+  'lists.starter.item.shampoo': 'Schampo och tvål',
+  'lists.starter.item.deodorant': 'Deodorant',
+  'lists.starter.item.sunscreen': 'Solskydd',
+  'lists.starter.item.charger': 'Telefonladdare',
+  'lists.starter.item.powerbank': 'Powerbank',
+  'lists.starter.item.adapter': 'Resadapter',
+  'lists.starter.item.headphones': 'Hörlurar',
+  'lists.starter.item.medication': 'Receptbelagda läkemedel',
+  'lists.starter.item.firstAid': 'Första hjälpen-kit',
+  'lists.starter.item.painkillers': 'Smärtstillande',
+  'lists.starter.item.sanitizer': 'Handsprit',
   'lists.group.remove.title': 'Ta bort ”{name}”?',
   'lists.group.remove.confirm': 'Ta bort grupp',
   'lists.group.remove.body': {
@@ -505,7 +596,15 @@ const messages = {
   'lists.group.legacy.action': 'Gör dem till grupper',
   'lists.group.legacy.actionAria': 'Gör rubrikerna i {list} till grupper',
   'lists.group.legacy.done':
-    'Nu kan du döpa om dem, ta bort dem, fälla ihop dem och flytta saker mellan dem.',
+    'Nu kan du döpa om dem, ta bort dem, fälla ihop dem, flytta saker mellan dem och ange vem som packar dem.',
+  'lists.group.people.title': 'Vem packar',
+  'lists.group.people.done': 'Klart',
+  'lists.group.peopleAria': 'Välj vem som packar {name}, nu: {people}',
+  'lists.group.peopleNone': 'Ingen ännu',
+  'lists.group.toast.peopleSaved': 'Sparade vem som packar {name}',
+  'lists.group.toast.peopleFailed':
+    'Vem som packar sparades inte. Inget ändrades.',
+  'lists.group.toast.peopleFailedBody': 'Försök igen om en stund.',
   'lists.group.legacy.ceiling':
     'Tillsammans med de grupper som redan finns skulle de överskrida gränsen på {max} grupper.',
   'lists.group.legacy.failed':
@@ -559,7 +658,7 @@ const messages = {
   'lists.item.dialog.body':
     'Allt utom namnet är valfritt — en vikt gör packningens summa verklig och en grupp lägger saken under en rubrik.',
   'lists.template.dialogBody':
-    'En mall är en lista du har sparat tidigare. Att tillämpa en kopierar den som en ny lista på den här resan — originalet lämnas i fred.',
+    'En mall är en lista som din arbetsyta har sparat. Att använda en kopierar in den som en ny lista på resan — originalet lämnas orört.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Ta bort ”{name}”?',
@@ -1433,7 +1532,126 @@ const messages = {
   'collections.page.ownerLeft': 'Ägare: en tidigare medlem',
   'collections.empty.title': 'Inga sparade platser här ännu',
   'collections.empty.body':
-    'Spara en plats från kartan, en annan resa eller en rekommendation för att lägga till den i samlingen.',
+    'Lägg till en plats själv eller lägg till platser från en av dina resor.',
+  'collections.fromTrip.button': 'Lägg till från en resa',
+  'collections.fromTrip.title': 'Lägg till platser från en resa',
+  'collections.fromTrip.loading': 'Laddar',
+  'collections.fromTrip.tripsLoadFailed': 'Vi kunde inte läsa in dina resor.',
+  'collections.fromTrip.placesLoadFailed':
+    'Vi kunde inte läsa in platserna i den här resan.',
+  'collections.fromTrip.noTrips':
+    'Du har inga resor att lägga till platser från än.',
+  'collections.fromTrip.tripEmpty':
+    'Den här resan har inga platser att lägga till.',
+  'collections.fromTrip.back': 'Tillbaka till resor',
+  'collections.fromTrip.placesTitle': 'Platser i {trip}',
+  'collections.fromTrip.alreadyIn': 'Finns redan i den här samlingen',
+  'collections.fromTrip.addNone': 'Lägg till platser',
+  'collections.fromTrip.noneTicked': 'Markera platserna du vill lägga till.',
+  'collections.fromTrip.privateNote':
+    'Den här resan delas inte med din arbetsyta, så anteckningar och beskrivningar följer inte med i kopiorna.',
+  'collections.fromTrip.addedNone': 'Inga platser lades till.',
+  'collections.fromTrip.failed':
+    'Vi kunde inte lägga till platserna. Inget lades till.',
+  'collections.fromTrip.unconfirmed':
+    'Vi kunde inte bekräfta att platserna lades till. Kontrollera samlingen innan du försöker igen.',
+  'collections.saveTo.button': 'Spara i andra samlingar',
+  'collections.saveTo.title': 'Spara i andra samlingar',
+  'collections.saveTo.loadFailed': 'Vi kunde inte läsa in dina samlingar.',
+  'collections.saveTo.empty': 'Du har ingen annan samling att spara platsen i.',
+  'collections.saveTo.alreadySaved': 'Redan sparad',
+  'collections.saveTo.saveNone': 'Spara',
+  'collections.saveTo.noneChecked': 'Välj samlingarna du vill spara i.',
+  'collections.saveTo.failed': 'Vi kunde inte spara platsen. Inget sparades.',
+  'collections.saveTo.unconfirmed':
+    'Vi kunde inte bekräfta att platsen sparades. Kontrollera dina samlingar innan du försöker igen.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} plats',
+    other: '{count} platser',
+  },
+  'collections.fromTrip.capped': {
+    one: '{count} valda, det mesta du kan lägga till på en gång',
+    other: '{count} valda, det mesta du kan lägga till på en gång',
+  },
+  'collections.fromTrip.footer': {
+    one: '{count} plats läggs till',
+    other: '{count} platser läggs till',
+  },
+  'collections.fromTrip.add': {
+    one: 'Lägg till {count} plats',
+    other: 'Lägg till {count} platser',
+  },
+  'collections.fromTrip.added': {
+    one: '{count} plats tillagd.',
+    other: '{count} platser tillagda.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} fanns redan.',
+    other: '{count} fanns redan.',
+  },
+  'collections.saveTo.cap': {
+    one: 'En plats kan sparas i högst {count} samling åt gången.',
+    other: 'En plats kan sparas i högst {count} samlingar åt gången.',
+  },
+  'collections.saveTo.save': {
+    one: 'Spara i {count} samling',
+    other: 'Spara i {count} samlingar',
+  },
+  'collections.saveTo.saved': {
+    one: 'Sparad i {count} samling.',
+    other: 'Sparad i {count} samlingar.',
+  },
+  'collections.bulk.region': 'Valda platser',
+  'collections.bulk.selected': {
+    one: '{count} vald',
+    other: '{count} valda',
+  },
+  'collections.bulk.select': 'Välj {name}',
+  'collections.bulk.cap': {
+    one: '{count} vald – det mesta du kan hantera på en gång.',
+    other: '{count} valda – det mesta du kan hantera på en gång.',
+  },
+  'collections.bulk.status': 'Ställ in status',
+  'collections.bulk.label': 'Lägg till etikett',
+  'collections.bulk.noLabels': 'Inga etiketter än',
+  'collections.bulk.labelFull': {
+    one: '{count} plats har redan det största antalet etiketter. Inget har ändrats.',
+    other:
+      '{count} platser har redan det största antalet etiketter. Inget har ändrats.',
+  },
+  'collections.bulk.copy': 'Kopiera till andra samlingar',
+  'collections.bulk.remove': 'Ta bort',
+  'collections.bulk.clear': 'Rensa markering',
+  'collections.bulk.removeConfirm': {
+    one: 'Ta bort {count} plats från den här samlingen? Det går inte att ångra.',
+    other:
+      'Ta bort {count} platser från den här samlingen? Det går inte att ångra.',
+  },
+  'collections.bulk.removeConfirmButton': 'Ta bort',
+  'collections.bulk.removed': {
+    one: '{count} plats borttagen.',
+    other: '{count} platser borttagna.',
+  },
+  'collections.bulk.statusSet': {
+    one: '{count} plats har fått status {status}.',
+    other: '{count} platser har fått status {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    one: '{label} har lagts till på {count} plats.',
+    other: '{label} har lagts till på {count} platser.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} plats matchar inte längre filtret.',
+    other: '{count} platser matchar inte längre filtret.',
+  },
+  'collections.bulk.removeFailed':
+    'Vi kunde inte ta bort platserna. Inget har ändrats. Du kan försöka igen.',
+  'collections.bulk.statusFailed':
+    'Vi kunde inte ändra statusen. Inget har ändrats. Du kan försöka igen.',
+  'collections.bulk.labelFailed':
+    'Vi kunde inte lägga till etiketten. Inget har ändrats. Du kan försöka igen.',
+  'collections.bulk.unconfirmed':
+    'Vi kunde inte bekräfta resultatet. Kontrollera samlingen innan du försöker igen.',
   'collections.filtered.title': 'Inget matchar det filtret',
   'collections.filtered.body':
     'Välj en annan status eller ta bort etiketterna du filtrerar på.',
@@ -1441,6 +1659,31 @@ const messages = {
   'collections.filtered.showing': {
     one: 'Visade sparade platser: {count}',
     other: 'Visade sparade platser: {count}',
+  },
+  'collections.map.label': 'Karta över platserna i den här samlingen',
+  'collections.map.toggle': 'Karta',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Lägg till en position för {name}',
+  'collections.map.openFailed': 'Vi kunde inte öppna den här platsen.',
+  'collections.list.showMore': 'Visa fler',
+  'collections.list.loading': 'Läser in fler platser',
+  'collections.list.retry': 'Försök igen',
+  'collections.list.loadFailed': 'Vi kunde inte läsa in fler platser.',
+  'collections.map.empty': {
+    one: 'Platser som ännu saknar position: {count}',
+    other: 'Platser som ännu saknar position: {count}',
+  },
+  'collections.map.partial': {
+    one: 'Platser som inte finns på kartan: {count}',
+    other: 'Platser som inte finns på kartan: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Första nålarna som visas: {count}',
+    other: 'Första nålarna som visas: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Ytterligare platser inlästa: {count}',
+    other: 'Ytterligare platser inlästa: {count}',
   },
   'collections.filters.statusGroup': 'Filtrera efter status',
   'collections.labels.filterGroup': 'Filtrera efter etikett',
@@ -1532,6 +1775,75 @@ const messages = {
     other: 'Högsta namnlängd i tecken: {count}',
   },
   'collections.edit.currentColour': 'Nuvarande färg',
+  'collections.discard.title': 'Vill du förkasta ändringarna?',
+  'collections.discard.confirm': 'Förkasta',
+  'collections.discard.keep': 'Fortsätt redigera',
+  'collections.add.button': 'Lägg till en plats',
+  'collections.add.title': 'Lägg till en plats',
+  'collections.add.name': 'Namn',
+  'collections.add.city': 'Stad',
+  'collections.add.country': 'Land',
+  'collections.add.address': 'Adress',
+  'collections.add.website': 'Webbplats',
+  'collections.add.phone': 'Telefon',
+  'collections.add.notes': 'Anteckningar',
+  'collections.add.price': 'Pris',
+  'collections.add.currency': 'Valuta',
+  'collections.add.position': 'Position (valfritt)',
+  'collections.add.position.hint':
+    'Klistra in en position från en karta: båda fälten fylls i.',
+  'collections.add.latitude': 'Latitud',
+  'collections.add.longitude': 'Longitud',
+  'collections.add.position.pair':
+    'Ange både latitud och longitud, eller lämna båda tomma.',
+  'collections.add.name.required': 'Ange ett namn.',
+  'collections.add.name.tooLong': {
+    one: 'Använd högst {count} tecken.',
+    other: 'Använd högst {count} tecken.',
+  },
+  'collections.add.price.invalid': 'Ange ett giltigt pris.',
+  'collections.add.currency.required': 'Välj en valuta för det här priset.',
+  'collections.add.website.invalid':
+    'Ange en webbadress som börjar med https://.',
+  'collections.add.latitude.range': 'Latituden måste ligga mellan -90 och 90.',
+  'collections.add.longitude.range':
+    'Longituden måste ligga mellan -180 och 180.',
+  'collections.add.save': 'Spara plats',
+  'collections.add.saved': '{name} har lagts till i den här samlingen.',
+  'collections.add.failed':
+    'Vi kunde inte spara platsen. Dina uppgifter finns kvar.',
+  'collections.add.unconfirmed':
+    'Vi kunde inte bekräfta att platsen sparades. Kontrollera samlingen innan du lägger till den igen.',
+  'collections.sheet.close': 'Stäng',
+  'collections.sheet.edit': 'Redigera',
+  'collections.sheet.cancelEdit': 'Avbryt redigeringen',
+  'collections.sheet.remove': 'Ta bort platsen',
+  'collections.sheet.removeHint':
+    'Bara {owner} eller en administratör kan ta bort platser.',
+  'collections.sheet.removeHintAdminOnly':
+    'Bara en administratör kan ta bort platser.',
+  'collections.sheet.save': 'Spara ändringar',
+  'collections.sheet.notes': 'Anteckningar',
+  'collections.sheet.noNotes': 'Inga anteckningar än',
+  'collections.sheet.phone': 'Telefon',
+  'collections.sheet.website': 'Webbplats',
+  'collections.sheet.savedBy': 'Sparad av {name}',
+  'collections.sheet.provenance': 'Sparad från {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Sparad från {trip}',
+  'collections.sheet.provenance.unknown': 'Sparad från en resa',
+  'collections.sheet.saved': 'Ändringarna sparades.',
+  'collections.sheet.failed':
+    'Vi kunde inte spara dina ändringar. Dina uppgifter finns kvar.',
+  'collections.sheet.unconfirmed':
+    'Vi kunde inte bekräfta att ändringarna sparades. Kontrollera platsen innan du försöker igen.',
+  'collections.sheet.removeConfirm':
+    'Ta bort {name} från den här samlingen? Det går inte att ångra.',
+  'collections.sheet.removeConfirmButton': 'Ta bort',
+  'collections.sheet.removed': '{name} har tagits bort från den här samlingen.',
+  'collections.sheet.removeFailed':
+    'Vi kunde inte ta bort platsen. Inget ändrades.',
+  'collections.sheet.removeUnconfirmed':
+    'Vi kunde inte bekräfta att platsen togs bort. Kontrollera samlingen.',
   'collections.delete.title': 'Ta bort {name}?',
   'collections.delete.loading': 'Läser in samlingens innehåll',
   'collections.delete.loadErrorTitle':

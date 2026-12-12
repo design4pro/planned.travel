@@ -66,6 +66,7 @@ import {
 } from '#/components/ui'
 import { readPublicFailure } from '#/lib/errors'
 import { useTranslate } from '#/lib/i18n'
+import { TRIP_ROLES, TRIP_ROLE_COPY } from '#/lib/people-roles'
 import { cn } from '#/lib/cn'
 import { TripModuleHeader } from '../../../-ui/trip-header'
 import {
@@ -88,15 +89,6 @@ import type {
   TripVisibility,
 } from '../-server/people'
 import type { TripRole } from '#/server/repos'
-
-/** The three roles, named. The tuple is the order the select offers them in: most able first. */
-const ROLES: ReadonlyArray<TripRole> = ['owner', 'editor', 'viewer']
-
-const ROLE_COPY = {
-  owner: 'trips.people.role.owner',
-  editor: 'trips.people.role.editor',
-  viewer: 'trips.people.role.viewer',
-} as const satisfies Record<TripRole, MessageKey>
 
 /**
  * The stored value said in words, all three of them.
@@ -484,9 +476,9 @@ export function PeopleScreen({ data }: PeopleScreenProps) {
     )
   }
 
-  const roleOptions = ROLES.map((value) => ({
+  const roleOptions = TRIP_ROLES.map((value) => ({
     value,
-    label: t(ROLE_COPY[value]),
+    label: t(TRIP_ROLE_COPY[value]),
   }))
 
   const guestNameFilled = hasVisibleCharacter(guestName)
@@ -926,7 +918,7 @@ export function PeopleScreen({ data }: PeopleScreenProps) {
 
 /** Narrows the select's string back to the column's own vocabulary. */
 function asRole(value: string, fallback: TripRole): TripRole {
-  return ROLES.find((role) => role === value) ?? fallback
+  return TRIP_ROLES.find((role) => role === value) ?? fallback
 }
 
 interface MemberRowProps {
@@ -1018,7 +1010,7 @@ function MemberRow({
               className="shrink-0"
               tone={person.role === 'owner' ? 'brand' : 'neutral'}
             >
-              {t(ROLE_COPY[person.role])}
+              {t(TRIP_ROLE_COPY[person.role])}
             </Badge>
           )}
 

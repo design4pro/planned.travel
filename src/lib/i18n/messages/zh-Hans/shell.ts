@@ -148,6 +148,10 @@ const messages = {
     other: '{tripTitle}还有 {days} 天出发',
   },
   'notification.trip.starting_soon.body': '该看看行李清单和预订了。',
+  'notification.trip.deletion_due.title': {
+    other: '{tripTitle}将在 {days} 天后删除',
+  },
+  'notification.trip.deletion_due.body': '它已归档一年。如需保留，请恢复。',
   'notification.trip.copied.title': '{tripTitle} 已就绪',
   'notification.trip.copied.body': {
     other: '已复制 {days} 天',
@@ -171,6 +175,9 @@ const messages = {
   'notification.expense.settled.body': '{tripTitle}里的余额已经付清。',
   'notification.list.assigned.title': '{actorName}给你安排了一项',
   'notification.list.assigned.body': '{tripTitle}里的{title}。',
+  'notification.list.category_assigned.title':
+    '{actorName}请你打包{categoryName}',
+  'notification.list.category_assigned.body': '在{tripTitle}的{listName}中。',
   'notification.collab.message.title': '{actorName}在{tripTitle}里留了言',
   /**
    * The body is entirely a quotation of somebody else's message, and
@@ -473,6 +480,14 @@ const messages = {
   'newTrip.peopleContinue': '继续',
   'newTrip.peopleRetry': '重试',
   'newTrip.coverRetryOnly': '重试封面',
+  'newTrip.peopleOpen': '打开“成员”',
+  'newTrip.createdBodyPeople': '请在“成员”页面查看已添加的人员。',
+  'newTrip.peopleAdding': '正在添加成员 · {done}/{total}',
+  'newTrip.peopleAddingOne': '正在添加成员',
+  'newTrip.peopleAddingStarted': {
+    other: '正在添加 {count} 位成员',
+  },
+  'newTrip.peopleAddingDone': '成员添加完毕',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': '{title} 的操作',

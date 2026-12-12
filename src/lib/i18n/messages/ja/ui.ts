@@ -77,6 +77,8 @@ const messages = {
   'combobox.search': '検索',
   'combobox.empty': '該当なし',
   'combobox.clear': '選択を解除',
+  'combobox.remove': '{label}を削除',
+  'combobox.removed': '{label}を削除しました',
   'datePicker.placeholder': '日付を選ぶ',
   'datePicker.clear': '日付を消す',
   'dateRange.placeholder': '期間を選ぶ',

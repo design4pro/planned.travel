@@ -175,3 +175,12 @@ The owner/webhook release latch remains false pending recorded prior deployment 
 completion time for both handlers and retirement of every unfenced Worker/in-flight execution.
 Request/queue/cron share the activated delivery adapter; #1060 erasure wake stays unavailable.
 No production activation or deployment is claimed. Full contract: ADR 0048.
+
+### Memberless workspace deletion (#1062)
+
+No new queue kind: the console sends the existing `workspace-deletion` message. The ledger gains the
+additive nullable `request_ref`; a non-null value marks an operator's row (`initiator` stays
+`owner`). A consumer that predates the column would treat such a row as an owner request and refuse
+it for want of that owner, so the latch opens only after a consumer with this change is deployed.
+Rollback with an operator row in flight leaves the row for a later consumer; the workspace stays
+listed and can be deleted again.

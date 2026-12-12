@@ -541,6 +541,7 @@ export const CountrySearch = React.forwardRef<
                   locale={locale}
                 />
               }
+              announceStatus={false}
               contentClassName={layout.options}
             />
             {loading ? (

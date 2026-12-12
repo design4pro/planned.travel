@@ -184,6 +184,9 @@ import {
   deleteLabel,
   getCollection,
   getCollectionBySlug,
+  listCollectionPins,
+  listCollectionPlaceCounts,
+  listCollectionPlacePage,
   listCollectionPlaces,
   listCollectionPlacesWithLabels,
   listCollections,
@@ -3544,6 +3547,9 @@ describe('collection audiences (#1132)', () => {
       [],
     )
     expect(await listLabels(scope, collection.id)).toEqual([])
+    expect((await listCollectionPlaceCounts(scope, collection.id)).total).toBe(
+      0,
+    )
     expect(await countCollectionPlacesByCountry(scope)).toEqual([])
   }
 
@@ -3556,6 +3562,14 @@ describe('collection audiences (#1132)', () => {
     const id = collection.id
     return [
       ['requireReadableCollection', () => requireReadableCollection(scope, id)],
+      [
+        'listCollectionPlacePage',
+        () => listCollectionPlacePage(scope, { collectionId: id }),
+      ],
+      [
+        'listCollectionPins',
+        () => listCollectionPins(scope, { collectionId: id }),
+      ],
       ['requireOwnedCollection', () => requireOwnedCollection(scope, id)],
       ['collectionDeleteSummary', () => collectionDeleteSummary(scope, id)],
       ['collectionSharingSummary', () => collectionSharingSummary(scope, id)],

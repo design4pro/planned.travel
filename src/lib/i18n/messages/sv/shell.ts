@@ -189,6 +189,12 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Dags att gå igenom packlistan och bokningarna.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} raderas om {days} dag',
+    other: '{tripTitle} raderas om {days} dagar',
+  },
+  'notification.trip.deletion_due.body':
+    'Resan har legat i arkivet i ett år. Återställ den om du vill behålla den.',
   'notification.trip.copied.title': '{tripTitle} är klar',
   'notification.trip.copied.body': {
     one: 'Med följde {days} dag',
@@ -218,6 +224,9 @@ const messages = {
     'Det som stod ute på {tripTitle} är betalt.',
   'notification.list.assigned.title': '{actorName} har gett dig en punkt',
   'notification.list.assigned.body': '{title} på {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} har bett dig packa {categoryName}',
+  'notification.list.category_assigned.body': 'I {listName} för {tripTitle}.',
   'notification.collab.message.title': '{actorName} skrev något i {tripTitle}',
   /**
    * The reader's own words, set in Swedish quotation marks. English hands the
@@ -585,7 +594,17 @@ const messages = {
     'Det gick inte att bekräfta {name}. Kolla under Personer om personen lades till.',
   'newTrip.peopleContinue': 'Fortsätt',
   'newTrip.peopleRetry': 'Försök igen',
-  'newTrip.coverRetryOnly': 'Försök med omslaget igen',
+  'newTrip.coverRetryOnly': 'Försök igen med bara omslaget',
+  'newTrip.peopleOpen': 'Öppna Personer',
+  'newTrip.createdBodyPeople':
+    'Kontrollera under Personer vilka som lades till.',
+  'newTrip.peopleAdding': 'Lägger till personer · {done} av {total}',
+  'newTrip.peopleAddingOne': 'Lägger till personer',
+  'newTrip.peopleAddingStarted': {
+    one: 'Lägger till {count} person',
+    other: 'Lägger till {count} personer',
+  },
+  'newTrip.peopleAddingDone': 'Klart med att lägga till personer',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Åtgärder för {title}',

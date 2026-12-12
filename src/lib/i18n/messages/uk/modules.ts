@@ -410,12 +410,72 @@ const messages = {
   'lists.template.error.load': 'Шаблони не завантажилися',
   'lists.template.empty.title': 'Поки немає шаблонів',
   'lists.template.empty.body':
-    'Збережіть список як шаблон, коли вийде такий, який ви склали б знову, — він зʼявиться тут для кожної майбутньої поїздки.',
+    'Виберіть «{menu}» у списку, і шаблон буде тут для кожної наступної поїздки.',
   'lists.template.applying': 'Застосування шаблону',
   'lists.template.dialogTitle': 'Почати з шаблону',
   'lists.template.loading': 'Завантаження шаблонів',
   'lists.template.apply': 'Застосувати шаблон',
   'lists.template.from': 'З шаблону',
+  'lists.template.save.menu': 'Зберегти як шаблон',
+  'lists.template.save.title': 'Зберегти як шаблон',
+  'lists.template.save.disclosure':
+    'Усі у вашому просторі зможуть бачити цей шаблон разом із вмістом і починати за ним список.',
+  'lists.template.save.nameLabel': 'Назва шаблону',
+  'lists.template.save.submit': 'Зберегти шаблон',
+  'lists.template.save.saving': 'Шаблон зберігається',
+  'lists.template.save.toast': 'Шаблон збережено',
+  'lists.template.save.toastBody':
+    'Збережено як «{name}». Почніть за ним список через «{from}» у будь-якій поїздці.',
+  'lists.template.save.toastFailed': 'Шаблон не збережено',
+  'lists.template.save.failed':
+    'Шаблон не збережено. Перевірте з’єднання та спробуйте ще раз.',
+  'lists.template.save.forbidden':
+    'Зберігати списки поїздки як шаблони можуть лише її власник і редактори.',
+  'lists.template.save.conflict.title':
+    'У вашому просторі вже є шаблон «{name}»',
+  'lists.template.save.conflict.body':
+    'Виберіть іншу назву або залиште обидва, зберігши цей як «{suggested}».',
+  'lists.template.save.conflict.copy': 'Зберегти як «{suggested}»',
+  'lists.template.save.replace.action': 'Замінити',
+  'lists.template.save.replace.title': 'Замінити «{name}»?',
+  'lists.template.save.replace.body':
+    'Шаблон буде замінено цим списком для всіх у вашому робочому просторі. Списки, уже створені з нього, не зміняться. Це неможливо скасувати.',
+  'lists.template.save.replace.confirm': 'Замінити шаблон',
+  'lists.template.save.replace.busy': 'Шаблон замінюється',
+  'lists.template.save.limit.templates':
+    'У вашому просторі зберігається не більше {max} шаблонів. Видаліть непотрібний шаблон, а потім збережіть цей.',
+  'lists.template.save.limit.items':
+    'У шаблоні не більше {max} пунктів, а в цьому списку їх більше.',
+  'lists.template.delete.label': 'Видалити «{name}»',
+  'lists.template.delete.title': 'Видалити «{name}»?',
+  'lists.template.delete.body': {
+    one: 'Шаблон і його {value} пункт буде видалено для всіх у вашому просторі. Списки, уже створені з нього, не зміняться. Цю дію не можна скасувати.',
+    few: 'Шаблон і його {value} пункти буде видалено для всіх у вашому просторі. Списки, уже створені з нього, не зміняться. Цю дію не можна скасувати.',
+    many: 'Шаблон і його {value} пунктів буде видалено для всіх у вашому просторі. Списки, уже створені з нього, не зміняться. Цю дію не можна скасувати.',
+    other:
+      'Шаблон і його {value} пункту буде видалено для всіх у вашому просторі. Списки, уже створені з нього, не зміняться. Цю дію не можна скасувати.',
+  },
+  'lists.template.delete.confirm': 'Видалити шаблон',
+  'lists.template.delete.done': '«{name}» видалено.',
+  'lists.template.delete.toastFailed': 'Шаблон не видалено',
+  'lists.template.delete.failed':
+    'Цей шаблон не видалено. Перевірте з’єднання й повторіть спробу.',
+  'lists.template.delete.forbidden':
+    'Видалити цей шаблон може лише той, хто його зберіг, або адміністратор простору.',
+  'lists.template.rename.label': 'Перейменувати «{name}»',
+  'lists.template.rename.title': 'Перейменувати шаблон',
+  'lists.template.rename.body':
+    'Нову назву побачать усі у вашому просторі. Вміст шаблону не зміниться.',
+  'lists.template.rename.submit': 'Перейменувати шаблон',
+  'lists.template.rename.saving': 'Шаблон перейменовується',
+  'lists.template.rename.done': 'Нова назва: «{name}».',
+  'lists.template.rename.conflict':
+    'У вашому просторі вже є шаблон «{name}». Виберіть іншу назву.',
+  'lists.template.rename.toastFailed': 'Шаблон не перейменовано',
+  'lists.template.rename.failed':
+    'Шаблон не перейменовано. Перевірте з’єднання й повторіть спробу.',
+  'lists.template.rename.forbidden':
+    'Перейменувати цей шаблон може лише той, хто його зберіг, або адміністратор простору.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Без призначення',
@@ -498,6 +558,41 @@ const messages = {
     'Порядок не зберігся. Групи залишилися як були.',
   'lists.group.toast.reorderFailedBody': 'Спробуйте ще раз трохи згодом.',
   'lists.group.toggle': 'Позиції в групі {name}',
+  'lists.starter.action': 'Додати стартовий набір',
+  'lists.starter.preview': {
+    one: 'Документи, одяг, гігієна, техніка та здоров’я. Позицій для початку: {count}.',
+    few: 'Документи, одяг, гігієна, техніка та здоров’я. Позицій для початку: {count}.',
+    many: 'Документи, одяг, гігієна, техніка та здоров’я. Позицій для початку: {count}.',
+    other:
+      'Документи, одяг, гігієна, техніка та здоров’я. Позицій для початку: {count}.',
+  },
+  'lists.starter.toast': 'Стартовий набір додано',
+  'lists.starter.failed': 'Стартовий набір не додано. Нічого не змінилося.',
+  'lists.starter.group.documents': 'Документи',
+  'lists.starter.group.clothing': 'Одяг',
+  'lists.starter.group.toiletries': 'Гігієна',
+  'lists.starter.group.tech': 'Техніка',
+  'lists.starter.group.health': 'Здоров’я',
+  'lists.starter.item.passport': 'Паспорт або посвідчення',
+  'lists.starter.item.insurance': 'Туристична страховка',
+  'lists.starter.item.tickets': 'Квитки та бронювання',
+  'lists.starter.item.cards': 'Банківські картки й готівка',
+  'lists.starter.item.tshirts': 'Футболки',
+  'lists.starter.item.underwear': 'Білизна й шкарпетки',
+  'lists.starter.item.jacket': 'Куртка',
+  'lists.starter.item.shoes': 'Зручне взуття',
+  'lists.starter.item.toothbrush': 'Зубна щітка та паста',
+  'lists.starter.item.shampoo': 'Шампунь і мило',
+  'lists.starter.item.deodorant': 'Дезодорант',
+  'lists.starter.item.sunscreen': 'Сонцезахисний крем',
+  'lists.starter.item.charger': 'Зарядка для телефона',
+  'lists.starter.item.powerbank': 'Павербанк',
+  'lists.starter.item.adapter': 'Адаптер для розетки',
+  'lists.starter.item.headphones': 'Навушники',
+  'lists.starter.item.medication': 'Рецептурні ліки',
+  'lists.starter.item.firstAid': 'Аптечка',
+  'lists.starter.item.painkillers': 'Знеболювальне',
+  'lists.starter.item.sanitizer': 'Антисептик для рук',
   'lists.group.remove.title': 'Видалити «{name}»?',
   'lists.group.remove.confirm': 'Видалити групу',
   'lists.group.remove.body': {
@@ -520,7 +615,15 @@ const messages = {
   'lists.group.legacy.action': 'Зробити їх групами',
   'lists.group.legacy.actionAria': 'Зробити групами заголовки списку {list}',
   'lists.group.legacy.done':
-    'Тепер їх можна перейменовувати, видаляти, згортати й переміщати між ними позиції.',
+    'Тепер їх можна перейменовувати, видаляти, згортати, переміщати між ними позиції та вказувати, хто їх збирає.',
+  'lists.group.people.title': 'Хто збирає',
+  'lists.group.people.done': 'Готово',
+  'lists.group.peopleAria': 'Виберіть, хто збирає «{name}», зараз: {people}',
+  'lists.group.peopleNone': 'Поки нікого',
+  'lists.group.toast.peopleSaved': 'Збережено, хто збирає «{name}»',
+  'lists.group.toast.peopleFailed':
+    'Не вдалося зберегти, хто збирає. Нічого не змінилося.',
+  'lists.group.toast.peopleFailedBody': 'Спробуйте ще раз трохи згодом.',
   'lists.group.legacy.ceiling':
     'Разом із наявними групами вони перевищили б ліміт у {max} груп.',
   'lists.group.legacy.failed':
@@ -580,7 +683,7 @@ const messages = {
   'lists.item.dialog.body':
     'Усе, крім назви, необов’язкове: вага робить загальну вагу багажу справжньою, а група ставить позицію під заголовок.',
   'lists.template.dialogBody':
-    'Шаблон — це список, який ви вже зберегли. Застосування копіює його як новий список у цій поїздці; вихідний залишається недоторканим.',
+    'Шаблон — це список, який зберіг ваш простір. Під час застосування він копіюється як новий список у цій поїздці — оригінал не змінюється.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Видалити «{name}»?',
@@ -1530,7 +1633,162 @@ const messages = {
   'collections.page.ownerLeft': 'Власник: колишній учасник',
   'collections.empty.title': 'Тут ще немає збережених місць',
   'collections.empty.body':
-    'Збережіть місце з мапи, іншої подорожі або рекомендації, щоб додати його до колекції.',
+    'Додайте місце самостійно або додайте місця з однієї з ваших поїздок.',
+  'collections.fromTrip.button': 'Додати з поїздки',
+  'collections.fromTrip.title': 'Додати місця з поїздки',
+  'collections.fromTrip.loading': 'Завантаження',
+  'collections.fromTrip.tripsLoadFailed':
+    'Не вдалося завантажити ваші поїздки.',
+  'collections.fromTrip.placesLoadFailed':
+    'Не вдалося завантажити місця з цієї поїздки.',
+  'collections.fromTrip.noTrips':
+    'У вас ще немає поїздок, з яких можна додати місця.',
+  'collections.fromTrip.tripEmpty': 'У цій поїздці немає місць для додавання.',
+  'collections.fromTrip.back': 'Назад до поїздок',
+  'collections.fromTrip.placesTitle': 'Місця в поїздці «{trip}»',
+  'collections.fromTrip.alreadyIn': 'Уже в цій колекції',
+  'collections.fromTrip.addNone': 'Додати місця',
+  'collections.fromTrip.noneTicked': 'Позначте місця, які потрібно додати.',
+  'collections.fromTrip.privateNote':
+    'Цю поїздку не відкрито для вашого робочого простору, тому її нотатки й описи не копіюються.',
+  'collections.fromTrip.addedNone': 'Жодного місця не додано.',
+  'collections.fromTrip.failed':
+    'Не вдалося додати ці місця. Нічого не додано.',
+  'collections.fromTrip.unconfirmed':
+    'Не вдалося підтвердити, що місця додано. Перевірте колекцію, перш ніж повторити спробу.',
+  'collections.saveTo.button': 'Зберегти в інші колекції',
+  'collections.saveTo.title': 'Зберегти в інші колекції',
+  'collections.saveTo.loadFailed': 'Не вдалося завантажити ваші колекції.',
+  'collections.saveTo.empty':
+    'У вас немає іншої колекції, у яку можна зберегти це місце.',
+  'collections.saveTo.alreadySaved': 'Уже збережено',
+  'collections.saveTo.saveNone': 'Зберегти',
+  'collections.saveTo.noneChecked':
+    'Виберіть колекції, у які потрібно зберегти.',
+  'collections.saveTo.failed':
+    'Не вдалося зберегти це місце. Нічого не збережено.',
+  'collections.saveTo.unconfirmed':
+    'Не вдалося підтвердити, що місце збережено. Перевірте свої колекції, перш ніж повторити спробу.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} місце',
+    few: '{count} місця',
+    many: '{count} місць',
+    other: '{count} місця',
+  },
+  'collections.fromTrip.capped': {
+    one: 'Вибрано: {count}, більше за один раз додати не можна',
+    few: 'Вибрано: {count}, більше за один раз додати не можна',
+    many: 'Вибрано: {count}, більше за один раз додати не можна',
+    other: 'Вибрано: {count}, більше за один раз додати не можна',
+  },
+  'collections.fromTrip.footer': {
+    one: 'Буде додано {count} місце',
+    few: 'Буде додано {count} місця',
+    many: 'Буде додано {count} місць',
+    other: 'Буде додано {count} місця',
+  },
+  'collections.fromTrip.add': {
+    one: 'Додати {count} місце',
+    few: 'Додати {count} місця',
+    many: 'Додати {count} місць',
+    other: 'Додати {count} місця',
+  },
+  'collections.fromTrip.added': {
+    one: 'Додано {count} місце.',
+    few: 'Додано {count} місця.',
+    many: 'Додано {count} місць.',
+    other: 'Додано {count} місця.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} уже було в колекції.',
+    few: '{count} уже були в колекції.',
+    many: '{count} уже було в колекції.',
+    other: '{count} уже було в колекції.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Місце можна зберегти одразу щонайбільше в {count} колекцію.',
+    few: 'Місце можна зберегти одразу щонайбільше в {count} колекції.',
+    many: 'Місце можна зберегти одразу щонайбільше в {count} колекцій.',
+    other: 'Місце можна зберегти одразу щонайбільше в {count} колекції.',
+  },
+  'collections.saveTo.save': {
+    one: 'Зберегти в {count} колекцію',
+    few: 'Зберегти в {count} колекції',
+    many: 'Зберегти в {count} колекцій',
+    other: 'Зберегти в {count} колекції',
+  },
+  'collections.saveTo.saved': {
+    one: 'Збережено в {count} колекцію.',
+    few: 'Збережено в {count} колекції.',
+    many: 'Збережено в {count} колекцій.',
+    other: 'Збережено в {count} колекції.',
+  },
+  'collections.bulk.region': 'Вибрані місця',
+  'collections.bulk.selected': {
+    one: 'Вибрано: {count}',
+    few: 'Вибрано: {count}',
+    many: 'Вибрано: {count}',
+    other: 'Вибрано: {count}',
+  },
+  'collections.bulk.select': 'Вибрати {name}',
+  'collections.bulk.cap': {
+    one: 'Вибрано: {count} — це максимум для однієї дії.',
+    few: 'Вибрано: {count} — це максимум для однієї дії.',
+    many: 'Вибрано: {count} — це максимум для однієї дії.',
+    other: 'Вибрано: {count} — це максимум для однієї дії.',
+  },
+  'collections.bulk.status': 'Змінити статус',
+  'collections.bulk.label': 'Додати мітку',
+  'collections.bulk.noLabels': 'Міток ще немає',
+  'collections.bulk.labelFull': {
+    one: '{count} місце вже має максимальну кількість міток. Нічого не змінено.',
+    few: '{count} місця вже мають максимальну кількість міток. Нічого не змінено.',
+    many: '{count} місць уже мають максимальну кількість міток. Нічого не змінено.',
+    other:
+      '{count} місця вже мають максимальну кількість міток. Нічого не змінено.',
+  },
+  'collections.bulk.copy': 'Копіювати в інші колекції',
+  'collections.bulk.remove': 'Прибрати',
+  'collections.bulk.clear': 'Скасувати вибір',
+  'collections.bulk.removeConfirm': {
+    one: 'Прибрати {count} місце з цієї колекції? Цю дію не можна скасувати.',
+    few: 'Прибрати {count} місця з цієї колекції? Цю дію не можна скасувати.',
+    many: 'Прибрати {count} місць з цієї колекції? Цю дію не можна скасувати.',
+    other: 'Прибрати {count} місця з цієї колекції? Цю дію не можна скасувати.',
+  },
+  'collections.bulk.removeConfirmButton': 'Прибрати',
+  'collections.bulk.removed': {
+    one: '{count} місце прибрано.',
+    few: '{count} місця прибрано.',
+    many: '{count} місць прибрано.',
+    other: '{count} місця прибрано.',
+  },
+  'collections.bulk.statusSet': {
+    one: 'Для {count} місця встановлено статус {status}.',
+    few: 'Для {count} місць встановлено статус {status}.',
+    many: 'Для {count} місць встановлено статус {status}.',
+    other: 'Для {count} місця встановлено статус {status}.',
+  },
+  'collections.bulk.labelAdded': {
+    one: 'Мітку {label} додано до {count} місця.',
+    few: 'Мітку {label} додано до {count} місць.',
+    many: 'Мітку {label} додано до {count} місць.',
+    other: 'Мітку {label} додано до {count} місця.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} місце більше не відповідає цьому фільтру.',
+    few: '{count} місця більше не відповідають цьому фільтру.',
+    many: '{count} місць більше не відповідають цьому фільтру.',
+    other: '{count} місця більше не відповідають цьому фільтру.',
+  },
+  'collections.bulk.removeFailed':
+    'Не вдалося прибрати ці місця. Нічого не змінено. Можна спробувати ще раз.',
+  'collections.bulk.statusFailed':
+    'Не вдалося змінити статус. Нічого не змінено. Можна спробувати ще раз.',
+  'collections.bulk.labelFailed':
+    'Не вдалося додати мітку. Нічого не змінено. Можна спробувати ще раз.',
+  'collections.bulk.unconfirmed':
+    'Не вдалося підтвердити результат. Перевірте колекцію, перш ніж пробувати ще раз.',
   'collections.filtered.title': 'Під цей фільтр нічого не підходить',
   'collections.filtered.body':
     'Виберіть інший статус або приберіть мітки, за якими фільтруєте.',
@@ -1540,6 +1798,39 @@ const messages = {
     few: 'Показано збережених місць: {count}',
     many: 'Показано збережених місць: {count}',
     other: 'Показано збережених місць: {count}',
+  },
+  'collections.map.label': 'Мапа місць у цій добірці',
+  'collections.map.toggle': 'Мапа',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Додати розташування для «{name}»',
+  'collections.map.openFailed': 'Не вдалося відкрити це місце.',
+  'collections.list.showMore': 'Показати ще',
+  'collections.list.loading': 'Завантажуємо ще місця',
+  'collections.list.retry': 'Повторити',
+  'collections.list.loadFailed': 'Не вдалося завантажити ще місця.',
+  'collections.map.empty': {
+    one: 'Місця поки без розташування: {count}',
+    few: 'Місця поки без розташування: {count}',
+    many: 'Місця поки без розташування: {count}',
+    other: 'Місця поки без розташування: {count}',
+  },
+  'collections.map.partial': {
+    one: 'Місця поза мапою: {count}',
+    few: 'Місця поза мапою: {count}',
+    many: 'Місця поза мапою: {count}',
+    other: 'Місця поза мапою: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Показано перші позначки: {count}',
+    few: 'Показано перші позначки: {count}',
+    many: 'Показано перші позначки: {count}',
+    other: 'Показано перші позначки: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Завантажено ще місць: {count}',
+    few: 'Завантажено ще місць: {count}',
+    many: 'Завантажено ще місць: {count}',
+    other: 'Завантажено ще місць: {count}',
   },
   'collections.filters.statusGroup': 'Фільтр за статусом',
   'collections.labels.filterGroup': 'Фільтр за міткою',
@@ -1645,6 +1936,76 @@ const messages = {
     other: 'Максимальна довжина назви в символах: {count}',
   },
   'collections.edit.currentColour': 'Поточний колір',
+  'collections.discard.title': 'Скасувати зміни?',
+  'collections.discard.confirm': 'Скасувати зміни',
+  'collections.discard.keep': 'Продовжити редагування',
+  'collections.add.button': 'Додати місце',
+  'collections.add.title': 'Додати місце',
+  'collections.add.name': 'Назва',
+  'collections.add.city': 'Місто',
+  'collections.add.country': 'Країна',
+  'collections.add.address': 'Адреса',
+  'collections.add.website': 'Вебсайт',
+  'collections.add.phone': 'Телефон',
+  'collections.add.notes': 'Нотатки',
+  'collections.add.price': 'Ціна',
+  'collections.add.currency': 'Валюта',
+  'collections.add.position': 'Координати (необов’язково)',
+  'collections.add.position.hint':
+    'Вставте координати з карти: обидва поля заповняться.',
+  'collections.add.latitude': 'Широта',
+  'collections.add.longitude': 'Довгота',
+  'collections.add.position.pair':
+    'Вкажіть і широту, і довготу або залиште обидва поля порожніми.',
+  'collections.add.name.required': 'Введіть назву.',
+  'collections.add.name.tooLong': {
+    one: 'Використайте не більше {count} символів.',
+    few: 'Використайте не більше {count} символів.',
+    many: 'Використайте не більше {count} символів.',
+    other: 'Використайте не більше {count} символів.',
+  },
+  'collections.add.price.invalid': 'Введіть коректну ціну.',
+  'collections.add.currency.required': 'Виберіть валюту для цієї ціни.',
+  'collections.add.website.invalid':
+    'Введіть вебадресу, що починається з https://.',
+  'collections.add.latitude.range': 'Широта має бути від -90 до 90.',
+  'collections.add.longitude.range': 'Довгота має бути від -180 до 180.',
+  'collections.add.save': 'Зберегти місце',
+  'collections.add.saved': 'Місце «{name}» додано до цієї колекції.',
+  'collections.add.failed':
+    'Не вдалося зберегти це місце. Введені дані залишилися у формі.',
+  'collections.add.unconfirmed':
+    'Не вдалося підтвердити, що місце збережено. Перевірте колекцію, перш ніж додавати його знову.',
+  'collections.sheet.close': 'Закрити',
+  'collections.sheet.edit': 'Редагувати',
+  'collections.sheet.cancelEdit': 'Скасувати редагування',
+  'collections.sheet.remove': 'Видалити місце',
+  'collections.sheet.removeHint':
+    'Видаляти місця можуть лише {owner} та адміністратори.',
+  'collections.sheet.removeHintAdminOnly':
+    'Видаляти місця можуть лише адміністратори.',
+  'collections.sheet.save': 'Зберегти зміни',
+  'collections.sheet.notes': 'Нотатки',
+  'collections.sheet.noNotes': 'Нотаток ще немає',
+  'collections.sheet.phone': 'Телефон',
+  'collections.sheet.website': 'Вебсайт',
+  'collections.sheet.savedBy': 'Зберіг(ла): {name}',
+  'collections.sheet.provenance': 'Збережено з поїздки «{trip}», {month}',
+  'collections.sheet.provenance.noDate': 'Збережено з поїздки «{trip}»',
+  'collections.sheet.provenance.unknown': 'Збережено з поїздки',
+  'collections.sheet.saved': 'Зміни збережено.',
+  'collections.sheet.failed':
+    'Не вдалося зберегти зміни. Введені дані залишилися у формі.',
+  'collections.sheet.unconfirmed':
+    'Не вдалося підтвердити, що зміни збережено. Перевірте місце, перш ніж пробувати знову.',
+  'collections.sheet.removeConfirm':
+    'Видалити «{name}» з цієї колекції? Цю дію не можна скасувати.',
+  'collections.sheet.removeConfirmButton': 'Видалити',
+  'collections.sheet.removed': 'Місце «{name}» видалено з цієї колекції.',
+  'collections.sheet.removeFailed':
+    'Не вдалося видалити це місце. Нічого не змінилося.',
+  'collections.sheet.removeUnconfirmed':
+    'Не вдалося підтвердити, що місце видалено. Перевірте колекцію.',
   'collections.delete.title': 'Видалити {name}?',
   'collections.delete.loading': 'Завантаження вмісту колекції',
   'collections.delete.loadErrorTitle': 'Не вдалося перевірити колекцію',

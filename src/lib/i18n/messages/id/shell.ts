@@ -193,6 +193,11 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Saatnya memeriksa daftar bawaan dan pemesanannya.',
+  'notification.trip.deletion_due.title': {
+    other: '{tripTitle} akan dihapus {days} hari lagi',
+  },
+  'notification.trip.deletion_due.body':
+    'Sudah setahun diarsipkan. Pulihkan jika ingin menyimpannya.',
   'notification.trip.copied.title': '{tripTitle} sudah siap',
   'notification.trip.copied.body': {
     other: '{days} hari ikut tersalin',
@@ -219,6 +224,10 @@ const messages = {
     'Tagihan pada {tripTitle} sudah dibayar.',
   'notification.list.assigned.title': '{actorName} memberi Anda satu tugas',
   'notification.list.assigned.body': '{title} pada {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} memintamu mengemas {categoryName}',
+  'notification.list.category_assigned.body':
+    'Di {listName} untuk {tripTitle}.',
   'notification.collab.message.title': '{actorName} menulis di {tripTitle}',
   'notification.collab.message.body': '“{preview}”',
   'notification.collab.poll.title': 'Ada jajak pendapat di {tripTitle}',
@@ -554,6 +563,15 @@ const messages = {
   'newTrip.peopleContinue': 'Lanjutkan',
   'newTrip.peopleRetry': 'Coba lagi',
   'newTrip.coverRetryOnly': 'Coba lagi sampulnya',
+  'newTrip.peopleOpen': 'Buka Orang',
+  'newTrip.createdBodyPeople':
+    'Periksa di layar Orang siapa yang sudah ditambahkan.',
+  'newTrip.peopleAdding': 'Menambahkan orang · {done} dari {total}',
+  'newTrip.peopleAddingOne': 'Menambahkan orang',
+  'newTrip.peopleAddingStarted': {
+    other: 'Menambahkan {count} orang',
+  },
+  'newTrip.peopleAddingDone': 'Selesai menambahkan orang',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Tindakan untuk {title}',

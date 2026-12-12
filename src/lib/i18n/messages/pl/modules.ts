@@ -415,12 +415,72 @@ const messages = {
   'lists.template.error.load': 'Szablony nie wczytały się',
   'lists.template.empty.title': 'Brak szablonów',
   'lists.template.empty.body':
-    'Zapisz listę jako szablon, gdy powstanie taka, którą zbudujesz ponownie — pojawi się tu przy każdym kolejnym wyjeździe.',
+    'Wybierz „{menu}” na liście, a szablon będzie tu na każdą przyszłą podróż.',
   'lists.template.applying': 'Stosowanie szablonu',
   'lists.template.dialogTitle': 'Zacznij od szablonu',
   'lists.template.loading': 'Wczytywanie szablonów',
   'lists.template.apply': 'Zastosuj szablon',
   'lists.template.from': 'Z szablonu',
+  'lists.template.save.menu': 'Zapisz jako szablon',
+  'lists.template.save.title': 'Zapisz jako szablon',
+  'lists.template.save.disclosure':
+    'Wszyscy w Twojej przestrzeni zobaczą ten szablon wraz z jego zawartością i będą mogli z niego zacząć listę.',
+  'lists.template.save.nameLabel': 'Nazwa szablonu',
+  'lists.template.save.submit': 'Zapisz szablon',
+  'lists.template.save.saving': 'Zapisywanie szablonu',
+  'lists.template.save.toast': 'Szablon zapisany',
+  'lists.template.save.toastBody':
+    'Zapisano jako „{name}”. Zacznij z niego listę przez „{from}” w dowolnej podróży.',
+  'lists.template.save.toastFailed': 'Szablon nie został zapisany',
+  'lists.template.save.failed':
+    'Szablon nie został zapisany. Sprawdź połączenie i spróbuj ponownie.',
+  'lists.template.save.forbidden':
+    'Tylko właściciel i redaktorzy podróży mogą zapisywać jej listy jako szablony.',
+  'lists.template.save.conflict.title':
+    'Twoja przestrzeń ma już szablon o nazwie „{name}”',
+  'lists.template.save.conflict.body':
+    'Wybierz inną nazwę albo zachowaj oba, zapisując ten jako „{suggested}”.',
+  'lists.template.save.conflict.copy': 'Zapisz jako „{suggested}”',
+  'lists.template.save.replace.action': 'Zastąp go',
+  'lists.template.save.replace.title': 'Zastąpić „{name}”?',
+  'lists.template.save.replace.body':
+    'Szablon zostanie zastąpiony tą listą dla wszystkich w Twojej przestrzeni. Listy już z niego utworzone pozostaną bez zmian. Tego nie można cofnąć.',
+  'lists.template.save.replace.confirm': 'Zastąp szablon',
+  'lists.template.save.replace.busy': 'Zastępowanie szablonu',
+  'lists.template.save.limit.templates':
+    'Twoja przestrzeń przechowuje najwyżej {max} szablonów. Usuń jeden, którego już nie używasz, a potem zapisz ten.',
+  'lists.template.save.limit.items':
+    'Szablon zawiera najwyżej {max} pozycji, a ta lista ma ich więcej.',
+  'lists.template.delete.label': 'Usuń „{name}”',
+  'lists.template.delete.title': 'Usunąć „{name}”?',
+  'lists.template.delete.body': {
+    one: 'Szablon i jego {value} pozycja zostaną usunięte dla wszystkich w Twojej przestrzeni. Listy już z niego utworzone pozostaną bez zmian. Tej operacji nie można cofnąć.',
+    few: 'Szablon i jego {value} pozycje zostaną usunięte dla wszystkich w Twojej przestrzeni. Listy już z niego utworzone pozostaną bez zmian. Tej operacji nie można cofnąć.',
+    many: 'Szablon i jego {value} pozycji zostaną usunięte dla wszystkich w Twojej przestrzeni. Listy już z niego utworzone pozostaną bez zmian. Tej operacji nie można cofnąć.',
+    other:
+      'Szablon i jego {value} pozycji zostaną usunięte dla wszystkich w Twojej przestrzeni. Listy już z niego utworzone pozostaną bez zmian. Tej operacji nie można cofnąć.',
+  },
+  'lists.template.delete.confirm': 'Usuń szablon',
+  'lists.template.delete.done': 'Usunięto „{name}”.',
+  'lists.template.delete.toastFailed': 'Szablon nie został usunięty',
+  'lists.template.delete.failed':
+    'Ten szablon nie został usunięty. Sprawdź połączenie i spróbuj ponownie.',
+  'lists.template.delete.forbidden':
+    'Ten szablon może usunąć tylko osoba, która go zapisała, lub administrator przestrzeni.',
+  'lists.template.rename.label': 'Zmień nazwę „{name}”',
+  'lists.template.rename.title': 'Zmień nazwę szablonu',
+  'lists.template.rename.body':
+    'Nową nazwę zobaczą wszyscy w Twojej przestrzeni. Zawartość szablonu się nie zmieni.',
+  'lists.template.rename.submit': 'Zmień nazwę',
+  'lists.template.rename.saving': 'Zmienianie nazwy szablonu',
+  'lists.template.rename.done': 'Zmieniono nazwę na „{name}”.',
+  'lists.template.rename.conflict':
+    'Twoja przestrzeń ma już szablon o nazwie „{name}”. Wybierz inną nazwę.',
+  'lists.template.rename.toastFailed': 'Nazwa szablonu nie została zmieniona',
+  'lists.template.rename.failed':
+    'Nazwa szablonu nie została zmieniona. Sprawdź połączenie i spróbuj ponownie.',
+  'lists.template.rename.forbidden':
+    'Nazwę tego szablonu może zmienić tylko osoba, która go zapisała, lub administrator przestrzeni.',
 
   /* ---------------------------------------- lists: the board */
   'lists.unassigned': 'Bez przypisania',
@@ -502,6 +562,42 @@ const messages = {
     'Ta kolejność się nie zapisała. Grupy są tak, jak były.',
   'lists.group.toast.reorderFailedBody': 'Spróbuj ponownie za chwilę.',
   'lists.group.toggle': 'Pozycje w grupie {name}',
+  'lists.starter.action': 'Dodaj zestaw startowy',
+  'lists.starter.preview': {
+    one: 'Dokumenty, ubrania, kosmetyki, elektronika i zdrowie. Pozycji na start: {count}.',
+    few: 'Dokumenty, ubrania, kosmetyki, elektronika i zdrowie. Pozycji na start: {count}.',
+    many: 'Dokumenty, ubrania, kosmetyki, elektronika i zdrowie. Pozycji na start: {count}.',
+    other:
+      'Dokumenty, ubrania, kosmetyki, elektronika i zdrowie. Pozycji na start: {count}.',
+  },
+  'lists.starter.toast': 'Dodano zestaw startowy',
+  'lists.starter.failed':
+    'Nie dodano zestawu startowego. Nic się nie zmieniło.',
+  'lists.starter.group.documents': 'Dokumenty',
+  'lists.starter.group.clothing': 'Ubrania',
+  'lists.starter.group.toiletries': 'Kosmetyki',
+  'lists.starter.group.tech': 'Elektronika',
+  'lists.starter.group.health': 'Zdrowie',
+  'lists.starter.item.passport': 'Paszport lub dowód',
+  'lists.starter.item.insurance': 'Ubezpieczenie podróżne',
+  'lists.starter.item.tickets': 'Bilety i rezerwacje',
+  'lists.starter.item.cards': 'Karty płatnicze i gotówka',
+  'lists.starter.item.tshirts': 'Koszulki',
+  'lists.starter.item.underwear': 'Bielizna i skarpetki',
+  'lists.starter.item.jacket': 'Kurtka',
+  'lists.starter.item.shoes': 'Wygodne buty',
+  'lists.starter.item.toothbrush': 'Szczoteczka i pasta do zębów',
+  'lists.starter.item.shampoo': 'Szampon i mydło',
+  'lists.starter.item.deodorant': 'Dezodorant',
+  'lists.starter.item.sunscreen': 'Krem z filtrem',
+  'lists.starter.item.charger': 'Ładowarka do telefonu',
+  'lists.starter.item.powerbank': 'Powerbank',
+  'lists.starter.item.adapter': 'Adapter do gniazdka',
+  'lists.starter.item.headphones': 'Słuchawki',
+  'lists.starter.item.medication': 'Leki na receptę',
+  'lists.starter.item.firstAid': 'Apteczka',
+  'lists.starter.item.painkillers': 'Leki przeciwbólowe',
+  'lists.starter.item.sanitizer': 'Żel antybakteryjny',
   'lists.group.remove.title': 'Usunąć „{name}”?',
   'lists.group.remove.confirm': 'Usuń grupę',
   'lists.group.remove.body': {
@@ -524,7 +620,15 @@ const messages = {
   'lists.group.legacy.action': 'Zamień je w grupy',
   'lists.group.legacy.actionAria': 'Zamień nagłówki na liście {list} w grupy',
   'lists.group.legacy.done':
-    'Teraz możesz zmieniać ich nazwy, usuwać je, zwijać i przenosić między nimi pozycje.',
+    'Teraz możesz zmieniać ich nazwy, usuwać je, zwijać, przenosić między nimi pozycje i wskazywać, kto je pakuje.',
+  'lists.group.people.title': 'Kto to pakuje',
+  'lists.group.people.done': 'Gotowe',
+  'lists.group.peopleAria': 'Wybierz, kto pakuje „{name}”, teraz: {people}',
+  'lists.group.peopleNone': 'Jeszcze nikt',
+  'lists.group.toast.peopleSaved': 'Zapisano, kto pakuje „{name}”',
+  'lists.group.toast.peopleFailed':
+    'Nie zapisano, kto to pakuje. Nic się nie zmieniło.',
+  'lists.group.toast.peopleFailedBody': 'Spróbuj ponownie za chwilę.',
   'lists.group.legacy.ceiling':
     'Razem z istniejącymi grupami przekroczyłyby limit {max} grup.',
   'lists.group.legacy.failed':
@@ -584,7 +688,7 @@ const messages = {
   'lists.item.dialog.body':
     'Wszystko poza nazwą jest opcjonalne — waga sprawia, że suma pakowania jest prawdziwa, a grupa umieszcza pozycję pod nagłówkiem.',
   'lists.template.dialogBody':
-    'Szablon to lista, którą już zapisałeś. Zastosowanie kopiuje ją jako nową listę na tym wyjeździe — oryginał zostaje nietknięty.',
+    'Szablon to lista zachowana przez Twoją przestrzeń. Zastosowanie go kopiuje go jako nową listę w tej podróży — oryginał zostaje bez zmian.',
 
   /* ------------------------ lists: names built around a row */
   'remove.confirmTitle': 'Usunąć „{name}”?',
@@ -1541,7 +1645,163 @@ const messages = {
   'collections.page.ownerLeft': 'Właściciel: były członek',
   'collections.empty.title': 'Nie ma tu jeszcze zapisanych miejsc',
   'collections.empty.body':
-    'Zapisz miejsce z mapy, innej podróży lub polecenia, aby dodać je do tej kolekcji.',
+    'Dodaj miejsce samodzielnie albo dodaj miejsca z jednej ze swoich podróży.',
+  'collections.fromTrip.button': 'Dodaj z podróży',
+  'collections.fromTrip.title': 'Dodaj miejsca z podróży',
+  'collections.fromTrip.loading': 'Ładowanie',
+  'collections.fromTrip.tripsLoadFailed':
+    'Nie udało się wczytać Twoich podróży.',
+  'collections.fromTrip.placesLoadFailed':
+    'Nie udało się wczytać miejsc z tej podróży.',
+  'collections.fromTrip.noTrips':
+    'Nie masz jeszcze podróży, z których można dodać miejsca.',
+  'collections.fromTrip.tripEmpty': 'Ta podróż nie ma miejsc do dodania.',
+  'collections.fromTrip.back': 'Wróć do podróży',
+  'collections.fromTrip.placesTitle': 'Miejsca w: {trip}',
+  'collections.fromTrip.alreadyIn': 'Już w tej kolekcji',
+  'collections.fromTrip.addNone': 'Dodaj miejsca',
+  'collections.fromTrip.noneTicked': 'Zaznacz miejsca do dodania.',
+  'collections.fromTrip.privateNote':
+    'Ta podróż nie jest udostępniona Twojemu obszarowi roboczemu, więc jej notatki i opisy nie są kopiowane.',
+  'collections.fromTrip.addedNone': 'Nie dodano żadnych miejsc.',
+  'collections.fromTrip.failed':
+    'Nie udało się dodać tych miejsc. Nic nie dodano.',
+  'collections.fromTrip.unconfirmed':
+    'Nie udało się potwierdzić dodania miejsc. Sprawdź kolekcję, zanim spróbujesz ponownie.',
+  'collections.saveTo.button': 'Zapisz w innych kolekcjach',
+  'collections.saveTo.title': 'Zapisz w innych kolekcjach',
+  'collections.saveTo.loadFailed': 'Nie udało się wczytać Twoich kolekcji.',
+  'collections.saveTo.empty':
+    'Nie masz innej kolekcji, w której można zapisać to miejsce.',
+  'collections.saveTo.alreadySaved': 'Już zapisano',
+  'collections.saveTo.saveNone': 'Zapisz',
+  'collections.saveTo.noneChecked': 'Wybierz kolekcje, w których zapisać.',
+  'collections.saveTo.failed':
+    'Nie udało się zapisać tego miejsca. Nic nie zapisano.',
+  'collections.saveTo.unconfirmed':
+    'Nie udało się potwierdzić zapisania miejsca. Sprawdź swoje kolekcje, zanim spróbujesz ponownie.',
+  'collections.fromTrip.tripPlaces': {
+    one: '{count} miejsce',
+    few: '{count} miejsca',
+    many: '{count} miejsc',
+    other: '{count} miejsca',
+  },
+  'collections.fromTrip.capped': {
+    one: 'Wybrano {count}, to najwięcej, ile można dodać naraz',
+    few: 'Wybrano {count}, to najwięcej, ile można dodać naraz',
+    many: 'Wybrano {count}, to najwięcej, ile można dodać naraz',
+    other: 'Wybrano {count}, to najwięcej, ile można dodać naraz',
+  },
+  'collections.fromTrip.footer': {
+    one: 'Zostanie dodane {count} miejsce',
+    few: 'Zostaną dodane {count} miejsca',
+    many: 'Zostanie dodanych {count} miejsc',
+    other: 'Zostanie dodanych {count} miejsca',
+  },
+  'collections.fromTrip.add': {
+    one: 'Dodaj {count} miejsce',
+    few: 'Dodaj {count} miejsca',
+    many: 'Dodaj {count} miejsc',
+    other: 'Dodaj {count} miejsca',
+  },
+  'collections.fromTrip.added': {
+    one: 'Dodano {count} miejsce.',
+    few: 'Dodano {count} miejsca.',
+    many: 'Dodano {count} miejsc.',
+    other: 'Dodano {count} miejsca.',
+  },
+  'collections.fromTrip.alreadyThere': {
+    one: '{count} już tam było.',
+    few: '{count} już tam były.',
+    many: '{count} już tam było.',
+    other: '{count} już tam było.',
+  },
+  'collections.saveTo.cap': {
+    one: 'Miejsce można zapisać naraz w co najwyżej {count} kolekcji.',
+    few: 'Miejsce można zapisać naraz w co najwyżej {count} kolekcjach.',
+    many: 'Miejsce można zapisać naraz w co najwyżej {count} kolekcjach.',
+    other: 'Miejsce można zapisać naraz w co najwyżej {count} kolekcji.',
+  },
+  'collections.saveTo.save': {
+    one: 'Zapisz w {count} kolekcji',
+    few: 'Zapisz w {count} kolekcjach',
+    many: 'Zapisz w {count} kolekcjach',
+    other: 'Zapisz w {count} kolekcji',
+  },
+  'collections.saveTo.saved': {
+    one: 'Zapisano w {count} kolekcji.',
+    few: 'Zapisano w {count} kolekcjach.',
+    many: 'Zapisano w {count} kolekcjach.',
+    other: 'Zapisano w {count} kolekcji.',
+  },
+  'collections.bulk.region': 'Zaznaczone miejsca',
+  'collections.bulk.selected': {
+    one: 'Zaznaczono: {count}',
+    few: 'Zaznaczono: {count}',
+    many: 'Zaznaczono: {count}',
+    other: 'Zaznaczono: {count}',
+  },
+  'collections.bulk.select': 'Zaznacz: {name}',
+  'collections.bulk.cap': {
+    one: 'Zaznaczono: {count} – to maksimum, na którym możesz działać jednocześnie.',
+    few: 'Zaznaczono: {count} – to maksimum, na którym możesz działać jednocześnie.',
+    many: 'Zaznaczono: {count} – to maksimum, na którym możesz działać jednocześnie.',
+    other:
+      'Zaznaczono: {count} – to maksimum, na którym możesz działać jednocześnie.',
+  },
+  'collections.bulk.status': 'Ustaw status',
+  'collections.bulk.label': 'Dodaj etykietę',
+  'collections.bulk.noLabels': 'Brak etykiet',
+  'collections.bulk.labelFull': {
+    one: '{count} miejsce ma już maksymalną liczbę etykiet. Nic nie zostało zmienione.',
+    few: '{count} miejsca mają już maksymalną liczbę etykiet. Nic nie zostało zmienione.',
+    many: '{count} miejsc ma już maksymalną liczbę etykiet. Nic nie zostało zmienione.',
+    other:
+      '{count} miejsca ma już maksymalną liczbę etykiet. Nic nie zostało zmienione.',
+  },
+  'collections.bulk.copy': 'Kopiuj do innych kolekcji',
+  'collections.bulk.remove': 'Usuń',
+  'collections.bulk.clear': 'Wyczyść zaznaczenie',
+  'collections.bulk.removeConfirm': {
+    one: 'Usunąć {count} miejsce z tej kolekcji? Tej operacji nie można cofnąć.',
+    few: 'Usunąć {count} miejsca z tej kolekcji? Tej operacji nie można cofnąć.',
+    many: 'Usunąć {count} miejsc z tej kolekcji? Tej operacji nie można cofnąć.',
+    other:
+      'Usunąć {count} miejsca z tej kolekcji? Tej operacji nie można cofnąć.',
+  },
+  'collections.bulk.removeConfirmButton': 'Usuń',
+  'collections.bulk.removed': {
+    one: 'Usunięto {count} miejsce.',
+    few: 'Usunięto {count} miejsca.',
+    many: 'Usunięto {count} miejsc.',
+    other: 'Usunięto {count} miejsca.',
+  },
+  'collections.bulk.statusSet': {
+    one: 'Ustawiono status {status} dla {count} miejsca.',
+    few: 'Ustawiono status {status} dla {count} miejsc.',
+    many: 'Ustawiono status {status} dla {count} miejsc.',
+    other: 'Ustawiono status {status} dla {count} miejsca.',
+  },
+  'collections.bulk.labelAdded': {
+    one: 'Dodano etykietę {label} do {count} miejsca.',
+    few: 'Dodano etykietę {label} do {count} miejsc.',
+    many: 'Dodano etykietę {label} do {count} miejsc.',
+    other: 'Dodano etykietę {label} do {count} miejsca.',
+  },
+  'collections.bulk.hiddenNow': {
+    one: '{count} miejsce już nie pasuje do tego filtra.',
+    few: '{count} miejsca już nie pasują do tego filtra.',
+    many: '{count} miejsc już nie pasuje do tego filtra.',
+    other: '{count} miejsca już nie pasuje do tego filtra.',
+  },
+  'collections.bulk.removeFailed':
+    'Nie udało się usunąć tych miejsc. Nic nie zostało zmienione. Możesz spróbować ponownie.',
+  'collections.bulk.statusFailed':
+    'Nie udało się zmienić statusu. Nic nie zostało zmienione. Możesz spróbować ponownie.',
+  'collections.bulk.labelFailed':
+    'Nie udało się dodać etykiety. Nic nie zostało zmienione. Możesz spróbować ponownie.',
+  'collections.bulk.unconfirmed':
+    'Nie udało się potwierdzić wyniku. Sprawdź kolekcję, zanim spróbujesz ponownie.',
   'collections.filtered.title': 'Nic nie pasuje do tego filtra',
   'collections.filtered.body':
     'Wybierz inny status lub usuń etykiety, według których filtrujesz.',
@@ -1551,6 +1811,39 @@ const messages = {
     few: 'Wyświetlane zapisane miejsca: {count}',
     many: 'Wyświetlane zapisane miejsca: {count}',
     other: 'Wyświetlane zapisane miejsca: {count}',
+  },
+  'collections.map.label': 'Mapa miejsc w tej kolekcji',
+  'collections.map.toggle': 'Mapa',
+  'collections.map.pin': '{name}, {status}',
+  'collections.map.fixFirst': 'Dodaj położenie do miejsca {name}',
+  'collections.map.openFailed': 'Nie udało się otworzyć tego miejsca.',
+  'collections.list.showMore': 'Pokaż więcej',
+  'collections.list.loading': 'Wczytywanie kolejnych miejsc',
+  'collections.list.retry': 'Spróbuj ponownie',
+  'collections.list.loadFailed': 'Nie udało się wczytać kolejnych miejsc.',
+  'collections.map.empty': {
+    one: 'Miejsca bez położenia: {count}',
+    few: 'Miejsca bez położenia: {count}',
+    many: 'Miejsca bez położenia: {count}',
+    other: 'Miejsca bez położenia: {count}',
+  },
+  'collections.map.partial': {
+    one: 'Miejsca poza mapą: {count}',
+    few: 'Miejsca poza mapą: {count}',
+    many: 'Miejsca poza mapą: {count}',
+    other: 'Miejsca poza mapą: {count}',
+  },
+  'collections.map.truncated': {
+    one: 'Pierwsze wyświetlone pinezki: {count}',
+    few: 'Pierwsze wyświetlone pinezki: {count}',
+    many: 'Pierwsze wyświetlone pinezki: {count}',
+    other: 'Pierwsze wyświetlone pinezki: {count}',
+  },
+  'collections.list.loaded': {
+    one: 'Wczytane kolejne miejsca: {count}',
+    few: 'Wczytane kolejne miejsca: {count}',
+    many: 'Wczytane kolejne miejsca: {count}',
+    other: 'Wczytane kolejne miejsca: {count}',
   },
   'collections.filters.statusGroup': 'Filtruj według statusu',
   'collections.labels.filterGroup': 'Filtruj według etykiety',
@@ -1657,6 +1950,78 @@ const messages = {
     other: 'Maksymalna długość nazwy w znakach: {count}',
   },
   'collections.edit.currentColour': 'Obecny kolor',
+  'collections.discard.title': 'Odrzucić zmiany?',
+  'collections.discard.confirm': 'Odrzuć',
+  'collections.discard.keep': 'Kontynuuj edycję',
+  'collections.add.button': 'Dodaj miejsce',
+  'collections.add.title': 'Dodaj miejsce',
+  'collections.add.name': 'Nazwa',
+  'collections.add.city': 'Miasto',
+  'collections.add.country': 'Kraj',
+  'collections.add.address': 'Adres',
+  'collections.add.website': 'Strona internetowa',
+  'collections.add.phone': 'Telefon',
+  'collections.add.notes': 'Notatki',
+  'collections.add.price': 'Cena',
+  'collections.add.currency': 'Waluta',
+  'collections.add.position': 'Pozycja (opcjonalnie)',
+  'collections.add.position.hint':
+    'Wklej pozycję z mapy: oba pola wypełnią się same.',
+  'collections.add.latitude': 'Szerokość geograficzna',
+  'collections.add.longitude': 'Długość geograficzna',
+  'collections.add.position.pair':
+    'Podaj szerokość i długość geograficzną albo zostaw oba pola puste.',
+  'collections.add.name.required': 'Podaj nazwę.',
+  'collections.add.name.tooLong': {
+    one: 'Użyj najwyżej {count} znaków.',
+    few: 'Użyj najwyżej {count} znaków.',
+    many: 'Użyj najwyżej {count} znaków.',
+    other: 'Użyj najwyżej {count} znaków.',
+  },
+  'collections.add.price.invalid': 'Podaj prawidłową cenę.',
+  'collections.add.currency.required': 'Wybierz walutę dla tej ceny.',
+  'collections.add.website.invalid':
+    'Podaj adres strony zaczynający się od https://.',
+  'collections.add.latitude.range':
+    'Szerokość geograficzna musi mieścić się w zakresie od -90 do 90.',
+  'collections.add.longitude.range':
+    'Długość geograficzna musi mieścić się w zakresie od -180 do 180.',
+  'collections.add.save': 'Zapisz miejsce',
+  'collections.add.saved': 'Dodano {name} do tej kolekcji.',
+  'collections.add.failed':
+    'Nie udało się zapisać tego miejsca. Wpisane dane nadal tu są.',
+  'collections.add.unconfirmed':
+    'Nie udało się potwierdzić zapisania tego miejsca. Sprawdź kolekcję, zanim dodasz je ponownie.',
+  'collections.sheet.close': 'Zamknij',
+  'collections.sheet.edit': 'Edytuj',
+  'collections.sheet.cancelEdit': 'Anuluj edycję',
+  'collections.sheet.remove': 'Usuń miejsce',
+  'collections.sheet.removeHint':
+    'Tylko {owner} lub administrator może usuwać miejsca.',
+  'collections.sheet.removeHintAdminOnly':
+    'Tylko administrator może usuwać miejsca.',
+  'collections.sheet.save': 'Zapisz zmiany',
+  'collections.sheet.notes': 'Notatki',
+  'collections.sheet.noNotes': 'Brak notatek',
+  'collections.sheet.phone': 'Telefon',
+  'collections.sheet.website': 'Strona internetowa',
+  'collections.sheet.savedBy': 'Zapisane przez: {name}',
+  'collections.sheet.provenance': 'Zapisano z: {trip}, {month}',
+  'collections.sheet.provenance.noDate': 'Zapisano z: {trip}',
+  'collections.sheet.provenance.unknown': 'Zapisano z podróży',
+  'collections.sheet.saved': 'Zapisano zmiany.',
+  'collections.sheet.failed':
+    'Nie udało się zapisać zmian. Wpisane dane nadal tu są.',
+  'collections.sheet.unconfirmed':
+    'Nie udało się potwierdzić zapisania zmian. Sprawdź miejsce, zanim spróbujesz ponownie.',
+  'collections.sheet.removeConfirm':
+    'Usunąć {name} z tej kolekcji? Tej operacji nie można cofnąć.',
+  'collections.sheet.removeConfirmButton': 'Usuń',
+  'collections.sheet.removed': 'Usunięto {name} z tej kolekcji.',
+  'collections.sheet.removeFailed':
+    'Nie udało się usunąć tego miejsca. Nic nie zostało zmienione.',
+  'collections.sheet.removeUnconfirmed':
+    'Nie udało się potwierdzić usunięcia tego miejsca. Sprawdź kolekcję.',
   'collections.delete.title': 'Usunąć {name}?',
   'collections.delete.loading': 'Wczytywanie zawartości kolekcji',
   'collections.delete.loadErrorTitle': 'Nie udało się sprawdzić kolekcji',

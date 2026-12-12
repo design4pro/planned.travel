@@ -238,6 +238,12 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Time to check the packing list and the bookings.',
+  'notification.trip.deletion_due.title': {
+    one: '{tripTitle} will be deleted in {days} day',
+    other: '{tripTitle} will be deleted in {days} days',
+  },
+  'notification.trip.deletion_due.body':
+    'It has been archived for a year. Restore it to keep it.',
   'notification.trip.copied.title': '{tripTitle} is ready',
   /**
    * Counts the days, and only the days. A message carries one plural count,
@@ -286,6 +292,9 @@ const messages = {
     'The balance on {tripTitle} has been paid.',
   'notification.list.assigned.title': '{actorName} assigned you an item',
   'notification.list.assigned.body': '{title} on {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} asked you to pack {categoryName}',
+  'notification.list.category_assigned.body': 'On {listName} for {tripTitle}.',
   'notification.collab.message.title': '{actorName} wrote in {tripTitle}',
   'notification.collab.message.body': '{preview}',
   'notification.collab.poll.title': 'A poll is open on {tripTitle}',
@@ -676,6 +685,15 @@ const messages = {
   'newTrip.peopleContinue': 'Continue',
   'newTrip.peopleRetry': 'Try again',
   'newTrip.coverRetryOnly': 'Try the cover again',
+  'newTrip.peopleOpen': 'Open People',
+  'newTrip.createdBodyPeople': 'Check who was added on the People screen.',
+  'newTrip.peopleAdding': 'Adding people · {done} of {total}',
+  'newTrip.peopleAddingOne': 'Adding people',
+  'newTrip.peopleAddingStarted': {
+    one: 'Adding {count} person',
+    other: 'Adding {count} people',
+  },
+  'newTrip.peopleAddingDone': 'Finished adding people',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Actions for {title}',

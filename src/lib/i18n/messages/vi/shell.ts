@@ -197,6 +197,11 @@ const messages = {
   },
   'notification.trip.starting_soon.body':
     'Đã đến lúc soát lại danh sách hành lý và các đặt chỗ.',
+  'notification.trip.deletion_due.title': {
+    other: '{tripTitle} sẽ bị xóa sau {days} ngày',
+  },
+  'notification.trip.deletion_due.body':
+    'Chuyến đi đã được lưu trữ một năm. Hãy khôi phục nếu muốn giữ lại.',
   'notification.trip.copied.title': '{tripTitle} đã sẵn sàng',
   'notification.trip.copied.body': {
     other: 'Đã sao sang {days} ngày',
@@ -223,6 +228,10 @@ const messages = {
     'Khoản còn lại trong {tripTitle} đã được trả.',
   'notification.list.assigned.title': '{actorName} giao cho bạn một việc',
   'notification.list.assigned.body': '{title} trong {tripTitle}.',
+  'notification.list.category_assigned.title':
+    '{actorName} nhờ bạn chuẩn bị {categoryName}',
+  'notification.list.category_assigned.body':
+    'Trong {listName} của {tripTitle}.',
   'notification.collab.message.title': '{actorName} vừa nhắn trong {tripTitle}',
   'notification.collab.message.body': '“{preview}”',
   'notification.collab.poll.title': 'Có một cuộc bình chọn trong {tripTitle}',
@@ -552,6 +561,15 @@ const messages = {
   'newTrip.peopleContinue': 'Tiếp tục',
   'newTrip.peopleRetry': 'Thử lại',
   'newTrip.coverRetryOnly': 'Thử lại ảnh bìa',
+  'newTrip.peopleOpen': 'Mở Người tham gia',
+  'newTrip.createdBodyPeople':
+    'Hãy kiểm tra ai đã được thêm ở màn hình Người tham gia.',
+  'newTrip.peopleAdding': 'Đang thêm người · {done}/{total}',
+  'newTrip.peopleAddingOne': 'Đang thêm người',
+  'newTrip.peopleAddingStarted': {
+    other: 'Đang thêm {count} người',
+  },
+  'newTrip.peopleAddingDone': 'Đã thêm xong người tham gia',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': 'Thao tác cho {title}',

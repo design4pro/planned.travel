@@ -22,7 +22,7 @@
  * The mocks are the ones `src/server/email/__tests__/templates.test.tsx` already establishes:
  * `./env` imports `cloudflare:workers` and `./db` reaches it, so both are replaced with plain
  * values — an in-memory SQLite database behind the Drizzle proxy driver and an in-memory KV. Two
- * more are added and named: `./email` because rendering nine React templates on every sign-up is
+ * more are added and named: `./email` because rendering a React Email template on every sign-up is
  * unrelated cost, and `#/server/catalog/audit` because the ban tripwire's contract is that a
  * *throwing* writer cannot reach the caller, which is unobservable while the writer works.
  * Everything else — the plugin, the router, `disabledPaths`, the hooks, the cookies, the password

@@ -528,6 +528,30 @@ const messages = {
   'providers.edit.critical': '위험 (%)',
   'providers.edit.thresholds.hint':
     '계기가 주황과 빨강으로 바뀌는 지점입니다. 경고는 위험보다 높을 수 없습니다.',
+
+  'nav.workspaces': '구성원 없는 워크스페이스',
+  'nav.workspaces.description': '아무도 남지 않음',
+  'workspaces.title': '구성원 없는 워크스페이스',
+  'workspaces.description':
+    '삭제된 계정이 남긴, 아무도 속하지 않은 워크스페이스입니다. 여행과 파일은 여전히 저장되어 있습니다.',
+  'workspaces.error.title': '워크스페이스를 불러올 수 없습니다',
+  'workspaces.empty.title': '구성원 없는 워크스페이스가 없습니다',
+  'workspaces.empty.body': '모든 워크스페이스에 구성원이 한 명 이상 있습니다.',
+  'workspaces.created': '{date} 생성',
+  'workspaces.subscription.none': '구독 없음',
+  'workspaces.more': '더 보기',
+  'workspaces.delete': '삭제',
+  'workspaces.delete.label': '워크스페이스 {id} 삭제',
+  'workspaces.delete.title': '이 워크스페이스를 영구적으로 삭제할까요?',
+  'workspaces.delete.body':
+    '워크스페이스 {id}이(가) 여행 및 파일과 함께 영구적으로 삭제됩니다. 되돌릴 수 없으며 사전에 내보내지 않습니다.',
+  'workspaces.delete.confirm': '영구 삭제',
+  'workspaces.delete.id': '확인하려면 워크스페이스 ID를 입력하세요',
+  'workspaces.delete.ref': '요청 참조',
+  'workspaces.delete.ref.hint':
+    '티켓 번호 등, 최대 280자. 이름, 이메일 주소 또는 기타 개인정보는 입력하지 마세요.',
+  'workspaces.delete.started':
+    '삭제를 시작했습니다. 완료되면 워크스페이스가 이 목록에서 사라집니다.',
 } satisfies TranslationOf<typeof En>
 
 export default messages

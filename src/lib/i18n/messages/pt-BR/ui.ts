@@ -88,6 +88,8 @@ const messages = {
   'combobox.search': 'Buscar',
   'combobox.empty': 'Nenhum resultado',
   'combobox.clear': 'Limpar a seleção',
+  'combobox.remove': 'Remover {label}',
+  'combobox.removed': '{label} removido',
 
   /* --------------------------------------------------------- date picker */
   'datePicker.placeholder': 'Escolha uma data',

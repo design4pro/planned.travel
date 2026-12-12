@@ -19,13 +19,23 @@ import {
   createTemplateFromList,
   createList,
   createListItem,
+  deleteTemplate,
   listPackingCategories,
   listTemplateItems,
+  listTemplateSummaries,
   listTemplates,
+  renameTemplate,
+  replaceTemplate,
+  MAX_TEMPLATES_PER_WORKSPACE,
+  MAX_TEMPLATE_ITEMS,
+  TemplateLimitError,
+  packingTemplateItemsRepository,
 } from '../lists'
+import { packingItems } from '#/server/db/schema'
 import { createTrip } from '../trips'
 import { captureError, createHarness } from './harness'
 import type { Harness, SeededTenant } from './harness'
+import { ForbiddenError, NotFoundError } from '../context'
 
 const SENTINEL = 'ABORT-THIS-ITEM'
 
@@ -284,5 +294,496 @@ describe('applying a template, and saving a list back', () => {
       ['Socks', 'Clothes'],
       ['Charger', 'Tech'],
     ])
+  })
+})
+
+describe('the template ceilings', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+
+  beforeEach(async () => {
+    harness = await createHarness()
+    tenant = await harness.seedTenant('ceilings')
+  })
+
+  const fill = async (scope: SeededTenant['scope'], count: number) => {
+    for (let index = 0; index < count; index += 1) {
+      await createTemplate(scope, { name: `Filler ${index}` })
+    }
+  }
+
+  const listWith = async (count: number) => {
+    const trip = await createTrip(tenant.scope, { title: 'Ceiling trip' })
+    const list = await createList(tenant.scope, {
+      tripId: trip.id,
+      name: 'Big list',
+    })
+    const rows = Array.from({ length: count }, (_, index) => ({
+      id: `item-${index}`,
+      organizationId: tenant.organizationId,
+      tripId: trip.id,
+      listId: list.id,
+      name: `Item ${index}`,
+      sortOrder: index,
+    }))
+    for (let start = 0; start < rows.length; start += 8) {
+      await tenant.scope.db
+        .insert(packingItems)
+        .values(rows.slice(start, start + 8))
+    }
+    return list
+  }
+
+  it('names the ceilings', () => {
+    expect(MAX_TEMPLATES_PER_WORKSPACE).toBe(100)
+    expect(MAX_TEMPLATE_ITEMS).toBe(500)
+  })
+
+  it('accepts the 100th template and refuses the 101st, writing nothing', async () => {
+    await fill(tenant.scope, MAX_TEMPLATES_PER_WORKSPACE - 1)
+    const trip = await createTrip(tenant.scope, { title: 'Last slot' })
+    const list = await createList(tenant.scope, {
+      tripId: trip.id,
+      name: 'The 100th',
+    })
+    await createListItem(tenant.scope, trip.id, { listId: list.id, name: 'A' })
+
+    await createTemplateFromList(tenant.scope, list.id)
+    expect(tableCount(harness, 'packing_templates')).toBe(100)
+    const items = tableCount(harness, 'packing_template_items')
+
+    const error = await captureError(() =>
+      createTemplateFromList(tenant.scope, list.id, 'The 101st'),
+    )
+
+    expect(error).toBeInstanceOf(TemplateLimitError)
+    expect(error).toMatchObject({
+      code: 'TEMPLATE_LIMIT',
+      limit: 'templates',
+      max: 100,
+    })
+    expect(tableCount(harness, 'packing_templates')).toBe(100)
+    expect(tableCount(harness, 'packing_template_items')).toBe(items)
+  })
+
+  it('refuses a 501st item and accepts the 500th, writing nothing on a refusal', async () => {
+    const ok = await listWith(MAX_TEMPLATE_ITEMS)
+    const saved = await createTemplateFromList(tenant.scope, ok.id, 'Full')
+    expect(await listTemplateItems(tenant.scope, saved.id)).toHaveLength(500)
+
+    const before = tableCount(harness, 'packing_templates')
+    const error = await captureError(() =>
+      createTemplate(tenant.scope, {
+        name: 'Over',
+        items: itemsNamed(MAX_TEMPLATE_ITEMS + 1),
+      }),
+    )
+
+    expect(error).toBeInstanceOf(TemplateLimitError)
+    expect(error).toMatchObject({ limit: 'items', max: 500 })
+    expect(tableCount(harness, 'packing_templates')).toBe(before)
+  })
+
+  it('does not count another workspace against the limit', async () => {
+    const other = await harness.seedTenant('other-ceilings')
+    await fill(other.scope, MAX_TEMPLATES_PER_WORKSPACE)
+
+    await createTemplate(tenant.scope, { name: 'Mine' })
+
+    expect(await listTemplates(tenant.scope)).toHaveLength(1)
+  })
+})
+
+describe('deleting a template', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+  let authorId: string
+  let otherMemberId: string
+  let adminId: string
+
+  beforeEach(async () => {
+    harness = await createHarness()
+    tenant = await harness.seedTenant('deleting')
+    authorId = await tenant.addUser('Author', 'member')
+    otherMemberId = await tenant.addUser('Another member', 'member')
+    adminId = await tenant.addUser('Admin', 'admin')
+  })
+
+  const savedBy = (userId: string, name: string) =>
+    createTemplate(tenant.scopeFor(userId, 'member'), {
+      name,
+      items: itemsNamed(3),
+    })
+
+  it('lets the author delete it, with its items', async () => {
+    const template = await savedBy(authorId, 'Mine')
+
+    await deleteTemplate(tenant.scopeFor(authorId, 'member'), template.id)
+
+    expect(await listTemplates(tenant.scope)).toEqual([])
+    expect(tableCount(harness, 'packing_template_items')).toBe(0)
+  })
+
+  it('lets an admin and an owner delete another traveller’s template', async () => {
+    const first = await savedBy(authorId, 'First')
+    const second = await savedBy(authorId, 'Second')
+
+    await deleteTemplate(tenant.scopeFor(adminId, 'admin'), first.id)
+    await deleteTemplate(tenant.scope, second.id)
+
+    expect(await listTemplates(tenant.scope)).toEqual([])
+    expect(tableCount(harness, 'packing_template_items')).toBe(0)
+  })
+
+  it('lets an admin delete the template of someone who has left', async () => {
+    const template = await createTemplate(tenant.scope, { name: 'Orphan' })
+    harness.sqlite
+      .prepare('update packing_templates set created_by = ? where id = ?')
+      .run('a-user-who-left', template.id)
+
+    await deleteTemplate(tenant.scopeFor(adminId, 'admin'), template.id)
+
+    expect(await listTemplates(tenant.scope)).toEqual([])
+  })
+
+  it('refuses a member deleting another member’s template, rows unchanged', async () => {
+    const template = await savedBy(authorId, 'Not yours')
+
+    const error = await captureError(() =>
+      deleteTemplate(tenant.scopeFor(otherMemberId, 'member'), template.id),
+    )
+
+    expect(error).toBeInstanceOf(ForbiddenError)
+    expect((await listTemplates(tenant.scope)).map((row) => row.id)).toEqual([
+      template.id,
+    ])
+    expect(tableCount(harness, 'packing_template_items')).toBe(3)
+  })
+
+  it('does not find an id that is not there', async () => {
+    const error = await captureError(() =>
+      deleteTemplate(tenant.scope, 'no-such-template'),
+    )
+
+    expect(error).toBeInstanceOf(NotFoundError)
+  })
+})
+
+describe('replacing a template', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+  let authorId: string
+  let otherMemberId: string
+  let adminId: string
+
+  beforeEach(async () => {
+    harness = await createHarness()
+    tenant = await harness.seedTenant('replacing')
+    authorId = await tenant.addUser('Author', 'member')
+    otherMemberId = await tenant.addUser('Another member', 'member')
+    adminId = await tenant.addUser('Admin', 'admin')
+  })
+
+  const authors = () => tenant.scopeFor(authorId, 'member')
+
+  it('swaps the old template and its items for the new ones', async () => {
+    const old = await createTemplate(authors(), {
+      name: 'Beach',
+      items: itemsNamed(3),
+    })
+
+    const next = await replaceTemplate(authors(), old.id, {
+      name: 'Beach',
+      items: itemsNamed(14),
+    })
+
+    expect(next.id).not.toBe(old.id)
+    expect((await listTemplates(tenant.scope)).map((row) => row.id)).toEqual([
+      next.id,
+    ])
+    expect(await listTemplateItems(tenant.scope, next.id)).toHaveLength(14)
+    expect(tableCount(harness, 'packing_template_items')).toBe(14)
+  })
+
+  it('lets an admin and an owner replace another traveller’s template', async () => {
+    const first = await createTemplate(authors(), { name: 'First' })
+    const second = await createTemplate(authors(), { name: 'Second' })
+
+    await replaceTemplate(tenant.scopeFor(adminId, 'admin'), first.id, {
+      name: 'First',
+    })
+    await replaceTemplate(tenant.scope, second.id, { name: 'Second' })
+
+    expect(await listTemplates(tenant.scope)).toHaveLength(2)
+    const ids = (await listTemplates(tenant.scope)).map((row) => row.id)
+    expect(ids).not.toContain(first.id)
+    expect(ids).not.toContain(second.id)
+  })
+
+  it('refuses another member, writing nothing', async () => {
+    const old = await createTemplate(authors(), {
+      name: 'Beach',
+      items: itemsNamed(3),
+    })
+
+    const error = await captureError(() =>
+      replaceTemplate(tenant.scopeFor(otherMemberId, 'member'), old.id, {
+        name: 'Beach',
+        items: itemsNamed(5),
+      }),
+    )
+
+    expect(error).toBeInstanceOf(ForbiddenError)
+    expect((await listTemplates(tenant.scope)).map((row) => row.id)).toEqual([
+      old.id,
+    ])
+    expect(tableCount(harness, 'packing_template_items')).toBe(3)
+  })
+
+  it('does not find an id that is not there', async () => {
+    const error = await captureError(() =>
+      replaceTemplate(tenant.scope, 'no-such-template', { name: 'Beach' }),
+    )
+
+    expect(error).toBeInstanceOf(NotFoundError)
+  })
+
+  it('keeps the old template when a statement fails inside the batch', async () => {
+    const old = await createTemplate(authors(), {
+      name: 'Beach',
+      items: itemsNamed(3),
+    })
+    harness.sqlite.exec(`
+      create trigger abort_sentinel_item
+      before insert on packing_template_items
+      when new.name = '${SENTINEL}'
+      begin
+        select raise(abort, 'sentinel item refused');
+      end
+    `)
+    const items = itemsNamed(30)
+    items[25] = { name: SENTINEL }
+
+    const error = await captureError(() =>
+      replaceTemplate(authors(), old.id, { name: 'Beach', items }),
+    )
+
+    expect(error.message).toBeTruthy()
+    expect((await listTemplates(tenant.scope)).map((row) => row.id)).toEqual([
+      old.id,
+    ])
+    expect(await listTemplateItems(tenant.scope, old.id)).toHaveLength(3)
+    expect(tableCount(harness, 'packing_template_items')).toBe(3)
+  })
+
+  it('can replace at the template limit, and refuses a 501st item, writing nothing', async () => {
+    const old = await createTemplate(authors(), {
+      name: 'Beach',
+      items: itemsNamed(2),
+    })
+    for (let index = 1; index < MAX_TEMPLATES_PER_WORKSPACE; index += 1) {
+      await createTemplate(tenant.scope, { name: `Filler ${index}` })
+    }
+    expect(tableCount(harness, 'packing_templates')).toBe(
+      MAX_TEMPLATES_PER_WORKSPACE,
+    )
+
+    const error = await captureError(() =>
+      replaceTemplate(authors(), old.id, {
+        name: 'Beach',
+        items: itemsNamed(MAX_TEMPLATE_ITEMS + 1),
+      }),
+    )
+    expect(error).toBeInstanceOf(TemplateLimitError)
+    expect(await listTemplateItems(tenant.scope, old.id)).toHaveLength(2)
+
+    const next = await replaceTemplate(authors(), old.id, {
+      name: 'Beach',
+      items: itemsNamed(MAX_TEMPLATE_ITEMS),
+    })
+    expect(tableCount(harness, 'packing_templates')).toBe(
+      MAX_TEMPLATES_PER_WORKSPACE,
+    )
+    expect(await listTemplateItems(tenant.scope, next.id)).toHaveLength(
+      MAX_TEMPLATE_ITEMS,
+    )
+  })
+})
+
+describe('renaming a template', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+  let authorId: string
+  let otherId: string
+  let adminId: string
+
+  beforeEach(async () => {
+    harness = await createHarness()
+    tenant = await harness.seedTenant('rename')
+    authorId = await tenant.addUser('The author')
+    otherId = await tenant.addUser('Another member')
+    adminId = await tenant.addUser('An admin', 'admin')
+  })
+
+  const author = () => tenant.scopeFor(authorId, 'member')
+  const saveBeach = () =>
+    createTemplate(author(), { name: 'Beach', items: itemsNamed(3) })
+
+  it('changes the name and nothing else, for the author', async () => {
+    const template = await saveBeach()
+    const items = await listTemplateItems(tenant.scope, template.id)
+
+    const renamed = await renameTemplate(author(), template.id, '  Coast  ')
+
+    expect(renamed).toEqual({
+      ...template,
+      name: 'Coast',
+      updatedAt: renamed.updatedAt,
+    })
+    expect(await listTemplates(tenant.scope)).toEqual([renamed])
+    expect(await listTemplateItems(tenant.scope, template.id)).toEqual(items)
+  })
+
+  it.each([
+    ['a workspace admin', () => tenant.scopeFor(adminId, 'admin')],
+    ['the workspace owner', () => tenant.scope],
+  ])('lets %s rename another traveller’s template', async (_, scope) => {
+    const template = await saveBeach()
+
+    await renameTemplate(scope(), template.id, 'Coast')
+
+    expect((await listTemplates(tenant.scope))[0]?.name).toBe('Coast')
+  })
+
+  it('refuses a member renaming another’s template, leaving the row', async () => {
+    const template = await saveBeach()
+
+    const error = await captureError(() =>
+      renameTemplate(
+        tenant.scopeFor(otherId, 'member'),
+        template.id,
+        'Taken over',
+      ),
+    )
+
+    expect(error).toBeInstanceOf(ForbiddenError)
+    expect(await listTemplates(tenant.scope)).toEqual([template])
+  })
+
+  it.each(['', '   ', 'x'.repeat(121)])(
+    'refuses the name %j, leaving the row',
+    async (name) => {
+      const template = await saveBeach()
+
+      await captureError(() => renameTemplate(author(), template.id, name))
+
+      expect(await listTemplates(tenant.scope)).toEqual([template])
+    },
+  )
+
+  it('does not find a template that is not there', async () => {
+    const error = await captureError(() =>
+      renameTemplate(tenant.scope, 'no-such-template', 'Coast'),
+    )
+
+    expect(error).toBeInstanceOf(NotFoundError)
+  })
+})
+
+describe('reading the template library', () => {
+  let harness: Harness
+  let tenant: SeededTenant
+
+  beforeEach(async () => {
+    harness = await createHarness()
+    tenant = await harness.seedTenant('library')
+  })
+
+  it('reads 100 templates of 500 items in two statements, four sample rows each', async () => {
+    const items = itemsNamed(MAX_TEMPLATE_ITEMS)
+    for (let index = 0; index < MAX_TEMPLATES_PER_WORKSPACE; index++) {
+      await createTemplate(tenant.scope, {
+        name: `Template ${String(index).padStart(3, '0')}`,
+        items,
+      })
+    }
+    harness.statements.length = 0
+
+    const summaries = await listTemplateSummaries(tenant.scope)
+
+    expect(harness.statements).toHaveLength(2)
+    expect(summaries).toHaveLength(MAX_TEMPLATES_PER_WORKSPACE)
+    for (const summary of summaries) {
+      expect(summary.itemCount).toBe(MAX_TEMPLATE_ITEMS)
+      expect(summary.sample).toEqual([
+        'Item 0000',
+        'Item 0001',
+        'Item 0002',
+        'Item 0003',
+      ])
+    }
+  }, 60_000)
+
+  it('lists templates by name, each with its count and first items in list order', async () => {
+    const small = await createTemplate(tenant.scope, {
+      name: 'Zoo',
+      items: [{ name: 'Hat' }, { name: 'Water' }],
+    })
+    const empty = await createTemplate(tenant.scope, { name: 'Empty' })
+    const reordered = await createTemplate(tenant.scope, {
+      name: 'Beach',
+      items: [
+        { name: 'Fifth', sortOrder: 9 },
+        { name: 'Second', sortOrder: 2 },
+        { name: 'First', sortOrder: 1 },
+        { name: 'Fourth', sortOrder: 4 },
+        { name: 'Third', sortOrder: 3 },
+      ],
+    })
+
+    expect(await listTemplateSummaries(tenant.scope)).toEqual([
+      {
+        template: reordered,
+        itemCount: 5,
+        sample: ['First', 'Second', 'Third', 'Fourth'],
+      },
+      { template: empty, itemCount: 0, sample: [] },
+      { template: small, itemCount: 2, sample: ['Hat', 'Water'] },
+    ])
+  })
+
+  it('breaks a tie in sort order the way the item read does', async () => {
+    const template = await createTemplate(tenant.scope, {
+      name: 'Ties',
+      items: itemsNamed(6).map((item) => ({ ...item, sortOrder: 0 })),
+    })
+    const stored = await listTemplateItems(tenant.scope, template.id)
+
+    const [summary] = await listTemplateSummaries(tenant.scope)
+
+    expect(summary?.sample).toEqual(stored.slice(0, 4).map((row) => row.name))
+  })
+
+  it('reads nothing of another workspace', async () => {
+    const mine = await createTemplate(tenant.scope, {
+      name: 'Mine',
+      items: [{ name: 'Tent' }],
+    })
+    const other = await harness.seedTenant('library-other')
+    await createTemplate(other.scope, { name: 'Theirs', items: itemsNamed(7) })
+    // A foreign item row pointing at this workspace's template must not be counted or shown.
+    await packingTemplateItemsRepository.insert(other.scope, {
+      templateId: mine.id,
+      name: 'Intruder',
+      sortOrder: -1,
+    })
+
+    expect(await listTemplateSummaries(tenant.scope)).toEqual([
+      { template: mine, itemCount: 1, sample: ['Tent'] },
+    ])
+  })
+
+  it('answers an empty library', async () => {
+    expect(await listTemplateSummaries(tenant.scope)).toEqual([])
   })
 })

@@ -135,7 +135,89 @@ describe('Combobox', () => {
     await user.click(screen.getByRole('button', { name: 'Destination' }))
     await user.type(screen.getByRole('combobox'), 'zzz')
     expect(screen.getByText('No places found')).not.toBeNull()
-    expect(screen.queryByRole('listbox')).toBeNull()
+  })
+
+  it('keeps the listbox the input points at when nothing matches', async () => {
+    const user = userEvent.setup()
+    render(<Combobox options={options} ariaLabel="Destination" />)
+    await user.click(screen.getByRole('button', { name: 'Destination' }))
+    const search = screen.getByRole('combobox')
+    const status = screen.getByRole('status')
+    await user.type(search, 'zzz')
+
+    const listbox = document.getElementById(
+      search.getAttribute('aria-controls') ?? '',
+    )
+    expect(listbox?.getAttribute('role')).toBe('listbox')
+    expect(listbox?.children).toHaveLength(0)
+    expect(search.hasAttribute('aria-activedescendant')).toBe(false)
+    // The region was mounted before its text changed, so the change is spoken.
+    expect(screen.getByRole('status')).toBe(status)
+    expect(status.getAttribute('aria-live')).toBe('polite')
+    expect(status.textContent).toBe('No matches')
+  })
+
+  it('keeps the listbox busy and announces the search while loading', async () => {
+    const user = userEvent.setup()
+    render(<Combobox options={[]} loading ariaLabel="Destination" />)
+    await user.click(screen.getByRole('button', { name: 'Destination' }))
+    const search = screen.getByRole('combobox')
+    const listbox = document.getElementById(
+      search.getAttribute('aria-controls') ?? '',
+    )
+    expect(listbox?.getAttribute('aria-busy')).toBe('true')
+    expect(screen.getByRole('status').textContent).not.toBe('')
+  })
+
+  it('leaves the status line empty while options are listed', async () => {
+    const user = userEvent.setup()
+    render(<Combobox options={options} ariaLabel="Destination" />)
+    await user.click(screen.getByRole('button', { name: 'Destination' }))
+    expect(screen.getByRole('status').textContent).toBe('')
+  })
+
+  it.each([
+    ['lukasz', 'Łukasz'],
+    ['LUKASZ', 'Łukasz'],
+    ['łukasz', 'Łukasz'],
+    ['Łukasz', 'Łukasz'],
+    ['jose', 'José'],
+    ['strasse', 'Straße'],
+    ['i', 'İlker'],
+  ])('finds %s among the names as %s', async (query, label) => {
+    const user = userEvent.setup()
+    render(
+      <Combobox
+        options={[
+          { value: 'a', label: 'Łukasz' },
+          { value: 'b', label: 'José' },
+          { value: 'c', label: 'Straße' },
+          { value: 'd', label: 'İlker' },
+        ]}
+        ariaLabel="Person"
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: 'Person' }))
+    await user.type(screen.getByRole('combobox'), query)
+    expect(
+      screen.getAllByRole('option').map((option) => option.textContent),
+    ).toContain(label)
+  })
+
+  it('folds diacritics in the description too, and still rejects strangers', async () => {
+    const user = userEvent.setup()
+    render(
+      <Combobox
+        options={[{ value: 'a', label: 'Ana', description: 'Kraków' }]}
+        ariaLabel="Person"
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: 'Person' }))
+    await user.type(screen.getByRole('combobox'), 'krakow')
+    expect(screen.getAllByRole('option')).toHaveLength(1)
+    await user.clear(screen.getByRole('combobox'))
+    await user.type(screen.getByRole('combobox'), 'zzz')
+    expect(screen.queryAllByRole('option')).toHaveLength(0)
   })
 
   it('respects a controlled value', async () => {
@@ -266,5 +348,101 @@ describe('MultiCombobox', () => {
     expect(
       screen.getByRole('button', { name: 'Interests' }).textContent,
     ).toContain('+1')
+  })
+
+  describe('removable tags', () => {
+    const three = ['kyoto', 'osaka', 'porto']
+
+    it('gives every tag a named remove button that drops exactly that pick', async () => {
+      const user = userEvent.setup()
+      const onChange = vi.fn()
+      render(
+        <MultiCombobox
+          options={options}
+          defaultValue={three}
+          onChange={onChange}
+          ariaLabel="Cities"
+        />,
+      )
+      await user.click(screen.getByRole('button', { name: 'Remove Osaka' }))
+      expect(onChange).toHaveBeenCalledWith(['kyoto', 'porto'])
+      expect(screen.queryByRole('button', { name: 'Remove Osaka' })).toBeNull()
+    })
+
+    it('moves focus to the next remove button, then the previous, then the trigger', async () => {
+      const user = userEvent.setup()
+      render(
+        <MultiCombobox
+          options={options}
+          defaultValue={three}
+          ariaLabel="Cities"
+        />,
+      )
+      await user.click(screen.getByRole('button', { name: 'Remove Kyoto' }))
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Remove Osaka' }),
+      )
+      await user.click(screen.getByRole('button', { name: 'Remove Porto' }))
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Remove Osaka' }),
+      )
+      await user.click(screen.getByRole('button', { name: 'Remove Osaka' }))
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Cities' }),
+      )
+    })
+
+    it('says what was removed from a region that was already mounted', async () => {
+      const user = userEvent.setup()
+      render(
+        <MultiCombobox
+          options={options}
+          defaultValue={three}
+          ariaLabel="Cities"
+        />,
+      )
+      const region = screen.getByRole('status')
+      expect(region.textContent).toBe('')
+      await user.click(screen.getByRole('button', { name: 'Remove Kyoto' }))
+      expect(screen.getByRole('status')).toBe(region)
+      expect(region.getAttribute('aria-live')).toBe('polite')
+      expect(region.textContent).toBe('Kyoto removed')
+    })
+
+    it('announces a Backspace removal instead of dropping the pick silently', async () => {
+      const user = userEvent.setup()
+      render(
+        <MultiCombobox
+          options={options}
+          defaultValue={['kyoto', 'porto']}
+          ariaLabel="Cities"
+        />,
+      )
+      await user.click(screen.getByRole('button', { name: 'Cities' }))
+      await user.keyboard('{Backspace}')
+      expect(
+        screen
+          .getAllByRole('status')
+          .map((region) => region.textContent)
+          .join(''),
+      ).toContain('Porto removed')
+    })
+
+    it('truncates a long unbroken name inside its tag and keeps the full name in title', () => {
+      const long = 'x'.repeat(200)
+      render(
+        <MultiCombobox
+          options={[{ value: 'long', label: long }]}
+          defaultValue={['long']}
+          ariaLabel="Cities"
+        />,
+      )
+      const label = screen.getByTitle(long)
+      expect(label.className).toContain('truncate')
+      expect(label.className).toContain('min-w-0')
+      const tag = label.closest('li')
+      expect(tag?.className).toContain('max-w-full')
+      expect(tag?.className).toContain('min-w-0')
+    })
   })
 })

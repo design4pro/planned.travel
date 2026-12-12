@@ -10,6 +10,7 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ZodError } from 'zod'
+import { routingCacheKey } from '#/server/routing/route'
 import { and, eq } from 'drizzle-orm'
 import { member } from '#/server/db/auth-schema'
 import { AUDIT_ACTIONS, trail } from '#/server/audit/trail'
@@ -96,6 +97,8 @@ import {
   createLabel,
   listCollectionsWithCounts,
   getCollection,
+  listCollectionPins,
+  listCollectionPlacePage,
   listCollectionPlaces,
   saveTripPlaceToCollection,
   setCollectionPlaceLabels,
@@ -207,8 +210,10 @@ import {
   packingCategoriesRepository,
   packingCategoryMembersRepository,
   adoptListCategories,
+  seedStarterCategories,
   deleteListCategory,
   renameListCategory,
+  setCategoryAssignees,
   reorderListItems,
   requireTripItems,
   updateListItem,
@@ -219,8 +224,13 @@ import {
   setListItemDone,
   updateList,
   createTemplate,
+  createTemplateFromList,
+  deleteTemplate,
+  MAX_TEMPLATES_PER_WORKSPACE,
   listTemplateItems,
   listTemplates,
+  renameTemplate,
+  replaceTemplate,
   packingItemsRepository,
   packingListsRepository,
   packingTemplateItemsRepository,
@@ -235,6 +245,7 @@ import {
   membersRepository,
   updateOrganization,
 } from '../members'
+import { renameListTemplate } from '../../fns/list-template-writes'
 import {
   filterEnabledRecipients,
   listForEntity,
@@ -331,6 +342,7 @@ import {
   updateTrip,
   updateTripMember,
 } from '../trips'
+import { countSavedPlaces } from '../saved-places'
 import {
   TripGuestMergeTargetError,
   createTripGuest,
@@ -1360,6 +1372,12 @@ describe('tenant isolation', () => {
           () => deleteCollectionConfirmed(scope, target.collectionId, 'Forged'),
           () => collectionDeleteSummary(scope, target.collectionId),
           () => requireReadableCollection(scope, target.collectionId),
+          () =>
+            listCollectionPlacePage(scope, {
+              collectionId: target.collectionId,
+            }),
+          () =>
+            listCollectionPins(scope, { collectionId: target.collectionId }),
           () => collectionSharingSummary(scope, target.collectionId),
           () =>
             setCollectionSharing(scope, {
@@ -2055,6 +2073,9 @@ describe('tenant isolation', () => {
         groups: await packingCategoriesRepository.findMany(scope),
         items: await packingItemsRepository.findMany(scope),
       })
+      const starter = [
+        { name: 'Documents', items: [{ name: 'Passport', quantity: 1 }] },
+      ]
       const before = await stored()
 
       const attempts: ReadonlyArray<() => Promise<unknown>> = [
@@ -2063,11 +2084,25 @@ describe('tenant isolation', () => {
         () => adoptListCategories(scope, alpha.tripId, list.id),
         () => adoptListCategories(scope, second.id, alpha.listId),
         () => adoptListCategories(scope, alpha.tripId, beta.listId),
+        // The starter set: a list of another trip, another workspace, or a trip that is not the list's.
+        () => seedStarterCategories(scope, alpha.tripId, list.id, starter),
+        () => seedStarterCategories(scope, second.id, alpha.listId, starter),
+        () => seedStarterCategories(scope, alpha.tripId, beta.listId, starter),
         () => renameListCategory(scope, alpha.tripId, group.id, 'Mine'),
         () =>
           renameListCategory(scope, second.id, alpha.listCategoryId, 'Mine'),
         () =>
           renameListCategory(scope, alpha.tripId, beta.listCategoryId, 'Mine'),
+        // A group's people: a group of another trip, the wrong trip for the group, another workspace.
+        () => setCategoryAssignees(scope, alpha.tripId, group.id, []),
+        () =>
+          setCategoryAssignees(scope, second.id, alpha.listCategoryId, [
+            alpha.tenant.ownerUserId,
+          ]),
+        () =>
+          setCategoryAssignees(scope, alpha.tripId, beta.listCategoryId, [
+            alpha.tenant.ownerUserId,
+          ]),
         () => deleteListCategory(scope, alpha.tripId, group.id),
         () => deleteListCategory(scope, second.id, alpha.listCategoryId),
         () => deleteListCategory(scope, alpha.tripId, beta.listCategoryId),
@@ -2133,6 +2168,28 @@ describe('tenant isolation', () => {
 
     // These writers address a row by id alone, so each attempt is the sequence the server function
     // runs: tie the id to the authorised trip, then write.
+    it('rejects, rather than drops, a member of another trip of the workspace as a group’s person', async () => {
+      const scope = alpha.tenant.scope
+      const second = await createTrip(scope, { title: 'Second trip' })
+      const traveller = await alpha.tenant.addUser('Only on the second trip')
+      await addTripMember(scope, {
+        tripId: second.id,
+        userId: traveller,
+        role: 'editor',
+      })
+      const before = await packingCategoryMembersRepository.findMany(scope)
+      const error = await captureError(() =>
+        setCategoryAssignees(scope, alpha.tripId, alpha.listCategoryId, [
+          alpha.tenant.ownerUserId,
+          traveller,
+        ]),
+      )
+      expect(error).toBeInstanceOf(RepositoryError)
+      expect(await packingCategoryMembersRepository.findMany(scope)).toEqual(
+        before,
+      )
+    })
+
     it('leaves the stored rows alone on update, delete, reset, item delete and tick', async () => {
       const scope = alpha.tenant.scope
       const second = await createTrip(scope, { title: 'Second trip' })
@@ -2369,6 +2426,49 @@ describe('tenant isolation', () => {
       expect(error).toBeInstanceOf(QuotaExceededError)
       expect(await tripsRepository.count(free.scope)).toBe(2)
       expect(await tripsRepository.count(alpha.tenant.scope)).toBe(1)
+    })
+
+    it('counts each tenant’s own collections and trips against its own places ceiling', async () => {
+      const full = await harness.seedTenant('places-full')
+      const roomy = await harness.seedTenant('places-roomy')
+      const seeded = []
+      for (const [tenant, ceiling] of [
+        [full, 2],
+        [roomy, 5],
+      ] as const) {
+        const trip = await createTrip(tenant.scope, { title: 'Kyoto' })
+        await createPlace(tenant.scope, { tripId: trip.id, name: 'Temple' })
+        const collection = await createCollection(tenant.scope, {
+          name: 'Someday',
+        })
+        await addCollectionPlace(tenant.scope, {
+          collectionId: collection.id,
+          name: 'Cafe',
+        })
+        await upsertSubscription(tenant.scope, {
+          plan: 'business',
+          status: 'active',
+          quotaOverrides: { places: ceiling },
+        })
+        seeded.push({ scope: tenant.scope, tripId: trip.id })
+      }
+      const [a, b] = seeded
+
+      for (const write of [
+        () => createPlace(a!.scope, { tripId: a!.tripId, name: 'More' }),
+        () => startTripCopy(a!.scope, a!.tripId, { title: 'Copy' }),
+      ]) {
+        expect(await captureError(write)).toBeInstanceOf(QuotaExceededError)
+      }
+      expect(await countSavedPlaces(a!.scope)).toBe(2)
+      expect(await tripsRepository.count(a!.scope)).toBe(1)
+
+      await createPlace(b!.scope, { tripId: b!.tripId, name: 'More' })
+      const targetId = await startTripCopy(b!.scope, b!.tripId, {
+        title: 'Copy',
+      })
+      await copyTripContents(b!.scope, b!.tripId, targetId)
+      expect(await countSavedPlaces(b!.scope)).toBe(5)
     })
   })
 
@@ -8073,6 +8173,122 @@ describe('tenant isolation', () => {
         ),
       ).toEqual(untouched)
     })
+
+    it('refuses to save another workspace’s list as a template, writing nothing', async () => {
+      const before = (await listTemplates(alpha.tenant.scope)).length
+      const beforeBeta = (await listTemplates(beta.tenant.scope)).length
+
+      const error = await captureError(() =>
+        createTemplateFromList(alpha.tenant.scope, beta.listId),
+      )
+
+      expect(error).toBeInstanceOf(NotFoundError)
+      expect((await listTemplates(alpha.tenant.scope)).length).toBe(before)
+      expect((await listTemplates(beta.tenant.scope)).length).toBe(beforeBeta)
+    })
+
+    it('never returns, in one workspace, a template written for the other', async () => {
+      const saved = await createTemplate(beta.tenant.scope, {
+        name: 'Beta only',
+      })
+
+      expect(
+        (await listTemplates(alpha.tenant.scope)).map((row) => row.id),
+      ).not.toContain(saved.id)
+    })
+
+    it('does not count another workspace’s templates against the limit', async () => {
+      const before = (await listTemplates(alpha.tenant.scope)).length
+      for (
+        let index = (await listTemplates(beta.tenant.scope)).length;
+        index < MAX_TEMPLATES_PER_WORKSPACE;
+        index += 1
+      ) {
+        await createTemplate(beta.tenant.scope, {
+          name: `Beta filler ${index}`,
+        })
+      }
+
+      await createTemplate(alpha.tenant.scope, { name: 'Alpha still saves' })
+
+      expect((await listTemplates(alpha.tenant.scope)).length).toBe(before + 1)
+    })
+
+    it('does not find another workspace’s template to replace, leaving its rows', async () => {
+      const items = (
+        await listTemplateItems(beta.tenant.scope, beta.templateId)
+      ).length
+      const before = (await listTemplates(alpha.tenant.scope)).length
+
+      const error = await captureError(() =>
+        replaceTemplate(alpha.tenant.scope, beta.templateId, {
+          name: 'Alpha replacement',
+          items: [{ name: 'Only item' }],
+        }),
+      )
+
+      expect(error).toBeInstanceOf(NotFoundError)
+      expect(
+        await packingTemplatesRepository.findById(
+          beta.tenant.scope,
+          beta.templateId,
+        ),
+      ).not.toBeNull()
+      expect(
+        (await listTemplateItems(beta.tenant.scope, beta.templateId)).length,
+      ).toBe(items)
+      expect((await listTemplates(alpha.tenant.scope)).length).toBe(before)
+    })
+
+    it('does not find another workspace’s template to rename, leaving it unchanged', async () => {
+      const before = await listTemplates(beta.tenant.scope)
+
+      for (const rename of [
+        () => renameTemplate(alpha.tenant.scope, beta.templateId, 'Taken over'),
+        () =>
+          renameListTemplate(alpha.tenant.scope, {
+            templateId: beta.templateId,
+            name: 'Taken over',
+          }),
+      ]) {
+        expect(await captureError(rename)).toBeInstanceOf(NotFoundError)
+      }
+
+      expect(await listTemplates(beta.tenant.scope)).toEqual(before)
+    })
+
+    it('does not treat another workspace’s template name as a clash', async () => {
+      await createTemplate(beta.tenant.scope, { name: 'Shared words' })
+      const mine = await createTemplate(alpha.tenant.scope, { name: 'Mine' })
+
+      expect(
+        await renameListTemplate(alpha.tenant.scope, {
+          templateId: mine.id,
+          name: 'Shared words',
+        }),
+      ).toMatchObject({ status: 'renamed' })
+    })
+
+    it('does not find another workspace’s template to delete, leaving its rows', async () => {
+      const items = (
+        await listTemplateItems(beta.tenant.scope, beta.templateId)
+      ).length
+
+      const error = await captureError(() =>
+        deleteTemplate(alpha.tenant.scope, beta.templateId),
+      )
+
+      expect(error).toBeInstanceOf(NotFoundError)
+      expect(
+        await packingTemplatesRepository.findById(
+          beta.tenant.scope,
+          beta.templateId,
+        ),
+      ).not.toBeNull()
+      expect(
+        (await listTemplateItems(beta.tenant.scope, beta.templateId)).length,
+      ).toBe(items)
+    })
   })
 
   /**
@@ -8566,5 +8782,23 @@ describe('visited region records across workspaces', () => {
     } finally {
       db.close()
     }
+  })
+})
+
+describe('the routing cache', () => {
+  it('keys a routed answer to one member of one workspace', () => {
+    const query = {
+      mode: 'car',
+      from: [10, 50],
+      to: [10.1, 50.1],
+    } as const
+    const owners = [
+      { organizationId: 'org-a', userId: 'user-1' },
+      { organizationId: 'org-b', userId: 'user-1' },
+      { organizationId: 'org-a', userId: 'user-2' },
+    ]
+    const keys = owners.map((owner) => routingCacheKey(owner, query))
+    expect(new Set(keys).size).toBe(owners.length)
+    expect(keys[0]).toContain(':org-a:user-1:')
   })
 })

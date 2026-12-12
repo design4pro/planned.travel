@@ -19,7 +19,7 @@
  *   catch is `user: ['ban']` on `curator`: `ban` *is* a member of `statement.user`, so a
  *   membership check passes it. That mistake is a grid violation rather than a dictionary
  *   violation, and it is caught twice elsewhere — by the per-role assertions below, which pin
- *   `curatorRole.statements.user` to `[]`, and by the eighty-seven-cell matrix in `guard.test.ts`.
+ *   `curatorRole.statements.user` to `[]`, and by the ninety-three-cell matrix in `guard.test.ts`.
  */
 
 import { isBuiltin } from 'node:module'
@@ -79,7 +79,7 @@ describe('statement — the upstream half', () => {
 })
 
 describe('statement — our half', () => {
-  it('is closed at nine resources', () => {
+  it('is closed at ten resources', () => {
     expect(Object.keys(statement)).toEqual([
       'user',
       'session',
@@ -90,6 +90,7 @@ describe('statement — our half', () => {
       'sandcastle',
       'provider',
       'release',
+      'workspace',
     ])
   })
 
@@ -104,6 +105,10 @@ describe('statement — our half', () => {
     expect(adminRole.statements.release).toEqual(['review', 'publish'])
     expect(curatorRole.statements.release).toEqual([])
     expect(userRole.statements.release).toEqual([])
+    expect(statement.workspace).toEqual(['list', 'delete'])
+    expect(adminRole.statements.workspace).toEqual(['list', 'delete'])
+    expect(curatorRole.statements.workspace).toEqual([])
+    expect(userRole.statements.workspace).toEqual([])
   })
 
   it('totals twenty-nine statements, the grid docs/ACCESS.md §2 enumerates', () => {
@@ -111,7 +116,7 @@ describe('statement — our half', () => {
       (sum, actions) => sum + actions.length,
       0,
     )
-    expect(total).toBe(29)
+    expect(total).toBe(31)
   })
 
   it('is the object the access controller was built from', () => {

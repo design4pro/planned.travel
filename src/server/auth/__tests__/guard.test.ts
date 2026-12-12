@@ -1,5 +1,5 @@
 /**
- * The eighty-seven cells, the four resolution rules, and the shape of the guard itself.
+ * The ninety-three cells, the four resolution rules, and the shape of the guard itself.
  *
  * docs/ACCESS.md §2 prints the grid as literal yes and no with no conditional cell and no
  * footnote, so it is transcribed here as two literal lists rather than derived from `roles` — a
@@ -73,6 +73,8 @@ const ADMIN_ALLOWS: ReadonlyArray<string> = [
   'provider:configure',
   'release:review',
   'release:publish',
+  'workspace:list',
+  'workspace:delete',
 ]
 
 /** docs/ACCESS.md §2.3, `curator` column. Nothing that touches users or sessions. */
@@ -192,7 +194,7 @@ describe('PlatformActor', () => {
 })
 
 describe('the grid is enumerated in full', () => {
-  it('covers twenty-nine statements', () => {
+  it('covers thirty-one statements', () => {
     expect(ALL_STATEMENTS.map((cell) => cell.key)).toEqual([
       'user:create',
       'user:list',
@@ -223,15 +225,17 @@ describe('the grid is enumerated in full', () => {
       'provider:configure',
       'release:review',
       'release:publish',
+      'workspace:list',
+      'workspace:delete',
     ])
   })
 
-  it('is eighty-seven cells across three roles', () => {
-    expect(ALL_STATEMENTS.length * ROLE_NAMES.length).toBe(87)
+  it('is ninety-three cells across three roles', () => {
+    expect(ALL_STATEMENTS.length * ROLE_NAMES.length).toBe(93)
   })
 
-  it('expects twenty-eight yes for `admin`, ten for `curator`, none for `user`', () => {
-    expect(GRID.admin).toHaveLength(28)
+  it('expects thirty yes for `admin`, ten for `curator`, none for `user`', () => {
+    expect(GRID.admin).toHaveLength(30)
     expect(GRID.curator).toHaveLength(10)
     expect(GRID.user).toHaveLength(0)
   })

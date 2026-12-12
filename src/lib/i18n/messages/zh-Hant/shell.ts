@@ -148,6 +148,10 @@ const messages = {
     other: '{tripTitle}還有 {days} 天出發',
   },
   'notification.trip.starting_soon.body': '該看看行李清單和訂位了。',
+  'notification.trip.deletion_due.title': {
+    other: '{tripTitle}將在 {days} 天後刪除',
+  },
+  'notification.trip.deletion_due.body': '它已封存一年。如需保留，請還原。',
   'notification.trip.copied.title': '{tripTitle} 已就緒',
   'notification.trip.copied.body': {
     other: '已複製 {days} 天',
@@ -171,6 +175,9 @@ const messages = {
   'notification.expense.settled.body': '{tripTitle}裡的餘額已經付清。',
   'notification.list.assigned.title': '{actorName}指派了一項給你',
   'notification.list.assigned.body': '{tripTitle}裡的{title}。',
+  'notification.list.category_assigned.title':
+    '{actorName}請你打包{categoryName}',
+  'notification.list.category_assigned.body': '在{tripTitle}的{listName}中。',
   'notification.collab.message.title': '{actorName}在{tripTitle}裡留了話',
   /**
    * The body is entirely a quotation of somebody else's message, and Taiwan
@@ -475,6 +482,14 @@ const messages = {
   'newTrip.peopleContinue': '繼續',
   'newTrip.peopleRetry': '重試',
   'newTrip.coverRetryOnly': '重試封面',
+  'newTrip.peopleOpen': '開啟「成員」',
+  'newTrip.createdBodyPeople': '請在「成員」頁面查看已加入的人員。',
+  'newTrip.peopleAdding': '正在加入成員 · {done}/{total}',
+  'newTrip.peopleAddingOne': '正在加入成員',
+  'newTrip.peopleAddingStarted': {
+    other: '正在加入 {count} 位成員',
+  },
+  'newTrip.peopleAddingDone': '成員加入完畢',
 
   /* ------------------------------- the trip action menu */
   'tripActions.trigger': '{title} 的操作',

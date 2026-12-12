@@ -87,7 +87,7 @@ export function createWorkspaceDeletionRuntime(
         if (!namespace)
           throw new Error('TRIP_ROOM is required for workspace deletion')
         for (const id of tripIds) {
-          if (row.initiator === 'erasure')
+          if (row.initiator === 'erasure' || row.requestRef != null)
             await resetTripRoom(namespace, id, () => options.now().getTime())
           else await closeTripRoom(namespace, id, () => options.now().getTime())
         }
@@ -100,7 +100,7 @@ export function createWorkspaceDeletionRuntime(
           : {
               actorKind: 'human',
               userId: row.requestedBy,
-              role: null,
+              role: row.snapshot.operatorRole ?? null,
               tokenId: null,
             },
       notifications:
