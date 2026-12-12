@@ -48,6 +48,20 @@ const messages = {
     many: '{authors} autores',
     other: '{authors} autores',
   },
+  'actions.trigger': 'Acciones para {title}',
+  'actions.archive': 'Archivar',
+  'actions.archiveHint':
+    'Lo aparta. Sigue contando para el límite de viajes de tu plan.',
+  'actions.restore': 'Restaurar',
+  'status.archived': 'Archivado',
+  'status.archivedBody': 'Sigue contando para el límite de viajes de tu plan.',
+  'status.restored': 'Restaurado como borrador',
+  'status.error': 'No se pudo cambiar. Inténtalo de nuevo.',
+  'index.archived': {
+    one: 'Archivados ({count})',
+    many: 'Archivados ({count})',
+    other: 'Archivados ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

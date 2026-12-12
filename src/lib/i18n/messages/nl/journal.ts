@@ -46,6 +46,20 @@ const messages = {
     one: '{authors} auteur',
     other: '{authors} auteurs',
   },
+  'actions.trigger': 'Acties voor {title}',
+  'actions.archive': 'Archiveren',
+  'actions.archiveHint':
+    'Legt de reis opzij. Die telt nog steeds mee voor de reislimiet van je abonnement.',
+  'actions.restore': 'Herstellen',
+  'status.archived': 'Gearchiveerd',
+  'status.archivedBody':
+    'Telt nog steeds mee voor de reislimiet van je abonnement.',
+  'status.restored': 'Hersteld als concept',
+  'status.error': 'Dat is niet gewijzigd. Probeer het opnieuw.',
+  'index.archived': {
+    one: 'Gearchiveerd ({count})',
+    other: 'Gearchiveerd ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

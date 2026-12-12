@@ -171,6 +171,7 @@ import {
 } from '../itinerary'
 import {
   addPhoto,
+  archiveJourney,
   attachPhotoToEntry,
   countEntriesByMood,
   createEntry,
@@ -191,6 +192,7 @@ import {
   listRecentEntries,
   listUnattachedPhotos,
   publishJourney,
+  restoreJourney,
   tallyMoods,
   unpublishJourney,
   updateEntry,
@@ -6515,6 +6517,8 @@ describe('tenant isolation', () => {
         () =>
           publishJourney(scope, alpha.journeyId, 'a-token-long-enough-to-pass'),
         () => unpublishJourney(scope, alpha.journeyId),
+        () => archiveJourney(scope, alpha.journeyId),
+        () => restoreJourney(scope, alpha.journeyId),
         () => deleteJourney(scope, alpha.journeyId),
         () => updateEntry(scope, alpha.journeyEntryId, { title: 'Stolen' }),
         () => deleteEntry(scope, alpha.journeyEntryId),
@@ -6538,6 +6542,7 @@ describe('tenant isolation', () => {
 
       const story = await getJourneyStory(alpha.tenant.scope, alpha.journeyId)
       expect(story.journey.title).toBe('Lisbon notebook')
+      expect(story.journey.status).toBe('draft')
       expect(story.entries.map((row) => row.photos.length)).toEqual([1])
     })
   })

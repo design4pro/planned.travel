@@ -44,6 +44,19 @@ const messages = {
   'authors.count': {
     other: '{authors} người',
   },
+  'actions.trigger': 'Thao tác cho {title}',
+  'actions.archive': 'Lưu trữ',
+  'actions.archiveHint':
+    'Cất sang một bên. Hành trình vẫn được tính vào giới hạn hành trình của gói.',
+  'actions.restore': 'Khôi phục',
+  'status.archived': 'Đã lưu trữ',
+  'status.archivedBody':
+    'Hành trình vẫn được tính vào giới hạn hành trình của gói.',
+  'status.restored': 'Đã khôi phục thành bản nháp',
+  'status.error': 'Chưa thay đổi được. Hãy thử lại.',
+  'index.archived': {
+    other: 'Đã lưu trữ ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

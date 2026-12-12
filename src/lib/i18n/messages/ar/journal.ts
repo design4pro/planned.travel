@@ -57,6 +57,22 @@ const messages = {
     many: '{authors} مؤلفًا',
     other: '{authors} مؤلف',
   },
+  'actions.trigger': 'إجراءات «{title}»',
+  'actions.archive': 'أرشفة',
+  'actions.archiveHint': 'تُنحّى جانبًا، لكنها تظل محسوبة ضمن حد الرحلات في خطتك.',
+  'actions.restore': 'استعادة',
+  'status.archived': 'تمت الأرشفة',
+  'status.archivedBody': 'لا تزال محسوبة ضمن حد الرحلات في خطتك.',
+  'status.restored': 'استُعيدت كمسودة',
+  'status.error': 'لم يتغير شيء. حاول مرة أخرى.',
+  'index.archived': {
+    zero: 'المؤرشفة ({count})',
+    one: 'المؤرشفة ({count})',
+    two: 'المؤرشفة ({count})',
+    few: 'المؤرشفة ({count})',
+    many: 'المؤرشفة ({count})',
+    other: 'المؤرشفة ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

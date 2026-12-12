@@ -46,6 +46,19 @@ const messages = {
     one: '{authors} szerző',
     other: '{authors} szerző',
   },
+  'actions.trigger': 'Műveletek: {title}',
+  'actions.archive': 'Archiválás',
+  'actions.archiveHint':
+    'Félreteszi. Továbbra is beleszámít a csomagod utazáskeretébe.',
+  'actions.restore': 'Visszaállítás',
+  'status.archived': 'Archiválva',
+  'status.archivedBody': 'Továbbra is beleszámít a csomagod utazáskeretébe.',
+  'status.restored': 'Visszaállítva piszkozatként',
+  'status.error': 'Nem sikerült módosítani. Próbáld újra.',
+  'index.archived': {
+    one: 'Archivált ({count})',
+    other: 'Archivált ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

@@ -46,6 +46,19 @@ const messages = {
     one: '{authors} författare',
     other: '{authors} författare',
   },
+  'actions.trigger': 'Åtgärder för {title}',
+  'actions.archive': 'Arkivera',
+  'actions.archiveHint':
+    'Läggs undan. Den räknas fortfarande mot resegränsen i din plan.',
+  'actions.restore': 'Återställ',
+  'status.archived': 'Arkiverad',
+  'status.archivedBody': 'Den räknas fortfarande mot resegränsen i din plan.',
+  'status.restored': 'Återställd som utkast',
+  'status.error': 'Det gick inte att ändra. Försök igen.',
+  'index.archived': {
+    one: 'Arkiverade ({count})',
+    other: 'Arkiverade ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

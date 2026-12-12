@@ -48,6 +48,21 @@ const messages = {
     many: '{authors} autores',
     other: '{authors} autores',
   },
+  'actions.trigger': 'Ações para {title}',
+  'actions.archive': 'Arquivar',
+  'actions.archiveHint':
+    'Deixa a jornada de lado. Ela continua contando no limite de jornadas do seu plano.',
+  'actions.restore': 'Restaurar',
+  'status.archived': 'Arquivada',
+  'status.archivedBody':
+    'Ela continua contando no limite de jornadas do seu plano.',
+  'status.restored': 'Restaurada como rascunho',
+  'status.error': 'Não foi possível alterar. Tente novamente.',
+  'index.archived': {
+    one: 'Arquivadas ({count})',
+    many: 'Arquivadas ({count})',
+    other: 'Arquivadas ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

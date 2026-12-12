@@ -45,7 +45,9 @@ import {
   updateAssignment,
 } from '../itinerary'
 import {
+  JourneyOwnerError,
   addPhoto,
+  archiveJourney,
   attachPhotoToEntry,
   countEntriesByMood,
   createEntry,
@@ -67,6 +69,7 @@ import {
   listTripsWithoutJourney,
   listUnattachedPhotos,
   publishJourney,
+  restoreJourney,
   tallyMoods,
   unpublishJourney,
   updateEntry,
@@ -697,6 +700,26 @@ describe('member isolation', () => {
       ).toEqual([['quiet', 2]])
     })
 
+    it('refuses a member who can read a journal every change the owner alone may make', async () => {
+      const journey = await createJourney(alpha.scope, {
+        title: 'A weekend walk',
+      })
+
+      for (const attempt of [
+        () => updateJourney(stranger, journey.id, { title: 'Hijacked' }),
+        () =>
+          publishJourney(stranger, journey.id, 'a-token-long-enough-to-pass'),
+        () => unpublishJourney(stranger, journey.id),
+        () => archiveJourney(stranger, journey.id),
+        () => restoreJourney(stranger, journey.id),
+        () => deleteJourney(stranger, journey.id),
+      ]) {
+        expect(await captureError(attempt)).toBeInstanceOf(JourneyOwnerError)
+      }
+
+      expect(await getJourney(alpha.scope, journey.id)).toEqual(journey)
+    })
+
     it('refuses every journal write and id-keyed helper on the journey written about it (#521)', async () => {
       // The #456 readers ask the trip; these reach a journey, an entry or a photo by id, so each of
       // them has to ask too, or the id alone is enough to rewrite a story the caller cannot open.
@@ -726,6 +749,8 @@ describe('member isolation', () => {
         () =>
           publishJourney(stranger, journey.id, 'a-token-long-enough-to-pass'),
         () => unpublishJourney(stranger, journey.id),
+        () => archiveJourney(stranger, journey.id),
+        () => restoreJourney(stranger, journey.id),
         () => deleteJourney(stranger, journey.id),
         () =>
           createEntry(stranger, {
@@ -1370,6 +1395,8 @@ describe('member isolation', () => {
 
       for (const attempt of [
         () => updateJourney(reader, journeyId, { title: 'Hijacked' }),
+        () => archiveJourney(reader, journeyId),
+        () => restoreJourney(reader, journeyId),
         () => deleteJourney(reader, journeyId),
         () =>
           createEntry(reader, {

@@ -46,6 +46,20 @@ const messages = {
     one: '{authors} συγγραφέας',
     other: '{authors} συγγραφείς',
   },
+  'actions.trigger': 'Ενέργειες για {title}',
+  'actions.archive': 'Αρχειοθέτηση',
+  'actions.archiveHint':
+    'Το βάζει στην άκρη. Εξακολουθεί να μετρά στο όριο ταξιδιών του πλάνου σας.',
+  'actions.restore': 'Επαναφορά',
+  'status.archived': 'Αρχειοθετήθηκε',
+  'status.archivedBody':
+    'Εξακολουθεί να μετρά στο όριο ταξιδιών του πλάνου σας.',
+  'status.restored': 'Επαναφέρθηκε ως πρόχειρο',
+  'status.error': 'Η αλλαγή δεν έγινε. Δοκιμάστε ξανά.',
+  'index.archived': {
+    one: 'Αρχειοθετημένα ({count})',
+    other: 'Αρχειοθετημένα ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages

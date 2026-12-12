@@ -1638,4 +1638,81 @@ test.describe('08-S2a - region loading and both hosts', () => {
   }
 })
 
+/**
+ * `08-S3a` - a journal's owner shelves it and brings it back (#1098).
+ *
+ * The walk uses the seeded draft journal, because a restore always returns to draft: archiving and
+ * restoring it leaves the fixture as it was.
+ */
+const JOURNAL: RouteCase = { name: 'journal', path: '/journey', ready: 'main' }
+const DRAFT_JOURNAL = 'A week on a roof in Marrakech'
+
+test.describe('08-S3a - an owner archives and restores a journal', () => {
+  test.skip(
+    ({ browserName }) => browserName !== 'chromium',
+    'the walk writes a seeded journal, which two projects would race on',
+  )
+
+  test.beforeEach(async ({ context, page, baseURL }) => {
+    await useSession(context, page, baseURL)
+    expect(await hasSession(page)).toBe(true)
+  })
+
+  test(
+    'archives into the collapsed section and restores as a draft @chromium-only',
+    { timeout: 90_000 },
+    async ({ page }) => {
+      const watched = watchConsole(page, JOURNAL)
+      await visit(page, JOURNAL, 'light')
+
+      const trigger = page.getByRole('button', {
+        name: `Actions for ${DRAFT_JOURNAL}`,
+      })
+      const summary = page.locator('summary', { hasText: /^Archived \(1\)$/ })
+      const item = (name: string) => page.getByRole('menuitem', { name })
+      let archived = false
+      try {
+        await trigger.focus()
+        await trigger.press('Enter')
+        await item('Archive').press('Enter')
+        archived = true
+        await expect(summary).toBeFocused()
+        await expect(trigger).toBeHidden()
+
+        await summary.press('Enter')
+        await trigger.press('Enter')
+        await item('Restore').press('Enter')
+        archived = false
+        await expect(summary).toHaveCount(0)
+        await expect(trigger).toBeFocused()
+
+        // The story page offers the same pair, and focus stays on the trigger.
+        await page
+          .locator('[data-journey] > a', { hasText: DRAFT_JOURNAL })
+          .click()
+        await expect(
+          page.getByRole('heading', { level: 1, name: DRAFT_JOURNAL }),
+        ).toBeVisible()
+        await trigger.click()
+        await item('Archive').click()
+        archived = true
+        await expect(trigger).toBeFocused()
+        await trigger.press('Enter')
+        await item('Restore').press('Enter')
+        archived = false
+        await expect(trigger).toBeFocused()
+        expect(watched().fatal).toEqual([])
+      } finally {
+        if (archived) {
+          await visit(page, JOURNAL, 'light')
+          await summary.click()
+          await trigger.click()
+          await item('Restore').click()
+          await expect(summary).toHaveCount(0)
+        }
+      }
+    },
+  )
+})
+
 test.finish()

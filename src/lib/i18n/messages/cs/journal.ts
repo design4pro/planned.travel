@@ -51,6 +51,21 @@ const messages = {
     many: '{authors} autora',
     other: '{authors} autorů',
   },
+  'actions.trigger': 'Akce pro {title}',
+  'actions.archive': 'Archivovat',
+  'actions.archiveHint':
+    'Odloží ji stranou. Dál se započítává do limitu cest ve vašem tarifu.',
+  'actions.restore': 'Obnovit',
+  'status.archived': 'Archivováno',
+  'status.archivedBody': 'Dál se započítává do limitu cest ve vašem tarifu.',
+  'status.restored': 'Obnoveno jako koncept',
+  'status.error': 'Změnu se nepodařilo provést. Zkuste to znovu.',
+  'index.archived': {
+    one: 'Archivované ({count})',
+    few: 'Archivované ({count})',
+    many: 'Archivované ({count})',
+    other: 'Archivované ({count})',
+  },
 } satisfies TranslationOf<typeof En>
 
 export default messages
