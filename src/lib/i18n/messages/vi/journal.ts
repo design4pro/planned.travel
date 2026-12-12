@@ -33,6 +33,11 @@ const messages = {
   'entry.edit': 'Sửa {name}',
   'entry.delete': 'Xoá {name}',
   'entry.untitled': 'Mục chưa đặt tiêu đề',
+  'entry.move.up': 'Chuyển {name} lên',
+  'entry.move.down': 'Chuyển {name} xuống',
+  'entry.move.done':
+    '{name} hiện ở vị trí {position} trên {total} trong ngày này.',
+  'entry.move.failed': 'Chưa chuyển được {name}. Hãy thử lại.',
   'entries.empty.readOnly': 'Chưa có gì được viết ở đây.',
   'composer.createTitle': 'Mục mới',
   'composer.editTitle': 'Sửa mục',

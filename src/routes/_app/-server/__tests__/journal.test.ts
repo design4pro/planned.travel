@@ -58,6 +58,7 @@ const {
   deleteJournalPhotoFn,
   importTripPlacesFn,
   journalTripLinksFn,
+  moveJournalEntryFn,
   uploadJournalPhotoFn,
   journalDeleteSummaryFn,
   setJourneyStatusFn,
@@ -417,5 +418,29 @@ describe('journal photographs at the boundary', () => {
     expect(await refusedAtBoundary({ photoId: '' }, deleteJournalPhotoFn)).toBe(
       true,
     )
+  })
+})
+
+describe('moveJournalEntryFn', () => {
+  it('moves the entry within its day', async () => {
+    const write = (title: string) =>
+      createEntry(tenant.scope, { journeyId, entryDate: '2026-04-10', title })
+    await write('a')
+    const { id } = await write('b')
+
+    await startStorage.run(startContext(), () =>
+      moveJournalEntryFn({ data: { entryId: id, direction: 'up' } }),
+    )
+
+    expect(
+      (await listJourneyEntries(tenant.scope, journeyId)).map((e) => e.title),
+    ).toEqual(['b', 'a'])
+  })
+
+  it.each([
+    ['a direction it does not know', { entryId: 'e1', direction: 'first' }],
+    ['a position', { entryId: 'e1', direction: 'up', position: 1 }],
+  ])('refuses %s', async (_what, data) => {
+    expect(await refusedAtBoundary(data, moveJournalEntryFn)).toBe(true)
   })
 })

@@ -33,6 +33,11 @@ const messages = {
   'entry.edit': 'Modifica {name}',
   'entry.delete': 'Elimina {name}',
   'entry.untitled': 'Voce senza titolo',
+  'entry.move.up': 'Sposta su {name}',
+  'entry.move.down': 'Sposta giù {name}',
+  'entry.move.done':
+    '{name} è ora al numero {position} di {total} in questo giorno.',
+  'entry.move.failed': '{name} non è stata spostata. Riprova.',
   'entries.empty.readOnly': 'Qui non è ancora stato scritto nulla.',
   'composer.createTitle': 'Nuova voce',
   'composer.editTitle': 'Modifica voce',

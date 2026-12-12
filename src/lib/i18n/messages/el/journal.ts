@@ -33,6 +33,11 @@ const messages = {
   'entry.edit': 'Επεξεργασία: {name}',
   'entry.delete': 'Διαγραφή: {name}',
   'entry.untitled': 'Καταχώριση χωρίς τίτλο',
+  'entry.move.up': 'Μετακίνηση προς τα πάνω: {name}',
+  'entry.move.down': 'Μετακίνηση προς τα κάτω: {name}',
+  'entry.move.done':
+    '{name}: τώρα στη θέση {position} από {total} αυτής της ημέρας.',
+  'entry.move.failed': '{name}: η μετακίνηση δεν έγινε. Δοκιμάστε ξανά.',
   'entries.empty.readOnly': 'Δεν έχει γραφτεί ακόμη τίποτα εδώ.',
   'composer.createTitle': 'Νέα καταχώριση',
   'composer.editTitle': 'Επεξεργασία καταχώρισης',

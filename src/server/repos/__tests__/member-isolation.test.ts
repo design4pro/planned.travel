@@ -54,6 +54,7 @@ import {
   createJourney,
   createMood,
   deleteEntry,
+  moveEntry,
   deleteJourney,
   deletePhoto,
   getJourney,
@@ -1489,6 +1490,7 @@ describe('member isolation', () => {
             title: 'Planted',
           }),
         () => updateEntry(reader, entryId, { title: 'Hijacked' }),
+        () => moveEntry(reader, entryId, 'down'),
         () =>
           addPhoto(reader, {
             journeyId,

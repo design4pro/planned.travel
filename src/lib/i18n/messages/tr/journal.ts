@@ -33,6 +33,11 @@ const messages = {
   'entry.edit': 'Düzenle: {name}',
   'entry.delete': 'Sil: {name}',
   'entry.untitled': 'Başlıksız kayıt',
+  'entry.move.up': 'Yukarı taşı: {name}',
+  'entry.move.down': 'Aşağı taşı: {name}',
+  'entry.move.done':
+    '{name}: artık bu günde {total} kayıt içinde {position}. sırada.',
+  'entry.move.failed': '{name} taşınamadı. Tekrar deneyin.',
   'entries.empty.readOnly': 'Burada henüz bir şey yazılmadı.',
   'composer.createTitle': 'Yeni kayıt',
   'composer.editTitle': 'Kaydı düzenle',

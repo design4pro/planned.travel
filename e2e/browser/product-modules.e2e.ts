@@ -2268,6 +2268,70 @@ test.describe('08-S3c - a writer adds a photograph to an entry', () => {
 })
 
 /**
+ * `08-S3c` - a writer orders two entries of one day, and the order is still there after a reload
+ * (#2143). Only a browser answers whether focus survives the list redrawing around the control.
+ *
+ * The journal is one this walk creates and deletes.
+ */
+test.describe('08-S3c - a writer orders the entries of a day', () => {
+  test.beforeEach(async ({ context, page, baseURL }) => {
+    await useSession(context, page, baseURL)
+    expect(await hasSession(page)).toBe(true)
+  })
+
+  test(
+    'moves an entry by keyboard or touch and keeps the order',
+    { timeout: 120_000 },
+    async ({ page, isMobile }) => {
+      const watched = watchConsole(page, JOURNAL)
+      await visit(page, JOURNAL, 'light')
+
+      const title = `Order ${isMobile ? 'phone' : 'desk'} ${Date.now()}`
+      await page.getByRole('button', { name: 'New journey' }).first().click()
+      const create = page.getByRole('dialog', { name: 'Start a journey' })
+      await create.getByLabel('Title', { exact: false }).first().fill(title)
+      await create.getByRole('button', { name: 'Create journey' }).click()
+      await expect(
+        page.getByRole('heading', { level: 1, name: title }),
+      ).toBeVisible()
+
+      for (const name of ['Breakfast', 'Harbour']) {
+        await page.getByRole('button', { name: 'New entry' }).first().click()
+        const composer = page.getByRole('dialog', { name: 'New entry' })
+        await composer.getByRole('textbox', { name: /^Title/ }).fill(name)
+        await composer.getByRole('button', { name: 'Save entry' }).click()
+        await expect(composer).toHaveCount(0)
+        await expect(page.getByRole('heading', { name })).toBeVisible()
+      }
+      const headings = page.locator('ol h2')
+      await expect(headings).toHaveText(['Breakfast', 'Harbour'])
+
+      const up = page.getByRole('button', { name: 'Move Harbour up' })
+      if (isMobile) await up.tap()
+      else await up.press('Enter')
+
+      await expect(headings).toHaveText(['Harbour', 'Breakfast'])
+      await expect(
+        page.getByRole('status').filter({ hasText: 'Harbour' }),
+      ).toHaveText('Harbour is now number 1 of 2 on this day.')
+      if (!isMobile) await expect(up).toBeFocused()
+
+      await page.reload()
+      await settle(page, { ...JOURNAL, path: new URL(page.url()).pathname })
+      await expect(headings).toHaveText(['Harbour', 'Breakfast'])
+
+      await page.getByRole('button', { name: `Actions for ${title}` }).click()
+      await page.getByRole('menuitem', { name: 'Delete...' }).click()
+      const confirm = page.getByRole('dialog', { name: `Delete ${title}?` })
+      await confirm.getByRole('textbox').fill(title)
+      await confirm.getByRole('button', { name: 'Delete journal' }).click()
+      await expect(page).toHaveURL(/\/journey$/)
+      expect(watched().fatal).toEqual([])
+    },
+  )
+})
+
+/**
  * `08-S3c` - a journal draws on a trip (#1100).
  *
  * The journal is thrown away at the end, so a rerun on the same database drifts nothing. The trip is
